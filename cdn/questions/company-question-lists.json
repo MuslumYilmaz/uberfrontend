@@ -804,8 +804,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-storage-ttl-cache",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -1173,8 +1176,11 @@
           "latest": "2020-06",
           "newUntil": "2020-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/coding/html-dialog-confirm-a11y",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1218,8 +1224,11 @@
           "latest": "2020-06",
           "newUntil": "2020-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-renderer",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1376,8 +1385,11 @@
           "latest": "2020-06",
           "newUntil": "2020-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-recover-bst-swapped-nodes",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1405,8 +1417,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-curry-function",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1418,8 +1433,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/coding/html-contact-form-labeled",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -1460,8 +1478,11 @@
           "latest": "2023-01",
           "newUntil": "2023-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-lodash-get",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1502,8 +1523,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-valid-anagram",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1557,8 +1581,11 @@
           "latest": "2025-01",
           "newUntil": "2025-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-flexbox-navbar",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -1586,8 +1613,11 @@
           "latest": null,
           "newUntil": null,
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-filterable-user-list",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1980,8 +2010,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-xss-dom-sinks",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -1993,8 +2026,11 @@
           "latest": "2026-06",
           "newUntil": "2026-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-core-problem-and-non-goals",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2077,8 +2113,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/trivia/vue-reactivity-vs-react-concepts",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2090,8 +2129,11 @@
           "latest": "2023-10",
           "newUntil": "2023-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-three-sum",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -2200,8 +2242,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-fiber-scheduling",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2255,8 +2300,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-contact-form-starter",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -2268,8 +2316,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/web-performance-optimize-load-time",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2323,8 +2374,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-dropdown-port",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2381,8 +2435,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/coding/html-basic-structure",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2471,8 +2528,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2516,8 +2576,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-grid-card-gallery",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2529,8 +2592,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-role-aware-routes",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -2558,8 +2624,11 @@
           "latest": "2026-02",
           "newUntil": "2026-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-renderer",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -2738,8 +2807,11 @@
           "latest": "2019-12",
           "newUntil": "2020-02-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-max-char",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -3744,8 +3816,11 @@
           "latest": "2025-10",
           "newUntil": "2025-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-renderer",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -3757,8 +3832,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-find-node",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -3786,8 +3864,11 @@
           "latest": "2023-01",
           "newUntil": "2023-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-longest-substring-without-repeating",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -3972,8 +4053,11 @@
           "latest": "2024-09",
           "newUntil": "2024-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/infinite-scroll-list",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -4017,8 +4101,11 @@
           "latest": "2025-10",
           "newUntil": "2025-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-stack-queue-implementation",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4056,8 +4143,11 @@
           "latest": "2025-08",
           "newUntil": "2025-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-shopping-cart",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4156,8 +4246,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-role-aware-routes",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4381,8 +4474,11 @@
           "latest": "2022-12",
           "newUntil": "2023-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4420,8 +4516,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-fetch-json-timeout",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -4517,8 +4616,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/credit-card-application-page",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4694,8 +4796,11 @@
           "latest": "2026-10",
           "newUntil": "2026-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/debug/js-debug-spoken-prefix-review",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4736,8 +4841,11 @@
           "latest": "2024-05",
           "newUntil": "2024-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/debug/js-debug-intern-budget-summary",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -4762,8 +4870,11 @@
           "latest": "2020-09",
           "newUntil": "2020-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/debug/js-debug-nullish-defaults",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -4840,8 +4951,11 @@
           "latest": "2026-02",
           "newUntil": "2026-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-fetch-json-timeout",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -5224,8 +5338,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/news-feed-timeline",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -5263,8 +5380,11 @@
           "latest": "2023-10",
           "newUntil": "2023-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -5664,8 +5784,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-arrow-vs-regular-functions",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -5719,8 +5842,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-core-problem-and-non-goals",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -5886,8 +6012,11 @@
           "latest": "2021-11",
           "newUntil": "2022-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-testing-edge-cases-strategy",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6002,8 +6131,11 @@
           "latest": "2023-07",
           "newUntil": "2023-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-json-tree-viewer",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6015,8 +6147,11 @@
           "latest": "2024-02",
           "newUntil": "2024-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/coding/html-semantic-layout",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6057,8 +6192,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-find-node",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6086,8 +6224,11 @@
           "latest": "2021-07",
           "newUntil": "2021-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-group-by",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6112,8 +6253,11 @@
           "latest": "2025-07",
           "newUntil": "2025-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-chips-input-autocomplete",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6202,8 +6346,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-pagination-table",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6215,8 +6362,11 @@
           "latest": "2021-04",
           "newUntil": "2021-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-filter-tree-render-indented",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6359,8 +6509,11 @@
           "latest": "2022-08",
           "newUntil": "2022-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6475,8 +6628,11 @@
           "latest": "2022-03",
           "newUntil": "2022-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-diffing-algorithm",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6533,8 +6689,11 @@
           "latest": "2019-03",
           "newUntil": "2019-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/sse-vs-websocket-real-time",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6546,8 +6705,11 @@
           "latest": "2022-01",
           "newUntil": "2022-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-map-vs-object",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6559,8 +6721,11 @@
           "latest": "2015-03",
           "newUntil": "2015-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/trivia/html-dom",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6643,8 +6808,11 @@
           "latest": "2017-01",
           "newUntil": "2017-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-mutability-vs-immutability",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6672,8 +6840,11 @@
           "latest": "2019-09",
           "newUntil": "2019-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-reverse-string",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6685,8 +6856,11 @@
           "latest": "2022-02",
           "newUntil": "2022-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7137,8 +7311,11 @@
           "latest": "2020-02",
           "newUntil": "2020-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/coding/vue-issue-list-merge-request-review",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7150,8 +7327,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/coding/vue-issue-list-merge-request-review",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7211,8 +7391,11 @@
           "latest": "2019-04",
           "newUntil": "2019-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-dropdown-port",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -7445,8 +7628,11 @@
           "latest": "2021-08",
           "newUntil": "2021-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/trivia/vue-internal-rendering-pipeline",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -7550,8 +7736,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-virtualized-list-recycling",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -7563,8 +7752,11 @@
           "latest": "2021-09",
           "newUntil": "2021-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-renderer",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7608,8 +7800,11 @@
           "latest": "2019-07",
           "newUntil": "2019-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-named-task-scheduler",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7634,8 +7829,11 @@
           "latest": "2019-11",
           "newUntil": "2020-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-closures",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -7647,8 +7845,11 @@
           "latest": "2021-06",
           "newUntil": "2021-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-concurrency-map-limit",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7689,8 +7890,11 @@
           "latest": "2021-06",
           "newUntil": "2021-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-max-char",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7702,8 +7906,11 @@
           "latest": "2021-06",
           "newUntil": "2021-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7731,8 +7938,11 @@
           "latest": "2022-06",
           "newUntil": "2022-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-find-node",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7770,8 +7980,11 @@
           "latest": null,
           "newUntil": null,
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-dynamic-table",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7783,8 +7996,11 @@
           "latest": null,
           "newUntil": null,
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-debounce",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -8097,8 +8313,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-shopping-cart",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8174,8 +8393,11 @@
           "latest": "2025-11",
           "newUntil": "2026-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8216,8 +8438,11 @@
           "latest": "2025-05",
           "newUntil": "2025-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-promise-all",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8258,8 +8483,11 @@
           "latest": "2024-08",
           "newUntil": "2024-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-fiber-scheduling",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -8287,8 +8515,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-array-prototype-map",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8300,8 +8531,11 @@
           "latest": "2025-11",
           "newUntil": "2026-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-code-splitting-module-federation",
+            "access": "free"
+          },
           "answerGuide": null
         }
       ]
@@ -8482,8 +8716,11 @@
           "latest": "2025-08",
           "newUntil": "2025-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/debug/js-debug-spoken-prefix-review",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8607,8 +8844,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-todo-list",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -8960,8 +9200,11 @@
           "latest": "2021-02",
           "newUntil": "2021-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-timer-manager",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9002,8 +9245,11 @@
           "latest": "2025-04",
           "newUntil": "2025-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dubbing-review-status",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9031,8 +9277,11 @@
           "latest": "2022-03",
           "newUntil": "2022-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-find-node",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9044,8 +9293,11 @@
           "latest": "2020-11",
           "newUntil": "2021-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9456,8 +9708,11 @@
           "latest": "2021-06",
           "newUntil": "2021-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-hooks-youve-used",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -9582,8 +9837,11 @@
           "latest": "2024-05",
           "newUntil": "2024-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-merge-sorted-arrays",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9779,8 +10037,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/web-performance-optimize-load-time",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -9887,8 +10148,11 @@
           "latest": "2024-09",
           "newUntil": "2024-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/ui-component-state-from-mock",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9900,8 +10164,11 @@
           "latest": "2024-12",
           "newUntil": "2025-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-json-tree-viewer",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9994,8 +10261,11 @@
           "latest": "2024-09",
           "newUntil": "2024-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-state-management-redux",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10023,8 +10293,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-renderer",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -10558,8 +10831,11 @@
           "latest": "2023-04",
           "newUntil": "2023-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-debug-api-misuse",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -10571,8 +10847,11 @@
           "latest": "2024-04",
           "newUntil": "2024-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-todo-list",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10584,8 +10863,11 @@
           "latest": "2023-09",
           "newUntil": "2023-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-tabs-switcher",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -10597,8 +10879,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-webhook-deliveries-four-tasks",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -10703,8 +10988,11 @@
           "latest": "2024-05",
           "newUntil": "2024-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -10716,8 +11004,11 @@
           "latest": "2023-04",
           "newUntil": "2023-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-find-node",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -10771,8 +11062,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-event-loop",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10784,8 +11078,11 @@
           "latest": "2024-04",
           "newUntil": "2024-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-core-problem-and-non-goals",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10941,8 +11238,11 @@
           "latest": "2025-12",
           "newUntil": "2026-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-file-upload-dropzone-progress",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -10954,8 +11254,11 @@
           "latest": "2025-12",
           "newUntil": "2026-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-validate-username",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11057,8 +11360,11 @@
           "latest": "2024-02",
           "newUntil": "2024-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-valid-anagram",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -11237,8 +11543,11 @@
           "latest": "2024-01",
           "newUntil": "2024-03-31",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-max-char",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -11653,8 +11962,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-event-loop-nested-microtask-output",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11807,8 +12119,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-event-delegation",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11939,8 +12254,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-spread-vs-rest-parameters",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12270,8 +12588,11 @@
           "latest": "2021-03",
           "newUntil": "2021-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/trivia/css-display-flex",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12473,8 +12794,11 @@
           "latest": "2021-03",
           "newUntil": "2021-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-unique-array",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12531,8 +12855,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-tree-shaking",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12557,8 +12884,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/web-performance-optimize-load-time",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12570,8 +12900,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12721,8 +13054,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-xss-dom-sinks",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12782,8 +13118,11 @@
           "latest": "2020-07",
           "newUntil": "2020-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12850,8 +13189,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-three-sum",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -13101,8 +13443,11 @@
           "latest": "2020-09",
           "newUntil": "2020-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -13221,8 +13566,11 @@
           "latest": "2021-04",
           "newUntil": "2021-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-valid-anagram",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -13459,8 +13807,11 @@
           "latest": "2022-05",
           "newUntil": "2022-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-forms-pseudoclasses",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -13520,8 +13871,11 @@
           "latest": "2021-02",
           "newUntil": "2021-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-this-keyword",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -13533,8 +13887,11 @@
           "latest": "2025-06",
           "newUntil": "2025-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-promise-all",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -13729,8 +14086,11 @@
           "latest": "2018-03",
           "newUntil": "2018-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-memoize-function",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -13829,8 +14189,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-group-by",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -13858,8 +14221,11 @@
           "latest": "2024-05",
           "newUntil": "2024-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-filterable-user-list",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -13913,8 +14279,11 @@
           "latest": "2026-05",
           "newUntil": "2026-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-contact-form-starter",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14003,8 +14372,11 @@
           "latest": "2023-06",
           "newUntil": "2023-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/ui-component-state-from-mock",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -14094,8 +14466,11 @@
           "latest": "2021-01",
           "newUntil": "2021-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-unique-array",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14107,8 +14482,11 @@
           "latest": "2022-10",
           "newUntil": "2022-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-counter",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -14120,8 +14498,11 @@
           "latest": "2025-11",
           "newUntil": "2026-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -14494,8 +14875,11 @@
           "latest": "2021-02",
           "newUntil": "2021-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-progress-bar-thresholds",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14565,8 +14949,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-usememo-vs-usecallback",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -14643,8 +15030,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14737,8 +15127,11 @@
           "latest": "2022-11",
           "newUntil": "2023-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-delegated-events-1",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14802,8 +15195,11 @@
           "latest": "2018-10",
           "newUntil": "2018-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-concurrency-map-limit",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -15136,8 +15532,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-core-problem-and-non-goals",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -15149,8 +15548,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-diffing-algorithm",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -15175,8 +15577,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-three-sum",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15305,8 +15710,11 @@
           "latest": "2021-01",
           "newUntil": "2021-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-add-strings",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15357,8 +15765,11 @@
           "latest": "2022-11",
           "newUntil": "2023-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-maze-path",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15553,8 +15964,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-merge-sorted-arrays",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15646,8 +16060,11 @@
           "latest": "2021-01",
           "newUntil": "2021-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/debug/js-debug-off-by-one",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -15784,8 +16201,11 @@
           "latest": "2026-09",
           "newUntil": "2026-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/angular/debug/ng-debug-fleet-status-bug-reports",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15797,8 +16217,11 @@
           "latest": "2025-04",
           "newUntil": "2025-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-dynamic-counter-buttons",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15810,8 +16233,11 @@
           "latest": "2024-01",
           "newUntil": "2024-03-31",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-recover-bst-swapped-nodes",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15823,8 +16249,11 @@
           "latest": "2023-12",
           "newUntil": "2024-02-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-stack-queue-implementation",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15852,8 +16281,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-flexbox-navbar",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -16035,8 +16467,11 @@
           "latest": "2022-06",
           "newUntil": "2022-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-virtualized-list-recycling",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -16048,8 +16483,11 @@
           "latest": "2023-04",
           "newUntil": "2023-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-performance-profiling-workflow",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
