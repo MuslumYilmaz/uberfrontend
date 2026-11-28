@@ -1829,6 +1829,27 @@
     "assetRef": "questions/css/trivia.json#css-units-em-rem-percent-px"
   },
   {
+    "id": "css-iceland-flag",
+    "family": "question",
+    "title": "Flag of Iceland from a Measured Reference",
+    "route": "/css/coding/css-iceland-flag",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "Turn a measured reference into CSS: build the flag of Iceland at 250 by 180 pixels from the given markup, a blue field with a white cross and a red cross drawn over it, each band exactly where the reference puts it.",
+    "tags": [
+      "css",
+      "layout",
+      "positioning",
+      "absolute",
+      "relative"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-iceland-flag"
+  },
+  {
     "id": "css-flexbox-navbar",
     "family": "question",
     "title": "Flexbox: Responsive Navbar",
@@ -7900,6 +7921,30 @@
     "updatedAt": "2026-11-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-listing-booking-widget"
+  },
+  {
+    "id": "react-live-task-list",
+    "family": "question",
+    "title": "Live Task List over a Mock API",
+    "route": "/react/coding/react-live-task-list",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a small React app against a mock API: loading, empty and error states with a retry, optimistic adds that settle or roll back, and a live change feed merged into the list without losing or repeating a change.",
+    "tags": [
+      "react",
+      "async",
+      "api-calls",
+      "loading-states",
+      "error-handling",
+      "real-time",
+      "subscriptions",
+      "effects"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 55,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-live-task-list"
   },
   {
     "id": "react-memory-card-game",

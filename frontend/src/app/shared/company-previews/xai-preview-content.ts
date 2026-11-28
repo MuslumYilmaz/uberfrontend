@@ -65,7 +65,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked October 2026',
     title: 'What closed postings and a few accounts can show, and what to ask your interviewers',
     paragraphs: [
-      '{sources} public pages stand behind this guide, all listed under Sources. The frontend rounds come from closed official postings for London and Bay Area roles between March 2025 and February 2026, and from one Frontend Engineer account on Taro (August 2025) with a 15-minute phone interview and an hour of pair coding on a chat interface in React. Two short posts by frontend candidates on FrontendLead, from October and December 2025, add a stopwatch build, an output question on object keys and a project question. The other questions come from a "Software Engineer Specialist" account with JavaScript and React interviews after a CodeSignal assessment; the behavioural questions also draw on general software-engineer accounts on Aced and Taro from 2025, none of them a frontend loop.',
+      '{sources} public pages stand behind this guide, all listed under Sources. The frontend rounds come from closed official postings for London and Bay Area roles between March 2025 and February 2026, and from one Frontend Engineer account on Taro (August 2025) with a 15-minute phone interview and an hour of pair coding on a chat interface in React. Two short posts by frontend candidates on FrontendLead, from October and December 2025, add a stopwatch build, the flag of Iceland in CSS, an output question on object keys and a project question. The other questions come from a "Software Engineer Specialist" account with JavaScript and React interviews after a CodeSignal assessment; the behavioural questions also draw on general software-engineer accounts on Aced and Taro from 2025, none of them a frontend loop.',
       'Every posting with a loop is closed, so the table is a record of 2025 and early 2026, not of the merged company: on 21 October 2026 the job board at the xai slug listed one frontend-titled opening and no engineering posting with an interview section. The careers page says engineers rather than recruiters evaluate applications; ask whoever contacts you which of these rounds your team still runs, whether the CSS round expects Tailwind and whether AI tools are allowed.',
     ],
   },
@@ -155,7 +155,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real xAI questions?',
         answer:
-          'They are questions candidates reported on Taro, Aced and FrontendLead, given here in our words, not leaked or confirmed xAI questions. The React and JavaScript ones come from a London frontend loop, a senior frontend round posted on FrontendLead and a Specialist loop, the behavioural ones mostly from general software-engineer loops; the closed postings describe rounds, not questions. The answer guide and the practice tasks are FrontendAtlas\'s own.',
+          'They are questions candidates reported on Taro, Aced and FrontendLead, given here in our words, not leaked or confirmed xAI questions. The React, JavaScript and CSS ones come from a London frontend loop, a senior frontend round posted on FrontendLead and a Specialist loop, the behavioural ones mostly from general software-engineer loops; the closed postings describe rounds, not questions. The answer guide and the practice tasks are FrontendAtlas\'s own.',
       },
       {
         question: 'Is xAI still called xAI?',

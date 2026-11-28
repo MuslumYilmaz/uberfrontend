@@ -10544,7 +10544,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             format: '"Given a screenshot of a UI, implement it"; 45 minutes with Tailwind in London. Postings only.',
             appliesTo: 'Frontend roles on the grok.com & API, Enterprise and London postings',
             sources: [XAI_O_LONDON_FE, XAI_O_GROK_API, XAI_O_ENTERPRISE, XAI_O_DESIGNER_HYBRID],
-            practice: { label: 'Grid card gallery', path: '/css/coding/css-grid-card-gallery' },
+            practice: { label: 'Flag of Iceland from a measured reference', path: '/css/coding/css-iceland-flag' },
           },
           {
             stage: 'Coding assessment in a language of your choice',
@@ -10630,6 +10630,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Build a stopwatch timer with start, pause and reset. It opened the second round of a 2025 senior frontend loop, which also asked for a flag built in CSS and an output question; the account names no framework.',
         sources: [XAI_FL_SENIOR_ROUND2_2025],
         practice: { label: 'React countdown timer with start, pause and reset', path: '/react/coding/react-countdown-timer' },
+      },
+      {
+        id: 'flag-of-iceland-in-css',
+        kind: 'UI build',
+        topic: 'Flag of Iceland in CSS',
+        question:
+          'Build the flag of Iceland in CSS: a red cross with white borders on a blue field, in the right proportions. It came in the same second round as the stopwatch.',
+        sources: [XAI_FL_SENIOR_ROUND2_2025],
+        practice: { label: 'Flag of Iceland from a measured reference', path: '/css/coding/css-iceland-flag' },
       },
       {
         id: 'objects-as-object-keys',
@@ -13101,6 +13110,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Refactor messy code so that it handles new requirements while the existing tests keep passing. Follow-ups: which abstractions or class structure would help it scale, and can it keep its current behaviour while meeting the new cases?',
         sources: [OPENAI_OA10_FULLSTACK_2025],
         practice: { label: 'Review a junior\'s code, then rewrite it under tests', path: '/javascript/debug/js-debug-spoken-prefix-review' },
+      },
+      {
+        id: 'small-app-live-build',
+        round: 'Final interviews',
+        kind: 'React build',
+        topic: 'Live build of a small app',
+        question:
+          'Build a small working app live, or add a feature to a small repo: a React frontend over an API, with state, a bit of real-time updating, and loading, error and empty states handled.',
+        sources: [OPENAI_PH_FULLSTACK_2026],
+        practice: { label: 'Live task list over a mock API', path: '/react/coding/react-live-task-list' },
       },
       {
         id: 'state-while-tokens-stream',

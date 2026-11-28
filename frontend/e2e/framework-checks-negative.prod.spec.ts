@@ -28,6 +28,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-event-log-design-spec', 'premium'],
   ['react', 'react-grid-rectangle-selection', 'premium'],
   ['react', 'react-json-tree-viewer', 'premium'],
+  ['react', 'react-live-task-list', 'premium'],
   ['react', 'react-memory-card-game', 'premium'],
   ['react', 'react-toast-notifications', 'premium'],
   ['react', 'react-nested-todo-outliner', 'premium'],
@@ -965,6 +966,20 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-memory-card-game', premium: true, fixture: 'react-memory-restart-keeps-open.tsx', fails: ['memory-restart-new-game'] },
   { framework: 'react', id: 'react-memory-card-game', premium: true, fixture: 'react-memory-restart-keeps-moves.tsx', fails: ['memory-win-message', 'memory-restart-new-game'] },
   { framework: 'react', id: 'react-memory-card-game', premium: true, fixture: 'react-memory-no-unmount-cleanup.tsx', fails: ['memory-no-timer-after-unmount'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-no-loading-state.tsx', fails: ['tasks-load-and-show', 'tasks-empty-error-retry', 'tasks-live-changes', 'tasks-unsubscribe'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-no-empty-message.tsx', fails: ['tasks-empty-error-retry'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-silent-retry.tsx', fails: ['tasks-empty-error-retry'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-waits-for-server.tsx', fails: ['tasks-optimistic-add', 'tasks-add-rollback'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-keeps-input.tsx', fails: ['tasks-optimistic-add'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-blank-added.tsx', fails: ['tasks-optimistic-add'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-no-rollback.tsx', fails: ['tasks-add-rollback'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-error-sticks.tsx', fails: ['tasks-add-rollback'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-duplicates.tsx', fails: ['tasks-optimistic-add', 'tasks-live-changes'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-removal-ignored.tsx', fails: ['tasks-live-changes', 'tasks-unsubscribe'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-snapshot-wins.tsx', fails: ['tasks-live-changes'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-merge-resurrects.tsx', fails: ['tasks-live-changes', 'tasks-unsubscribe'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-subscribes-late.tsx', fails: ['tasks-live-changes'] },
+  { framework: 'react', id: 'react-live-task-list', premium: true, fixture: 'react-tasks-never-unsubscribes.tsx', fails: ['tasks-unsubscribe'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

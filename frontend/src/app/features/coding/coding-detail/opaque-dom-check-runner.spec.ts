@@ -2044,6 +2044,16 @@ export default function App() {
         { id: 'corner', name: 'Corner', steps: [{ type: 'expectCorner', selector: '.loose', than: { selector: '.product' }, gap: 24 }] },
         { id: 'phone', name: 'Phone', viewport: { width: 375 }, steps: [{ type: 'expectLayout', selector: '.bar > span', rows: 1, expected: false }] },
         { id: 'desktop', name: 'Desktop', viewport: { width: 1024 }, steps: [{ type: 'expectLayout', selector: '.bar > span', rows: 1, expected: false }] },
+        {
+          id: 'box',
+          name: 'Box',
+          steps: [
+            { type: 'expectBox', selector: '.badge', than: { selector: '.product' }, left: 272, top: 8, width: 40, height: 20 },
+            { type: 'expectBox', selector: '.loose', than: { selector: '.product' }, left: 10, top: 90 },
+          ],
+        },
+        { id: 'box-off', name: 'Box off', steps: [{ type: 'expectBox', selector: '.loose', than: { selector: '.product' }, left: 10, top: 80 }] },
+        { id: 'box-size', name: 'Box size', steps: [{ type: 'expectBox', selector: '.badge', than: { selector: '.product' }, width: 44 }] },
       ] as any, staticRun);
 
       expect(results).toEqual([
@@ -2057,6 +2067,9 @@ export default function App() {
         },
         { name: 'Phone', passed: true },
         { name: 'Desktop', passed: false, error: '.bar > span sit in 1 row; expected another number', failureKind: 'assertion' },
+        { name: 'Box', passed: true },
+        { name: 'Box off', passed: false, error: '.loose starts 90px from the top edge of .product; expected 80px', failureKind: 'assertion' },
+        { name: 'Box size', passed: false, error: '.badge is 40px wide; expected 44px', failureKind: 'assertion' },
       ]);
     });
   });

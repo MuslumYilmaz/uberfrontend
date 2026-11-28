@@ -1121,7 +1121,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/xai/preview',
     title: 'xAI (now SpaceXSI) Frontend Interview Questions and Process Guide',
     description:
-      'Prepare for an xAI (SpaceXSI) frontend interview with 5 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
+      'Prepare for an xAI (SpaceXSI) frontend interview with 6 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
     h1: 'xAI (now SpaceXSI) Frontend Interview Questions',
     kicker: 'Public xAI prep guide',
     headings: [
@@ -3655,9 +3655,9 @@ test.describe('seo-ssr', () => {
     const robots = normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '');
     const schemaTypes = extractRawJsonLdTypes(html);
 
-    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 12 Reported Questions + Prep Guide');
+    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 13 Reported Questions + Prep Guide');
     expect(extractRawMeta(html, 'description')).toBe(
-      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 12 reported questions.',
+      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 13 reported questions.',
     );
     expect(extractRawH1(html)).toBe('OpenAI Frontend Interview Questions');
     expect(extractRawCanonical(html)).toBe(expectedCanonical('/companies/openai/preview'));

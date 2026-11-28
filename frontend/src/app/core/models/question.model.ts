@@ -250,9 +250,13 @@ export type FrameworkTestStep = {
   /**
    * scroll: the scroll position to set on the target, in CSS pixels from the top and from the left.
    * expectPlaced: `left` is where the target's left edge must be, in CSS pixels from the frame's left edge.
+   * expectBox: where the target's left and top edges must be, in CSS pixels from the top-left corner of `than`.
    */
   top?: number;
   left?: number;
+  /** expectBox: the target's width and height in CSS pixels, each within a pixel. */
+  width?: number;
+  height?: number;
   /**
    * expectPlaced: the side of `than` the target must sit on, and the space between them in CSS pixels. expectCorner:
    * the most the target may sit from the corner, in or out.

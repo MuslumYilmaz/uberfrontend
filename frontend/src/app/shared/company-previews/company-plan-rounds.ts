@@ -1923,6 +1923,8 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   xai: {
+    // The London posting behind the flag is cited on the React and the HTML/CSS stages; the flag is the CSS round's task.
+    reportRounds: { 'css-iceland-flag': ['html-css-interview'] },
     variants: [
       {
         id: 'main',

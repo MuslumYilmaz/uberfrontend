@@ -316,6 +316,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "coding",
+    "title": "Flag of Iceland from a Measured Reference",
+    "route": "/css/coding/css-iceland-flag"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
     "title": "Flexbox: Responsive Navbar",
     "route": "/css/coding/css-flexbox-navbar"
   },

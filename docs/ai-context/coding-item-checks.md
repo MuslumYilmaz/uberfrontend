@@ -108,6 +108,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - `expectNoText` throws when the element is missing. To check that a stale value is gone, put the value in a data attribute and assert `expectCount '<sel>[data-x="old"]' 0`.
   - The accessible name ignores `img alt` inside a button. Check the `alt` attribute instead.
   - `expectNoPreviewTimers` counts only timers created after the check starts. Switch to a new scenario first, then `unmountPreview`.
+  - `expectBox` measures the target from the top-left corner of `than`: `left` and `top` offsets, `width` and `height`, each within 1 px. Only the given ones count. Set a `viewport` so percentage sizes resolve.
 - **Given-code traps.**
   - A given hook built on `useSyncExternalStore` breaks correct solutions that set state during render. Give stores as `useState` plus a subscription in an effect.
   - Effects run children first. An App effect that clears what a child's effect set uses a stale closure; name the symptom on the page if a check covers it.
@@ -118,9 +119,8 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
 
 ## Pipeline (generated files and side effects)
 - **JSON edits.**
-  - `react/coding.json` is byte-exact `JSON.stringify(list, null, 2) + '\n'`.
-  - `javascript/coding.json` is not: append the entry as text before the closing `]`.
-  - Either way, `git diff` must show only the new entry.
+  - No catalog `coding.json` (`react`, `css`, `javascript`) is byte-exact `JSON.stringify` output: short arrays stay on one line. Append or replace the entry as text, then parse the file to prove it is still valid.
+  - `git diff` must show only the new entry.
 - **Sandbox CSS.** Run `node scripts/format-framework-css.mjs --write`. It formats sandbox CSS and mirrors `cdn/sb` into `frontend/src/assets/sb`.
   - `node scripts/framework-content-regressions.test.mjs` pins the corpus counts (they move with each new sandbox file) and the starter marker, `/\b(TODO|FIXME|BUG)\b|Implement in the solution|Not implemented|throw new Error\(/i`. A `TASK 1:` comment fails it; write `// TODO Task 1:`.
   - Some React decision graphs must mirror the solution's `App.tsx` exactly.

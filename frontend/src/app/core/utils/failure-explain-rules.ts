@@ -1518,6 +1518,97 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'react-live-task-list-feed',
+    questionId: 'react-live-task-list',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['while the list was loading', 'stops listening']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-task-list-feed',
+      title: 'Merge the change feed into the list, and stop listening on unmount',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The live check switches to a busy server whose team adds and removes tasks before the list arrives and later replays a change; the last check counts the server timers left after the board unmounts.',
+      ),
+      actions: [
+        'Subscribe for the board\'s whole life and keep the events that come before the list; apply them in order on top of the list when it arrives.',
+        'Add an event\'s task only when its id is not on the list yet, and remove tasks by id.',
+        'Return the unsubscribe function from the effect, so a scenario switch or an unmount stops the listener.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-live-task-list-add',
+    questionId: 'react-live-task-list',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['at once as pending', 'failed task back']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-task-list-add',
+      title: 'Add at once, then settle or roll back by a temporary id',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The add checks look for the pending row right after the click, then for the stored id and a single row after the server announces it, or for the row gone with a message.',
+      ),
+      actions: [
+        'Ignore a blank title; otherwise add a row with a temporary id, the author You and `data-pending="true"`, and clear the input.',
+        'When `api.add` resolves, replace the row that has the temporary id with the stored task; when it rejects, remove the row and show Could not add with the title.',
+        'Clear the message on the next add.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-live-task-list-default',
+    questionId: 'react-live-task-list',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-task-list-default',
+      title: 'Show the request state and the rows the server gives',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads `.loading`, `.empty`, `.error` with `.retry`, and each `li.task` with its `data-id`, `.task-title` and `.task-author`.'),
+      actions: [
+        'Keep a load state of loading, failed or ready, and render `.loading`, `.error` with a `.retry` button, or `.empty` from it.',
+        'Render each task as `li.task` with `data-id`, `.task-title` and `.task-author`, in the order the server gives them.',
+        'Retry goes back to loading and calls `api.list` again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'css-iceland-flag-measure',
+    questionId: 'css-iceland-flag',
+    priority: 100,
+    matches: (snapshot) =>
+      anyFailingTestNameIncludes(snapshot, ['white cross', 'red cross']) || anyFailingErrorIncludes(snapshot, ['from the left edge', 'from the top edge']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-iceland-flag-measure',
+      title: 'Measure every band from the flag',
+      why: buildProgressAwareWhy(snapshot, 'The cross checks measure each band from the top-left corner of `.flag`, within a pixel.'),
+      actions: [
+        'Make `.flag` the containing block with `position: relative`, so absolutely positioned bands are measured from it.',
+        'The white bands are 40px thick and start 70px from the left and top edges; the red bands are 20px thick and start 80px in. Each runs the full width or height.',
+        'Keep the red spans after the white ones and add no z-index, so red paints on top.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'css-iceland-flag-default',
+    questionId: 'css-iceland-flag',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'css-iceland-flag-default',
+      title: 'Size the flag and use the exact colors',
+      why: buildProgressAwareWhy(snapshot, 'The field check reads the size of `.flag`, and every check reads exact background colors.'),
+      actions: [
+        'Give `.flag` a width of 250px, a height of 180px and the background #02529c.',
+        'Use #ffffff for the white bands and #dc1e35 for the red ones.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
     ruleId: 'react-webhook-deliveries-four-tasks-default',
     questionId: 'react-webhook-deliveries-four-tasks',
     priority: 40,

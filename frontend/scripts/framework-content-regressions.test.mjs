@@ -173,7 +173,7 @@ function assertFrameworkCssFormatting() {
       canonicalRoot: path.join(repoRoot, 'cdn', 'sb'),
       mirrorRoot: path.join(repoRoot, 'frontend', 'src', 'assets', 'sb'),
     }),
-    { assets: 291, cssSources: 363, changedAssets: 0, changedCssSources: 0 },
+    { assets: 293, cssSources: 365, changedAssets: 0, changedCssSources: 0 },
     'The full framework CSS corpus must stay canonical and exactly mirrored'
   );
 }
@@ -6731,7 +6731,7 @@ const WEB_STEP_TYPES = new Set(['expectExists', 'expectText', 'expectNoText', 'e
   'waitForCount', 'expectAttribute', 'expectClass', 'expectChecked', 'expectStandsOut', 'expectColor', 'expectReferenced',
   'expectIndented', 'expectPlaced', 'expectName', 'expectLiveRegion', 'scroll', 'expectStyle', 'expectDeclared',
   'expectLayout', 'expectVisible', 'expectValidity', 'expectNoOverflow', 'addClass', 'removeClass', 'expectLabelled',
-  'expectDescription', 'expectCorner']);
+  'expectDescription', 'expectCorner', 'expectBox']);
 for (const tech of ['html', 'css']) {
   for (const question of json(`cdn/questions/${tech}/coding.json`)) {
     const label = `${tech}/${question.id}`;

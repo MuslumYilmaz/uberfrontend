@@ -1155,6 +1155,8 @@ Page today: 8 reported questions (7 locked, 1 open) and 2 behavioural. New, read
 
 **Status, 2026-11-28 (night):** the toast system (OA-N10, row 6 above) went on the page with the new practice item `react-toast-notifications`. The list now holds 12 reported questions.
 
+**Status, 2026-11-28 (night, later):** the live build of a small app (OA-N1, row 9 above) went on the page with the new practice item `react-live-task-list`. The list now holds 13 reported questions.
+
 ## Waymo addendum, 2026-11-28: second search round
 
 Asked for by the user on 2026-11-28. One research agent swept Blind, Taro, Aced (all 21 linked question pages), PracHub, LeetCode (URLs only), Medium, dev.to, Hashnode, GeeksforGeeks, HN, FrontendLead and the Greenhouse board. Taro answered HTTP 429 to every probe; Blind answered 402 and 403 to the agent, and the one thread of interest rendered empty in Claude in Chrome; PracHub's list page answered a Cloudflare challenge. Nothing in the guide, the process table or the catalog was changed.

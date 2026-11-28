@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T15:22:52.931Z",
+  "generatedAt": "2026-11-28T16:01:51.912Z",
   "entries": [
     {
       "tech": "angular",
@@ -468,6 +468,12 @@
       "tech": "css",
       "kind": "coding",
       "id": "css-grid-card-gallery",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
+      "id": "css-iceland-flag",
       "file": "css/coding.json"
     },
     {
@@ -2154,6 +2160,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-listing-booking-widget",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-live-task-list",
       "file": "react/coding.json"
     },
     {

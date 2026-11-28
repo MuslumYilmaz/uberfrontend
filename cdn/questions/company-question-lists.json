@@ -9960,7 +9960,7 @@
       ]
     },
     "openai": {
-      "total": 12,
+      "total": 13,
       "rounds": [
         {
           "stage": "Recruiter or hiring-manager call",
@@ -9972,7 +9972,7 @@
         },
         {
           "stage": "Final interviews",
-          "count": 2
+          "count": 3
         }
       ],
       "roundNotStated": 1,
@@ -10115,6 +10115,22 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/debug/js-debug-spoken-prefix-review",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "small-app-live-build",
+          "round": "Final interviews",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-live-task-list",
             "access": "premium"
           },
           "answerGuide": null
@@ -15867,14 +15883,14 @@
       ]
     },
     "xai": {
-      "total": 5,
+      "total": 6,
       "rounds": [
         {
           "stage": "React coding interview",
           "count": 3
         }
       ],
-      "roundNotStated": 2,
+      "roundNotStated": 3,
       "newestAccount": "2025-12",
       "questions": [
         {
@@ -15938,6 +15954,22 @@
           "practice": {
             "route": "/react/coding/react-countdown-timer",
             "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "flag-of-iceland-in-css",
+          "round": null,
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-12",
+          "newUntil": "2026-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-iceland-flag",
+            "access": "free"
           },
           "answerGuide": null
         },

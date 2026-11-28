@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 48,
+      "react": 49,
       "angular": 23,
       "vue": 22,
       "javascript": 57,
@@ -750,6 +750,19 @@
       "tech": "css",
       "access": "free",
       "minutes": 30,
+      "focus": [
+        "css",
+        "ui"
+      ]
+    },
+    "css-iceland-flag": {
+      "id": "css-iceland-flag",
+      "title": "Flag of Iceland from a Measured Reference",
+      "route": "/css/coding/css-iceland-flag",
+      "kind": "coding",
+      "tech": "css",
+      "access": "free",
+      "minutes": 25,
       "focus": [
         "css",
         "ui"
@@ -2963,6 +2976,18 @@
       "access": "premium",
       "minutes": 30,
       "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-live-task-list": {
+      "id": "react-live-task-list",
+      "title": "Live Task List over a Mock API",
+      "route": "/react/coding/react-live-task-list",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 55,
       "focus": [
         "ui"
       ]
@@ -5794,7 +5819,7 @@
               "id": "react-memory-card-game",
               "report": {
                 "publisher": "FrontendLead",
-                "date": "2025-03-18"
+                "date": "2025-03"
               }
             },
             {
@@ -13368,7 +13393,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 20,
       "promptCount": 0,
-      "questionCount": 12,
+      "questionCount": 13,
       "variants": [
         {
           "id": "main",
@@ -13517,6 +13542,9 @@
                 "technical-screen"
               ],
               "lead": true
+            },
+            {
+              "id": "react-live-task-list"
             },
             {
               "id": "react-toast-notifications"
@@ -17311,7 +17339,7 @@
       "checkedAt": "2026-10-21",
       "sourceCount": 17,
       "promptCount": 1,
-      "questionCount": 5,
+      "questionCount": 6,
       "variants": [
         {
           "id": "main",
@@ -17523,14 +17551,13 @@
           ],
           "tasks": [
             {
-              "id": "css-grid-card-gallery",
+              "id": "css-iceland-flag",
               "report": {
                 "publisher": "Built In London",
                 "date": "2026-02",
                 "posting": true
               },
               "rounds": [
-                "react-coding-interview",
                 "html-css-interview"
               ],
               "lead": true
@@ -17568,6 +17595,18 @@
             },
             {
               "id": "css-flexbox-navbar",
+              "report": {
+                "publisher": "Built In London",
+                "date": "2026-02",
+                "posting": true
+              },
+              "rounds": [
+                "react-coding-interview",
+                "html-css-interview"
+              ]
+            },
+            {
+              "id": "css-grid-card-gallery",
               "report": {
                 "publisher": "Built In London",
                 "date": "2026-02",

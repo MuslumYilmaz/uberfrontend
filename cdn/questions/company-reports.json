@@ -489,7 +489,7 @@
             "label": "FrontendLead: Anduril frontend interview, March 2025",
             "url": "https://frontendlead.com/discuss/t/anduril-frontend-codepen/1622",
             "publisher": "FrontendLead",
-            "date": "2025-03-18"
+            "date": "2025-03"
           }
         ]
       },
@@ -2234,6 +2234,22 @@
         ]
       },
       {
+        "id": "react-live-task-list",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Live Task List over a Mock API",
+        "access": "premium",
+        "route": "/react/coding/react-live-task-list",
+        "sources": [
+          {
+            "label": "PracHub: OpenAI full-stack software engineer interview, August 2026",
+            "url": "https://prachub.com/interview-experiences/openai-full-stack-engineer-interview-experience-ship-a-working-app-not-just-leetcode",
+            "publisher": "PracHub",
+            "date": "2026-08"
+          }
+        ]
+      },
+      {
         "id": "react-toast-notifications",
         "kind": "coding",
         "tech": "react",
@@ -2245,7 +2261,7 @@
             "label": "FrontendLead: OpenAI tech screen, February 2026",
             "url": "https://frontendlead.com/discuss/t/openai-tech-screen/3179",
             "publisher": "FrontendLead",
-            "date": "2026-02-09"
+            "date": "2026-02"
           }
         ]
       },
@@ -3253,6 +3269,28 @@
             "url": "https://www.jointaro.com/interviews/companies/xai/experiences/frontend-engineer-london-england-august-13-2025-no-offer-positive-45b410e6/",
             "publisher": "Taro",
             "date": "2025-08"
+          }
+        ]
+      },
+      {
+        "id": "css-iceland-flag",
+        "kind": "coding",
+        "tech": "css",
+        "title": "Flag of Iceland from a Measured Reference",
+        "access": "free",
+        "route": "/css/coding/css-iceland-flag",
+        "sources": [
+          {
+            "label": "FrontendLead: xAI senior front end engineer interview, round 2, December 2025",
+            "url": "https://frontendlead.com/discuss/t/xai-senior-front-end-engineer-interview-round-2/2969",
+            "publisher": "FrontendLead",
+            "date": "2025-12"
+          },
+          {
+            "label": "Built In London: xAI Frontend Engineer posting, February 2026",
+            "url": "https://www.builtinlondon.uk/job/frontend-engineer/7805551",
+            "publisher": "Built In London",
+            "date": "2026-02"
           }
         ]
       },

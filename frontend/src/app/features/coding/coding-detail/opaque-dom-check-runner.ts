@@ -1653,6 +1653,34 @@ function opaqueChildBootstrap(config: ChildConfig): void {
         }
       });
     }
+    if (type === 'expectBox') {
+      // The target's box measured from the top-left corner of another element, within a pixel: `left` and `top`
+      // offsets, `width` and `height`, as each band of a flag drawn from a measured reference. Only the given ones count.
+      const reference = { selector: step.than?.selector, by: step.than?.by } as FrameworkTestStep;
+      const other = queryElement(reference);
+      if (!other) throw new Error(`${describeTarget(reference)} was not found`);
+      return laidOutRects([element, other]).then(([own, theirs]) => {
+        const within = describeTarget(reference);
+        const offsets: Array<[string, number | undefined, number]> = [
+          ['left', step.left, own.left - theirs.left],
+          ['top', step.top, own.top - theirs.top],
+        ];
+        for (const [edge, expected, actual] of offsets) {
+          if (expected !== undefined && Math.abs(actual - Number(expected)) > 1) {
+            throw new Error(`${target} starts ${Math.round(actual)}px from the ${edge} edge of ${within}; expected ${Number(expected)}px`);
+          }
+        }
+        const sizes: Array<[string, number | undefined, number]> = [
+          ['wide', step.width, own.width],
+          ['tall', step.height, own.height],
+        ];
+        for (const [dimension, expected, actual] of sizes) {
+          if (expected !== undefined && Math.abs(actual - Number(expected)) > 1) {
+            throw new Error(`${target} is ${Math.round(actual)}px ${dimension}; expected ${Number(expected)}px`);
+          }
+        }
+      });
+    }
     if (type === 'addClass' || type === 'removeClass') {
       // Sets or clears a class the task's styles key off, as a theme class on the root element.
       const className = String(step.className || '').trim();

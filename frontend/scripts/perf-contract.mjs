@@ -75,6 +75,14 @@ const noWrite = process.argv.includes('--no-write');
 // room for about three more locked rows. Brotli puts the page near 36 KB, so
 // this cap guards DOM size rather than transfer size.
 //
+// 2026-11-28, missing frontend items step 2: the Iceland flag (open) and the live
+// task list (locked) took /coding from 738,950 to 744,818 bytes on a clean build
+// of dev, past the 740,000 above. The threshold moves to 750,000, room for one
+// more row. Steps 4 to 8 of the same plan add about 21 coding tasks, about
+// 67 KB at today's row sizes, so before them either raise it for the whole wave
+// or trim the row markup (class attributes, _ngcontent, inline SVG and empty
+// anchors are about 2.1 KB of a 3.1 KB row).
+//
 // "Eager JS" is the static import closure of the module scripts in index.html,
 // i.e. everything the browser must load before the app boots. The modulepreload
 // hints are not used as a budget: Angular only emits hints for the first ten
@@ -84,7 +92,7 @@ const noWrite = process.argv.includes('--no-write');
 const THRESHOLDS = {
   initialBytes: 1_475_000,
   eagerJsBytes: 1_260_000,
-  codingHtmlBytes: 740_000,
+  codingHtmlBytes: 750_000,
   totalHtmlBytes: 75_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
