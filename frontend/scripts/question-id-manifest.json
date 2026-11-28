@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-26T07:46:16.806Z",
+  "generatedAt": "2026-11-28T15:22:52.931Z",
   "entries": [
     {
       "tech": "angular",
@@ -2165,6 +2165,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-memory-card-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-modal-tooltip-portal",
       "file": "react/coding.json"
     },
@@ -2256,6 +2262,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-tictactoe",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-toast-notifications",
       "file": "react/coding.json"
     },
     {

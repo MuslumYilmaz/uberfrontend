@@ -478,6 +478,22 @@
         ]
       },
       {
+        "id": "react-memory-card-game",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Memory Card Game: Pairs, Moves and Restart",
+        "access": "premium",
+        "route": "/react/coding/react-memory-card-game",
+        "sources": [
+          {
+            "label": "FrontendLead: Anduril frontend interview, March 2025",
+            "url": "https://frontendlead.com/discuss/t/anduril-frontend-codepen/1622",
+            "publisher": "FrontendLead",
+            "date": "2025-03-18"
+          }
+        ]
+      },
+      {
         "id": "react-countdown-timer",
         "kind": "coding",
         "tech": "react",
@@ -2218,6 +2234,22 @@
         ]
       },
       {
+        "id": "react-toast-notifications",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Toast Notifications with a Queue and Timeouts",
+        "access": "premium",
+        "route": "/react/coding/react-toast-notifications",
+        "sources": [
+          {
+            "label": "FrontendLead: OpenAI tech screen, February 2026",
+            "url": "https://frontendlead.com/discuss/t/openai-tech-screen/3179",
+            "publisher": "FrontendLead",
+            "date": "2026-02-09"
+          }
+        ]
+      },
+      {
         "id": "ai-chat-textarea-design",
         "kind": "system-design",
         "title": "Design an AI Chat Composer and Streaming Turn",
@@ -2863,6 +2895,22 @@
             "url": "https://leetcode.com/discuss/post/2409192/",
             "publisher": "LeetCode Discuss",
             "date": "2022-08"
+          }
+        ]
+      },
+      {
+        "id": "react-memory-card-game",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Memory Card Game: Pairs, Moves and Restart",
+        "access": "premium",
+        "route": "/react/coding/react-memory-card-game",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 frontend interview, India, June 2025",
+            "url": "https://leetcode.com/discuss/post/6820731/",
+            "publisher": "LeetCode",
+            "date": "2025-06"
           }
         ]
       }

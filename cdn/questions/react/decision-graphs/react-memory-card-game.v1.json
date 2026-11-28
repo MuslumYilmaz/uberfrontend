@@ -1,0 +1,85 @@
+{
+  "questionId": "react-memory-card-game",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n/** The deck in the order it is dealt. Every game deals it the same way, so shuffling is left out. */\nexport const DECK = ['Fox', 'Owl', 'Cat', 'Fox', 'Bee', 'Owl', 'Elk', 'Cat', 'Yak', 'Bee', 'Elk', 'Yak'];\n\n/** How long two cards that do not match stay face up before they turn back, in milliseconds. */\nexport const FLIP_BACK_MS = 600;\n\nexport type CardState = 'hidden' | 'flipped' | 'matched';\n\nexport default function App() {\n  const [states, setStates] = useState<CardState[]>(() => DECK.map(() => 'hidden'));\n  // The positions face up but not matched yet: at most two.\n  const [open, setOpen] = useState<number[]>([]);\n  const [moves, setMoves] = useState(0);\n  const flipBack = useRef<number | null>(null);\n\n  const cancelFlipBack = () => {\n    if (flipBack.current !== null) window.clearTimeout(flipBack.current);\n    flipBack.current = null;\n  };\n\n  useEffect(\n    () => () => {\n      if (flipBack.current !== null) window.clearTimeout(flipBack.current);\n    },\n    [],\n  );\n\n  const flip = (index: number) => {\n    if (states[index] !== 'hidden' || open.length === 2) return;\n    const next = states.slice();\n    next[index] = 'flipped';\n    if (open.length === 0) {\n      setStates(next);\n      setOpen([index]);\n      return;\n    }\n    const first = open[0];\n    setMoves((count) => count + 1);\n    if (DECK[first] === DECK[index]) {\n      next[first] = 'matched';\n      next[index] = 'matched';\n      setStates(next);\n      setOpen([]);\n      return;\n    }\n    setStates(next);\n    setOpen([first, index]);\n    flipBack.current = window.setTimeout(() => {\n      flipBack.current = null;\n      setStates((current) => current.map((state, position) => (position === first || position === index ? 'hidden' : state)));\n      setOpen([]);\n    }, FLIP_BACK_MS);\n  };\n\n  const restart = () => {\n    cancelFlipBack();\n    setStates(DECK.map(() => 'hidden'));\n    setOpen([]);\n    setMoves(0);\n  };\n\n  const won = states.every((state) => state === 'matched');\n\n  return (\n    <main className=\"memory\">\n      <h1 className=\"memory-title\">Memory</h1>\n      <p className=\"moves\">Moves: {moves}</p>\n      {won && (\n        <p className=\"status\" role=\"status\">\n          You won in {moves} moves!\n        </p>\n      )}\n      <div className=\"board\">\n        {DECK.map((symbol, index) => (\n          <button\n            key={index}\n            type=\"button\"\n            className=\"card\"\n            data-state={states[index]}\n            aria-label={states[index] === 'hidden' ? 'Hidden card' : symbol}\n            onClick={() => flip(index)}\n          >\n            <span className=\"card-face\">{states[index] === 'hidden' ? '' : symbol}</span>\n          </button>\n        ))}\n      </div>\n      <button type=\"button\" className=\"restart\" onClick={restart}>\n        Restart\n      </button>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-card-states",
+          "title": "One state per card",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const [states, setStates] = useState<CardState[]>(() => DECK.map(() => 'hidden'));"
+          },
+          "why": "Each position is hidden, flipped or matched, and nothing else about a card changes. Rendering is a map over the array and every rule is a change to it.",
+          "alternative": "Keep the matched symbols in a set and the two open positions, and derive each card's state from them.",
+          "tradeoff": "Also correct and one array fewer, but every render then computes each card's state from three pieces."
+        },
+        {
+          "id": "n2-one-guard",
+          "title": "One guard for face-up cards and the waiting board",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "if (states[index] !== 'hidden' || open.length === 2) return;"
+          },
+          "why": "A face-up card and a board with two cards waiting to turn back both mean the click does nothing, so one condition covers Task 3 without a separate locked flag.",
+          "alternative": "Keep a `locked` boolean that is set while the timer runs.",
+          "tradeoff": "A flag works too, but it must be reset in three places: the timer, restart and unmount."
+        },
+        {
+          "id": "n3-move-on-second",
+          "title": "A move counts on the second card",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "setMoves((count) => count + 1);"
+          },
+          "why": "A move is a pair of flips, so it counts when the second card turns face up, whether the pair matches or not.",
+          "alternative": "Count every flip and show half the number.",
+          "tradeoff": "Halving is harder to read and goes wrong as soon as a click is ignored."
+        },
+        {
+          "id": "n4-turn-back-timer",
+          "title": "The turn-back timer lives in a ref",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "flipBack.current = window.setTimeout(() => {"
+          },
+          "why": "The timer turns exactly the two open cards back and empties the open list. Keeping its id in a ref lets restart and unmount cancel it.",
+          "alternative": "Turn a mismatch back in an effect that watches the open cards and clears its timeout in the cleanup.",
+          "tradeoff": "The effect cancels itself on restart too, but the turn-back then lives apart from the click that caused it."
+        },
+        {
+          "id": "n5-restart",
+          "title": "Restart cancels before it resets",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "  const restart = () => {"
+          },
+          "why": "Without clearing the pending timer, the old game's turn-back fires into the new game and turns its cards face down.",
+          "alternative": "Number each game and ignore timers from an older one.",
+          "tradeoff": "A game number also works and suits timers that cannot be cancelled, but the old timer still runs."
+        },
+        {
+          "id": "n6-derived-win",
+          "title": "The win is derived",
+          "anchor": {
+            "lineStart": 65,
+            "lineEnd": 65,
+            "snippet": "const won = states.every((state) => state === 'matched');"
+          },
+          "why": "The win is a fact about the board, so it is computed on every render instead of stored and kept in step.",
+          "alternative": "Count matched pairs in state and compare the count with six.",
+          "tradeoff": "A counter repeats what the board already says and can drift, for example on restart."
+        }
+      ]
+    }
+  }
+}

@@ -7902,6 +7902,29 @@
     "assetRef": "questions/react/coding.json#react-listing-booking-widget"
   },
   {
+    "id": "react-memory-card-game",
+    "family": "question",
+    "title": "Memory Card Game: Pairs, Moves and Restart",
+    "route": "/react/coding/react-memory-card-game",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a memory card game in React: turn cards face up, keep pairs, turn mismatches back after a delay while the board ignores clicks, count moves, announce the win and restart cleanly.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "timers",
+      "conditional-rendering",
+      "arrays",
+      "accessibility"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-memory-card-game"
+  },
+  {
     "id": "react-multi-step-signup",
     "family": "question",
     "title": "Multi-step Signup Form",
@@ -8553,6 +8576,29 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-tictactoe"
+  },
+  {
+    "id": "react-toast-notifications",
+    "family": "question",
+    "title": "Toast Notifications with a Queue and Timeouts",
+    "route": "/react/coding/react-toast-notifications",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React toast system behind a context hook: stack toasts oldest first, close each after its own time or from its button, queue past three, pause a toast on hover and clean up every timer.",
+    "tags": [
+      "react",
+      "context",
+      "hooks",
+      "timers",
+      "notifications",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-toast-notifications"
   },
   {
     "id": "react-todo-list",

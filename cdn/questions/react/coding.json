@@ -31063,5 +31063,1293 @@
       "title": "React Command Palette: Debounce, Stale Requests and a Combobox",
       "description": "Practice a React command palette over three sources: ranked commands, relative dates and debounced document search where the latest query wins, with combobox keyboard navigation."
     }
+  },
+  {
+    "id": "react-toast-notifications",
+    "title": "Toast Notifications with a Queue and Timeouts",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "context",
+      "hooks",
+      "timers",
+      "notifications",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "openai"
+    ],
+    "sources": [
+      {
+        "label": "FrontendLead: OpenAI tech screen, February 2026",
+        "url": "https://frontendlead.com/discuss/t/openai-tech-screen/3179",
+        "publisher": "FrontendLead",
+        "date": "2026-02-09",
+        "note": "A full-stack software engineer (L5) wrote that the tech screen asked for a toast system from a video mock-up that surfaces, stacks and times out toasts. This item practises such a system in React; it is not the reported task.",
+        "company": "openai"
+      }
+    ],
+    "description": {
+      "summary": "Build the toast system the demo calls: show a toast with a message, a kind and a duration, stack toasts oldest first, close each one after its own time or from its close button, keep at most three on screen with the rest waiting, pause a toast while the pointer is over it, and leave no timer behind. The checks run in real time and count the toasts in the middle of each countdown. A 2026 OpenAI tech screen asked for a toast system built from a video mock-up that surfaces, stacks and times out toasts. Concepts: react, context, hooks, timers, notifications, accessibility.",
+      "specs": {
+        "requirements": [
+          "Work in `ToastProvider` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. The types, `MAX_VISIBLE` (3), `DEFAULT_DURATION` (2000 ms), `ToastContext`, `useToast`, `Demo` and `App` are given; the demo's buttons call `show` with the durations written in them.",
+          "Task 1: `show(message, options)` adds a toast. Render the toasts inside the given `.toast-region`, which also needs `aria-live=\"polite\"`, as `.toast` elements in the order `show` was called, oldest first. Each `.toast` has `data-kind` set to its kind (`info` when none is given), its message in a `.toast-message` element, and a `.toast-close` button with `aria-label=\"Dismiss notification\"`.",
+          "Task 2: a toast closes `duration` milliseconds after it appears, or `DEFAULT_DURATION` when `show` got none, and at once when its close button is clicked. Closing one toast does not change when the others close.",
+          "Task 3: at most `MAX_VISIBLE` toasts are on screen. Later ones wait in the order they were shown and appear as soon as a shown toast closes. A waiting toast's time starts when it appears, not when `show` was called.",
+          "Task 4: while the pointer is over a toast, that toast's time stops and the others keep counting. When the pointer leaves, it closes after the time it had left, not after its full duration again.",
+          "Task 5: no timer keeps running for a toast that has closed, and none at all once `ToastProvider` unmounts."
+        ],
+        "expectedBehavior": [
+          "Save, then Fail an upload, then Get a comment shows Changes saved, Upload failed and New comment, top to bottom, with the kinds success, error and info.",
+          "Changes saved goes after 1.2 s, New comment after 2 s and Upload failed after 2.4 s, each counted from when it appeared.",
+          "Send five shows Messages 1 to 3. Closing Message 1 brings in Message 4 at once; Message 5 appears when two more have closed and then stays for its own 1.5 s.",
+          "With the pointer on Upload failed, Changes saved still goes on time while Upload failed stays; after the pointer leaves, Upload failed stays only for the time it had left."
+        ],
+        "implementationNotes": [
+          "The checks run in real time: they click the buttons, hover a toast and leave it, and count the toasts at points in the middle of each countdown.",
+          "They also count the timers still pending after toasts are closed from their buttons and after the provider unmounts."
+        ],
+        "techFocus": [
+          "Context with a provider and a hook",
+          "One timer per item, closed by id",
+          "A queue behind a visible limit",
+          "Pausing and resuming a countdown",
+          "Effect cleanup on unmount"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "toast-show-and-stack",
+        "name": "Shows each toast in the polite live region, oldest first, with its kind, its message and a labelled close button",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Changes saved",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".toast",
+            "index": 0,
+            "attribute": "data-kind",
+            "expected": "success"
+          },
+          {
+            "type": "click",
+            "selector": ".show-failed"
+          },
+          {
+            "type": "click",
+            "selector": ".show-info"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast-region .toast",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 1,
+            "text": "Upload failed",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".toast",
+            "index": 1,
+            "attribute": "data-kind",
+            "expected": "error"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 2,
+            "text": "New comment",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".toast",
+            "index": 2,
+            "attribute": "data-kind",
+            "expected": "info"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".toast-region",
+            "attribute": "aria-live",
+            "expected": "polite"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".toast-close",
+            "index": 2,
+            "attribute": "aria-label",
+            "expected": "Dismiss notification"
+          }
+        ]
+      },
+      {
+        "id": "toast-closes-after-duration",
+        "name": "Closes each toast after its own duration, and after the default 2000 ms when show gets none",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "click",
+            "selector": ".show-failed"
+          },
+          {
+            "type": "click",
+            "selector": ".show-info"
+          },
+          {
+            "type": "wait",
+            "durationMs": 850
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 3
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 2,
+            "timeoutMs": 650
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Upload failed",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 1,
+            "text": "New comment",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 600
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 2
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 1,
+            "timeoutMs": 700
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Upload failed",
+            "match": "equals"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 0,
+            "timeoutMs": 900
+          }
+        ]
+      },
+      {
+        "id": "toast-close-button",
+        "name": "The close button removes its own toast at once, and the other toasts keep their own time",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".show-failed"
+          },
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "click",
+            "selector": ".show-info"
+          },
+          {
+            "type": "wait",
+            "durationMs": 600
+          },
+          {
+            "type": "click",
+            "selector": ".toast-close",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Changes saved",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 1,
+            "text": "New comment",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "New comment",
+            "match": "equals"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 0,
+            "timeoutMs": 900
+          }
+        ]
+      },
+      {
+        "id": "toast-limit-and-queue",
+        "name": "Shows at most three toasts, brings the next one in as soon as one closes, and starts its time only when it appears",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".show-five"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Message 1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 1,
+            "text": "Message 2",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 2,
+            "text": "Message 3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".toast-close",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Message 2",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 1,
+            "text": "Message 3",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 2,
+            "text": "Message 4",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 3
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Message 5",
+            "match": "equals"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 0,
+            "timeoutMs": 1500
+          }
+        ]
+      },
+      {
+        "id": "toast-hover-pauses",
+        "name": "Hovering a toast stops its time and no other toast's, and it closes after the time it had left once the pointer leaves",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".show-failed"
+          },
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "hover",
+            "selector": ".toast",
+            "index": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 1,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Upload failed",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "unhover",
+            "selector": ".toast",
+            "index": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 0,
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "toast-no-timers-left",
+        "name": "Leaves no timer running after its toasts close from their buttons or the provider unmounts",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "click",
+            "selector": ".show-failed"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 2
+          },
+          {
+            "type": "click",
+            "selector": ".toast-close",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".toast-close",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 0
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          },
+          {
+            "type": "click",
+            "selector": ".show-five"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 3
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-toast-notifications.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-toast-notifications"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-toast-notifications-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-toast-notifications.v1.json",
+    "premiumPreview": {
+      "summary": "Build a React toast system behind a context hook: stack toasts oldest first, close each after its own time or from its button, queue past three, pause a toast on hover and clean up every timer.",
+      "learningOutcomes": [
+        "Expose a small imperative API through context and a hook.",
+        "Give each item its own timer and close the right one by id.",
+        "Start a waiting item's countdown only when it becomes visible, and pause it with the time it has left.",
+        "Clear timers when items close and when the provider unmounts."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The provider keeps one list of toasts in state and shows its first three. Each shown toast's countdown lives in a ref keyed by its id, so pausing, resuming and closing touch that toast alone, and a toast gets its countdown when it first becomes visible, which is why a waiting toast's time starts when it appears.",
+      "approaches": [
+        {
+          "title": "One toast list in state, one countdown per id in a ref",
+          "prose": "1. `show` appends a toast with the next id, its kind (`info` by default) and its duration (`DEFAULT_DURATION` by default). It starts no timer.\n2. The region renders `toasts.slice(0, MAX_VISIBLE)`, the oldest three. A closed toast leaves the list, so the next waiting one moves into view on the same render.\n3. An effect after each render gives every visible toast that has no countdown yet its own: a timeout for its duration that closes it by id. Because this happens when a toast becomes visible, a waiting toast's time starts when it appears.\n4. `close(id)` clears that toast's timeout, deletes its countdown and filters it out by id. Filtering by id, not by position, leaves the other toasts and their timers as they were.\n5. On mouse enter the toast's timeout is cleared and the time it had left is stored; on mouse leave a new timeout runs for that remaining time.\n6. An effect with an empty dependency list clears every timeout when the provider unmounts.\n\n**Follow-ups an interviewer asks**\n- Sticky toasts and dismissing from code: let `show` return the id, accept a duration of 0 for a toast that stays, and add `dismiss(id)`.\n- Exit animations: keep a closing toast in the list with a leaving flag until its transition ends, then remove it.\n- Errors that must be heard at once: give error toasts `role=\"alert\"` or a second, assertive live region.\n- Keyboard users: pause on focus as well as on hover, and pause every toast while the page is hidden.\n- Noise: merge a message shown twice in a row, and cap how long the queue may grow.",
+          "codeJs": "import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';\nimport './App.css';\n\nexport type ToastKind = 'info' | 'success' | 'error';\n\nexport interface ToastOptions {\n  /** How the toast looks; `info` when left out. */\n  kind?: ToastKind;\n  /** How long the toast stays on screen once it appears, in milliseconds; DEFAULT_DURATION when left out. */\n  duration?: number;\n}\n\nexport interface ToastApi {\n  show(message: string, options?: ToastOptions): void;\n}\n\n/** At most this many toasts are on screen at once. */\nexport const MAX_VISIBLE = 3;\n\n/** How long a toast stays when `show` gets no duration, in milliseconds. */\nexport const DEFAULT_DURATION = 2000;\n\nconst ToastContext = createContext<ToastApi | null>(null);\n\n/** What the demo's buttons call. */\nexport function useToast(): ToastApi {\n  const api = useContext(ToastContext);\n  if (!api) throw new Error('useToast needs a ToastProvider above it');\n  return api;\n}\n\ninterface Toast {\n  id: number;\n  message: string;\n  kind: ToastKind;\n  duration: number;\n}\n\n/** A shown toast's countdown: the timeout while it runs, null while it is paused, and the time it has left. */\ninterface Clock {\n  timeout: number | null;\n  remaining: number;\n  startedAt: number;\n}\n\nexport function ToastProvider({ children }: { children: React.ReactNode }) {\n  const [toasts, setToasts] = useState<Toast[]>([]);\n  const nextId = useRef(1);\n  const clocks = useRef(new Map<number, Clock>());\n\n  const close = useCallback((id: number) => {\n    const clock = clocks.current.get(id);\n    if (clock && clock.timeout !== null) window.clearTimeout(clock.timeout);\n    clocks.current.delete(id);\n    setToasts((list) => list.filter((toast) => toast.id !== id));\n  }, []);\n\n  const run = useCallback(\n    (id: number, clock: Clock) => {\n      clock.startedAt = Date.now();\n      clock.timeout = window.setTimeout(() => close(id), clock.remaining);\n    },\n    [close],\n  );\n\n  const show = useCallback((message: string, options: ToastOptions = {}) => {\n    const toast: Toast = {\n      id: nextId.current,\n      message,\n      kind: options.kind ?? 'info',\n      duration: options.duration ?? DEFAULT_DURATION,\n    };\n    nextId.current += 1;\n    setToasts((list) => [...list, toast]);\n  }, []);\n\n  const visible = toasts.slice(0, MAX_VISIBLE);\n\n  // A toast's time starts when it appears, so each newly visible toast gets its clock here, not in show().\n  useEffect(() => {\n    for (const toast of visible) {\n      if (clocks.current.has(toast.id)) continue;\n      const clock: Clock = { timeout: null, remaining: toast.duration, startedAt: 0 };\n      clocks.current.set(toast.id, clock);\n      run(toast.id, clock);\n    }\n  });\n\n  const pause = (id: number) => {\n    const clock = clocks.current.get(id);\n    if (!clock || clock.timeout === null) return;\n    window.clearTimeout(clock.timeout);\n    clock.timeout = null;\n    clock.remaining = Math.max(0, clock.remaining - (Date.now() - clock.startedAt));\n  };\n\n  const resume = (id: number) => {\n    const clock = clocks.current.get(id);\n    if (!clock || clock.timeout !== null) return;\n    run(id, clock);\n  };\n\n  useEffect(\n    () => () => {\n      for (const clock of clocks.current.values()) {\n        if (clock.timeout !== null) window.clearTimeout(clock.timeout);\n      }\n      clocks.current.clear();\n    },\n    [],\n  );\n\n  const api = useMemo<ToastApi>(() => ({ show }), [show]);\n\n  return (\n    <ToastContext.Provider value={api}>\n      {children}\n      <section className=\"toast-region\" aria-label=\"Notifications\" aria-live=\"polite\">\n        {visible.map((toast) => (\n          <div\n            key={toast.id}\n            className=\"toast\"\n            data-kind={toast.kind}\n            onMouseEnter={() => pause(toast.id)}\n            onMouseLeave={() => resume(toast.id)}\n          >\n            <p className=\"toast-message\">{toast.message}</p>\n            <button type=\"button\" className=\"toast-close\" aria-label=\"Dismiss notification\" onClick={() => close(toast.id)}>\n              ×\n            </button>\n          </div>\n        ))}\n      </section>\n    </ToastContext.Provider>\n  );\n}\n\n/** Given: the screen that shows toasts. */\nfunction Demo() {\n  const toast = useToast();\n  const sendFive = () => {\n    for (let i = 1; i <= 5; i += 1) toast.show(`Message ${i}`, { duration: 1500 });\n  };\n\n  return (\n    <main className=\"demo\">\n      <h1>Toasts</h1>\n      <div className=\"demo-actions\">\n        <button type=\"button\" className=\"show-saved\" onClick={() => toast.show('Changes saved', { kind: 'success', duration: 1200 })}>\n          Save\n        </button>\n        <button type=\"button\" className=\"show-failed\" onClick={() => toast.show('Upload failed', { kind: 'error', duration: 2400 })}>\n          Fail an upload\n        </button>\n        <button type=\"button\" className=\"show-info\" onClick={() => toast.show('New comment')}>\n          Get a comment\n        </button>\n        <button type=\"button\" className=\"show-five\" onClick={sendFive}>\n          Send five\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default function App() {\n  return (\n    <ToastProvider>\n      <Demo />\n    </ToastProvider>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-28",
+    "seo": {
+      "title": "React Toast Notifications: Queue, Timeouts and Hover Pause",
+      "description": "Practice a React toast system: stacked toasts with their own timeouts, a limit of three with a queue, pause on hover, and no timers left after unmount."
+    }
+  },
+  {
+    "id": "react-memory-card-game",
+    "title": "Memory Card Game: Pairs, Moves and Restart",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "timers",
+      "conditional-rendering",
+      "arrays",
+      "accessibility"
+    ],
+    "companies": [
+      "anduril",
+      "uber"
+    ],
+    "sources": [
+      {
+        "label": "FrontendLead: Anduril frontend interview, March 2025",
+        "url": "https://frontendlead.com/discuss/t/anduril-frontend-codepen/1622",
+        "publisher": "FrontendLead",
+        "date": "2025-03-18",
+        "note": "A frontend engineer (L2) wrote that the interview asked them to create a memory card game with little time. This item practises the game in React; it is not the reported task.",
+        "company": "anduril"
+      },
+      {
+        "label": "LeetCode: Uber SDE 2 frontend interview, India, June 2025",
+        "url": "https://leetcode.com/discuss/post/6820731/",
+        "publisher": "LeetCode",
+        "date": "2025-06",
+        "note": "A frontend SDE 2 candidate built a memory game; the interviewer asked for plain JavaScript with proper optimisation instead of React. This item practises the game's rules in React; it is not the reported task.",
+        "company": "uber"
+      }
+    ],
+    "description": {
+      "summary": "Build the rules of a memory card game on a given board: turn a card face up to see its symbol, keep a pair face up, turn two different cards back after a short delay while the board ignores other clicks, count moves, announce the win, and restart without a turn-back from the old game reaching the new one. The checks play real games in real time and look at the board while two cards wait to turn back. A 2025 Anduril frontend interview asked for a memory card game with little time, and a 2025 Uber round asked for one in plain JavaScript. Concepts: react, state, event-handlers, timers, conditional-rendering, arrays.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `DECK` (12 cards, six pairs, dealt in this order every game), `FLIP_BACK_MS` (600 ms), the `CardState` type and the markup are given: a `.card` button for each position in `DECK` with a `.card-face` inside, `.moves` and `.restart`.",
+          "Task 1: every card starts face down: `data-state=\"hidden\"`, an empty `.card-face` and `aria-label=\"Hidden card\"`. Clicking a face-down card turns it face up: `data-state=\"flipped\"`, with its symbol from `DECK` in `.card-face` and as its `aria-label`.",
+          "Task 2: turning a second card face up is one move, so `.moves` reads `Moves: 1`, `Moves: 2` and so on. Two cards with the same symbol both become `data-state=\"matched\"` and stay face up. Two different cards stay face up for `FLIP_BACK_MS`, then both turn face down again.",
+          "Task 3: clicking a card that is already face up, flipped or matched, does nothing: it does not count as the second card and adds no move. While two different cards wait to turn back, clicking any card does nothing.",
+          "Task 4: once every card is matched, show `.status` reading `You won in 7 moves!` with the number of moves; there is no `.status` before that. `.restart` starts a new game at once: every card face down, `Moves: 0`, no `.status`, and clicks work again. A turn-back still waiting from the old game must not change the new one, and none may keep running after `App` unmounts."
+        ],
+        "expectedBehavior": [
+          "Clicking the first card shows Fox; clicking the fifth then shows Bee and makes it Moves: 1.",
+          "The first and fourth cards are both Fox, so they stay face up as a pair. The first and second, Fox and Owl, stay face up for 0.6 s, during which a click on the third card does nothing, and then both turn face down.",
+          "Clicking a card twice, or clicking a matched card, changes nothing.",
+          "One wrong pair and then six right ones end with You won in 7 moves!; Restart deals a fresh board at Moves: 0."
+        ],
+        "implementationNotes": [
+          "The checks click in real time and look at the board while two different cards are still face up, and again after the 0.6 s.",
+          "One check presses Restart while two cards wait to turn back, turns a card of the new game face up and watches it past the moment the old cards would have turned back."
+        ],
+        "techFocus": [
+          "The board as data",
+          "A timed state change",
+          "Ignoring input during a transition",
+          "A win derived from state",
+          "Cancelling a timer on restart and unmount"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "memory-flip-shows-symbol",
+        "name": "Starts with every card face down and turns a clicked card face up with its symbol as text and label",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 12
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"hidden\"]",
+            "count": 12
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 0,
+            "text": "Fox",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "aria-label",
+            "expected": "Fox"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"hidden\"]",
+            "count": 11
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 1,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 4,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 4,
+            "text": "Bee",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 4,
+            "attribute": "aria-label",
+            "expected": "Bee"
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "memory-pair-stays",
+        "name": "Keeps two cards with the same symbol face up as a matched pair and counts the pair as one move",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "matched"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 3,
+            "attribute": "data-state",
+            "expected": "matched"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 3,
+            "text": "Fox",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 5
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 1,
+            "attribute": "data-state",
+            "expected": "matched"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 5,
+            "attribute": "data-state",
+            "expected": "matched"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 2",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "memory-mismatch-turns-back",
+        "name": "Leaves two different cards face up for the delay, ignores clicks meanwhile, then turns both back and unlocks the board",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 2
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 2,
+            "attribute": "data-state",
+            "expected": "hidden"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 2
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 0,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"hidden\"]",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 2,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 2,
+            "text": "Cat",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "memory-ignores-face-up",
+        "name": "A click on a card that is already face up, flipped or matched, changes nothing and adds no move",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "matched"
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 2",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "memory-win-message",
+        "name": "Announces the win with the number of moves only once every card is matched, and Restart clears it",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".status",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 0,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 7
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 9
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 10
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 6",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 8
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 11
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 7",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "You won in 7 moves!",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"hidden\"]",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "memory-restart-new-game",
+        "name": "Restart deals a new game at once, and a flip-back still waiting from the old game leaves the new game alone",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 2
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"hidden\"]",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 1",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"hidden\"]",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "memory-no-timer-after-unmount",
+        "name": "Leaves no flip-back timer running after the game unmounts while two cards wait to turn back",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 2
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-memory-card-game.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-memory-card-game"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-memory-card-game-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-memory-card-game.v1.json",
+    "premiumPreview": {
+      "summary": "Build a memory card game in React: turn cards face up, keep pairs, turn mismatches back after a delay while the board ignores clicks, count moves, announce the win and restart cleanly.",
+      "learningOutcomes": [
+        "Model a board as data: each card hidden, flipped or matched.",
+        "Run a timed transition and ignore input while it runs.",
+        "Derive the win from the board instead of storing it.",
+        "Cancel a pending timer when the game restarts or unmounts."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "Three pieces of state describe the game: each card's state, the positions face up but not matched yet, and the moves. One guard on the click ignores face-up cards and the waiting board, a timer kept in a ref turns a mismatch back, and the win is derived from the cards.",
+      "approaches": [
+        {
+          "title": "Card states in an array, one guard, one cancellable timer",
+          "prose": "1. Keep each card's state (`hidden`, `flipped` or `matched`), the open positions (face up, not matched, at most two) and the move count in state. A ref holds the pending turn-back timer.\n2. On a click, return at once if the card is not hidden or two cards are already open. This one guard covers face-up cards and the board while a mismatch waits.\n3. The first open card only turns face up. The second counts a move: the same symbol makes both `matched` and empties the open list; a different one leaves both face up and starts the turn-back timer.\n4. The timer turns exactly those two positions face down and empties the open list, which opens the board to clicks again.\n5. The win is derived on every render: every card matched. `.status` renders only then.\n6. Restart clears the pending timer first, then resets the cards, the open list and the moves. An effect with an empty dependency list clears the timer on unmount.\n\n**Follow-ups an interviewer asks**\n- Shuffling: deal with a Fisher-Yates shuffle on every new game, and pass a seeded random function in tests.\n- Rendering cost: memoize the card component and pass it a stable handler, so a flip re-renders two cards instead of twelve. In plain JavaScript the same point means updating the two changed elements instead of redrawing the board, which is what one interviewer pressed for.\n- Keyboard play: the cards are buttons already; add arrow keys that move across the grid.\n- A flip animation: keep the board locked until the animation ends, not only until the timer fires.\n- A timer and a best score kept in localStorage.",
+          "codeJs": "import React, { useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n/** The deck in the order it is dealt. Every game deals it the same way, so shuffling is left out. */\nexport const DECK = ['Fox', 'Owl', 'Cat', 'Fox', 'Bee', 'Owl', 'Elk', 'Cat', 'Yak', 'Bee', 'Elk', 'Yak'];\n\n/** How long two cards that do not match stay face up before they turn back, in milliseconds. */\nexport const FLIP_BACK_MS = 600;\n\nexport type CardState = 'hidden' | 'flipped' | 'matched';\n\nexport default function App() {\n  const [states, setStates] = useState<CardState[]>(() => DECK.map(() => 'hidden'));\n  // The positions face up but not matched yet: at most two.\n  const [open, setOpen] = useState<number[]>([]);\n  const [moves, setMoves] = useState(0);\n  const flipBack = useRef<number | null>(null);\n\n  const cancelFlipBack = () => {\n    if (flipBack.current !== null) window.clearTimeout(flipBack.current);\n    flipBack.current = null;\n  };\n\n  useEffect(\n    () => () => {\n      if (flipBack.current !== null) window.clearTimeout(flipBack.current);\n    },\n    [],\n  );\n\n  const flip = (index: number) => {\n    if (states[index] !== 'hidden' || open.length === 2) return;\n    const next = states.slice();\n    next[index] = 'flipped';\n    if (open.length === 0) {\n      setStates(next);\n      setOpen([index]);\n      return;\n    }\n    const first = open[0];\n    setMoves((count) => count + 1);\n    if (DECK[first] === DECK[index]) {\n      next[first] = 'matched';\n      next[index] = 'matched';\n      setStates(next);\n      setOpen([]);\n      return;\n    }\n    setStates(next);\n    setOpen([first, index]);\n    flipBack.current = window.setTimeout(() => {\n      flipBack.current = null;\n      setStates((current) => current.map((state, position) => (position === first || position === index ? 'hidden' : state)));\n      setOpen([]);\n    }, FLIP_BACK_MS);\n  };\n\n  const restart = () => {\n    cancelFlipBack();\n    setStates(DECK.map(() => 'hidden'));\n    setOpen([]);\n    setMoves(0);\n  };\n\n  const won = states.every((state) => state === 'matched');\n\n  return (\n    <main className=\"memory\">\n      <h1 className=\"memory-title\">Memory</h1>\n      <p className=\"moves\">Moves: {moves}</p>\n      {won && (\n        <p className=\"status\" role=\"status\">\n          You won in {moves} moves!\n        </p>\n      )}\n      <div className=\"board\">\n        {DECK.map((symbol, index) => (\n          <button\n            key={index}\n            type=\"button\"\n            className=\"card\"\n            data-state={states[index]}\n            aria-label={states[index] === 'hidden' ? 'Hidden card' : symbol}\n            onClick={() => flip(index)}\n          >\n            <span className=\"card-face\">{states[index] === 'hidden' ? '' : symbol}</span>\n          </button>\n        ))}\n      </div>\n      <button type=\"button\" className=\"restart\" onClick={restart}>\n        Restart\n      </button>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-28",
+    "seo": {
+      "title": "React Memory Card Game: Pairs, Moves and a Locked Board",
+      "description": "Practice a React memory card game: flip cards, keep pairs, turn mismatches back after a delay while the board ignores clicks, count moves and restart cleanly."
+    }
   }
 ]

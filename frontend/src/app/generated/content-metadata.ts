@@ -1533,8 +1533,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 542,
-  "premiumPracticeCount": 206,
+  "totalQuestions": 544,
+  "premiumPracticeCount": 208,
   "companyCounts": {
     "agoda": {
       "all": 12,
@@ -1565,8 +1565,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "anduril": {
-      "all": 6,
-      "coding": 5,
+      "all": 7,
+      "coding": 6,
       "trivia": 1,
       "system": 0,
       "debug": 0
@@ -1698,8 +1698,8 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "openai": {
-      "all": 9,
-      "coding": 3,
+      "all": 10,
+      "coding": 4,
       "trivia": 5,
       "system": 1,
       "debug": 0
@@ -1747,8 +1747,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "uber": {
-      "all": 5,
-      "coding": 1,
+      "all": 6,
+      "coding": 2,
       "trivia": 4,
       "system": 0,
       "debug": 0

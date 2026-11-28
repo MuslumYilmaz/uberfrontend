@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 46,
+      "react": 48,
       "angular": 23,
       "vue": 22,
       "javascript": 57,
@@ -2967,6 +2967,18 @@
         "ui"
       ]
     },
+    "react-memory-card-game": {
+      "id": "react-memory-card-game",
+      "title": "Memory Card Game: Pairs, Moves and Restart",
+      "route": "/react/coding/react-memory-card-game",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-modal-tooltip-portal": {
       "id": "react-modal-tooltip-portal",
       "title": "Delete Dialog and Tooltips Through Portals",
@@ -3187,6 +3199,18 @@
         "ui"
       ],
       "family": "tictactoe"
+    },
+    "react-toast-notifications": {
+      "id": "react-toast-notifications",
+      "title": "Toast Notifications with a Queue and Timeouts",
+      "route": "/react/coding/react-toast-notifications",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
     },
     "react-todo-list": {
       "id": "react-todo-list",
@@ -5630,7 +5654,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 17,
       "promptCount": 5,
-      "questionCount": 9,
+      "questionCount": 10,
       "variants": [
         {
           "id": "us",
@@ -5765,6 +5789,13 @@
               "rounds": [
                 "onsite"
               ]
+            },
+            {
+              "id": "react-memory-card-game",
+              "report": {
+                "publisher": "FrontendLead",
+                "date": "2025-03-18"
+              }
             },
             {
               "id": "react-vanilla-dropdown-port",
@@ -5913,6 +5944,9 @@
             },
             {
               "id": "react-countdown-timer"
+            },
+            {
+              "id": "react-memory-card-game"
             },
             {
               "id": "js-classes"
@@ -13332,9 +13366,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 19,
+      "sourceCount": 20,
       "promptCount": 0,
-      "questionCount": 11,
+      "questionCount": 12,
       "variants": [
         {
           "id": "main",
@@ -13483,6 +13517,9 @@
                 "technical-screen"
               ],
               "lead": true
+            },
+            {
+              "id": "react-toast-notifications"
             },
             {
               "id": "react-chat-streaming-ui",
@@ -15934,6 +15971,16 @@
               "lead": true,
               "rounds": [
                 "collaboration-and-leadership"
+              ]
+            },
+            {
+              "id": "react-memory-card-game",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-06"
+              },
+              "rounds": [
+                "frontend-specialization"
               ]
             },
             {

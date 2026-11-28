@@ -1919,6 +1919,10 @@ const OPENAI_FL_TECH_SCREEN_2026: InterviewProcessSource = {
   ...report('FrontendLead', 'https://frontendlead.com/discuss/t/openai-software-engineer-frontend-technical-screen/3414', '2026-04'),
   role: 'Software engineer, frontend',
 };
+const OPENAI_FL_TOAST_SCREEN_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/openai-tech-screen/3179', '2026-02'),
+  role: 'Full-stack software engineer (L5)',
+};
 const OPENAI_PH_FULLSTACK_2026: InterviewProcessSource = {
   ...report(
     'PracHub (curated)',
@@ -7132,6 +7136,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Build a memory game. The candidate planned it in React, but the interviewer asked for vanilla JavaScript with proper optimisation, and the feedback said the vanilla code was not optimised enough.',
         sources: [UBER_UB4],
+        practice: { label: 'Memory card game in React', path: '/react/coding/react-memory-card-game' },
       },
       {
         id: 'jira-drag-and-drop',
@@ -13068,6 +13073,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Streaming NDJSON parser', path: '/javascript/coding/js-streaming-ndjson-parser' },
       },
       {
+        id: 'toast-system-from-video-mock-up',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Toast system from a video mock-up',
+        question: 'Build the toast system a video mock-up shows: toasts that surface, stack and close after a timeout.',
+        sources: [OPENAI_FL_TOAST_SCREEN_2026],
+        practice: { label: 'Toast notifications with a queue and timeouts', path: '/react/coding/react-toast-notifications' },
+      },
+      {
         id: 'chatgpt-system-design',
         round: 'Final interviews',
         kind: 'Frontend system design',
@@ -13964,6 +13978,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [ANDURIL_AN4_CLEARED_2024],
         practice: { label: 'Flatten one level', path: '/javascript/coding/js-flatten-once' },
         answerGuide: 'lodash-style-helpers',
+      },
+      {
+        id: 'memory-card-game-under-time',
+        kind: 'UI build',
+        topic: 'Memory card game under time',
+        question: 'Build a memory card game in a short time limit; the account does not say in which framework.',
+        sources: [ANDURIL_FL_CODEPEN_2025],
+        practice: { label: 'Memory card game in React', path: '/react/coding/react-memory-card-game' },
       },
       {
         id: 'javascript-threading-model',

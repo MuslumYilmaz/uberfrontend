@@ -1234,9 +1234,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Anduril',
     path: '/companies/anduril/preview',
-    title: 'Anduril Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'Anduril Frontend Interview Questions: 10 Reported + Prep Guide',
     description:
-      'Prepare for an Anduril frontend interview with 9 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
+      'Prepare for an Anduril frontend interview with 10 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
     h1: 'Anduril Frontend Interview Questions',
     kicker: 'Public Anduril prep guide',
     headings: [
@@ -3655,9 +3655,9 @@ test.describe('seo-ssr', () => {
     const robots = normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '');
     const schemaTypes = extractRawJsonLdTypes(html);
 
-    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 11 Reported Questions + Prep Guide');
+    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 12 Reported Questions + Prep Guide');
     expect(extractRawMeta(html, 'description')).toBe(
-      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 11 reported questions.',
+      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 12 reported questions.',
     );
     expect(extractRawH1(html)).toBe('OpenAI Frontend Interview Questions');
     expect(extractRawCanonical(html)).toBe(expectedCanonical('/companies/openai/preview'));

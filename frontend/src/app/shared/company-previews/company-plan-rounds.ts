@@ -364,6 +364,8 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   anduril: {
+    // The 2025 FrontendLead account behind the memory card game is a full-time L2 frontend loop that no stage cites.
+    reportVariants: { 'react-memory-card-game': ['us'] },
     variants: [
       {
         id: 'us',
@@ -1697,6 +1699,9 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   uber: {
+    // The 2025 SDE 2 account is cited on the phone screen, the algorithms round and the specialization; its memory game
+    // was the specialization's task.
+    reportRounds: { 'react-memory-card-game': ['frontend-specialization'] },
     variants: [
       {
         id: 'main',

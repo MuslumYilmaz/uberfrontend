@@ -1636,7 +1636,7 @@
       ]
     },
     "anduril": {
-      "total": 9,
+      "total": 10,
       "rounds": [
         {
           "stage": "Technical screen",
@@ -1647,7 +1647,7 @@
           "count": 1
         }
       ],
-      "roundNotStated": 6,
+      "roundNotStated": 7,
       "newestAccount": "2026-08",
       "questions": [
         {
@@ -1729,6 +1729,22 @@
             "access": "free"
           },
           "answerGuide": "lodash-style-helpers"
+        },
+        {
+          "id": "memory-card-game-under-time",
+          "round": null,
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-memory-card-game",
+            "access": "premium"
+          },
+          "answerGuide": null
         },
         {
           "id": "javascript-threading-model",
@@ -9944,7 +9960,7 @@
       ]
     },
     "openai": {
-      "total": 11,
+      "total": 12,
       "rounds": [
         {
           "stage": "Recruiter or hiring-manager call",
@@ -9952,7 +9968,7 @@
         },
         {
           "stage": "Technical screen",
-          "count": 6
+          "count": 7
         },
         {
           "stage": "Final interviews",
@@ -10051,6 +10067,22 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/coding/js-streaming-ndjson-parser",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "toast-system-from-video-mock-up",
+          "round": "Technical screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-02",
+          "newUntil": "2026-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-toast-notifications",
             "access": "premium"
           },
           "answerGuide": null
@@ -14279,8 +14311,11 @@
           "latest": "2025-06",
           "newUntil": "2025-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-memory-card-game",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

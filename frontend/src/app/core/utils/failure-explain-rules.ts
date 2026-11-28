@@ -1405,6 +1405,119 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'react-toast-notifications-countdowns',
+    questionId: 'react-toast-notifications',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['own duration', 'keep their own time', 'at most three toasts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-toast-notifications-countdowns',
+      title: 'Give each shown toast its own countdown, closed by id',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks count the toasts in the middle of each countdown, close one from its button while the others run, and send five toasts at once.',
+      ),
+      actions: [
+        'Start a toast\'s timer when it becomes one of the first `MAX_VISIBLE` toasts, not when `show` is called, with its own `duration` or `DEFAULT_DURATION`.',
+        'Close a toast by its id, so a timer never removes whichever toast now sits where it used to be.',
+        'Keep each countdown outside render, for example in a ref keyed by id, so closing one toast does not restart the others.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-toast-notifications-pause-cleanup',
+    questionId: 'react-toast-notifications',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['time it had left', 'no timer running']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-toast-notifications-pause-cleanup',
+      title: 'Pause with the time that is left, and clear every timer you start',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The hover check keeps the pointer on one toast past its timeout and then times how long it stays; the last check counts the timers still pending.',
+      ),
+      actions: [
+        'On mouse enter, clear that toast\'s timeout and store the time it had left; on mouse leave, start a timeout for that time.',
+        'Pause only the toast under the pointer; the others keep counting.',
+        'Clear a toast\'s timeout when its close button removes it, and clear every timeout in an effect cleanup when the provider unmounts.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-toast-notifications-default',
+    questionId: 'react-toast-notifications',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-toast-notifications-default',
+      title: 'Render the toasts in a polite live region',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads `.toast` elements inside `.toast-region`, oldest first.'),
+      actions: [
+        'Keep the toasts in state; `show` appends one with its kind, `info` by default, and its duration.',
+        'Render them inside `.toast-region` with `aria-live="polite"`, each as a `.toast` with `data-kind`, a `.toast-message` and a `.toast-close` button labelled Dismiss notification.',
+        'Render only the first `MAX_VISIBLE` toasts; the rest wait in the list.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-memory-card-game-turn-back',
+    questionId: 'react-memory-card-game',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['for the delay', 'already face up', 'flip-back still waiting', 'no flip-back timer']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-memory-card-game-turn-back',
+      title: 'Turn a mismatch back on a timer you can cancel',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks look at the board while two different cards wait to turn back, click during the wait, and press Restart or unmount before the timer fires.',
+      ),
+      actions: [
+        'Ignore a click when the card is not face down, or when two cards are already waiting to turn back.',
+        'For a mismatch, start one `FLIP_BACK_MS` timeout that turns exactly those two cards face down, and keep its id in a ref.',
+        'Clear that timeout in Restart before resetting the game, and in an effect cleanup when the game unmounts.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-memory-card-game-moves-win',
+    questionId: 'react-memory-card-game',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['one move', 'number of moves']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-memory-card-game-moves-win',
+      title: 'Count a move per pair and derive the win',
+      why: buildProgressAwareWhy(snapshot, 'The checks read `.moves` after each pair, and `.status` only after the last pair is matched.'),
+      actions: [
+        'Add one move when the second card of a pair turns face up, whether it matches or not.',
+        'Show `.status` with `You won in N moves!` only when every card is matched, derived from the cards on each render.',
+        'Restart sets the moves back to 0 and removes `.status`.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-memory-card-game-default',
+    questionId: 'react-memory-card-game',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-memory-card-game-default',
+      title: 'Drive each card from a state of its own',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads each `.card`\'s `data-state`, its `.card-face` text and its `aria-label`.'),
+      actions: [
+        'Keep a state for every card: `hidden`, `flipped` or `matched`.',
+        'Render `data-state`, and when the card is face up its symbol in `.card-face` and as its `aria-label`; a face-down card is labelled Hidden card.',
+        'Turn a face-down card face up when it is clicked.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
     ruleId: 'react-webhook-deliveries-four-tasks-default',
     questionId: 'react-webhook-deliveries-four-tasks',
     priority: 40,
