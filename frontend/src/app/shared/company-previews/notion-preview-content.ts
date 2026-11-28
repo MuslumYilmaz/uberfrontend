@@ -102,7 +102,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         },
         {
           label: 'Practical coding',
-          value: 'Two accounts call it not LeetCode-style: a 2024 account was asked for a class to store and retrieve documents, and a 2026 account compares building a feature with object-oriented code to a LeetCode round.',
+          value: 'Two accounts, from 2024 and 2026, call it not LeetCode-style; the 2026 one compares building a feature with object-oriented code to a LeetCode round.',
         },
         {
           label: 'Before the take-home',
@@ -181,7 +181,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         title: 'Interns and new grads',
         description:
-          'A 15-minute call, a 3-hour take-home, then a 2-hour virtual onsite of debugging, which includes a 10-minute review of your take-home, and practical coding such as classes that manage documents. A 45-minute career conversation follows, and new grads add a values capstone and references. Some intern loops opened with an online assessment.',
+          'A 15-minute call, a 3-hour take-home, then a 2-hour virtual onsite of debugging, which includes a 10-minute review of your take-home, and practical coding. A 45-minute career conversation follows, and new grads add a values capstone and references. Some intern loops opened with an online assessment.',
         practiceFocus: 'Scoping a take-home to one direction and defending it, a method for debugging code you have not seen, and object-oriented coding with clear class boundaries.',
       },
       {
@@ -516,7 +516,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Does Notion ask LeetCode questions?',
         answer:
-          "Sometimes. Most accounts from 2022 to 2026 describe practical coding rather than LeetCode-style problems, and Notion's Front End guide says the AI-enabled round has no LeetCode-style traps. But the frontend accounts from 2023 and 2025 each had a data-structures question, some onsites before 2026 had an algorithm round beside frontend coding, and a 2022 onsite question came down to a topological sort.",
+          "Sometimes. Most accounts from 2022 to 2026 describe practical coding rather than LeetCode-style problems, and Notion's Front End guide says the AI-enabled round has no LeetCode-style traps. But the frontend accounts from 2023 and 2025 each had a data-structures question, and some onsites before 2026 had an algorithm round beside frontend coding.",
       },
       {
         question: "Are AI tools allowed in Notion's interviews?",

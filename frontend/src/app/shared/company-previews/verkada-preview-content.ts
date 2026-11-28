@@ -425,7 +425,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Does Verkada ask LeetCode questions in frontend interviews?',
         answer:
-          "Sometimes. A 2024 senior frontend candidate said every question was about frontend and none was LeetCode-style; in 2025 a candidate preparing for a frontend onsite wrote that it has one algorithm round, and a 2025 software loop in Canada had a LeetCode-style interview. Verkada's general software loops report algorithm problems often, such as periods of camera motion above a threshold, so ask your recruiter what your loop holds.",
+          "Sometimes. A 2024 senior frontend candidate said every question was about frontend and none was LeetCode-style; in 2025 a candidate preparing for a frontend onsite wrote that it has one algorithm round, and a 2025 software loop in Canada had a LeetCode-style interview. Verkada's general software loops report algorithm problems often, so ask your recruiter what your loop holds.",
       },
       {
         question: 'Does Verkada give frontend candidates a take-home?',

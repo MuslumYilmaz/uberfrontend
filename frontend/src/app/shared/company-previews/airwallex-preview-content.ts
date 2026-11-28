@@ -342,7 +342,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       },
       {
         day: 'Day 2',
-        focus: 'Algorithms at medium level, timed: a tree traversal, a graph search and a dynamic programming problem, 30 minutes each.',
+        focus: 'Algorithms at medium level, timed: a tree traversal and a dynamic programming problem, 30 minutes each.',
         artifact: 'Three solutions with their time complexity said aloud.',
         practice: [{ label: 'Build a tree from a flat list of nodes', path: '/javascript/coding/js-build-tree-from-flat-list' }],
       },
@@ -396,7 +396,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Does Airwallex ask LeetCode questions?',
         answer:
-          "Often in general software loops. Airwallex's 2022 post sets questions at the level of easy and medium LeetCode problems in the tech screen and advises practising medium and hard ones, and general accounts from 2026 report graph and dynamic programming problems. One 2025 frontend account lists a tree traversal beside a React task, and a 2021 frontend loop asked dynamic programming questions.",
+          "Often in general software loops. Airwallex's 2022 post sets questions at the level of easy and medium LeetCode problems in the tech screen and advises practising medium and hard ones. One 2025 frontend account lists a tree traversal beside a React task, and a 2021 frontend loop asked dynamic programming questions.",
       },
       {
         question: 'Does Airwallex still give a take-home?',

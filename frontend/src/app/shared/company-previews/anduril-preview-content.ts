@@ -32,16 +32,9 @@ const ANDURIL_TARO_CLASS_2025_LABEL = 'Public report: Taro software engineer cod
 const ANDURIL_TARO_SWE_2024_URL =
   'https://www.jointaro.com/interviews/companies/anduril/experiences/software-engineer-costa-mesa-ca-april-13-2024-no-offer-positive-ad87266b/';
 const ANDURIL_TARO_SWE_2024_LABEL = 'Public report: Taro software engineer loop, Costa Mesa, April 2024';
-const ANDURIL_TARO_BOSTON_2025_URL =
-  'https://www.jointaro.com/interviews/companies/anduril/experiences/software-engineer-boston-ma-august-19-2025-no-offer-neutral-3ee554cc/';
-const ANDURIL_TARO_BOSTON_2025_LABEL = 'Public report: Taro software engineer loop, Boston, August 2025';
 const ANDURIL_TARO_SWE_OCT_2025_URL =
   'https://www.jointaro.com/interviews/companies/anduril/experiences/software-engineer-october-16-2025-no-offer-positive-b0151de7/';
 const ANDURIL_TARO_SWE_OCT_2025_LABEL = 'Public report: Taro software engineer account, October 2025';
-const ANDURIL_BLIND_PHONE_SCREEN_2023_URL = 'https://www.teamblind.com/post/Anduril-Software-Interview-SUOhG3nC';
-const ANDURIL_BLIND_PHONE_SCREEN_2023_LABEL = 'Public report: Blind software engineer phone screen, 2023';
-const ANDURIL_BLIND_TECH_SCREEN_2023_URL = 'https://www.teamblind.com/post/anduril-interview---experiences-AEsA1VUQ';
-const ANDURIL_BLIND_TECH_SCREEN_2023_LABEL = 'Public report: Blind thread on the one-hour tech screen, 2023';
 const ANDURIL_EARLY_CAREERS_URL = 'https://www.anduril.com/early-careers';
 const ANDURIL_FRONTEND_POSTING_URL = 'https://boards.greenhouse.io/andurilindustries/jobs/5147775007';
 const ANDURIL_SENIOR_REACT_POSTING_URL = 'https://boards.greenhouse.io/andurilindustries/jobs/5262987007';
@@ -52,7 +45,7 @@ export const ANDURIL_PREVIEW_DESCRIPTION =
   'Prepare for an Anduril frontend interview with {#questions} reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.';
 export const ANDURIL_PREVIEW_CANONICAL_PATH = '/companies/anduril/preview';
 export const ANDURIL_PREVIEW_TRUST_NOTE =
-  'Every question here comes from a candidate\'s account, posted on Blind or written on Glassdoor and reposted on Taro, and is retold in our words. Two of those candidates say their tasks can be found on prep sites, so read the list as what came up, not as Anduril\'s own wording.';
+  'Every question here comes from a candidate\'s account, posted on Blind or FrontendLead, written on Glassdoor and reposted on Taro, or curated by PracHub, and is retold in our words. Two of those candidates say their tasks can be found on prep sites, so read the list as what came up, not as Anduril\'s own wording.';
 
 export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'anduril',
@@ -65,9 +58,9 @@ export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Anduril prep guide',
     subtitle:
-      'Frontend accounts from 2022 to 2025 describe a recruiter call, an hour-long screen on one applied frontend problem, and an onsite of two coding rounds, a system design round and a behavioral interview, held at Costa Mesa in 2022 and 2024. Below the table of rounds are the {questions} questions candidates reported from frontend and general software engineer loops; the file explorer task is open to everyone.',
+      'Frontend accounts from 2022 to 2025 describe a recruiter call, an hour-long screen on one applied frontend problem, and an onsite of two coding rounds, a system design round and a behavioral interview, held at Costa Mesa in 2022 and 2024. Below the table of rounds are the {questions} questions candidates reported from frontend and full-stack loops; the file explorer task is open to everyone.',
     caveat:
-      'The frontend accounts stop in April 2025 and none is for a senior or staff title; the Taro ones are Glassdoor reviews reposted in rewritten form. Recruiters have predicted the wrong kind of round before, so ask yours which screen you will get.',
+      'The frontend accounts stop in May 2025, and only one is for a senior title, none for staff; the Taro ones are Glassdoor reviews reposted in rewritten form. Recruiters have predicted the wrong kind of round before, so ask yours which screen you will get.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2022–2025', 'Full practice set requires Premium'],
   },
   studyPriorities: {
@@ -75,14 +68,14 @@ export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'What Anduril frontend loops reward: working UI inside the hour, in React or plain JavaScript',
     paragraphs: [
       'The frontend accounts describe a short loop. A recruiter call comes first, then one technical screen of about an hour with an applied frontend problem, then an onsite of three or four interviews: two coding rounds, usually one in React and one in plain JavaScript or data structures, a system design round and a behavioral interview. Two candidates went to Costa Mesa for an in-person onsite, in 2022 and 2024.',
-      'The frontend tasks are practical rather than puzzle-heavy: three candidates got the file explorer, two were asked to write a JavaScript class and then put it in a framework, one of them around a timer, and an April 2025 candidate says the hard part was finishing a simple React interface in time. The general software engineer loops are LeetCode-style, from a sensor-distance search to dynamic programming, graphs and a topological sort, and an Anduril engineer on Blind says LeetCode is fair game in one frontend interview, so prepare one medium problem as well and ask your recruiter which screen you will get.',
+      'The frontend tasks are practical rather than puzzle-heavy: four candidates got the file explorer, two were asked to write a JavaScript class and then put it in a framework, one of them around a timer, and an April 2025 candidate says the hard part was finishing a simple React interface in time. The general software engineer loops are LeetCode-style, and an Anduril engineer on Blind says LeetCode is fair game in one frontend interview, so prepare one medium problem as well and ask your recruiter which screen you will get.',
     ],
   },
   sourceBoundary: {
     kicker: 'Source boundary · checked November 2026',
-    title: 'What Blind and Taro accounts show about the Anduril loop, and where they stop',
+    title: 'What public accounts show about the Anduril loop, and where they stop',
     paragraphs: [
-      'The guide rests on {reports} public reports. The frontend ones run from 2022 to 2025: Blind posts and comments by candidates for front-end roles, among them an April 2025 onsite without an offer and a 2023 loop that ended in one, and four Taro reviews of frontend loops, one of them a 2023 internship. The general software engineer accounts, on Blind and Taro from 2022 to 2025, add the algorithm questions and the shape of a one-hour coding screen. Taro reposts Glassdoor reviews in rewritten form, and Anduril engineers who comment on Blind describe the loop without giving accounts of their own.',
+      'The guide rests on {reports} public reports. The frontend ones run from 2022 to 2025: Blind posts and comments by candidates for front-end roles, among them an April 2025 onsite without an offer and a 2023 loop that ended in one, four Taro reviews of frontend loops, one of them a 2023 internship, and two short FrontendLead posts from 2025, one of them a senior onsite. The general software engineer accounts, on Taro from 2024 and 2025 and on PracHub in 2026, add behavioural questions, the shape of a one-hour coding screen and two frontend questions from a role billed as full-stack. Taro reposts Glassdoor reviews in rewritten form, and Anduril engineers who comment on Blind describe the loop without giving accounts of their own.',
       'Together they show the order of the rounds and the kind of task in each, not this year\'s format: no frontend account is from 2026 or for a senior or staff title, and none names the system design prompt. Anduril\'s early-careers page lists a recruiter call, technical and behavioral interviews and role-specific assessments that could include live coding; its frontend postings ask for React and TypeScript, eligibility for a US security clearance and, in the Costa Mesa posting, travel of up to 25 percent.',
     ],
   },
@@ -268,7 +261,7 @@ export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real Anduril questions?',
         answer:
-          'They are what candidates for front-end and general software engineer roles at Anduril posted on Blind and Taro between 2022 and 2025, rewritten in our words; Anduril has published none of them. The frontend ones lean on React and plain JavaScript, the general ones on LeetCode-style problems. The answer guides for the frontend questions are FrontendAtlas\'s own work.',
+          'They are what candidates for front-end and full-stack roles at Anduril posted on Blind, Taro, FrontendLead and PracHub between 2023 and 2026, rewritten in our words, and the behavioural questions add general software engineer loops; Anduril has published none of them. They lean on React and plain JavaScript. The answer guides are FrontendAtlas\'s own work.',
       },
       {
         question: 'Is the frontend loop LeetCode or React?',
@@ -278,7 +271,7 @@ export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'What does the system design round ask?',
         answer:
-          'No account names the prompt. A 2024 frontend candidate called the onsite almost all React plus client-side architecture. In general software engineer loops the design questions were specific to defense, and an Anduril engineer on Blind wrote that they will not ask you to design Twitter. The frontend postings describe real-time, map-based interfaces over large data streams, so practise one design in that shape.',
+          'One account names it: a 2025 senior onsite asked for the frontend of a system that receives thousands of unidentified objects from an API and lets someone flag each object as known or unknown. A 2024 frontend candidate called the onsite almost all React plus client-side architecture. In general software engineer loops the design questions were specific to defense, and an Anduril engineer on Blind wrote that they will not ask you to design Twitter. The frontend postings describe real-time, map-based interfaces over large data streams, so practise one design in that shape.',
       },
       {
         question: 'Do I need a security clearance?',
@@ -321,10 +314,7 @@ export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       { label: ANDURIL_TARO_TIMER_2024_LABEL, url: ANDURIL_TARO_TIMER_2024_URL, note: 'A December 2024 loop without an offer, reposted from Glassdoor, by a candidate with a frontend focus: a recruiter call about the resume, one technical interview with an applied problem, and an onsite of a data-structures round, a system design round and a behavioral interview. It lists one JavaScript and React task without saying which round it came from.', kind: 'report' },
       { label: ANDURIL_TARO_CLASS_2025_LABEL, url: ANDURIL_TARO_CLASS_2025_URL, note: 'A Seattle loop from early 2025 without an offer, reposted from Glassdoor with an approximate date: a generic recruiter call in December, then a coding interview on HackerRank in January with no CodeSandbox. The recruiter\'s guide looked like LeetCode, the coordinator\'s pointed to a frontend test, and the frontend test was right. The author outlined the task but kept the specific question back.', kind: 'report' },
       { label: ANDURIL_TARO_SWE_2024_LABEL, url: ANDURIL_TARO_SWE_2024_URL, note: 'A general software engineer loop, not frontend, without an offer: a 30-minute recruiter screen on the resume and why Anduril, then an hour-long tech screen with a senior engineer built around one coding question.', kind: 'report' },
-      { label: ANDURIL_TARO_BOSTON_2025_LABEL, url: ANDURIL_TARO_BOSTON_2025_URL, note: 'A general software engineer loop, not frontend, without an offer: a 30-minute screen, an hour of easy-to-medium coding, then one day of four interviews, two coding, one system design and one behavioral, with an answer the same day. It gives one coding question without its round.', kind: 'report' },
       { label: ANDURIL_TARO_SWE_OCT_2025_LABEL, url: ANDURIL_TARO_SWE_OCT_2025_URL, note: 'A general software engineer account, not frontend, without an offer: rounds of 45 to 60 minutes it calls hard, three or four technical rounds counting the onsite, and a short introduction asked for.', kind: 'report' },
-      { label: ANDURIL_BLIND_PHONE_SCREEN_2023_LABEL, url: ANDURIL_BLIND_PHONE_SCREEN_2023_URL, note: 'A 2023 thread by a software engineer who did not pass the phone screen and later posted its coding question. A commenter gives a phone screen of one medium-difficulty LeetCode problem and an onsite of a medium or hard problem, a behavioral and a system design round.', kind: 'report' },
-      { label: ANDURIL_BLIND_TECH_SCREEN_2023_LABEL, url: ANDURIL_BLIND_TECH_SCREEN_2023_URL, note: 'A 2023 thread about the one-hour live coding screen for software engineers. Two commenters describe the LeetCode-medium topics they got, one about a year earlier, and a third was questioned closely on their resume.', kind: 'report' },
       { label: 'Anduril: Early careers FAQ', url: ANDURIL_EARLY_CAREERS_URL, note: 'Official page listing a recruiter call, technical and behavioral interviews and role-specific assessments that could include live coding challenges, presentations or technical discussions. It names no frontend format.', kind: 'official' },
       { label: 'Anduril: Frontend Software Engineer posting, Costa Mesa', url: ANDURIL_FRONTEND_POSTING_URL, note: 'Official posting read in October 2026. It describes map-based interfaces for autonomous system command and control, large data streams with performant rendering, React and TypeScript, clearance eligibility and travel of up to 25 percent.', kind: 'official' },
       { label: 'Anduril: Senior Front End Software Engineer, React posting', url: ANDURIL_SENIOR_REACT_POSTING_URL, note: 'Official posting read in October 2026. It asks for React and TypeScript, real-time interfaces with reactive programming libraries and eligibility for a Top Secret clearance; it says nothing about interviews.', kind: 'official' },

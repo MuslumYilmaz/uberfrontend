@@ -61,8 +61,8 @@ export const CAPITALONE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Study priorities',
     title: 'What Capital One frontend loops reward: designing a card application out loud and reading code critically',
     paragraphs: [
-      'Two Power Day hours carry the frontend-specific weight in these accounts. In the design hour, three 2024 candidates were handed a credit card screen to design out loud: the application page twice, a card account once. In the case hour the work is reading code someone else wrote: an intern\'s budgeting program, a cost calculation, a cost-summing method, a failing script. Trace example numbers by hand before you name the bug; one candidate had to explain the fix without coding it.',
-      'Each frontend loop used one framework: a React project graded on components, syntax and style in 2024, an Angular form in 2023, a form in the candidate\'s chosen framework in 2022. If your recruiter describes a general loop instead, the coding hour is an object-oriented exercise built in levels, such as a banking system or a trie, and the design hour is a backend system; the case and behavioral hours keep the shape described here.',
+      'Two Power Day hours carry the frontend-specific weight in these accounts. In the design hour, three 2024 candidates were handed a credit card screen to design out loud: the application page twice, a card account once. In the case hour the work is reading code someone else wrote: an intern\'s budgeting program, a cost calculation, a cost-summing method. Trace example numbers by hand before you name the bug; one candidate had to explain the fix without coding it.',
+      'Each frontend loop used one framework: a React project graded on components, syntax and style in 2024, an Angular form in 2023, a form in the candidate\'s chosen framework in 2022. If your recruiter describes a general loop instead, the coding hour is an object-oriented exercise built in levels and the design hour is a backend system; the case and behavioral hours keep the shape described here.',
     ],
   },
   sourceBoundary: {

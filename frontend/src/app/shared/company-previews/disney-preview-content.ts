@@ -4,7 +4,7 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
  * Disney frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the prompts here are the answer guides of the scoreboard, take-home, review,
  * feature flag and API service rows. The accounts are reviews re-hosted on Taro (2015 to 2025), Blind posts and
- * comments (2022 and 2025), a lead account that PracHub curated (2025) and a LeetCode post (2021); Disney's Candidate
+ * comments (2022 and 2025) and a lead account that PracHub curated (2025); Disney's Candidate
  * Resources, AI Usage Guidelines, Life at Disney interview tips and recruiter podcast give the official steps. All were
  * read again between 11 and 14 November 2026. Every source is one the process table already cites, so the sources list
  * adds none. No take-home brief is public, and the guide names each task only in its account's words. Disney teams each
@@ -29,7 +29,7 @@ export const DISNEY_PREVIEW_DESCRIPTION =
   'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and {#questions} reported questions.';
 export const DISNEY_PREVIEW_CANONICAL_PATH = '/companies/disney/preview';
 export const DISNEY_PREVIEW_TRUST_NOTE =
-  "Each question here traces back to a candidate's account on Taro, Blind, PracHub or LeetCode: most are reviews that Taro re-hosts in its own wording, and the PracHub account is one that PracHub curated and edited. We retell each one in our own words, staying close to what its account says: they are candidates' reports, not leaked material, and Disney has neither confirmed nor published any of them. FrontendAtlas wrote every answer guide. Read an account as a record of one team's loop in one year, not as a process Disney runs everywhere.";
+  "Each question here traces back to a candidate's account on Taro, Blind or PracHub: most are reviews that Taro re-hosts in its own wording, and the PracHub account is one that PracHub curated and edited. We retell each one in our own words, staying close to what its account says: they are candidates' reports, not leaked material, and Disney has neither confirmed nor published any of them. FrontendAtlas wrote every answer guide. Read an account as a record of one team's loop in one year, not as a process Disney runs everywhere.";
 
 export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'disney',
@@ -60,7 +60,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What the Disney accounts cover, and what to settle with your recruiter',
     paragraphs: [
-      'The {reports} public reports behind this guide are mostly anonymous reviews that Taro re-hosts in its own wording, from 2015 to 2025, many of them dated to a month rather than a day; the rest are Blind posts and comments from 2022 and 2025, a 2025 lead account that PracHub curated and edited, and a 2021 LeetCode post. Many come from full-stack or general software titles, some of them cited only for algorithm or behavioural questions; most are from 2022 or earlier, and where an account names a place it is mostly in the United States, with single accounts from the United Kingdom, Canada, Switzerland and China.',
+      'The {reports} public reports behind this guide are mostly anonymous reviews that Taro re-hosts in its own wording, from 2015 to 2025, many of them dated to a month rather than a day; the rest are Blind posts and comments from 2022 and 2025 and a 2025 lead account that PracHub curated and edited. Many come from full-stack or general software titles, some of them cited only for algorithm or behavioural questions; most are from 2022 or earlier, and where an account names a place it is mostly in the United States, with single accounts from the United Kingdom, Canada and China.',
       "Disney's own pages, {official} of them read for this guide, describe a recruiter screen, interviews with the hiring team and a selection step, and suggest STAR answers to behavioural questions; none describes an engineering round. They cannot tell you how your team interviews, so confirm with the recruiter which team it is, whether the coding stage is live or a take-home, who reviews it and whether AI is allowed, as Disney's tips page itself advises confirming what an interview will cover.",
     ],
   },
@@ -82,7 +82,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'The build',
           value:
-            "The accounts name a streaming app from a visual mockup (2021), changes to an existing React app (2023), a project with tests for every level (2021) and a UI (2025). A 2020 take-home in Switzerland took about four hours and an intern's under ten, and in 2021 a senior candidate was offered it as optional and chose a deeper technical assessment with senior engineers instead.",
+            "The accounts name a streaming app from a visual mockup (2021), changes to an existing React app (2023), a project with tests for every level (2021) and a UI (2025). An intern's took under ten hours, and in 2021 a senior candidate was offered it as optional and chose a deeper technical assessment with senior engineers instead.",
         },
         {
           label: 'The review',
@@ -97,7 +97,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'After you submit',
           value:
-            'A 2025 commenter who built a UI for a take-home was rejected without knowing whether anyone had graded it, and a 2020 candidate in Switzerland heard nothing for three months after a take-home of about four hours, then learned the position had been filled.',
+            'A 2025 commenter who built a UI for a take-home was rejected without knowing whether anyone had graded it.',
         },
         {
           label: 'Where this comes from',
@@ -463,7 +463,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real Disney interview questions?',
         answer:
-          "They come from candidates' accounts dated 2015 to 2025: reviews that Taro re-hosts, Blind posts and comments, an account that PracHub curated and a LeetCode post. FrontendAtlas retells them in its own words, staying close to what each account says, and wrote the answer guides; Disney has confirmed none. A question from one team's loop may never come up in another's: a Disney Streaming Services employee wrote in 2022 that each team decides how it interviews.",
+          "They come from candidates' accounts dated 2015 to 2025: reviews that Taro re-hosts, Blind posts and comments, and an account that PracHub curated. FrontendAtlas retells them in its own words, staying close to what each account says, and wrote the answer guides; Disney has confirmed none. A question from one team's loop may never come up in another's: a Disney Streaming Services employee wrote in 2022 that each team decides how it interviews.",
       },
       {
         question: 'Will I get a take-home or a live coding round?',

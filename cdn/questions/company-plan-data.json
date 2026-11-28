@@ -4606,7 +4606,7 @@
       "signature": "Live React task",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 25,
+      "sourceCount": 20,
       "promptCount": 6,
       "questionCount": 9,
       "variants": [
@@ -5630,7 +5630,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 17,
       "promptCount": 5,
-      "questionCount": 11,
+      "questionCount": 9,
       "variants": [
         {
           "id": "us",
@@ -6922,7 +6922,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 29,
       "promptCount": 0,
-      "questionCount": 57,
+      "questionCount": 56,
       "variants": [
         {
           "id": "us",
@@ -7456,9 +7456,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-10-23",
-      "sourceCount": 30,
+      "sourceCount": 25,
       "promptCount": 5,
-      "questionCount": 29,
+      "questionCount": 20,
       "variants": [
         {
           "id": "senior",
@@ -7905,9 +7905,9 @@
       "signature": "Orange Cloud Interview",
       "framework": "react",
       "checkedAt": "2026-11-14",
-      "sourceCount": 46,
+      "sourceCount": 43,
       "promptCount": 6,
-      "questionCount": 26,
+      "questionCount": 18,
       "variants": [
         {
           "id": "frontend",
@@ -9463,9 +9463,9 @@
         "ESPN"
       ],
       "checkedAt": "2026-11-14",
-      "sourceCount": 39,
+      "sourceCount": 37,
       "promptCount": 6,
-      "questionCount": 30,
+      "questionCount": 25,
       "variants": [
         {
           "id": "frontend",
@@ -9958,9 +9958,9 @@
       "signature": "Timed coding assessment",
       "framework": "react",
       "checkedAt": "2026-11-21",
-      "sourceCount": 26,
-      "promptCount": 19,
-      "questionCount": 21,
+      "sourceCount": 22,
+      "promptCount": 10,
+      "questionCount": 11,
       "variants": [
         {
           "id": "main",
@@ -10156,8 +10156,7 @@
               },
               "rounds": [
                 "live-technical-round"
-              ],
-              "prompt": true
+              ]
             },
             {
               "id": "js-poll-until",
@@ -10192,8 +10191,7 @@
               },
               "rounds": [
                 "live-technical-round"
-              ],
-              "prompt": true
+              ]
             },
             {
               "id": "react-debug-transcript-sync",
@@ -10270,27 +10268,6 @@
               "rounds": [
                 "coding-assessment"
               ]
-            },
-            {
-              "id": "js-maze-path",
-              "prompt": true,
-              "rounds": [
-                "coding-assessment"
-              ]
-            },
-            {
-              "id": "js-merge-sorted-arrays",
-              "prompt": true,
-              "rounds": [
-                "coding-assessment"
-              ]
-            },
-            {
-              "id": "js-longest-substring-without-repeating",
-              "prompt": true,
-              "rounds": [
-                "coding-assessment"
-              ]
             }
           ]
         }
@@ -10303,7 +10280,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 39,
       "promptCount": 5,
-      "questionCount": 27,
+      "questionCount": 26,
       "variants": [
         {
           "id": "frontend",
@@ -11355,7 +11332,7 @@
       "checkedAt": "2026-10-21",
       "sourceCount": 29,
       "promptCount": 5,
-      "questionCount": 28,
+      "questionCount": 27,
       "variants": [
         {
           "id": "main",
@@ -12127,7 +12104,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 12,
       "promptCount": 0,
-      "questionCount": 45,
+      "questionCount": 41,
       "variants": [
         {
           "id": "frontend",
@@ -13355,9 +13332,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 12,
+      "sourceCount": 19,
       "promptCount": 0,
-      "questionCount": 8,
+      "questionCount": 11,
       "variants": [
         {
           "id": "main",
@@ -14060,9 +14037,9 @@
       "signature": "CS-fundamentals round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 21,
+      "sourceCount": 18,
       "promptCount": 5,
-      "questionCount": 133,
+      "questionCount": 121,
       "variants": [
         {
           "id": "ho-chi-minh",
@@ -14699,7 +14676,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 37,
       "promptCount": 5,
-      "questionCount": 29,
+      "questionCount": 28,
       "variants": [
         {
           "id": "main",
@@ -15255,7 +15232,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 17,
       "promptCount": 0,
-      "questionCount": 22,
+      "questionCount": 21,
       "variants": [
         {
           "id": "engineers",
@@ -15990,7 +15967,7 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 29,
+      "sourceCount": 26,
       "promptCount": 6,
       "questionCount": 10,
       "variants": [
@@ -17285,9 +17262,9 @@
         "x.ai"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 15,
+      "sourceCount": 17,
       "promptCount": 1,
-      "questionCount": 7,
+      "questionCount": 5,
       "variants": [
         {
           "id": "main",
