@@ -574,6 +574,7 @@
 /system-design/netflix-scale-expansion
 /system-design/news-feed-timeline
 /system-design/notification-toast-system
+/system-design/object-triage-console
 /system-design/offline-email-client
 /system-design/realtime-search-debounce-cache
 /system-design/resilient-checkout-payment-flow

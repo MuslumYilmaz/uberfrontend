@@ -1,0 +1,39 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A 20-minute object triage trace",
+      "steps": [
+        {
+          "title": "Start with the loop",
+          "text": "Objects come from a snapshot of everything unreviewed and then from a live stream of changes. The operator moves through a queue of unreviewed objects and flags each one known or unknown with a single key. The flag goes to the server, which keeps it and tells every console. How sensors fuse their reports, the map tiles and roles beyond read and flag are out of scope."
+        },
+        {
+          "title": "Draw the ownership line",
+          "text": "The server owns each object, its version, its flag and the numbered sequence of changes; the object service stays a black box behind its contract. The browser owns the last sequence number it applied, the order of the queue, focus, the flags it has not heard back about and an outbox for flags made offline. It proposes a flag and then shows what the server kept."
+        },
+        {
+          "title": "Keep one object store",
+          "text": "One store keyed by object id holds the latest report for every object. The snapshot fills it along with the sequence number it reflects, and stream events after that number are applied in a batch once per animation frame. A report whose version is not newer than the stored one changes nothing, so a late or replayed event never undoes a newer flag."
+        },
+        {
+          "title": "Keep focus still",
+          "text": "The queue holds the unreviewed objects in first-seen order and is derived from the store. The focused object stays on its row while others arrive: new objects join below it, and a count shows how many came since the operator last jumped. An object someone else flags leaves the queue, and focus moves on only when the focused object itself leaves. The list renders the rows in view."
+        },
+        {
+          "title": "Flag at once, confirm later",
+          "text": "K or U flags the focused object, the row dims as pending and focus moves to the next object. The request carries the version the operator saw and a request id. If another operator flagged it first, the server answers with a conflict and its stored record; the row shows their flag, the live region says so once, and the operator keeps their place. Z sends the previous status the same way."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: lock an object while an operator views it",
+      "text": "A lock taken on focus stops two operators from flagging one object, but it adds a round trip to every move, leaves stale locks behind when a tab closes, and blocks a colleague who only scrolls past. Versioned flags keep every operator at full speed, and a rare conflict costs one announcement and a glance."
+    }
+  ]
+}

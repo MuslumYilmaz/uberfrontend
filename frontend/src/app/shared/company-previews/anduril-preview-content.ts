@@ -273,7 +273,7 @@ export const ANDURIL_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'What does the system design round ask?',
         answer:
-          'One account names it: a 2025 senior onsite asked for the frontend of a system that receives thousands of unidentified objects from an API and lets someone flag each object as known or unknown. A 2024 frontend candidate called the onsite almost all React plus client-side architecture. In general software engineer loops the design questions were specific to defense, and an Anduril engineer on Blind wrote that they will not ask you to design Twitter. The frontend postings describe real-time, map-based interfaces over large data streams, so practise one design in that shape.',
+          'One account names it: a 2025 senior onsite asked for the frontend of a system that receives thousands of unidentified objects from an API and lets someone flag each object as known or unknown. A 2024 frontend candidate called the onsite almost all React plus client-side architecture. In general software engineer loops the design questions were specific to defense, and an Anduril engineer on Blind wrote that they will not ask you to design Twitter. The frontend postings describe real-time, map-based interfaces over large data streams, and the system design row in the question list links a practice case built on this prompt.',
       },
       {
         question: 'Do I need a security clearance?',

@@ -1,0 +1,139 @@
+{
+  "id": "object-triage-console",
+  "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+  "description": "Design a console where operators flag thousands of live, unidentified objects as known or unknown: a snapshot and a resumable stream, one store, a queue that keeps focus still, and versioned flags that survive conflicts.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "concurrency",
+    "error-handling",
+    "frontend-architecture",
+    "keyboard",
+    "performance",
+    "real-time",
+    "state-management",
+    "virtualization"
+  ],
+  "companies": [
+    "anduril"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "seo": {
+    "title": "Live Object Triage Console Frontend System Design",
+    "description": "Design a live triage console: a snapshot and resumable stream, one store, a queue that keeps focus still, and versioned flags with conflicts."
+  },
+  "premiumPreview": {
+    "summary": "Design the frontend of a console where several operators flag thousands of live, unidentified objects as known or unknown, from a resumable stream to versioned flags.",
+    "learningOutcomes": [
+      "Load a snapshot with its sequence number and resume the stream from the last one applied.",
+      "Keep a virtualized triage queue whose focused row stays put while objects arrive.",
+      "Flag with the object's version and a request id, and show the other operator's flag on a conflict.",
+      "Queue flags in an outbox while offline and keep every action on the keyboard."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of three flags and a conflict, the typed store, stream and flag contracts, the throughput budget and the failure playbook."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/object-triage-console.md",
+    "primaryKeyword": "object triage console frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a console where operators flag thousands of live objects as known or unknown.",
+    "readerPromise": "The reader can explain a snapshot plus a resumable stream, one store keyed by object id, a stable virtualized queue, keyboard flags with versions and request ids, conflict handling and an offline outbox.",
+    "uniqueAngle": "Follow one operator through three flags, a conflict with a second operator and a dropped connection, with the server owning every flag and the browser owning focus, order and pending writes.",
+    "factCheckedAt": "2026-11-30",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "anduril",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://frontendlead.com/discuss/t/anduril-senior-front-end-engineer-onsite-interview/1905",
+        "sourceTitle": "Anduril senior front end engineer onsite, May 2025 (FrontendLead)",
+        "checkedAt": "2026-11-30"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "FrontendLead: Anduril senior front end engineer onsite, May 2025",
+      "url": "https://frontendlead.com/discuss/t/anduril-senior-front-end-engineer-onsite-interview/1905",
+      "company": "anduril",
+      "publisher": "FrontendLead",
+      "date": "2025-05",
+      "note": "A senior front end engineer (L5) wrote that the onsite system design round asked for a frontend that receives thousands of unidentified objects from an API and flags each one as known or unknown. This case practises that question; the design and wording are ours."
+    },
+    {
+      "label": "Greenhouse: Anduril Frontend Software Engineer posting, Costa Mesa",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5147775007",
+      "company": "anduril",
+      "publisher": "Greenhouse",
+      "date": "2026-06",
+      "note": "An open frontend posting, first published in June 2026, describes a real-time, map-based interface for sensor data and asks for performant rendering of large data streams. It sets the scale this case assumes."
+    }
+  ],
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the frontend of a console that receives thousands of unidentified objects from an API as a sensor network reports them. An operator works through the objects and flags each one as known or unknown. Several operators work at once, and new objects keep arriving. Walk through how objects reach the screen, how flagging stays fast, and what happens when two operators flag one object or the connection drops.",
+    "constraints": [
+      "Objects arrive faster than one operator can review them.",
+      "Every object has one flag, and the server keeps it.",
+      "Triage works from the keyboard alone."
+    ],
+    "expectedDecisions": [
+      "Load a snapshot with the sequence number it reflects, then apply the stream from that number to one store keyed by object id, in batches once per frame.",
+      "Keep a stable queue: the focused object stays on its row, new objects join below with a count, and the list renders only the rows in view.",
+      "Flag at once with the object's version and a request id; on a conflict, show the other operator's flag and keep the operator's place."
+    ],
+    "prerequisites": [
+      "Server-sent events",
+      "List virtualization",
+      "Optimistic updates"
+    ],
+    "coreSkills": [
+      "Live data with a resumable stream",
+      "Virtualized lists with stable focus",
+      "Versioned writes and conflicts",
+      "Keyboard-first accessible triage"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Arriving objects never move the focused row.",
+        "Each flag carries the object version; a conflict shows the other flag."
+      ],
+      "strongSignals": [
+        "The stream resumes from the last sequence number.",
+        "Flags made while offline wait in an outbox."
+      ],
+      "expertStretch": "Position updates kept out of the list render path.",
+      "redFlag": "Locking an object while an operator views it."
+    }
+  },
+  "contentSchemaVersion": 2
+}

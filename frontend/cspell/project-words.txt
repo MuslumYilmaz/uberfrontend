@@ -131,3 +131,6 @@ Contentful
 microtask
 microtasks
 interruptible
+activedescendant
+keyshortcuts
+unreviewed

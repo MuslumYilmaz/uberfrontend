@@ -508,6 +508,27 @@
             "date": "2024-12"
           }
         ]
+      },
+      {
+        "id": "object-triage-console",
+        "kind": "system-design",
+        "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+        "access": "premium",
+        "route": "/system-design/object-triage-console",
+        "sources": [
+          {
+            "label": "FrontendLead: Anduril senior front end engineer onsite, May 2025",
+            "url": "https://frontendlead.com/discuss/t/anduril-senior-front-end-engineer-onsite-interview/1905",
+            "publisher": "FrontendLead",
+            "date": "2025-05"
+          },
+          {
+            "label": "Greenhouse: Anduril Frontend Software Engineer posting, Costa Mesa",
+            "url": "https://boards.greenhouse.io/andurilindustries/jobs/5147775007",
+            "publisher": "Greenhouse",
+            "date": "2026-06"
+          }
+        ]
       }
     ],
     "apple": [

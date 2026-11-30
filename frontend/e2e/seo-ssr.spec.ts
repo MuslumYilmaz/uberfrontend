@@ -1234,9 +1234,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Anduril',
     path: '/companies/anduril/preview',
-    title: 'Anduril Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Anduril Frontend Interview Questions: 11 Reported + Prep Guide',
     description:
-      'Prepare for an Anduril frontend interview with 10 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
+      'Prepare for an Anduril frontend interview with 11 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
     h1: 'Anduril Frontend Interview Questions',
     kicker: 'Public Anduril prep guide',
     headings: [

@@ -9539,6 +9539,32 @@
     "assetRef": "questions/system-design/hotel-search-page-frontend/meta.json"
   },
   {
+    "id": "object-triage-console",
+    "family": "question",
+    "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+    "route": "/system-design/object-triage-console",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the frontend of a console where several operators flag thousands of live, unidentified objects as known or unknown, from a resumable stream to versioned flags.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "concurrency",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "performance",
+      "real-time",
+      "state-management",
+      "virtualization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/object-triage-console/meta.json"
+  },
+  {
     "id": "messaging-inbox-frontend",
     "family": "question",
     "title": "Design a Real-Time Messaging Inbox",

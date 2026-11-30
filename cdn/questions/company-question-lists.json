@@ -1636,7 +1636,7 @@
       ]
     },
     "anduril": {
-      "total": 10,
+      "total": 11,
       "rounds": [
         {
           "stage": "Technical screen",
@@ -1644,7 +1644,7 @@
         },
         {
           "stage": "Onsite",
-          "count": 1
+          "count": 2
         }
       ],
       "roundNotStated": 7,
@@ -1791,6 +1791,22 @@
           "practice": {
             "route": "/react/trivia/react-rerender-decision-and-render",
             "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "flag-thousands-of-unidentified-objects",
+          "round": "Onsite",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/object-triage-console",
+            "access": "premium"
           },
           "answerGuide": null
         },

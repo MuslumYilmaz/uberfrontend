@@ -14031,6 +14031,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Why a component re-renders when its props did not change', path: '/react/trivia/react-rerender-decision-and-render' },
       },
       {
+        id: 'flag-thousands-of-unidentified-objects',
+        round: 'Onsite',
+        kind: 'Frontend system design',
+        topic: 'Flagging thousands of unidentified objects',
+        question: 'Design a frontend that receives thousands of unidentified objects from an API and lets an operator flag each one as known or unknown. The system design round of a 2025 senior onsite.',
+        sources: [ANDURIL_FL_SENIOR_ONSITE_2025],
+        practice: { label: 'Live object triage console', path: '/system-design/object-triage-console' },
+      },
+      {
         id: 'js-memory-leak-debugging',
         round: 'Onsite',
         kind: 'Web fundamentals',

@@ -364,8 +364,9 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   anduril: {
-    // The 2025 FrontendLead account behind the memory card game is a full-time L2 frontend loop that no stage cites.
-    reportVariants: { 'react-memory-card-game': ['us'] },
+    // The 2025 FrontendLead accounts behind the memory card game (a full-time L2 loop) and the object triage console (a
+    // senior L5 onsite) are United States frontend loops that no stage cites.
+    reportVariants: { 'react-memory-card-game': ['us'], 'object-triage-console': ['us'] },
     variants: [
       {
         id: 'us',

@@ -46,7 +46,7 @@
       "angular": 23,
       "vue": 22,
       "javascript": 57,
-      "systemDesign": 21
+      "systemDesign": 22
     },
     "familyMembers": {
       "accordion": {
@@ -2552,6 +2552,14 @@
       "route": "/system-design/notification-toast-system",
       "kind": "system-design",
       "access": "free",
+      "minutes": 45
+    },
+    "object-triage-console": {
+      "id": "object-triage-console",
+      "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+      "route": "/system-design/object-triage-console",
+      "kind": "system-design",
+      "access": "premium",
       "minutes": 45
     },
     "offline-email-client": {
@@ -5679,7 +5687,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 17,
       "promptCount": 5,
-      "questionCount": 10,
+      "questionCount": 11,
       "variants": [
         {
           "id": "us",
@@ -5688,7 +5696,7 @@
           "ask": "Interviewing for a full-time role?",
           "default": true,
           "sourceCount": 8,
-          "newestReport": "2025-04",
+          "newestReport": "2026-06",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -5814,6 +5822,14 @@
               "rounds": [
                 "onsite"
               ]
+            },
+            {
+              "id": "object-triage-console",
+              "report": {
+                "publisher": "Greenhouse",
+                "date": "2026-06",
+                "posting": true
+              }
             },
             {
               "id": "react-memory-card-game",
@@ -5972,6 +5988,9 @@
             },
             {
               "id": "react-memory-card-game"
+            },
+            {
+              "id": "object-triage-console"
             },
             {
               "id": "js-classes"

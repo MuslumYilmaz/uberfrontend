@@ -157,6 +157,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/system-design/multi-step-form-autosave",
   "/system-design/netflix-scale-expansion",
   "/system-design/news-feed-timeline",
+  "/system-design/object-triage-console",
   "/system-design/realtime-search-debounce-cache",
   "/system-design/scalable-notifications-feed",
   "/system-design/ui-component-state-from-mock",

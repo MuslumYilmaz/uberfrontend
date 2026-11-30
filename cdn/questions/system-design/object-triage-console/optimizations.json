@@ -1,0 +1,164 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Triage console throughput budget",
+      "columns": [
+        "Stage",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "Stream to screen",
+          "One batch of work per frame",
+          "Buffer events and apply them in one requestAnimationFrame callback"
+        ],
+        [
+          "Flag key to next row",
+          "About 50 ms on the target hardware",
+          "Update the store and focus first; send the request after"
+        ],
+        [
+          "Rows in the DOM",
+          "The rows in view plus a small margin",
+          "A fixed row height, so a scroll offset maps to an index"
+        ],
+        [
+          "Memory over a shift",
+          "Bounded however long the console runs",
+          "Evict reviewed objects once Undo and history no longer need them"
+        ],
+        [
+          "Map with thousands of points",
+          "No DOM node per object",
+          "Draw on a canvas and hit-test clicks against the tracks"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Triage console failure playbook",
+      "columns": [
+        "Failure",
+        "Detection",
+        "Response"
+      ],
+      "rows": [
+        [
+          "The stream drops",
+          "An error event, or no event or heartbeat for a while",
+          "Show Reconnecting and resume from the last sequence number; flags keep going to the outbox"
+        ],
+        [
+          "The gap is too large",
+          "A reset event, or the server no longer holds that number",
+          "Reload the snapshot and keep focus if the object is still unreviewed"
+        ],
+        [
+          "Another operator was first",
+          "409 with the current record",
+          "Show the stored flag and who set it, and cancel the pending flag"
+        ],
+        [
+          "The object is gone",
+          "410, or a removed event",
+          "Remove the row and say so if it had focus"
+        ],
+        [
+          "The console is offline",
+          "Requests fail and the browser reports offline",
+          "Keep flags in the outbox with their request ids and send them in order on reconnect"
+        ],
+        [
+          "The operator may not flag",
+          "403 from the flag API",
+          "Stop flagging, keep the queue readable and explain why"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Reconnecting in the middle of a shift"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: a dropped connection during triage",
+      "steps": [
+        {
+          "title": "The connection drops",
+          "text": "At sequence 90,642 the stream errors. A banner says Reconnecting, and the operator keeps flagging."
+        },
+        {
+          "title": "Flags wait in the outbox",
+          "text": "Three flags go to the outbox with their request ids, and their rows show as pending."
+        },
+        {
+          "title": "The stream resumes",
+          "text": "The browser retries with Last-Event-ID 90,642 and receives 57 events; reports that are not newer than the stored versions change nothing."
+        },
+        {
+          "title": "The outbox drains",
+          "text": "The three flags go out in order. Two are stored; the third returns a conflict, because a colleague flagged that object while this console was offline."
+        },
+        {
+          "title": "The operator catches up",
+          "text": "The conflicting row shows the colleague's flag, the banner clears, and the live region announces how many objects are left."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/object-triage-console/triage-flag-lifecycle.svg",
+      "alt": "State diagram of a flag: unreviewed, pending, stored or the other operator's flag, an outbox while offline, and Undo back to pending.",
+      "caption": "A flag stays pending until it is stored or a conflict returns; offline flags wait in the outbox.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: K or U makes a pending flag. A stored reply keeps it, a conflict shows the other operator's flag, an offline flag waits in the outbox, and Undo sends the previous status."
+    },
+    {
+      "type": "checklist",
+      "title": "Triage console tests that protect operators",
+      "items": [
+        "Stream 500 objects while focus sits mid-list; assert the focused row and its scroll offset do not move.",
+        "Flag an object another console flagged first; assert the stored flag shows and focus stays on the row.",
+        "Drop the stream mid-shift; assert flags queue, the stream resumes from the last sequence number and no event is applied twice.",
+        "Replay an older report; assert it does not undo a newer flag.",
+        "Run keyboard-only and screen-reader passes over the queue, the flag keys, Undo and the announcements."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Measure the console by what operators get done: flags per minute, the time from arrival to first flag, the share of flags that conflict and how often the outbox fills. A rising conflict rate means operators overlap, and the queue may need splitting by sensor or area."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "MDN Using server-sent events",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+          "description": "Event ids, Last-Event-ID and reconnection."
+        },
+        {
+          "label": "MDN requestAnimationFrame",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame",
+          "description": "Applying a batch of updates once per frame."
+        },
+        {
+          "label": "WAI-ARIA APG Listbox pattern",
+          "href": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
+          "description": "Keyboard interaction and aria-activedescendant in a long list."
+        },
+        {
+          "label": "MDN 409 Conflict",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409",
+          "description": "Refusing a write made against an outdated version."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

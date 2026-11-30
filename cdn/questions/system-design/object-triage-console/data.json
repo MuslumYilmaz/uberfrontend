@@ -1,0 +1,56 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type TriageStatus = 'unreviewed' | 'known' | 'unknown';\n\ninterface ObjectReport {\n  objectId: string;\n  version: number;\n  status: TriageStatus;\n  flaggedBy: string | null;\n  firstSeenAt: string;\n  sensorId: string;\n}\n\ninterface ObjectTrack {\n  objectId: string;\n  lat: number;\n  lon: number;\n  lastSeenAt: string;\n}\n\ntype StreamEvent =\n  | { seq: number; kind: 'report'; report: ObjectReport }\n  | { seq: number; kind: 'track'; track: ObjectTrack }\n  | { seq: number; kind: 'removed'; objectId: string }\n  | { seq: number; kind: 'reset' };\n\ninterface PendingFlag {\n  requestId: string;\n  objectId: string;\n  status: TriageStatus;\n  baseVersion: number;\n  phase: 'outbox' | 'sending';\n}\n\ntype Connection = 'loading' | 'live' | 'reconnecting' | 'offline';\n\ninterface TriageState {\n  connection: Connection;\n  lastSeq: number;\n  objects: Map<string, ObjectReport>;\n  tracks: Map<string, ObjectTrack>;\n  queue: string[];\n  focusedId: string | null;\n  arrivedSinceJump: number;\n  pending: PendingFlag[];\n  undo: { objectId: string; previous: TriageStatus } | null;\n  notice: string | null;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "object-triage-console-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Triage console update rules",
+      "columns": [
+        "Event",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "A report whose version is not newer than the stored one",
+          "Changes nothing, so a replay never undoes a newer flag"
+        ],
+        [
+          "A report for an object with a pending flag",
+          "Stored; the row keeps showing the pending flag until its reply or echo"
+        ],
+        [
+          "An object flagged by someone else",
+          "Leaves the queue; if it had focus, focus moves to the next object"
+        ],
+        [
+          "A removed object",
+          "Leaves the store and the queue, and a pending flag for it is cancelled"
+        ],
+        [
+          "A track update",
+          "Goes to the tracks map only and never re-sorts the queue"
+        ],
+        [
+          "Reviewed objects",
+          "Kept while Undo and the history panel need them, then evicted to bound memory"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Positions stay out of the list render path",
+      "text": "Positions change many times a second and flags rarely, so positions and lastSeenAt live in a separate tracks map. Only the map layer and the rows in view read it, and a burst of position updates never re-derives the queue."
+    }
+  ]
+}

@@ -1694,6 +1694,165 @@
           ]
         }
       ]
+    },
+    "object-triage-console": {
+      "assertions": [
+        {
+          "id": "server-owns-flags",
+          "target": "visible",
+          "require": [
+            "object service stays a black box behind its contract",
+            "shows what the server kept"
+          ]
+        },
+        {
+          "id": "snapshot-then-stream",
+          "target": "visible",
+          "require": [
+            "sequence number it reflects",
+            "applied in a batch once per animation frame"
+          ]
+        },
+        {
+          "id": "newer-version-wins",
+          "target": "visible",
+          "require": [
+            "not newer than the stored one changes nothing",
+            "never undoes a newer flag"
+          ]
+        },
+        {
+          "id": "focus-stays-still",
+          "target": "visible",
+          "require": [
+            "focused object stays on its row",
+            "rows in view"
+          ]
+        },
+        {
+          "id": "versioned-flags",
+          "target": "all",
+          "require": [
+            "version the operator saw and a request id",
+            "conflict and its stored record",
+            "baseVersion"
+          ]
+        },
+        {
+          "id": "outbox-and-resume",
+          "target": "visible",
+          "require": [
+            "outbox",
+            "Last-Event-ID",
+            "resume from the last sequence number"
+          ]
+        },
+        {
+          "id": "no-locks",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: lock an object"
+          ]
+        },
+        {
+          "id": "keyboard-triage",
+          "target": "visible",
+          "require": [
+            "aria-activedescendant",
+            "aria-keyshortcuts",
+            "never color alone"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "object-triage-console-contract",
+          "name": "TriageState",
+          "requiredMembers": [
+            "connection",
+            "lastSeq",
+            "objects",
+            "tracks",
+            "queue",
+            "focusedId",
+            "arrivedSinceJump",
+            "pending",
+            "undo",
+            "notice"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "TriageStatus",
+          "requiredLiterals": [
+            "unreviewed",
+            "known",
+            "unknown"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "ObjectReport",
+          "requiredMembers": [
+            "objectId",
+            "version",
+            "status",
+            "flaggedBy",
+            "firstSeenAt",
+            "sensorId"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "StreamEvent",
+          "requiredLiterals": [
+            "report",
+            "track",
+            "removed",
+            "reset"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "PendingFlag",
+          "requiredMembers": [
+            "requestId",
+            "objectId",
+            "status",
+            "baseVersion",
+            "phase"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "FlagRequest",
+          "requiredMembers": [
+            "status",
+            "baseVersion",
+            "requestId"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "FlagResult",
+          "requiredLiterals": [
+            "stored",
+            "conflict",
+            "gone",
+            "forbidden"
+          ]
+        },
+        {
+          "group": "object-triage-console-contract",
+          "name": "Connection",
+          "requiredLiterals": [
+            "loading",
+            "live",
+            "reconnecting",
+            "offline"
+          ]
+        }
+      ]
     }
   }
 }

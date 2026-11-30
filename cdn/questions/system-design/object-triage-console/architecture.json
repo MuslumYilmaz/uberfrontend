@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Who owns each part of the triage console",
+      "columns": [
+        "Part",
+        "Owns",
+        "Talks to"
+      ],
+      "rows": [
+        [
+          "TriageView",
+          "The virtualized queue, the key legend, the connection banner and Undo",
+          "TriageStore"
+        ],
+        [
+          "TriageStore",
+          "Objects by id, the last sequence number, the queue, focus, pending flags and the outbox",
+          "The three clients"
+        ],
+        [
+          "SnapshotClient",
+          "Paged loads of the current objects with the sequence number they reflect",
+          "The objects API"
+        ],
+        [
+          "ObjectStream",
+          "Server-sent events from a sequence number, with retries and a heartbeat",
+          "The event endpoint"
+        ],
+        [
+          "FlagClient",
+          "Flag requests that carry a base version and a request id",
+          "The flag API"
+        ],
+        [
+          "MapLayer",
+          "Positions drawn on a canvas, and the selection it shares with the queue",
+          "TriageStore"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One store fed by a snapshot and a resumable stream, versioned flags out",
+      "text": "SnapshotClient loads the unreviewed objects and the sequence number they reflect. ObjectStream opens from that number, and TriageStore applies each StreamEvent batch once per frame to a Map keyed by objectId, keeping a report only when its version is newer. The queue derives from the store, and TriageView renders the rows in view around focusedId. A flag key adds a PendingFlag at once; FlagClient sends it with baseVersion and requestId, a stored reply or the stream echo confirms it, and a conflict replaces it with the stored record.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: three flags and a conflict",
+      "steps": [
+        {
+          "title": "The console loads",
+          "text": "The snapshot returns 4,812 unreviewed objects at sequence 90,210, and the stream opens from there. Focus lands on object 1187, the oldest in the queue."
+        },
+        {
+          "title": "The operator works fast",
+          "text": "K marks 1187 known and focus moves to 1188; U marks 1188 unknown. Both rows dim as pending until the replies confirm them at versions 4 and 2."
+        },
+        {
+          "title": "Objects keep arriving",
+          "text": "Twelve objects arrive meanwhile. They join the end of the queue, the row under focus stays where it is, and a count of 12 new appears in the header."
+        },
+        {
+          "title": "Another operator was first",
+          "text": "The operator presses K on 1189, but a colleague flagged it unknown a moment earlier. The server answers with a conflict and the stored record at version 3."
+        },
+        {
+          "title": "The console shows the outcome",
+          "text": "The row shows unknown with the colleague's name, the live region announces it once, and focus stays on 1189 so the operator can read the row before moving on."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/object-triage-console/triage-console-data-flow.svg",
+      "alt": "Flow from the snapshot and the event stream into one triage store, out to the queue and the map, and flags from the keyboard to the flag API and back.",
+      "caption": "The snapshot and the stream fill one store; the queue and the map read it, and flags leave it with a version.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: The snapshot and the stream fill the triage store from a sequence number, the queue and the map render from it, and flags leave it with a version and a request id."
+    }
+  ]
+}
