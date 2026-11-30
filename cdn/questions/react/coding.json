@@ -39281,7 +39281,7 @@
     "frameworkTests": [
       {
         "id": "board-drop-on-column",
-        "name": "Dropping a card on another column puts it at the end of that column and updates both counts",
+        "name": "Dropping a card on a column, its own included, puts it at the end of that column and updates the counts",
         "steps": [
           {
             "type": "dragDrop",
@@ -39604,7 +39604,7 @@
       },
       {
         "id": "board-move-buttons",
-        "name": "Move buttons send a card to the end of the column before or after it, named for it and disabled at the edges",
+        "name": "Move buttons send a card to the end of the column before or after it, named for it and disabled at the edges, and a column they empty still takes a drop",
         "steps": [
           {
             "type": "expectName",

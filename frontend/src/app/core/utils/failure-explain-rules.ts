@@ -2011,7 +2011,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Make each card draggable and put its key in the data transfer on dragstart.',
         'Cancel dragover on the columns, or the browser never fires drop there; read the key back in drop.',
-        'Insert the card before the card under the pointer, or at the column\'s end, and leave the board alone when no column\'s order would change.',
+        'Insert the card before the card under the pointer, or at the end of the column, its own included, and leave the board alone when no column\'s order would change.',
       ],
       confidence: 0.8,
     }),
@@ -2024,10 +2024,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-drag-drop-board-buttons',
       title: 'Give every move a button and an announcement',
-      why: buildProgressAwareWhy(snapshot, 'These checks click the move buttons and read their names, their disabled states and the status line.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks click the move buttons and read their names, their disabled states and the status line, then drop a card on a column the buttons emptied.'),
       actions: [
         'Name each button Move <key> to <column>, and disable it where there is no column to move to.',
         'Move the card to the end of that column, and after a real move set the status to <key> moved to <column>.',
+        'Keep a column on the board, with its list and a count of 0, after its last card leaves, so it still takes a drop.',
       ],
       confidence: 0.78,
     }),
@@ -2119,11 +2120,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'vue-dialog-on-demand-centred',
     questionId: 'vue-dialog-on-demand',
     priority: 90,
-    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['middle of the viewport']),
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['middle of the viewport', 'middle of a viewport']),
     buildHint: (snapshot) => ({
       ruleId: 'vue-dialog-on-demand-centred',
       title: 'Fix the backdrop to the viewport and centre the dialog in it',
-      why: buildProgressAwareWhy(snapshot, 'This check measures the backdrop and the dialog in an 800 by 600 viewport.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks measure the backdrop and the dialog in an 800 by 600 viewport, then the dialog again in a 1200 by 900 one.'),
       actions: [
         'Give .dialog-backdrop position: fixed and inset: 0.',
         'Centre .dialog in it across and down, for example as a one-cell grid with place-items: center, without stretching it to the full height.',
