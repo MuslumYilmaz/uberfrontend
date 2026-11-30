@@ -39221,5 +39221,526 @@
       "title": "React Document Outline: Heading Tree, Focus and Folding",
       "description": "Practise a React document outline: a tree of headings nested by level, unique ids for repeats, entries that move focus, and sections that fold."
     }
+  },
+  {
+    "id": "react-drag-drop-board",
+    "title": "Issue Board With Drag and Drop Between Columns",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "drag-drop",
+      "state",
+      "event-handlers",
+      "lists",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "uber"
+    ],
+    "sources": [
+      {
+        "label": "LeetCode: Uber frontend engineer (L5A) interview, September 2025",
+        "url": "https://leetcode.com/discuss/post/7228490/",
+        "publisher": "LeetCode",
+        "date": "2025-09",
+        "note": "A frontend engineer (L5A) candidate wrote that an Uber round asked them to build drag and drop like Jira's in React within an hour, with MDN documentation open. This item practises an issue board in React; it is not the reported task.",
+        "company": "uber"
+      }
+    ],
+    "description": {
+      "summary": "Build an issue board in React whose cards move by HTML drag and drop: onto a column to go to its end, onto another card to go right before it, within a column or across. Move buttons give the same moves without dragging, and every move is announced. The checks drag with the browser's drag events. An Uber round asked for Jira-style drag and drop in React. Concepts: react, drag and drop, ordered state, accessibility.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `COLUMNS`, `ISSUES` and the markup are given: a `section.column` per column with its `data-column`, a `.count` in its heading and a `ul.cards`; an `li.card` per issue with its `data-key` and the `.move-prev` and `.move-next` buttons; and the `.announce` status line.",
+          "Task 1: make every `.card` draggable with the HTML Drag and Drop API. Dropping a card on a column puts it at the end of that column; dropping it on another card puts it right before that card, in that card's column, which also reorders the cards of one column. Each `.count` shows how many cards its column holds.",
+          "Task 2: `.move-next` and `.move-prev` move a card to the end of the column after or before its own. Each is named `Move <key> to <column>`, such as `Move FA-1 to In progress`, and is disabled where there is no such column.",
+          "Task 3: after a move, `.announce` reads `<key> moved to <column>`. A drop that leaves the card where it was changes nothing and announces nothing."
+        ],
+        "expectedBehavior": [
+          "Dragging FA-2 onto In progress lists FA-4, then FA-2 there, and both counts change.",
+          "Dragging FA-3 onto the FA-4 card puts FA-3 right above FA-4.",
+          "Dropping FA-1 on itself, or right before FA-2 where it already is, changes nothing."
+        ],
+        "implementationNotes": [
+          "The checks drag cards with the browser's drag events: dragstart on the card, dragenter and dragover where it goes, a drop only if that element cancels dragover, then dragend. As in a browser, data set in dragstart can be read only in drop.",
+          "Drops land on a column's `ul.cards` or on a card. The checks then read the `data-key` of each column's cards in order, the counts, the buttons' names and disabled states, and `.announce`."
+        ],
+        "techFocus": [
+          "HTML Drag and Drop API",
+          "Ordered state updates",
+          "An alternative to dragging",
+          "Announcing changes"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "board-drop-on-column",
+        "name": "Dropping a card on another column puts it at the end of that column and updates both counts",
+        "steps": [
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-2\"]",
+            "to": {
+              "selector": ".column[data-column=\"doing\"] .cards"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-3"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"todo\"] .count",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-2"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-1\"]",
+            "to": {
+              "selector": ".column[data-column=\"done\"] .cards"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"done\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"done\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-5"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"done\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"done\"] .count",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-3"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"todo\"] .count",
+            "text": "1",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "board-drop-on-card",
+        "name": "Dropping a card on another card puts it right before that card, in its column or the same one",
+        "steps": [
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-3\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-4\"]"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-3"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-2"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"todo\"] .count",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-2\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-1\"]"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"todo\"] .count",
+            "text": "2",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "board-drop-in-place",
+        "name": "A drop that leaves a card where it was changes nothing and announces nothing",
+        "steps": [
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-4\"]",
+            "to": {
+              "selector": ".column[data-column=\"doing\"] .cards"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-1\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-1\"]"
+            }
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-1\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-2\"]"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "count": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"todo\"] .card",
+            "index": 2,
+            "attribute": "data-key",
+            "expected": "FA-3"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"todo\"] .count",
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".announce",
+            "text": "",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "board-move-buttons",
+        "name": "Move buttons send a card to the end of the column before or after it, named for it and disabled at the edges",
+        "steps": [
+          {
+            "type": "expectName",
+            "selector": ".card[data-key=\"FA-1\"] .move-next",
+            "text": "Move FA-1 to In progress",
+            "match": "equals"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".card[data-key=\"FA-1\"] .move-prev",
+            "disabled": true
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".card[data-key=\"FA-5\"] .move-next",
+            "disabled": true
+          },
+          {
+            "type": "click",
+            "selector": ".card[data-key=\"FA-1\"] .move-next"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": ".card[data-key=\"FA-1\"] .move-prev",
+            "text": "Move FA-1 to To do",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card[data-key=\"FA-5\"] .move-prev"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 2,
+            "attribute": "data-key",
+            "expected": "FA-5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"done\"] .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"done\"] .count",
+            "text": "0",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "board-announces",
+        "name": "Each move is announced in a polite status region as <key> moved to <column>",
+        "steps": [
+          {
+            "type": "expectLiveRegion",
+            "selector": ".announce",
+            "politeness": "polite"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-2\"]",
+            "to": {
+              "selector": ".column[data-column=\"doing\"] .cards"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".announce",
+            "text": "FA-2 moved to In progress",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card[data-key=\"FA-4\"] .move-next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".announce",
+            "text": "FA-4 moved to Done",
+            "match": "equals"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-drag-drop-board.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-drag-drop-board"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-drag-drop-board-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-drag-drop-board.v1.json",
+    "premiumPreview": {
+      "summary": "Build a React issue board with HTML drag and drop: cards that move to a column's end or right before another card, move buttons for people who cannot drag, and announced moves.",
+      "learningOutcomes": [
+        "Run a drag with dragstart, dragover and drop, and know why dragover must be cancelled.",
+        "Place a card at a column's end or before another card with one ordered state update.",
+        "Give every drag a button alternative, named for where it goes and disabled at the edges.",
+        "Announce real moves in a status region and stay quiet when nothing moved."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The issues stay one ordered array in state; each column renders its issues in array order. A drag puts the card's key in the data transfer, every column cancels dragover so it can take a drop, and the drop reads the key and asks one function where the card goes: before the card under the pointer, or at the end. The same function serves the move buttons, and it returns the same array when nothing moves, so nothing is announced then.",
+      "approaches": [
+        {
+          "title": "One ordered array and one place function",
+          "prose": "1. `ISSUES` is the order of the board: a column shows its issues in the order the array holds them, so moving a card means moving it in the array and changing its column.\n2. Each card is `draggable`. Its dragstart writes the card's key into the data transfer, the one value a drop can read.\n3. Each column cancels dragover. A browser only drops on an element that does; without it, the drop event never comes.\n4. The drop reads the key back and looks for the card under the pointer with `closest('.card')`: on a card, the dragged card goes right before it; anywhere else in the column, at the end.\n5. `place` takes the card out and inserts it with its new column before the given card or at the end. It compares each column's order before and after, and returns the old array when none changed, so a drop in place is a no-op even if the card moved within the array.\n6. The move buttons call the same function with the neighbouring column and no card to go before. Each is named for its destination and disabled where there is none.\n7. A real move sets the message `<key> moved to <column>` in the status region.\n\n**Follow-ups an interviewer asks**\n- A drop indicator: show a line where the card would land while it is dragged over the board.\n- Touch: phones do not fire HTML drag events, so add pointer events or a library that does.\n- Persistence: save the order and roll a move back when the server refuses it.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type ColumnId = 'todo' | 'doing' | 'done';\n\nexport const COLUMNS: Array<{ id: ColumnId; title: string }> = [\n  { id: 'todo', title: 'To do' },\n  { id: 'doing', title: 'In progress' },\n  { id: 'done', title: 'Done' },\n];\n\nexport interface Issue {\n  key: string;\n  title: string;\n  column: ColumnId;\n}\n\n/** Given: the issues at the start, in board order: each column lists its issues in the order they appear here. */\nexport const ISSUES: Issue[] = [\n  { key: 'FA-1', title: 'Set up the board', column: 'todo' },\n  { key: 'FA-2', title: 'Add the login form', column: 'todo' },\n  { key: 'FA-3', title: 'Write the API client', column: 'todo' },\n  { key: 'FA-4', title: 'Fix the date picker', column: 'doing' },\n  { key: 'FA-5', title: 'Ship the release notes', column: 'done' },\n];\n\nconst titleOf = (id: ColumnId) => COLUMNS.find((column) => column.id === id)?.title ?? id;\n\n/** Each column's keys in order: what the board shows, whatever order the array keeps between columns. */\nconst layout = (issues: Issue[]) =>\n  COLUMNS.map((column) => issues.filter((issue) => issue.column === column.id).map((issue) => issue.key).join(',')).join('|');\n\n/** The issues with `key` moved to `column`, before `beforeKey` or at the end; the same array when nothing moves. */\nfunction place(issues: Issue[], key: string, column: ColumnId, beforeKey: string | null): Issue[] {\n  const card = issues.find((issue) => issue.key === key);\n  if (!card || beforeKey === key) return issues;\n  const rest = issues.filter((issue) => issue.key !== key);\n  const moved = { ...card, column };\n  const index = beforeKey === null ? -1 : rest.findIndex((issue) => issue.key === beforeKey);\n  const next = index < 0 ? [...rest, moved] : [...rest.slice(0, index), moved, ...rest.slice(index)];\n  return layout(next) === layout(issues) ? issues : next;\n}\n\nexport default function App() {\n  const [issues, setIssues] = useState<Issue[]>(ISSUES);\n  const [message, setMessage] = useState('');\n\n  const move = (key: string, column: ColumnId, beforeKey: string | null) => {\n    const next = place(issues, key, column, beforeKey);\n    if (next === issues) return;\n    setIssues(next);\n    setMessage(`${key} moved to ${titleOf(column)}`);\n  };\n\n  const onDrop = (event: React.DragEvent<HTMLElement>, column: ColumnId) => {\n    event.preventDefault();\n    const key = event.dataTransfer.getData('text/plain');\n    const over = (event.target as Element).closest('.card');\n    move(key, column, over ? over.getAttribute('data-key') : null);\n  };\n\n  return (\n    <main className=\"board-page\">\n      <h1 className=\"board-title\">Sprint board</h1>\n      <div className=\"board\">\n        {COLUMNS.map((column, columnIndex) => {\n          const cards = issues.filter((issue) => issue.column === column.id);\n          const prev = COLUMNS[columnIndex - 1];\n          const next = COLUMNS[columnIndex + 1];\n          return (\n            <section\n              key={column.id}\n              className=\"column\"\n              data-column={column.id}\n              aria-labelledby={`title-${column.id}`}\n              onDragOver={(event) => event.preventDefault()}\n              onDrop={(event) => onDrop(event, column.id)}\n            >\n              <h2 id={`title-${column.id}`} className=\"column-title\">\n                {column.title} <span className=\"count\">{cards.length}</span>\n              </h2>\n              <ul className=\"cards\">\n                {cards.map((issue) => (\n                  <li\n                    key={issue.key}\n                    className=\"card\"\n                    data-key={issue.key}\n                    draggable\n                    onDragStart={(event) => {\n                      event.dataTransfer.setData('text/plain', issue.key);\n                      event.dataTransfer.effectAllowed = 'move';\n                    }}\n                  >\n                    <span className=\"card-key\">{issue.key}</span>\n                    <span className=\"card-title\">{issue.title}</span>\n                    <span className=\"card-moves\">\n                      <button\n                        type=\"button\"\n                        className=\"move-prev\"\n                        aria-label={prev ? `Move ${issue.key} to ${prev.title}` : `Move ${issue.key} back`}\n                        disabled={!prev}\n                        onClick={() => prev && move(issue.key, prev.id, null)}\n                      >\n                        ←\n                      </button>\n                      <button\n                        type=\"button\"\n                        className=\"move-next\"\n                        aria-label={next ? `Move ${issue.key} to ${next.title}` : `Move ${issue.key} on`}\n                        disabled={!next}\n                        onClick={() => next && move(issue.key, next.id, null)}\n                      >\n                        →\n                      </button>\n                    </span>\n                  </li>\n                ))}\n              </ul>\n            </section>\n          );\n        })}\n      </div>\n      <p className=\"announce\" role=\"status\">\n        {message}\n      </p>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Drag and Drop Board: Jira-Style Columns and Cards",
+      "description": "Practise a React issue board with HTML drag and drop: move cards between and within columns, add move buttons as an alternative, and announce every move."
+    }
   }
 ]

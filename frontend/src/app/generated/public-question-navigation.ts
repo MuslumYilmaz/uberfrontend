@@ -502,6 +502,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "html",
     "kind": "coding",
+    "title": "Fix the Mistakes in a Broken HTML Page",
+    "route": "/html/coding/html-fix-broken-page"
+  },
+  {
+    "tech": "html",
+    "kind": "coding",
     "title": "Forms: Validation and Required Fields",
     "route": "/html/coding/html-forms-validation-required"
   },

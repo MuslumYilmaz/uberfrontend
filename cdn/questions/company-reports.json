@@ -581,6 +581,22 @@
         ]
       },
       {
+        "id": "html-fix-broken-page",
+        "kind": "coding",
+        "tech": "html",
+        "title": "Fix the Mistakes in a Broken HTML Page",
+        "access": "free",
+        "route": "/html/coding/html-fix-broken-page",
+        "sources": [
+          {
+            "label": "Taro: Apple front end developer interview, 2022 (approximate date)",
+            "url": "https://www.jointaro.com/interviews/companies/apple/experiences/front-end-developer-cupertino-ca-july-1-2022-no-offer-negative-9299c7ea/",
+            "publisher": "Taro",
+            "date": "2022-07"
+          }
+        ]
+      },
+      {
         "id": "js-stack-queue-implementation",
         "kind": "coding",
         "tech": "javascript",
@@ -3062,6 +3078,22 @@
             "url": "https://leetcode.com/discuss/post/7506720/",
             "publisher": "LeetCode",
             "date": "2026-01"
+          }
+        ]
+      },
+      {
+        "id": "react-drag-drop-board",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Issue Board With Drag and Drop Between Columns",
+        "access": "premium",
+        "route": "/react/coding/react-drag-drop-board",
+        "sources": [
+          {
+            "label": "LeetCode: Uber frontend engineer (L5A) interview, September 2025",
+            "url": "https://leetcode.com/discuss/post/7228490/",
+            "publisher": "LeetCode",
+            "date": "2025-09"
           }
         ]
       },

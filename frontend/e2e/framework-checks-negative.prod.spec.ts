@@ -9,7 +9,9 @@ import { getMonacoModelValue, setMonacoModelValue } from './helpers';
 // solutions agents wrote in the 2026-11-10 persona round, which passed the old one-check tasks, and official
 // solutions the checks caught out before they were fixed. Each case names the checks its bugs must fail.
 type Framework = 'react' | 'angular' | 'vue';
-type WrongCase = { framework: Framework; id: string; premium?: boolean; fixture?: string; fails: string[] };
+// `file` is the workspace file the fixture replaces when it is not the framework's entry file; it must be the task's
+// open file, the one the editor holds a model for.
+type WrongCase = { framework: Framework; id: string; premium?: boolean; fixture?: string; file?: string; fails: string[] };
 
 const ENTRY_FILE: Record<Framework, string> = {
   react: 'src/App.tsx',
@@ -101,6 +103,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-minesweeper'],
   ['react', 'react-journey-date-calendar', 'premium'],
   ['react', 'react-doc-outline', 'premium'],
+  ['react', 'react-drag-drop-board', 'premium'],
   ['angular', 'angular-like-button', 'premium'],
   ['angular', 'angular-dynamic-counter-buttons', 'premium'],
   ['angular', 'angular-image-slider-starter', 'premium'],
@@ -112,6 +115,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['vue', 'vue-image-slider', 'premium'],
   ['vue', 'vue-dynamic-table', 'premium'],
   ['vue', 'vue-tictactoe', 'premium'],
+  ['vue', 'vue-dialog-on-demand', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1114,6 +1118,24 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-doc-outline', premium: true, fixture: 'react-outline-toggle-unannounced.tsx', fails: ['outline-collapse'] },
   { framework: 'react', id: 'react-doc-outline', premium: true, fixture: 'react-outline-toggle-on-every-entry.tsx', fails: ['outline-collapse'] },
   { framework: 'react', id: 'react-doc-outline', premium: true, fixture: 'react-outline-collapse-state-in-items.tsx', fails: ['outline-collapse'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-not-draggable.tsx', fails: ['board-drop-on-column', 'board-drop-on-card', 'board-drop-in-place', 'board-announces'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-dragover-not-cancelled.tsx', fails: ['board-drop-on-column', 'board-drop-on-card', 'board-drop-in-place', 'board-announces'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-always-at-end.tsx', fails: ['board-drop-on-card', 'board-drop-in-place'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-after-the-card.tsx', fails: ['board-drop-on-card', 'board-drop-in-place'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-no-reorder-in-column.tsx', fails: ['board-drop-on-card'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-counts-stay.tsx', fails: ['board-drop-on-column', 'board-drop-on-card', 'board-move-buttons'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-edge-buttons-enabled.tsx', fails: ['board-move-buttons'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-buttons-move-to-top.tsx', fails: ['board-move-buttons'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-unnamed-buttons.tsx', fails: ['board-move-buttons'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-silent.tsx', fails: ['board-announces'] },
+  { framework: 'react', id: 'react-drag-drop-board', premium: true, fixture: 'react-board-announces-no-move.tsx', fails: ['board-drop-in-place'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-in-app.ts', file: 'src/createDialog.ts', fails: ['dialog-mounts-on-demand'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-never-unmounted.ts', file: 'src/createDialog.ts', fails: ['dialog-confirm', 'dialog-dismiss'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-host-left.ts', file: 'src/createDialog.ts', fails: ['dialog-confirm', 'dialog-dismiss'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-always-true.ts', file: 'src/createDialog.ts', fails: ['dialog-dismiss'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-never-resolves.ts', file: 'src/createDialog.ts', fails: ['dialog-confirm', 'dialog-dismiss'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-focus-stays.ts', file: 'src/createDialog.ts', fails: ['dialog-focus'] },
+  { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-focus-lost.ts', file: 'src/createDialog.ts', fails: ['dialog-focus'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();
@@ -1198,7 +1220,7 @@ test.describe('Fully checked framework tasks fail what misses their requirements
       await page.goto(`/${wrong.framework}/coding/${wrong.id}`);
       await expect(page.getByTestId('coding-detail-page')).toBeVisible();
       await page.waitForFunction(() => ((window as any).monaco?.editor?.getModels?.() || []).length > 0, undefined, { timeout: 30_000 });
-      await loadEntryFile(page, ENTRY_FILE[wrong.framework], code);
+      await loadEntryFile(page, wrong.file ?? ENTRY_FILE[wrong.framework], code);
 
       const results = await runChecks(page, checks.length);
       const failed = results.filter((result) => !result.passed).map((result) => result.name);

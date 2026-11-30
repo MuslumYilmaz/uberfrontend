@@ -1,0 +1,85 @@
+{
+  "questionId": "vue-dialog-on-demand",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import { createApp } from 'vue';\nimport ConfirmDialog from './ConfirmDialog.vue';\n\nexport interface DialogOptions {\n  title: string;\n  message: string;\n  confirmLabel?: string;\n}\n\n/** Mounts a ConfirmDialog on demand and resolves with its answer once it is gone again. */\nexport function createDialog(options: DialogOptions): Promise<boolean> {\n  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;\n  const host = document.createElement('div');\n  host.className = 'dialog-host';\n  document.body.appendChild(host);\n\n  return new Promise((resolve) => {\n    const app = createApp(ConfirmDialog, {\n      ...options,\n      onClose: (confirmed: boolean) => {\n        app.unmount();\n        host.remove();\n        opener?.focus();\n        resolve(confirmed);\n      },\n    });\n    app.mount(host);\n    host.querySelector<HTMLElement>('.dialog-ok')?.focus();\n  });\n}\n",
+      "nodes": [
+        {
+          "id": "n1-opener",
+          "title": "The opener is remembered first",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;"
+          },
+          "why": "Focus is about to move into the dialog; reading the active element now is the only way to know where to return it.",
+          "alternative": "Return focus to the Delete button by selector.",
+          "tradeoff": "Works for one page, but a dialog opened from a menu or a shortcut would send focus somewhere unrelated."
+        },
+        {
+          "id": "n2-host",
+          "title": "Each dialog gets its own host",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "document.body.appendChild(host);"
+          },
+          "why": "A host at the end of the body sits above the page's stacking contexts and outside its overflow, and removing it removes every trace.",
+          "alternative": "Mount into a fixed container that stays in the page.",
+          "tradeoff": "One container saves an element per dialog, but two dialogs would fight over it."
+        },
+        {
+          "id": "n3-create-app",
+          "title": "createApp mounts the dialog outside the templates",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const app = createApp(ConfirmDialog, {"
+          },
+          "why": "createApp takes a component and root props, which is what Vue 2's Vue.extend with propsData did.",
+          "alternative": "Use h() and render() from vue on the host.",
+          "tradeoff": "render keeps the dialog in the calling app's context, with its plugins, at the cost of calling render(null, host) to unmount."
+        },
+        {
+          "id": "n4-close",
+          "title": "The close event resolves the promise",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "onClose: (confirmed: boolean) => {"
+          },
+          "why": "Root props that start with on become listeners, so the dialog's close event lands in the promise without the dialog knowing about promises.",
+          "alternative": "Resolve from a watcher on a reactive answer.",
+          "tradeoff": "A watcher adds state for a single event, and resolving after cleanup gets harder to order."
+        },
+        {
+          "id": "n5-cleanup",
+          "title": "Unmount, then remove the host",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "host.remove();"
+          },
+          "why": "unmount runs the dialog's teardown and empties the host; removing the host leaves the body as it was.",
+          "alternative": "Only remove the host element.",
+          "tradeoff": "The DOM would look clean, but the app and its watchers would stay alive in memory."
+        },
+        {
+          "id": "n6-focus",
+          "title": "Focus moves to the confirm button",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "host.querySelector<HTMLElement>('.dialog-ok')?.focus();"
+          },
+          "why": "A keyboard user lands on the decision, and Escape then reaches the dialog's own key listener.",
+          "alternative": "Focus Cancel instead.",
+          "tradeoff": "Safer for destructive actions, and a common choice; the task asks for the confirm button."
+        }
+      ]
+    }
+  }
+}

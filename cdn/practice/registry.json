@@ -2472,6 +2472,28 @@
     "assetRef": "questions/html/trivia.json#html-dom-tree-structure"
   },
   {
+    "id": "html-fix-broken-page",
+    "family": "question",
+    "title": "Fix the Mistakes in a Broken HTML Page",
+    "route": "/html/coding/html-fix-broken-page",
+    "tech": "html",
+    "difficulty": "intermediate",
+    "summary": "Find and fix the mistakes in the HTML of a running club's page: an image with no text alternative, lists the browser pulls apart, a link that never ends, skipped heading levels and a sign-up form whose labels, fields and buttons do not work as written.",
+    "tags": [
+      "html",
+      "debugging",
+      "semantics",
+      "forms",
+      "labels",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/html/coding.json#html-fix-broken-page"
+  },
+  {
     "id": "html-forms-validation-required",
     "family": "question",
     "title": "Forms: Validation and Required Fields",
@@ -7988,6 +8010,29 @@
     "assetRef": "questions/react/coding.json#react-chips-input-autocomplete"
   },
   {
+    "id": "react-drag-drop-board",
+    "family": "question",
+    "title": "Issue Board With Drag and Drop Between Columns",
+    "route": "/react/coding/react-drag-drop-board",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React issue board with HTML drag and drop: cards that move to a column's end or right before another card, move buttons for people who cannot drag, and announced moves.",
+    "tags": [
+      "react",
+      "drag-drop",
+      "state",
+      "event-handlers",
+      "lists",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-drag-drop-board"
+  },
+  {
     "id": "react-journey-date-calendar",
     "family": "question",
     "title": "Journey Date Calendar With Month Navigation",
@@ -10269,6 +10314,29 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-computed-vs-watchers"
+  },
+  {
+    "id": "vue-dialog-on-demand",
+    "family": "question",
+    "title": "Confirm Dialog Created on Demand",
+    "route": "/vue/coding/vue-dialog-on-demand",
+    "tech": "vue",
+    "difficulty": "intermediate",
+    "summary": "Build createDialog in Vue 3: mount a confirm dialog outside any template, return a promise of the answer, clean up after it and move focus in and back.",
+    "tags": [
+      "vue",
+      "components",
+      "promises",
+      "dialog",
+      "focus",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/vue/coding.json#vue-dialog-on-demand"
   },
   {
     "id": "vue-contact-form-starter",

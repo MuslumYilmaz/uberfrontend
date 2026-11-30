@@ -200,6 +200,7 @@
 /html/coding/html-basic-structure
 /html/coding/html-contact-form-labeled
 /html/coding/html-dialog-confirm-a11y
+/html/coding/html-fix-broken-page
 /html/coding/html-forms-validation-required
 /html/coding/html-head-seo-basics
 /html/coding/html-inline-vs-block
@@ -467,6 +468,7 @@
 /react/coding/react-debug-transcript-sync
 /react/coding/react-dice-roller
 /react/coding/react-doc-outline
+/react/coding/react-drag-drop-board
 /react/coding/react-dynamic-counter-buttons
 /react/coding/react-dynamic-table
 /react/coding/react-event-log-design-spec
@@ -633,6 +635,7 @@
 /vue/coding/vue-contact-form-starter
 /vue/coding/vue-counter
 /vue/coding/vue-debounced-search
+/vue/coding/vue-dialog-on-demand
 /vue/coding/vue-dynamic-counter-buttons
 /vue/coding/vue-dynamic-table
 /vue/coding/vue-filterable-user-list

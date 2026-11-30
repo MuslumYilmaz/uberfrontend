@@ -1704,8 +1704,9 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
   },
   uber: {
     // The 2025 SDE 2 account is cited on the phone screen, the algorithms round and the specialization; its memory game
-    // was the specialization's task.
-    reportRounds: { 'react-memory-card-game': ['frontend-specialization'] },
+    // was the specialization's task. The 2025 L5A account is cited on the algorithms round and the specialization; its
+    // Jira-style drag and drop was the specialization's task.
+    reportRounds: { 'react-memory-card-game': ['frontend-specialization'], 'react-drag-drop-board': ['frontend-specialization'] },
     variants: [
       {
         id: 'main',

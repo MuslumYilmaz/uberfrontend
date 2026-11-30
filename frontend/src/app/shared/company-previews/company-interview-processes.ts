@@ -6728,6 +6728,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Errors in an existing HTML page',
         question: 'Fix as many errors as you can in an existing HTML page.',
         sources: [APPLE_AP3],
+        practice: { label: 'Fix the mistakes in a broken HTML page', path: '/html/coding/html-fix-broken-page' },
       },
       {
         id: 'array-prototype-methods',
@@ -7149,6 +7150,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Jira-style drag and drop',
         question: 'Build drag and drop like Jira\'s in React, in an hour, with MDN documentation open to consult.',
         sources: [UBER_L5A_BANGALORE_2025],
+        practice: { label: 'Issue board with drag and drop between columns', path: '/react/coding/react-drag-drop-board' },
       },
       {
         id: 'typeahead-search',
@@ -12321,6 +12323,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'In Vue, write a vertically centred dialog that is not mounted as a component in the template but created when it is needed, through a createDialog call; the interviewer had Vue.extend in mind.',
         sources: [SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'Confirm dialog created on demand', path: '/vue/coding/vue-dialog-on-demand' },
       },
       {
         id: 'react-one-way-data-flow',

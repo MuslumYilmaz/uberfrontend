@@ -2694,8 +2694,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/coding/html-fix-broken-page",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11930,8 +11933,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/coding/vue-dialog-on-demand",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14380,8 +14386,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-drag-drop-board",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

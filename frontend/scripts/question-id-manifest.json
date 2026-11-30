@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T08:28:57.312Z",
+  "generatedAt": "2026-11-30T15:00:10.125Z",
   "entries": [
     {
       "tech": "angular",
@@ -648,6 +648,12 @@
       "tech": "html",
       "kind": "coding",
       "id": "html-dialog-confirm-a11y",
+      "file": "html/coding.json"
+    },
+    {
+      "tech": "html",
+      "kind": "coding",
+      "id": "html-fix-broken-page",
       "file": "html/coding.json"
     },
     {
@@ -2105,6 +2111,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-drag-drop-board",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-dynamic-counter-buttons",
       "file": "react/coding.json"
     },
@@ -2670,6 +2682,12 @@
       "tech": "vue",
       "kind": "coding",
       "id": "vue-debounced-search",
+      "file": "vue/coding.json"
+    },
+    {
+      "tech": "vue",
+      "kind": "coding",
+      "id": "vue-dialog-on-demand",
       "file": "vue/coding.json"
     },
     {

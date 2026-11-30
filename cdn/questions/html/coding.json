@@ -1740,5 +1740,260 @@
       "title": "Build Accessible Confirm Dialog in HTML",
       "description": "Create a delete confirmation modal with the native dialog element, clear labels, and keyboard-friendly interaction states."
     }
+  },
+  {
+    "id": "html-fix-broken-page",
+    "title": "Fix the Mistakes in a Broken HTML Page",
+    "type": "coding",
+    "technology": "html",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 25,
+    "tags": [
+      "html",
+      "debugging",
+      "semantics",
+      "forms",
+      "labels",
+      "accessibility"
+    ],
+    "companies": [
+      "apple"
+    ],
+    "sources": [
+      {
+        "label": "Taro: Apple front end developer interview, 2022 (approximate date)",
+        "url": "https://www.jointaro.com/interviews/companies/apple/experiences/front-end-developer-cupertino-ca-july-1-2022-no-offer-negative-9299c7ea/",
+        "publisher": "Taro",
+        "date": "2022-07",
+        "note": "A front end developer candidate wrote that an Apple interview asked them to fix as many errors as they could in an existing HTML page. This item practises that kind of fix on a page of our own; it is not the reported task.",
+        "company": "apple"
+      }
+    ],
+    "description": {
+      "summary": "Find and fix the mistakes in the HTML of a running club's page: an image with no text alternative, lists the browser pulls apart, a link that never ends, skipped heading levels and a sign-up form whose labels, fields and buttons do not work as written. The checks read the page as the browser built it. An Apple interview asked a candidate to fix the errors in an existing HTML page. Concepts: html, semantics, forms, labels, accessibility.",
+      "specs": {
+        "practice": [
+          "Reading the DOM the browser builds",
+          "Lists and headings",
+          "Labels and form fields",
+          "Accessible names"
+        ],
+        "requirements": [
+          "Fix the HTML only. Keep the given CSS, the class names and the text of the page.",
+          "The logo image has a text alternative, and the menu button is not hidden from screen readers.",
+          "The list of runs sits inside `.intro`, and the three features in `.features` are the items of a real list.",
+          "The join link, `a.join`, covers its own text, Join a run, and nothing after it.",
+          "Every section heading sits one level below the page's `h1`, with no level skipped.",
+          "The Full name and Email fields are named by their labels, the email field asks for an email address, and both fields send their values under a name.",
+          "Clear resets the form instead of submitting it."
+        ],
+        "acceptanceCriteria": [
+          "A screen reader announces the logo, the menu button and both fields by name.",
+          "The page's tree shows the intro list inside `.intro`, the features as list items and the join link ending after its text.",
+          "Submitting the form sends both fields, and Clear only empties them."
+        ],
+        "expectedBehaviorIntro": "Your fixed page should:",
+        "expectedBehavior": [
+          "Show the intro's three runs as a list inside the intro.",
+          "Link only the words Join a run.",
+          "Put three section headings at the second level."
+        ],
+        "implementationNotes": [
+          "The checks read the page the way the browser built it from your HTML. Some mistakes look harmless in the source but change that tree: the browser repairs them in its own way, and the checks see the repaired page.",
+          "Fields are found by role and by the name their label gives them, as a screen reader finds them; the checks then read attributes such as `type` and `name`."
+        ],
+        "testingChecklist": [
+          "Inspect the elements in the browser's tools and compare the tree with your source.",
+          "Check the accessibility tree: the logo, the menu button and both fields have names.",
+          "Run the page through an HTML validator and read what it reports."
+        ]
+      },
+      "arguments": [
+        {
+          "name": ".intro",
+          "type": "section",
+          "desc": "The opening text and its list of weekly runs."
+        },
+        {
+          "name": ".signup-form",
+          "type": "form",
+          "desc": "The sign-up form with its two fields and two buttons."
+        }
+      ],
+      "returns": {
+        "type": "markup",
+        "desc": "The same page, with HTML a browser builds the way it was meant."
+      },
+      "examples": [
+        "Tree: .intro holds a p and the ul of runs; .features holds one ul of three li.",
+        "Form: Full name and Email are named by their labels; Clear has type reset."
+      ]
+    },
+    "web": {
+      "starterHtml": "<header class=\"site-header\">\n  <img class=\"logo\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 34 15 12l8 13 5-7 9 16Z' fill='%23065f46'/%3E%3C/svg%3E\" width=\"40\" height=\"40\">\n  <button class=\"menu\" aria-hidden=\"true\">Menu</button>\n  <nav class=\"site-nav\"><a href=\"#runs\">Runs</a> <a href=\"#signup\">Sign up</a></nav>\n</header>\n<main class=\"page\">\n  <h1>Peak Trail Running Club</h1>\n  <p class=\"intro\">We meet three times a week:\n    <ul>\n      <li>Tuesday hill repeats</li>\n      <li>Thursday tempo loop</li>\n      <li>Sunday long run</li>\n    </ul>\n  </p>\n  <a class=\"join\" href=\"#signup\">Join a run\n  <section class=\"features\" id=\"runs\">\n    <h4>What we offer</h4>\n    <div class=\"feature-list\">\n      <li>Paced groups for every level</li>\n      <li>Trail maps for each route</li>\n      <li>Coffee after the long run</li>\n    </div>\n  </section>\n  <section class=\"safety\">\n    <h4>Safety</h4>\n    <p>Bring water, a phone and a light after sunset.</p>\n  </section>\n  <section class=\"signup\" id=\"signup\">\n    <h4>Sign up</h4>\n    <form class=\"signup-form\" action=\"#signup\">\n      <label for=\"name\">Full name</label>\n      <input id=\"fullname\" type=\"text\">\n      <label for=\"email\">Email</label>\n      <p id=\"email\" class=\"hint\">We only use it to send the run schedule.</p>\n      <input id=\"email\" type=\"emial\">\n      <div class=\"actions\">\n        <button>Join</button>\n        <button class=\"clear\">Clear</button>\n      </div>\n    </form>\n  </section>\n</main>\n",
+      "starterCss": "/* Given: the club page's styles. */\n.site-header {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  align-items: center;\n  padding-bottom: 12px;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.logo {\n  display: block;\n}\n\n.menu {\n  padding: 6px 12px;\n  border: 1px solid #d1d5db;\n  border-radius: 6px;\n  background: #ffffff;\n  font: inherit;\n}\n\n.site-nav {\n  display: flex;\n  gap: 12px;\n}\n\n.page {\n  max-width: 640px;\n}\n\nh1 {\n  margin: 16px 0 8px;\n  font-size: 24px;\n}\n\nh2 {\n  margin: 20px 0 8px;\n  font-size: 18px;\n}\n\na {\n  color: #065f46;\n}\n\n.join {\n  display: inline-block;\n  margin: 8px 0;\n  font-weight: 600;\n}\n\n.feature-list {\n  padding-left: 20px;\n}\n\n.signup-form {\n  display: grid;\n  gap: 6px;\n  max-width: 360px;\n}\n\n.signup-form input {\n  padding: 8px;\n  border: 1px solid #9ca3af;\n  border-radius: 6px;\n  font: inherit;\n}\n\n.hint {\n  margin: 0;\n  color: #4b5563;\n  font-size: 13px;\n}\n\n.actions {\n  display: flex;\n  gap: 8px;\n  margin-top: 6px;\n}\n\n.actions button {\n  padding: 8px 14px;\n  border: 1px solid #065f46;\n  border-radius: 6px;\n  background: #ffffff;\n  font: inherit;\n}\n"
+    },
+    "solutionBlock": {
+      "overview": "Each mistake either leaves something without a name or makes the browser build a different tree than the source suggests. The fix names the image and the fields, moves the list out of the paragraph, closes the link, wraps the features in a list, lifts the headings to the second level, points the label at the field and gives the fields names and Clear its reset type.",
+      "approaches": [
+        {
+          "title": "Fix what the browser builds, not only what the source says",
+          "prose": "1. The logo is the only name of the club in the header, so it needs an `alt` that says so; an empty `alt` would hide it.\n2. `aria-hidden=\"true\"` takes the menu button out of the accessibility tree while it stays focusable, so it goes.\n3. A `ul` cannot sit inside a `p`: the browser ends the paragraph at the list, so `.intro` lost it. The intro becomes a `div` with its own `p` and the `ul`.\n4. `li` elements need a list around them, so the features' `div` becomes a `ul`.\n5. The join link had no end tag, so it swallowed every section after it. Closing it keeps the link to its three words.\n6. The section headings jumped from `h1` to `h4`; they become `h2`.\n7. The Full name label pointed at an id no field has, and the hint above the email field used the field's id, so the label found the hint first. The label now points at `fullname`, the hint gets an id of its own and the field's `aria-describedby` reads it.\n8. `type=\"emial\"` falls back to plain text; `email` brings the right keyboard and validation.\n9. Fields without a `name` are left out of the submitted form, and a button without a type submits; the fields get names and Clear gets `type=\"reset\"`.",
+          "codeHtml": "<header class=\"site-header\">\n  <img class=\"logo\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 34 15 12l8 13 5-7 9 16Z' fill='%23065f46'/%3E%3C/svg%3E\" width=\"40\" height=\"40\" alt=\"Peak Trail Running Club\">\n  <button class=\"menu\" type=\"button\">Menu</button>\n  <nav class=\"site-nav\"><a href=\"#runs\">Runs</a> <a href=\"#signup\">Sign up</a></nav>\n</header>\n<main class=\"page\">\n  <h1>Peak Trail Running Club</h1>\n  <div class=\"intro\">\n    <p>We meet three times a week:</p>\n    <ul>\n      <li>Tuesday hill repeats</li>\n      <li>Thursday tempo loop</li>\n      <li>Sunday long run</li>\n    </ul>\n  </div>\n  <a class=\"join\" href=\"#signup\">Join a run</a>\n  <section class=\"features\" id=\"runs\">\n    <h2>What we offer</h2>\n    <ul class=\"feature-list\">\n      <li>Paced groups for every level</li>\n      <li>Trail maps for each route</li>\n      <li>Coffee after the long run</li>\n    </ul>\n  </section>\n  <section class=\"safety\">\n    <h2>Safety</h2>\n    <p>Bring water, a phone and a light after sunset.</p>\n  </section>\n  <section class=\"signup\" id=\"signup\">\n    <h2>Sign up</h2>\n    <form class=\"signup-form\" action=\"#signup\">\n      <label for=\"fullname\">Full name</label>\n      <input id=\"fullname\" name=\"name\" type=\"text\">\n      <label for=\"email\">Email</label>\n      <p id=\"email-hint\" class=\"hint\">We only use it to send the run schedule.</p>\n      <input id=\"email\" name=\"email\" type=\"email\" aria-describedby=\"email-hint\">\n      <div class=\"actions\">\n        <button type=\"submit\">Join</button>\n        <button class=\"clear\" type=\"reset\">Clear</button>\n      </div>\n    </form>\n  </section>\n</main>\n",
+          "codeCss": "/* Given: the club page's styles. */\n.site-header {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  align-items: center;\n  padding-bottom: 12px;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.logo {\n  display: block;\n}\n\n.menu {\n  padding: 6px 12px;\n  border: 1px solid #d1d5db;\n  border-radius: 6px;\n  background: #ffffff;\n  font: inherit;\n}\n\n.site-nav {\n  display: flex;\n  gap: 12px;\n}\n\n.page {\n  max-width: 640px;\n}\n\nh1 {\n  margin: 16px 0 8px;\n  font-size: 24px;\n}\n\nh2 {\n  margin: 20px 0 8px;\n  font-size: 18px;\n}\n\na {\n  color: #065f46;\n}\n\n.join {\n  display: inline-block;\n  margin: 8px 0;\n  font-weight: 600;\n}\n\n.feature-list {\n  padding-left: 20px;\n}\n\n.signup-form {\n  display: grid;\n  gap: 6px;\n  max-width: 360px;\n}\n\n.signup-form input {\n  padding: 8px;\n  border: 1px solid #9ca3af;\n  border-radius: 6px;\n  font: inherit;\n}\n\n.hint {\n  margin: 0;\n  color: #4b5563;\n  font-size: 13px;\n}\n\n.actions {\n  display: flex;\n  gap: 8px;\n  margin-top: 6px;\n}\n\n.actions button {\n  padding: 8px 14px;\n  border: 1px solid #065f46;\n  border-radius: 6px;\n  background: #ffffff;\n  font: inherit;\n}\n"
+        }
+      ]
+    },
+    "webSolutionHtml": "<header class=\"site-header\">\n  <img class=\"logo\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 34 15 12l8 13 5-7 9 16Z' fill='%23065f46'/%3E%3C/svg%3E\" width=\"40\" height=\"40\" alt=\"Peak Trail Running Club\">\n  <button class=\"menu\" type=\"button\">Menu</button>\n  <nav class=\"site-nav\"><a href=\"#runs\">Runs</a> <a href=\"#signup\">Sign up</a></nav>\n</header>\n<main class=\"page\">\n  <h1>Peak Trail Running Club</h1>\n  <div class=\"intro\">\n    <p>We meet three times a week:</p>\n    <ul>\n      <li>Tuesday hill repeats</li>\n      <li>Thursday tempo loop</li>\n      <li>Sunday long run</li>\n    </ul>\n  </div>\n  <a class=\"join\" href=\"#signup\">Join a run</a>\n  <section class=\"features\" id=\"runs\">\n    <h2>What we offer</h2>\n    <ul class=\"feature-list\">\n      <li>Paced groups for every level</li>\n      <li>Trail maps for each route</li>\n      <li>Coffee after the long run</li>\n    </ul>\n  </section>\n  <section class=\"safety\">\n    <h2>Safety</h2>\n    <p>Bring water, a phone and a light after sunset.</p>\n  </section>\n  <section class=\"signup\" id=\"signup\">\n    <h2>Sign up</h2>\n    <form class=\"signup-form\" action=\"#signup\">\n      <label for=\"fullname\">Full name</label>\n      <input id=\"fullname\" name=\"name\" type=\"text\">\n      <label for=\"email\">Email</label>\n      <p id=\"email-hint\" class=\"hint\">We only use it to send the run schedule.</p>\n      <input id=\"email\" name=\"email\" type=\"email\" aria-describedby=\"email-hint\">\n      <div class=\"actions\">\n        <button type=\"submit\">Join</button>\n        <button class=\"clear\" type=\"reset\">Clear</button>\n      </div>\n    </form>\n  </section>\n</main>\n",
+    "webSolutionCss": "/* Given: the club page's styles. */\n.site-header {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  align-items: center;\n  padding-bottom: 12px;\n  border-bottom: 1px solid #e5e7eb;\n}\n\n.logo {\n  display: block;\n}\n\n.menu {\n  padding: 6px 12px;\n  border: 1px solid #d1d5db;\n  border-radius: 6px;\n  background: #ffffff;\n  font: inherit;\n}\n\n.site-nav {\n  display: flex;\n  gap: 12px;\n}\n\n.page {\n  max-width: 640px;\n}\n\nh1 {\n  margin: 16px 0 8px;\n  font-size: 24px;\n}\n\nh2 {\n  margin: 20px 0 8px;\n  font-size: 18px;\n}\n\na {\n  color: #065f46;\n}\n\n.join {\n  display: inline-block;\n  margin: 8px 0;\n  font-weight: 600;\n}\n\n.feature-list {\n  padding-left: 20px;\n}\n\n.signup-form {\n  display: grid;\n  gap: 6px;\n  max-width: 360px;\n}\n\n.signup-form input {\n  padding: 8px;\n  border: 1px solid #9ca3af;\n  border-radius: 6px;\n  font: inherit;\n}\n\n.hint {\n  margin: 0;\n  color: #4b5563;\n  font-size: 13px;\n}\n\n.actions {\n  display: flex;\n  gap: 8px;\n  margin-top: 6px;\n}\n\n.actions button {\n  padding: 8px 14px;\n  border: 1px solid #065f46;\n  border-radius: 6px;\n  background: #ffffff;\n  font: inherit;\n}\n",
+    "frameworkTests": [
+      {
+        "id": "fix-logo-and-menu",
+        "name": "The logo has a text alternative and the menu button reaches screen readers",
+        "steps": [
+          {
+            "type": "expectName",
+            "selector": "img.logo"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "button.menu",
+            "attribute": "aria-hidden",
+            "expected": false
+          }
+        ]
+      },
+      {
+        "id": "fix-intro-list",
+        "name": "The intro keeps its list of runs inside it",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".intro ul",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".intro li",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "fix-feature-list",
+        "name": "The three features are the items of a list",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".features ul > li",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".features li",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "fix-join-link",
+        "name": "The join link holds only its own text",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": "a.join",
+            "text": "Join a run",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "fix-heading-levels",
+        "name": "Every section heading sits one level below the h1",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": "h1",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "section > h2",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "h3, h4, h5, h6",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "fix-field-labels",
+        "name": "Each field is named by its label, and the email field asks for an email address",
+        "steps": [
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "textbox",
+              "name": "Full name"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "textbox",
+              "name": "Email"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "name": "Email"
+            },
+            "attribute": "type",
+            "expected": "email"
+          }
+        ]
+      },
+      {
+        "id": "fix-form-fields",
+        "name": "Both fields send their values under a name, and Clear resets the form instead of sending it",
+        "steps": [
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "name": "Full name"
+            },
+            "attribute": "name"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "textbox",
+              "name": "Email"
+            },
+            "attribute": "name"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "button.clear",
+            "attribute": "type",
+            "expected": "reset"
+          }
+        ]
+      }
+    ],
+    "access": "free",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "Fix a Broken HTML Page: Lists, Links, Headings and Form Labels",
+      "description": "Practise HTML debugging: find the mistakes the browser repairs on its own, fix labels, lists, links and heading levels, and make a sign-up form work."
+    }
   }
 ]

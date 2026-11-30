@@ -88,8 +88,9 @@ async function openTask(page: Page, task: WebTask): Promise<void> {
 
 const tasks = readWebTasks();
 
-// Wrong solutions that once passed every check (docs/ai-context/coding-item-checks.md, A4). Each fixture is the whole
-// stylesheet under e2e/web-wrong-solutions, run with the official markup, and must fail exactly the checks listed.
+// Wrong solutions that once passed every check (docs/ai-context/coding-item-checks.md, A4). Each fixture under
+// e2e/web-wrong-solutions is a whole stylesheet run with the official markup, or a whole page body (.html) run with the
+// official styles, and must fail exactly the checks listed.
 const WRONG_SOLUTIONS: Array<{ tech: 'html' | 'css'; id: string; fixture: string; fails: string[] }> = [
   { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-on-top.css', fails: ['flag-red-cross'] },
   { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-red-faded.css', fails: ['flag-red-cross'] },
@@ -102,6 +103,18 @@ const WRONG_SOLUTIONS: Array<{ tech: 'html' | 'css'; id: string; fixture: string
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-ease.css', fails: ['spinner-turns'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-paused.css', fails: ['spinner-turns'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-label-display-none.css', fails: ['spinner-label-hidden'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-logo-no-alt.html', fails: ['fix-logo-and-menu'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-logo-empty-alt.html', fails: ['fix-logo-and-menu'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-menu-hidden.html', fails: ['fix-logo-and-menu'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-list-in-paragraph.html', fails: ['fix-intro-list'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-features-not-list.html', fails: ['fix-feature-list'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-link-left-open.html', fails: ['fix-join-link'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-headings-skip-to-h3.html', fails: ['fix-heading-levels'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-label-points-nowhere.html', fails: ['fix-field-labels', 'fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-hint-shares-id.html', fails: ['fix-field-labels', 'fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-email-typo.html', fails: ['fix-field-labels'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-fields-unnamed.html', fails: ['fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-clear-submits.html', fails: ['fix-form-fields'] },
 ];
 
 test.describe('Every HTML/CSS task checks its preview: the official solution passes, the starter does not', () => {
@@ -136,10 +149,10 @@ test.describe('Known wrong HTML/CSS solutions fail the checks written for their 
     test(`${wrong.tech}/${wrong.id}: ${wrong.fixture} fails ${wrong.fails.join(', ')}`, async ({ page }) => {
       const task = tasks.find((candidate) => candidate.tech === wrong.tech && candidate.id === wrong.id);
       if (!task) throw new Error(`${wrong.tech}/${wrong.id} is not in the catalog`);
-      const css = readFileSync(join(process.cwd(), 'e2e/web-wrong-solutions', wrong.fixture), 'utf8');
+      const code = readFileSync(join(process.cwd(), 'e2e/web-wrong-solutions', wrong.fixture), 'utf8');
       await openTask(page, task);
 
-      await writeCode(page, task.id, { html: task.solution.html, css });
+      await writeCode(page, task.id, wrong.fixture.endsWith('.html') ? { html: code, css: task.solution.css } : { html: task.solution.html, css: code });
       const panel = await runChecks(page, task.checks);
       const kinds = await panel.getByTestId('web-check-result').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-failure-kind')));
       expect(task.checkIds.filter((_, index) => kinds[index])).toEqual(wrong.fails);
