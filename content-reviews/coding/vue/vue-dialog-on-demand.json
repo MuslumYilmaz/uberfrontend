@@ -3,9 +3,9 @@
   "tech": "vue",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "c538ac36dab0cc24f2bd70a9c1b83aa1413899c0cad390540daae75d6fabd2e4",
+  "hash": "4bc3d4efb74a822f9de342ad51a3fd96f3fb5b34ecefb712c2f91a633b4209d0",
   "pageHash": "064e7230479f392232e94a81cafc116172f4f16588ec173c3f05bc055d310064",
-  "checksHash": "ab6ec77a3f776956586f078e0d0c1f1970a5d91ce6b022a35e1d2ccc5c917481",
+  "checksHash": "98a4b19f6875713d71177983dcd0669561b479af1e98c2e3ed6f9cfe018ce23b",
   "reviewedAt": "2026-11-30",
   "mode": "full",
   "result": "needs-attention",
@@ -29,16 +29,16 @@
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 1,
-      "passedAllChecks": 1
-    },
-    "A4": {
       "count": 3,
       "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
     }
   },
   "models": {

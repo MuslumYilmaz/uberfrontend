@@ -10045,7 +10045,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 3,
-    "estimatedMinutes": 25,
+    "estimatedMinutes": 20,
     "tags": [
       "vue",
       "components",
@@ -10094,7 +10094,7 @@
     "frameworkTests": [
       {
         "id": "dialog-mounts-on-demand",
-        "name": "Opens a dialog that no template holds, in a host at the end of the page, named by its title",
+        "name": "Opens a dialog that no template holds, in a host at the end of the page, with the given title, message and confirm label",
         "steps": [
           {
             "type": "expectCount",
@@ -10313,12 +10313,43 @@
           {
             "type": "expectFocused",
             "selector": ".delete"
+          },
+          {
+            "type": "key",
+            "key": "Enter",
+            "defaultAction": true
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "key",
+            "selector": ".dialog-ok",
+            "key": "Escape"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".delete"
+          },
+          {
+            "type": "key",
+            "key": "Enter",
+            "defaultAction": true
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".delete"
           }
         ]
       },
       {
         "id": "dialog-centred",
-        "name": "The dialog sits in the middle of the viewport, across and down and not stretched, over a backdrop fixed to it",
+        "name": "The dialog sits in the middle of the viewport, across and down and not stretched, over a backdrop that covers it",
         "viewport": {
           "width": 800,
           "height": 600
@@ -10333,6 +10364,30 @@
             "selector": ".dialog-backdrop",
             "property": "position",
             "value": "fixed"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "top",
+            "atMost": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "right",
+            "atMost": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "bottom",
+            "atMost": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "left",
+            "atMost": 0
           },
           {
             "type": "expectCentered",

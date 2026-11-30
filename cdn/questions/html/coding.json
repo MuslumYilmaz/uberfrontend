@@ -1857,10 +1857,12 @@
             "selector": "img.logo"
           },
           {
-            "type": "expectAttribute",
-            "selector": "button.menu",
-            "attribute": "aria-hidden",
-            "expected": false
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Menu"
+            },
+            "count": 1
           }
         ]
       },
@@ -1957,12 +1959,26 @@
             },
             "attribute": "type",
             "expected": "email"
+          },
+          {
+            "type": "expectLabelled",
+            "by": {
+              "role": "textbox",
+              "name": "Full name"
+            }
+          },
+          {
+            "type": "expectLabelled",
+            "by": {
+              "role": "textbox",
+              "name": "Email"
+            }
           }
         ]
       },
       {
         "id": "fix-form-fields",
-        "name": "Both fields send their values under a name, and Clear resets the form instead of sending it",
+        "name": "Both fields send their values under a name, Join submits the form, and Clear resets it instead of sending it",
         "steps": [
           {
             "type": "expectAttribute",
@@ -1981,8 +1997,14 @@
             "attribute": "name"
           },
           {
+            "type": "expectName",
+            "selector": ".signup-form :default",
+            "text": "Join",
+            "match": "equals"
+          },
+          {
             "type": "expectAttribute",
-            "selector": "button.clear",
+            "selector": ".signup-form .clear",
             "attribute": "type",
             "expected": "reset"
           }

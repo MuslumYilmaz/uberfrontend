@@ -115,6 +115,8 @@ const WRONG_SOLUTIONS: Array<{ tech: 'html' | 'css'; id: string; fixture: string
   { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-email-typo.html', fails: ['fix-field-labels'] },
   { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-fields-unnamed.html', fails: ['fix-form-fields'] },
   { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-clear-submits.html', fails: ['fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-join-not-submit.html', fails: ['fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-named-by-aria-label.html', fails: ['fix-field-labels'] },
 ];
 
 test.describe('Every HTML/CSS task checks its preview: the official solution passes, the starter does not', () => {

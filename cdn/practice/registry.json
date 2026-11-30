@@ -10333,7 +10333,7 @@
       "typescript"
     ],
     "access": "premium",
-    "estimatedMinutes": 25,
+    "estimatedMinutes": 20,
     "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/coding.json#vue-dialog-on-demand"

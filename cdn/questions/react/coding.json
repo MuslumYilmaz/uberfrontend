@@ -39516,6 +39516,84 @@
             "selector": ".column[data-column=\"todo\"] .count",
             "text": "2",
             "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-5\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-4\"]"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-3"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-5"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 2,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-3\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-4\"]"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "count": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-5"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-3"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"doing\"] .card",
+            "index": 2,
+            "attribute": "data-key",
+            "expected": "FA-4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"doing\"] .count",
+            "text": "3",
+            "match": "equals"
           }
         ]
       },
@@ -39621,6 +39699,29 @@
             "type": "expectDisabled",
             "selector": ".card[data-key=\"FA-5\"] .move-next",
             "disabled": true
+          },
+          {
+            "type": "expectName",
+            "selector": ".card[data-key=\"FA-4\"] .move-prev",
+            "text": "Move FA-4 to To do",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": ".card[data-key=\"FA-4\"] .move-next",
+            "text": "Move FA-4 to Done",
+            "match": "equals"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".card[data-key=\"FA-4\"] .move-next",
+            "disabled": false
+          },
+          {
+            "type": "expectName",
+            "selector": ".card[data-key=\"FA-5\"] .move-prev",
+            "text": "Move FA-5 to In progress",
+            "match": "equals"
           },
           {
             "type": "click",
@@ -39776,6 +39877,19 @@
             "type": "expectText",
             "selector": ".announce",
             "text": "FA-5 moved to In progress",
+            "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-1\"]",
+            "to": {
+              "selector": ".card[data-key=\"FA-4\"]"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".announce",
+            "text": "FA-1 moved to Done",
             "match": "equals"
           }
         ]

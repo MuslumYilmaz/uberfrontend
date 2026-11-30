@@ -2074,11 +2074,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'html-fix-broken-page-names',
       title: 'Give the image, the button and the fields what they need',
-      why: buildProgressAwareWhy(snapshot, 'These checks find the logo, the menu button and the fields the way a screen reader does, then read their attributes.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks find the logo, the menu button and the fields the way a screen reader does, then read their attributes and labels.'),
       actions: [
         'An informative image needs alt text, and aria-hidden removes a control from screen readers.',
         'A label\'s for must match its field\'s id, and no element earlier in the page may use that id.',
-        'A field needs a name to be sent, an email field needs type email, and a button that should not submit needs another type.',
+        'A field needs a name to be sent and an email field needs type email. Join stays the form\'s submit button; a button that should only empty the form needs another type.',
       ],
       confidence: 0.78,
     }),
