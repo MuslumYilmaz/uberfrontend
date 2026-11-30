@@ -2072,6 +2072,55 @@ export default function App() {
         { name: 'Box size', passed: false, error: '.badge is 40px wide; expected 44px', failureKind: 'assertion' },
       ]);
     });
+
+    it('expectOnTop passes the box that shows at a point of itself and names what covers, hides or fades it', async () => {
+      const page = `<!doctype html><html><head><style>
+          body { margin: 0; }
+          .flag { position: relative; width: 100px; height: 60px; margin-bottom: 10px; background: #02529c; }
+          .band { position: absolute; top: 0; height: 60px; }
+          .white { left: 20px; width: 20px; background: #fff; }
+          .red { left: 25px; width: 10px; background: #dc1e35; }
+          #inert .red { pointer-events: none; }
+          #covered .white { z-index: 1; }
+          #faded { opacity: 0.5; }
+          #faded .red { opacity: 0.4; }
+          #hidden .red { visibility: hidden; }
+        </style></head><body>
+          <div class="flag" id="ok"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="inert"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="covered"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="faded"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="hidden"><span class="band white"></span><span class="band red"></span></div>
+        </body></html>`;
+      const viewport = { width: 400, height: 400 };
+      const results = await runner.runFramework(page, [
+        {
+          id: 'shows',
+          name: 'Shows',
+          viewport,
+          steps: [
+            { type: 'expectOnTop', selector: '#ok .red' },
+            { type: 'expectOnTop', selector: '#ok .red', left: 2, top: 50 },
+            { type: 'expectOnTop', selector: '#inert .red' },
+          ],
+        },
+        { id: 'covered', name: 'Covered', viewport, steps: [{ type: 'expectOnTop', selector: '#covered .red' }] },
+        { id: 'faded', name: 'Faded', viewport, steps: [{ type: 'expectOnTop', selector: '#faded .red', left: 5, top: 5 }] },
+        { id: 'hidden', name: 'Hidden', viewport, steps: [{ type: 'expectOnTop', selector: '#hidden .red' }] },
+      ] as any, staticRun);
+
+      expect(results).toEqual([
+        { name: 'Shows', passed: true },
+        {
+          name: 'Covered',
+          passed: false,
+          error: 'span.band.white paints over #covered .red 5px right and 30px down from its top-left corner',
+          failureKind: 'assertion',
+        },
+        { name: 'Faded', passed: false, error: '#faded .red shows at an opacity of 0.20; expected 1', failureKind: 'assertion' },
+        { name: 'Hidden', passed: false, error: '#hidden .red is hidden', failureKind: 'assertion' },
+      ]);
+    });
   });
 
   it('names a Vue compile error and the file and line it is in, in every check', async () => {

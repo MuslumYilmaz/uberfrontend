@@ -31108,19 +31108,19 @@
         "expectedBehavior": [
           "Save, then Fail an upload, then Get a comment shows Changes saved, Upload failed and New comment, top to bottom, with the kinds success, error and info.",
           "Changes saved goes after 1.2 s, New comment after 2 s and Upload failed after 2.4 s, each counted from when it appeared.",
-          "Send five shows Messages 1 to 3. Closing Message 1 brings in Message 4 at once; Message 5 appears when two more have closed and then stays for its own 1.5 s.",
-          "With the pointer on Upload failed, Changes saved still goes on time while Upload failed stays; after the pointer leaves, Upload failed stays only for the time it had left."
+          "Send five shows Messages 1 to 3, each of kind info. Closing Message 1 brings in Message 4 at once. Messages 2 and 3 go at 1.5 s; Message 5 comes in as soon as the first of them closes and then stays for its own 1.5 s.",
+          "With the pointer on Message 4, Messages 2 and 3 still go on time, and after the pointer leaves, Message 4 stays only for the time it had left. Message 5 counts from when it came in, and over two hovers it stays its 1.5 s plus the time the pointer was on it."
         ],
         "implementationNotes": [
-          "The checks run in real time: they click the buttons, hover a toast and leave it, and count the toasts at points in the middle of each countdown.",
+          "The checks run in real time: they click the buttons, hover toasts and leave them, and count the toasts at points in the middle of each countdown.",
           "They also count the timers still pending after toasts are closed from their buttons and after the provider unmounts."
         ],
         "techFocus": [
           "Context with a provider and a hook",
-          "One timer per item, closed by id",
+          "Independent countdowns for each toast",
           "A queue behind a visible limit",
           "Pausing and resuming a countdown",
-          "Effect cleanup on unmount"
+          "Nothing left running after unmount"
         ]
       }
     },
@@ -31358,6 +31358,51 @@
             "selector": ".toast",
             "count": 0,
             "timeoutMs": 900
+          },
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "click",
+            "selector": ".show-saved"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 2
+          },
+          {
+            "type": "click",
+            "selector": ".toast-close",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Changes saved",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".toast",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 0,
+            "timeoutMs": 700
           }
         ]
       },
@@ -31380,6 +31425,13 @@
             "index": 0,
             "text": "Message 1",
             "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".toast",
+            "index": 0,
+            "attribute": "data-kind",
+            "expected": "info"
           },
           {
             "type": "expectText",
@@ -31461,46 +31513,77 @@
       },
       {
         "id": "toast-hover-pauses",
-        "name": "Hovering a toast stops its time and no other toast's, and it closes after the time it had left once the pointer leaves",
+        "name": "Hovering a toast stops only its time, and once the pointer leaves it closes after the time it had left, also after waiting in the queue or a hover before",
         "steps": [
           {
             "type": "click",
-            "selector": ".show-failed"
+            "selector": ".show-five"
           },
           {
             "type": "click",
-            "selector": ".show-saved"
+            "selector": ".toast-close",
+            "index": 0
           },
           {
             "type": "wait",
-            "durationMs": 900
+            "durationMs": 400
           },
           {
             "type": "hover",
             "selector": ".toast",
-            "index": 0
+            "index": 2
           },
           {
             "type": "waitForCount",
             "selector": ".toast",
-            "count": 1,
-            "timeoutMs": 800
+            "count": 2,
+            "timeoutMs": 1300
           },
           {
             "type": "expectText",
             "selector": ".toast-message",
             "index": 0,
-            "text": "Upload failed",
+            "text": "Message 4",
             "match": "equals"
           },
           {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 1,
+            "text": "Message 5",
+            "match": "equals"
+          },
+          {
+            "type": "unhover",
+            "selector": ".toast",
+            "index": 0
+          },
+          {
+            "type": "hover",
+            "selector": ".toast",
+            "index": 1
+          },
+          {
             "type": "wait",
-            "durationMs": 1500
+            "durationMs": 600
           },
           {
             "type": "expectCount",
             "selector": ".toast",
-            "count": 1
+            "count": 2
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".toast",
+            "count": 1,
+            "timeoutMs": 700
+          },
+          {
+            "type": "expectText",
+            "selector": ".toast-message",
+            "index": 0,
+            "text": "Message 5",
+            "match": "equals"
           },
           {
             "type": "unhover",
@@ -31509,7 +31592,25 @@
           },
           {
             "type": "wait",
-            "durationMs": 900
+            "durationMs": 300
+          },
+          {
+            "type": "hover",
+            "selector": ".toast",
+            "index": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 500
+          },
+          {
+            "type": "unhover",
+            "selector": ".toast",
+            "index": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 600
           },
           {
             "type": "expectCount",
@@ -31520,7 +31621,7 @@
             "type": "waitForCount",
             "selector": ".toast",
             "count": 0,
-            "timeoutMs": 1000
+            "timeoutMs": 900
           }
         ]
       },
@@ -31540,6 +31641,16 @@
             "type": "expectCount",
             "selector": ".toast",
             "count": 2
+          },
+          {
+            "type": "hover",
+            "selector": ".toast",
+            "index": 0
+          },
+          {
+            "type": "unhover",
+            "selector": ".toast",
+            "index": 0
           },
           {
             "type": "click",
@@ -31567,6 +31678,16 @@
             "type": "expectCount",
             "selector": ".toast",
             "count": 3
+          },
+          {
+            "type": "hover",
+            "selector": ".toast",
+            "index": 1
+          },
+          {
+            "type": "unhover",
+            "selector": ".toast",
+            "index": 1
           },
           {
             "type": "unmountPreview"
@@ -31700,6 +31821,27 @@
             "index": 0,
             "attribute": "aria-label",
             "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 0,
+            "text": "",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 11,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 11,
+            "text": "",
+            "match": "equals"
           },
           {
             "type": "expectText",
@@ -31940,6 +32082,34 @@
             "count": 12
           },
           {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 0,
+            "text": "",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 1,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 1,
+            "text": "",
+            "match": "equals"
+          },
+          {
             "type": "expectText",
             "selector": ".moves",
             "text": "Moves: 1",
@@ -32057,6 +32227,51 @@
             "selector": ".moves",
             "text": "Moves: 2",
             "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 3,
+            "attribute": "data-state",
+            "expected": "matched"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 2,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 4
           }
         ]
       },
@@ -32192,6 +32407,126 @@
             "selector": ".moves",
             "text": "Moves: 0",
             "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 4
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 0,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 11
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 6
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 0,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 7
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 9
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 10
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 7",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 11
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 8
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"matched\"]",
+            "count": 12
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 8",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "You won in 8 moves!",
+            "match": "equals"
           }
         ]
       },
@@ -32222,6 +32557,20 @@
             "type": "expectCount",
             "selector": ".card[data-state=\"hidden\"]",
             "count": 12
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 1,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 1,
+            "text": "",
+            "match": "equals"
           },
           {
             "type": "expectText",
@@ -32281,6 +32630,64 @@
             "type": "expectCount",
             "selector": ".card[data-state=\"hidden\"]",
             "count": 12
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 3,
+            "attribute": "aria-label",
+            "expected": "Hidden card"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-face",
+            "index": 3,
+            "text": "",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".moves",
+            "text": "Moves: 0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "click",
+            "selector": ".card",
+            "index": 5
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 5,
+            "attribute": "data-state",
+            "expected": "flipped"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "hidden"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card[data-state=\"flipped\"]",
+            "count": 1
           },
           {
             "type": "expectText",
@@ -32388,28 +32795,29 @@
       "specs": {
         "requirements": [
           "Work in `TaskBoard` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. The task types, `createTaskApi` (a fake server) and `App` with its scenario switch are given. Read the comments on `TaskApi` and `createTaskApi` first: they say what each call resolves with, how long it takes, when it fails and what a listener hears. Each scenario gets a new server and a new board.",
-          "Task 1: on mount, load the tasks with `api.list`, showing `.loading` reading `Loading tasks…` while it runs. Then render each task as an `li.task` inside `ul.task-list`, in the order the server gives them, with `data-id` set to its id, its title in `.task-title` and its author in `.task-author`. With no tasks, show `.empty` reading `No tasks yet.`. If `list` rejects, show `.error` reading `Could not load the tasks.` and a `.retry` button that loads again, back through `.loading`.",
-          "Task 2: submitting `.add-form` with a title that is not blank adds the task at the end at once, with the author `You` and `data-pending=\"true\"`, and clears `.new-title`; a blank title adds nothing. When `api.add` resolves, that row becomes the stored task, with its server id in `data-id` and no `data-pending`. When it rejects, the row goes and `.add-error` reads `Could not add \"<title>\".` with the title, until the next add.",
-          "Task 3: listen with `api.subscribe` for the board's whole life. An `added` event appends its task unless a task with that id is already on the list, and a `removed` event takes the task off. The server also announces your own stored tasks, and it may replay a change. Changes can arrive while the list is still loading: they were made after `list` was called, so apply them on top of the list when it arrives.",
+          "Task 1: on mount, load the tasks with `api.list`, showing `.loading` reading `Loading tasks…` while it runs. Then render each task as an `li.task` inside `ul.task-list`, in the order the server gives them, with `data-id` set to its id, its title in `.task-title` and its author in `.task-author`. Once the list has loaded with no tasks, show `.empty` reading `No tasks yet.`, never while loading or after an error. If `list` rejects, show `.error` reading `Could not load the tasks.` and a `.retry` button that loads again, back through `.loading`.",
+          "Task 2: submitting `.add-form` with a title that is not blank adds the task at the end at once, with the author `You` and `data-pending=\"true\"`, and clears `.new-title`; a blank title adds nothing. When `api.add` resolves, that row becomes the stored task, with its server id in `data-id` and no `data-pending`. When it rejects, the row goes and `.add-error` reads `Could not add \"<title>\".` with the title, until the next add. Changes from the team that arrive while a task is pending stay on the list.",
+          "Task 3: listen with `api.subscribe` for the board's whole life. An `added` event appends its task unless a task with that id is already on the list, and a `removed` event takes the task off. The server also announces your own stored tasks, and it may replay a change. Changes can arrive while the list is still loading. They were made after `list` was called, so once the list arrives it must show a task the team added meanwhile and not one it removed.",
           "Task 4: stop listening when the board unmounts, which happens on every scenario switch. The fake server stops its clock once no one listens."
         ],
         "expectedBehavior": [
           "Normal shows Loading tasks… for 0.3 s, then Draft the launch post, Fix the login bug and Review the pricing page.",
-          "Adding Write the brief shows it at once, dimmed as pending; 0.3 s later it is stored as srv-1, and it stays one row after the server announces it.",
+          "Adding Write the brief and then Book the venue shows both at once, dimmed as pending; 0.3 s later they are stored as srv-1 and srv-2, and each stays one row after the server announces it.",
           "Adding a title with fail in it shows the row as pending, then takes it back with the message Could not add \"…\".",
           "Busy team shows Plan the offsite, added while the list loads, and not Review the pricing page, removed meanwhile; later Order new laptops arrives and Fix the login bug goes.",
+          "In Busy team, adding Order new laptops just before the team adds its own keeps both rows: yours as srv-1 and the team's as t5.",
           "No tasks shows No tasks yet.; Down at first fails once with Retry and then loads."
         ],
         "implementationNotes": [
           "The checks run in real time: they switch scenarios, read the list in the middle of a request, and count the timers left after a scenario switch and after the board unmounts.",
-          "In Busy team, list takes 400 ms, and the team adds a task at 150 ms and removes one at 250 ms, before the list arrives."
+          "In Busy team, list takes 400 ms, and the team adds a task at 150 ms and removes one at 250 ms, before the list arrives. Later it adds Order new laptops at 800 ms, removes Fix the login bug at 1.1 s and replays Order new laptops at 1.4 s."
         ],
         "techFocus": [
           "Loading, empty and error states",
           "Optimistic updates with rollback",
           "Merging a live feed into fetched data",
-          "Deduplicating by id",
-          "Unsubscribing on unmount"
+          "Showing each task once",
+          "Nothing left listening after unmount"
         ]
       }
     },
@@ -32645,6 +33053,27 @@
             "value": ""
           },
           {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "Book the venue"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".task-title",
+            "index": 4,
+            "text": "Book the venue",
+            "match": "equals"
+          },
+          {
             "type": "waitForCount",
             "selector": ".task[data-pending=\"true\"]",
             "count": 0,
@@ -32653,7 +33082,7 @@
           {
             "type": "expectCount",
             "selector": ".task",
-            "count": 4
+            "count": 5
           },
           {
             "type": "expectAttribute",
@@ -32663,13 +33092,25 @@
             "expected": "srv-1"
           },
           {
+            "type": "expectAttribute",
+            "selector": ".task",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "srv-2"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-pending]",
+            "count": 0
+          },
+          {
             "type": "wait",
             "durationMs": 300
           },
           {
             "type": "expectCount",
             "selector": ".task",
-            "count": 4
+            "count": 5
           },
           {
             "type": "expectText",
@@ -32677,6 +33118,57 @@
             "index": 3,
             "text": "Write the brief",
             "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".task-title",
+            "index": 4,
+            "text": "Book the venue",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "Call the venue"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "Call the venue"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 7
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".task[data-pending=\"true\"]",
+            "count": 0,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 7
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-id=\"srv-3\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-id=\"srv-4\"]",
+            "count": 1
           }
         ]
       },
@@ -32768,12 +33260,99 @@
             "index": 3,
             "attribute": "data-id",
             "expected": "srv-1"
+          },
+          {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "Will this fail too"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 5
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".task",
+            "count": 4,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".add-error",
+            "text": "Could not add \"Will this fail too\".",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".task-title",
+            "index": 3,
+            "text": "Second try",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "This one will fail"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "Keep this one"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 6
+          },
+          {
+            "type": "waitForText",
+            "selector": ".add-error",
+            "text": "Could not add \"This one will fail\".",
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".task-title",
+            "index": 4,
+            "text": "Keep this one",
+            "match": "equals"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".task[data-pending=\"true\"]",
+            "count": 0,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".task",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "srv-2"
           }
         ]
       },
       {
         "id": "tasks-live-changes",
-        "name": "Applies the team's changes, including the ones made while the list was loading, and ignores a replayed one",
+        "name": "Shows the team's changes, including the ones made while the list was loading, and a replayed one only once",
         "steps": [
           {
             "type": "setValue",
@@ -32876,8 +33455,100 @@
         ]
       },
       {
+        "id": "tasks-add-while-live",
+        "name": "Keeps the team's changes that arrive while your task is pending, including a teammate's task with the same title as yours",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "busy"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".loading",
+            "count": 0,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 3
+          },
+          {
+            "type": "wait",
+            "durationMs": 180
+          },
+          {
+            "type": "setValue",
+            "selector": ".new-title",
+            "value": "Order new laptops"
+          },
+          {
+            "type": "click",
+            "selector": ".add"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".task",
+            "count": 5,
+            "timeoutMs": 600
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-pending=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".task[data-pending=\"true\"]",
+            "count": 0,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-id=\"srv-1\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-id=\"t5\"]",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".task",
+            "count": 4,
+            "timeoutMs": 700
+          },
+          {
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task",
+            "count": 4
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-id=\"srv-1\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".task[data-id=\"t5\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
         "id": "tasks-unsubscribe",
-        "name": "Stops listening when the board unmounts, so no server timer is left after a scenario switch or an unmount",
+        "name": "Leaves no server timer running after a scenario switch or an unmount",
         "steps": [
           {
             "type": "setValue",

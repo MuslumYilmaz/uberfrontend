@@ -1681,6 +1681,34 @@ function opaqueChildBootstrap(config: ChildConfig): void {
         }
       });
     }
+    if (type === 'expectOnTop') {
+      // The target is what shows at a point of its own box, `left` and `top` from its top-left corner (its centre when
+      // they are left out): no other box paints over it there and it is neither hidden nor faded, as a red cross over a
+      // white one. Hit testing skips boxes that ignore the pointer, so the target takes pointer events while it runs.
+      finishAnimations([element]);
+      return laidOutRects([element]).then(([own]) => {
+        if (!own.width || !own.height) throw new Error(`${target} has no box to show`);
+        if (getComputedStyle(element).visibility !== 'visible') throw new Error(`${target} is hidden`);
+        const across = step.left === undefined ? own.width / 2 : Number(step.left);
+        const down = step.top === undefined ? own.height / 2 : Number(step.top);
+        const where = `${Math.round(across)}px right and ${Math.round(down)}px down from its top-left corner`;
+        const inline = (element as HTMLElement).style;
+        const previous = inline.getPropertyValue('pointer-events');
+        const priority = inline.getPropertyPriority('pointer-events');
+        inline.setProperty('pointer-events', 'auto', 'important');
+        const hit = document.elementFromPoint(own.left + across, own.top + down);
+        if (previous) inline.setProperty('pointer-events', previous, priority);
+        else inline.removeProperty('pointer-events');
+        if (!hit) throw new Error(`nothing shows ${where} of ${target}; the frame may be too small`);
+        if (hit !== element && !element.contains(hit)) {
+          const classes = Array.from(hit.classList).join('.');
+          throw new Error(`${hit.tagName.toLowerCase()}${classes ? `.${classes}` : ''} paints over ${target} ${where}`);
+        }
+        let opacity = 1;
+        for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
+        if (opacity < 0.99) throw new Error(`${target} shows at an opacity of ${opacity.toFixed(2)}; expected 1`);
+      });
+    }
     if (type === 'addClass' || type === 'removeClass') {
       // Sets or clears a class the task's styles key off, as a theme class on the root element.
       const className = String(step.className || '').trim();

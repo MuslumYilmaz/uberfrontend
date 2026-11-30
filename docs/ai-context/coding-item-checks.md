@@ -73,6 +73,7 @@ The starter is `sdk.asset` and the solution is `solutionAsset`. Both point into 
 ### HTML, CSS (`web`, `frameworkTests`)
 The starter is `web.starterHtml` and `web.starterCss`. The solution is `webSolutionHtml` and `webSolutionCss`.
 - **A1, A2:** `e2e/web-catalog-checks.prod.spec.ts`, part of `npm run test:e2e:framework-catalog:prod`, requires the solution to pass every check and the starter to fail.
+- **A4:** a wrong stylesheet that once passed goes under `e2e/web-wrong-solutions/` as the whole CSS, with an entry in `WRONG_SOLUTIONS` of the same spec naming exactly the checks it must fail (static layout, so the match is exact).
 - Checks can set a `viewport` so media queries and grid tracks lay out. Without one, the frame is 1×1 px. `expectStyle` takes bounds such as `atMost`.
 
 ## Blind solve and blind review (A3, A4, B1, B2)
@@ -109,6 +110,7 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - The accessible name ignores `img alt` inside a button. Check the `alt` attribute instead.
   - `expectNoPreviewTimers` counts only timers created after the check starts. Switch to a new scenario first, then `unmountPreview`.
   - `expectBox` measures the target from the top-left corner of `than`: `left` and `top` offsets, `width` and `height`, each within 1 px. Only the given ones count. Set a `viewport` so percentage sizes resolve.
+  - `expectOnTop` hit-tests a point of the target's own box (`left` and `top` from its top-left corner, its centre when left out): `document.elementFromPoint` must return the target or a descendant, and its opacity times its ancestors' must be 1. It catches a box painted over (z-index), hidden or faded. The point must lie inside the frame, so set a `viewport`. The target takes pointer events during the test, so `pointer-events: none` does not fail a correct solution.
 - **Given-code traps.**
   - A given hook built on `useSyncExternalStore` breaks correct solutions that set state during render. Give stores as `useState` plus a subscription in an effect.
   - Effects run children first. An App effect that clears what a child's effect set uses a stale closure; name the symptom on the page if a check covers it.

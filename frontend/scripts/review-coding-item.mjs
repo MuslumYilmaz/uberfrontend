@@ -23,6 +23,7 @@ import {
   formatRecord,
   itemHashes,
   openReviewRules,
+  parseAnswerFiles,
   readCatalogItems,
   recordPath,
   recordProblem,
@@ -330,18 +331,6 @@ function callModel({ model, system, prompt, label, workDir }) {
   });
 }
 
-/** `File: <path>` lines each followed by a fenced block; without any, the first fenced block as `defaultPath`. */
-function parseFiles(text, defaultPath) {
-  const files = {};
-  const pattern = /^[ \t]*(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n(`{3,})[^\n]*\n([\s\S]*?)\n\2[ \t]*(?:\n|$)/gm;
-  for (const match of text.matchAll(pattern)) files[match[1].replace(/^\/+/, '')] = match[3];
-  if (!Object.keys(files).length && defaultPath) {
-    const block = /(`{3,})[^\n]*\n([\s\S]*?)\n\1/.exec(text);
-    if (block) files[defaultPath] = block[2];
-  }
-  return files;
-}
-
 function keepAnswerFiles(files, surface) {
   if (surface === 'js') return files['solution.js'] ? { 'solution.js': files['solution.js'] } : {};
   if (surface === 'web') {
@@ -356,6 +345,10 @@ const ANSWER_FORMAT = {
   framework: 'For every file you change, write a line `File: <path>` followed by the whole file in one fenced code block. Change only files under src/.',
 };
 const DEFAULT_PATH = { js: 'solution.js', web: null, framework: null };
+// A framework answer without a `File:` line is the file the task's editor opens, as src/App.tsx for React.
+const answerPath = (entry, surface) => (surface === 'framework'
+  ? String(entry.item.sdk?.openFile || '').replace(/^\/+/, '') || null
+  : DEFAULT_PATH[surface]);
 
 function solverPrompt(described, surface) {
   return [
@@ -415,7 +408,7 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
   ].join('\n\n');
 }
 
-function parseReview(text, surface) {
+function parseReview(text, surface, defaultPath = DEFAULT_PATH[surface]) {
   let verdict = null;
   const json = /```json[^\n]*\n([\s\S]*?)\n```/.exec(text);
   if (json) {
@@ -429,7 +422,7 @@ function parseReview(text, surface) {
   const headings = [...text.matchAll(/^###[ \t]*Variant[ \t]+(A3|A4)[ \t]*:?[ \t]*(.*)$/gm)];
   headings.forEach((match, index) => {
     const body = text.slice(match.index + match[0].length, headings[index + 1]?.index ?? text.length);
-    const files = keepAnswerFiles(parseFiles(body, DEFAULT_PATH[surface]), surface);
+    const files = keepAnswerFiles(parseAnswerFiles(body, defaultPath), surface);
     if (Object.keys(files).length) variants.push({ rule: match[1], why: match[2].trim(), files });
   });
   return { verdict, variants };
@@ -632,6 +625,7 @@ async function main() {
   const previous = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : null;
   const samePage = previous?.pageHash === hashes.pageHash;
   const described = describeItem(entry, surface);
+  const defaultPath = answerPath(entry, surface);
   const run = (candidates, runName) => (surface === 'js'
     ? runJsCandidates(entry, candidates, workDir)
     : runPlaywrightCandidates(entry, surface, candidates, workDir, runName));
@@ -641,6 +635,15 @@ async function main() {
   const reused = samePage && !options.newSolvers && previous.solvers?.length > 0;
   if (reused) {
     solvers = previous.solvers;
+    // An answer the parser once missed is read again from its raw text, still without a call.
+    const stored = new Set(solvers.map((solver) => solver.label));
+    options.solverModels.forEach((model, index) => {
+      const label = `solver-${index + 1}`;
+      const rawPath = path.join(workDir, 'raw', `${label}.txt`);
+      if (stored.has(label) || !fs.existsSync(rawPath)) return;
+      const files = keepAnswerFiles(parseAnswerFiles(fs.readFileSync(rawPath, 'utf8'), defaultPath), surface);
+      if (Object.keys(files).length) solvers = [...solvers, { label, model, files }];
+    });
     console.log(`[review] Page and starter unchanged: rerunning ${solvers.length} stored blind solution(s), no solver call.`);
   } else {
     console.log(`[review] Asking ${options.solverModels.length} blind solver(s): ${options.solverModels.join(', ')}...`);
@@ -659,7 +662,7 @@ async function main() {
         console.warn(`[review] WARN: ${label} (${model}) failed: ${answer.error}`);
         return [];
       }
-      const files = keepAnswerFiles(parseFiles(answer.text, DEFAULT_PATH[surface]), surface);
+      const files = keepAnswerFiles(parseAnswerFiles(answer.text, defaultPath), surface);
       if (!Object.keys(files).length) {
         console.warn(`[review] WARN: ${label} (${model}) returned no code block; see raw/${label}.txt`);
         return [];
@@ -694,7 +697,7 @@ async function main() {
     label: 'reviewer',
     workDir,
   });
-  const review = answer.error ? { verdict: null, variants: [] } : parseReview(answer.text, surface);
+  const review = answer.error ? { verdict: null, variants: [] } : parseReview(answer.text, surface, defaultPath);
   if (answer.error) console.warn(`[review] WARN: the reviewer failed: ${answer.error}`);
   else if (!review.verdict) console.warn('[review] WARN: the reviewer gave no readable JSON block; see raw/reviewer.txt');
   const known = new Set(storedVariants.map((variant) => JSON.stringify(variant.files)));

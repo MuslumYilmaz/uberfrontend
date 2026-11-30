@@ -4,6 +4,7 @@ import {
   findChangedItems,
   formatRecord,
   itemHashes,
+  parseAnswerFiles,
   recordPath,
   recordProblem,
 } from './coding-review-lib.mjs';
@@ -145,4 +146,21 @@ test('a record covers an item only for the same hash and a passing or skipped re
   assert.match(recordProblem(entry, formatRecord({ hash: 'abc', mode: 'full', result: 'pass', rules: { A1: 'fail' } })), /failed rules: A1/);
   assert.match(recordProblem(entry, formatRecord({ hash: 'abc', mode: 'skip', skipReason: ' ' })), /skipReason/);
   assert.equal(recordProblem(entry, formatRecord({ hash: 'abc', mode: 'skip', skipReason: 'typo in the summary' })), null);
+});
+
+test('reads answer files whether the File line comes before the block or inside it', () => {
+  const fence = '```';
+  const before = `File: src/App.tsx\n${fence}tsx\nexport default 1;\n${fence}\n`;
+  assert.deepEqual(parseAnswerFiles(before, null), { 'src/App.tsx': 'export default 1;' });
+  const inside = `${fence}typescript\nFile: src/App.tsx\nexport default 2;\n${fence}\n`;
+  assert.deepEqual(parseAnswerFiles(inside, null), { 'src/App.tsx': 'export default 2;' });
+  const both = `File: src/App.css\n${fence}css\n.a {}\n${fence}\n\n${fence}tsx\n// File: src/App.tsx\nexport default 3;\n${fence}`;
+  assert.deepEqual(parseAnswerFiles(both, null), { 'src/App.css': '.a {}', 'src/App.tsx': 'export default 3;' });
+});
+
+test('reads a bare block as the default file, and nothing without one', () => {
+  const bare = '```tsx\nexport default 4;\n```';
+  assert.deepEqual(parseAnswerFiles(bare, 'src/App.tsx'), { 'src/App.tsx': 'export default 4;' });
+  assert.deepEqual(parseAnswerFiles(bare, null), {});
+  assert.deepEqual(parseAnswerFiles('No code here.', 'solution.js'), {});
 });

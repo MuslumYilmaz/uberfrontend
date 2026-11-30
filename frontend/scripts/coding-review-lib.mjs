@@ -153,3 +153,24 @@ export function recordProblem(entry, recordText) {
 export function formatRecord(record) {
   return `${JSON.stringify(record, null, 2)}\n`;
 }
+
+/**
+ * The files in a model's answer: each `File: <path>` line followed by a fenced block, and each fenced block whose first
+ * line is `File: <path>` (some models put the line inside the block). Without either, the first fenced block counts as
+ * `defaultPath`.
+ */
+export function parseAnswerFiles(text, defaultPath) {
+  const files = {};
+  const before = /^[ \t]*(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n(`{3,})[^\n]*\n([\s\S]*?)\n\2[ \t]*(?:\n|$)/gm;
+  for (const match of text.matchAll(before)) files[match[1].replace(/^\/+/, '')] = match[3];
+  const inside = /^[ \t]*(`{3,})[^\n]*\n[ \t]*(?:\/\/[ \t]*)?(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n([\s\S]*?)\n\1[ \t]*(?:\n|$)/gm;
+  for (const match of text.matchAll(inside)) {
+    const filePath = match[2].replace(/^\/+/, '');
+    if (!(filePath in files)) files[filePath] = match[3];
+  }
+  if (!Object.keys(files).length && defaultPath) {
+    const block = /(`{3,})[^\n]*\n([\s\S]*?)\n\1/.exec(text);
+    if (block) files[defaultPath] = block[2];
+  }
+  return files;
+}

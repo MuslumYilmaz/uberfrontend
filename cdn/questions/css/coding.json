@@ -2022,7 +2022,7 @@
     "technology": "css",
     "difficulty": "easy",
     "importance": 3,
-    "estimatedMinutes": 25,
+    "estimatedMinutes": 15,
     "tags": [
       "css",
       "layout",
@@ -2217,7 +2217,7 @@
       },
       {
         "id": "flag-white-cross",
-        "name": "The white cross is 40 pixels thick and starts 70 pixels from the flag's left and top edges",
+        "name": "The white cross is 40 pixels thick, starts 70 pixels from the flag's left and top edges and shows over the blue",
         "steps": [
           {
             "type": "expectBox",
@@ -2252,12 +2252,24 @@
             "selector": ".band-white.band-across",
             "property": "background-color",
             "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-white.band-down",
+            "left": 5,
+            "top": 20
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-white.band-across",
+            "left": 20,
+            "top": 5
           }
         ]
       },
       {
         "id": "flag-red-cross",
-        "name": "The red cross is 20 pixels thick and starts 80 pixels from the flag's left and top edges",
+        "name": "The red cross is 20 pixels thick, starts 80 pixels from the flag's left and top edges and covers the white one where they overlap",
         "steps": [
           {
             "type": "expectBox",
@@ -2292,6 +2304,30 @@
             "selector": ".band-red.band-across",
             "property": "background-color",
             "value": "rgb(220, 30, 53)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-down",
+            "left": 10,
+            "top": 40
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-down",
+            "left": 10,
+            "top": 75
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-across",
+            "left": 40,
+            "top": 10
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-across",
+            "left": 75,
+            "top": 10
           }
         ]
       }

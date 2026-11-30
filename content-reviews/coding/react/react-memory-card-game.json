@@ -1,0 +1,56 @@
+{
+  "id": "react-memory-card-game",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "08a805c469cf8e5a5a9f309dae74f40a2cfe0da54f9163dec42959c9497d0703",
+  "pageHash": "1311cd602e587a8a67e225629caff8d93de9ac8723fab8d53ca9c5658dc567f2",
+  "checksHash": "7a4f6c907b610fb54561cee44238162199587278414091a3e230af8596659b59",
+  "reviewedAt": "2026-11-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "FLIP_BACK_MS is given in the starter, so another delay means ignoring the given constant, and the real-time checks keep a margin around 600 ms (C3). The page gives the label of face-down and face-up cards; a matched card's label is not part of the contract it states.",
+    "B2": "Task 4 already requires that a restart or an unmount leaves no turn-back running; the tech focus line names that topic, not the code."
+  }
+}

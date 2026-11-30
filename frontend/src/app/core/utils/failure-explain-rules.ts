@@ -1521,17 +1521,19 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'react-live-task-list-feed',
     questionId: 'react-live-task-list',
     priority: 100,
-    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['while the list was loading', 'stops listening']),
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['while the list was loading', 'while your task is pending', 'no server timer running']),
     buildHint: (snapshot) => ({
       ruleId: 'react-live-task-list-feed',
       title: 'Merge the change feed into the list, and stop listening on unmount',
       why: buildProgressAwareWhy(
         snapshot,
-        'The live check switches to a busy server whose team adds and removes tasks before the list arrives and later replays a change; the last check counts the server timers left after the board unmounts.',
+        'The live checks switch to a busy server whose team adds and removes tasks before the list arrives, adds one while yours is pending and later replays a change; the last check counts the server timers left after the board unmounts.',
       ),
       actions: [
         'Subscribe for the board\'s whole life and keep the events that come before the list; apply them in order on top of the list when it arrives.',
         'Add an event\'s task only when its id is not on the list yet, and remove tasks by id.',
+        'Apply every change, yours and the team\'s, to the latest list with a state updater, not to a copy taken when an add started.',
         'Return the unsubscribe function from the effect, so a scenario switch or an unmount stops the listener.',
       ],
       confidence: 0.82,
@@ -1551,7 +1553,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       ),
       actions: [
         'Ignore a blank title; otherwise add a row with a temporary id, the author You and `data-pending="true"`, and clear the input.',
-        'When `api.add` resolves, replace the row that has the temporary id with the stored task; when it rejects, remove the row and show Could not add with the title.',
+        'When `api.add` resolves, replace the row that has the temporary id with the stored task, which has no `data-pending`; when it rejects, remove the row and show Could not add with the title.',
         'Clear the message on the next add.',
       ],
       confidence: 0.8,
@@ -1572,6 +1574,26 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Retry goes back to loading and calls `api.list` again.',
       ],
       confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'css-iceland-flag-paint-order',
+    questionId: 'css-iceland-flag',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingErrorIncludes(snapshot, ['paints over .band-', 'shows at an opacity', 'is hidden', 'does not show']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-iceland-flag-paint-order',
+      title: 'Let the white cross show over the blue and the red over the white',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The cross checks look at points of each band, where white lies over the blue and red over the white, and expect that band itself there, fully opaque.',
+      ),
+      actions: [
+        'Drop any z-index on the bands. In markup order the white spans paint over the flag\'s blue and the red spans over the white.',
+        'Keep every band visible and fully opaque: no opacity below 1 on it or on `.flag`, no visibility: hidden, and no negative z-index that sends it behind `.flag`.',
+      ],
+      confidence: 0.85,
     }),
   },
   {

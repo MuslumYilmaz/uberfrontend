@@ -6731,7 +6731,7 @@ const WEB_STEP_TYPES = new Set(['expectExists', 'expectText', 'expectNoText', 'e
   'waitForCount', 'expectAttribute', 'expectClass', 'expectChecked', 'expectStandsOut', 'expectColor', 'expectReferenced',
   'expectIndented', 'expectPlaced', 'expectName', 'expectLiveRegion', 'scroll', 'expectStyle', 'expectDeclared',
   'expectLayout', 'expectVisible', 'expectValidity', 'expectNoOverflow', 'addClass', 'removeClass', 'expectLabelled',
-  'expectDescription', 'expectCorner', 'expectBox']);
+  'expectDescription', 'expectCorner', 'expectBox', 'expectOnTop']);
 for (const tech of ['html', 'css']) {
   for (const question of json(`cdn/questions/${tech}/coding.json`)) {
     const label = `${tech}/${question.id}`;

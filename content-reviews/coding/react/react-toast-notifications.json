@@ -1,0 +1,57 @@
+{
+  "id": "react-toast-notifications",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "91224ba0d1f6fe322d91d27601a1e1eec318e6f95f90934e9c185a14aea94ae7",
+  "pageHash": "579dc315cab8f245861afeebd393c0a07a78b75116bfc3f98fca06dc68122beb",
+  "checksHash": "c54f241b5ede5cd75d9f5b290e0c9776f90fa709faff96d22d2f9f12f045b07e",
+  "reviewedAt": "2026-11-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "The hover and unhover steps dispatch pointer events and mouse events alike; a pointer-event variant passed every check in all four review rounds.",
+    "A4": "DEFAULT_DURATION is given in the starter, so another default means rewriting the given constant; the real-time checks keep about 250 ms around 2 s on purpose (C3).",
+    "A5": "show is called only by the given Demo, so its inputs are fixed by the task; a lookup keyed on the demo's messages instead of the options is not a plausible toast API."
+  }
+}

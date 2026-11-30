@@ -1844,7 +1844,7 @@
       "relative"
     ],
     "access": "free",
-    "estimatedMinutes": 25,
+    "estimatedMinutes": 15,
     "updatedAt": "2026-11-28",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/coding.json#css-iceland-flag"
