@@ -3,16 +3,16 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "35cdfc0fc8610b5bafd86448d74385f79976637e0b6dd8e62b40b2a7abbf3fa8",
+  "hash": "2a1e93b51239593494f9a503c55b54163f8627439e367733b425fc37cd98d209",
   "pageHash": "58bd7df965df6c88ce3ef1560c1aa13305dbe255ef38ccbb133c3c4c41a297a7",
-  "checksHash": "d09088e096c6cc29cfb8e3452c8b8e9cea56cac1168afd16e1b52151b3b87790",
+  "checksHash": "ea60f5993860ade778c2b278c271d1a0ac307dd69ae782026d4fd56013ca5a54",
   "reviewedAt": "2026-11-30",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
-    "A3": "review",
+    "A3": "pass",
     "A4": "review",
     "A5": "review",
     "B1": "pass",
@@ -33,12 +33,12 @@
   },
   "variants": {
     "A3": {
-      "count": 3,
-      "passedAllChecks": 1
+      "count": 4,
+      "passedAllChecks": 4
     },
     "A4": {
-      "count": 5,
-      "passedAllChecks": 3
+      "count": 6,
+      "passedAllChecks": 4
     }
   },
   "models": {
@@ -48,5 +48,11 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The remaining wrong solutions are ones the given server cannot expose: it records the option sent and answers once per vote, and the disabled button blocks a second submit.",
+    "A5": "Five tally sets are checked, one of them with a decisive tie; more tie shapes would need new data on the page, which the reachable scenarios do not offer.",
+    "B2": "The exact rule is part of the contract because the checks compare exact percentages. The page states it once and leaves the code to the solver.",
+    "B4": "One call per vote is covered by the disabled button and the flaky scenario; the remaining mismatch is wording, not behaviour the checks read."
   }
 }

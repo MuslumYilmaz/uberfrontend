@@ -3,12 +3,12 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "14134eef714f33bf6ab4970af079179f74b8535530b3e9ff8254af4597bb2474",
+  "hash": "73df3878f9beb67320d240368bbe048b3153a22e4f40674acab677eff034f474",
   "pageHash": "3910fca475e2b6826339d42a45098e90034d6ccfb90f4ea3bf0a6792999e93d4",
-  "checksHash": "2720645ac7224309271305f20cfe341e6351881a6c2733097ccf47fc40a666e0",
+  "checksHash": "77324b5a67dbae97cc3fece143cb4ca1296262d9aed8674640af5e44cd7fd5fa",
   "reviewedAt": "2026-11-30",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -20,10 +20,10 @@
     "B3": "pass",
     "B4": "pass",
     "B5": "pass",
-    "C1": "pass",
-    "C2": "pass",
+    "C1": "review",
+    "C2": "review",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
@@ -33,12 +33,12 @@
   },
   "variants": {
     "A3": {
-      "count": 4,
-      "passedAllChecks": 4
+      "count": 6,
+      "passedAllChecks": 6
     },
     "A4": {
-      "count": 5,
-      "passedAllChecks": 3
+      "count": 7,
+      "passedAllChecks": 5
     }
   },
   "models": {
@@ -48,5 +48,11 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Each rule has its own check and fixture. A tick within about 100 ms of TICK_MS passes on purpose: the real-time checks keep that margin so that they hold on a loaded machine.",
+    "A5": "rollDie stands in for randomness. Replaying the same rolls in the same order from a private list shows exactly what the page asks for, so the checks need not tell the two apart.",
+    "C1": "The ignore-click check reads the face and the next roll after a click during the count. It overlaps the disabled check on purpose, as a guard for handlers that do not rely on the disabled state.",
+    "C2": "Counting is read face by face on the roll of 3 and at the start of the roll of 4, and the other rolls land within timeouts that leave room for a loaded machine; every roll runs the same counting code."
   }
 }

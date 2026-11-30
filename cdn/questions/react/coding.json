@@ -37897,8 +37897,31 @@
             "index": 17
           },
           {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
             "type": "click",
-            "selector": ".flag-mode"
+            "selector": ".restart"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"hidden\"]",
+            "count": 36
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 5",
+            "match": "equals"
           },
           {
             "type": "click",
@@ -37910,16 +37933,6 @@
             "selector": ".status",
             "text": "You lose",
             "match": "equals"
-          },
-          {
-            "type": "click",
-            "selector": ".flag-mode"
-          },
-          {
-            "type": "expectAttribute",
-            "selector": ".flag-mode",
-            "attribute": "aria-pressed",
-            "expected": "true"
           },
           {
             "type": "click",
@@ -37935,18 +37948,6 @@
             "type": "expectCount",
             "selector": ".cell[data-state=\"hidden\"]",
             "count": 36
-          },
-          {
-            "type": "expectText",
-            "selector": ".mines-left",
-            "text": "Mines left: 5",
-            "match": "equals"
-          },
-          {
-            "type": "expectAttribute",
-            "selector": ".flag-mode",
-            "attribute": "aria-pressed",
-            "expected": "false"
           },
           {
             "type": "expectCount",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:16:06.544Z",
+  "generatedAt": "2026-11-30T14:07:39.203Z",
   "strictMode": true,
   "buildDir": "dist/frontendatlas/browser",
   "thresholds": {
@@ -11,8 +11,8 @@
     "showcaseLazyHeavyBytes": 620000
   },
   "metrics": {
-    "initialBytes": 1460834,
-    "eagerJsBytes": 1249049,
+    "initialBytes": 1460928,
+    "eagerJsBytes": 1249143,
     "eagerJsFileCount": 56,
     "modulePreloadBytes": 73013,
     "modulePreloadCount": 10,
@@ -20,9 +20,9 @@
     "entryScriptCount": 2,
     "stylesheetBytes": 211785,
     "stylesheetCount": 14,
-    "totalHtmlBytes": 75002896,
+    "totalHtmlBytes": 75000379,
     "htmlFileCount": 690,
-    "codingHtmlBytes": 769145,
+    "codingHtmlBytes": 769477,
     "sentryLazyChunkBytes": 0,
     "sentryLazyChunkFile": null,
     "showcaseLazyHeavyBytes": 0,
@@ -32,52 +32,52 @@
     {
       "route": "/coding",
       "file": "dist/frontendatlas/browser/coding/index.html",
-      "bytes": 769145
+      "bytes": 769477
     },
     {
       "route": "/companies/shopee/preview",
       "file": "dist/frontendatlas/browser/companies/shopee/preview/index.html",
-      "bytes": 439619
+      "bytes": 439609
     },
     {
       "route": "/companies/walmart/preview",
       "file": "dist/frontendatlas/browser/companies/walmart/preview/index.html",
-      "bytes": 359123
+      "bytes": 359126
     },
     {
       "route": "/companies/apple/preview",
       "file": "dist/frontendatlas/browser/companies/apple/preview/index.html",
-      "bytes": 357342
+      "bytes": 357396
     },
     {
       "route": "/companies/bytedance/preview",
       "file": "dist/frontendatlas/browser/companies/bytedance/preview/index.html",
-      "bytes": 332885
+      "bytes": 332869
     },
     {
       "route": "/companies/binance/preview",
       "file": "dist/frontendatlas/browser/companies/binance/preview/index.html",
-      "bytes": 314183
+      "bytes": 314141
     },
     {
       "route": "/interview-questions/essential",
       "file": "dist/frontendatlas/browser/interview-questions/essential/index.html",
-      "bytes": 291858
+      "bytes": 291806
     },
     {
       "route": "/companies/agoda/preview",
       "file": "dist/frontendatlas/browser/companies/agoda/preview/index.html",
-      "bytes": 286752
+      "bytes": 286692
     },
     {
       "route": "/companies/microsoft/preview",
       "file": "dist/frontendatlas/browser/companies/microsoft/preview/index.html",
-      "bytes": 286638
+      "bytes": 286660
     },
     {
       "route": "/companies/uber/preview",
       "file": "dist/frontendatlas/browser/companies/uber/preview/index.html",
-      "bytes": 278240
+      "bytes": 278212
     },
     {
       "route": "/companies/tesla/preview",
@@ -87,12 +87,12 @@
     {
       "route": "/guides/framework-prep/angular-prep-path",
       "file": "dist/frontendatlas/browser/guides/framework-prep/angular-prep-path/index.html",
-      "bytes": 256998
+      "bytes": 256948
     },
     {
       "route": "/companies/crowdstrike/preview",
       "file": "dist/frontendatlas/browser/companies/crowdstrike/preview/index.html",
-      "bytes": 255335
+      "bytes": 255275
     },
     {
       "route": "/companies/stripe/preview",
@@ -102,32 +102,32 @@
     {
       "route": "/companies/amazon/preview",
       "file": "dist/frontendatlas/browser/companies/amazon/preview/index.html",
-      "bytes": 246991
+      "bytes": 246963
     },
     {
       "route": "/companies/airbnb/preview",
       "file": "dist/frontendatlas/browser/companies/airbnb/preview/index.html",
-      "bytes": 244258
+      "bytes": 244226
     },
     {
       "route": "/companies/cloudflare/preview",
       "file": "dist/frontendatlas/browser/companies/cloudflare/preview/index.html",
-      "bytes": 243671
+      "bytes": 243565
     },
     {
       "route": "/companies/disney/preview",
       "file": "dist/frontendatlas/browser/companies/disney/preview/index.html",
-      "bytes": 242526
+      "bytes": 242586
     },
     {
       "route": "/guides/framework-prep/vue-prep-path",
       "file": "dist/frontendatlas/browser/guides/framework-prep/vue-prep-path/index.html",
-      "bytes": 242481
+      "bytes": 242503
     },
     {
       "route": "/guides/framework-prep/react-prep-path",
       "file": "dist/frontendatlas/browser/guides/framework-prep/react-prep-path/index.html",
-      "bytes": 233291
+      "bytes": 233241
     }
   ],
   "bundleStatsSource": null,
