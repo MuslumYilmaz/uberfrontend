@@ -1,0 +1,61 @@
+/* Wrong: content-box sizing adds the border to the 48px, so the ring is 56px across. */
+/* Given: the page around the spinner. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+}
+
+.caption {
+  margin: 0;
+  color: #4b5563;
+}
+
+/* A 48px ring, border included, with a blue arc on top. */
+.spinner {
+  box-sizing: content-box;
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Out of sight, still read by screen readers: a clipped 1px box, not display: none. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fewer turns for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

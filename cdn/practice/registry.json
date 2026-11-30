@@ -1999,6 +1999,26 @@
     "assetRef": "questions/css/trivia.json#css-z-index"
   },
   {
+    "id": "css-loading-spinner",
+    "family": "question",
+    "title": "Loading Spinner in CSS Only",
+    "route": "/css/coding/css-loading-spinner",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "Draw a loading spinner with CSS only: a 48px ring with a coloured arc that turns at an even speed without end, inside a status region whose Loading… text stays readable to screen readers while it takes no visible space.",
+    "tags": [
+      "css",
+      "animation",
+      "accessibility",
+      "loading-states"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-loading-spinner"
+  },
+  {
     "id": "css-position-relative-absolute-fixed",
     "family": "question",
     "title": "position: fixed vs absolute vs relative, and why absolute ignores the parent",
@@ -7461,6 +7481,28 @@
     "assetRef": "questions/react/coding.json#react-modal-tooltip-portal"
   },
   {
+    "id": "react-dice-roller",
+    "family": "question",
+    "title": "Dice Roller That Counts Up to Its Roll",
+    "route": "/react/coding/react-dice-roller",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build a dice roller in React: Roll takes a number from the given rollDie(), the die counts up from 1 to it one face at a time, and the result and a short history appear when it lands.",
+    "tags": [
+      "react",
+      "state",
+      "timers",
+      "event-handlers",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-dice-roller"
+  },
+  {
     "id": "react-files-table-select-all",
     "family": "question",
     "title": "Downloadable Files Table: Select All Across Pages",
@@ -7525,6 +7567,29 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-file-explorer"
+  },
+  {
+    "id": "react-code-entry",
+    "family": "question",
+    "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+    "route": "/react/coding/react-code-entry",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React four-digit code entry: focus that follows typing and Backspace, a paste that spreads across the boxes, and one server check with a status once the code is complete.",
+    "tags": [
+      "react",
+      "forms",
+      "focus",
+      "keyboard",
+      "async",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-code-entry"
   },
   {
     "id": "react-frame-sequence-player",
@@ -8791,6 +8856,29 @@
     "updatedAt": "2026-11-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-virtualized-list-recycling"
+  },
+  {
+    "id": "react-poll-percentages",
+    "family": "question",
+    "title": "Voting Poll with Whole Percentages That Add Up to 100",
+    "route": "/react/coding/react-poll-percentages",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React voting poll against a fake server: a vote sent once with a pending state, whole percentages that add up to 100, a vote you can change and an error you can retry.",
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "async",
+      "error-handling",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-poll-percentages"
   },
   {
     "id": "react-webhook-deliveries-four-tasks",

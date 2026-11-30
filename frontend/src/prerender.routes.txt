@@ -128,6 +128,7 @@
 /css/coding/css-grid-card-gallery
 /css/coding/css-iceland-flag
 /css/coding/css-inline-centering
+/css/coding/css-loading-spinner
 /css/coding/css-positioning-badge
 /css/coding/css-selectors-text-basics
 /css/coding/css-theme-variables-dark-mode
@@ -454,6 +455,7 @@
 /react/coding/react-chat-streaming-ui
 /react/coding/react-chessboard-click-highlight
 /react/coding/react-chips-input-autocomplete
+/react/coding/react-code-entry
 /react/coding/react-command-palette-sources
 /react/coding/react-contact-form-starter
 /react/coding/react-countdown-timer
@@ -462,6 +464,7 @@
 /react/coding/react-debug-api-misuse
 /react/coding/react-debug-double-render
 /react/coding/react-debug-transcript-sync
+/react/coding/react-dice-roller
 /react/coding/react-dynamic-counter-buttons
 /react/coding/react-dynamic-table
 /react/coding/react-event-log-design-spec
@@ -487,6 +490,7 @@
 /react/coding/react-nested-todo-outliner
 /react/coding/react-order-book-socket-feed
 /react/coding/react-pagination-table
+/react/coding/react-poll-percentages
 /react/coding/react-progress-bar-thresholds
 /react/coding/react-role-aware-routes
 /react/coding/react-select-compound-api

@@ -565,6 +565,22 @@
         ]
       },
       {
+        "id": "react-dice-roller",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Dice Roller That Counts Up to Its Roll",
+        "access": "free",
+        "route": "/react/coding/react-dice-roller",
+        "sources": [
+          {
+            "label": "Taro: Apple senior frontend engineer (React) interview, Austin, August 2026",
+            "url": "https://www.jointaro.com/interviews/companies/apple/experiences/senior-frontend-engineer-react-austin-texas-august-12-2026-no-offer-positive-c90210be/",
+            "publisher": "Taro",
+            "date": "2026-08"
+          }
+        ]
+      },
+      {
         "id": "js-stack-queue-implementation",
         "kind": "coding",
         "tech": "javascript",
@@ -2203,6 +2219,24 @@
         ]
       }
     ],
+    "microsoft": [
+      {
+        "id": "css-loading-spinner",
+        "kind": "coding",
+        "tech": "css",
+        "title": "Loading Spinner in CSS Only",
+        "access": "free",
+        "route": "/css/coding/css-loading-spinner",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft SDE 2 (frontend) interview, July 2024",
+            "url": "https://leetcode.com/discuss/interview-experience/5456468/",
+            "publisher": "LeetCode",
+            "date": "2024-07"
+          }
+        ]
+      }
+    ],
     "netflix": [
       {
         "id": "js-debounce",
@@ -2468,6 +2502,22 @@
         ]
       },
       {
+        "id": "react-poll-percentages",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Voting Poll with Whole Percentages That Add Up to 100",
+        "access": "premium",
+        "route": "/react/coding/react-poll-percentages",
+        "sources": [
+          {
+            "label": "LeetCode: ServiceNow software engineer (UI) interview, March 2025",
+            "url": "https://leetcode.com/discuss/post/6508672/",
+            "publisher": "LeetCode",
+            "date": "2025-03"
+          }
+        ]
+      },
+      {
         "id": "notification-toast-system",
         "kind": "system-design",
         "title": "Design a Toast Notification System",
@@ -2652,6 +2702,22 @@
       }
     ],
     "stripe": [
+      {
+        "id": "react-code-entry",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+        "access": "premium",
+        "route": "/react/coding/react-code-entry",
+        "sources": [
+          {
+            "label": "Taro: Stripe frontend engineer interview, San Francisco, August 2025",
+            "url": "https://www.jointaro.com/interviews/companies/stripe/experiences/frontend-engineer-san-francisco-ca-august-1-2025-no-offer-neutral-8ad7d78f/",
+            "publisher": "Taro",
+            "date": "2025-08"
+          }
+        ]
+      },
       {
         "id": "js-group-by",
         "kind": "coding",

@@ -346,6 +346,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "coding",
+    "title": "Loading Spinner in CSS Only",
+    "route": "/css/coding/css-loading-spinner"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
     "title": "Positioning: Relative/Absolute Badge",
     "route": "/css/coding/css-positioning-badge"
   },
@@ -1476,6 +1482,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
     "route": "/react/coding/react-vanilla-dropdown-port"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Dice Roller That Counts Up to Its Roll",
+    "route": "/react/coding/react-dice-roller"
   },
   {
     "tech": "react",

@@ -1235,3 +1235,5 @@ Asked for by the user on 2026-11-28. One research agent swept Blind, Taro, Aced,
 ### Counts after this round
 
 Page today: 7 reported questions (6 locked, 1 open) and no behavioural group. New, read in full: 1 general row (the project-based HackerRank test). Snippet-only candidates: 2 frontend rows and 1 general row. The page's count stays 7 until a frontend source is read.
+
+**Status, 2026-11-30:** four rows that had no practice item got new ones: Apple's dice roller (`react-dice-roller`, free), ServiceNow's voting poll (`react-poll-percentages`), Stripe's four-digit code entry (`react-code-entry`) and Microsoft's CSS spinner (`css-loading-spinner`, free). No list changes its count.

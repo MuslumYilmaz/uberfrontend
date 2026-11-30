@@ -1,0 +1,85 @@
+{
+  "questionId": "react-code-entry",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useCallback, useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n/** How many digits the code has. */\nexport const CODE_LENGTH = 4;\n\n/** Given: the right code, so you can try both outcomes. */\nexport const RIGHT_CODE = '2468';\n\n/** Given: the server's check. It resolves after 300 ms with whether the code is right. */\nexport function verifyCode(code: string): Promise<boolean> {\n  return new Promise((resolve) => {\n    window.setTimeout(() => resolve(code === RIGHT_CODE), 300);\n  });\n}\n\ntype Check = 'idle' | 'checking' | 'accepted' | 'rejected';\n\nconst STATUS: Record<Check, string> = {\n  idle: '',\n  checking: 'Checking…',\n  accepted: 'Code accepted.',\n  rejected: 'That code is not right. Try again.',\n};\n\nconst empty = () => Array.from({ length: CODE_LENGTH }, () => '');\n\nfunction CodeEntry({ verify }: { verify: (code: string) => Promise<boolean> }) {\n  const [digits, setDigits] = useState<string[]>(empty);\n  const [check, setCheck] = useState<Check>('idle');\n  const boxes = useRef<Array<HTMLInputElement | null>>([]);\n\n  const focusBox = (index: number) => {\n    boxes.current[Math.min(Math.max(index, 0), CODE_LENGTH - 1)]?.focus();\n  };\n\n  // A wrong code clears the boxes; once they are enabled again, the first one takes focus.\n  useEffect(() => {\n    if (check === 'rejected') focusBox(0);\n  }, [check]);\n\n  const submit = (code: string) => {\n    setCheck('checking');\n    verify(code).then((right) => {\n      if (right) {\n        setCheck('accepted');\n        return;\n      }\n      setDigits(empty());\n      setCheck('rejected');\n    });\n  };\n\n  const fill = (index: number, value: string) => {\n    const typed = value.replace(/\\D/g, '');\n    const next = [...digits];\n    if (typed === '') {\n      next[index] = '';\n      setDigits(next);\n      return;\n    }\n    let at = index;\n    for (const digit of typed) {\n      if (at === CODE_LENGTH) break;\n      next[at] = digit;\n      at += 1;\n    }\n    setDigits(next);\n    if (next.every((digit) => digit !== '')) {\n      submit(next.join(''));\n      return;\n    }\n    focusBox(at);\n  };\n\n  const onKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {\n    if (event.key === 'Backspace' && digits[index] === '' && index > 0) {\n      event.preventDefault();\n      const next = [...digits];\n      next[index - 1] = '';\n      setDigits(next);\n      focusBox(index - 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      focusBox(index - 1);\n    } else if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      focusBox(index + 1);\n    }\n  };\n\n  const locked = check === 'checking' || check === 'accepted';\n\n  return (\n    <form className=\"code-entry\" onSubmit={(event) => event.preventDefault()}>\n      <p className=\"code-hint\" id=\"code-hint\">\n        Enter the 4-digit code we sent you.\n      </p>\n      <div className=\"digits\" role=\"group\" aria-describedby=\"code-hint\">\n        {digits.map((digit, index) => (\n          <input\n            key={index}\n            ref={(node) => {\n              boxes.current[index] = node;\n            }}\n            className=\"digit\"\n            value={digit}\n            inputMode=\"numeric\"\n            autoComplete={index === 0 ? 'one-time-code' : 'off'}\n            aria-label={`Digit ${index + 1} of ${CODE_LENGTH}`}\n            disabled={locked}\n            onChange={(event) => fill(index, event.target.value)}\n            onKeyDown={(event) => onKeyDown(index, event)}\n          />\n        ))}\n      </div>\n      <p className=\"status\" role=\"status\">\n        {STATUS[check]}\n      </p>\n    </form>\n  );\n}\n\n/** Given: the page. It counts the checks sent to the server under the form. */\nexport default function App() {\n  const [checks, setChecks] = useState(0);\n  const verify = useCallback((code: string) => {\n    setChecks((count) => count + 1);\n    return verifyCode(code);\n  }, []);\n  return (\n    <main className=\"app\">\n      <h1 className=\"app-title\">Confirm your sign-in</h1>\n      <CodeEntry verify={verify} />\n      <p className=\"server-checks\">Server checks: {checks}</p>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-refs",
+          "title": "A ref to every box",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "const boxes = useRef<Array<HTMLInputElement | null>>([]);"
+          },
+          "why": "Focus is an imperative browser state, so the boxes are reached through refs rather than rendered from state.",
+          "alternative": "Query the boxes from the DOM by index.",
+          "tradeoff": "Works, but couples the component to its own markup and breaks when another form on the page uses the same class."
+        },
+        {
+          "id": "n2-digits-only",
+          "title": "Keep digits only, from the changed box on",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "const typed = value.replace(/\\D/g, '');"
+          },
+          "why": "Typing one digit, pasting a code with spaces and an autofill all arrive as a change, so one path handles them all.",
+          "alternative": "Handle each key press and ignore change events.",
+          "tradeoff": "A paste or an autofill fires no key press for each digit and would be lost."
+        },
+        {
+          "id": "n3-send-once",
+          "title": "Send once, when the last box fills",
+          "anchor": {
+            "lineStart": 69,
+            "lineEnd": 69,
+            "snippet": "if (next.every((digit) => digit !== '')) {"
+          },
+          "why": "The code is sent from the same change that completes it, so it goes out exactly once.",
+          "alternative": "An effect that sends whenever all boxes are full.",
+          "tradeoff": "It runs again after any render while the boxes stay full, unless it remembers what it sent."
+        },
+        {
+          "id": "n4-backspace",
+          "title": "Backspace in an empty box goes back",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 77,
+            "snippet": "if (event.key === 'Backspace' && digits[index] === '' && index > 0) {"
+          },
+          "why": "An empty box has nothing to delete and fires no change, so the key press itself moves back and clears the digit before.",
+          "alternative": "Only move back, and leave the digit before in place.",
+          "tradeoff": "The user would need a second Backspace for every digit they correct."
+        },
+        {
+          "id": "n5-refocus",
+          "title": "Focus returns after the boxes are enabled",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "if (check === 'rejected') focusBox(0);"
+          },
+          "why": "A disabled box cannot take focus, so the focus waits for the render that enables the boxes again.",
+          "alternative": "Focus the first box straight after the reply arrives.",
+          "tradeoff": "At that moment the box is still disabled, and the focus call is lost."
+        },
+        {
+          "id": "n6-locked",
+          "title": "Locked while checking and after success",
+          "anchor": {
+            "lineStart": 92,
+            "lineEnd": 92,
+            "snippet": "const locked = check === 'checking' || check === 'accepted';"
+          },
+          "why": "A change during the check would send a second code; locking the boxes prevents it, and an accepted code stays as it is.",
+          "alternative": "Ignore changes while checking without disabling the boxes.",
+          "tradeoff": "The boxes would look editable while nothing the user typed would count."
+        }
+      ]
+    }
+  }
+}

@@ -5767,6 +5767,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'CSS spinner',
         question: 'Create a spinner with CSS, in a round that paired two data-structure problems with frontend questions.',
         sources: [MICROSOFT_MS7],
+        practice: { label: 'Loading spinner in CSS', path: '/css/coding/css-loading-spinner' },
       },
       {
         id: 'react-autocomplete',
@@ -6275,6 +6276,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Build a React dice roller: a click on a button picks a number from 1 to 6, the die rolls that many times and the number is shown.',
         sources: [APPLE_AUSTIN_2026],
+        practice: { label: 'Dice roller that counts up to its roll', path: '/react/coding/react-dice-roller' },
       },
       {
         id: 'html-css-api-basics',
@@ -7390,6 +7392,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Four-digit code entry form',
         question: 'Build a form for entering a four-digit code, in the programming language of your choice.',
         sources: [STRIPE_ST3],
+        practice: { label: 'Four-digit code entry', path: '/react/coding/react-code-entry' },
       },
       {
         id: 'passport-validation-form',
@@ -9384,6 +9387,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Voting poll',
         question: 'Build a voting poll whose results show as percentages in charts. The candidate finished the voting logic, lost time to an error and showed the results as numbers instead.',
         sources: [SERVICENOW_SN2],
+        practice: { label: 'Voting poll with percentages', path: '/react/coding/react-poll-percentages' },
       },
       {
         id: 'sample-json-transformation',

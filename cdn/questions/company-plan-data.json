@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 49,
+      "react": 51,
       "angular": 23,
       "vue": 22,
       "javascript": 57,
@@ -772,6 +772,19 @@
       "id": "css-inline-centering",
       "title": "Display & Centering: Center Inline Content",
       "route": "/css/coding/css-inline-centering",
+      "kind": "coding",
+      "tech": "css",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "css",
+        "ui"
+      ]
+    },
+    "css-loading-spinner": {
+      "id": "css-loading-spinner",
+      "title": "Loading Spinner in CSS Only",
+      "route": "/css/coding/css-loading-spinner",
       "kind": "coding",
       "tech": "css",
       "access": "free",
@@ -2420,19 +2433,6 @@
         "algo"
       ]
     },
-    "js-use-strict-describe": {
-      "id": "js-use-strict-describe",
-      "title": "What does 'use strict' do in JavaScript?",
-      "route": "/javascript/trivia/js-use-strict-describe",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "js-valid-anagram": {
       "id": "js-valid-anagram",
       "title": "Valid Anagram",
@@ -2664,6 +2664,18 @@
       ],
       "family": "chips-input-autocomplete"
     },
+    "react-code-entry": {
+      "id": "react-code-entry",
+      "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+      "route": "/react/coding/react-code-entry",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-command-palette-sources": {
       "id": "react-command-palette-sources",
       "title": "Command Palette with Three Sources",
@@ -2754,6 +2766,18 @@
       "pressure": true,
       "focus": [
         "debug",
+        "ui"
+      ]
+    },
+    "react-dice-roller": {
+      "id": "react-dice-roller",
+      "title": "Dice Roller That Counts Up to Its Roll",
+      "route": "/react/coding/react-dice-roller",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 25,
+      "focus": [
         "ui"
       ]
     },
@@ -3088,6 +3112,18 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-poll-percentages": {
+      "id": "react-poll-percentages",
+      "title": "Voting Poll with Whole Percentages That Add Up to 100",
+      "route": "/react/coding/react-poll-percentages",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
       ]
     },
     "react-rerender-decision-and-render": {
@@ -6013,7 +6049,7 @@
           "id": "main",
           "title": "Frontend roles (the loop varies by team)",
           "sourceCount": 20,
-          "newestReport": "2026-06",
+          "newestReport": "2026-08",
           "rounds": [
             {
               "id": "online-assessment",
@@ -6171,6 +6207,13 @@
               "rounds": [
                 "team-loop"
               ]
+            },
+            {
+              "id": "react-dice-roller",
+              "report": {
+                "publisher": "Taro",
+                "date": "2026-08"
+              }
             },
             {
               "id": "react-autocomplete-search-starter",
@@ -12409,6 +12452,19 @@
               ]
             },
             {
+              "id": "css-loading-spinner",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2024-07"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
               "id": "react-snake-game"
             },
             {
@@ -12425,9 +12481,6 @@
             },
             {
               "id": "js-compare-two-objects"
-            },
-            {
-              "id": "js-null-coalescing-operator"
             }
           ]
         },
@@ -12470,6 +12523,9 @@
           ],
           "tasks": [
             {
+              "id": "css-loading-spinner"
+            },
+            {
               "id": "react-snake-game"
             },
             {
@@ -12501,9 +12557,6 @@
             },
             {
               "id": "js-static-vs-dynamic-typing"
-            },
-            {
-              "id": "js-use-strict-describe"
             }
           ]
         }
@@ -14074,6 +14127,17 @@
               "prompt": true
             },
             {
+              "id": "react-poll-percentages",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-03"
+              },
+              "rounds": [
+                "javascript-fundamentals",
+                "second-technical-round"
+              ]
+            },
+            {
               "id": "js-dom-renderer",
               "report": {
                 "publisher": "Blind",
@@ -15253,6 +15317,17 @@
               "lead": true,
               "rounds": [
                 "onsite-manager-conversation"
+              ]
+            },
+            {
+              "id": "react-code-entry",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-08",
+                "approx": true
+              },
+              "rounds": [
+                "technical-screen"
               ]
             },
             {

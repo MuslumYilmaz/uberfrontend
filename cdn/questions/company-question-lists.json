@@ -1936,8 +1936,11 @@
           "latest": "2026-08",
           "newUntil": "2026-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-dice-roller",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -8923,8 +8926,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-loading-spinner",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10900,8 +10906,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-poll-percentages",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -13431,8 +13440,11 @@
           "latest": "2025-08",
           "newUntil": "2025-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-code-entry",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

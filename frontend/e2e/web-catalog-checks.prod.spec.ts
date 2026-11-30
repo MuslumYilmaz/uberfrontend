@@ -96,6 +96,9 @@ const WRONG_SOLUTIONS: Array<{ tech: 'html' | 'css'; id: string; fixture: string
   { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-across-over-red.css', fails: ['flag-red-cross'] },
   { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-behind-blue.css', fails: ['flag-white-cross'] },
   { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-faded.css', fails: ['flag-white-cross'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-content-box.css', fails: ['spinner-ring'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-ease.css', fails: ['spinner-turns'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-label-display-none.css', fails: ['spinner-label-hidden'] },
 ];
 
 test.describe('Every HTML/CSS task checks its preview: the official solution passes, the starter does not', () => {

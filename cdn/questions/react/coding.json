@@ -33643,5 +33643,1348 @@
       "title": "React Live Task List: Optimistic Adds and a Live Feed",
       "description": "Practise a small React app over a mock API: loading, empty and error states, optimistic adds that roll back, and live changes merged without duplicates."
     }
+  },
+  {
+    "id": "react-dice-roller",
+    "title": "Dice Roller That Counts Up to Its Roll",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "easy",
+    "importance": 3,
+    "estimatedMinutes": 25,
+    "tags": [
+      "react",
+      "state",
+      "timers",
+      "event-handlers",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "apple"
+    ],
+    "sources": [
+      {
+        "label": "Taro: Apple senior frontend engineer (React) interview, Austin, August 2026",
+        "url": "https://www.jointaro.com/interviews/companies/apple/experiences/senior-frontend-engineer-react-austin-texas-august-12-2026-no-offer-positive-c90210be/",
+        "publisher": "Taro",
+        "date": "2026-08",
+        "note": "A senior frontend engineer on a React contract wrote that the interview asked for a dice roller: a button picks a number from 1 to 6, the die rolls that many times and the number is shown. This item practises that roller; it is not the reported task.",
+        "company": "apple"
+      }
+    ],
+    "description": {
+      "summary": "Build a dice roller in React: Roll takes a number from the given rollDie(), the die counts up from 1 to it one face at a time, and the result and a short history appear when it lands. The checks read the die in the middle of each count. A 2026 Apple frontend interview asked for a roller whose die rolls the picked number of times. Concepts: react, state, timers, event handlers, accessibility.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `TICK_MS` (250), `HISTORY_SIZE` (3), the `Pips` component, the markup and `rollDie` are given; `rollDie` returns the `ROLLS` 3, 1, 6, 4, 2 and 5 in turn.",
+          "Task 1: clicking `.roll` calls `rollDie()` once for a number N. The die shows face 1 at once and counts up one face every `TICK_MS` until it shows N. `.die` carries the face in `data-face` and in `aria-label` as `Die showing <face>`, with that many `Pips`. A roll of 1 lands at once.",
+          "Task 2: while the die counts, `.roll` is disabled and `.result` reads `Rolling…`. A click meanwhile starts nothing and calls `rollDie` no more.",
+          "Task 3: when the die shows N, the roll lands: `.result` reads `You rolled N`, `.roll` is enabled again, and N becomes the first `li` of `.history`, which keeps the last `HISTORY_SIZE` rolls.",
+          "Task 4: no timer is left once a roll lands, and none when `App` unmounts in the middle of a roll."
+        ],
+        "expectedBehavior": [
+          "The first roll, 3, shows 1, then 2 after 250 ms and 3 after 500 ms, and the result reads You rolled 3.",
+          "The second roll, 1, reads You rolled 1 at once.",
+          "After the rolls 3, 1, 6 and 4 the history reads 4, 6, 1."
+        ],
+        "implementationNotes": [
+          "Call rollDie exactly once per roll: the checks expect its rolls in order, and a click ignored during a count must not use one up.",
+          "They read the die and the result in the middle of each count, click Roll during a count, and count the timers left after a roll lands and after an unmount."
+        ],
+        "techFocus": [
+          "State that changes over time",
+          "Timers in React",
+          "Disabled controls",
+          "Announcing a result"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "dice-counts-up",
+        "name": "Counts the die up from 1 to the rolled number, one face every 250 ms, with Roll disabled and Rolling… shown until it lands",
+        "steps": [
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 1"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "wait",
+            "durationMs": 75
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 1"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 1
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".roll",
+            "disabled": true
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Rolling…",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 250
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 2"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Rolling…",
+            "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 250
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "3"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 3"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "You rolled 3",
+            "match": "equals"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".roll",
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": "dice-one-lands-at-once",
+        "name": "A roll of 1 lands at once, with no count",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 3",
+            "timeoutMs": 900
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "You rolled 1",
+            "match": "equals"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".roll",
+            "disabled": false
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 1"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".history li",
+            "index": 0,
+            "text": "1",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "dice-history-newest-first",
+        "name": "Keeps the last three rolls in the history, newest first",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 3",
+            "timeoutMs": 900
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 1",
+            "timeoutMs": 400
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 6",
+            "timeoutMs": 1700
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 4",
+            "timeoutMs": 1100
+          },
+          {
+            "type": "expectCount",
+            "selector": ".history li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".history li",
+            "index": 0,
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".history li",
+            "index": 1,
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".history li",
+            "index": 2,
+            "text": "1",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "dice-ignores-click-while-rolling",
+        "name": "A click on Roll while the die counts starts nothing and uses up no roll",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "wait",
+            "durationMs": 75
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 2"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 2
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 3",
+            "timeoutMs": 600
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "You rolled 1",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "dice-no-timers-left",
+        "name": "Leaves no timer after a roll lands, or when the roller unmounts in the middle of a roll",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 3",
+            "timeoutMs": 900
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 1",
+            "timeoutMs": 400
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-dice-roller.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-dice-roller"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-dice-roller-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-dice-roller.v1.json",
+    "solutionBlock": {
+      "overview": "Roll picks the number once and then counts the die towards it with one timeout per face. A ref holds the pending timeout so that a click during the count can be ignored and an unmount can clear it, and the roll lands by switching rolling off and adding the number to the history.",
+      "approaches": [
+        {
+          "title": "Pick once, then count with one timeout per face",
+          "prose": "1. `roll` returns at once while a roll runs, and the button is disabled for the same span, so a click during the count changes nothing.\n2. It calls `rollDie()` once, shows face 1 and switches `rolling` on.\n3. `reach(shown)` lands when the face shown is the target; otherwise it schedules the next face after `TICK_MS` and calls itself again. A roll of 1 lands in the same click.\n4. Landing clears the stored timeout id, switches `rolling` off and puts the number at the front of the history, cut to `HISTORY_SIZE`.\n5. `.result` reads Rolling… while the die counts and You rolled N after it lands, from the newest history entry.\n6. An effect with an empty dependency list clears a pending timeout when the roller unmounts.\n\n**Follow-ups an interviewer asks**\n- A real tumble: show random faces during the roll and land on the picked one, still one timeout per frame of the animation.\n- Two dice: roll both at once and land when the slower count ends, with a total in the result.\n- Reduced motion: skip the count and land at once when the user prefers less motion.",
+          "codeJs": "import React, { useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n/** How long each face stays up while the die counts, in milliseconds. */\nexport const TICK_MS = 250;\n\n/** How many rolls the history keeps, newest first. */\nexport const HISTORY_SIZE = 3;\n\n/** The rolls rollDie returns, in turn, so every run and every check sees the same ones. */\nexport const ROLLS = [3, 1, 6, 4, 2, 5];\n\nlet rollsMade = 0;\n\n/** Given: the next roll of the die. Swap in Math.floor(Math.random() * 6) + 1 once the roller works. */\nexport function rollDie(): number {\n  const roll = ROLLS[rollsMade % ROLLS.length];\n  rollsMade += 1;\n  return roll;\n}\n\n/** Given: one .pip per point of the face; App.css places them from the die's data-face. */\nfunction Pips({ face }: { face: number }) {\n  return (\n    <>\n      {Array.from({ length: face }, (_, index) => (\n        <span key={index} className=\"pip\" />\n      ))}\n    </>\n  );\n}\n\nexport default function App() {\n  const [face, setFace] = useState(1);\n  const [rolling, setRolling] = useState(false);\n  const [history, setHistory] = useState<number[]>([]);\n  const timer = useRef<number | null>(null);\n\n  useEffect(\n    () => () => {\n      if (timer.current !== null) window.clearTimeout(timer.current);\n    },\n    [],\n  );\n\n  const roll = () => {\n    if (rolling) return;\n    const target = rollDie();\n    setRolling(true);\n    setFace(1);\n    const reach = (shown: number) => {\n      if (shown === target) {\n        timer.current = null;\n        setRolling(false);\n        setHistory((past) => [target, ...past].slice(0, HISTORY_SIZE));\n        return;\n      }\n      timer.current = window.setTimeout(() => {\n        setFace(shown + 1);\n        reach(shown + 1);\n      }, TICK_MS);\n    };\n    reach(1);\n  };\n\n  const result = rolling ? 'Rolling…' : history.length > 0 ? `You rolled ${history[0]}` : '';\n\n  return (\n    <main className=\"dice\">\n      <h1 className=\"dice-title\">Dice roller</h1>\n      <div className=\"die\" role=\"img\" aria-label={`Die showing ${face}`} data-face={face}>\n        <Pips face={face} />\n      </div>\n      <button type=\"button\" className=\"roll\" onClick={roll} disabled={rolling}>\n        Roll\n      </button>\n      <p className=\"result\" aria-live=\"polite\">\n        {result}\n      </p>\n      <ol className=\"history\" aria-label=\"Last rolls\">\n        {history.map((value, index) => (\n          <li key={index}>{value}</li>\n        ))}\n      </ol>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Dice Roller: Count Up to the Roll, Then Show It",
+      "description": "Practise a React dice roller: the die counts up one face at a time to the rolled number, Roll stays disabled meanwhile, and a short history keeps the results."
+    }
+  },
+  {
+    "id": "react-poll-percentages",
+    "title": "Voting Poll with Whole Percentages That Add Up to 100",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 35,
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "async",
+      "error-handling",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "servicenow"
+    ],
+    "sources": [
+      {
+        "label": "LeetCode: ServiceNow software engineer (UI) interview, March 2025",
+        "url": "https://leetcode.com/discuss/post/6508672/",
+        "publisher": "LeetCode",
+        "date": "2025-03",
+        "note": "A software engineer (UI, IC2) wrote that the hiring manager round asked for a voting poll with results as percentages in charts; they finished the voting logic but lost time to an error. This item practises the poll; it is not the reported task.",
+        "company": "servicenow"
+      }
+    ],
+    "description": {
+      "summary": "Build a voting poll in React against a fake server: Vote waits for a choice, the vote is sent once with a pending state, and the results show whole percentages that add up to 100, with bars, your vote marked and the total. You can change your vote, and a failed vote keeps the form for another try. A 2025 ServiceNow UI round asked for a poll whose results show as percentages in charts. Concepts: react, forms, state, async, error handling.",
+      "specs": {
+        "requirements": [
+          "Work in `Poll` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `QUESTION`, `OPTIONS`, the types, `createPollApi` and `App` with its scenario switch are given; `api.vote` takes 300 ms and resolves with the tallies and the option your vote is on.",
+          "Task 1: render `form.poll` with the question as the `legend` and one `label.option` per option holding an `input[type=radio][name=poll]` whose value is the option id. `.vote` is disabled until an option is chosen, and there is no `.results` before your first vote.",
+          "Task 2: submitting the form calls `api.vote` once with the chosen id. While it runs, `.vote` is disabled and reads `Voting…`.",
+          "Task 3: when it resolves, `section.results` replaces the form: one `.result` per option in the given order, with `.result-label`, `.result-percent` such as `34%` and a `.result-bar` whose inline width is that percentage. The row your vote is on has `data-mine=\"true\"`, and `.result-total` reads `12 votes`. Percentages are whole numbers that add up to exactly 100: floor every share, then give the points still missing, one each, to the largest remainders, the option listed first winning a tie.",
+          "Task 4: `.change-vote` brings the form back with your option checked, and voting again moves your vote; show the tallies the server returns.",
+          "Task 5: when `api.vote` rejects, `.error` reads `Could not record your vote. Try again.`, the form stays with your option checked and `.vote` is enabled; sending the next vote clears the message."
+        ],
+        "expectedBehavior": [
+          "A vote for Svelte shows React 34%, Vue 33%, Angular 25% and Svelte 8% of 12 votes.",
+          "Changing the vote to React shows 42%, 33%, 25% and 0%, still of 12 votes.",
+          "With First vote fails, the first vote shows the error and the second one goes through."
+        ],
+        "implementationNotes": [
+          "The checks click the radio inputs and Vote, read the button in the 300 ms the server takes, and read the percentages, the bar widths and the marked row.",
+          "Rounding each share on its own can add up to 99 or 101; the largest-remainder rule cannot."
+        ],
+        "techFocus": [
+          "Controlled radio inputs",
+          "Pending and error states",
+          "Percentages that add up",
+          "Server state after a write"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "poll-vote-needs-choice",
+        "name": "Keeps Vote disabled until an option is chosen, with no results before a vote",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".results",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".option input[type=\"radio\"]",
+            "count": 4
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".vote",
+            "disabled": true
+          },
+          {
+            "type": "click",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "expectChecked",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".vote",
+            "disabled": false
+          },
+          {
+            "type": "expectCount",
+            "selector": ".results",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "poll-vote-pending",
+        "name": "Sends the vote and shows Voting… on a disabled button until the server answers",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "expectName",
+            "selector": ".vote",
+            "text": "Voting…",
+            "match": "equals"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".vote",
+            "disabled": true
+          },
+          {
+            "type": "expectCount",
+            "selector": ".results",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 800
+          }
+        ]
+      },
+      {
+        "id": "poll-results-percentages",
+        "name": "Shows whole percentages that add up to 100, the largest remainders first, with your vote marked and the total",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-label",
+            "index": 0,
+            "text": "React",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-label",
+            "index": 3,
+            "text": "Svelte",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 0,
+            "text": "34%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 1,
+            "text": "33%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 2,
+            "text": "25%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 3,
+            "text": "8%",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result-bar",
+            "index": 0,
+            "attribute": "style",
+            "expected": "width: 34%",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result-bar",
+            "index": 3,
+            "attribute": "style",
+            "expected": "width: 8%",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result",
+            "index": 3,
+            "attribute": "data-mine",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".result[data-mine=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-total",
+            "text": "12 votes",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "poll-change-vote",
+        "name": "Change vote brings the form back with your option checked, and voting again moves your vote",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 800
+          },
+          {
+            "type": "click",
+            "selector": ".change-vote"
+          },
+          {
+            "type": "expectChecked",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".option input[value=\"react\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 0,
+            "text": "42%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 1,
+            "text": "33%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 2,
+            "text": "25%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 3,
+            "text": "0%",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result",
+            "index": 0,
+            "attribute": "data-mine",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".result[data-mine=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-total",
+            "text": "12 votes",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "poll-error-retry",
+        "name": "A failed vote shows Could not record your vote. Try again. and keeps your choice; the next vote clears it and is recorded",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "flaky"
+          },
+          {
+            "type": "click",
+            "selector": ".option input[value=\"vue\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".error",
+            "text": "Could not record your vote. Try again.",
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectCount",
+            "selector": ".results",
+            "count": 0
+          },
+          {
+            "type": "expectChecked",
+            "selector": ".option input[value=\"vue\"]"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".vote",
+            "disabled": false
+          },
+          {
+            "type": "expectName",
+            "selector": ".vote",
+            "text": "Vote",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".error",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 0,
+            "text": "33%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 1,
+            "text": "42%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 2,
+            "text": "25%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 3,
+            "text": "0%",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result",
+            "index": 1,
+            "attribute": "data-mine",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".result[data-mine=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".error",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-poll-percentages.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-poll-percentages"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-poll-percentages-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-poll-percentages.v1.json",
+    "premiumPreview": {
+      "summary": "Build a React voting poll against a fake server: a vote sent once with a pending state, whole percentages that add up to 100, a vote you can change and an error you can retry.",
+      "learningOutcomes": [
+        "Drive a radio group and a submit button from one chosen value.",
+        "Show a pending state while a write runs and keep the form when it fails.",
+        "Turn tallies into whole percentages that always add up to 100.",
+        "Show what the server returns after a write instead of counting locally."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The poll keeps the chosen option, whether a vote is running, the last results from the server and whether the form is showing. Submitting sends one vote; the reply replaces the form with results, and a failure keeps the form with the choice. Percentages come from the floors of the shares plus one point for each of the largest remainders.",
+      "approaches": [
+        {
+          "title": "One chosen value, server tallies, largest-remainder percentages",
+          "prose": "1. The radios are controlled by `choice`; `.vote` is disabled while `choice` is null or a vote runs.\n2. `submit` prevents the page reload, returns if there is nothing to send, and calls `api.vote(choice)` once.\n3. A resolved vote stores the server's tallies and switches to the results; a rejected one switches the error on and leaves the form and the choice alone.\n4. `percentages` floors every share, counts the points still missing from 100 and gives them, one each, to the largest remainders, breaking ties by position.\n5. Change vote only shows the form again; `choice` still holds the option, so it is checked, and the next vote moves it on the server.\n\n**Follow-ups an interviewer asks**\n- Live results: subscribe to tally updates and animate the bars between values.\n- One vote per person: the server, not the browser, decides who voted; the client only reflects it.\n- Accessibility: name the bars with their percentages, or keep them decorative as here and let the text carry the numbers.",
+          "codeJs": "import React, { useMemo, useState } from 'react';\nimport './App.css';\n\nexport interface PollOption {\n  id: string;\n  label: string;\n  votes: number;\n}\n\nexport interface PollResults {\n  options: PollOption[];\n  /** The option your vote is on now. */\n  mine: string;\n}\n\nexport interface PollApi {\n  /** Records your vote, or moves it if you voted before, and resolves with the new tallies after 300 ms. */\n  vote(optionId: string): Promise<PollResults>;\n}\n\nexport type Scenario = 'normal' | 'flaky';\n\nexport const QUESTION = 'Which framework do you reach for first?';\n\n/** The poll before your vote, in the order to show it. */\nexport const OPTIONS: PollOption[] = [\n  { id: 'react', label: 'React', votes: 4 },\n  { id: 'vue', label: 'Vue', votes: 4 },\n  { id: 'angular', label: 'Angular', votes: 3 },\n  { id: 'svelte', label: 'Svelte', votes: 0 },\n];\n\n/** Given: a fake poll server. In the First vote fails scenario, the first vote is rejected. */\nexport function createPollApi(scenario: Scenario): PollApi {\n  let options = OPTIONS.map((option) => ({ ...option }));\n  let mine: string | null = null;\n  let attempts = 0;\n  return {\n    vote(optionId) {\n      attempts += 1;\n      const fails = scenario === 'flaky' && attempts === 1;\n      return new Promise((resolve, reject) => {\n        window.setTimeout(() => {\n          if (fails) {\n            reject(new Error('Vote failed'));\n            return;\n          }\n          options = options.map((option) => ({\n            ...option,\n            votes: option.votes + (option.id === optionId ? 1 : 0) - (option.id === mine ? 1 : 0),\n          }));\n          mine = optionId;\n          resolve({ options: options.map((option) => ({ ...option })), mine: optionId });\n        }, 300);\n      });\n    },\n  };\n}\n\n/** Whole percentages that add up to 100: floor every share, then hand the missing points to the largest remainders. */\nexport function percentages(options: PollOption[]): number[] {\n  const total = options.reduce((sum, option) => sum + option.votes, 0);\n  if (total === 0) return options.map(() => 0);\n  const shares = options.map((option) => (option.votes * 100) / total);\n  const result = shares.map((share) => Math.floor(share));\n  let missing = 100 - result.reduce((sum, value) => sum + value, 0);\n  const byRemainder = shares\n    .map((share, index) => ({ index, remainder: share - Math.floor(share) }))\n    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);\n  for (const { index } of byRemainder) {\n    if (missing === 0) break;\n    result[index] += 1;\n    missing -= 1;\n  }\n  return result;\n}\n\nfunction Poll({ api }: { api: PollApi }) {\n  const [choice, setChoice] = useState<string | null>(null);\n  const [voting, setVoting] = useState(false);\n  const [results, setResults] = useState<PollResults | null>(null);\n  const [showForm, setShowForm] = useState(true);\n  const [failed, setFailed] = useState(false);\n\n  const submit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    if (choice === null || voting) return;\n    setVoting(true);\n    setFailed(false);\n    api.vote(choice).then(\n      (next) => {\n        setVoting(false);\n        setResults(next);\n        setShowForm(false);\n      },\n      () => {\n        setVoting(false);\n        setFailed(true);\n      },\n    );\n  };\n\n  if (!showForm && results) {\n    const percents = percentages(results.options);\n    const total = results.options.reduce((sum, option) => sum + option.votes, 0);\n    return (\n      <section className=\"results\" aria-label=\"Results\">\n        <h2 className=\"poll-question\">{QUESTION}</h2>\n        {results.options.map((option, index) => (\n          <div key={option.id} className=\"result\" data-mine={option.id === results.mine ? 'true' : undefined}>\n            <span className=\"result-label\">{option.label}</span>\n            <span className=\"result-percent\">{percents[index]}%</span>\n            <span className=\"result-bar\" style={{ width: `${percents[index]}%` }} aria-hidden=\"true\" />\n          </div>\n        ))}\n        <p className=\"result-total\">{total} votes</p>\n        <button type=\"button\" className=\"change-vote\" onClick={() => setShowForm(true)}>\n          Change vote\n        </button>\n      </section>\n    );\n  }\n\n  return (\n    <form className=\"poll\" onSubmit={submit}>\n      <fieldset className=\"poll-fieldset\">\n        <legend className=\"poll-question\">{QUESTION}</legend>\n        {OPTIONS.map((option) => (\n          <label key={option.id} className=\"option\">\n            <input\n              type=\"radio\"\n              name=\"poll\"\n              value={option.id}\n              checked={choice === option.id}\n              onChange={() => setChoice(option.id)}\n            />\n            {option.label}\n          </label>\n        ))}\n      </fieldset>\n      {failed && (\n        <p className=\"error\" role=\"alert\">\n          Could not record your vote. Try again.\n        </p>\n      )}\n      <button type=\"submit\" className=\"vote\" disabled={choice === null || voting}>\n        {voting ? 'Voting…' : 'Vote'}\n      </button>\n    </form>\n  );\n}\n\n/** Given: the scenario switch. Each scenario gets a new server and a new poll. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  const api = useMemo(() => createPollApi(scenario), [scenario]);\n  return (\n    <main className=\"app\">\n      <label className=\"scenario-label\">\n        Server\n        <select className=\"scenario\" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>\n          <option value=\"normal\">Normal</option>\n          <option value=\"flaky\">First vote fails</option>\n        </select>\n      </label>\n      <Poll key={scenario} api={api} />\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Voting Poll: Percentages That Add Up to 100",
+      "description": "Practise a React voting poll: a pending vote, whole percentages that add up to exactly 100, a vote you can change, and a failed vote you can retry."
+    }
+  },
+  {
+    "id": "react-code-entry",
+    "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 35,
+    "tags": [
+      "react",
+      "forms",
+      "focus",
+      "keyboard",
+      "async",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "stripe"
+    ],
+    "sources": [
+      {
+        "label": "Taro: Stripe frontend engineer interview, San Francisco, August 2025",
+        "url": "https://www.jointaro.com/interviews/companies/stripe/experiences/frontend-engineer-san-francisco-ca-august-1-2025-no-offer-neutral-8ad7d78f/",
+        "publisher": "Taro",
+        "date": "2025-08",
+        "note": "A frontend engineer candidate wrote that the technical screen asked for a form to enter a four-digit code, in the programming language of their choice. This item practises that form in React; it is not the reported task.",
+        "company": "stripe"
+      }
+    ],
+    "description": {
+      "summary": "Build a four-digit code entry in React: one box per digit, focus that moves as you type and delete, a paste that spreads across the boxes, and a single server check once the last box fills, with a status for the outcome. A 2025 Stripe frontend screen asked for a form to enter a four-digit code. Concepts: react, forms, focus management, keyboard, async states.",
+      "specs": {
+        "requirements": [
+          "Work in `CodeEntry` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `CODE_LENGTH` (4), `RIGHT_CODE` (2468), `verifyCode` and `App` are given; `App` passes `verify`, which sends a code to the server and counts the checks under the form.",
+          "Task 1: render `CODE_LENGTH` `input.digit` boxes, each with `inputMode=\"numeric\"` and the label `Digit N of 4`, the first with `autoComplete=\"one-time-code\"`. A digit typed in a box fills it and moves focus to the next box; anything else leaves the box as it was.",
+          "Task 2: Backspace in an empty box clears the box before it and moves focus there. ArrowLeft and ArrowRight move focus to the box before and after.",
+          "Task 3: when a box receives several characters at once, as from a paste or the browser filling in a one-time code, its digits spread across the boxes from that box on, anything else is skipped, and focus moves to the box after the last one filled.",
+          "Task 4: as soon as every box holds a digit, call `verify` once with the code. While it runs, the boxes are disabled and `.status`, a `role=\"status\"` region, reads `Checking…`. A right code reads `Code accepted.`; a wrong one clears the boxes, enables them, moves focus to the first box and reads `That code is not right. Try again.`"
+        ],
+        "expectedBehavior": [
+          "Typing 2, x and 4 fills the first two boxes and leaves focus on the third.",
+          "Pasting 9 7 into the second box fills the second and third boxes.",
+          "Typing 2468 reads Checking…, then Code accepted., after one server check.",
+          "Pasting 1234 into the first box clears the boxes after the check and puts focus back on the first."
+        ],
+        "implementationNotes": [
+          "The checks type with key presses on the focused box, and set several characters at once to stand in for a paste. Do not limit a box with maxLength 1: a browser would cut a paste down to one character.",
+          "Under the form, Server checks counts the calls to verify, and the checks read it."
+        ],
+        "techFocus": [
+          "Focus between inputs",
+          "Keyboard handling",
+          "Paste and autofill",
+          "Async submit states"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "code-four-boxes",
+        "name": "Shows four numeric boxes labelled Digit 1 of 4 to Digit 4 of 4, the first ready for a one-time code",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".digit",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 0,
+            "attribute": "aria-label",
+            "expected": "Digit 1 of 4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 1,
+            "attribute": "aria-label",
+            "expected": "Digit 2 of 4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 2,
+            "attribute": "aria-label",
+            "expected": "Digit 3 of 4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 3,
+            "attribute": "aria-label",
+            "expected": "Digit 4 of 4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 0,
+            "attribute": "inputmode",
+            "expected": "numeric"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 3,
+            "attribute": "inputmode",
+            "expected": "numeric"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".digit",
+            "index": 0,
+            "attribute": "autocomplete",
+            "expected": "one-time-code"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".status",
+            "attribute": "role",
+            "expected": "status"
+          }
+        ]
+      },
+      {
+        "id": "code-typing-moves-on",
+        "name": "A digit fills its box and moves focus to the next box, and anything else is ignored",
+        "steps": [
+          {
+            "type": "focus",
+            "selector": ".digit",
+            "index": 0
+          },
+          {
+            "type": "key",
+            "key": "2"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "2"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
+            "type": "key",
+            "key": "x"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
+            "type": "key",
+            "key": "4"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": "4"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 2
+          }
+        ]
+      },
+      {
+        "id": "code-backspace-and-arrows",
+        "name": "Backspace in an empty box clears the digit before it and moves there, and the arrow keys move between boxes",
+        "steps": [
+          {
+            "type": "focus",
+            "selector": ".digit",
+            "index": 0
+          },
+          {
+            "type": "key",
+            "key": "2"
+          },
+          {
+            "type": "key",
+            "key": "4"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 2
+          },
+          {
+            "type": "key",
+            "key": "Backspace"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "2"
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 0
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 2
+          }
+        ]
+      },
+      {
+        "id": "code-paste-spreads",
+        "name": "Several characters in one box spread their digits from that box on, skipping anything else",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": "9 7"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": "9"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 2,
+            "value": "7"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 3,
+            "value": ""
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".server-checks",
+            "text": "Server checks: 0",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "code-right-code-once",
+        "name": "Four digits send the code once, with the boxes disabled and Checking… shown until Code accepted.",
+        "steps": [
+          {
+            "type": "focus",
+            "selector": ".digit",
+            "index": 0
+          },
+          {
+            "type": "key",
+            "key": "2"
+          },
+          {
+            "type": "key",
+            "key": "4"
+          },
+          {
+            "type": "key",
+            "key": "6"
+          },
+          {
+            "type": "key",
+            "key": "8"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Checking…",
+            "match": "equals"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".digit",
+            "index": 0,
+            "disabled": true
+          },
+          {
+            "type": "expectText",
+            "selector": ".server-checks",
+            "text": "Server checks: 1",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "Code accepted.",
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".server-checks",
+            "text": "Server checks: 1",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "code-wrong-code-starts-over",
+        "name": "A wrong code clears the boxes, puts focus back on the first and says That code is not right. Try again.",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "1234"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Checking…",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "That code is not right. Try again.",
+            "timeoutMs": 800
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 3,
+            "value": ""
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".digit",
+            "index": 0,
+            "disabled": false
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 0
+          },
+          {
+            "type": "key",
+            "key": "2"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "2"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".server-checks",
+            "text": "Server checks: 1",
+            "match": "equals"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-code-entry.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-code-entry"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-code-entry-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-code-entry.v1.json",
+    "premiumPreview": {
+      "summary": "Build a React four-digit code entry: focus that follows typing and Backspace, a paste that spreads across the boxes, and one server check with a status once the code is complete.",
+      "learningOutcomes": [
+        "Move focus between inputs through refs as digits are typed and deleted.",
+        "Spread a pasted or autofilled code across the boxes and skip what is not a digit.",
+        "Send the code once when it is complete, with disabled boxes and a status region.",
+        "Start over cleanly after a wrong code, with focus back on the first box."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The entry keeps the four digits in one array and a ref to every box. Every change goes through one function that keeps only digits and writes them from the changed box on, so typing one digit and pasting a whole code take the same path. The code is sent once, when that function fills the last box, and the check state drives the status, the disabled boxes and the restart after a wrong code.",
+      "approaches": [
+        {
+          "title": "One digits array, one fill function, refs for focus",
+          "prose": "1. `digits` holds one string per box; each box is controlled by its digit.\n2. `fill` strips everything but digits from the new value. An empty result clears the box; otherwise the digits go into the boxes from the changed one on.\n3. If every box is filled, `fill` sends the code; otherwise it focuses the box after the last digit written.\n4. Backspace in an empty box clears the box before it and focuses it; the arrow keys move focus through the refs.\n5. `check` drives the status text and disables the boxes while the code is checked and once it is accepted.\n6. A wrong code empties the boxes and sets `rejected`; an effect focuses the first box after the render that enables it again.\n\n**Follow-ups an interviewer asks**\n- Select a box's digit when it takes focus, so typing replaces it.\n- Handle the paste event directly to read the clipboard text, and keep the change path for autofill.\n- Rate limits: after several wrong codes, lock the form for a while and say how long.",
+          "codeJs": "import React, { useCallback, useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n/** How many digits the code has. */\nexport const CODE_LENGTH = 4;\n\n/** Given: the right code, so you can try both outcomes. */\nexport const RIGHT_CODE = '2468';\n\n/** Given: the server's check. It resolves after 300 ms with whether the code is right. */\nexport function verifyCode(code: string): Promise<boolean> {\n  return new Promise((resolve) => {\n    window.setTimeout(() => resolve(code === RIGHT_CODE), 300);\n  });\n}\n\ntype Check = 'idle' | 'checking' | 'accepted' | 'rejected';\n\nconst STATUS: Record<Check, string> = {\n  idle: '',\n  checking: 'Checking…',\n  accepted: 'Code accepted.',\n  rejected: 'That code is not right. Try again.',\n};\n\nconst empty = () => Array.from({ length: CODE_LENGTH }, () => '');\n\nfunction CodeEntry({ verify }: { verify: (code: string) => Promise<boolean> }) {\n  const [digits, setDigits] = useState<string[]>(empty);\n  const [check, setCheck] = useState<Check>('idle');\n  const boxes = useRef<Array<HTMLInputElement | null>>([]);\n\n  const focusBox = (index: number) => {\n    boxes.current[Math.min(Math.max(index, 0), CODE_LENGTH - 1)]?.focus();\n  };\n\n  // A wrong code clears the boxes; once they are enabled again, the first one takes focus.\n  useEffect(() => {\n    if (check === 'rejected') focusBox(0);\n  }, [check]);\n\n  const submit = (code: string) => {\n    setCheck('checking');\n    verify(code).then((right) => {\n      if (right) {\n        setCheck('accepted');\n        return;\n      }\n      setDigits(empty());\n      setCheck('rejected');\n    });\n  };\n\n  const fill = (index: number, value: string) => {\n    const typed = value.replace(/\\D/g, '');\n    const next = [...digits];\n    if (typed === '') {\n      next[index] = '';\n      setDigits(next);\n      return;\n    }\n    let at = index;\n    for (const digit of typed) {\n      if (at === CODE_LENGTH) break;\n      next[at] = digit;\n      at += 1;\n    }\n    setDigits(next);\n    if (next.every((digit) => digit !== '')) {\n      submit(next.join(''));\n      return;\n    }\n    focusBox(at);\n  };\n\n  const onKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {\n    if (event.key === 'Backspace' && digits[index] === '' && index > 0) {\n      event.preventDefault();\n      const next = [...digits];\n      next[index - 1] = '';\n      setDigits(next);\n      focusBox(index - 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      focusBox(index - 1);\n    } else if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      focusBox(index + 1);\n    }\n  };\n\n  const locked = check === 'checking' || check === 'accepted';\n\n  return (\n    <form className=\"code-entry\" onSubmit={(event) => event.preventDefault()}>\n      <p className=\"code-hint\" id=\"code-hint\">\n        Enter the 4-digit code we sent you.\n      </p>\n      <div className=\"digits\" role=\"group\" aria-describedby=\"code-hint\">\n        {digits.map((digit, index) => (\n          <input\n            key={index}\n            ref={(node) => {\n              boxes.current[index] = node;\n            }}\n            className=\"digit\"\n            value={digit}\n            inputMode=\"numeric\"\n            autoComplete={index === 0 ? 'one-time-code' : 'off'}\n            aria-label={`Digit ${index + 1} of ${CODE_LENGTH}`}\n            disabled={locked}\n            onChange={(event) => fill(index, event.target.value)}\n            onKeyDown={(event) => onKeyDown(index, event)}\n          />\n        ))}\n      </div>\n      <p className=\"status\" role=\"status\">\n        {STATUS[check]}\n      </p>\n    </form>\n  );\n}\n\n/** Given: the page. It counts the checks sent to the server under the form. */\nexport default function App() {\n  const [checks, setChecks] = useState(0);\n  const verify = useCallback((code: string) => {\n    setChecks((count) => count + 1);\n    return verifyCode(code);\n  }, []);\n  return (\n    <main className=\"app\">\n      <h1 className=\"app-title\">Confirm your sign-in</h1>\n      <CodeEntry verify={verify} />\n      <p className=\"server-checks\">Server checks: {checks}</p>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Code Entry: Four Digit Boxes, Paste and Focus",
+      "description": "Practise a React four-digit code entry: focus that follows typing and Backspace, a paste that spreads across the boxes, and one server check with a status."
+    }
   }
 ]

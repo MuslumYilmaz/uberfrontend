@@ -1577,6 +1577,212 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'react-dice-roller-count',
+    questionId: 'react-dice-roller',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['counts the die up', 'lands at once', 'uses up no roll']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dice-roller-count',
+      title: 'Count the die up to the number, one timeout per face',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks read the face, its label and its pips in the middle of a roll, roll a 1, and click Roll while the die counts.',
+      ),
+      actions: [
+        'Call rollDie once per roll, show face 1 at once and schedule the next face every TICK_MS until the face is the number.',
+        'Land as soon as the face is the number, so a roll of 1 lands in the same click.',
+        'Disable Roll while the die counts and return early from the click handler, so a click meanwhile uses up no roll.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-dice-roller-history-timers',
+    questionId: 'react-dice-roller',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['last three rolls', 'no timer after a roll']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dice-roller-history-timers',
+      title: 'Keep the newest rolls first and clear the pending timeout',
+      why: buildProgressAwareWhy(snapshot, 'The history check rolls four times and reads three entries; the timer check counts the timers left after a roll and after an unmount.'),
+      actions: [
+        'Put each landed number at the front of the history and cut it to HISTORY_SIZE.',
+        'Keep the pending timeout id in a ref, clear it when the roll lands, and clear it in an unmount cleanup.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-dice-roller-default',
+    questionId: 'react-dice-roller',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dice-roller-default',
+      title: 'Roll, count the die up, then show the result',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks Roll and reads data-face, the label and the pips of .die, then .result and .history.'),
+      actions: [
+        'Keep the face, whether a roll is running and the history in state.',
+        'Set data-face and aria-label Die showing N on .die and render that many Pips.',
+        'Show Rolling… while the die counts and You rolled N once it lands.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-poll-percentages-math',
+    questionId: 'react-poll-percentages',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['add up to 100']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-poll-percentages-math',
+      title: 'Floor every share, then hand out the missing points',
+      why: buildProgressAwareWhy(snapshot, 'With 4, 4, 3 and 1 of 12 votes, rounding each share gives 33, 33, 25 and 8, which adds up to 99.'),
+      actions: [
+        'Floor every share and count how many points are still missing from 100.',
+        'Give those points one each to the largest remainders; on a tie, the option listed first goes first.',
+        'Set each bar\'s inline width to the same percentage, and mark the row the server says your vote is on.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-poll-percentages-flow',
+    questionId: 'react-poll-percentages',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['until an option is chosen', 'Voting…', 'Change vote', 'failed vote']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-poll-percentages-flow',
+      title: 'Drive the button from the choice and the request',
+      why: buildProgressAwareWhy(snapshot, 'These checks read Vote before a choice and while the vote is sent, change the vote, and fail the first vote on purpose.'),
+      actions: [
+        'Disable Vote while no option is chosen and while a vote runs, and label it Voting… meanwhile.',
+        'Keep the chosen option when the results show, so Change vote brings the form back with it checked.',
+        'On a rejected vote, keep the form and the choice and show the error; clear the error when the next vote is sent.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-poll-percentages-default',
+    questionId: 'react-poll-percentages',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-poll-percentages-default',
+      title: 'Choose, vote, then show the server\'s tallies',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks the radio inputs and Vote, then reads the results the server sent back.'),
+      actions: [
+        'Render one radio input per option, named poll, with the option id as its value.',
+        'Prevent the page reload on submit and call api.vote once with the chosen id.',
+        'Replace the form with one .result per option: label, percentage, bar, your row marked and the total.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-focus',
+    questionId: 'react-code-entry',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['moves focus to the next box', 'Backspace in an empty box', 'spread their digits']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-focus',
+      title: 'Write digits from the changed box on, and move focus through refs',
+      why: buildProgressAwareWhy(snapshot, 'These checks type on the focused box, press Backspace and the arrow keys, and set several characters at once as a paste would.'),
+      actions: [
+        'Keep only the digits of a new value and write them into the boxes from the changed one on; then focus the box after the last one written.',
+        'In an empty box, Backspace clears the box before it and focuses it; ArrowLeft and ArrowRight focus the neighbours.',
+        'Keep a ref to every box, so focus can move without querying the page.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-check',
+    questionId: 'react-code-entry',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['send the code once', 'wrong code']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-check',
+      title: 'Send the code once, then restart cleanly after a wrong one',
+      why: buildProgressAwareWhy(snapshot, 'The checks count the calls to verify under the form, read the status while the code is checked, and try a wrong code.'),
+      actions: [
+        'Call verify from the change that fills the last box, not from an effect that can run again.',
+        'Disable the boxes and show Checking… until the reply; then show the outcome.',
+        'After a wrong code, clear the boxes and focus the first one once it is enabled again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-default',
+    questionId: 'react-code-entry',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-default',
+      title: 'Four labelled boxes driven by one array of digits',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the four .digit boxes, their values and which one has focus, and the .status region.'),
+      actions: [
+        'Render CODE_LENGTH input.digit boxes with inputMode numeric and the label Digit N of 4; the first has autoComplete one-time-code.',
+        'Control each box from an array of digits and send every change through one function.',
+        'Keep .status as a role="status" region for Checking… and the outcome.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'css-loading-spinner-turn',
+    questionId: 'css-loading-spinner',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['turns a full circle']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-loading-spinner-turn',
+      title: 'One rotation keyframe, run linearly without end',
+      why: buildProgressAwareWhy(snapshot, 'The turn check reads the animation\'s duration, timing and repeat count, and that it transforms the ring.'),
+      actions: [
+        'Write @keyframes with transform: rotate(360deg) at its end.',
+        'Run it with animation: <name> 0.8s linear infinite; the default ease timing would slow every turn.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'css-loading-spinner-label',
+    questionId: 'css-loading-spinner',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['clipped 1px box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-loading-spinner-label',
+      title: 'Hide the label from sight, not from screen readers',
+      why: buildProgressAwareWhy(snapshot, 'The label check reads the hidden text\'s box, position, overflow, wrapping and clip, and that it is still displayed.'),
+      actions: [
+        'Make .visually-hidden an absolutely positioned 1px by 1px box with overflow: hidden and white-space: nowrap.',
+        'Clip it with clip-path: inset(50%), and never use display: none or visibility: hidden for it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'css-loading-spinner-default',
+    questionId: 'css-loading-spinner',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'css-loading-spinner-default',
+      title: 'A 48px ring with a blue arc',
+      why: buildProgressAwareWhy(snapshot, 'The ring check measures .spinner at 48 by 48 pixels and reads its border widths, colours and radius.'),
+      actions: [
+        'Give .spinner a width and height of 48px; the given border-box sizing keeps the border inside them.',
+        'Use a 4px solid #e5e7eb border, a #2563eb top border and border-radius: 50%.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
     ruleId: 'css-iceland-flag-paint-order',
     questionId: 'css-iceland-flag',
     priority: 110,
