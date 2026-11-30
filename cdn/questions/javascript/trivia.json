@@ -7516,7 +7516,7 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Why frameworks care so much</strong>\n\nReact, Angular (OnPush), Redux, NgRx, etc. rely heavily on <strong>reference equality</strong> checks (<code>===</code>) to detect changes.\n\nIf you mutate in place:\n- The reference stays the same\n- Change detection may <strong>not run</strong>\n- UI gets <strong>out of sync</strong>"
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Why frameworks care so much</strong>\n\nReact, Angular (OnPush), Redux, NgRx, etc. rely heavily on <strong>reference equality</strong> checks (<code>Object.is</code> or <code>===</code>, which agree for objects) to detect changes.\n\nIf you mutate in place:\n- The reference stays the same\n- Change detection may <strong>not run</strong>\n- UI gets <strong>out of sync</strong>"
         },
         {
           "type": "text",
@@ -7536,14 +7536,24 @@
               "<code>[...arr, x]</code>"
             ],
             [
-              "Remove from array",
+              "Remove at index",
               "<code>arr.splice(i, 1)</code>",
-              "<code>arr.filter((_, idx) => idx !== i)</code>"
+              "<code>arr.toSpliced(i, 1)</code>"
+            ],
+            [
+              "Replace at index",
+              "<code>arr[i] = x</code>",
+              "<code>arr.with(i, x)</code>"
             ],
             [
               "Sort array",
               "<code>arr.sort()</code>",
-              "<code>[...arr].sort()</code>"
+              "<code>arr.toSorted()</code>"
+            ],
+            [
+              "Reverse array",
+              "<code>arr.reverse()</code>",
+              "<code>arr.toReversed()</code>"
             ],
             [
               "Update object field",
@@ -7552,6 +7562,10 @@
             ]
           ],
           "caption": "Same intent, different safety."
+        },
+        {
+          "type": "text",
+          "text": "<code>toSpliced()</code>, <code>with()</code>, <code>toSorted()</code> and <code>toReversed()</code> are the ES2023 copying methods: each returns a new array and leaves the original untouched. They have worked in all major browsers since July 2023 and in Node.js 20. For older targets, copy first (<code>[...arr].sort()</code>) or use <code>filter()</code> to remove an item."
         },
         {
           "type": "text",
@@ -7568,12 +7582,25 @@
         },
         {
           "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Object.freeze: a shallow guard, not a copy</strong>\n\n<code>Object.freeze(obj)</code> makes the object's own properties read-only and blocks adding or deleting properties. It works one level deep: nested objects stay mutable. In strict mode (ES modules and classes are always strict) writing to a frozen property throws a <code>TypeError</code>; in sloppy-mode scripts the write is silently ignored."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "'use strict';\nconst state = Object.freeze({ user: { name: 'Alice' }, loggedIn: true });\n\ntry {\n  state.loggedIn = false;\n} catch (err) {\n  console.log(err instanceof TypeError); // true: the top level is frozen\n}\n\nstate.user.name = 'Bob'; // allowed: freeze is shallow\nconsole.log(Object.isFrozen(state.user)); // false\n\nfunction deepFreeze(obj) {\n  Object.freeze(obj);\n  for (const value of Object.values(obj)) {\n    if (value && typeof value === 'object' && !Object.isFrozen(value)) {\n      deepFreeze(value);\n    }\n  }\n  return obj;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Use freezing as a guard that turns an accidental mutation into an error, not as a way to copy. Freezing before recursing (and skipping objects that are already frozen) also keeps <code>deepFreeze</code> from looping on circular references. Immer applies the same idea for you: it recursively freezes the state trees that <code>produce</code> returns, so a stray write outside a producer fails instead of silently changing shared state."
+        },
+        {
+          "type": "text",
           "text": "<i class='fa-solid fa-circle-check'></i> <strong>One-sentence answer</strong>\n\n<strong>Mutable</strong> data is changed in place, while <strong>immutable</strong> data is never modified — instead, you create <strong>new values</strong> and keep the old ones untouched, enabling predictable state and cheap change detection."
         }
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-11-30",
     "seo": {
       "title": "Why Changing a Copy Mutates the Original in JS",
       "description": "Explain reference bugs: objects and arrays are mutable, spread copies are shallow, const does not freeze. Immutable updates, Object.freeze, and framework impact."

@@ -7069,7 +7069,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-mutability-vs-immutability"
   },
