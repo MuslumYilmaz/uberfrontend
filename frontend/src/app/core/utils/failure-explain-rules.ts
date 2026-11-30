@@ -1703,6 +1703,21 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'react-code-entry-refocus',
+    questionId: 'react-code-entry',
+    priority: 110,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingErrorIncludes(snapshot, ['active element was body']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-refocus',
+      title: 'Move focus once the boxes are enabled again',
+      why: buildProgressAwareWhy(snapshot, 'After a wrong code the check expects focus on the first box. A box that is still disabled ignores focus, so the page ends with nothing focused.'),
+      actions: [
+        'Clear the boxes and switch the check state back, then focus the first box after that render, for example from an effect that runs when the state becomes rejected.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
     ruleId: 'react-code-entry-check',
     questionId: 'react-code-entry',
     priority: 90,
@@ -1791,7 +1806,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'react-connect-four-lines',
     questionId: 'react-connect-four',
     priority: 100,
-    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['four across', 'four down', 'four on a diagonal', 'not four in a row']),
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['four across', 'four down', 'four on a diagonal', 'five in a row', 'right half of the board', 'not four in a row']),
     buildHint: (snapshot) => ({
       ruleId: 'react-connect-four-lines',
       title: 'Count matching discs both ways from the new disc, in four directions',
@@ -1808,13 +1823,13 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'react-connect-four-end',
     questionId: 'react-connect-four',
     priority: 90,
-    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['is a draw', 'Restart']),
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['is a draw', '42nd disc', 'Restart']),
     buildHint: (snapshot) => ({
       ruleId: 'react-connect-four-end',
       title: 'End on a full board, and reset everything on Restart',
-      why: buildProgressAwareWhy(snapshot, 'The draw check plays all 42 discs without a line; the restart check restarts after a win and in the middle of a game.'),
+      why: buildProgressAwareWhy(snapshot, 'The draw check plays all 42 discs without a line, another game wins with its 42nd disc, and the restart check restarts after a win and in the middle of a game.'),
       actions: [
-        'When the top row is full and nobody has won, show It is a draw and disable every drop button.',
+        'Look for a win before a draw: only a full board with no line is a draw. Then disable every drop button.',
         'Restart sets the board, the win and the player to move back, so Red moves first again.',
       ],
       confidence: 0.78,
@@ -1891,11 +1906,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'react-journey-date-calendar-grid',
     questionId: 'react-journey-date-calendar',
     priority: 100,
-    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['under its weekday', 'own length and first weekday', 'one month at a time']),
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['under its weekday', 'Lays out every month', 'one month at a time']),
     buildHint: (snapshot) => ({
       ruleId: 'react-journey-date-calendar-grid',
       title: 'Work out each month from Date',
-      why: buildProgressAwareWhy(snapshot, 'These checks count the blanks and the days of February 2028, the months after it, October 2028, which starts on a Sunday, and January 2029.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks count the blanks and the days of every month from February 2028 to February 2029, and step back from January 2029 to December 2028.'),
       actions: [
         'A month has as many days as day 0 of the next month says: new Date(year, month + 1, 0).getDate().',
         'getDay() counts from Sunday; shift it so that Monday is 0 and Sunday is 6, and put that many .blank cells before the 1st.',

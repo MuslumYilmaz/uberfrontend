@@ -2521,7 +2521,37 @@
           {
             "type": "expectStyle",
             "selector": ".spinner",
+            "property": "border-right-width",
+            "value": "4px"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-width",
+            "value": "4px"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
             "property": "border-top-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-right-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-left-style",
             "value": "solid"
           },
           {
@@ -2583,7 +2613,11 @@
             "type": "expectStyle",
             "selector": ".spinner",
             "property": "animation-timing-function",
-            "value": "linear"
+            "anyOf": [
+              "linear",
+              "cubic-bezier(0, 0, 1, 1)",
+              "linear(0 0%, 1 100%)"
+            ]
           },
           {
             "type": "expectStyle",
@@ -2684,6 +2718,9 @@
             "anyOf": [
               "inset(50%)",
               "inset(100%)",
+              "circle(0px)",
+              "circle(0px at 50% 50%)",
+              "polygon(0px 0px, 0px 0px, 0px 0px)",
               "rect(0px, 0px, 0px, 0px)",
               "rect(1px, 1px, 1px, 1px)"
             ]

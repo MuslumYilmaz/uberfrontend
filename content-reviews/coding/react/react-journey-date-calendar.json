@@ -1,0 +1,52 @@
+{
+  "id": "react-journey-date-calendar",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "7cd9112438d8d4093d1d44806d498469d0769ee6700287e5801d152a311d706c",
+  "pageHash": "125a74751b25ffedc661eeff505484c051a97a16cfb97ba8fa42c90b16f82480",
+  "checksHash": "78bcb7b7986c95c786b5c7c73ab2071b02aa974f21d45c373f1918b2d6c47a6b",
+  "reviewedAt": "2026-11-30",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

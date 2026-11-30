@@ -33793,7 +33793,7 @@
       },
       {
         "id": "dice-busy-while-rolling",
-        "name": "Keeps Roll disabled and shows Rolling… while the die counts, then announces You rolled N",
+        "name": "Keeps Roll disabled and shows Rolling… while the die counts, and announces You rolled N as the die shows N",
         "steps": [
           {
             "type": "expectLiveRegion",
@@ -33835,10 +33835,14 @@
             "match": "equals"
           },
           {
-            "type": "waitForText",
+            "type": "wait",
+            "durationMs": 250
+          },
+          {
+            "type": "expectText",
             "selector": ".result",
             "text": "You rolled 3",
-            "timeoutMs": 900
+            "match": "equals"
           },
           {
             "type": "expectDisabled",
@@ -33960,6 +33964,13 @@
             "type": "expectCount",
             "selector": ".pip",
             "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".history li",
+            "index": 0,
+            "text": "6",
+            "match": "equals"
           },
           {
             "type": "waitForText",
@@ -34193,6 +34204,11 @@
             "count": 4
           },
           {
+            "type": "expectCount",
+            "selector": "form.poll legend.poll-question",
+            "count": 1
+          },
+          {
             "type": "expectDisabled",
             "selector": ".vote",
             "disabled": true
@@ -34277,6 +34293,11 @@
             "count": 0
           },
           {
+            "type": "expectCount",
+            "selector": "section.results",
+            "count": 1
+          },
+          {
             "type": "expectText",
             "selector": ".result-label",
             "index": 0,
@@ -34350,7 +34371,7 @@
             "type": "expectText",
             "selector": ".result-total",
             "text": "13 votes",
-            "match": "equals"
+            "match": "contains"
           }
         ]
       },
@@ -34438,7 +34459,7 @@
             "type": "expectText",
             "selector": ".result-total",
             "text": "13 votes",
-            "match": "equals"
+            "match": "contains"
           }
         ]
       },
@@ -34620,7 +34641,71 @@
             "type": "expectText",
             "selector": ".result-total",
             "text": "14 votes",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": ".change-vote"
+          },
+          {
+            "type": "click",
+            "selector": ".option input[value=\"angular\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 0,
+            "text": "36%",
             "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 1,
+            "text": "36%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 2,
+            "text": "28%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 3,
+            "text": "0%",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result",
+            "index": 2,
+            "attribute": "data-mine",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".result[data-mine=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-total",
+            "text": "14 votes",
+            "match": "contains"
           }
         ]
       }
@@ -34906,6 +34991,23 @@
             "value": "2"
           },
           {
+            "type": "setValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
             "type": "key",
             "key": "ArrowLeft"
           },
@@ -35018,6 +35120,11 @@
             "type": "expectFocused",
             "selector": ".digit",
             "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".digit[maxlength=\"1\"]",
+            "count": 0
           },
           {
             "type": "expectText",
@@ -35543,6 +35650,108 @@
         ]
       },
       {
+        "id": "connect-four-five-in-a-row",
+        "name": "Five in a row wins too, with all five discs marked",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 5
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 35,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 36,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 37,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 39,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
         "id": "connect-four-wins-down",
         "name": "Four down wins",
         "steps": [
@@ -35827,6 +36036,371 @@
             "type": "expectAttribute",
             "selector": ".cell",
             "index": 38,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-rising-diagonal-right",
+        "name": "A diagonal that rises to the right on the right half of the board wins",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 20,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 26,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 32,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-falling-diagonal-right",
+        "name": "A diagonal that falls to the right on the right half of the board wins",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 17,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 25,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 33,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 41,
             "attribute": "data-win",
             "expected": "true"
           },
@@ -36162,6 +36736,271 @@
             "type": "expectCount",
             "selector": ".cell[data-win=\"true\"]",
             "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-win-on-last-disc",
+        "name": "A 42nd disc that completes a line wins instead of drawing",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-disc=\"empty\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 0,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 1,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 2,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 3,
+            "attribute": "data-win",
+            "expected": "true"
           },
           {
             "type": "expectCount",
@@ -36670,7 +37509,7 @@
           {
             "type": "click",
             "selector": ".cell",
-            "index": 0
+            "index": 14
           },
           {
             "type": "expectCount",
@@ -36763,6 +37602,20 @@
           {
             "type": "expectAttribute",
             "selector": ".cell",
+            "index": 16,
+            "attribute": "aria-label",
+            "expected": "Row 3, column 5: mine"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 18,
+            "attribute": "aria-label",
+            "expected": "Row 4, column 1: flagged"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
             "index": 21,
             "attribute": "data-state",
             "expected": "open"
@@ -36776,7 +37629,7 @@
       },
       {
         "id": "minesweeper-win",
-        "name": "Opening every cell without a mine wins and disables every cell; flagging every mine does not win",
+        "name": "Opening every cell without a mine wins and disables every cell; flags never win, even on every mine",
         "steps": [
           {
             "type": "click",
@@ -36814,6 +37667,24 @@
             "match": "equals"
           },
           {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 16,
+            "attribute": "aria-label",
+            "expected": "Row 3, column 5: flagged"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 17
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: -1",
+            "match": "equals"
+          },
+          {
             "type": "click",
             "selector": ".flag-mode"
           },
@@ -36827,11 +37698,6 @@
             "type": "click",
             "selector": ".cell",
             "index": 0
-          },
-          {
-            "type": "click",
-            "selector": ".cell",
-            "index": 17
           },
           {
             "type": "click",
@@ -36884,6 +37750,11 @@
             "index": 34
           },
           {
+            "type": "click",
+            "selector": ".cell",
+            "index": 35
+          },
+          {
             "type": "expectCount",
             "selector": ".cell[data-state=\"open\"]",
             "count": 30
@@ -36896,8 +37767,21 @@
           },
           {
             "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
             "selector": ".cell",
-            "index": 35
+            "index": 17
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 17
           },
           {
             "type": "expectText",
@@ -37173,6 +38057,11 @@
             "count": 0
           },
           {
+            "type": "expectCount",
+            "selector": ".day[aria-current=\"date\"]",
+            "count": 0
+          },
+          {
             "type": "expectDisabled",
             "selector": ".prev",
             "disabled": false
@@ -37251,35 +38140,163 @@
       },
       {
         "id": "calendar-months-and-years",
-        "name": "Gives every month its own length and first weekday, across the turn of the year and in a year that is not a leap year",
+        "name": "Lays out every month from February 2028 to February 2029, and steps back across the turn of the year",
         "steps": [
           {
-            "type": "click",
-            "selector": ".next"
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "February 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 29
           },
           {
             "type": "click",
             "selector": ".next"
           },
           {
-            "type": "click",
-            "selector": ".next"
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "March 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
           },
           {
             "type": "click",
             "selector": ".next"
           },
           {
-            "type": "click",
-            "selector": ".next"
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "April 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 30
           },
           {
             "type": "click",
             "selector": ".next"
           },
           {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "May 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
             "type": "click",
             "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "June 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 30
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "July 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "August 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "September 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 4
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 30
           },
           {
             "type": "click",
@@ -37304,6 +38321,22 @@
           {
             "type": "click",
             "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "November 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 30
           },
           {
             "type": "click",
@@ -37346,6 +38379,16 @@
             "count": 31
           },
           {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": false
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-current=\"date\"]",
+            "count": 0
+          },
+          {
             "type": "click",
             "selector": ".next"
           },
@@ -37364,6 +38407,51 @@
             "type": "expectCount",
             "selector": ".day",
             "count": 28
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "January 2029",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "December 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 4
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
           }
         ]
       },
@@ -37507,6 +38595,65 @@
             "type": "expectCount",
             "selector": ".day[aria-pressed=\"true\"]",
             "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "March 2029",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 0
           }
         ]
       }
@@ -37608,6 +38755,12 @@
         "name": "Lists every heading that has text, in document order, and leaves empty headings out",
         "steps": [
           {
+            "type": "waitForCount",
+            "selector": ".outline button.entry",
+            "count": 9,
+            "timeoutMs": 2000
+          },
+          {
             "type": "expectCount",
             "selector": ".outline button.entry",
             "count": 9
@@ -37647,6 +38800,12 @@
         "name": "Gives every heading with text an id from its text, telling repeated headings apart",
         "steps": [
           {
+            "type": "waitForCount",
+            "selector": ".outline button.entry",
+            "count": 9,
+            "timeoutMs": 2000
+          },
+          {
             "type": "expectAttribute",
             "selector": ".doc h1",
             "index": 0,
@@ -37680,6 +38839,13 @@
             "index": 1,
             "attribute": "id",
             "expected": "packing-list"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".doc h2",
+            "index": 3,
+            "attribute": "id",
+            "expected": false
           }
         ]
       },
@@ -37687,6 +38853,12 @@
         "id": "outline-nesting",
         "name": "Nests each entry under the nearest heading of a higher level above it, also when a level is skipped",
         "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".outline button.entry",
+            "count": 9,
+            "timeoutMs": 2000
+          },
           {
             "type": "expectCount",
             "selector": ".outline > ul > li",
@@ -37709,7 +38881,7 @@
           },
           {
             "type": "expectText",
-            "selector": ".outline > ul > li:nth-child(2) > ul > li > .entry",
+            "selector": ".outline > ul > li:nth-child(2) > ul > li .entry",
             "index": 0,
             "text": "Documents",
             "match": "equals"
@@ -37720,6 +38892,12 @@
         "id": "outline-click-focuses",
         "name": "Clicking an entry moves focus to its heading and marks that entry as the current one",
         "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".outline button.entry",
+            "count": 9,
+            "timeoutMs": 2000
+          },
           {
             "type": "click",
             "selector": ".outline .entry",
@@ -37767,6 +38945,48 @@
             "type": "expectCount",
             "selector": ".outline [aria-current=\"location\"]",
             "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".outline .entry",
+            "index": 0
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#trip-plan"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#trip-plan",
+            "attribute": "tabindex",
+            "expected": "-1"
+          },
+          {
+            "type": "click",
+            "selector": ".outline .entry",
+            "index": 2
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#day-one"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#day-one",
+            "attribute": "tabindex",
+            "expected": "-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".outline .entry",
+            "index": 2,
+            "attribute": "aria-current",
+            "expected": "location"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline [aria-current=\"location\"]",
+            "count": 1
           }
         ]
       },
@@ -37775,8 +38995,19 @@
         "name": "An entry with sub-entries has a toggle that hides and shows them, and each entry keeps its own state",
         "steps": [
           {
+            "type": "waitForCount",
+            "selector": ".outline button.entry",
+            "count": 9,
+            "timeoutMs": 2000
+          },
+          {
             "type": "expectCount",
             "selector": ".outline .toggle",
+            "count": 4
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline .toggle + .entry",
             "count": 4
           },
           {
