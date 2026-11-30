@@ -3,16 +3,16 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "0654edefe76972139e848e88b8bb480284412d0dd9839d8d44487e07e9ab495f",
+  "hash": "9a70073e29e0a2ed2c93473e96a500f3d851e83382220d20344ba2dbc6858c50",
   "pageHash": "6971fef486081b0799bfb8ac77ac39a75347516d885cefdc318a6ef5e2e2e0ec",
-  "checksHash": "c287574261d355978e48b6803af15266dfde004822f7e9d6eff79e41cc094c4e",
+  "checksHash": "8738927c9ccbedb4a5f83c43185b6e6eb1826b902a933515d4e48612b6e42c8c",
   "reviewedAt": "2026-11-30",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
-    "A3": "review",
+    "A3": "pass",
     "A4": "review",
     "A5": "review",
     "B1": "pass",
@@ -21,9 +21,9 @@
     "B4": "review",
     "B5": "pass",
     "C1": "pass",
-    "C2": "pass",
+    "C2": "review",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
@@ -34,11 +34,11 @@
   "variants": {
     "A3": {
       "count": 3,
-      "passedAllChecks": 2
+      "passedAllChecks": 3
     },
     "A4": {
-      "count": 7,
-      "passedAllChecks": 3
+      "count": 9,
+      "passedAllChecks": 5
     }
   },
   "models": {
@@ -48,5 +48,11 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps, kept for a later revision of the checks: no check starts a new game after cells were opened, and the win is reached by opening a numbered cell rather than an empty area. The page states both rules.",
+    "A5": "The board is given and fixed. A row and column swap in the mine lookup is caught by the neighbour counts, and every mine is revealed the same way.",
+    "B4": "The page defines Mines left as the mines minus the flags, which goes below zero with more flags than mines; all three blind solvers read it that way.",
+    "C2": "As for A4: a new game after cells were opened is not sampled yet; the page states that New game hides every cell."
   }
 }
