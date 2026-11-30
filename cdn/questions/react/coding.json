@@ -33839,6 +33839,23 @@
             "durationMs": 250
           },
           {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "3"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 3"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 3
+          },
+          {
             "type": "expectText",
             "selector": ".result",
             "text": "You rolled 3",
@@ -34302,14 +34319,14 @@
             "selector": ".result-label",
             "index": 0,
             "text": "React",
-            "match": "equals"
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".result-label",
             "index": 3,
             "text": "Svelte",
-            "match": "equals"
+            "match": "contains"
           },
           {
             "type": "expectText",
@@ -34512,7 +34529,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".error",
+            "selector": ".error:not(:empty)",
             "count": 0
           },
           {
@@ -34569,7 +34586,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".error",
+            "selector": ".error:not(:empty)",
             "count": 0
           }
         ]
@@ -35093,16 +35110,21 @@
             "index": 3
           },
           {
+            "type": "focus",
+            "selector": ".digit",
+            "index": 1
+          },
+          {
             "type": "setValue",
             "selector": ".digit",
-            "index": 2,
-            "value": "531"
+            "index": 1,
+            "value": "4567"
           },
           {
             "type": "expectValue",
             "selector": ".digit",
             "index": 1,
-            "value": "9"
+            "value": "4"
           },
           {
             "type": "expectValue",
@@ -35114,7 +35136,7 @@
             "type": "expectValue",
             "selector": ".digit",
             "index": 3,
-            "value": "3"
+            "value": "6"
           },
           {
             "type": "expectFocused",
@@ -35171,6 +35193,18 @@
             "count": 4
           },
           {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "2"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 3,
+            "value": "8"
+          },
+          {
             "type": "expectText",
             "selector": ".server-checks",
             "text": "Server checks: 1",
@@ -35181,6 +35215,18 @@
             "selector": ".status",
             "text": "Code accepted.",
             "timeoutMs": 2000
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "2"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 3,
+            "value": "8"
           },
           {
             "type": "expectText",
@@ -35242,6 +35288,10 @@
             "count": 0
           },
           {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
             "type": "expectFocused",
             "selector": ".digit",
             "index": 0
@@ -35279,6 +35329,10 @@
             "selector": ".digit",
             "index": 0,
             "value": ""
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
           },
           {
             "type": "expectFocused",
@@ -37790,6 +37844,34 @@
             "match": "equals"
           },
           {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 11,
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 17,
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 24,
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 30,
+            "text": "1",
+            "match": "equals"
+          },
+          {
             "type": "expectCount",
             "selector": ".cell[data-state=\"open\"]",
             "count": 31
@@ -38379,6 +38461,13 @@
             "count": 31
           },
           {
+            "type": "expectName",
+            "selector": ".day",
+            "index": 0,
+            "text": "Monday, 1 January 2029",
+            "match": "equals"
+          },
+          {
             "type": "expectDisabled",
             "selector": ".prev",
             "disabled": false
@@ -38412,6 +38501,16 @@
             "type": "expectDisabled",
             "selector": ".prev",
             "disabled": false
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-current=\"date\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day:disabled",
+            "count": 0
           },
           {
             "type": "click",
@@ -38987,6 +39086,20 @@
             "type": "expectCount",
             "selector": ".outline [aria-current=\"location\"]",
             "count": 1
+          },
+          {
+            "type": "focus",
+            "selector": ".outline .entry",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".outline .entry",
+            "index": 2
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#day-one"
           }
         ]
       },

@@ -2587,7 +2587,19 @@
           {
             "type": "expectStyle",
             "selector": ".spinner",
+            "property": "border-top-right-radius",
+            "value": "50%"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
             "property": "border-bottom-right-radius",
+            "value": "50%"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-left-radius",
             "value": "50%"
           }
         ]
@@ -2595,6 +2607,9 @@
       {
         "id": "spinner-turns",
         "name": "The ring turns every 0.8s, at an even speed, without end",
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
         "steps": [
           {
             "type": "expectStyle",

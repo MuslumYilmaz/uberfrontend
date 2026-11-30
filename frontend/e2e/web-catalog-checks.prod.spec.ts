@@ -98,6 +98,7 @@ const WRONG_SOLUTIONS: Array<{ tech: 'html' | 'css'; id: string; fixture: string
   { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-faded.css', fails: ['flag-white-cross'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-content-box.css', fails: ['spinner-ring'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-partial-ring.css', fails: ['spinner-ring'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-leaf.css', fails: ['spinner-ring'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-ease.css', fails: ['spinner-turns'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-paused.css', fails: ['spinner-turns'] },
   { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-label-display-none.css', fails: ['spinner-label-hidden'] },
