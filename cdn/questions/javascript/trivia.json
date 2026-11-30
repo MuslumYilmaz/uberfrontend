@@ -11183,7 +11183,15 @@
         {
           "type": "code",
           "language": "json",
-          "code": "{\n  \"name\": \"ui-kit\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.js\",\n      \"require\": \"./dist/index.cjs\",\n      \"types\": \"./dist/index.d.ts\"\n    }\n  },\n  \"main\": \"./dist/index.cjs\",\n  \"module\": \"./dist/index.js\"\n}"
+          "code": "{\n  \"name\": \"ui-kit\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"import\": {\n        \"types\": \"./dist/index.d.ts\",\n        \"default\": \"./dist/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/index.d.cts\",\n        \"default\": \"./dist/index.cjs\"\n      }\n    }\n  },\n  \"main\": \"./dist/index.cjs\",\n  \"types\": \"./dist/index.d.ts\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "Conditions are matched in object order and the first match wins, so <code>types</code> goes first inside each branch. If <code>import</code> or <code>require</code> comes first, TypeScript never reads a trailing <code>types</code> entry and only looks for a declaration file next to the resolved JavaScript file, so CommonJS consumers of <code>index.cjs</code> get no types unless an <code>index.d.cts</code> sits beside it."
+        },
+        {
+          "type": "text",
+          "text": "Moving one shared <code>types</code> entry to the top is not enough either: with <code>\"type\": \"module\"</code>, <code>index.d.ts</code> describes an ES module, so <code>require</code> consumers would be typed as if the CommonJS build were ESM (the \"masquerading as ESM\" problem that <code>arethetypeswrong</code> reports). Give each format its own declaration file. <code>main</code> and the top-level <code>types</code> only serve older resolvers that ignore <code>exports</code>; the bundler-only <code>module</code> field is not needed once <code>exports</code> exists."
         },
         {
           "type": "list",
@@ -11226,11 +11234,15 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ1: Why does ESM help optimization? A: Static imports allow bundlers to prune unused code more safely.\nQ2: How do you ship both formats? A: Build dual outputs and define deterministic <code>exports</code> conditions.\nQ3: What breaks most often? A: Default/named interop mismatches and inconsistent runtime/tool resolver behavior."
+          "text": "Since Node.js 22.12 and 20.19, <code>require()</code> can load a synchronous ES module without a flag, and every supported Node.js LTS line now ships it. It throws <code>ERR_REQUIRE_ASYNC_MODULE</code> when the module graph uses top-level <code>await</code>, and it returns the module namespace object, so a default export is read as <code>.default</code>. An ESM-only package is therefore usable from CommonJS code on current Node.js, which makes a dual build a compatibility choice for older runtimes and tools rather than the default. <code>process.features.require_module</code> tells you at runtime whether it is available."
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Implementation checklist / takeaway</strong>\n\nPrefer ESM-first packaging, define explicit exports conditions, test import/require consumers, and avoid ambiguous entrypoints. Strong interview answers connect module format to runtime correctness and bundle quality."
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ1: Why does ESM help optimization? A: Static imports allow bundlers to prune unused code more safely.\nQ2: Do you still need to ship both formats? A: Only for consumers on older Node.js versions or tools, because current Node.js can <code>require()</code> an ES module. When you do, build two outputs and give each <code>exports</code> branch its own declaration file with <code>types</code> listed first.\nQ3: What breaks most often? A: Default/named interop mismatches and inconsistent runtime/tool resolver behavior."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Implementation checklist / takeaway</strong>\n\nPrefer ESM-first packaging, define explicit exports conditions with <code>types</code> first in each branch, test import/require consumers, and avoid ambiguous entrypoints. Strong interview answers connect module format to runtime correctness and bundle quality."
         }
       ]
     },
@@ -11255,7 +11267,7 @@
       "rereadPrompt": "Not quite. ESM and CommonJS differ in loading model, analyzability, and interop behavior. The practical fix is to make package entrypoints explicit, keep export/import shapes consistent, and validate both `import` and `require` consumption instead of hoping tools resolve the mismatch the same way."
     },
     "access": "free",
-    "updatedAt": "2026-02-16",
+    "updatedAt": "2026-11-30",
     "seo": {
       "title": "ESM vs CommonJS in JavaScript: what is the difference?",
       "description": "ESM uses static import or export syntax for modern module loading, while CommonJS uses require and module.exports at runtime."
