@@ -3124,7 +3124,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>Overview</strong><br><br>The Vue reactivity system is what makes Vue applications dynamic and responsive. It allows your UI to automatically update when underlying data changes — without manually manipulating the DOM. In Vue 3, this system is powered by <strong>ES6 Proxies</strong>, which intercept and track operations on reactive objects."
+          "text": "<strong>Overview</strong><br><br>The Vue reactivity system is what makes Vue applications dynamic and responsive. It allows your UI to automatically update when underlying data changes — without manually manipulating the DOM. In Vue 3, this system is powered by <strong>ES6 Proxies</strong> for reactive objects and by getter/setter <strong>refs</strong>, which together intercept and track reads and writes."
         },
         {
           "type": "text",
@@ -3141,7 +3141,7 @@
         },
         {
           "type": "text",
-          "text": "Here, both <code>state</code> and <code>message</code> become reactive — Vue wraps them in a proxy that intercepts reads and writes to track changes."
+          "text": "Both <code>state</code> and <code>message</code> are reactive, but Vue tracks them in different ways. <code>reactive()</code> returns a Proxy that intercepts property reads and writes. <code>ref()</code> returns a ref object instead: its <code>.value</code> getter calls <code>track()</code> and its setter calls <code>trigger()</code>. If a ref holds an object, Vue makes that object deeply reactive with <code>reactive()</code>, so <code>ref({ count: 0 }).value</code> is a Proxy."
         },
         {
           "type": "text",
@@ -3154,20 +3154,24 @@
         },
         {
           "type": "text",
-          "text": "Every time a reactive property is accessed during rendering, Vue calls <code>track()</code> to register the current watcher or computed effect as a dependency."
+          "text": "Every time a reactive property is accessed during rendering, Vue calls <code>track()</code> to register the current watcher or computed effect as a dependency. This is the simplified model: since Vue 3.5, each dependency records its subscribers with version counters and linked lists instead of a <code>Set</code>, but the WeakMap target map and the track/trigger flow are the same."
         },
         {
           "type": "text",
-          "text": "<strong>3. Triggering Updates</strong><br>When a reactive value changes, Vue triggers an update by looking up all the effects (like component re-renders or computed properties) that depend on that property, then re-executes them."
+          "text": "<strong>3. Triggering Updates</strong><br>When a reactive value changes, Vue triggers an update by looking up all the effects (like component re-renders or computed properties) that depend on that property, then notifies them."
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Pseudo-code of triggering updates\nfunction trigger(target, key) {\n  const depsMap = targetMap.get(target);\n  if (!depsMap) return;\n  const dep = depsMap.get(key);\n  if (dep) {\n    dep.forEach(effect => effect());\n  }\n}"
+          "code": "// Pseudo-code of triggering updates\nfunction trigger(target, key) {\n  const depsMap = targetMap.get(target);\n  if (!depsMap) return;\n  const dep = depsMap.get(key);\n  if (dep) {\n    // Simplified: render effects are queued, not run here (see below).\n    dep.forEach(effect => effect());\n  }\n}"
         },
         {
           "type": "text",
           "text": "This ensures that only the parts of the app that depend on the modified property are re-run, leading to efficient updates instead of full-page re-renders."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Updates are scheduled, not run on the spot</strong><br>Triggering does not re-render synchronously. Vue's scheduler queues each affected component's update job, skips duplicates when several values change in the same tick, and flushes the queue in a microtask, which is what <code>nextTick()</code> waits for. Computed refs are only marked dirty and recompute on the next read. <code>watch</code> callbacks run before the owner component's DOM update by default (<code>flush: 'pre'</code>)."
         },
         {
           "type": "text",
@@ -3231,11 +3235,11 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-lightbulb'></i> Think of the Vue reactivity system as an intelligent observer — it watches over your data, remembers what depends on it, and instantly updates only what’s necessary when something changes."
+          "text": "<i class='fa-solid fa-lightbulb'></i> Think of the Vue reactivity system as an intelligent observer — it watches over your data, remembers what depends on it, and updates only what’s necessary when something changes."
         },
         {
           "type": "text",
-          "text": "<strong>Summary</strong><ul><li>Vue’s reactivity system tracks dependencies using Proxies and WeakMaps.</li><li>Reactive objects trigger updates only for the affected properties.</li><li>Vue 3’s Proxy-based reactivity is faster, more complete, and easier to maintain than Vue 2’s system.</li><li>Computed properties and watchers build upon the same reactive foundation.</li></ul>"
+          "text": "<strong>Summary</strong><ul><li>Vue’s reactivity system tracks reads through Proxies (<code>reactive()</code>) and getter/setter refs (<code>ref()</code>), and stores dependencies in a WeakMap keyed by the reactive object.</li><li>Reactive objects trigger updates only for the affected properties.</li><li>Triggered effects are scheduled: component updates are batched into one flush per tick, and computed values recompute lazily on the next read.</li><li>Vue 3’s Proxy-based reactivity is faster, more complete, and easier to maintain than Vue 2’s system.</li><li>Computed properties and watchers build upon the same reactive foundation.</li></ul>"
         }
       ]
     },
@@ -3248,7 +3252,7 @@
       "core",
       "basics"
     ],
-    "updatedAt": "2026-06-17",
+    "updatedAt": "2026-11-30",
     "seo": {
       "title": "How Does Vue Reactivity Work Internally?",
       "description": "Vue's reactivity uses proxies to track property reads and writes, then schedules effects so only components with changed dependencies re-render."
