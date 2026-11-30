@@ -10045,7 +10045,7 @@
     "technology": "vue",
     "difficulty": "intermediate",
     "importance": 3,
-    "estimatedMinutes": 35,
+    "estimatedMinutes": 25,
     "tags": [
       "vue",
       "components",
@@ -10123,6 +10123,11 @@
           {
             "type": "expectCount",
             "selector": "body > .dialog-host .dialog",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "body > .dialog-host:last-child",
             "count": 1
           },
           {
@@ -10313,7 +10318,7 @@
       },
       {
         "id": "dialog-centred",
-        "name": "The dialog sits in the middle of the viewport, across and down and at its own height, over a backdrop fixed to it",
+        "name": "The dialog sits in the middle of the viewport, across and down and not stretched, over a backdrop fixed to it",
         "viewport": {
           "width": 800,
           "height": 600
@@ -10342,6 +10347,24 @@
             "selector": ".dialog",
             "property": "height",
             "atMost": 300
+          }
+        ]
+      },
+      {
+        "id": "dialog-centred-any-size",
+        "name": "The dialog stays in the middle of a viewport of another size",
+        "viewport": {
+          "width": 1200,
+          "height": 900
+        },
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".dialog"
           }
         ]
       }

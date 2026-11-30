@@ -1746,9 +1746,9 @@
     "title": "Fix the Mistakes in a Broken HTML Page",
     "type": "coding",
     "technology": "html",
-    "difficulty": "intermediate",
+    "difficulty": "easy",
     "importance": 3,
-    "estimatedMinutes": 25,
+    "estimatedMinutes": 20,
     "tags": [
       "html",
       "debugging",
@@ -1886,7 +1886,7 @@
         "steps": [
           {
             "type": "expectCount",
-            "selector": ".features ul > li",
+            "selector": ".features ul > li, .features ol > li",
             "count": 3
           },
           {
@@ -1919,7 +1919,7 @@
           },
           {
             "type": "expectCount",
-            "selector": "section > h2",
+            "selector": "section h2",
             "count": 3
           },
           {

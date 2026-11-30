@@ -39389,6 +39389,38 @@
             "selector": ".column[data-column=\"todo\"] .count",
             "text": "1",
             "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-5\"]",
+            "to": {
+              "selector": ".column[data-column=\"done\"] .cards"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"done\"] .card",
+            "count": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"done\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"done\"] .card",
+            "index": 1,
+            "attribute": "data-key",
+            "expected": "FA-5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"done\"] .count",
+            "text": "2",
+            "match": "equals"
           }
         ]
       },
@@ -39620,6 +39652,11 @@
             "match": "equals"
           },
           {
+            "type": "expectDisabled",
+            "selector": ".card[data-key=\"FA-1\"] .move-prev",
+            "disabled": false
+          },
+          {
             "type": "expectName",
             "selector": ".card[data-key=\"FA-1\"] .move-prev",
             "text": "Move FA-1 to To do",
@@ -39671,6 +39708,31 @@
             "selector": ".column[data-column=\"done\"] .count",
             "text": "0",
             "match": "equals"
+          },
+          {
+            "type": "dragDrop",
+            "selector": ".card[data-key=\"FA-2\"]",
+            "to": {
+              "selector": ".column[data-column=\"done\"] .cards"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".column[data-column=\"done\"] .card",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".column[data-column=\"done\"] .card",
+            "index": 0,
+            "attribute": "data-key",
+            "expected": "FA-2"
+          },
+          {
+            "type": "expectText",
+            "selector": ".column[data-column=\"done\"] .count",
+            "text": "1",
+            "match": "equals"
           }
         ]
       },
@@ -39704,6 +39766,16 @@
             "type": "expectText",
             "selector": ".announce",
             "text": "FA-4 moved to Done",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".card[data-key=\"FA-5\"] .move-prev"
+          },
+          {
+            "type": "expectText",
+            "selector": ".announce",
+            "text": "FA-5 moved to In progress",
             "match": "equals"
           }
         ]
