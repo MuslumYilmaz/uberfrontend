@@ -3,12 +3,12 @@
   "tech": "vue",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "4bc3d4efb74a822f9de342ad51a3fd96f3fb5b34ecefb712c2f91a633b4209d0",
+  "hash": "833164bc29a610ec00d1e5bbc8d0f93938851affebc42c6789759f14a5af6a7a",
   "pageHash": "064e7230479f392232e94a81cafc116172f4f16588ec173c3f05bc055d310064",
-  "checksHash": "98a4b19f6875713d71177983dcd0669561b479af1e98c2e3ed6f9cfe018ce23b",
+  "checksHash": "05f504ad601543fb7f36f3761f1a4c5fe20d1cea193e6878148a37de872421fc",
   "reviewedAt": "2026-11-30",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -18,10 +18,10 @@
     "B1": "pass",
     "B2": "review",
     "B3": "pass",
-    "B4": "review",
-    "B5": "review",
+    "B4": "pass",
+    "B5": "pass",
     "C1": "pass",
-    "C2": "pass",
+    "C2": "review",
     "C3": "pass",
     "C4": "review",
     "C5": "not-run"
@@ -33,11 +33,11 @@
   },
   "variants": {
     "A3": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 4,
+      "passedAllChecks": 4
     },
     "A4": {
-      "count": 6,
+      "count": 7,
       "passedAllChecks": 4
     }
   },
@@ -48,5 +48,12 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The given App.vue opens the dialog from one button with one set of options, so hard-coded options or a focus return to that button cannot be told apart; a second trigger would change the given code and is left for a later revision. An app left mounted after its host is removed is invisible with the given dialog. Cancel, backdrop and Escape are one behaviour, named together.",
+    "A5": "Fixed inputs of the given App.vue: one opener and one set of options. Centring is tested at two viewport sizes.",
+    "B2": "The note names Vue 3's two ways to mount outside a template so a solver does not reach for the Vue 2 API. Mounting is one of four tasks, and either API passes.",
+    "C2": "Unmounting has no observable effect with the given dialog, which keeps no listener or timer outside its own element. The open and closed states, and focus at both, are sampled.",
+    "C4": "Names say what each check reads, and the hint rules exist and match them: lifecycle, centring and a default. Dismiss keeps its three paths together as one behaviour."
   }
 }

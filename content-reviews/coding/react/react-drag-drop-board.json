@@ -3,12 +3,12 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "8ed8e7aeaced3f8d60746434e2112fb8c2be38a7382fc475a33d0ad7dc4d2dd7",
+  "hash": "bf3476c9f262d15af60a53d8203c5d90e1f0c95f506eca515e73bd8fe1cf1ed5",
   "pageHash": "2728d48e91aa3cc1c031ac3ca1d796c2eadb8badd837fa8cb281bd513f356be9",
-  "checksHash": "adf7d3510ad028f11a39844b3c98c9f615f8df7c2976d7b41bddb6df8c92be45",
+  "checksHash": "f60630ae43c651691db6138a66dc9921b68aa73a72dae9989846a6ab6a6ad05f",
   "reviewedAt": "2026-11-30",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -21,9 +21,9 @@
     "B4": "pass",
     "B5": "pass",
     "C1": "pass",
-    "C2": "pass",
+    "C2": "review",
     "C3": "pass",
-    "C4": "pass",
+    "C4": "review",
     "C5": "not-run"
   },
   "solvers": {
@@ -33,11 +33,11 @@
   },
   "variants": {
     "A3": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 4,
+      "passedAllChecks": 4
     },
     "A4": {
-      "count": 6,
+      "count": 8,
       "passedAllChecks": 2
     }
   },
@@ -48,5 +48,11 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps kept for a later revision of the checks: a drop over a card's text rather than the card itself, and a drop that clears the status line before a no-op drop. Dragging is how the checks reach every state, so a board that takes no drop fails each check that needs one; the dragover fixture names them all.",
+    "B2": "The notes state how browsers run HTML drag and drop, which the checks reproduce event by event. They are the platform contract, not the board's logic: placement, no-op drops, move buttons and announcements.",
+    "C2": "Known gap with A4: a no-op drop after a real move, which would show a status line cleared by the drop, is left for the later revision. Every other check samples the board after each move.",
+    "C4": "The move-buttons name lists every behaviour it reads. The emptied column is reached through the buttons, which is why its drop sits in that check."
   }
 }
