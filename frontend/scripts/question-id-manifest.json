@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T07:46:23.024Z",
+  "generatedAt": "2026-11-30T08:28:57.312Z",
   "entries": [
     {
       "tech": "angular",
@@ -2045,6 +2045,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-connect-four",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-contact-form-starter",
       "file": "react/coding.json"
     },
@@ -2088,6 +2094,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-dice-roller",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-doc-outline",
       "file": "react/coding.json"
     },
     {
@@ -2165,6 +2177,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-journey-date-calendar",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-json-tree-viewer",
       "file": "react/coding.json"
     },
@@ -2196,6 +2214,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-memory-card-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-minesweeper",
       "file": "react/coding.json"
     },
     {

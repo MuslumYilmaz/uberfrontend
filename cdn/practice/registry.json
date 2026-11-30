@@ -7373,6 +7373,29 @@
     "assetRef": "questions/react/trivia.json#react-conditional-rendering"
   },
   {
+    "id": "react-connect-four",
+    "family": "question",
+    "title": "Connect Four With Wins in Every Direction",
+    "route": "/react/coding/react-connect-four",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build Connect Four in React: discs that fall to the lowest empty cell, turns, wins across, down and on both diagonals, a draw on a full board, and a restart.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "grid",
+      "arrays",
+      "conditional-rendering",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-connect-four"
+  },
+  {
     "id": "react-contact-form-starter",
     "family": "question",
     "title": "Contact Form (Component + HTTP)",
@@ -7501,6 +7524,29 @@
     "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-dice-roller"
+  },
+  {
+    "id": "react-doc-outline",
+    "family": "question",
+    "title": "Document Outline Built From Its Headings",
+    "route": "/react/coding/react-doc-outline",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a document outline in React: entries nested by heading level, unique ids for repeated headings, focus that moves to a heading, and sections that fold away and keep their state.",
+    "tags": [
+      "react",
+      "tree",
+      "state",
+      "dom",
+      "focus",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-doc-outline"
   },
   {
     "id": "react-files-table-select-all",
@@ -7942,6 +7988,28 @@
     "assetRef": "questions/react/coding.json#react-chips-input-autocomplete"
   },
   {
+    "id": "react-journey-date-calendar",
+    "family": "question",
+    "title": "Journey Date Calendar With Month Navigation",
+    "route": "/react/coding/react-journey-date-calendar",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a journey-date calendar in React: a month grid that starts on Monday, month navigation across years and leap years, past days disabled, and a choice that survives browsing.",
+    "tags": [
+      "react",
+      "date-time",
+      "state",
+      "grid",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-journey-date-calendar"
+  },
+  {
     "id": "react-json-tree-viewer",
     "family": "question",
     "title": "JSON Viewer in Stages",
@@ -8033,6 +8101,29 @@
     "updatedAt": "2026-11-28",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-memory-card-game"
+  },
+  {
+    "id": "react-minesweeper",
+    "family": "question",
+    "title": "Minesweeper With Flood Opening and Flags",
+    "route": "/react/coding/react-minesweeper",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build Minesweeper in React on a fixed 6 by 6 board: a click opens a cell and shows the mines around it, an empty area opens up to its numbered edge, flag mode marks cells, and opening a mine loses.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "grid",
+      "algorithms",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-minesweeper"
   },
   {
     "id": "react-multi-step-signup",

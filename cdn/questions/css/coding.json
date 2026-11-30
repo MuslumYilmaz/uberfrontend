@@ -2393,8 +2393,9 @@
           "Leave nothing of the Loading… text on screen while the status region still holds it."
         ],
         "implementationNotes": [
-          "The checks read the spinner's size, borders and radius, its animation's duration, timing and repeat count and that it transforms the ring, and the hidden text's box, position, overflow, wrapping and clip.",
-          "Name the keyframes as you like; any rotation that ends a full turn from where it started reads as one smooth turn."
+          "The checks read the spinner's size, borders and radius, its animation's duration, timing, repeat count and play state and that it rotates the ring, and the hidden text's box, position, overflow, wrapping and clip, and that neither the status region nor its text is hidden from screen readers.",
+          "Name the keyframes as you like; any rotation that ends a full turn from where it started reads as one smooth turn, set with transform or with the rotate property.",
+          "The reference also slows the ring to 2.4s for readers who ask for reduced motion; the checks run without that setting."
         ],
         "commonMistakes": [
           "Leaving the default box sizing, which makes a 48px ring 56px across once the border is added.",
@@ -2427,6 +2428,10 @@
         "Ring: 48px with box-sizing border-box, 4px #e5e7eb border, #2563eb top border, border-radius 50%.",
         "Turn: one full rotation every 0.8s, linear, infinite."
       ]
+    },
+    "web": {
+      "starterHtml": "<main class=\"stage\">\n  <div class=\"spinner\" role=\"status\">\n    <span class=\"visually-hidden\">Loading…</span>\n  </div>\n  <p class=\"caption\">Fetching your dashboard.</p>\n</main>\n",
+      "starterCss": "/* Given: the page around the spinner. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f9fafb;\n}\n\n.stage {\n  display: grid;\n  justify-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n}\n\n.caption {\n  margin: 0;\n  color: #4b5563;\n}\n\n/* TODO 1: .spinner is a 48px ring, border included: a 4px #e5e7eb border with a #2563eb top border, and border-radius 50%. */\n\n/* TODO 2: the ring turns a full circle every 0.8s, at an even speed, without end. */\n\n/* TODO 3: .visually-hidden takes no visible space but stays in the page for screen readers. */\n"
     },
     "decisionGraphAsset": "assets/questions/css/decision-graphs/css-loading-spinner.v1.json",
     "solutionBlock": {
@@ -2559,7 +2564,7 @@
       },
       {
         "id": "spinner-turns",
-        "name": "The ring turns a full circle every 0.8s, at an even speed, without end",
+        "name": "The ring turns every 0.8s, at an even speed, without end",
         "steps": [
           {
             "type": "expectStyle",
@@ -2589,7 +2594,17 @@
           {
             "type": "expectStyle",
             "selector": ".spinner",
-            "property": "transform",
+            "property": "animation-play-state",
+            "value": "running"
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "transform, rotate",
             "value": "none",
             "expected": false
           }
@@ -2597,8 +2612,31 @@
       },
       {
         "id": "spinner-label-hidden",
-        "name": "The Loading… text sits in a clipped 1px box out of the flow, hidden from sight but not from screen readers",
+        "name": "The Loading… text sits in a clipped 1px box out of the flow and stays in the status region for screen readers",
         "steps": [
+          {
+            "type": "expectText",
+            "selector": ".visually-hidden",
+            "text": "Loading…",
+            "match": "equals"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".visually-hidden",
+            "politeness": "polite"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".spinner",
+            "attribute": "aria-hidden",
+            "expected": false
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".visually-hidden",
+            "attribute": "aria-hidden",
+            "expected": false
+          },
           {
             "type": "expectBox",
             "selector": ".visually-hidden",
@@ -2645,6 +2683,7 @@
             "property": "clip-path, clip",
             "anyOf": [
               "inset(50%)",
+              "inset(100%)",
               "rect(0px, 0px, 0px, 0px)",
               "rect(1px, 1px, 1px, 1px)"
             ]

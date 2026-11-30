@@ -1581,13 +1581,13 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     questionId: 'react-dice-roller',
     priority: 100,
     matches: (snapshot) =>
-      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['counts the die up', 'lands at once', 'uses up no roll']),
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['counts the die up', 'disabled and shows Rolling', 'lands at once', 'uses up no roll']),
     buildHint: (snapshot) => ({
       ruleId: 'react-dice-roller-count',
       title: 'Count the die up to the number, one timeout per face',
       why: buildProgressAwareWhy(
         snapshot,
-        'These checks read the face, its label and its pips in the middle of a roll, roll a 1, and click Roll while the die counts.',
+        'These checks read the face, its label and its pips in the middle of a roll, read Roll and the result while the die counts, roll a 1, and click Roll during a count.',
       ),
       actions: [
         'Call rollDie once per roll, show face 1 at once and schedule the next face every TICK_MS until the face is the number.',
@@ -1638,7 +1638,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-poll-percentages-math',
       title: 'Floor every share, then hand out the missing points',
-      why: buildProgressAwareWhy(snapshot, 'With 4, 4, 3 and 1 of 12 votes, rounding each share gives 33, 33, 25 and 8, which adds up to 99.'),
+      why: buildProgressAwareWhy(snapshot, 'With 5, 5, 2 and 1 of 13 votes, rounding each share gives 38, 38, 15 and 8, which adds up to 99.'),
       actions: [
         'Floor every share and count how many points are still missing from 100.',
         'Give those points one each to the largest remainders; on a tie, the option listed first goes first.',
@@ -1652,15 +1652,17 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     questionId: 'react-poll-percentages',
     priority: 90,
     matches: (snapshot) =>
-      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['until an option is chosen', 'Voting…', 'Change vote', 'failed vote']),
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['until an option is chosen', 'Voting…', 'Change vote', 'failed vote', 'tallies the server returns']),
     buildHint: (snapshot) => ({
       ruleId: 'react-poll-percentages-flow',
       title: 'Drive the button from the choice and the request',
-      why: buildProgressAwareWhy(snapshot, 'These checks read Vote before a choice and while the vote is sent, change the vote, and fail the first vote on purpose.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks read Vote before a choice and while the vote is sent, change the vote, fail the first vote on purpose, and let someone else vote meanwhile.'),
       actions: [
         'Disable Vote while no option is chosen and while a vote runs, and label it Voting… meanwhile.',
         'Keep the chosen option when the results show, so Change vote brings the form back with it checked.',
         'On a rejected vote, keep the form and the choice and show the error; clear the error when the next vote is sent.',
+        'Show the options and the total from the server\'s reply, which can include other people\'s votes, not from OPTIONS.',
       ],
       confidence: 0.78,
     }),
@@ -1694,7 +1696,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'These checks type on the focused box, press Backspace and the arrow keys, and set several characters at once as a paste would.'),
       actions: [
         'Keep only the digits of a new value and write them into the boxes from the changed one on; then focus the box after the last one written.',
-        'In an empty box, Backspace clears the box before it and focuses it; ArrowLeft and ArrowRight focus the neighbours.',
+        'In an empty box, Backspace clears the box before it and focuses it; on a digit it leaves focus where it is. ArrowLeft and ArrowRight focus the neighbours and stop at the ends.',
         'Keep a ref to every box, so focus can move without querying the page.',
       ],
       confidence: 0.8,
@@ -1738,13 +1740,13 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     ruleId: 'css-loading-spinner-turn',
     questionId: 'css-loading-spinner',
     priority: 100,
-    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['turns a full circle']),
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['turns every 0.8s']),
     buildHint: (snapshot) => ({
       ruleId: 'css-loading-spinner-turn',
       title: 'One rotation keyframe, run linearly without end',
-      why: buildProgressAwareWhy(snapshot, 'The turn check reads the animation\'s duration, timing and repeat count, and that it transforms the ring.'),
+      why: buildProgressAwareWhy(snapshot, 'The turn check reads the animation\'s duration, timing, repeat count and play state, and that it rotates the ring.'),
       actions: [
-        'Write @keyframes with transform: rotate(360deg) at its end.',
+        'Write @keyframes that end at a full turn: transform: rotate(360deg), or rotate: 360deg.',
         'Run it with animation: <name> 0.8s linear infinite; the default ease timing would slow every turn.',
       ],
       confidence: 0.82,
@@ -1758,7 +1760,10 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'css-loading-spinner-label',
       title: 'Hide the label from sight, not from screen readers',
-      why: buildProgressAwareWhy(snapshot, 'The label check reads the hidden text\'s box, position, overflow, wrapping and clip, and that it is still displayed.'),
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The label check reads the hidden text\'s box, position, overflow, wrapping and clip, that it is still displayed, and that it stays in the status region for screen readers.',
+      ),
       actions: [
         'Make .visually-hidden an absolutely positioned 1px by 1px box with overflow: hidden and white-space: nowrap.',
         'Clip it with clip-path: inset(50%), and never use display: none or visibility: hidden for it.',
@@ -1778,6 +1783,203 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Give .spinner a width and height of 48px; the given border-box sizing keeps the border inside them.',
         'Use a 4px solid #e5e7eb border, a #2563eb top border and border-radius: 50%.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-connect-four-lines',
+    questionId: 'react-connect-four',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['four across', 'four down', 'four on a diagonal', 'not four in a row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-connect-four-lines',
+      title: 'Count matching discs both ways from the new disc, in four directions',
+      why: buildProgressAwareWhy(snapshot, 'The win checks complete lines across, down and on both diagonals, one with the last disc inside the line, and one puts discs at the end of a row and the start of the next.'),
+      actions: [
+        'After each drop, walk from the new disc both ways across, down and along both diagonals, counting the discs of its colour.',
+        'Stop at the edge of the board by checking the row and the column, so a line never runs from one row into the next.',
+        'On four or more, store the winner and the cells of the line, mark them with data-win="true" and disable every drop button.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-connect-four-end',
+    questionId: 'react-connect-four',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['is a draw', 'Restart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-connect-four-end',
+      title: 'End on a full board, and reset everything on Restart',
+      why: buildProgressAwareWhy(snapshot, 'The draw check plays all 42 discs without a line; the restart check restarts after a win and in the middle of a game.'),
+      actions: [
+        'When the top row is full and nobody has won, show It is a draw and disable every drop button.',
+        'Restart sets the board, the win and the player to move back, so Red moves first again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-connect-four-default',
+    questionId: 'react-connect-four',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-connect-four-default',
+      title: 'Drop discs to the lowest empty cell and take turns',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks the .drop buttons by position and reads data-disc on the .cell elements and the .status text.'),
+      actions: [
+        'Keep the board, the player to move and the win in state.',
+        'Put each disc in the last empty cell of its column, read from the top, and pass the turn.',
+        'Disable a column\'s .drop once its top cell is taken.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-minesweeper-open',
+    questionId: 'react-minesweeper',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['eight neighbours', 'empty area']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-minesweeper-open',
+      title: 'Count all eight neighbours, then open empty areas outward',
+      why: buildProgressAwareWhy(snapshot, 'These checks open numbered cells, a corner cell and an empty area, and read the number of every opened cell.'),
+      actions: [
+        'Count the mines among the up to eight cells around each cell, corners included, and stay on the board at its edges.',
+        'When an opened cell has no mines around it, open its hidden neighbours too and go on from every empty one; numbered cells open but stop the spread.',
+        'Leave flagged cells alone while the area opens.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-minesweeper-flags-end',
+    questionId: 'react-minesweeper',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['flag mode', 'loses', 'wins', 'New game']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-minesweeper-flags-end',
+      title: 'Keep the flags, the mode and the result in state',
+      why: buildProgressAwareWhy(snapshot, 'These checks flag cells in flag mode, open a mine, open every safe cell, and start a new game.'),
+      actions: [
+        'In flag mode a click toggles a flag on a hidden or flagged cell; outside it, a flagged cell ignores clicks. Mines left is the mines minus the flags.',
+        'Opening a mine shows every unflagged mine and loses; opening the last safe cell wins. Disable every cell either way.',
+        'New game hides every cell, turns flag mode off and starts playing again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-minesweeper-default',
+    questionId: 'react-minesweeper',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-minesweeper-default',
+      title: 'Open a cell when it is clicked',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks the .cell buttons by position and reads their data-state, their text and .status.'),
+      actions: [
+        'Keep what each cell shows in state, starting with every cell hidden.',
+        'Set data-state and the label from cellLabel on each .cell, and show its number once it is open.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-journey-date-calendar-grid',
+    questionId: 'react-journey-date-calendar',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['under its weekday', 'own length and first weekday', 'one month at a time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-journey-date-calendar-grid',
+      title: 'Work out each month from Date',
+      why: buildProgressAwareWhy(snapshot, 'These checks count the blanks and the days of February 2028, the months after it, October 2028, which starts on a Sunday, and January 2029.'),
+      actions: [
+        'A month has as many days as day 0 of the next month says: new Date(year, month + 1, 0).getDate().',
+        'getDay() counts from Sunday; shift it so that Monday is 0 and Sunday is 6, and put that many .blank cells before the 1st.',
+        'Move months by building the 1st of the next or previous month and reading its year and month back, so December leads to January.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-journey-date-calendar-choice',
+    questionId: 'react-journey-date-calendar',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['before today', 'Choosing a day', 'chosen date']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-journey-date-calendar-choice',
+      title: 'Keep the chosen date apart from the month on screen',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the disabled days, choose days, and change months after a choice.'),
+      actions: [
+        'Disable the days before TODAY, and Previous month while today\'s month shows.',
+        'Store the chosen Date, mark a day pressed only when its year, month and day match it, and show it with formatDate.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-journey-date-calendar-default',
+    questionId: 'react-journey-date-calendar',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-journey-date-calendar-default',
+      title: 'Render the month of TODAY',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads .month-label, the .blank and .day cells in .days, and .selected-date.'),
+      actions: [
+        'Keep the year and month on screen in state, starting at TODAY.',
+        'Render a button.day per day with its number as text and formatDate as its accessible name, and mark today with aria-current="date".',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-doc-outline-tree',
+    questionId: 'react-doc-outline',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['Nests each entry', 'telling repeated headings apart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-doc-outline-tree',
+      title: 'Build the tree with a stack, and number repeated ids',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the ids of the headings and count the entries at each depth, with a repeated Overview and an h3 right under an h1.'),
+      actions: [
+        'Count each slug as it appears and add -2, -3 and so on to repeats.',
+        'Walk the headings once with a stack of open entries: pop those of the same level or deeper, join the one left on top, then push the new entry.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-doc-outline-focus-fold',
+    questionId: 'react-doc-outline',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['moves focus', 'toggle']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-doc-outline-focus-fold',
+      title: 'Focus the heading, and keep the folding state above the tree',
+      why: buildProgressAwareWhy(snapshot, 'These checks click entries and read focus and aria-current, then fold and unfold entries and count what shows.'),
+      actions: [
+        'Give the headings tabIndex={-1}, focus the heading of the clicked entry, and keep one current id for aria-current="location".',
+        'Keep the collapsed entries in one set in App, so a sub-entry stays collapsed while its parent is folded.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-doc-outline-default',
+    questionId: 'react-doc-outline',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-doc-outline-default',
+      title: 'List the headings in .outline',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the .entry buttons in .outline or the headings in .doc.'),
+      actions: [
+        'Give each heading with text an id from slugify.',
+        'Render a button.entry per heading with text, in document order, in the ul of .outline.',
       ],
       confidence: 0.7,
     }),

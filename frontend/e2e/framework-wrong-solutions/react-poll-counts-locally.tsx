@@ -19,19 +19,22 @@ export interface PollApi {
   vote(optionId: string): Promise<PollResults>;
 }
 
-export type Scenario = 'normal' | 'flaky';
+export type Scenario = 'normal' | 'flaky' | 'busy';
 
 export const QUESTION = 'Which framework do you reach for first?';
 
 /** The poll before your vote, in the order to show it. */
 export const OPTIONS: PollOption[] = [
-  { id: 'react', label: 'React', votes: 4 },
-  { id: 'vue', label: 'Vue', votes: 4 },
-  { id: 'angular', label: 'Angular', votes: 3 },
+  { id: 'react', label: 'React', votes: 5 },
+  { id: 'vue', label: 'Vue', votes: 5 },
+  { id: 'angular', label: 'Angular', votes: 2 },
   { id: 'svelte', label: 'Svelte', votes: 0 },
 ];
 
-/** Given: a fake poll server. In the First vote fails scenario, the first vote is rejected. */
+/**
+ * Given: a fake poll server. In the First vote fails scenario, the first vote is rejected. In the Others voting
+ * scenario, someone else votes for Angular while your first vote is on its way.
+ */
 export function createPollApi(scenario: Scenario): PollApi {
   let options = OPTIONS.map((option) => ({ ...option }));
   let mine: string | null = null;
@@ -40,6 +43,7 @@ export function createPollApi(scenario: Scenario): PollApi {
     vote(optionId) {
       attempts += 1;
       const fails = scenario === 'flaky' && attempts === 1;
+      const someoneElse = scenario === 'busy' && attempts === 1;
       return new Promise((resolve, reject) => {
         window.setTimeout(() => {
           if (fails) {
@@ -48,7 +52,11 @@ export function createPollApi(scenario: Scenario): PollApi {
           }
           options = options.map((option) => ({
             ...option,
-            votes: option.votes + (option.id === optionId ? 1 : 0) - (option.id === mine ? 1 : 0),
+            votes:
+              option.votes +
+              (option.id === optionId ? 1 : 0) -
+              (option.id === mine ? 1 : 0) +
+              (someoneElse && option.id === 'angular' ? 1 : 0),
           }));
           mine = optionId;
           resolve({ options: options.map((option) => ({ ...option })), mine: optionId });
@@ -168,6 +176,7 @@ export default function App() {
         <select className="scenario" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>
           <option value="normal">Normal</option>
           <option value="flaky">First vote fails</option>
+          <option value="busy">Others voting</option>
         </select>
       </label>
       <Poll key={scenario} api={api} />

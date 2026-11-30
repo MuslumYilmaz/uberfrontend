@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 51,
+      "react": 54,
       "angular": 23,
       "vue": 22,
       "javascript": 57,
@@ -831,19 +831,6 @@
       "focus": [
         "css",
         "ui"
-      ]
-    },
-    "css-visibility-vs-display": {
-      "id": "css-visibility-vs-display",
-      "title": "visibility: hidden vs display: none: layout, focus, and screen readers",
-      "route": "/css/trivia/css-visibility-vs-display",
-      "kind": "trivia",
-      "tech": "css",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
       ]
     },
     "dashboard-widgets-draggable-resizable": {
@@ -2264,19 +2251,6 @@
         "js"
       ]
     },
-    "js-static-vs-dynamic-typing": {
-      "id": "js-static-vs-dynamic-typing",
-      "title": "Is JavaScript static or dynamically typed?",
-      "route": "/javascript/trivia/js-static-vs-dynamic-typing",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "js-storage-ttl-cache": {
       "id": "js-storage-ttl-cache",
       "title": "Storage TTL Cache (localStorage/sessionStorage)",
@@ -2688,6 +2662,18 @@
         "ui"
       ]
     },
+    "react-connect-four": {
+      "id": "react-connect-four",
+      "title": "Connect Four With Wins in Every Direction",
+      "route": "/react/coding/react-connect-four",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-contact-form-starter": {
       "id": "react-contact-form-starter",
       "title": "Contact Form (Component + HTTP)",
@@ -2792,6 +2778,18 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-doc-outline": {
+      "id": "react-doc-outline",
+      "title": "Document Outline Built From Its Headings",
+      "route": "/react/coding/react-doc-outline",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
       ]
     },
     "react-dynamic-counter-buttons": {
@@ -2960,6 +2958,18 @@
         "ui"
       ]
     },
+    "react-journey-date-calendar": {
+      "id": "react-journey-date-calendar",
+      "title": "Journey Date Calendar With Month Navigation",
+      "route": "/react/coding/react-journey-date-calendar",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-json-tree-viewer": {
       "id": "react-json-tree-viewer",
       "title": "JSON Viewer in Stages",
@@ -3032,6 +3042,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-minesweeper": {
+      "id": "react-minesweeper",
+      "title": "Minesweeper With Flood Opening and Flags",
+      "route": "/react/coding/react-minesweeper",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -7867,6 +7889,13 @@
               "prompt": true
             },
             {
+              "id": "react-minesweeper",
+              "report": {
+                "publisher": "Taro",
+                "date": "2020-03"
+              }
+            },
+            {
               "id": "js-valid-parentheses",
               "rounds": [
                 "online-assessment"
@@ -7883,9 +7912,6 @@
               "rounds": [
                 "online-assessment"
               ]
-            },
-            {
-              "id": "react-state-management-redux"
             }
           ]
         },
@@ -8009,13 +8035,13 @@
               "id": "js-debug-intern-budget-summary"
             },
             {
+              "id": "react-minesweeper"
+            },
+            {
               "id": "credit-card-application-page"
             },
             {
               "id": "multi-step-form-autosave"
-            },
-            {
-              "id": "react-state-management-redux"
             }
           ]
         }
@@ -11025,6 +11051,9 @@
               ]
             },
             {
+              "id": "react-doc-outline"
+            },
+            {
               "id": "js-retry-with-delay",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -12465,6 +12494,17 @@
               ]
             },
             {
+              "id": "react-journey-date-calendar",
+              "report": {
+                "publisher": "Taro",
+                "date": "2020-04",
+                "approx": true
+              },
+              "rounds": [
+                "machine-coding"
+              ]
+            },
+            {
               "id": "react-snake-game"
             },
             {
@@ -12478,9 +12518,6 @@
             },
             {
               "id": "js-block-scoped-or-function-scoped"
-            },
-            {
-              "id": "js-compare-two-objects"
             }
           ]
         },
@@ -12526,6 +12563,9 @@
               "id": "css-loading-spinner"
             },
             {
+              "id": "react-journey-date-calendar"
+            },
+            {
               "id": "react-snake-game"
             },
             {
@@ -12554,9 +12594,6 @@
             },
             {
               "id": "js-spread-vs-rest-parameters"
-            },
-            {
-              "id": "js-static-vs-dynamic-typing"
             }
           ]
         }
@@ -15862,7 +15899,7 @@
             "who": "L4 to L5A candidates"
           },
           "sourceCount": 12,
-          "newestReport": "2025-11",
+          "newestReport": "2026-01",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -16096,6 +16133,13 @@
               ]
             },
             {
+              "id": "react-connect-four",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2026-01"
+              }
+            },
+            {
               "id": "react-memory-card-game",
               "report": {
                 "publisher": "LeetCode",
@@ -16123,9 +16167,6 @@
             },
             {
               "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case"
-            },
-            {
-              "id": "css-visibility-vs-display"
             }
           ]
         }

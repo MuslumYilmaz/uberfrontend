@@ -457,6 +457,7 @@
 /react/coding/react-chips-input-autocomplete
 /react/coding/react-code-entry
 /react/coding/react-command-palette-sources
+/react/coding/react-connect-four
 /react/coding/react-contact-form-starter
 /react/coding/react-countdown-timer
 /react/coding/react-counter
@@ -465,6 +466,7 @@
 /react/coding/react-debug-double-render
 /react/coding/react-debug-transcript-sync
 /react/coding/react-dice-roller
+/react/coding/react-doc-outline
 /react/coding/react-dynamic-counter-buttons
 /react/coding/react-dynamic-table
 /react/coding/react-event-log-design-spec
@@ -477,12 +479,14 @@
 /react/coding/react-grid-rectangle-selection
 /react/coding/react-image-slider
 /react/coding/react-implement-usememo-context
+/react/coding/react-journey-date-calendar
 /react/coding/react-json-tree-viewer
 /react/coding/react-like-button
 /react/coding/react-listing-booking-widget
 /react/coding/react-live-task-list
 /react/coding/react-living-room-home
 /react/coding/react-memory-card-game
+/react/coding/react-minesweeper
 /react/coding/react-modal-tooltip-portal
 /react/coding/react-multi-step-signup
 /react/coding/react-nested-checkboxes

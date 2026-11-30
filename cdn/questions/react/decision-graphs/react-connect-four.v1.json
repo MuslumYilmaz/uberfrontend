@@ -1,0 +1,109 @@
+{
+  "questionId": "react-connect-four",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\n/** The board: 6 rows, numbered 0 at the top, and 7 columns, numbered 0 at the left. */\nexport const ROWS = 6;\nexport const COLS = 7;\n\nexport type Disc = 'red' | 'yellow';\n\n/** What a cell holds, as its data-disc attribute reads. */\nexport type Cell = Disc | 'empty';\n\nexport const NAMES: Record<Disc, string> = { red: 'Red', yellow: 'Yellow' };\n\n/** Given: a board with every cell empty, read as board[row][col]. */\nexport const emptyBoard = (): Cell[][] => Array.from({ length: ROWS }, () => Array<Cell>(COLS).fill('empty'));\n\ntype Line = Array<[number, number]>;\n\n/** Across, down and the two diagonals, as a step in rows and columns. */\nconst DIRECTIONS: Array<[number, number]> = [\n  [0, 1],\n  [1, 0],\n  [1, 1],\n  [1, -1],\n];\n\n/** The cells of a line of four or more through the given cell, all of its colour, or null. */\nfunction lineThrough(board: Cell[][], row: number, col: number): Line | null {\n  const disc = board[row][col];\n  for (const [dr, dc] of DIRECTIONS) {\n    const line: Line = [[row, col]];\n    for (const sign of [1, -1]) {\n      let r = row + dr * sign;\n      let c = col + dc * sign;\n      while (r >= 0 && r < ROWS && c >= 0 && c < COLS && board[r][c] === disc) {\n        line.push([r, c]);\n        r += dr * sign;\n        c += dc * sign;\n      }\n    }\n    if (line.length >= 4) return line;\n  }\n  return null;\n}\n\nexport default function App() {\n  const [board, setBoard] = useState<Cell[][]>(emptyBoard);\n  const [turn, setTurn] = useState<Disc>('red');\n  const [win, setWin] = useState<{ disc: Disc; line: Line } | null>(null);\n\n  const full = board[0].every((cell) => cell !== 'empty');\n  const over = win !== null || full;\n\n  const drop = (col: number) => {\n    if (over) return;\n    const row = board.map((cells) => cells[col]).lastIndexOf('empty');\n    if (row < 0) return;\n    const next = board.map((cells) => [...cells]);\n    next[row][col] = turn;\n    setBoard(next);\n    const line = lineThrough(next, row, col);\n    if (line) {\n      setWin({ disc: turn, line });\n      return;\n    }\n    setTurn(turn === 'red' ? 'yellow' : 'red');\n  };\n\n  const restart = () => {\n    setBoard(emptyBoard());\n    setTurn('red');\n    setWin(null);\n  };\n\n  const inLine = (row: number, col: number) => win?.line.some(([r, c]) => r === row && c === col) ?? false;\n  const status = win ? `${NAMES[win.disc]} wins` : full ? 'It is a draw' : `${NAMES[turn]} to move`;\n\n  return (\n    <main className=\"game\">\n      <h1 className=\"game-title\">Connect Four</h1>\n      <p className=\"status\" role=\"status\">\n        {status}\n      </p>\n      <div className=\"drops\">\n        {Array.from({ length: COLS }, (_, col) => (\n          <button\n            key={col}\n            type=\"button\"\n            className=\"drop\"\n            aria-label={`Drop in column ${col + 1}`}\n            disabled={over || board[0][col] !== 'empty'}\n            onClick={() => drop(col)}\n          >\n            ↓\n          </button>\n        ))}\n      </div>\n      <div className=\"board\" role=\"group\" aria-label=\"Board\">\n        {board.map((cells, row) =>\n          cells.map((cell, col) => (\n            <div\n              key={`${row}-${col}`}\n              className=\"cell\"\n              role=\"img\"\n              aria-label={`Row ${row + 1}, column ${col + 1}: ${cell}`}\n              data-disc={cell}\n              data-win={inLine(row, col) ? 'true' : undefined}\n            />\n          )),\n        )}\n      </div>\n      <button type=\"button\" className=\"restart\" onClick={restart}>\n        Restart\n      </button>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-board-state",
+          "title": "The board is an array of rows in state",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "const [board, setBoard] = useState<Cell[][]>(emptyBoard);"
+          },
+          "why": "board[row][col] reads like the grid on screen, and the cells render row by row from it in the order the markup needs.",
+          "alternative": "Keep one flat array of 42 cells.",
+          "tradeoff": "A flat array is easy to copy, but every neighbour lookup has to turn an index back into a row and a column to stay on the board."
+        },
+        {
+          "id": "n2-lowest-cell",
+          "title": "The disc lands in the last empty cell of its column",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "const row = board.map((cells) => cells[col]).lastIndexOf('empty');"
+          },
+          "why": "Rows count from the top, so the lowest empty cell is the last one; -1 means the column is full.",
+          "alternative": "Keep a height per column.",
+          "tradeoff": "Heights avoid the scan, but they are a second piece of state that restart and undo must keep in step with the board."
+        },
+        {
+          "id": "n3-copy",
+          "title": "Each move places the disc on a copy of the rows",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "const next = board.map((cells) => [...cells]);"
+          },
+          "why": "React compares state by reference; a new outer array and new rows make the change visible and keep the old board untouched.",
+          "alternative": "Write the disc into the current board and set it again.",
+          "tradeoff": "React would skip that update as the same array, and the screen would only catch up when other state changed."
+        },
+        {
+          "id": "n4-line-through-move",
+          "title": "Only lines through the new disc are checked",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "const line = lineThrough(next, row, col);"
+          },
+          "why": "The board had no line before this move, so a new line must contain the new disc; four directions from one cell is all the work.",
+          "alternative": "Scan the whole board after every move.",
+          "tradeoff": "Also correct at 42 cells and simple to derive in render, but it repeats work and has to choose between lines when one move makes two."
+        },
+        {
+          "id": "n5-both-ways",
+          "title": "Discs are counted both ways from the new disc",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "for (const sign of [1, -1]) {"
+          },
+          "why": "A disc that lands inside a line has matching discs on both sides; counting one way only misses those wins.",
+          "alternative": "Count only forward from the new disc.",
+          "tradeoff": "That finds lines that start at the new disc and misses the rest."
+        },
+        {
+          "id": "n6-edges",
+          "title": "The count stops at the edge of the board",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "while (r >= 0 && r < ROWS && c >= 0 && c < COLS && board[r][c] === disc) {"
+          },
+          "why": "Checking the row and the column keeps a line on the board, so the end of one row never joins the start of the next.",
+          "alternative": "Step through a flat array by index without the column check.",
+          "tradeoff": "Index 34 and index 35 sit side by side in memory but at opposite ends of two rows, so that scan finds lines that are not on the board."
+        },
+        {
+          "id": "n7-derived",
+          "title": "The end of the game is derived, not stored",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "const over = win !== null || full;"
+          },
+          "why": "Whether the game is over follows from the win and the board, so it can never disagree with them.",
+          "alternative": "Keep a separate gameOver flag.",
+          "tradeoff": "A stored flag needs updating on every path that ends or restarts a game, and a missed one leaves the buttons in the wrong state."
+        },
+        {
+          "id": "n8-restart",
+          "title": "Restart gives Red the move again",
+          "anchor": {
+            "lineStart": 72,
+            "lineEnd": 72,
+            "snippet": "setTurn('red');"
+          },
+          "why": "The turn is the one piece of state a fresh board does not imply, so it has to be set back explicitly.",
+          "alternative": "Derive the player to move from the number of discs.",
+          "tradeoff": "That removes the turn from state entirely, at the cost of counting the board on every render."
+        }
+      ]
+    }
+  }
+}

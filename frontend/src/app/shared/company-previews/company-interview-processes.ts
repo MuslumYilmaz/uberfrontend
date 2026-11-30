@@ -5232,6 +5232,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Google Doc outline view',
         question: 'Implement the outline view of a Google Doc page.',
         sources: [GOOGLE_FE_THREAD],
+        practice: { label: 'Document outline built from its headings', path: '/react/coding/react-doc-outline' },
       },
     ],
     // Google's own example questions stay in the Googleyness decoder on the guide; these are the ones accounts report.
@@ -5806,6 +5807,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Open redbus.in, a bus-booking site, and build the calendar it shows in HTML, CSS and JavaScript, in a round of about an hour. After 20 minutes the interviewer steered the candidate from templates to the logic; the candidate had asked whether leap years and different month lengths counted.',
         sources: [MICROSOFT_MS10],
+        practice: { label: 'Journey date calendar with month navigation', path: '/react/coding/react-journey-date-calendar' },
       },
       {
         id: 'promise-polyfill',
@@ -7166,6 +7168,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Build the Connect Four game, in what the account calls a low-level design round of a 2026 full-stack loop; the candidate knew the game from a frontend practice site.',
         sources: [UBER_FULLSTACK_2026],
+        practice: { label: 'Connect Four with wins in every direction', path: '/react/coding/react-connect-four' },
       },
       {
         id: 'sequential-click-binding',
@@ -14809,6 +14812,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Build the game Minesweeper.',
         promptNotShared: true,
         sources: [CAPITALONE_CO14_FE_2020],
+        practice: { label: 'Minesweeper with flood opening and flags', path: '/react/coding/react-minesweeper' },
       },
     ],
     // Left out as a format rather than a question: "heavily focused on a single project from my past" (the stage says

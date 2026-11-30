@@ -4840,8 +4840,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-minesweeper",
+            "access": "free"
+          },
           "answerGuide": null
         }
       ]
@@ -7517,8 +7520,11 @@
           "latest": null,
           "newUntil": null,
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-doc-outline",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -8990,8 +8996,11 @@
           "latest": "2020-04",
           "newUntil": "2020-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-journey-date-calendar",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14400,8 +14409,11 @@
           "latest": "2026-01",
           "newUntil": "2026-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-connect-four",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

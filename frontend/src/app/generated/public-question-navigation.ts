@@ -1492,6 +1492,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Minesweeper With Flood Opening and Flags",
+    "route": "/react/coding/react-minesweeper"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "React Autocomplete Interview Question",
     "route": "/react/coding/react-autocomplete-search-starter"
   },

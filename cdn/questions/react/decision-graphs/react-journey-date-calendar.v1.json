@@ -1,0 +1,97 @@
+{
+  "questionId": "react-journey-date-calendar",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\n/** Given: today, fixed so that every run and every check sees the same month. */\nexport const TODAY = new Date(2028, 1, 10);\n\nexport const MONTHS = [\n  'January',\n  'February',\n  'March',\n  'April',\n  'May',\n  'June',\n  'July',\n  'August',\n  'September',\n  'October',\n  'November',\n  'December',\n];\n\n/** Day names in the order Date.getDay() numbers them, from Sunday. */\nexport const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n\n/** The header of the grid: weeks start on Monday. */\nexport const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\n\n/** Given: a date as the page writes it, such as Thursday, 17 February 2028. */\nexport function formatDate(date: Date): string {\n  return `${DAY_NAMES[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;\n}\n\nconst sameDay = (a: Date, b: Date) =>\n  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();\n\nexport default function App() {\n  const [shown, setShown] = useState({ year: TODAY.getFullYear(), month: TODAY.getMonth() });\n  const [chosen, setChosen] = useState<Date | null>(null);\n\n  const { year, month } = shown;\n  // Day 0 of the next month is the last day of this one.\n  const daysInMonth = new Date(year, month + 1, 0).getDate();\n  // getDay() counts from Sunday; the grid counts from Monday.\n  const blanks = (new Date(year, month, 1).getDay() + 6) % 7;\n  const todaysMonth = year === TODAY.getFullYear() && month === TODAY.getMonth();\n\n  const move = (step: number) => {\n    const first = new Date(year, month + step, 1);\n    setShown({ year: first.getFullYear(), month: first.getMonth() });\n  };\n\n  return (\n    <main className=\"booking\">\n      <h1 className=\"booking-title\">Choose your journey date</h1>\n      <section className=\"calendar\" aria-label=\"Journey date\">\n        <div className=\"calendar-head\">\n          <button type=\"button\" className=\"prev\" aria-label=\"Previous month\" disabled={todaysMonth} onClick={() => move(-1)}>\n            ‹\n          </button>\n          <h2 className=\"month-label\" aria-live=\"polite\">\n            {MONTHS[month]} {year}\n          </h2>\n          <button type=\"button\" className=\"next\" aria-label=\"Next month\" onClick={() => move(1)}>\n            ›\n          </button>\n        </div>\n        <div className=\"weekdays\" aria-hidden=\"true\">\n          {WEEKDAYS.map((name) => (\n            <span key={name} className=\"weekday\">\n              {name}\n            </span>\n          ))}\n        </div>\n        <div className=\"days\">\n          {Array.from({ length: blanks }, (_, index) => (\n            <span key={`blank-${index}`} className=\"blank\" />\n          ))}\n          {Array.from({ length: daysInMonth }, (_, index) => {\n            const date = new Date(year, month, index + 1);\n            return (\n              <button\n                key={index}\n                type=\"button\"\n                className=\"day\"\n                aria-label={formatDate(date)}\n                aria-current={sameDay(date, TODAY) ? 'date' : undefined}\n                aria-pressed={chosen !== null && sameDay(date, chosen)}\n                disabled={date < TODAY}\n                onClick={() => setChosen(date)}\n              >\n                {index + 1}\n              </button>\n            );\n          })}\n        </div>\n      </section>\n      <p className=\"selected-date\" aria-live=\"polite\">\n        {chosen ? `Journey date: ${formatDate(chosen)}` : 'No date chosen'}\n      </p>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-two-states",
+          "title": "The month on screen and the choice are separate state",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "const [chosen, setChosen] = useState<Date | null>(null);"
+          },
+          "why": "Browsing changes the month on screen; only a click on a day changes the choice. One piece of state for both would lose the choice on every move.",
+          "alternative": "Show the month of the chosen date.",
+          "tradeoff": "Then browsing to another month would need a choice first, which is not how a calendar is used."
+        },
+        {
+          "id": "n2-length",
+          "title": "Day 0 of the next month gives the length",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "const daysInMonth = new Date(year, month + 1, 0).getDate();"
+          },
+          "why": "Date rolls day 0 back to the last day of the month before, so leap years and 30-day months come out right with no table.",
+          "alternative": "A table of month lengths with a leap-year rule.",
+          "tradeoff": "It works, but the leap rule has three parts (every 4 years, not every 100, again every 400) and is easy to get partly right."
+        },
+        {
+          "id": "n3-monday-first",
+          "title": "The first weekday is shifted to Monday",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "const blanks = (new Date(year, month, 1).getDay() + 6) % 7;"
+          },
+          "why": "getDay() counts from Sunday. Adding 6 and wrapping at 7 maps Monday to 0 and Sunday to 6 without a special case.",
+          "alternative": "Subtract one from getDay().",
+          "tradeoff": "That gives -1 for a month that starts on a Sunday, and the month lands in the wrong column."
+        },
+        {
+          "id": "n4-move",
+          "title": "Date rolls the month over",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "const first = new Date(year, month + step, 1);"
+          },
+          "why": "Month 12 of 2028 is January 2029 to Date, so reading the year and month back handles the turn of the year in both directions.",
+          "alternative": "Add one to the month and wrap it at 12 by hand.",
+          "tradeoff": "Correct when done fully, but both directions need their own year change, and the label breaks when one is missed."
+        },
+        {
+          "id": "n5-past",
+          "title": "Past days are disabled by comparing dates",
+          "anchor": {
+            "lineStart": 88,
+            "lineEnd": 88,
+            "snippet": "disabled={date < TODAY}"
+          },
+          "why": "Both are local midnight, so the comparison keeps today bookable and closes every day before it.",
+          "alternative": "Compare day numbers within the month.",
+          "tradeoff": "That works only in today's month and has to be special-cased for every other one."
+        },
+        {
+          "id": "n6-pressed",
+          "title": "A day is pressed only when it is the chosen date",
+          "anchor": {
+            "lineStart": 87,
+            "lineEnd": 87,
+            "snippet": "aria-pressed={chosen !== null && sameDay(date, chosen)}"
+          },
+          "why": "Comparing year, month and day marks the choice in its own month only.",
+          "alternative": "Store the chosen day number.",
+          "tradeoff": "The same number would light up in every month."
+        },
+        {
+          "id": "n7-prev",
+          "title": "Previous month stops at today's month",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "const todaysMonth = year === TODAY.getFullYear() && month === TODAY.getMonth();"
+          },
+          "why": "Every day before today is disabled, so a month before today's would hold nothing to choose.",
+          "alternative": "Let the reader go back and show the disabled days.",
+          "tradeoff": "Harmless, but it adds months that only say no."
+        }
+      ]
+    }
+  }
+}

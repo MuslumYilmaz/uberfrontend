@@ -1005,6 +1005,22 @@
         ]
       },
       {
+        "id": "react-minesweeper",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Minesweeper With Flood Opening and Flags",
+        "access": "free",
+        "route": "/react/coding/react-minesweeper",
+        "sources": [
+          {
+            "label": "Taro: Capital One front end developer interview, San Francisco, March 2020",
+            "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/front-end-developer-san-francisco-ca-march-11-2020-no-offer-positive-918799ef/",
+            "publisher": "Taro",
+            "date": "2020-03"
+          }
+        ]
+      },
+      {
         "id": "credit-card-application-page",
         "kind": "system-design",
         "title": "Design a Credit Card Application Page and Its Confirmation Page",
@@ -1775,6 +1791,22 @@
         ]
       },
       {
+        "id": "react-doc-outline",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Document Outline Built From Its Headings",
+        "access": "premium",
+        "route": "/react/coding/react-doc-outline",
+        "sources": [
+          {
+            "label": "Blind: Google frontend interview questions thread, November 2026",
+            "url": "https://www.teamblind.com/post/google-frontend-interview-questions-thread-yqyqmvon",
+            "publisher": "Blind",
+            "date": "2026-11"
+          }
+        ]
+      },
+      {
         "id": "js-promise-all",
         "kind": "coding",
         "tech": "javascript",
@@ -2220,6 +2252,22 @@
       }
     ],
     "microsoft": [
+      {
+        "id": "react-journey-date-calendar",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Journey Date Calendar With Month Navigation",
+        "access": "premium",
+        "route": "/react/coding/react-journey-date-calendar",
+        "sources": [
+          {
+            "label": "Taro: Microsoft frontend developer interview, Bengaluru, April 2020",
+            "url": "https://www.jointaro.com/interviews/companies/microsoft/experiences/frontend-developer-bengaluru-april-1-2020-no-offer-negative-4d89aa0e/",
+            "publisher": "Taro",
+            "date": "2020-04"
+          }
+        ]
+      },
       {
         "id": "css-loading-spinner",
         "kind": "coding",
@@ -2998,6 +3046,22 @@
             "url": "https://leetcode.com/discuss/post/2409192/",
             "publisher": "LeetCode Discuss",
             "date": "2022-08"
+          }
+        ]
+      },
+      {
+        "id": "react-connect-four",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Connect Four With Wins in Every Direction",
+        "access": "premium",
+        "route": "/react/coding/react-connect-four",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 (full-stack) interview experience, January 2026",
+            "url": "https://leetcode.com/discuss/post/7506720/",
+            "publisher": "LeetCode",
+            "date": "2026-01"
           }
         ]
       },

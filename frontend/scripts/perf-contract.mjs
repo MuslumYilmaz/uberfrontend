@@ -89,6 +89,13 @@ const noWrite = process.argv.includes('--no-write');
 // sizes (3,479 bytes locked, 2,583 open), so the threshold moves to 820,000.
 // Measure again after step 8 and lower it to the page plus a few rows.
 //
+// 2026-11-30, after step 4 of the same plan: the prerender total read
+// 74,682,262 bytes, about 318 KB under 75,000,000. The rest of the plan adds
+// about 4 MB (an open coding page is about 100 KB, a locked one about 51 KB, a
+// locked system design page about 63 KB, plus the lists and hubs that link
+// them), so the user chose to raise the total threshold to 80,000,000 for the
+// whole plan. Measure it after every step and lower it once the plan ends.
+//
 // "Eager JS" is the static import closure of the module scripts in index.html,
 // i.e. everything the browser must load before the app boots. The modulepreload
 // hints are not used as a budget: Angular only emits hints for the first ten
@@ -99,7 +106,7 @@ const THRESHOLDS = {
   initialBytes: 1_475_000,
   eagerJsBytes: 1_260_000,
   codingHtmlBytes: 820_000,
-  totalHtmlBytes: 75_000_000,
+  totalHtmlBytes: 80_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

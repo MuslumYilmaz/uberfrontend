@@ -33690,7 +33690,7 @@
         ],
         "implementationNotes": [
           "Call rollDie exactly once per roll: the checks expect its rolls in order, and a click ignored during a count must not use one up.",
-          "They read the die and the result in the middle of each count, click Roll during a count, and count the timers left after a roll lands and after an unmount."
+          "They read the die and the result in the middle of a count, check that the result is announced politely, click Roll during a count, and count the timers left after a roll lands and after an unmount."
         ],
         "techFocus": [
           "State that changes over time",
@@ -33703,7 +33703,7 @@
     "frameworkTests": [
       {
         "id": "dice-counts-up",
-        "name": "Counts the die up from 1 to the rolled number, one face every 250 ms, with Roll disabled and Rolling… shown until it lands",
+        "name": "Counts the die up from 1 to the rolled number, one face every 250 ms",
         "steps": [
           {
             "type": "expectAttribute",
@@ -33748,17 +33748,6 @@
             "count": 1
           },
           {
-            "type": "expectDisabled",
-            "selector": ".roll",
-            "disabled": true
-          },
-          {
-            "type": "expectText",
-            "selector": ".result",
-            "text": "Rolling…",
-            "match": "equals"
-          },
-          {
             "type": "wait",
             "durationMs": 250
           },
@@ -33780,12 +33769,6 @@
             "count": 2
           },
           {
-            "type": "expectText",
-            "selector": ".result",
-            "text": "Rolling…",
-            "match": "equals"
-          },
-          {
             "type": "wait",
             "durationMs": 250
           },
@@ -33805,12 +33788,57 @@
             "type": "expectCount",
             "selector": ".pip",
             "count": 3
+          }
+        ]
+      },
+      {
+        "id": "dice-busy-while-rolling",
+        "name": "Keeps Roll disabled and shows Rolling… while the die counts, then announces You rolled N",
+        "steps": [
+          {
+            "type": "expectLiveRegion",
+            "selector": ".result",
+            "politeness": "polite"
+          },
+          {
+            "type": "click",
+            "selector": ".roll"
+          },
+          {
+            "type": "wait",
+            "durationMs": 75
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".roll",
+            "disabled": true
           },
           {
             "type": "expectText",
             "selector": ".result",
-            "text": "You rolled 3",
+            "text": "Rolling…",
             "match": "equals"
+          },
+          {
+            "type": "wait",
+            "durationMs": 250
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".roll",
+            "disabled": true
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Rolling…",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".result",
+            "text": "You rolled 3",
+            "timeoutMs": 900
           },
           {
             "type": "expectDisabled",
@@ -33876,7 +33904,7 @@
       },
       {
         "id": "dice-history-newest-first",
-        "name": "Keeps the last three rolls in the history, newest first",
+        "name": "Starts every roll from face 1 and keeps the last three rolls in the history, newest first",
         "steps": [
           {
             "type": "click",
@@ -33911,6 +33939,27 @@
           {
             "type": "click",
             "selector": ".roll"
+          },
+          {
+            "type": "wait",
+            "durationMs": 75
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "data-face",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".die",
+            "attribute": "aria-label",
+            "expected": "Die showing 1"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pip",
+            "count": 1
           },
           {
             "type": "waitForText",
@@ -33956,7 +34005,7 @@
           },
           {
             "type": "wait",
-            "durationMs": 300
+            "durationMs": 225
           },
           {
             "type": "click",
@@ -33964,7 +34013,7 @@
           },
           {
             "type": "wait",
-            "durationMs": 75
+            "durationMs": 50
           },
           {
             "type": "expectAttribute",
@@ -34103,21 +34152,22 @@
       "summary": "Build a voting poll in React against a fake server: Vote waits for a choice, the vote is sent once with a pending state, and the results show whole percentages that add up to 100, with bars, your vote marked and the total. You can change your vote, and a failed vote keeps the form for another try. A 2025 ServiceNow UI round asked for a poll whose results show as percentages in charts. Concepts: react, forms, state, async, error handling.",
       "specs": {
         "requirements": [
-          "Work in `Poll` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `QUESTION`, `OPTIONS`, the types, `createPollApi` and `App` with its scenario switch are given; `api.vote` takes 300 ms and resolves with the tallies and the option your vote is on.",
+          "Work in `Poll` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `QUESTION`, `OPTIONS`, the types, `createPollApi` and `App` with its scenario switch (Normal, First vote fails and Others voting) are given; `api.vote` takes 300 ms and resolves with the tallies and the option your vote is on.",
           "Task 1: render `form.poll` with the question as the `legend` and one `label.option` per option holding an `input[type=radio][name=poll]` whose value is the option id. `.vote` is disabled until an option is chosen, and there is no `.results` before your first vote.",
           "Task 2: submitting the form calls `api.vote` once with the chosen id. While it runs, `.vote` is disabled and reads `Voting…`.",
-          "Task 3: when it resolves, `section.results` replaces the form: one `.result` per option in the given order, with `.result-label`, `.result-percent` such as `34%` and a `.result-bar` whose inline width is that percentage. The row your vote is on has `data-mine=\"true\"`, and `.result-total` reads `12 votes`. Percentages are whole numbers that add up to exactly 100: floor every share, then give the points still missing, one each, to the largest remainders, the option listed first winning a tie.",
-          "Task 4: `.change-vote` brings the form back with your option checked, and voting again moves your vote; show the tallies the server returns.",
+          "Task 3: when it resolves, `section.results` replaces the form: one `.result` per option in the given order, with `.result-label`, `.result-percent` such as `39%` and a `.result-bar` whose inline width is that percentage. The row your vote is on has `data-mine=\"true\"`, and `.result-total` gives the total, such as `13 votes`. Percentages are whole numbers that add up to exactly 100: floor every share, then give the points still missing, one each, to the largest remainders, the option listed first winning a tie.",
+          "Task 4: `.change-vote` brings the form back with your option checked, and voting again moves your vote. Always show the tallies the server returns: they can hold other people's votes.",
           "Task 5: when `api.vote` rejects, `.error` reads `Could not record your vote. Try again.`, the form stays with your option checked and `.vote` is enabled; sending the next vote clears the message."
         ],
         "expectedBehavior": [
-          "A vote for Svelte shows React 34%, Vue 33%, Angular 25% and Svelte 8% of 12 votes.",
-          "Changing the vote to React shows 42%, 33%, 25% and 0%, still of 12 votes.",
+          "A vote for Svelte shows React 39%, Vue 38%, Angular 15% and Svelte 8% of 13 votes.",
+          "Changing the vote to React shows 46%, 39%, 15% and 0%, still of 13 votes.",
+          "With Others voting, someone votes for Angular while your first vote is on its way, and the results count 14 votes.",
           "With First vote fails, the first vote shows the error and the second one goes through."
         ],
         "implementationNotes": [
           "The checks click the radio inputs and Vote, read the button in the 300 ms the server takes, and read the percentages, the bar widths and the marked row.",
-          "Rounding each share on its own can add up to 99 or 101; the largest-remainder rule cannot."
+          "Equal remainders are an exact tie, which the option listed first wins."
         ],
         "techFocus": [
           "Controlled radio inputs",
@@ -34199,13 +34249,13 @@
             "type": "waitForCount",
             "selector": ".result",
             "count": 4,
-            "timeoutMs": 800
+            "timeoutMs": 2000
           }
         ]
       },
       {
         "id": "poll-results-percentages",
-        "name": "Shows whole percentages that add up to 100, the largest remainders first, with your vote marked and the total",
+        "name": "Replaces the form with whole percentages that add up to 100, your vote marked and the total",
         "steps": [
           {
             "type": "click",
@@ -34219,7 +34269,12 @@
             "type": "waitForCount",
             "selector": ".result",
             "count": 4,
-            "timeoutMs": 800
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".poll",
+            "count": 0
           },
           {
             "type": "expectText",
@@ -34239,21 +34294,21 @@
             "type": "expectText",
             "selector": ".result-percent",
             "index": 0,
-            "text": "34%",
+            "text": "39%",
             "match": "equals"
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 1,
-            "text": "33%",
+            "text": "38%",
             "match": "equals"
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 2,
-            "text": "25%",
+            "text": "15%",
             "match": "equals"
           },
           {
@@ -34268,7 +34323,7 @@
             "selector": ".result-bar",
             "index": 0,
             "attribute": "style",
-            "expected": "width: 34%",
+            "expected": "width: 39%",
             "match": "contains"
           },
           {
@@ -34294,7 +34349,7 @@
           {
             "type": "expectText",
             "selector": ".result-total",
-            "text": "12 votes",
+            "text": "13 votes",
             "match": "equals"
           }
         ]
@@ -34315,7 +34370,7 @@
             "type": "waitForCount",
             "selector": ".result",
             "count": 4,
-            "timeoutMs": 800
+            "timeoutMs": 2000
           },
           {
             "type": "click",
@@ -34337,27 +34392,27 @@
             "type": "waitForCount",
             "selector": ".result",
             "count": 4,
-            "timeoutMs": 800
+            "timeoutMs": 2000
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 0,
-            "text": "42%",
+            "text": "46%",
             "match": "equals"
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 1,
-            "text": "33%",
+            "text": "39%",
             "match": "equals"
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 2,
-            "text": "25%",
+            "text": "15%",
             "match": "equals"
           },
           {
@@ -34382,7 +34437,7 @@
           {
             "type": "expectText",
             "selector": ".result-total",
-            "text": "12 votes",
+            "text": "13 votes",
             "match": "equals"
           }
         ]
@@ -34408,7 +34463,7 @@
             "type": "waitForText",
             "selector": ".error",
             "text": "Could not record your vote. Try again.",
-            "timeoutMs": 800
+            "timeoutMs": 2000
           },
           {
             "type": "expectCount",
@@ -34440,30 +34495,36 @@
             "count": 0
           },
           {
+            "type": "expectName",
+            "selector": ".vote",
+            "text": "Voting…",
+            "match": "equals"
+          },
+          {
             "type": "waitForCount",
             "selector": ".result",
             "count": 4,
-            "timeoutMs": 800
+            "timeoutMs": 2000
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 0,
-            "text": "33%",
+            "text": "39%",
             "match": "equals"
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 1,
-            "text": "42%",
+            "text": "46%",
             "match": "equals"
           },
           {
             "type": "expectText",
             "selector": ".result-percent",
             "index": 2,
-            "text": "25%",
+            "text": "15%",
             "match": "equals"
           },
           {
@@ -34491,6 +34552,77 @@
             "count": 0
           }
         ]
+      },
+      {
+        "id": "poll-server-tallies",
+        "name": "Shows the tallies the server returns, with other people's votes in them",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "busy"
+          },
+          {
+            "type": "click",
+            "selector": ".option input[value=\"svelte\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".vote"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".result",
+            "count": 4,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 0,
+            "text": "36%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 1,
+            "text": "36%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 2,
+            "text": "21%",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-percent",
+            "index": 3,
+            "text": "7%",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".result",
+            "index": 3,
+            "attribute": "data-mine",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".result[data-mine=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-total",
+            "text": "14 votes",
+            "match": "equals"
+          }
+        ]
       }
     ],
     "sdk": {
@@ -34516,7 +34648,7 @@
         {
           "title": "One chosen value, server tallies, largest-remainder percentages",
           "prose": "1. The radios are controlled by `choice`; `.vote` is disabled while `choice` is null or a vote runs.\n2. `submit` prevents the page reload, returns if there is nothing to send, and calls `api.vote(choice)` once.\n3. A resolved vote stores the server's tallies and switches to the results; a rejected one switches the error on and leaves the form and the choice alone.\n4. `percentages` floors every share, counts the points still missing from 100 and gives them, one each, to the largest remainders, breaking ties by position.\n5. Change vote only shows the form again; `choice` still holds the option, so it is checked, and the next vote moves it on the server.\n\n**Follow-ups an interviewer asks**\n- Live results: subscribe to tally updates and animate the bars between values.\n- One vote per person: the server, not the browser, decides who voted; the client only reflects it.\n- Accessibility: name the bars with their percentages, or keep them decorative as here and let the text carry the numbers.",
-          "codeJs": "import React, { useMemo, useState } from 'react';\nimport './App.css';\n\nexport interface PollOption {\n  id: string;\n  label: string;\n  votes: number;\n}\n\nexport interface PollResults {\n  options: PollOption[];\n  /** The option your vote is on now. */\n  mine: string;\n}\n\nexport interface PollApi {\n  /** Records your vote, or moves it if you voted before, and resolves with the new tallies after 300 ms. */\n  vote(optionId: string): Promise<PollResults>;\n}\n\nexport type Scenario = 'normal' | 'flaky';\n\nexport const QUESTION = 'Which framework do you reach for first?';\n\n/** The poll before your vote, in the order to show it. */\nexport const OPTIONS: PollOption[] = [\n  { id: 'react', label: 'React', votes: 4 },\n  { id: 'vue', label: 'Vue', votes: 4 },\n  { id: 'angular', label: 'Angular', votes: 3 },\n  { id: 'svelte', label: 'Svelte', votes: 0 },\n];\n\n/** Given: a fake poll server. In the First vote fails scenario, the first vote is rejected. */\nexport function createPollApi(scenario: Scenario): PollApi {\n  let options = OPTIONS.map((option) => ({ ...option }));\n  let mine: string | null = null;\n  let attempts = 0;\n  return {\n    vote(optionId) {\n      attempts += 1;\n      const fails = scenario === 'flaky' && attempts === 1;\n      return new Promise((resolve, reject) => {\n        window.setTimeout(() => {\n          if (fails) {\n            reject(new Error('Vote failed'));\n            return;\n          }\n          options = options.map((option) => ({\n            ...option,\n            votes: option.votes + (option.id === optionId ? 1 : 0) - (option.id === mine ? 1 : 0),\n          }));\n          mine = optionId;\n          resolve({ options: options.map((option) => ({ ...option })), mine: optionId });\n        }, 300);\n      });\n    },\n  };\n}\n\n/** Whole percentages that add up to 100: floor every share, then hand the missing points to the largest remainders. */\nexport function percentages(options: PollOption[]): number[] {\n  const total = options.reduce((sum, option) => sum + option.votes, 0);\n  if (total === 0) return options.map(() => 0);\n  const shares = options.map((option) => (option.votes * 100) / total);\n  const result = shares.map((share) => Math.floor(share));\n  let missing = 100 - result.reduce((sum, value) => sum + value, 0);\n  const byRemainder = shares\n    .map((share, index) => ({ index, remainder: share - Math.floor(share) }))\n    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);\n  for (const { index } of byRemainder) {\n    if (missing === 0) break;\n    result[index] += 1;\n    missing -= 1;\n  }\n  return result;\n}\n\nfunction Poll({ api }: { api: PollApi }) {\n  const [choice, setChoice] = useState<string | null>(null);\n  const [voting, setVoting] = useState(false);\n  const [results, setResults] = useState<PollResults | null>(null);\n  const [showForm, setShowForm] = useState(true);\n  const [failed, setFailed] = useState(false);\n\n  const submit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    if (choice === null || voting) return;\n    setVoting(true);\n    setFailed(false);\n    api.vote(choice).then(\n      (next) => {\n        setVoting(false);\n        setResults(next);\n        setShowForm(false);\n      },\n      () => {\n        setVoting(false);\n        setFailed(true);\n      },\n    );\n  };\n\n  if (!showForm && results) {\n    const percents = percentages(results.options);\n    const total = results.options.reduce((sum, option) => sum + option.votes, 0);\n    return (\n      <section className=\"results\" aria-label=\"Results\">\n        <h2 className=\"poll-question\">{QUESTION}</h2>\n        {results.options.map((option, index) => (\n          <div key={option.id} className=\"result\" data-mine={option.id === results.mine ? 'true' : undefined}>\n            <span className=\"result-label\">{option.label}</span>\n            <span className=\"result-percent\">{percents[index]}%</span>\n            <span className=\"result-bar\" style={{ width: `${percents[index]}%` }} aria-hidden=\"true\" />\n          </div>\n        ))}\n        <p className=\"result-total\">{total} votes</p>\n        <button type=\"button\" className=\"change-vote\" onClick={() => setShowForm(true)}>\n          Change vote\n        </button>\n      </section>\n    );\n  }\n\n  return (\n    <form className=\"poll\" onSubmit={submit}>\n      <fieldset className=\"poll-fieldset\">\n        <legend className=\"poll-question\">{QUESTION}</legend>\n        {OPTIONS.map((option) => (\n          <label key={option.id} className=\"option\">\n            <input\n              type=\"radio\"\n              name=\"poll\"\n              value={option.id}\n              checked={choice === option.id}\n              onChange={() => setChoice(option.id)}\n            />\n            {option.label}\n          </label>\n        ))}\n      </fieldset>\n      {failed && (\n        <p className=\"error\" role=\"alert\">\n          Could not record your vote. Try again.\n        </p>\n      )}\n      <button type=\"submit\" className=\"vote\" disabled={choice === null || voting}>\n        {voting ? 'Voting…' : 'Vote'}\n      </button>\n    </form>\n  );\n}\n\n/** Given: the scenario switch. Each scenario gets a new server and a new poll. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  const api = useMemo(() => createPollApi(scenario), [scenario]);\n  return (\n    <main className=\"app\">\n      <label className=\"scenario-label\">\n        Server\n        <select className=\"scenario\" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>\n          <option value=\"normal\">Normal</option>\n          <option value=\"flaky\">First vote fails</option>\n        </select>\n      </label>\n      <Poll key={scenario} api={api} />\n    </main>\n  );\n}\n"
+          "codeJs": "import React, { useMemo, useState } from 'react';\nimport './App.css';\n\nexport interface PollOption {\n  id: string;\n  label: string;\n  votes: number;\n}\n\nexport interface PollResults {\n  options: PollOption[];\n  /** The option your vote is on now. */\n  mine: string;\n}\n\nexport interface PollApi {\n  /** Records your vote, or moves it if you voted before, and resolves with the new tallies after 300 ms. */\n  vote(optionId: string): Promise<PollResults>;\n}\n\nexport type Scenario = 'normal' | 'flaky' | 'busy';\n\nexport const QUESTION = 'Which framework do you reach for first?';\n\n/** The poll before your vote, in the order to show it. */\nexport const OPTIONS: PollOption[] = [\n  { id: 'react', label: 'React', votes: 5 },\n  { id: 'vue', label: 'Vue', votes: 5 },\n  { id: 'angular', label: 'Angular', votes: 2 },\n  { id: 'svelte', label: 'Svelte', votes: 0 },\n];\n\n/**\n * Given: a fake poll server. In the First vote fails scenario, the first vote is rejected. In the Others voting\n * scenario, someone else votes for Angular while your first vote is on its way.\n */\nexport function createPollApi(scenario: Scenario): PollApi {\n  let options = OPTIONS.map((option) => ({ ...option }));\n  let mine: string | null = null;\n  let attempts = 0;\n  return {\n    vote(optionId) {\n      attempts += 1;\n      const fails = scenario === 'flaky' && attempts === 1;\n      const someoneElse = scenario === 'busy' && attempts === 1;\n      return new Promise((resolve, reject) => {\n        window.setTimeout(() => {\n          if (fails) {\n            reject(new Error('Vote failed'));\n            return;\n          }\n          options = options.map((option) => ({\n            ...option,\n            votes:\n              option.votes +\n              (option.id === optionId ? 1 : 0) -\n              (option.id === mine ? 1 : 0) +\n              (someoneElse && option.id === 'angular' ? 1 : 0),\n          }));\n          mine = optionId;\n          resolve({ options: options.map((option) => ({ ...option })), mine: optionId });\n        }, 300);\n      });\n    },\n  };\n}\n\n/** Whole percentages that add up to 100: floor every share, then hand the missing points to the largest remainders. */\nexport function percentages(options: PollOption[]): number[] {\n  const total = options.reduce((sum, option) => sum + option.votes, 0);\n  if (total === 0) return options.map(() => 0);\n  const shares = options.map((option) => (option.votes * 100) / total);\n  const result = shares.map((share) => Math.floor(share));\n  let missing = 100 - result.reduce((sum, value) => sum + value, 0);\n  const byRemainder = shares\n    .map((share, index) => ({ index, remainder: share - Math.floor(share) }))\n    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);\n  for (const { index } of byRemainder) {\n    if (missing === 0) break;\n    result[index] += 1;\n    missing -= 1;\n  }\n  return result;\n}\n\nfunction Poll({ api }: { api: PollApi }) {\n  const [choice, setChoice] = useState<string | null>(null);\n  const [voting, setVoting] = useState(false);\n  const [results, setResults] = useState<PollResults | null>(null);\n  const [showForm, setShowForm] = useState(true);\n  const [failed, setFailed] = useState(false);\n\n  const submit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    if (choice === null || voting) return;\n    setVoting(true);\n    setFailed(false);\n    api.vote(choice).then(\n      (next) => {\n        setVoting(false);\n        setResults(next);\n        setShowForm(false);\n      },\n      () => {\n        setVoting(false);\n        setFailed(true);\n      },\n    );\n  };\n\n  if (!showForm && results) {\n    const percents = percentages(results.options);\n    const total = results.options.reduce((sum, option) => sum + option.votes, 0);\n    return (\n      <section className=\"results\" aria-label=\"Results\">\n        <h2 className=\"poll-question\">{QUESTION}</h2>\n        {results.options.map((option, index) => (\n          <div key={option.id} className=\"result\" data-mine={option.id === results.mine ? 'true' : undefined}>\n            <span className=\"result-label\">{option.label}</span>\n            <span className=\"result-percent\">{percents[index]}%</span>\n            <span className=\"result-bar\" style={{ width: `${percents[index]}%` }} aria-hidden=\"true\" />\n          </div>\n        ))}\n        <p className=\"result-total\">{total} votes</p>\n        <button type=\"button\" className=\"change-vote\" onClick={() => setShowForm(true)}>\n          Change vote\n        </button>\n      </section>\n    );\n  }\n\n  return (\n    <form className=\"poll\" onSubmit={submit}>\n      <fieldset className=\"poll-fieldset\">\n        <legend className=\"poll-question\">{QUESTION}</legend>\n        {OPTIONS.map((option) => (\n          <label key={option.id} className=\"option\">\n            <input\n              type=\"radio\"\n              name=\"poll\"\n              value={option.id}\n              checked={choice === option.id}\n              onChange={() => setChoice(option.id)}\n            />\n            {option.label}\n          </label>\n        ))}\n      </fieldset>\n      {failed && (\n        <p className=\"error\" role=\"alert\">\n          Could not record your vote. Try again.\n        </p>\n      )}\n      <button type=\"submit\" className=\"vote\" disabled={choice === null || voting}>\n        {voting ? 'Voting…' : 'Vote'}\n      </button>\n    </form>\n  );\n}\n\n/** Given: the scenario switch. Each scenario gets a new server and a new poll. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  const api = useMemo(() => createPollApi(scenario), [scenario]);\n  return (\n    <main className=\"app\">\n      <label className=\"scenario-label\">\n        Server\n        <select className=\"scenario\" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>\n          <option value=\"normal\">Normal</option>\n          <option value=\"flaky\">First vote fails</option>\n          <option value=\"busy\">Others voting</option>\n        </select>\n      </label>\n      <Poll key={scenario} api={api} />\n    </main>\n  );\n}\n"
         }
       ]
     },
@@ -34562,9 +34694,9 @@
       "specs": {
         "requirements": [
           "Work in `CodeEntry` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `CODE_LENGTH` (4), `RIGHT_CODE` (2468), `verifyCode` and `App` are given; `App` passes `verify`, which sends a code to the server and counts the checks under the form.",
-          "Task 1: render `CODE_LENGTH` `input.digit` boxes, each with `inputMode=\"numeric\"` and the label `Digit N of 4`, the first with `autoComplete=\"one-time-code\"`. A digit typed in a box fills it and moves focus to the next box; anything else leaves the box as it was.",
-          "Task 2: Backspace in an empty box clears the box before it and moves focus there. ArrowLeft and ArrowRight move focus to the box before and after.",
-          "Task 3: when a box receives several characters at once, as from a paste or the browser filling in a one-time code, its digits spread across the boxes from that box on, anything else is skipped, and focus moves to the box after the last one filled.",
+          "Task 1: render `CODE_LENGTH` `input.digit` boxes, each with `inputMode=\"numeric\"` and the accessible name `Digit N of 4` (from an `aria-label` or a `<label>`), the first with `autoComplete=\"one-time-code\"`. A digit typed in a box fills it and moves focus to the next box; anything else leaves the box as it was.",
+          "Task 2: Backspace in an empty box clears the box before it and moves focus there. Backspace in a box that holds a digit clears just that digit. ArrowLeft and ArrowRight move focus to the box before and after, and stop at the first and the last box.",
+          "Task 3: when a box receives several characters at once, as from a paste or the browser filling in a one-time code, its digits spread across the boxes from that box on, anything else is skipped, digits beyond the last box are dropped, and focus moves to the box after the last one filled, or stays on the last box.",
           "Task 4: as soon as every box holds a digit, call `verify` once with the code. While it runs, the boxes are disabled and `.status`, a `role=\"status\"` region, reads `Checking…`. A right code reads `Code accepted.`; a wrong one clears the boxes, enables them, moves focus to the first box and reads `That code is not right. Try again.`"
         ],
         "expectedBehavior": [
@@ -34596,32 +34728,32 @@
             "count": 4
           },
           {
-            "type": "expectAttribute",
+            "type": "expectName",
             "selector": ".digit",
             "index": 0,
-            "attribute": "aria-label",
-            "expected": "Digit 1 of 4"
+            "text": "Digit 1 of 4",
+            "match": "equals"
           },
           {
-            "type": "expectAttribute",
+            "type": "expectName",
             "selector": ".digit",
             "index": 1,
-            "attribute": "aria-label",
-            "expected": "Digit 2 of 4"
+            "text": "Digit 2 of 4",
+            "match": "equals"
           },
           {
-            "type": "expectAttribute",
+            "type": "expectName",
             "selector": ".digit",
             "index": 2,
-            "attribute": "aria-label",
-            "expected": "Digit 3 of 4"
+            "text": "Digit 3 of 4",
+            "match": "equals"
           },
           {
-            "type": "expectAttribute",
+            "type": "expectName",
             "selector": ".digit",
             "index": 3,
-            "attribute": "aria-label",
-            "expected": "Digit 4 of 4"
+            "text": "Digit 4 of 4",
+            "match": "equals"
           },
           {
             "type": "expectAttribute",
@@ -34643,12 +34775,6 @@
             "index": 0,
             "attribute": "autocomplete",
             "expected": "one-time-code"
-          },
-          {
-            "type": "expectAttribute",
-            "selector": ".status",
-            "attribute": "role",
-            "expected": "status"
           }
         ]
       },
@@ -34710,7 +34836,7 @@
       },
       {
         "id": "code-backspace-and-arrows",
-        "name": "Backspace in an empty box clears the digit before it and moves there, and the arrow keys move between boxes",
+        "name": "Backspace in an empty box clears the digit before it and moves there, Backspace on a digit stays in its box, and the arrows stop at the ends",
         "steps": [
           {
             "type": "focus",
@@ -34726,9 +34852,43 @@
             "key": "4"
           },
           {
+            "type": "key",
+            "key": "6"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 3
+          },
+          {
+            "type": "key",
+            "key": "Backspace"
+          },
+          {
             "type": "expectFocused",
             "selector": ".digit",
             "index": 2
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 2,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": "4"
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 1
           },
           {
             "type": "key",
@@ -34738,12 +34898,6 @@
             "type": "expectFocused",
             "selector": ".digit",
             "index": 1
-          },
-          {
-            "type": "expectValue",
-            "selector": ".digit",
-            "index": 1,
-            "value": ""
           },
           {
             "type": "expectValue",
@@ -34762,12 +34916,20 @@
           },
           {
             "type": "key",
-            "key": "ArrowRight"
+            "key": "ArrowLeft"
           },
           {
             "type": "expectFocused",
             "selector": ".digit",
-            "index": 1
+            "index": 0
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
           },
           {
             "type": "key",
@@ -34776,13 +34938,22 @@
           {
             "type": "expectFocused",
             "selector": ".digit",
-            "index": 2
+            "index": 3
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 3
           }
         ]
       },
       {
         "id": "code-paste-spreads",
-        "name": "Several characters in one box spread their digits from that box on, skipping anything else",
+        "name": "Several characters in one box spread their digits from that box on, skipping anything else and dropping what does not fit",
         "steps": [
           {
             "type": "setValue",
@@ -34813,6 +34984,35 @@
             "selector": ".digit",
             "index": 3,
             "value": ""
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".digit",
+            "index": 3
+          },
+          {
+            "type": "setValue",
+            "selector": ".digit",
+            "index": 2,
+            "value": "531"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": "9"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 2,
+            "value": "5"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 3,
+            "value": "3"
           },
           {
             "type": "expectFocused",
@@ -34859,10 +35059,9 @@
             "match": "equals"
           },
           {
-            "type": "expectDisabled",
-            "selector": ".digit",
-            "index": 0,
-            "disabled": true
+            "type": "expectCount",
+            "selector": ".digit:disabled",
+            "count": 4
           },
           {
             "type": "expectText",
@@ -34874,7 +35073,7 @@
             "type": "waitForText",
             "selector": ".status",
             "text": "Code accepted.",
-            "timeoutMs": 800
+            "timeoutMs": 2000
           },
           {
             "type": "expectText",
@@ -34886,7 +35085,7 @@
       },
       {
         "id": "code-wrong-code-starts-over",
-        "name": "A wrong code clears the boxes, puts focus back on the first and says That code is not right. Try again.",
+        "name": "A wrong code, pasted or typed, clears the boxes, puts focus back on the first and says That code is not right. Try again.",
         "steps": [
           {
             "type": "setValue",
@@ -34904,12 +35103,24 @@
             "type": "waitForText",
             "selector": ".status",
             "text": "That code is not right. Try again.",
-            "timeoutMs": 800
+            "timeoutMs": 2000
           },
           {
             "type": "expectValue",
             "selector": ".digit",
             "index": 0,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 1,
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".digit",
+            "index": 2,
             "value": ""
           },
           {
@@ -34919,10 +35130,9 @@
             "value": ""
           },
           {
-            "type": "expectDisabled",
-            "selector": ".digit",
-            "index": 0,
-            "disabled": false
+            "type": "expectCount",
+            "selector": ".digit:disabled",
+            "count": 0
           },
           {
             "type": "expectFocused",
@@ -34931,23 +35141,59 @@
           },
           {
             "type": "key",
-            "key": "2"
+            "key": "1"
+          },
+          {
+            "type": "key",
+            "key": "3"
+          },
+          {
+            "type": "key",
+            "key": "5"
+          },
+          {
+            "type": "key",
+            "key": "7"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Checking…",
+            "match": "equals"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "That code is not right. Try again.",
+            "timeoutMs": 2000
           },
           {
             "type": "expectValue",
             "selector": ".digit",
             "index": 0,
-            "value": "2"
+            "value": ""
           },
           {
             "type": "expectFocused",
             "selector": ".digit",
-            "index": 1
+            "index": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".digit",
+            "index": 0,
+            "value": "2468"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "Code accepted.",
+            "timeoutMs": 2000
           },
           {
             "type": "expectText",
             "selector": ".server-checks",
-            "text": "Server checks: 1",
+            "text": "Server checks: 3",
             "match": "equals"
           }
         ]
@@ -34985,6 +35231,2650 @@
     "seo": {
       "title": "React Code Entry: Four Digit Boxes, Paste and Focus",
       "description": "Practise a React four-digit code entry: focus that follows typing and Backspace, a paste that spreads across the boxes, and one server check with a status."
+    }
+  },
+  {
+    "id": "react-connect-four",
+    "title": "Connect Four With Wins in Every Direction",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "grid",
+      "arrays",
+      "conditional-rendering",
+      "typescript"
+    ],
+    "companies": [
+      "uber"
+    ],
+    "sources": [
+      {
+        "label": "LeetCode: Uber SDE 2 (full-stack) interview experience, January 2026",
+        "url": "https://leetcode.com/discuss/post/7506720/",
+        "publisher": "LeetCode",
+        "date": "2026-01",
+        "note": "An SDE 2 full-stack candidate wrote that a low-level design round of their Uber loop asked them to build Connect Four. This item practises the game in React; it is not the reported task.",
+        "company": "uber"
+      }
+    ],
+    "description": {
+      "summary": "Build Connect Four in React: discs fall to the lowest empty cell, Red and Yellow take turns, four in a row across, down or on either diagonal wins, and a full board is a draw. The checks play whole games, including one that ends in a draw. A 2026 Uber full-stack loop asked for the game in a low-level design round. Concepts: react, state, grids, game logic, disabled controls.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `ROWS` (6), `COLS` (7), `NAMES`, `emptyBoard` and the markup are given: a `.status` region, a `.drop` button per column labelled `Drop in column N`, and the 42 `.cell`s row by row from the top, each with what it holds (`empty`, `red` or `yellow`) in `data-disc` and in its label.",
+          "Task 1: clicking a column's `.drop` puts the disc of the player to move in the lowest empty cell of that column. Red moves first and the players take turns, and `.status` reads `Red to move` or `Yellow to move`. Once a column is full, its `.drop` is disabled.",
+          "Task 2: four or more discs of one colour in a line across, down or on either diagonal win. `.status` reads `Red wins` or `Yellow wins`, the cells of that line carry `data-win=\"true\"`, and every `.drop` is disabled. A line never runs on from the last cell of one row to the first cell of the next.",
+          "Task 3: when the board is full and nobody has won, `.status` reads `It is a draw` and every `.drop` is disabled.",
+          "Task 4: `.restart` empties the board, removes every `data-win` and gives Red the move, after a win or in the middle of a game."
+        ],
+        "expectedBehavior": [
+          "Red drops in column 4 and the disc lands in the bottom row; Yellow drops in column 4 and the disc lands on top of it.",
+          "Red, holding columns 1, 2 and 4 of the bottom row, wins by dropping in column 3, and those four cells are marked.",
+          "The 42nd disc of a game with no four in a row reads It is a draw."
+        ],
+        "implementationNotes": [
+          "The checks click the `.drop` buttons by position, read `data-disc`, `data-win` and the labels of the `.cell`s in order, and read `.status`. They play whole games, one of them to a draw.",
+          "Give `data-win=\"true\"` only to the cells of the winning line."
+        ],
+        "techFocus": [
+          "Game state in React",
+          "Scanning a grid for lines",
+          "Status derived from state",
+          "Disabled controls"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "connect-four-drops-stack",
+        "name": "A disc falls to the lowest empty cell of its column, Red moves first and the players take turns",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red to move",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell",
+            "count": 42
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-disc=\"empty\"]",
+            "count": 42
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-disc",
+            "expected": "red"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "aria-label",
+            "expected": "Row 6, column 4: red"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow to move",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 31,
+            "attribute": "data-disc",
+            "expected": "yellow"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red to move",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 35,
+            "attribute": "data-disc",
+            "expected": "red"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-disc=\"empty\"]",
+            "count": 39
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow to move",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "connect-four-full-column",
+        "name": "A full column disables its drop button, and the other columns still take discs",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 6,
+            "attribute": "data-disc",
+            "expected": "yellow"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".drop",
+            "index": 6,
+            "disabled": true
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red to move",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 40,
+            "attribute": "data-disc",
+            "expected": "red"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow to move",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "connect-four-wins-across",
+        "name": "Four across wins, also when the last disc lands inside the line, and every drop button is then disabled",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 35,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 36,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 37,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-wins-down",
+        "name": "Four down wins",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 15,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 22,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 29,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 36,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-wins-rising-diagonal",
+        "name": "Four on a diagonal that rises to the right wins",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 17,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 23,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 29,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 35,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-wins-falling-diagonal",
+        "name": "Four on a diagonal that falls to the right wins",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 14,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 22,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 30,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-no-wrap",
+        "name": "Discs at the end of one row and the start of the next are not four in a row, and the game goes on",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow to move",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow wins",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 39,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 40,
+            "attribute": "data-win",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 41,
+            "attribute": "data-win",
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "connect-four-draw",
+        "name": "A full board with no four in a row is a draw, and every drop button is then disabled",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 4
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-disc=\"empty\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "It is a draw",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "connect-four-restart",
+        "name": "Restart empties the board, clears the win and gives Red the move, also in the middle of a game",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red wins",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red to move",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-disc=\"empty\"]",
+            "count": 42
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-win=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".drop:disabled",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 3
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-disc",
+            "expected": "red"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Yellow to move",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Red to move",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 38,
+            "attribute": "data-disc",
+            "expected": "empty"
+          },
+          {
+            "type": "click",
+            "selector": ".drop",
+            "index": 2
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 37,
+            "attribute": "data-disc",
+            "expected": "red"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-connect-four.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-connect-four"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-connect-four-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-connect-four.v1.json",
+    "premiumPreview": {
+      "summary": "Build Connect Four in React: discs that fall to the lowest empty cell, turns, wins across, down and on both diagonals, a draw on a full board, and a restart.",
+      "learningOutcomes": [
+        "Keep a grid in state and place each move on a fresh copy of it.",
+        "Find a win by counting matching discs both ways from the last move, without running off the board.",
+        "Derive the status, the marked line and the disabled buttons from state.",
+        "Reset every piece of game state on restart, in the middle of a game as well as after a win."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The board is an array of rows in state, next to the player to move and the win. A move copies the rows, places the disc in the last empty cell of its column and looks for a line only through that disc, counting both ways in each of four directions and stopping at the edges. The status, the marks and the disabled buttons are read from that state in render.",
+      "approaches": [
+        {
+          "title": "Look for a line only through the new disc",
+          "prose": "1. `drop` returns at once when the game is over or the column is full. The buttons are disabled in the same cases, so this only guards other callers.\n2. The disc lands in the last empty cell of its column, found with `lastIndexOf` on the column read from the top.\n3. The move copies the rows, places the disc and stores the new board, so React sees a new array.\n4. Any new line has to contain the new disc, so `lineThrough` starts there. For each of the four directions it counts the discs of the same colour both ways and stops at the edge of the board, so a line never runs from one row into the next.\n5. A line of four or more stores the win with its cells and leaves the turn alone; otherwise the turn passes to the other player.\n6. Render derives the rest: the game is over after a win or on a full board, a full board with no win is a draw, a button is disabled when the game is over or its column is full, and a cell is marked when it belongs to the winning line.\n7. Restart sets the board, the turn and the win back, so it works after a win and in the middle of a game.\n\n**Follow-ups an interviewer asks**\n- Keyboard play: arrow keys choose a column and Enter drops, with the chosen column announced.\n- A computer player: take a winning column if there is one, otherwise block the other player's, otherwise play near the centre.\n- Undo: keep the moves as a list and derive the board from it, so undo drops the last move.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\n/** The board: 6 rows, numbered 0 at the top, and 7 columns, numbered 0 at the left. */\nexport const ROWS = 6;\nexport const COLS = 7;\n\nexport type Disc = 'red' | 'yellow';\n\n/** What a cell holds, as its data-disc attribute reads. */\nexport type Cell = Disc | 'empty';\n\nexport const NAMES: Record<Disc, string> = { red: 'Red', yellow: 'Yellow' };\n\n/** Given: a board with every cell empty, read as board[row][col]. */\nexport const emptyBoard = (): Cell[][] => Array.from({ length: ROWS }, () => Array<Cell>(COLS).fill('empty'));\n\ntype Line = Array<[number, number]>;\n\n/** Across, down and the two diagonals, as a step in rows and columns. */\nconst DIRECTIONS: Array<[number, number]> = [\n  [0, 1],\n  [1, 0],\n  [1, 1],\n  [1, -1],\n];\n\n/** The cells of a line of four or more through the given cell, all of its colour, or null. */\nfunction lineThrough(board: Cell[][], row: number, col: number): Line | null {\n  const disc = board[row][col];\n  for (const [dr, dc] of DIRECTIONS) {\n    const line: Line = [[row, col]];\n    for (const sign of [1, -1]) {\n      let r = row + dr * sign;\n      let c = col + dc * sign;\n      while (r >= 0 && r < ROWS && c >= 0 && c < COLS && board[r][c] === disc) {\n        line.push([r, c]);\n        r += dr * sign;\n        c += dc * sign;\n      }\n    }\n    if (line.length >= 4) return line;\n  }\n  return null;\n}\n\nexport default function App() {\n  const [board, setBoard] = useState<Cell[][]>(emptyBoard);\n  const [turn, setTurn] = useState<Disc>('red');\n  const [win, setWin] = useState<{ disc: Disc; line: Line } | null>(null);\n\n  const full = board[0].every((cell) => cell !== 'empty');\n  const over = win !== null || full;\n\n  const drop = (col: number) => {\n    if (over) return;\n    const row = board.map((cells) => cells[col]).lastIndexOf('empty');\n    if (row < 0) return;\n    const next = board.map((cells) => [...cells]);\n    next[row][col] = turn;\n    setBoard(next);\n    const line = lineThrough(next, row, col);\n    if (line) {\n      setWin({ disc: turn, line });\n      return;\n    }\n    setTurn(turn === 'red' ? 'yellow' : 'red');\n  };\n\n  const restart = () => {\n    setBoard(emptyBoard());\n    setTurn('red');\n    setWin(null);\n  };\n\n  const inLine = (row: number, col: number) => win?.line.some(([r, c]) => r === row && c === col) ?? false;\n  const status = win ? `${NAMES[win.disc]} wins` : full ? 'It is a draw' : `${NAMES[turn]} to move`;\n\n  return (\n    <main className=\"game\">\n      <h1 className=\"game-title\">Connect Four</h1>\n      <p className=\"status\" role=\"status\">\n        {status}\n      </p>\n      <div className=\"drops\">\n        {Array.from({ length: COLS }, (_, col) => (\n          <button\n            key={col}\n            type=\"button\"\n            className=\"drop\"\n            aria-label={`Drop in column ${col + 1}`}\n            disabled={over || board[0][col] !== 'empty'}\n            onClick={() => drop(col)}\n          >\n            ↓\n          </button>\n        ))}\n      </div>\n      <div className=\"board\" role=\"group\" aria-label=\"Board\">\n        {board.map((cells, row) =>\n          cells.map((cell, col) => (\n            <div\n              key={`${row}-${col}`}\n              className=\"cell\"\n              role=\"img\"\n              aria-label={`Row ${row + 1}, column ${col + 1}: ${cell}`}\n              data-disc={cell}\n              data-win={inLine(row, col) ? 'true' : undefined}\n            />\n          )),\n        )}\n      </div>\n      <button type=\"button\" className=\"restart\" onClick={restart}>\n        Restart\n      </button>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Connect Four: Turns, Wins in Four Directions, Draws",
+      "description": "Practise Connect Four in React: discs fall to the lowest empty cell, four in a row wins across, down or diagonally, and a full board is a draw."
+    }
+  },
+  {
+    "id": "react-minesweeper",
+    "title": "Minesweeper With Flood Opening and Flags",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "grid",
+      "algorithms",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "capital-one"
+    ],
+    "sources": [
+      {
+        "label": "Taro: Capital One front end developer interview, San Francisco, March 2020",
+        "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/front-end-developer-san-francisco-ca-march-11-2020-no-offer-positive-918799ef/",
+        "publisher": "Taro",
+        "date": "2020-03",
+        "note": "A front end developer candidate wrote that Capital One asked them to build the game Minesweeper. This item practises the game in React on a fixed board; it is not the reported task.",
+        "company": "capital-one"
+      }
+    ],
+    "description": {
+      "summary": "Build Minesweeper in React on a fixed 6 by 6 board: a click opens a cell and shows the mines around it, an empty area opens up to its numbered edge, flag mode marks cells, and opening a mine loses. The checks play the board to a win and to a loss. Capital One asked a front end developer candidate to build the game. Concepts: react, state, grids, flood fill, toggle buttons.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `ROWS` and `COLS` (6), `MINES`, `isMine`, `cellLabel` and the markup are given: `.mines-left`, a `.flag-mode` toggle, a `.restart` button, a `.status` region and the 36 `.cell` buttons row by row from the top, each with its state (`hidden`, `flagged`, `open` or `mine`) in `data-state` and a label from `cellLabel`.",
+          "Task 1: clicking a hidden cell opens it. An open cell shows how many of its eight neighbours hold a mine, and nothing when none does. A cell with none opens its hidden neighbours as well, and so on outward, so one click opens a whole empty area up to the numbered cells around it. Flagged cells stay as they are.",
+          "Task 2: `.flag-mode` turns flag mode on and off and shows it in `aria-pressed`. In flag mode a click flags a hidden cell, unflags a flagged one and leaves an open one alone; outside flag mode a click on a flagged cell does nothing. `.mines-left` reads `Mines left: N`, the number of mines minus the number of flags.",
+          "Task 3: opening a mine loses: `.status` reads `You lose` and every mine that is not flagged shows as `mine`. Opening every cell without a mine wins: `.status` reads `You win`; flags alone never win. Either way every `.cell` is disabled.",
+          "Task 4: `.restart` starts a new game: every cell hidden and enabled, flag mode off and `.status` reading `Playing`."
+        ],
+        "expectedBehavior": [
+          "A click on the top left cell opens 19 cells: the empty rows along the top and the numbered cells around them.",
+          "The cell in row 5, column 2 shows 3: two of its mines touch it on a side and one on a corner.",
+          "Flagging all five mines leaves the game going; opening the last cell without a mine wins it."
+        ],
+        "implementationNotes": [
+          "The checks click the `.cell`s by position, row by row from the top left, and read their `data-state`, text and labels, `.mines-left`, `.status` and `aria-pressed` on `.flag-mode`.",
+          "An open cell's text is its number, or empty when no mine touches it."
+        ],
+        "techFocus": [
+          "Grid state in React",
+          "Flood fill",
+          "Toggle buttons",
+          "Win and loss states"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "minesweeper-opens-number",
+        "name": "A cell next to mines opens alone and shows how many of its eight neighbours hold one",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Playing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 5",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell",
+            "count": 36
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"hidden\"]",
+            "count": 36
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 21
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 21,
+            "attribute": "data-state",
+            "expected": "open"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 21,
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 21,
+            "attribute": "aria-label",
+            "expected": "Row 4, column 4: 2 mines around"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 25
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 25,
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 35
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 35,
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "minesweeper-opens-region",
+        "name": "A cell with no mine around it opens the empty area and the numbered cells at its edge, and stops there",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 19
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 14,
+            "attribute": "data-state",
+            "expected": "open"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 14,
+            "text": "",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 14,
+            "attribute": "aria-label",
+            "expected": "Row 3, column 3: no mines around"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 9,
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 19,
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 17,
+            "attribute": "data-state",
+            "expected": "hidden"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 22,
+            "attribute": "data-state",
+            "expected": "hidden"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 16,
+            "attribute": "data-state",
+            "expected": "hidden"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Playing",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "minesweeper-flag-mode",
+        "name": "Flag mode flags and unflags hidden cells, a flagged cell does not open, and Mines left counts the flags",
+        "steps": [
+          {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 16
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 16,
+            "attribute": "data-state",
+            "expected": "flagged"
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 17
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 17
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 17,
+            "attribute": "data-state",
+            "expected": "hidden"
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 16
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 16,
+            "attribute": "data-state",
+            "expected": "flagged"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Playing",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "minesweeper-region-keeps-flags",
+        "name": "Opening an empty area leaves flagged cells alone, and flag mode leaves open cells alone",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 7
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 18
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 7,
+            "attribute": "data-state",
+            "expected": "flagged"
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 0,
+            "attribute": "data-state",
+            "expected": "open"
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 4",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "minesweeper-loss",
+        "name": "Opening a mine loses, shows every mine that is not flagged and disables every cell",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 18
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 21
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 16
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "You lose",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"mine\"]",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 16,
+            "attribute": "data-state",
+            "expected": "mine"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 18,
+            "attribute": "data-state",
+            "expected": "flagged"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".cell",
+            "index": 21,
+            "attribute": "data-state",
+            "expected": "open"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell:disabled",
+            "count": 36
+          }
+        ]
+      },
+      {
+        "id": "minesweeper-win",
+        "name": "Opening every cell without a mine wins and disables every cell; flagging every mine does not win",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 16
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 18
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 26
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 29
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 31
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Playing",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 17
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 22
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 23
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 24
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 25
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 27
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 28
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 30
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 32
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 33
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 34
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 30
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Playing",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 35
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "You win",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"open\"]",
+            "count": 31
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell:disabled",
+            "count": 36
+          }
+        ]
+      },
+      {
+        "id": "minesweeper-new-game",
+        "name": "New game hides every cell, turns flag mode off and lets the board be played again",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 17
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 16
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "You lose",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".flag-mode"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "click",
+            "selector": ".restart"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Playing",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell[data-state=\"hidden\"]",
+            "count": 36
+          },
+          {
+            "type": "expectText",
+            "selector": ".mines-left",
+            "text": "Mines left: 5",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".flag-mode",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cell:disabled",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".cell",
+            "index": 21
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell",
+            "index": 21,
+            "text": "2",
+            "match": "equals"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-minesweeper.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-minesweeper"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-minesweeper-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-minesweeper.v1.json",
+    "solutionBlock": {
+      "overview": "The mines never move, so the neighbour counts are worked out once next to the given layout. State holds what each cell shows, whether flag mode is on and how the game stands. Opening a cell copies the board and either reveals the mines and loses, or opens the cell and walks outward through cells with no mines around them, a queue at a time.",
+      "approaches": [
+        {
+          "title": "Count once, open with a queue",
+          "prose": "1. `COUNTS` holds the number of mines around every cell. It is built once, outside the component, from `neighbours`, which keeps only the cells that are on the board.\n2. `press` does nothing once the game is over. In flag mode it toggles a flag on a hidden or flagged cell; otherwise it opens a hidden cell and ignores the rest, so a flagged cell never opens.\n3. Opening a mine marks every mine that is still hidden as `mine`, leaves flags in place and sets the game to lost.\n4. Opening a safe cell puts it in a queue. Each cell taken from the queue opens its hidden neighbours when it has no mines around it, and those join the queue; a numbered cell opens but goes no further. Flagged and open cells are skipped, so nothing is visited twice.\n5. The game is won when the open cells number all the cells without a mine, counted on the new board right after the move.\n6. Mines left, the text of each cell, its label and the disabled state are all read from that state in render. New game puts the board, flag mode and the status back.\n\n**Follow-ups an interviewer asks**\n- A random board: place the mines after the first click so that it never hits one.\n- A right-click and the F key to flag, as desktop players expect.\n- Chording: a click on a number whose flags match it opens the rest of its neighbours.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\n/** The board: 6 rows and 6 columns, numbered from 0 at the top left. */\nexport const ROWS = 6;\nexport const COLS = 6;\n\n/** Given: where the mines are, as [row, column], so every run and every check sees the same board. */\nexport const MINES: Array<[number, number]> = [\n  [2, 4],\n  [3, 0],\n  [4, 2],\n  [4, 5],\n  [5, 1],\n];\n\nexport const isMine = (row: number, col: number) => MINES.some(([r, c]) => r === row && c === col);\n\n/** What a cell shows, as its data-state attribute reads. */\nexport type CellState = 'hidden' | 'flagged' | 'open' | 'mine';\n\n/** Given: what a cell announces; count is the number of mines among its neighbours. */\nexport function cellLabel(row: number, col: number, state: CellState, count: number): string {\n  const shows = state !== 'open' ? state : count === 0 ? 'no mines around' : `${count} ${count === 1 ? 'mine' : 'mines'} around`;\n  return `Row ${row + 1}, column ${col + 1}: ${shows}`;\n}\n\ntype Status = 'playing' | 'won' | 'lost';\n\nconst STATUS_TEXT: Record<Status, string> = { playing: 'Playing', won: 'You win', lost: 'You lose' };\n\n/** The up to eight cells around a cell that are on the board. */\nfunction neighbours(row: number, col: number): Array<[number, number]> {\n  const around: Array<[number, number]> = [];\n  for (let dr = -1; dr <= 1; dr += 1) {\n    for (let dc = -1; dc <= 1; dc += 1) {\n      const r = row + dr;\n      const c = col + dc;\n      if ((dr !== 0 || dc !== 0) && r >= 0 && r < ROWS && c >= 0 && c < COLS) around.push([r, c]);\n    }\n  }\n  return around;\n}\n\n/** How many mines touch each cell, worked out once because the mines never move. */\nconst COUNTS = Array.from({ length: ROWS }, (_, row) =>\n  Array.from({ length: COLS }, (_, col) => neighbours(row, col).filter(([r, c]) => isMine(r, c)).length),\n);\n\nconst SAFE_CELLS = ROWS * COLS - MINES.length;\n\nconst hiddenBoard = (): CellState[][] => Array.from({ length: ROWS }, () => Array<CellState>(COLS).fill('hidden'));\n\nexport default function App() {\n  const [cells, setCells] = useState<CellState[][]>(hiddenBoard);\n  const [flagMode, setFlagMode] = useState(false);\n  const [status, setStatus] = useState<Status>('playing');\n\n  const over = status !== 'playing';\n  const flags = cells.flat().filter((state) => state === 'flagged').length;\n\n  const open = (row: number, col: number) => {\n    const next = cells.map((states) => [...states]);\n    if (isMine(row, col)) {\n      for (const [r, c] of MINES) if (next[r][c] === 'hidden') next[r][c] = 'mine';\n      setCells(next);\n      setStatus('lost');\n      return;\n    }\n    next[row][col] = 'open';\n    const queue: Array<[number, number]> = [[row, col]];\n    for (let i = 0; i < queue.length; i += 1) {\n      const [r, c] = queue[i];\n      if (COUNTS[r][c] > 0) continue;\n      for (const [nr, nc] of neighbours(r, c)) {\n        if (next[nr][nc] !== 'hidden') continue;\n        next[nr][nc] = 'open';\n        queue.push([nr, nc]);\n      }\n    }\n    setCells(next);\n    if (next.flat().filter((state) => state === 'open').length === SAFE_CELLS) setStatus('won');\n  };\n\n  const press = (row: number, col: number) => {\n    if (over) return;\n    const state = cells[row][col];\n    if (flagMode) {\n      if (state === 'open') return;\n      const next = cells.map((states) => [...states]);\n      next[row][col] = state === 'flagged' ? 'hidden' : 'flagged';\n      setCells(next);\n      return;\n    }\n    if (state === 'hidden') open(row, col);\n  };\n\n  const restart = () => {\n    setCells(hiddenBoard());\n    setFlagMode(false);\n    setStatus('playing');\n  };\n\n  return (\n    <main className=\"game\">\n      <h1 className=\"game-title\">Minesweeper</h1>\n      <div className=\"bar\">\n        <p className=\"mines-left\">Mines left: {MINES.length - flags}</p>\n        <button type=\"button\" className=\"flag-mode\" aria-pressed={flagMode} onClick={() => setFlagMode(!flagMode)}>\n          Flag mode\n        </button>\n        <button type=\"button\" className=\"restart\" onClick={restart}>\n          New game\n        </button>\n      </div>\n      <p className=\"status\" role=\"status\">\n        {STATUS_TEXT[status]}\n      </p>\n      <div className=\"board\" role=\"group\" aria-label=\"Minefield\">\n        {cells.flat().map((state, index) => {\n          const row = Math.floor(index / COLS);\n          const col = index % COLS;\n          const count = COUNTS[row][col];\n          return (\n            <button\n              key={index}\n              type=\"button\"\n              className=\"cell\"\n              data-state={state}\n              aria-label={cellLabel(row, col, state, count)}\n              disabled={over}\n              onClick={() => press(row, col)}\n            >\n              {state === 'open' && count > 0 ? count : state === 'flagged' ? '⚑' : state === 'mine' ? '✹' : ''}\n            </button>\n          );\n        })}\n      </div>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Minesweeper: Flood Fill, Flags, Win and Loss",
+      "description": "Practise Minesweeper in React: neighbour counts, an empty area that opens up to its numbered edge, a flag mode, and a board that ends in a win or a loss."
+    }
+  },
+  {
+    "id": "react-journey-date-calendar",
+    "title": "Journey Date Calendar With Month Navigation",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "date-time",
+      "state",
+      "grid",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "microsoft"
+    ],
+    "sources": [
+      {
+        "label": "Taro: Microsoft frontend developer interview, Bengaluru, April 2020",
+        "url": "https://www.jointaro.com/interviews/companies/microsoft/experiences/frontend-developer-bengaluru-april-1-2020-no-offer-negative-4d89aa0e/",
+        "publisher": "Taro",
+        "date": "2020-04",
+        "note": "A frontend developer candidate wrote that a Microsoft round asked them to rebuild the calendar of a bus-booking site, and that they asked whether leap years and month lengths counted. This item practises a journey-date calendar in React; it is not the reported task.",
+        "company": "microsoft"
+      }
+    ],
+    "description": {
+      "summary": "Build the journey-date calendar of a booking page in React: a month grid with each day under its weekday, Previous and Next month across the turn of the year, past days disabled, and a chosen date that stays chosen while you browse. The checks walk from February 2028 to February 2029. A Microsoft round asked a candidate to rebuild a bus-booking calendar. Concepts: react, dates, state, grids, accessibility.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `TODAY` (Thursday, 10 February 2028), `MONTHS`, `DAY_NAMES`, `WEEKDAYS`, `formatDate` and the markup are given: the `.prev` and `.next` buttons, the `.month-label` heading, the seven `.weekday` names from Monday, the `.days` grid and the `.selected-date` line.",
+          "Task 1: show the month of `TODAY`. `.month-label` reads the month and year, such as `February 2028`. `.days` holds one `.blank` for each weekday before the 1st, then a `button.day` for every day of the month with its number as text and `formatDate` of its date as its accessible name. Weeks start on Monday. Today's `.day` has `aria-current=\"date\"`.",
+          "Task 2: `.next` and `.prev` show the next and the previous month, across the turn of the year, and every month gets its own number of days and its own first weekday. Days before `TODAY` are disabled, and so is `.prev` while today's month shows.",
+          "Task 3: clicking a day chooses it: that `.day` gets `aria-pressed=\"true\"` and the others `false`, and `.selected-date` reads `Journey date: ` followed by `formatDate` of the date, or `No date chosen` before a choice. The choice stays when the month changes and is marked only in its own month."
+        ],
+        "expectedBehavior": [
+          "February 2028 starts on a Tuesday, so one .blank comes before the 1st, and it has 29 days.",
+          "October 2028 starts on a Sunday, so six blanks come before the 1st; January 2029 starts on a Monday, with none.",
+          "Choosing 17 February reads Journey date: Thursday, 17 February 2028."
+        ],
+        "implementationNotes": [
+          "The checks click the buttons and the `.day`s by position, count the `.blank`s and the `.day`s, and read `.month-label`, `disabled`, `aria-current`, `aria-pressed`, the accessible names and `.selected-date`.",
+          "`TODAY` stays fixed so that every run sees the same month. Build dates with the local `Date` constructor, as `formatDate` reads them."
+        ],
+        "techFocus": [
+          "Date arithmetic",
+          "Month grids",
+          "Derived state",
+          "Accessible date buttons"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "calendar-month-grid",
+        "name": "Shows the month of today with every day under its weekday, in weeks that start on Monday",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "February 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 29
+          },
+          {
+            "type": "expectText",
+            "selector": ".day",
+            "index": 0,
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day",
+            "index": 28,
+            "text": "29",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": ".day",
+            "index": 16,
+            "text": "Thursday, 17 February 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day",
+            "index": 9,
+            "attribute": "aria-current",
+            "expected": "date"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-current=\"date\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "calendar-past-days-disabled",
+        "name": "Disables the days before today, and Previous month while today's month shows",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".day:disabled",
+            "count": 9
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".day",
+            "index": 8,
+            "disabled": true
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".day",
+            "index": 9,
+            "disabled": false
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": true
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day:disabled",
+            "count": 0
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": "calendar-month-navigation",
+        "name": "Next and Previous month move one month at a time and lay each month out again",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "March 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "April 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 30
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "February 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 29
+          }
+        ]
+      },
+      {
+        "id": "calendar-months-and-years",
+        "name": "Gives every month its own length and first weekday, across the turn of the year and in a year that is not a leap year",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "October 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 6
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "December 2028",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 4
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "January 2029",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 31
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectText",
+            "selector": ".month-label",
+            "text": "February 2029",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".blank",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day",
+            "count": 28
+          }
+        ]
+      },
+      {
+        "id": "calendar-choose-day",
+        "name": "Choosing a day marks it and names it under the calendar; a day before today cannot be chosen",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".selected-date",
+            "text": "No date chosen",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".day",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".selected-date",
+            "text": "No date chosen",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".day",
+            "index": 16
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day",
+            "index": 16,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day",
+            "index": 17,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectText",
+            "selector": ".selected-date",
+            "text": "Journey date: Thursday, 17 February 2028",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".day",
+            "index": 19
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day",
+            "index": 19,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".selected-date",
+            "text": "Journey date: Sunday, 20 February 2028",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calendar-choice-across-months",
+        "name": "Keeps the chosen date when the month changes and marks it only in its own month",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".day",
+            "index": 16
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".selected-date",
+            "text": "Journey date: Thursday, 17 February 2028",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".day",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".selected-date",
+            "text": "Journey date: Friday, 3 March 2028",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day",
+            "index": 2,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day[aria-pressed=\"true\"]",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-journey-date-calendar.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-journey-date-calendar"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-journey-date-calendar-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-journey-date-calendar.v1.json",
+    "premiumPreview": {
+      "summary": "Build a journey-date calendar in React: a month grid that starts on Monday, month navigation across years and leap years, past days disabled, and a choice that survives browsing.",
+      "learningOutcomes": [
+        "Work out a month's length and first weekday from Date, with no table of month lengths.",
+        "Shift the first weekday from Sunday-first to a grid that starts on Monday.",
+        "Move between months across the turn of the year by letting Date roll the month over.",
+        "Keep a chosen date apart from the month on screen, so browsing never loses it."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "State holds the month on screen and the chosen date, apart from each other. Everything else comes from Date in render: the month's length from day 0 of the next month, the blanks from the weekday of the 1st shifted to start on Monday, and each day's disabled, current and pressed state from comparing dates.",
+      "approaches": [
+        {
+          "title": "Two pieces of state, everything else from Date",
+          "prose": "1. `shown` holds the year and month on screen and starts at `TODAY`; `chosen` holds the chosen date or null. Keeping them apart lets the reader browse without losing the choice.\n2. Day 0 of the next month is the last day of this one, so `new Date(year, month + 1, 0).getDate()` gives the month's length, leap years included.\n3. `getDay()` numbers Sunday 0; adding 6 and taking the rest after 7 turns it into the number of blanks in a grid that starts on Monday, 6 for a Sunday.\n4. `move` builds the 1st of the month `step` months away and reads its year and month back, so December rolls into January of the next year.\n5. Each day is a button named with `formatDate`. It is disabled before `TODAY`, carries `aria-current=\"date\"` on today and is pressed when it is the chosen date.\n6. Previous month is disabled while today's month shows, since every earlier day is in the past.\n\n**Follow-ups an interviewer asks**\n- Arrow keys: move focus by a day or a week, into the next month at the edges, as the date picker pattern does.\n- A booking window: disable days more than 90 days ahead and Next month after the last bookable one.\n- Locale: take month names, day names and the first day of the week from Intl.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\n/** Given: today, fixed so that every run and every check sees the same month. */\nexport const TODAY = new Date(2028, 1, 10);\n\nexport const MONTHS = [\n  'January',\n  'February',\n  'March',\n  'April',\n  'May',\n  'June',\n  'July',\n  'August',\n  'September',\n  'October',\n  'November',\n  'December',\n];\n\n/** Day names in the order Date.getDay() numbers them, from Sunday. */\nexport const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n\n/** The header of the grid: weeks start on Monday. */\nexport const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];\n\n/** Given: a date as the page writes it, such as Thursday, 17 February 2028. */\nexport function formatDate(date: Date): string {\n  return `${DAY_NAMES[date.getDay()]}, ${date.getDate()} ${MONTHS[date.getMonth()]} ${date.getFullYear()}`;\n}\n\nconst sameDay = (a: Date, b: Date) =>\n  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();\n\nexport default function App() {\n  const [shown, setShown] = useState({ year: TODAY.getFullYear(), month: TODAY.getMonth() });\n  const [chosen, setChosen] = useState<Date | null>(null);\n\n  const { year, month } = shown;\n  // Day 0 of the next month is the last day of this one.\n  const daysInMonth = new Date(year, month + 1, 0).getDate();\n  // getDay() counts from Sunday; the grid counts from Monday.\n  const blanks = (new Date(year, month, 1).getDay() + 6) % 7;\n  const todaysMonth = year === TODAY.getFullYear() && month === TODAY.getMonth();\n\n  const move = (step: number) => {\n    const first = new Date(year, month + step, 1);\n    setShown({ year: first.getFullYear(), month: first.getMonth() });\n  };\n\n  return (\n    <main className=\"booking\">\n      <h1 className=\"booking-title\">Choose your journey date</h1>\n      <section className=\"calendar\" aria-label=\"Journey date\">\n        <div className=\"calendar-head\">\n          <button type=\"button\" className=\"prev\" aria-label=\"Previous month\" disabled={todaysMonth} onClick={() => move(-1)}>\n            ‹\n          </button>\n          <h2 className=\"month-label\" aria-live=\"polite\">\n            {MONTHS[month]} {year}\n          </h2>\n          <button type=\"button\" className=\"next\" aria-label=\"Next month\" onClick={() => move(1)}>\n            ›\n          </button>\n        </div>\n        <div className=\"weekdays\" aria-hidden=\"true\">\n          {WEEKDAYS.map((name) => (\n            <span key={name} className=\"weekday\">\n              {name}\n            </span>\n          ))}\n        </div>\n        <div className=\"days\">\n          {Array.from({ length: blanks }, (_, index) => (\n            <span key={`blank-${index}`} className=\"blank\" />\n          ))}\n          {Array.from({ length: daysInMonth }, (_, index) => {\n            const date = new Date(year, month, index + 1);\n            return (\n              <button\n                key={index}\n                type=\"button\"\n                className=\"day\"\n                aria-label={formatDate(date)}\n                aria-current={sameDay(date, TODAY) ? 'date' : undefined}\n                aria-pressed={chosen !== null && sameDay(date, chosen)}\n                disabled={date < TODAY}\n                onClick={() => setChosen(date)}\n              >\n                {index + 1}\n              </button>\n            );\n          })}\n        </div>\n      </section>\n      <p className=\"selected-date\" aria-live=\"polite\">\n        {chosen ? `Journey date: ${formatDate(chosen)}` : 'No date chosen'}\n      </p>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Date Picker Calendar: Month Grid, Leap Years, Past Days",
+      "description": "Practise a React journey-date calendar: a Monday-first month grid, navigation across years and leap years, past days disabled, and a choice that stays."
+    }
+  },
+  {
+    "id": "react-doc-outline",
+    "title": "Document Outline Built From Its Headings",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "tree",
+      "state",
+      "dom",
+      "focus",
+      "accessibility",
+      "typescript"
+    ],
+    "companies": [
+      "google"
+    ],
+    "sources": [
+      {
+        "label": "Blind: Google frontend interview questions thread, November 2026",
+        "url": "https://www.teamblind.com/post/google-frontend-interview-questions-thread-yqyqmvon",
+        "publisher": "Blind",
+        "date": "2026-11",
+        "note": "A Google frontend interview question thread lists implementing the outline view of a Google Doc page. This item practises an outline built from a document's headings in React; it is not the reported task.",
+        "company": "google"
+      }
+    ],
+    "description": {
+      "summary": "Build the outline of a document in React: one entry per heading, nested by level even when a level is skipped, ids that tell repeated headings apart, entries that move focus to their heading, and sections that fold away. The checks read the tree, the ids, the focus and the folding. A Google frontend question thread lists a Google Doc outline view. Concepts: react, trees, state, focus management, accessibility.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `DOC`, `slugify` and the markup are given: `nav.outline` with an empty `ul`, and the `.doc` article that renders `DOC`, headings as `h1` to `h3`.",
+          "Task 1: every heading with text gets an `id` from `slugify` of its text; a repeat gets `-2`, the next one `-3`, and so on. List those headings in `.outline`, in document order, each as a `button.entry` with the heading's text. Headings with no text get neither.",
+          "Task 2: nest the entries the way the document does. Each entry goes under the nearest heading above it of a higher level, in a `ul` inside that entry's `li`; the top-level entries go in the `ul` directly inside `.outline`. An `h3` right after an `h1` nests under the `h1`.",
+          "Task 3: clicking an entry moves focus to its heading, which takes `tabIndex={-1}` so that it can hold focus, and marks the entry with `aria-current=\"location\"`. Only one entry is current.",
+          "Task 4: an entry with sub-entries gets a `button.toggle` before its `.entry`, with `aria-expanded`. Clicking it takes the sub-entries out of the outline and brings them back. Every entry keeps its own state, also while an entry above it is collapsed."
+        ],
+        "expectedBehavior": [
+          "The outline lists nine entries: Trip plan and Packing list at the top, with Documents under Packing list.",
+          "The second Overview, an h3 under Day two, gets the id overview-2, and its entry moves focus there.",
+          "Collapsing Day one and then Trip plan, and opening Trip plan again, shows Day one still collapsed."
+        ],
+        "implementationNotes": [
+          "The checks count the entries and the list items at each depth of `.outline`, read the headings' ids, click entries and toggles by position, and read focus, `aria-current` and `aria-expanded`.",
+          "A collapsed entry's sub-entries leave the outline, so the checks count only the entries that show."
+        ],
+        "techFocus": [
+          "Trees from flat lists",
+          "Unique ids",
+          "Moving focus",
+          "Disclosure buttons"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "outline-lists-headings",
+        "name": "Lists every heading that has text, in document order, and leaves empty headings out",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".outline button.entry",
+            "count": 9
+          },
+          {
+            "type": "expectText",
+            "selector": ".outline .entry",
+            "index": 0,
+            "text": "Trip plan",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".outline .entry",
+            "index": 3,
+            "text": "Morning",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".outline .entry",
+            "index": 6,
+            "text": "Overview",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".outline .entry",
+            "index": 8,
+            "text": "Documents",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "outline-heading-ids",
+        "name": "Gives every heading with text an id from its text, telling repeated headings apart",
+        "steps": [
+          {
+            "type": "expectAttribute",
+            "selector": ".doc h1",
+            "index": 0,
+            "attribute": "id",
+            "expected": "trip-plan"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".doc h2",
+            "index": 0,
+            "attribute": "id",
+            "expected": "overview"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".doc h2",
+            "index": 2,
+            "attribute": "id",
+            "expected": "day-two"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".doc h3",
+            "index": 2,
+            "attribute": "id",
+            "expected": "overview-2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".doc h1",
+            "index": 1,
+            "attribute": "id",
+            "expected": "packing-list"
+          }
+        ]
+      },
+      {
+        "id": "outline-nesting",
+        "name": "Nests each entry under the nearest heading of a higher level above it, also when a level is skipped",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".outline > ul > li",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline > ul > li:first-child > ul > li",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline > ul > li > ul > li > ul > li",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline > ul > li:nth-child(2) > ul > li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".outline > ul > li:nth-child(2) > ul > li > .entry",
+            "index": 0,
+            "text": "Documents",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "outline-click-focuses",
+        "name": "Clicking an entry moves focus to its heading and marks that entry as the current one",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".outline .entry",
+            "index": 4
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#evening"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#evening",
+            "attribute": "tabindex",
+            "expected": "-1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".outline .entry",
+            "index": 4,
+            "attribute": "aria-current",
+            "expected": "location"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline [aria-current=\"location\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".outline .entry",
+            "index": 6
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#overview-2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".outline .entry",
+            "index": 6,
+            "attribute": "aria-current",
+            "expected": "location"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline [aria-current=\"location\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "outline-collapse",
+        "name": "An entry with sub-entries has a toggle that hides and shows them, and each entry keeps its own state",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".outline .toggle",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".outline .toggle",
+            "index": 1,
+            "attribute": "aria-expanded",
+            "expected": "true"
+          },
+          {
+            "type": "click",
+            "selector": ".outline .toggle",
+            "index": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".outline .toggle",
+            "index": 1,
+            "attribute": "aria-expanded",
+            "expected": "false"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline .entry",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": ".outline .toggle",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline .entry",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": ".outline .toggle",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline .entry",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": ".outline .toggle",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".outline .entry",
+            "count": 9
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".outline .toggle",
+            "index": 1,
+            "attribute": "aria-expanded",
+            "expected": "true"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-doc-outline.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-doc-outline"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-doc-outline-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-doc-outline.v1.json",
+    "premiumPreview": {
+      "summary": "Build a document outline in React: entries nested by heading level, unique ids for repeated headings, focus that moves to a heading, and sections that fold away and keep their state.",
+      "learningOutcomes": [
+        "Turn a flat list of headings into a tree with a stack of open entries.",
+        "Give repeated headings unique ids that stay stable from one render to the next.",
+        "Move focus to a heading that is not a control, and mark the current entry.",
+        "Keep each entry's collapsed state outside the entries, so folding a parent loses nothing."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The ids and the tree are worked out once from `DOC`. The ids count every slug as it appears, so repeats get a suffix. The tree comes from one pass with a stack of open entries: each heading closes the entries of its level and deeper, then joins the one left on top. State holds only the current entry and the set of collapsed ids, which outlives any entry on screen.",
+      "approaches": [
+        {
+          "title": "One pass with a stack, state outside the tree",
+          "prose": "1. `headingIds` gives each block its id or null: paragraphs and empty headings get null, and a map counts each slug so the second Overview becomes overview-2.\n2. `buildOutline` walks the headings once. `open` holds the chain of entries a new heading could belong to; the heading pops every open entry of its level or deeper, joins the entry left on top, or the top level when none is left, and then opens itself.\n3. A skipped level needs no special case: an h3 after an h1 pops nothing and joins the h1.\n4. The headings render with their ids and `tabIndex={-1}`, so focus can land on them without adding them to the tab order.\n5. Clicking an entry scrolls its heading into view, focuses it and stores its id as the current one, which marks that entry and no other.\n6. Collapsed entries are a set of ids in `App`. A collapsed entry renders its toggle with `aria-expanded=\"false\"` and leaves its sub-list out; because the set lives above the tree, a sub-entry stays collapsed while its parent is folded.\n\n**Follow-ups an interviewer asks**\n- Follow the reader: mark the heading in view as current while the document scrolls, with an IntersectionObserver.\n- Live editing: rebuild the outline as headings change, and keep ids stable for headings that only moved.\n- Keyboard: make the outline a tree view, with arrow keys to move and fold.",
+          "codeJs": "import React, { useMemo, useState } from 'react';\nimport './App.css';\n\nexport type Block = { type: 'h1' | 'h2' | 'h3' | 'p'; text: string };\n\n/** Given: the document, top to bottom. */\nexport const DOC: Block[] = [\n  { type: 'h1', text: 'Trip plan' },\n  { type: 'p', text: 'Three days in Lisbon, by train from Porto.' },\n  { type: 'h2', text: 'Overview' },\n  { type: 'p', text: 'Arrive on Friday morning and leave on Sunday night.' },\n  { type: 'h2', text: 'Day one' },\n  { type: 'h3', text: 'Morning' },\n  { type: 'p', text: 'Walk up to the castle before the crowds.' },\n  { type: 'h3', text: 'Evening' },\n  { type: 'p', text: 'Dinner by the river.' },\n  { type: 'h2', text: 'Day two' },\n  { type: 'h3', text: 'Overview' },\n  { type: 'p', text: 'A slow day: a museum and a long lunch.' },\n  { type: 'h2', text: '' },\n  { type: 'p', text: 'Ideas for Sunday go here.' },\n  { type: 'h1', text: 'Packing list' },\n  { type: 'h3', text: 'Documents' },\n  { type: 'p', text: 'Passport and train tickets.' },\n];\n\n/** Given: a heading's text as an id, such as day-one for Day one. Two headings with the same text get the same one. */\nexport function slugify(text: string): string {\n  return text\n    .trim()\n    .toLowerCase()\n    .replace(/[^a-z0-9]+/g, '-')\n    .replace(/^-|-$/g, '');\n}\n\ntype Entry = { id: string; text: string; level: number; children: Entry[] };\n\n/** The id of every block in document order: null for paragraphs and empty headings, -2, -3 and on for repeats. */\nfunction headingIds(blocks: Block[]): Array<string | null> {\n  const seen = new Map<string, number>();\n  return blocks.map((block) => {\n    if (block.type === 'p' || block.text.trim() === '') return null;\n    const base = slugify(block.text);\n    const count = (seen.get(base) ?? 0) + 1;\n    seen.set(base, count);\n    return count === 1 ? base : `${base}-${count}`;\n  });\n}\n\n/** The outline as a tree: each heading goes under the nearest heading above it of a higher level. */\nfunction buildOutline(blocks: Block[], ids: Array<string | null>): Entry[] {\n  const top: Entry[] = [];\n  const open: Entry[] = [];\n  blocks.forEach((block, index) => {\n    const id = ids[index];\n    if (id === null) return;\n    const entry: Entry = { id, text: block.text, level: Number(block.type.slice(1)), children: [] };\n    while (open.length > 0 && open[open.length - 1].level >= entry.level) open.pop();\n    (open.length > 0 ? open[open.length - 1].children : top).push(entry);\n    open.push(entry);\n  });\n  return top;\n}\n\nexport default function App() {\n  const ids = useMemo(() => headingIds(DOC), []);\n  const outline = useMemo(() => buildOutline(DOC, ids), [ids]);\n  const [current, setCurrent] = useState<string | null>(null);\n  const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());\n\n  const go = (id: string) => {\n    const heading = document.getElementById(id);\n    heading?.scrollIntoView({ block: 'start' });\n    heading?.focus();\n    setCurrent(id);\n  };\n\n  const toggle = (id: string) => {\n    setCollapsed((previous) => {\n      const next = new Set(previous);\n      if (next.has(id)) next.delete(id);\n      else next.add(id);\n      return next;\n    });\n  };\n\n  const renderEntries = (entries: Entry[]): React.ReactNode => (\n    <ul>\n      {entries.map((entry) => {\n        const expanded = !collapsed.has(entry.id);\n        return (\n          <li key={entry.id}>\n            {entry.children.length > 0 && (\n              <button\n                type=\"button\"\n                className=\"toggle\"\n                aria-expanded={expanded}\n                aria-label={`Sub-headings of ${entry.text}`}\n                onClick={() => toggle(entry.id)}\n              >\n                {expanded ? '▾' : '▸'}\n              </button>\n            )}\n            <button\n              type=\"button\"\n              className=\"entry\"\n              aria-current={current === entry.id ? 'location' : undefined}\n              onClick={() => go(entry.id)}\n            >\n              {entry.text}\n            </button>\n            {entry.children.length > 0 && expanded && renderEntries(entry.children)}\n          </li>\n        );\n      })}\n    </ul>\n  );\n\n  return (\n    <main className=\"page\">\n      <nav className=\"outline\" aria-label=\"Outline\">\n        <h2 className=\"outline-title\">Outline</h2>\n        {renderEntries(outline)}\n      </nav>\n      <article className=\"doc\">\n        {DOC.map((block, index) => {\n          if (block.type === 'p') return <p key={index}>{block.text}</p>;\n          const Heading = block.type;\n          return (\n            <Heading key={index} id={ids[index] ?? undefined} tabIndex={-1}>\n              {block.text}\n            </Heading>\n          );\n        })}\n      </article>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "React Document Outline: Heading Tree, Focus and Folding",
+      "description": "Practise a React document outline: a tree of headings nested by level, unique ids for repeats, entries that move focus, and sections that fold."
     }
   }
 ]
