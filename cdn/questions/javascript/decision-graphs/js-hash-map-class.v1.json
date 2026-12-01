@@ -1,0 +1,121 @@
+{
+  "questionId": "js-hash-map-class",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const DEFAULT_BUCKET_COUNT = 8;\n\n// The default hash takes strings and numbers. A number is hashed through its text, so 0 and -0 share a hash.\nfunction defaultHash(key) {\n  if (typeof key !== 'string' && typeof key !== 'number') {\n    throw new TypeError('HashMap: without a hash option, a key must be a string or a number');\n  }\n  const text = `${typeof key}:${key}`;\n  let hash = 0;\n  for (let index = 0; index < text.length; index += 1) {\n    hash = (hash * 31 + text.charCodeAt(index)) | 0;\n  }\n  return hash;\n}\n\n// SameValueZero, the rule Map uses: NaN matches NaN, and 0 matches -0.\nconst sameKey = (a, b) => a === b || (a !== a && b !== b);\n\nexport default class HashMap {\n  #hash;\n  #buckets;\n  #size = 0;\n\n  constructor({ hash = defaultHash, bucketCount = DEFAULT_BUCKET_COUNT } = {}) {\n    if (typeof hash !== 'function') throw new TypeError('HashMap: hash must be a function');\n    if (!Number.isInteger(bucketCount) || bucketCount < 1) {\n      throw new RangeError('HashMap: bucketCount must be a positive integer');\n    }\n    this.#hash = hash;\n    this.#buckets = Array.from({ length: bucketCount }, () => []);\n  }\n\n  get size() {\n    return this.#size;\n  }\n\n  get bucketCount() {\n    return this.#buckets.length;\n  }\n\n  // The remainder of the hash, moved up by the bucket count when it is negative.\n  #bucketFor(key) {\n    const count = this.#buckets.length;\n    return this.#buckets[((this.#hash(key) % count) + count) % count];\n  }\n\n  set(key, value) {\n    const bucket = this.#bucketFor(key);\n    const entry = bucket.find((candidate) => sameKey(candidate.key, key));\n    if (entry) {\n      entry.value = value;\n      return this;\n    }\n    bucket.push({ key, value });\n    this.#size += 1;\n    if (this.#size > this.#buckets.length * 0.75) this.#grow();\n    return this;\n  }\n\n  get(key) {\n    return this.#bucketFor(key).find((entry) => sameKey(entry.key, key))?.value;\n  }\n\n  has(key) {\n    return this.#bucketFor(key).some((entry) => sameKey(entry.key, key));\n  }\n\n  delete(key) {\n    const bucket = this.#bucketFor(key);\n    const index = bucket.findIndex((entry) => sameKey(entry.key, key));\n    if (index === -1) return false;\n    bucket.splice(index, 1);\n    this.#size -= 1;\n    return true;\n  }\n\n  // Twice the buckets; every entry moves to its bucket under the new count, in the order iteration visits them.\n  #grow() {\n    const old = this.#buckets;\n    this.#buckets = Array.from({ length: old.length * 2 }, () => []);\n    for (const bucket of old) {\n      for (const entry of bucket) this.#bucketFor(entry.key).push(entry);\n    }\n  }\n\n  *entries() {\n    for (const bucket of this.#buckets) {\n      for (const { key, value } of bucket) yield [key, value];\n    }\n  }\n\n  *keys() {\n    for (const [key] of this.entries()) yield key;\n  }\n\n  *values() {\n    for (const [, value] of this.entries()) yield value;\n  }\n\n  [Symbol.iterator]() {\n    return this.entries();\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "n1-hash-type-and-text",
+          "title": "Hash the type and the text of a key",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const text = `${typeof key}:${key}`;"
+          },
+          "why": "Writing the key as text lets one loop hash strings and numbers alike, and the type in front keeps 1 and '1' from always colliding. Numbers become text without a sign on zero, so 0 and -0, which are one key, share a hash.",
+          "alternative": "Use a number key as its own hash.",
+          "tradeoff": "Fast for small integers, but 1.5, NaN and Infinity are no use as bucket indexes, so numbers that are not integers still need a conversion."
+        },
+        {
+          "id": "n2-fold-into-32-bits",
+          "title": "Fold the characters into a 32-bit integer",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "hash = (hash * 31 + text.charCodeAt(index)) | 0;"
+          },
+          "why": "Multiplying by 31 before adding each character spreads similar strings over different values, and | 0 keeps the running value a 32-bit integer, so long keys never lose precision. The result can be negative, which the bucket index allows for.",
+          "alternative": "Add up the character codes.",
+          "tradeoff": "Simpler, but anagrams such as 'listen' and 'silent' always collide, and short keys crowd into a few buckets."
+        },
+        {
+          "id": "n3-same-value-zero",
+          "title": "Compare keys with SameValueZero",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const sameKey = (a, b) => a === b || (a !== a && b !== b);"
+          },
+          "why": "=== already treats 0 and -0 as one value but never matches NaN. a !== a holds only for NaN, so the second clause lets NaN match NaN, which is the rule Map uses.",
+          "alternative": "Object.is.",
+          "tradeoff": "It matches NaN, but it tells 0 from -0, so set(0) and get(-0) would miss each other."
+        },
+        {
+          "id": "n4-index-in-range",
+          "title": "Bring a negative remainder into range",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "return this.#buckets[((this.#hash(key) % count) + count) % count];"
+          },
+          "why": "% keeps the sign of the hash, so -9 % 8 is -1. Adding the count and taking the remainder again maps every integer, however large or negative, onto 0 to count - 1.",
+          "alternative": "Math.abs(hash) % count.",
+          "tradeoff": "Also in range, but it folds -1 and 1 into one bucket, which crowds hashes near zero together and places keys differently from the stated rule."
+        },
+        {
+          "id": "n5-replace-in-place",
+          "title": "Replace a value in place",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "entry.value = value;"
+          },
+          "why": "An existing key keeps its entry, so its place in the bucket and size stay the same, and replacing a value never reaches the growth check.",
+          "alternative": "Delete the old entry and push a new one.",
+          "tradeoff": "Lookups still work, but the key moves to the end of its bucket and iteration order changes on every update."
+        },
+        {
+          "id": "n6-load-factor",
+          "title": "Grow once a new key passes three quarters",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "if (this.#size > this.#buckets.length * 0.75) this.#grow();"
+          },
+          "why": "The check runs only after a new key went in, so replacing a value cannot grow the table. Past three quarters, more and more buckets hold several keys, so doubling keeps each search short.",
+          "alternative": "Grow when size reaches the bucket count.",
+          "tradeoff": "Less memory, but buckets fill to one key each on average before the table grows, and collisions lengthen the searches."
+        },
+        {
+          "id": "n7-move-every-entry",
+          "title": "Move every entry into the larger table",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "for (const entry of bucket) this.#bucketFor(entry.key).push(entry);"
+          },
+          "why": "A bucket index depends on the bucket count, so after doubling many keys belong somewhere else. Walking the old buckets in order and pushing keeps the keys that share a new bucket in the order they were added.",
+          "alternative": "Append empty buckets and leave the entries where they are.",
+          "tradeoff": "No work when growing, but get then looks where the new count points and misses every key that should have moved."
+        },
+        {
+          "id": "n8-iterate-in-bucket-order",
+          "title": "Iterate in bucket order with a generator",
+          "anchor": {
+            "lineStart": 88,
+            "lineEnd": 88,
+            "snippet": "for (const { key, value } of bucket) yield [key, value];"
+          },
+          "why": "The generator walks the buckets in index order without copying the entries, and keys(), values() and Symbol.iterator reuse it, so all four agree on the order.",
+          "alternative": "Build and return arrays.",
+          "tradeoff": "The contract allows it, but every call copies all entries, even when the caller stops after the first."
+        },
+        {
+          "id": "n9-check-the-options",
+          "title": "Refuse a bucket count the table cannot use",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (!Number.isInteger(bucketCount) || bucketCount < 1) {"
+          },
+          "why": "With 0 buckets every remainder is NaN, and a fraction or a string gives indexes that are not array positions, so the map would break on the first set. Throwing in the constructor reports the mistake where it is made.",
+          "alternative": "Round or clamp the option.",
+          "tradeoff": "Nothing throws, but a slip such as '8' or 0 silently becomes some other table size."
+        }
+      ]
+    }
+  }
+}

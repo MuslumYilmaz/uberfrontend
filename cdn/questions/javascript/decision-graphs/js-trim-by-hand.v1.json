@@ -1,0 +1,85 @@
+{
+  "questionId": "js-trim-by-hand",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// The four characters this task treats as whitespace.\nconst WHITESPACE = new Set([' ', '\\t', '\\n', '\\r']);\n\nexport default function trimWhitespace(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('trimWhitespace: text must be a string');\n  }\n  let start = 0;\n  while (start < text.length && WHITESPACE.has(text[start])) start += 1;\n  // end is exclusive and never moves past start, so an all-whitespace string gives ''.\n  let end = text.length;\n  while (end > start && WHITESPACE.has(text[end - 1])) end -= 1;\n  return text.slice(start, end);\n}\n",
+      "nodes": [
+        {
+          "id": "n1-name-the-whitespace",
+          "title": "Name the four whitespace characters",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const WHITESPACE = new Set([' ', '\\t', '\\n', '\\r']);"
+          },
+          "why": "The contract counts exactly four characters as whitespace. Keeping them in one Set makes that list visible, and each loop asks the same membership question.",
+          "alternative": "Compare each character with ' ', '\\t', '\\n' and '\\r' inside the loops, or test charCodeAt(i) <= 32.",
+          "tradeoff": "Inline comparisons work but repeat the list in two places. The <= 32 test is short, but it also strips control characters such as the vertical tab and the form feed, which this contract keeps."
+        },
+        {
+          "id": "n2-strings-only",
+          "title": "Refuse anything that is not a string",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "if (typeof text !== 'string') {"
+          },
+          "why": "A String object, a number or null is not a string. Reporting it where the call is made beats converting it and trimming text the caller never meant to pass.",
+          "alternative": "Convert with String(text) and trim the result.",
+          "tradeoff": "It never throws, but null becomes 'null' and an array becomes its comma-joined items, and the mistake shows up far from the call."
+        },
+        {
+          "id": "n3-skip-leading-whitespace",
+          "title": "Move the start past the whitespace in front",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "while (start < text.length && WHITESPACE.has(text[start])) start += 1;"
+          },
+          "why": "A while loop removes a whole run, whatever its length and mix. The length check stops it at the end of the string when every character is whitespace.",
+          "alternative": "An if that removes one character.",
+          "tradeoff": "It handles ' x ' and nothing longer: two spaces in front leave one behind."
+        },
+        {
+          "id": "n4-exclusive-end",
+          "title": "Keep the end index exclusive",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "let end = text.length;"
+          },
+          "why": "With end pointing one past the last kept character, slice(start, end) needs no + 1, and an empty result is start === end rather than a special case.",
+          "alternative": "An inclusive end that starts at text.length - 1.",
+          "tradeoff": "It works with slice(start, end + 1), but for an empty string end starts at -1, and every bound check has an extra 1 in it to get wrong."
+        },
+        {
+          "id": "n5-never-past-start",
+          "title": "Move the end back, but never past the start",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "while (end > start && WHITESPACE.has(text[end - 1])) end -= 1;"
+          },
+          "why": "For an all-whitespace string the first loop has already brought start to the end, so this loop stops at once and the slice is ''. The bound also means no character is read twice.",
+          "alternative": "Bound the loop by 0 instead of start.",
+          "tradeoff": "With slice the result is the same, since slice gives an empty string when end is smaller, but with substring, which swaps reversed arguments, an all-whitespace string comes back whole."
+        },
+        {
+          "id": "n6-one-slice",
+          "title": "Cut the result out once",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "return text.slice(start, end);"
+          },
+          "why": "The two indexes already mark the part to keep, so one slice returns it. Inner whitespace is never looked at.",
+          "alternative": "Build the result in a loop, holding back whitespace until a later character shows it is inner whitespace.",
+          "tradeoff": "That is a single pass from the left, useful when the text arrives as a stream, but it needs a buffer for the held-back whitespace and more care at the end."
+        }
+      ]
+    }
+  }
+}

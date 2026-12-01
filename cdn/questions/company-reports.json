@@ -1001,6 +1001,22 @@
             "date": "2024-09"
           }
         ]
+      },
+      {
+        "id": "js-dom-to-html-string",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Render a DOM Object Tree to an HTML String",
+        "access": "premium",
+        "route": "/javascript/coding/js-dom-to-html-string",
+        "sources": [
+          {
+            "label": "Taro: ByteDance frontend engineer interview, Singapore, 2025",
+            "url": "https://www.jointaro.com/interviews/companies/tiktok/experiences/frontend-engineer-singapore-september-16-2025-no-offer-neutral-cc1b7edd/",
+            "publisher": "Taro",
+            "date": "2025-09"
+          }
+        ]
       }
     ],
     "capital-one": [
@@ -1911,6 +1927,22 @@
         ]
       },
       {
+        "id": "js-currency-to-cents",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Convert a Dollar String to Integer Cents by Hand",
+        "access": "premium",
+        "route": "/javascript/coding/js-currency-to-cents",
+        "sources": [
+          {
+            "label": "Taro: Intuit staff frontend engineer interview, United States, 2024",
+            "url": "https://www.jointaro.com/interviews/companies/intuit/experiences/staff-frontend-engineer-united-states-august-1-2024-no-offer-negative-3a91fb0d/",
+            "publisher": "Taro",
+            "date": "2024-08"
+          }
+        ]
+      },
+      {
         "id": "js-curry-function",
         "kind": "coding",
         "tech": "javascript",
@@ -2204,6 +2236,28 @@
         ]
       },
       {
+        "id": "js-hash-map-class",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Hash Map Class: Buckets, Collisions and Resizing",
+        "access": "premium",
+        "route": "/javascript/coding/js-hash-map-class",
+        "sources": [
+          {
+            "label": "Blind: Meta front end phone interview, 2023",
+            "url": "https://www.teamblind.com/post/meta-front-end-phone-interview-beroc46d",
+            "publisher": "Blind",
+            "date": "2023-09"
+          },
+          {
+            "label": "Blind: Meta frontend interview question list, 2021",
+            "url": "https://www.teamblind.com/post/Went-through-Frontend-Interviews-recently-here-are-the-kinda-questions-they-ask-dbyQb3ob",
+            "publisher": "Blind",
+            "date": "2021-10"
+          }
+        ]
+      },
+      {
         "id": "js-array-prototype-map",
         "kind": "coding",
         "tech": "javascript",
@@ -2269,6 +2323,28 @@
     ],
     "microsoft": [
       {
+        "id": "js-promise-polyfill",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Implement Promise from Scratch: then, catch and finally",
+        "access": "premium",
+        "route": "/javascript/coding/js-promise-polyfill",
+        "sources": [
+          {
+            "label": "dev.to: Microsoft Software Engineer II (UI) interview, India, 2020",
+            "url": "https://dev.to/dhilipkmr/software-engineer-2-ui-interview-at-microsoft-1i0b",
+            "publisher": "dev.to",
+            "date": "2020-10"
+          },
+          {
+            "label": "Taro: Microsoft front-end developer interview, Tel Aviv, 2022",
+            "url": "https://www.jointaro.com/interviews/companies/microsoft/experiences/front-end-developer-tel-aviv-yafo-october-1-2022-no-offer-negative-7d7887be/",
+            "publisher": "Taro",
+            "date": "2022-10"
+          }
+        ]
+      },
+      {
         "id": "react-journey-date-calendar",
         "kind": "coding",
         "tech": "react",
@@ -2319,6 +2395,22 @@
         ]
       },
       {
+        "id": "js-flatten-object-keys",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Flatten a Nested Object into Dot-Separated Keys",
+        "access": "free",
+        "route": "/javascript/coding/js-flatten-object-keys",
+        "sources": [
+          {
+            "label": "LeetCode: Netflix frontend engineer screen, Poland, December 2025",
+            "url": "https://leetcode.com/discuss/post/7421643/",
+            "publisher": "LeetCode",
+            "date": "2025-12"
+          }
+        ]
+      },
+      {
         "id": "react-debounced-search",
         "kind": "coding",
         "tech": "react",
@@ -2331,6 +2423,22 @@
             "url": "https://www.jointaro.com/interviews/companies/netflix/experiences/senior-frontend-engineer-warsaw-masovia-november-1-2024-no-offer-negative-c999399f/",
             "publisher": "Taro",
             "date": "2024-11"
+          }
+        ]
+      },
+      {
+        "id": "js-expect-matchers",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Test Matchers from Scratch: toBe, toEqual, not and toThrow",
+        "access": "premium",
+        "route": "/javascript/coding/js-expect-matchers",
+        "sources": [
+          {
+            "label": "LeetCode: Netflix frontend engineer screen, Poland, December 2025",
+            "url": "https://leetcode.com/discuss/post/7421643/",
+            "publisher": "LeetCode",
+            "date": "2025-12"
           }
         ]
       }
@@ -2685,6 +2793,22 @@
         ]
       },
       {
+        "id": "js-thousands-separator",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Format a Number with Thousands Separators",
+        "access": "free",
+        "route": "/javascript/coding/js-thousands-separator",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend campus interview, July 2020",
+            "url": "https://www.nowcoder.com/discuss/463919",
+            "publisher": "Nowcoder",
+            "date": "2020-07"
+          }
+        ]
+      },
+      {
         "id": "js-implement-new",
         "kind": "coding",
         "tech": "javascript",
@@ -2745,6 +2869,22 @@
             "url": "https://www.goodjob.life/experiences/5ff7488233dedf001238f46c",
             "publisher": "GoodJob",
             "date": "2021-01"
+          }
+        ]
+      },
+      {
+        "id": "js-trim-by-hand",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Trim Whitespace from a String Without trim()",
+        "access": "free",
+        "route": "/javascript/coding/js-trim-by-hand",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend campus interview, August 2020",
+            "url": "https://www.nowcoder.com/discuss/353156758342410240",
+            "publisher": "Nowcoder",
+            "date": "2020-08"
           }
         ]
       },
@@ -3050,6 +3190,22 @@
     ],
     "uber": [
       {
+        "id": "js-chainable-ride-queue",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
+        "access": "premium",
+        "route": "/javascript/coding/js-chainable-ride-queue",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 (frontend) interview, India, June 2025",
+            "url": "https://leetcode.com/discuss/post/6820731/",
+            "publisher": "LeetCode",
+            "date": "2025-06"
+          }
+        ]
+      },
+      {
         "id": "js-concurrency-map-limit",
         "kind": "coding",
         "tech": "javascript",
@@ -3078,6 +3234,22 @@
             "url": "https://leetcode.com/discuss/post/7506720/",
             "publisher": "LeetCode",
             "date": "2026-01"
+          }
+        ]
+      },
+      {
+        "id": "js-dependency-task-runner",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
+        "access": "premium",
+        "route": "/javascript/coding/js-dependency-task-runner",
+        "sources": [
+          {
+            "label": "Taro: Uber frontend engineer II interview, Bengaluru, 2022",
+            "url": "https://www.jointaro.com/interviews/companies/uber/experiences/frontend-engineer-ii-bengaluru-april-1-2022-no-offer-positive-f0d40cc2/",
+            "publisher": "Taro",
+            "date": "2022-04"
           }
         ]
       },

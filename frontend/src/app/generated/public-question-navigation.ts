@@ -826,8 +826,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Flatten a Nested Object into Dot-Separated Keys",
+    "route": "/javascript/coding/js-flatten-object-keys"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Flatten One Level",
     "route": "/javascript/coding/js-flatten-once"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Format a Number with Thousands Separators",
+    "route": "/javascript/coding/js-thousands-separator"
   },
   {
     "tech": "javascript",
@@ -954,6 +966,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Take Latest (Abort Previous Requests)",
     "route": "/javascript/coding/js-take-latest"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Trim Whitespace from a String Without trim()",
+    "route": "/javascript/coding/js-trim-by-hand"
   },
   {
     "tech": "javascript",

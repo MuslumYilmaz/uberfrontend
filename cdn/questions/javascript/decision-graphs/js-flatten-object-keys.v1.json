@@ -1,0 +1,121 @@
+{
+  "questionId": "js-flatten-object-keys",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Arrays and plain objects are opened; every other value is a leaf.\nfunction isContainer(value) {\n  if (Array.isArray(value)) return true;\n  if (value === null || typeof value !== 'object') return false;\n  const proto = Object.getPrototypeOf(value);\n  return proto === Object.prototype || proto === null;\n}\n\nexport default function flattenObject(obj) {\n  if (!isContainer(obj)) {\n    throw new TypeError('flattenObject: obj must be a plain object or an array');\n  }\n  const entries = [];\n  // The containers from the root down to the one being read: meeting one of them again is a cycle.\n  const path = new Set();\n  const walk = (container, prefix) => {\n    if (path.has(container)) {\n      throw new TypeError(`flattenObject: circular reference at \"${prefix}\"`);\n    }\n    path.add(container);\n    for (const key of Object.keys(container)) {\n      const value = container[key];\n      const flatKey = prefix === null ? key : `${prefix}.${key}`;\n      if (isContainer(value) && Object.keys(value).length > 0) walk(value, flatKey);\n      else entries.push([flatKey, value]);\n    }\n    path.delete(container);\n  };\n  walk(obj, null);\n  return Object.fromEntries(entries);\n}\n",
+      "nodes": [
+        {
+          "id": "n1-plain-objects-and-arrays",
+          "title": "Open arrays and plain objects only",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "return proto === Object.prototype || proto === null;"
+          },
+          "why": "Only containers built from data are opened. A Date, a Map or a class instance is an object too, but its meaning is not in its own keys: a Point with fields would turn into point.x and point.y, and a Date or a Map would survive only because it has no own keys to walk. Checking the prototype keeps them whole, and still opens dictionaries made with Object.create(null).",
+          "alternative": "typeof value === 'object' && value !== null, or value.constructor === Object.",
+          "tradeoff": "The typeof test takes class instances apart; the constructor test misses null-prototype objects, and an object with its own constructor key fools it."
+        },
+        {
+          "id": "n2-check-the-input",
+          "title": "Refuse an input that is not a container",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "if (!isContainer(obj)) {"
+          },
+          "why": "Object.keys(42) is [] and Object.keys('text') is ['0', '1', '2', '3'], so without the check a number flattens to {} and a string to its characters. The same test that decides what to open decides what may be passed in.",
+          "alternative": "Return {} for anything that is not an object.",
+          "tradeoff": "It never throws, but a caller who passes the wrong variable gets an empty result instead of an error at the call."
+        },
+        {
+          "id": "n3-ancestors-set",
+          "title": "Track the containers on the current path",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "const path = new Set();"
+          },
+          "why": "A cycle means the walk reaches a container it is still inside. The set holds exactly those containers, the ancestors of the value being read, so it tells a cycle apart from an object that appears in two places.",
+          "alternative": "A WeakSet of every container visited so far.",
+          "tradeoff": "It catches cycles with one add per container and no delete, but it also rejects { x: shared, y: shared }, where the same object appears twice without any cycle."
+        },
+        {
+          "id": "n4-cycle-check",
+          "title": "Throw when the walk re-enters an ancestor",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "if (path.has(container)) {"
+          },
+          "why": "Without the check a circular reference recurses until the stack runs out, which surfaces as a RangeError from deep inside the walk. Checking on entry turns it into the TypeError the contract asks for, with the path where it happened.",
+          "alternative": "Cap the depth and stop there.",
+          "tradeoff": "A cap stops the overflow, but it cannot tell a cycle from deep data, and a cycle would still produce a long run of repeated keys up to the cap."
+        },
+        {
+          "id": "n5-object-keys-order",
+          "title": "Read keys in the order Object.keys gives",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "for (const key of Object.keys(container)) {"
+          },
+          "why": "Object.keys lists own enumerable string keys: insertion order, with integer-like keys first. The walk follows it, so the result lists its entries in the same order and an array comes out by index.",
+          "alternative": "for...in, or Reflect.ownKeys.",
+          "tradeoff": "for...in also visits inherited enumerable keys, and Reflect.ownKeys adds symbol and non-enumerable keys, such as an array's length."
+        },
+        {
+          "id": "n6-join-the-path",
+          "title": "Join the path with a dot",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "const flatKey = prefix === null ? key : `${prefix}.${key}`;"
+          },
+          "why": "The prefix is the path down to the current container. null marks the top, so a top-level key is used alone and an empty-string key still gets its dot further down.",
+          "alternative": "Start from '' and strip the leading dot afterwards.",
+          "tradeoff": "It reads the same for most data, but '' is also a valid key, so a top-level '' key and the top itself can no longer be told apart."
+        },
+        {
+          "id": "n7-empty-containers-are-leaves",
+          "title": "Keep empty containers as values",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "if (isContainer(value) && Object.keys(value).length > 0) walk(value, flatKey);"
+          },
+          "why": "Walking an empty object or array produces no entries, so { a: {} } would lose the key a. Treating a container with no keys as a leaf keeps it, and the result still says that a was an object, or an array.",
+          "alternative": "Walk every container and let empty ones disappear.",
+          "tradeoff": "Some uses want that, such as building form field names, but the result can no longer be turned back into the input."
+        },
+        {
+          "id": "n8-leave-the-path",
+          "title": "Remove a container from the path when its walk ends",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "path.delete(container);"
+          },
+          "why": "Once a container is done it is no longer an ancestor, so a later branch that reaches the same object is walking a shared reference, not a cycle.",
+          "alternative": "Mark visited objects with a property and leave the marks in place.",
+          "tradeoff": "It needs no Set, but it changes the input the caller passed in, and the leftover marks turn every shared object into a false cycle."
+        },
+        {
+          "id": "n9-build-the-result-once",
+          "title": "Build the result from the entries at the end",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "return Object.fromEntries(entries);"
+          },
+          "why": "fromEntries keeps the depth-first order of the list and defines every key as an own property, so a key named __proto__ is stored as data instead of changing the result's prototype.",
+          "alternative": "Assign result[flatKey] = value as the walk goes.",
+          "tradeoff": "It reads naturally and works for ordinary keys, but result['__proto__'] = [] would replace the prototype of the result instead of adding a key."
+        }
+      ]
+    }
+  }
+}

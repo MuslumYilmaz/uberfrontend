@@ -4197,8 +4197,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dom-to-html-string",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -7958,8 +7961,11 @@
           "latest": "2024-08",
           "newUntil": "2024-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-currency-to-cents",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8646,8 +8652,11 @@
           "latest": "2023-09",
           "newUntil": "2023-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-hash-map-class",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9015,8 +9024,11 @@
           "latest": "2022-10",
           "newUntil": "2022-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-promise-polyfill",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -9605,8 +9617,11 @@
           "latest": "2025-12",
           "newUntil": "2026-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-flatten-object-keys",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -9618,8 +9633,11 @@
           "latest": "2025-12",
           "newUntil": "2026-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-expect-matchers",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12190,8 +12208,11 @@
           "latest": "2020-07",
           "newUntil": "2020-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-thousands-separator",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12659,8 +12680,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-trim-by-hand",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -14263,8 +14287,11 @@
           "latest": "2025-06",
           "newUntil": "2025-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-chainable-ride-queue",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14289,8 +14316,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dependency-task-runner",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

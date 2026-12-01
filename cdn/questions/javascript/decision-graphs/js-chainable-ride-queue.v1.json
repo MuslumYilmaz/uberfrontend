@@ -1,0 +1,121 @@
+{
+  "questionId": "js-chainable-ride-queue",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const checkName = (name) => {\n  if (typeof name !== 'string' || name === '') throw new TypeError('Driver: a rider name must be a non-empty string');\n};\n\nconst toMs = (seconds) => {\n  if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('Driver: seconds must be a finite number of 0 or more');\n  return seconds * 1000;\n};\n\nexport default class Driver {\n  #log;\n  // Steps waiting to run, first in, first out: { line } logs a line, { wait } waits that many milliseconds.\n  #steps = [];\n  // True from the moment a run is scheduled until the queue has run out.\n  #running = false;\n  // Who is in the car once every call made so far has run.\n  #riders = new Set();\n\n  constructor(log) {\n    if (log !== undefined && typeof log !== 'function') throw new TypeError('Driver: log must be a function');\n    this.#log = log ?? ((line) => console.log(line));\n    this.#enqueue({ line: 'online' });\n  }\n\n  pick(name) {\n    checkName(name);\n    if (this.#riders.has(name)) throw new RangeError(`Driver: ${name} is already in the car`);\n    this.#riders.add(name);\n    return this.#enqueue({ line: `picked up ${name}` });\n  }\n\n  drop(name) {\n    checkName(name);\n    if (!this.#riders.has(name)) throw new RangeError(`Driver: ${name} is not in the car`);\n    this.#riders.delete(name);\n    return this.#enqueue({ line: `dropped off ${name}` });\n  }\n\n  drive(seconds) {\n    return this.#enqueue({ wait: toMs(seconds) });\n  }\n\n  rest(seconds) {\n    return this.#enqueue({ wait: toMs(seconds) });\n  }\n\n  #enqueue(step) {\n    this.#steps.push(step);\n    if (!this.#running) {\n      this.#running = true;\n      // Start once the code making the calls has finished, so a whole chain is queued before anything runs.\n      queueMicrotask(() => this.#next());\n    }\n    return this;\n  }\n\n  #next() {\n    while (this.#steps.length > 0) {\n      const step = this.#steps.shift();\n      if (step.wait === undefined) {\n        this.#log(step.line);\n        continue;\n      }\n      setTimeout(() => this.#next(), step.wait);\n      return;\n    }\n    this.#running = false;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "n1-queue-steps",
+          "title": "Queue steps instead of doing the work in the call",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "#steps = [];"
+          },
+          "why": "A chain is built in one synchronous expression, but its work is spread over seconds. Each call therefore only records a step, a line to log or a wait, and a runner works through the steps later, in the order they were queued.",
+          "alternative": "Do the work inside each call, and block or sleep for drive and rest.",
+          "tradeoff": "JavaScript cannot sleep without blocking the page, so the calls would have to return promises, and the chain would turn into an await on every step."
+        },
+        {
+          "id": "n2-return-this",
+          "title": "Return the driver from every call",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "return this;"
+          },
+          "why": "Returning this lets the next call chain on the same object, and makes a chain and the same calls made one by one equivalent: both push the same steps onto the same queue.",
+          "alternative": "Return a new object per call, each holding the steps so far.",
+          "tradeoff": "An immutable builder suits configuration, but a driver is one thing in the world: two branches of a chain would then describe two cars."
+        },
+        {
+          "id": "n3-start-after-the-calls",
+          "title": "Start the run in a microtask",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "queueMicrotask(() => this.#next());"
+          },
+          "why": "The first step queued while no run is under way schedules one. The microtask runs after the code that makes the calls, so a whole chain is queued before the first line is logged, and nothing is ever logged from inside a call.",
+          "alternative": "Run the first steps straight away, inside the call.",
+          "tradeoff": "The lines would come out in the same order, but some during the calls and some later, so code after the chain could not count on either; a priority follow-up also needs the whole chain queued first."
+        },
+        {
+          "id": "n4-one-timer-per-wait",
+          "title": "Set one timer for a wait, and carry on from its callback",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "setTimeout(() => this.#next(), step.wait);"
+          },
+          "why": "A wait stops the run and sets a single timer for its length. When it fires, the run carries on with whatever is queued by then, including calls made during the wait, so each wait is counted from the end of the step before it.",
+          "alternative": "Schedule every step at the call, with setTimeout and a running total of the delays so far.",
+          "tradeoff": "Fine for one chain built at once, but a call made during a wait or after the queue has run out needs the time already spent, and every timer is set up front."
+        },
+        {
+          "id": "n5-run-again-later",
+          "title": "Lower the flag when the queue runs out",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 67,
+            "snippet": "this.#running = false;"
+          },
+          "why": "Once the queue is empty no run is under way, so the next call has to schedule one. Lowering the flag here is what lets a driver take new calls after it has finished, instead of queueing them for ever.",
+          "alternative": "Start the run once, from the constructor.",
+          "tradeoff": "It works for a single chain, but a call made after the queue has run out is queued and never runs."
+        },
+        {
+          "id": "n6-car-by-calls",
+          "title": "Track the car by the calls made, not by what has run",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "#riders = new Set();"
+          },
+          "why": "Steps run in call order, so the riders set after a call is exactly the car at the moment that step will run. pick and drop can then decide at the call whether the rider will be there, even before the pick-up has run.",
+          "alternative": "Track who is in the car as the steps run.",
+          "tradeoff": "It mirrors the world more closely, but a bad drop is then found inside a timer, long after the call, where nobody can catch the error."
+        },
+        {
+          "id": "n7-refuse-before-queueing",
+          "title": "Refuse a bad call before it reaches the queue",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "if (!this.#riders.has(name)) throw new RangeError("
+          },
+          "why": "Every check runs before the step is pushed and before the set changes. A refused call therefore leaves the queue and the car as they were, and the caller gets the error at the line that made the mistake.",
+          "alternative": "Queue the call and log an error line when it runs.",
+          "tradeoff": "Nothing throws, so a script with a typo in a name carries on and logs a ride that never happened, and only the log shows it."
+        },
+        {
+          "id": "n8-check-seconds",
+          "title": "Accept only a finite number of seconds, 0 or more",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError("
+          },
+          "why": "Number.isFinite turns away NaN, both infinities and anything that is not a number, a string such as '2' included, without converting it. A negative wait has no meaning, while 0 and fractions are valid waits.",
+          "alternative": "Convert with Number(seconds) and clamp negatives to 0.",
+          "tradeoff": "Forgiving, but a typo such as drive('2s') becomes a wait of NaN, which setTimeout treats as 0, so the ride silently takes no time."
+        },
+        {
+          "id": "n9-default-log",
+          "title": "Fall back to console.log only when no log is given",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "this.#log = log ?? ((line) => console.log(line));"
+          },
+          "why": "The log function makes the driver testable and lets an app send lines anywhere. Leaving it out falls back to console.log, read when a line is logged; anything else that is not a function is refused in the constructor rather than failing on the first line.",
+          "alternative": "Always write to console.log.",
+          "tradeoff": "Simpler, but tests then have to replace a global to read the lines, and an app cannot route them to its own log."
+        }
+      ]
+    }
+  }
+}

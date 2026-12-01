@@ -5488,6 +5488,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Create your own map class, a hash map, in JavaScript: listed among the JavaScript questions of a 2021 Facebook screen, and the one question of a 2023 phone screen.',
         sources: [META_ME8, META_ME6],
+        practice: { label: 'Hash map class with buckets', path: '/javascript/coding/js-hash-map-class' },
       },
       {
         id: 'event-emitter',
@@ -5817,6 +5818,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Implement Promise yourself in JavaScript. In 2020 it was the polyfill the round asked for, picked from the APIs that ES6 and ES2020 added.',
         sources: [MICROSOFT_MS1, MICROSOFT_MS4],
+        practice: { label: 'Promise from scratch', path: '/javascript/coding/js-promise-polyfill' },
       },
       {
         id: 'use-effect-and-batching',
@@ -7069,6 +7071,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Write an UberDriver class whose calls chain, as in new UberDriver().pick("TestUser").pick("Rahul").drive(2).drop("Rahul").drive(4).drop("TestUser").rest(10): it logs that the driver is online, then each pick-up and drop-off in order, waiting the given number of seconds for each drive and rest. A follow-up asked what would change if some riders had priority.',
         sources: [UBER_UB4],
+        practice: { label: 'Chainable ride queue', path: '/javascript/coding/js-chainable-ride-queue' },
       },
       {
         id: 'objects-meeting-time',
@@ -7086,6 +7089,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Task order from dependencies',
         question: 'Print an order in which a set of tasks can run, given the tasks each one depends on: a topological sort.',
         sources: [UBER_UB3],
+        practice: { label: 'Async tasks in dependency order', path: '/javascript/coding/js-dependency-task-runner' },
       },
       {
         id: 'islands-ii',
@@ -8050,6 +8054,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'DOM structure to HTML',
         question: 'Parse a JavaScript DOM structure into HTML, in the second of two one-hour interviews; the account gives no more detail.',
         sources: [BYTEDANCE_TT16],
+        practice: { label: 'DOM object tree to an HTML string', path: '/javascript/coding/js-dom-to-html-string' },
       },
       {
         id: 'string-to-integer',
@@ -9082,6 +9087,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Rewrite a helper from your craft project that converts a currency string to an integer, this time without String prototype methods or other built-ins.',
         sources: [INTUIT_IN12],
+        practice: { label: 'Dollar string to integer cents', path: '/javascript/coding/js-currency-to-cents' },
       },
       {
         id: 'performance-and-react-internals',
@@ -12472,6 +12478,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Thousands separators',
         question: 'Format a number with a comma between every group of three digits.',
         sources: [SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'Thousands separators by hand', path: '/javascript/coding/js-thousands-separator' },
       },
       {
         id: 'queues-and-stacks',
@@ -12751,6 +12758,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Trimming a string by hand',
         question: 'Remove the spaces at the start and the end of a string.',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Trim a string without trim()', path: '/javascript/coding/js-trim-by-hand' },
       },
       {
         id: 'two-sum',
@@ -13315,6 +13323,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Flattening a nested object',
         question: 'Write a function that flattens a nested object into a single level, the first of three tasks in a one-hour screen.',
         sources: [NETFLIX_NF3_SCREEN_2025],
+        practice: { label: 'Flatten an object to dot keys', path: '/javascript/coding/js-flatten-object-keys' },
       },
       {
         id: 'expect-tobe-matchers',
@@ -13323,6 +13332,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Assertion matchers like expect and toBe',
         question: 'Write expect and toBe style test matchers, the second task of the same one-hour screen.',
         sources: [NETFLIX_NF3_SCREEN_2025],
+        practice: { label: 'Test matchers from scratch', path: '/javascript/coding/js-expect-matchers' },
       },
       {
         id: 'two-async-calls-partial-failure',

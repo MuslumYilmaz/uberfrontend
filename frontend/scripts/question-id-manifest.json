@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T15:00:10.125Z",
+  "generatedAt": "2026-12-01T03:41:01.971Z",
   "entries": [
     {
       "tech": "angular",
@@ -929,6 +929,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-chainable-ride-queue",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-color-contrast-ratio",
       "file": "javascript/coding.json"
     },
@@ -989,6 +995,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-currency-to-cents",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-curry-function",
       "file": "javascript/coding.json"
     },
@@ -1037,6 +1049,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-dependency-task-runner",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-dom-find-node",
       "file": "javascript/coding.json"
     },
@@ -1044,6 +1062,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-dom-to-html-string",
       "file": "javascript/coding.json"
     },
     {
@@ -1091,6 +1115,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-expect-matchers",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-fetch-json-timeout",
       "file": "javascript/coding.json"
     },
@@ -1104,6 +1134,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-flatten-depth",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-flatten-object-keys",
       "file": "javascript/coding.json"
     },
     {
@@ -1140,6 +1176,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-group-by",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-hash-map-class",
       "file": "javascript/coding.json"
     },
     {
@@ -1266,6 +1308,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-promise-any",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-promise-polyfill",
       "file": "javascript/coding.json"
     },
     {
@@ -1409,6 +1457,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-thousands-separator",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-three-sum",
       "file": "javascript/coding.json"
     },
@@ -1428,6 +1482,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-timer-manager-and-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-trim-by-hand",
       "file": "javascript/coding.json"
     },
     {

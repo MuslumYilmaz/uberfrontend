@@ -1,0 +1,121 @@
+{
+  "questionId": "js-promise-polyfill",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const PENDING = 'pending';\nconst FULFILLED = 'fulfilled';\nconst REJECTED = 'rejected';\n\nexport default class MyPromise {\n  // Private fields: code outside the class can neither read nor change the outcome.\n  #state = PENDING;\n  #result = undefined;\n  #reactions = [];\n\n  constructor(executor) {\n    if (typeof executor !== 'function') throw new TypeError('MyPromise: the executor must be a function');\n    const { resolve, reject } = this.#createResolvers();\n    try {\n      executor(resolve, reject);\n    } catch (error) {\n      reject(error);\n    }\n  }\n\n  // A resolve and reject pair. Only the first call of either counts, even one that starts following a thenable.\n  #createResolvers() {\n    let alreadyResolved = false;\n    const resolve = (value) => {\n      if (alreadyResolved) return;\n      alreadyResolved = true;\n      this.#resolveWith(value);\n    };\n    const reject = (reason) => {\n      if (alreadyResolved) return;\n      alreadyResolved = true;\n      this.#settle(REJECTED, reason);\n    };\n    return { resolve, reject };\n  }\n\n  #resolveWith(value) {\n    if (value === this) {\n      this.#settle(REJECTED, new TypeError('MyPromise: a promise cannot be resolved with itself'));\n      return;\n    }\n    if (value === null || (typeof value !== 'object' && typeof value !== 'function')) {\n      this.#settle(FULFILLED, value);\n      return;\n    }\n    let then;\n    try {\n      then = value.then; // read once: a getter may throw, or return something else the next time\n    } catch (error) {\n      this.#settle(REJECTED, error);\n      return;\n    }\n    if (typeof then !== 'function') {\n      this.#settle(FULFILLED, value);\n      return;\n    }\n    // Follow the thenable in a microtask, with a fresh pair: only its first call back counts.\n    queueMicrotask(() => {\n      const { resolve, reject } = this.#createResolvers();\n      try {\n        then.call(value, resolve, reject);\n      } catch (error) {\n        reject(error); // ignored when the thenable has already called back\n      }\n    });\n  }\n\n  #settle(state, result) {\n    this.#state = state;\n    this.#result = result;\n    for (const reaction of this.#reactions) this.#schedule(reaction);\n    this.#reactions = [];\n  }\n\n  // Runs one registered callback after the current synchronous code, in a microtask, so before any timer.\n  #schedule({ onFulfilled, onRejected, resolve, reject }) {\n    queueMicrotask(() => {\n      const fulfilled = this.#state === FULFILLED;\n      const callback = fulfilled ? onFulfilled : onRejected;\n      if (typeof callback !== 'function') {\n        if (fulfilled) resolve(this.#result);\n        else reject(this.#result);\n        return;\n      }\n      try {\n        resolve(callback(this.#result));\n      } catch (error) {\n        reject(error);\n      }\n    });\n  }\n\n  then(onFulfilled, onRejected) {\n    return new MyPromise((resolve, reject) => {\n      const reaction = { onFulfilled, onRejected, resolve, reject };\n      if (this.#state === PENDING) this.#reactions.push(reaction);\n      else this.#schedule(reaction);\n    });\n  }\n\n  catch(onRejected) {\n    return this.then(undefined, onRejected);\n  }\n\n  finally(onFinally) {\n    if (typeof onFinally !== 'function') return this.then(onFinally, onFinally);\n    return this.then(\n      (value) => MyPromise.resolve(onFinally()).then(() => value),\n      (reason) =>\n        MyPromise.resolve(onFinally()).then(() => {\n          throw reason;\n        }),\n    );\n  }\n\n  static resolve(value) {\n    if (value instanceof MyPromise) return value;\n    return new MyPromise((resolve) => resolve(value));\n  }\n\n  static reject(reason) {\n    return new MyPromise((_, reject) => reject(reason));\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "n1-private-state",
+          "title": "Keep the state private, and change it once",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "#state = PENDING;"
+          },
+          "why": "A promise is pending until it settles, then fulfilled with a value or rejected with a reason for good. Private fields mean code outside the class cannot read the state or set it, so the only way to settle is through the resolve and reject functions the executor receives.",
+          "alternative": "Ordinary properties such as this.state and this.value.",
+          "tradeoff": "Easier to inspect in a debugger, but any caller can then overwrite the state or the value and break every chain built on the promise."
+        },
+        {
+          "id": "n2-executor-throws",
+          "title": "Run the executor at once, and turn its throw into a rejection",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "executor(resolve, reject);"
+          },
+          "why": "The executor runs during the constructor, so the code inside it runs before the line after new MyPromise. A throw inside it becomes a rejection, unless resolve or reject was called first, in which case the pair ignores it. The type check comes before the call, so a missing executor throws a TypeError at the caller instead of producing a rejected promise.",
+          "alternative": "Start the executor in a microtask.",
+          "tradeoff": "Every promise would start late, and code that reads a resolve function the executor stored right after the constructor would find it unset."
+        },
+        {
+          "id": "n3-first-call-counts",
+          "title": "Let the first call count, even one that is still pending",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "let alreadyResolved = false;"
+          },
+          "why": "resolve(pendingPromise) settles nothing yet, but it decides the outcome: the promise now follows that one. A flag shared by the resolve and reject pair records the first call, so a later resolve or reject is ignored although the state still says pending. Each thenable the promise follows gets a fresh pair, so it too can answer only once.",
+          "alternative": "Check only whether the state is still pending.",
+          "tradeoff": "Shorter, and right for plain values, but after resolve with a pending promise a second call settles the promise with the wrong result."
+        },
+        {
+          "id": "n4-refuse-itself",
+          "title": "Refuse to resolve a promise with itself",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "if (value === this) {"
+          },
+          "why": "A promise that followed itself would wait for its own result forever. The check rejects it with a TypeError instead, which also covers a then callback that returns the promise then returned.",
+          "alternative": "Leave the case out.",
+          "tradeoff": "Nothing fails loudly: the promise stays pending for ever, and every step chained after it never runs."
+        },
+        {
+          "id": "n5-read-then-once",
+          "title": "Read then once, inside try",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "then = value.then; // read once"
+          },
+          "why": "then can be a getter, which may throw or return a different function the next time. Reading it once into a local and testing that local means the function tested is the one called, and the try turns a throwing getter into a rejection instead of an exception in the caller of resolve.",
+          "alternative": "Test typeof value.then and then call value.then(...).",
+          "tradeoff": "It reads the property twice: a getter with side effects runs twice, and one that throws escapes from resolve."
+        },
+        {
+          "id": "n6-call-the-thenable",
+          "title": "Call the thenable with a fresh pair of functions",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "then.call(value, resolve, reject);"
+          },
+          "why": "Any object or function with a then method is followed, so built-in promises and other libraries interoperate. The method is called with the value as this, and the fresh pair lets only its first answer count. A throw after that answer is ignored by the same pair, and a throw before it rejects.",
+          "alternative": "Follow only instances of MyPromise, by reading their private state.",
+          "tradeoff": "Faster for its own class, but a built-in promise or a thenable from elsewhere becomes a plain value, so await-style code stops waiting for it."
+        },
+        {
+          "id": "n7-run-in-a-microtask",
+          "title": "Run each callback in a microtask",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "#schedule({ onFulfilled, onRejected, resolve, reject }) {"
+          },
+          "why": "queueMicrotask runs the callback after the current synchronous code and before any timer, first in first out. Callbacks therefore never run during then or resolve, the callbacks of one promise keep their order, and a whole chain finishes before a setTimeout queued earlier, as with the built-in Promise.",
+          "alternative": "Schedule callbacks with setTimeout(fn, 0).",
+          "tradeoff": "Promises/A+ allows it and the order within promises stays right, but every step then waits for a timer turn: a chain finishes after timers queued earlier, and browsers hold timers nested more than a few levels deep to at least 4 ms."
+        },
+        {
+          "id": "n8-pass-the-result-on",
+          "title": "Pass the result on when there is no callback for it",
+          "anchor": {
+            "lineStart": 80,
+            "lineEnd": 80,
+            "snippet": "if (typeof callback !== 'function') {"
+          },
+          "why": "then(onFulfilled) with no onRejected must still reject the next promise, and catch must let a value through. Passing the value to resolve and the reason to reject keeps the outcome the same along the chain until a callback for it appears.",
+          "alternative": "Treat a missing callback as the identity function for both outcomes.",
+          "tradeoff": "It looks symmetrical, but a rejection would then fulfil the next promise with the reason, so an error disappears halfway down the chain."
+        },
+        {
+          "id": "n9-finally-waits",
+          "title": "Let finally wait, then pass the original result on",
+          "anchor": {
+            "lineStart": 108,
+            "lineEnd": 108,
+            "snippet": "(value) => MyPromise.resolve(onFinally()).then(() => value),"
+          },
+          "why": "MyPromise.resolve of what onFinally returns waits for a promise or thenable it returned, and then hands back the original value; the rejected branch throws the original reason again. A throw from onFinally, or a rejection of what it returned, skips that and becomes the result.",
+          "alternative": "Call onFinally and return this promise unchanged.",
+          "tradeoff": "Simpler, but cleanup that returns a promise is not waited for, and a failed cleanup goes unnoticed."
+        }
+      ]
+    }
+  }
+}

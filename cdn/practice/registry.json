@@ -3594,6 +3594,27 @@
     "assetRef": "questions/javascript/debug.json#js-debug-spoken-prefix-review"
   },
   {
+    "id": "js-chainable-ride-queue",
+    "family": "question",
+    "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
+    "route": "/javascript/coding/js-chainable-ride-queue",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a driver class whose calls chain and then run in order on a clock: log each pick-up and drop-off, wait for each drive and rest, and refuse calls that cannot work before they reach the queue.",
+    "tags": [
+      "classes",
+      "timers",
+      "async",
+      "design-patterns",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-chainable-ride-queue"
+  },
+  {
     "id": "js-palindrome-check",
     "family": "question",
     "title": "Check if a String Is a Palindrome",
@@ -3774,6 +3795,27 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-concurrency-map-limit"
+  },
+  {
+    "id": "js-currency-to-cents",
+    "family": "question",
+    "title": "Convert a Dollar String to Integer Cents by Hand",
+    "route": "/javascript/coding/js-currency-to-cents",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "56' into an integer number of cents by reading it one character at a time, with no String methods or parsing built-ins, and reject every malformed amount with an error type that says why.",
+    "tags": [
+      "parsing",
+      "strings",
+      "numbers",
+      "validation",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-currency-to-cents"
   },
   {
     "id": "js-count-vowels",
@@ -4158,6 +4200,28 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-delegated-events-2"
+  },
+  {
+    "id": "js-dependency-task-runner",
+    "family": "question",
+    "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
+    "route": "/javascript/coding/js-dependency-task-runner",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Run async tasks in dependency order: each starts the moment its dependencies finish, independent ones run side by side, a failure stops only what depends on it, and a cycle is named before anything runs.",
+    "tags": [
+      "async",
+      "promise",
+      "concurrency",
+      "algorithms",
+      "data-structures",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-dependency-task-runner"
   },
   {
     "id": "js-cookie-sessionstorage-localstorage",
@@ -4666,6 +4730,26 @@
     "assetRef": "questions/javascript/debug.json#js-debug-nullish-defaults"
   },
   {
+    "id": "js-flatten-object-keys",
+    "family": "question",
+    "title": "Flatten a Nested Object into Dot-Separated Keys",
+    "route": "/javascript/coding/js-flatten-object-keys",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "name': 'Ana' }. Arrays are opened too, with their indexes as keys.",
+    "tags": [
+      "objects",
+      "recursion",
+      "flatten",
+      "traversal"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-flatten-object-keys"
+  },
+  {
     "id": "js-flatten-once",
     "family": "question",
     "title": "Flatten One Level",
@@ -4726,6 +4810,26 @@
     "updatedAt": "2026-11-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-folder-access-over-time"
+  },
+  {
+    "id": "js-thousands-separator",
+    "family": "question",
+    "title": "Format a Number with Thousands Separators",
+    "route": "/javascript/coding/js-thousands-separator",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "891'. NumberFormat are left out of this exercise. The tests check the result, not how you build it.",
+    "tags": [
+      "numbers",
+      "strings",
+      "edge-cases",
+      "utilities"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-thousands-separator"
   },
   {
     "id": "js-format-date-timezone",
@@ -4813,6 +4917,27 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-group-by"
+  },
+  {
+    "id": "js-hash-map-class",
+    "family": "question",
+    "title": "Hash Map Class: Buckets, Collisions and Resizing",
+    "route": "/javascript/coding/js-hash-map-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a key-value map on an array of buckets: hash each key to a bucket, keep keys that collide apart, match keys as Map does, and double the table as it fills up.",
+    "tags": [
+      "data-structures",
+      "hash-map",
+      "classes",
+      "iteration",
+      "algorithms"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-hash-map-class"
   },
   {
     "id": "js-current-trends",
@@ -5170,6 +5295,28 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-lodash-get"
+  },
+  {
+    "id": "js-promise-polyfill",
+    "family": "question",
+    "title": "Implement Promise from Scratch: then, catch and finally",
+    "route": "/javascript/coding/js-promise-polyfill",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Build a Promise class from scratch: an executor that runs at once, a result that settles once, callbacks that run later in a fixed order, and chains that follow the promises and thenables their callbacks return.",
+    "tags": [
+      "promise",
+      "async",
+      "microtasks",
+      "event-loop",
+      "polyfills",
+      "classes"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-promise-polyfill"
   },
   {
     "id": "js-promise-all",
@@ -5936,6 +6083,29 @@
     "assetRef": "questions/javascript/coding.json#js-unique-array"
   },
   {
+    "id": "js-dom-to-html-string",
+    "family": "question",
+    "title": "Render a DOM Object Tree to an HTML String",
+    "route": "/javascript/coding/js-dom-to-html-string",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Turn a tree of element objects, each with a tag, attributes and children, into HTML text: escape text and attribute values, write void elements without closing tags, follow the rules for boolean attributes, and refuse what cannot be written.",
+    "tags": [
+      "dom",
+      "html",
+      "strings",
+      "recursion",
+      "tree",
+      "security",
+      "xss"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-dom-to-html-string"
+  },
+  {
     "id": "js-resolve-package-exports",
     "family": "question",
     "title": "Resolve package.json Exports (Import vs Require)",
@@ -6402,6 +6572,28 @@
     "assetRef": "questions/javascript/coding.json#js-take-latest"
   },
   {
+    "id": "js-expect-matchers",
+    "family": "question",
+    "title": "Test Matchers from Scratch: toBe, toEqual, not and toThrow",
+    "route": "/javascript/coding/js-expect-matchers",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write the function behind check(value).toBe(expected): toBe, a deep toEqual, toThrow with an expected class or message, and a not that inverts each, failing with an AssertionError and a readable message.",
+    "tags": [
+      "testing",
+      "deep-equality",
+      "equality",
+      "error-handling",
+      "closure",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-expect-matchers"
+  },
+  {
     "id": "js-testing-edge-cases-strategy",
     "family": "question",
     "title": "Testing Strategy: Edge Cases and Boundaries",
@@ -6462,6 +6654,26 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-throttle"
+  },
+  {
+    "id": "js-trim-by-hand",
+    "family": "question",
+    "title": "Trim Whitespace from a String Without trim()",
+    "route": "/javascript/coding/js-trim-by-hand",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Write trimWhitespace(text), which removes the whitespace at the start and at the end of a string and keeps everything in between.",
+    "tags": [
+      "strings",
+      "loops",
+      "edge-cases",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-trim-by-hand"
   },
   {
     "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",

@@ -1,0 +1,121 @@
+{
+  "questionId": "js-dom-to-html-string",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);\nconst TAG_NAME = /^[A-Za-z][A-Za-z0-9-]*$/;\nconst ATTRIBUTE_NAME = /^[A-Za-z_][A-Za-z0-9_:.-]*$/;\nconst ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' };\n\n// One pass over the text, so an ampersand that escaping adds is never escaped again.\nconst escapeHtml = (text) => text.replace(/[&<>\"']/g, (char) => ENTITIES[char]);\n\nfunction renderAttributes(attrs) {\n  let html = '';\n  for (const [name, value] of Object.entries(attrs)) {\n    if (!ATTRIBUTE_NAME.test(name)) throw new TypeError(`toHtml: ${JSON.stringify(name)} is not a valid attribute name`);\n    if (value === false || value === null || value === undefined) continue;\n    if (value === true) {\n      html += ` ${name}`;\n    } else if (typeof value === 'string' || typeof value === 'number') {\n      html += ` ${name}=\"${escapeHtml(String(value))}\"`;\n    } else {\n      throw new TypeError(`toHtml: the value of ${name} must be a string, a number, a boolean, null or undefined`);\n    }\n  }\n  return html;\n}\n\nfunction renderNode(node) {\n  if (node === null || node === undefined || typeof node === 'boolean') return '';\n  if (typeof node === 'string') return escapeHtml(node);\n  if (typeof node === 'number') return String(node);\n  if (typeof node !== 'object' || Array.isArray(node)) {\n    throw new TypeError('toHtml: a node must be an element, a string, a number, a boolean, null or undefined');\n  }\n  const { tag } = node;\n  if (typeof tag !== 'string' || !TAG_NAME.test(tag)) throw new TypeError(`toHtml: ${String(tag)} is not a valid tag name`);\n  const attrs = node.attrs ?? {};\n  const children = node.children ?? [];\n  const open = `<${tag}${renderAttributes(attrs)}>`;\n  if (VOID_TAGS.has(tag)) {\n    if (children.length > 0) throw new TypeError(`toHtml: <${tag}> is a void element and cannot have children`);\n    return open;\n  }\n  return `${open}${children.map((child) => renderNode(child)).join('')}</${tag}>`;\n}\n\nexport default function toHtml(node) {\n  return renderNode(node);\n}\n",
+      "nodes": [
+        {
+          "id": "n1-void-elements",
+          "title": "List the void elements once",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "const VOID_TAGS = new Set("
+          },
+          "why": "HTML defines a fixed set of elements that can never have content, and a browser reads a closing tag such as </br> as a stray tag of its own. A Set of their names answers the question in one lookup per element.",
+          "alternative": "Write every element with a closing tag, or self-close the empty ones as in XML.",
+          "tradeoff": "Simpler, but <br></br> is an error in HTML, and a slash such as <div/> does not close a normal element, so the next content ends up inside it."
+        },
+        {
+          "id": "n2-escape-in-one-pass",
+          "title": "Escape in one pass",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "text.replace(/[&<>\"']/g, (char) => ENTITIES[char])"
+          },
+          "why": "Each of the five characters is looked up once and replaced by its entity, and the output is never scanned again, so the ampersand of an entity already written stays as it is. The same function serves text and attribute values, which are always double-quoted.",
+          "alternative": "Five replaceAll calls in a row.",
+          "tradeoff": "Equally correct when the ampersand goes first; in any other order every entity written earlier gets its ampersand escaped a second time."
+        },
+        {
+          "id": "n3-check-attribute-names",
+          "title": "Check attribute names against an allow-list",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "if (!ATTRIBUTE_NAME.test(name)) throw new TypeError"
+          },
+          "why": "A value is escaped inside its quotes, but a name is written as it is. A name with a space, a quote or an equals sign could close the tag or add an attribute such as an event handler, so only letters, digits, underscores, hyphens, colons and dots get through.",
+          "alternative": "Escape names like values.",
+          "tradeoff": "Nothing breaks out, but the result is an attribute no browser recognises, and the caller never hears that the name was wrong."
+        },
+        {
+          "id": "n4-leave-out-false",
+          "title": "Leave out false, null and undefined",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (value === false || value === null || value === undefined) continue;"
+          },
+          "why": "A boolean attribute is on whenever it is present, whatever its value, so disabled=\"false\" still disables the element. The only way to write false is to leave the attribute out, and null and undefined mean no value at all.",
+          "alternative": "Skip every falsy value.",
+          "tradeoff": "Shorter, but tabindex=\"0\" and value=\"\" are meaningful values that would disappear."
+        },
+        {
+          "id": "n5-bare-name-for-true",
+          "title": "Write true as the name alone",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "html += ` ${name}`;"
+          },
+          "why": "HTML reads a bare name as the attribute being on, which is the short form browsers and serialisers use for checked, disabled and open.",
+          "alternative": "Write name=\"name\" or name=\"\".",
+          "tradeoff": "Both mean the same to a browser, but the output no longer matches the stated form, and name=\"true\" suggests that name=\"false\" would turn it off."
+        },
+        {
+          "id": "n6-nothing-for-empty-values",
+          "title": "Render nothing only for null, undefined and the booleans",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (node === null || node === undefined || typeof node === 'boolean') return '';"
+          },
+          "why": "Conditions such as isAdmin && button leave false in the children, and those must not show up as text. Naming the four values keeps 0 and the empty string, which are text.",
+          "alternative": "Return nothing for every falsy node.",
+          "tradeoff": "One check instead of three, but a count of 0 vanishes from the page."
+        },
+        {
+          "id": "n7-check-the-tag",
+          "title": "Refuse a tag that is not a name",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "if (typeof tag !== 'string' || !TAG_NAME.test(tag)) throw new TypeError"
+          },
+          "why": "The tag is written twice, unescaped. A tag such as img src=x onerror=alert(1) would become markup of its own, and a missing tag would print undefined, so anything but letters, digits and hyphens after a first letter is refused, nested arrays and plain objects without a tag included.",
+          "alternative": "Write whatever tag arrives.",
+          "tradeoff": "No checks to maintain, but the renderer passes any markup a caller puts into a tag straight into the page."
+        },
+        {
+          "id": "n8-void-children-throw",
+          "title": "Throw when a void element has children",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "if (children.length > 0) throw new TypeError"
+          },
+          "why": "A browser would move such children out of the element, so the page would not match the tree. Throwing reports the mistake in the tree where it is made.",
+          "alternative": "Drop the children of a void element.",
+          "tradeoff": "Nothing throws, but content the caller meant to show disappears without a word."
+        },
+        {
+          "id": "n9-render-children-in-order",
+          "title": "Render the children in order and join them",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "children.map((child) => renderNode(child)).join"
+          },
+          "why": "Each child is a node like any other, so the same function renders it, and joining with the empty string adds no whitespace, which would show up as spaces between inline elements.",
+          "alternative": "Join the children with line breaks for readability.",
+          "tradeoff": "Easier to read in a file, but a line break between inline elements renders as a space on the page."
+        }
+      ]
+    }
+  }
+}
