@@ -7373,7 +7373,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-memoization"
   },

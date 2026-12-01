@@ -6399,7 +6399,11 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Basic memoization example\nfunction memoize(fn) {\n  const cache = {};\n  return function(...args) {\n    const key = JSON.stringify(args);\n    if (cache[key]) {\n      console.log('Fetching from cache:', key);\n      return cache[key];\n    }\n    console.log('Calculating result for:', key);\n    const result = fn(...args);\n    cache[key] = result;\n    return result;\n  };\n}\n\n// Slow recursive function (Fibonacci)\nfunction slowFib(n) {\n  if (n <= 1) return n;\n  return slowFib(n - 1) + slowFib(n - 2);\n}\n\n// Memoized version\nconst fastFib = memoize(slowFib);\n\nconsole.log(fastFib(10)); // Calculates\nconsole.log(fastFib(10)); // Returns from cache"
+          "code": "// A generic memoize helper. A Map with has() also caches results such as 0 or ''.\nfunction memoize(fn) {\n  const cache = new Map();\n  return function (...args) {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn.apply(this, args);\n    cache.set(key, result);\n    return result;\n  };\n}\n\n// The recursive calls go through the memoized fib, so each value is computed once\nconst fib = memoize((n) => (n <= 1 ? n : fib(n - 1) + fib(n - 2)));\n\nconsole.log(fib(40)); // 102334155: values 0 to 40 computed once each\nconsole.log(fib(40)); // 102334155, straight from the cache"
+        },
+        {
+          "type": "text",
+          "text": "Two details decide whether this works. The recursion has to go through the cache: wrapping an existing function, as in <code>memoize(slowFib)</code>, caches only the outer call, because <code>slowFib</code> still calls itself directly and the first <code>fib(40)</code> still makes more than 300 million calls. And the lookup has to use <code>has()</code>: a check such as <code>if (cache[key])</code> treats a cached 0, empty string or <code>false</code> as missing and computes it again."
         },
         {
           "type": "text",
@@ -6416,7 +6420,7 @@
             [
               "Purpose",
               "Reduce repeated computation by caching results.",
-              "<code>fastFib(40)</code> runs almost instantly after the first call."
+              "<code>fib(40)</code> computes each value once instead of making 331,160,281 calls."
             ],
             [
               "Cache Key",
@@ -6443,7 +6447,7 @@
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Using Map for better performance\nfunction memoizeMap(fn) {\n  const cache = new Map();\n  return function(...args) {\n    const key = args.toString();\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n}\n\nconst add = (a, b) => a + b;\nconst memoizedAdd = memoizeMap(add);\n\nconsole.log(memoizedAdd(2, 3)); // 5 (calculated)\nconsole.log(memoizedAdd(2, 3)); // 5 (cached)"
+          "code": "// Using Map for better performance\nfunction memoizeMap(fn) {\n  const cache = new Map();\n  return function(...args) {\n    const key = JSON.stringify(args); // args.toString() gives ['a,b'] and ['a', 'b'] the same key\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n}\n\nconst add = (a, b) => a + b;\nconst memoizedAdd = memoizeMap(add);\n\nconsole.log(memoizedAdd(2, 3)); // 5 (calculated)\nconsole.log(memoizedAdd(2, 3)); // 5 (cached)"
         },
         {
           "type": "text",
@@ -6451,12 +6455,12 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Real-World Use Cases</strong>\n\n- **React’s useMemo() and useCallback():** Prevent re-rendering by memoizing values or functions between renders.\n- **API call optimization:** Cache API responses to avoid fetching the same data multiple times.\n- **Dynamic programming:** In problems like Fibonacci, factorial, or pathfinding (e.g., Dijkstra’s algorithm), memoization avoids redundant recursive calls.\n- **Machine learning pipelines:** Memoizing preprocessing steps for repeated datasets."
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Real-World Use Cases</strong>\n\n- **React’s useMemo() and useCallback():** Keep a computed value or a function the same between renders, so a child wrapped in <code>React.memo</code> can skip re-rendering.\n- **API call optimization:** Cache API responses to avoid fetching the same data multiple times.\n- **Dynamic programming:** In problems that solve the same smaller problem many times, such as Fibonacci, climbing stairs or edit distance, memoization avoids redundant recursive calls.\n- **Machine learning pipelines:** Memoizing preprocessing steps for repeated datasets."
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Example: API response caching\nasync function memoizedFetch(url) {\n  const cache = memoizedFetch.cache || (memoizedFetch.cache = {});\n  if (cache[url]) return cache[url];\n  const response = await fetch(url);\n  const data = await response.json();\n  cache[url] = data;\n  return data;\n}\n\n// First call fetches from network, second from cache\nawait memoizedFetch('https://api.example.com/data');\nawait memoizedFetch('https://api.example.com/data');"
+          "code": "// Example: API response caching. The promise is cached, so concurrent calls share one request.\nconst responses = new Map();\n\nfunction memoizedFetch(url) {\n  if (!responses.has(url)) {\n    const request = fetch(url)\n      .then((response) => {\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        return response.json();\n      })\n      .catch((error) => {\n        responses.delete(url); // keep no failure in the cache: the next call retries\n        throw error;\n      });\n    responses.set(url, request);\n  }\n  return responses.get(url);\n}\n\n// Both calls share one network request\nconst url = 'https://api.example.com/data';\nawait Promise.all([memoizedFetch(url), memoizedFetch(url)]);"
         },
         {
           "type": "text",
@@ -6469,7 +6473,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-01",
     "seo": {
       "title": "JavaScript memoization: when it helps, backfires, and cache pitfalls",
       "description": "Memoization speeds up repeated pure work, but it can waste memory or cache the wrong thing when inputs are large, impure, or rarely reused."
