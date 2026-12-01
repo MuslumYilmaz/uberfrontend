@@ -1,0 +1,147 @@
+{
+  "id": "monitors-and-alerts-console",
+  "title": "Design a Monitors and Alerts Console with Live Status and Charts",
+  "description": "Design a monitors and alerts console: monitor CRUD and its key endpoints, a status list kept current by conditional polling, a time-series chart with thresholds and alert periods, and alert state changes that reach the right people.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "charts",
+    "concurrency",
+    "error-handling",
+    "frontend-architecture",
+    "http-cache",
+    "performance",
+    "real-time",
+    "state-management"
+  ],
+  "companies": [
+    "datadog"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Monitors and Alerts Console Frontend System Design",
+    "description": "Design a monitors and alerts console: monitor CRUD endpoints, live status by conditional polling, threshold charts and alert state changes."
+  },
+  "premiumPreview": {
+    "summary": "Design the frontend of a monitors and alerts console, from monitor CRUD and its key endpoints to a live status list, a chart with thresholds and the alert state changes engineers act on.",
+    "learningOutcomes": [
+      "Define the key monitor endpoints, with idempotent creates and versioned saves.",
+      "Keep a status list current with conditional polling that slows down in hidden tabs.",
+      "Chart a metric with threshold lines, alert bands and gaps, all from server data.",
+      "Report each change into Alert once, to the people who follow the monitor."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of a load spike, the typed monitor and API contracts, the data source rules and the walkthrough of two engineers saving one monitor."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/monitors-and-alerts-console.md",
+    "primaryKeyword": "monitors and alerts console frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for an app that manages monitors, shows their live status and charts their metrics with alerts.",
+    "readerPromise": "The reader can explain monitor CRUD endpoints, a status list kept current by conditional polling, a chart that draws thresholds, alert bands and gaps from server data, versioned saves and alert notices that fire once.",
+    "uniqueAngle": "Follow one load monitor through a deploy that pushes it to Warn and Alert, with the server evaluating every state and the console polling, charting and announcing exactly what the server decided.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "datadog",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-software-engineer-frontend-france-october-1-2024-accepted-offer-positive-3bd8f875/",
+        "sourceTitle": "Datadog senior software engineer, frontend, France, October 2024 (Taro)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Taro: Datadog senior software engineer, frontend, France, October 2024",
+      "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-software-engineer-frontend-france-october-1-2024-accepted-offer-positive-3bd8f875/",
+      "company": "datadog",
+      "publisher": "Taro",
+      "date": "2024-10",
+      "note": "A senior frontend loop in France, with an offer, whose design round asked for an app that handles monitors; the candidate kept to the frontend design and its key endpoints and treated the backend as a black box. This case practises that question; the design and wording are ours."
+    },
+    {
+      "label": "Taro: Datadog software engineer, front end, New York, July 2021",
+      "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/software-engineer-front-end-new-york-ny-july-1-2021-no-offer-positive-2833c42b/",
+      "company": "datadog",
+      "publisher": "Taro",
+      "date": "2021-07",
+      "note": "A front end loop in New York whose take-home was a small web app that monitors load, with time-series data in a chart and alerts. This case practises that question; the design and wording are ours."
+    },
+    {
+      "label": "Taro: Datadog senior frontend engineer, Paris, April 2021",
+      "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-frontend-engineer-paris-april-1-2021-accepted-offer-positive-f33dca98/",
+      "company": "datadog",
+      "publisher": "Taro",
+      "date": "2021-04",
+      "note": "A senior frontend loop in Paris with the same take-home: a load monitoring web app with a time-series chart and alerts. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the frontend of an app where engineers create monitors on metrics, such as average CPU load above a threshold, and watch their state. A list shows every monitor with its live status. A detail page charts the metric with its thresholds and the periods it alerted. Walk through the key endpoints, how status stays current, how the chart shows thresholds, and how alert state changes reach the user.",
+    "constraints": [
+      "Monitor evaluation is a backend black box.",
+      "A team owns hundreds of monitors.",
+      "Two engineers may edit one monitor at once."
+    ],
+    "expectedDecisions": [
+      "Keep evaluation on the server: the list and the detail page show the state, transitions and series the API returns, and the browser never recomputes an alert from chart points.",
+      "Poll one status snapshot with an ETag at about the evaluation interval, slow down in hidden tabs, and announce only transitions into Alert for monitors the user follows.",
+      "Draw thresholds from the definition and alert periods from the transitions over a series the server rolls up to the chart width, with gaps where data is missing."
+    ],
+    "prerequisites": [
+      "HTTP conditional requests",
+      "Time-series charts",
+      "ARIA live regions"
+    ],
+    "coreSkills": [
+      "CRUD endpoint design",
+      "Polling with conditional requests",
+      "Time-series chart semantics",
+      "Accessible status changes"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "The server evaluates monitors; the browser never computes alert state.",
+        "The chart draws thresholds and alert periods from server data."
+      ],
+      "strongSignals": [
+        "Status polling uses ETags and slows down in hidden tabs.",
+        "Edits send If-Match, and a 412 shows the newer monitor."
+      ],
+      "expertStretch": "Previewing a threshold against past data before saving.",
+      "redFlag": "Treating a missing point as zero on the chart."
+    }
+  },
+  "contentSchemaVersion": 2
+}

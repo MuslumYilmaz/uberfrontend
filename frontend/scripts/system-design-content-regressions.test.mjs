@@ -89,6 +89,14 @@ const pilotExpectations = {
   'credit-card-application-page': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'ai-voice-shopping-assistant': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'object-triage-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'shared-calendar-frontend': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'web-file-browser': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'config-driven-widget-builder': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'authenticated-app-component-architecture': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'monitors-and-alerts-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'schema-driven-admin-forms': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'pet-adoption-app-front-to-back': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'electric-meter-usage-portal': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -719,6 +727,329 @@ for (const contract of [
 assert.match(triageContractCode, /interface FlagRequest \{\n  status: TriageStatus;\n  baseVersion: number;\n  requestId: string;\n\}/);
 // Positions travel apart from the triage fields, so a burst of position updates never touches the queue.
 assert.doesNotMatch(triageContractCode, /interface ObjectReport \{[^}]*\b(?:lat|lon)\b/, 'A report must not carry positions');
+
+const calendar = bundleText('shared-calendar-frontend');
+const calendarContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('shared-calendar-frontend', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(calendar, /everything behind its schema stays a black box/i, 'The GraphQL server must own events, series and competing edits');
+assert.match(calendar, /whole weeks in the viewer's zone/i, 'Both views must fetch whole weeks');
+assert.match(calendar, /an alias only names the response/i, 'Aliases must not split the cached weeks');
+assert.match(calendar, /Both views select one fragment/i, 'One fragment must serve both grids');
+assert.match(calendar, /moves a reference between cached weeks/i, 'A move across a week boundary must update both cached weeks');
+assert.match(calendar, /expands a repeating series in the series' zone/i, 'Series must expand in their own zone');
+assert.match(calendar, /an all-day event is a plain date with no zone/i, 'All-day events must stay dates');
+assert.match(calendar, /sends the version it started from/i, 'Edits must carry their base version');
+assert.match(calendar, /does not replay what it missed/i, 'A reconnect must refetch instead of trusting the subscription');
+for (const contract of [
+  'CalendarView',
+  'EditScope',
+  'TimedSpan',
+  'AllDaySpan',
+  'Occurrence',
+  'WeekWindow',
+  'PendingEdit',
+  'CalendarState',
+  'EditInput',
+  'EditResult',
+  'CalendarChange',
+  'CalendarClient',
+]) {
+  assert.match(
+    calendarContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Shared calendar must define ${contract}`,
+  );
+}
+// An all-day event is a date range with no instant and no zone, so no viewer sees it on another day.
+assert.match(calendarContractCode, /interface AllDaySpan \{\n  __typename: 'AllDaySpan';\n  startDate: string;\n  endDate: string;\n\}/);
+// Each week of a month is its own aliased field over a time window, never a cursor page.
+assert.match(calendarContractCode, /w0: occurrences\(calendarIds: \$ids, start: \$s0, end: \$e0\)/);
+assert.doesNotMatch(calendarContractCode, /\b(?:first|after|cursor|offset)\s*:/, 'The week query must not page with cursors');
+
+const fileBrowser = bundleText('web-file-browser');
+const fileBrowserContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('web-file-browser', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(fileBrowser, /One cache keyed by folder id/i, 'Folders must load into one cache keyed by folder id');
+assert.match(fileBrowser, /renders only the rows in view/i, 'A large folder must render only the rows in view');
+assert.match(fileBrowser, /position never identifies what is selected/i, 'Selection must hold ids, not row positions');
+assert.match(fileBrowser, /One taken name does not fail the batch/i, 'A taken name must not fail a whole move');
+assert.match(fileBrowser, /Replace carries the version of the file it replaces/i, 'Replace must name the version it overwrites');
+assert.match(fileBrowser, /Dragging is never the only path/i, 'Every drag must have a path without dragging');
+for (const contract of [
+  'DriveItem',
+  'FolderEntry',
+  'Selection',
+  'ConflictChoice',
+  'TransferStatus',
+  'TransferItem',
+  'BrowserState',
+  'FolderPage',
+  'ItemResult',
+  'MoveRequest',
+  'ChangeEvent',
+  'FileApi',
+]) {
+  assert.match(
+    fileBrowserContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `File browser must define ${contract}`,
+  );
+}
+// Select-all travels as a folder id and exceptions, never as every id of a big folder.
+assert.match(fileBrowserContractCode, /\{ mode: 'all-except'; folderId: string; excluded: Set<string>; anchorId: string \| null \}/);
+// A move answers per item, so one taken name cannot fail the batch.
+assert.match(fileBrowserContractCode, /move\(request: MoveRequest, signal: AbortSignal\): Promise<ItemResult\[\]>/);
+// Selection never stores row positions.
+assert.doesNotMatch(fileBrowserContractCode, /\b(?:selectedIndex|selectedRows|rowIndex)\b/, 'Selection must not hold row positions');
+
+const widgetBuilder = bundleText('config-driven-widget-builder');
+const widgetBuilderContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('config-driven-widget-builder', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(widgetBuilder, /black box behind its publish and delivery contract/i, 'The config service must stay behind its contract');
+assert.match(widgetBuilder, /never carries script, HTML, CSS or addresses to fetch/i, 'A config must stay data');
+assert.match(widgetBuilder, /The host app supplies everything that runs/i, 'All code must come from the host app');
+assert.match(widgetBuilder, /upgrades older props forward in memory/i, 'Older props must upgrade on arrival');
+assert.match(widgetBuilder, /never downgrades props/i, 'A runtime must not guess at a newer version');
+assert.match(widgetBuilder, /gate every client trusts/i, 'Publish validation must be the gate');
+assert.match(widgetBuilder, /newest published revision that client can render/i, 'Delivery must follow the caller capabilities');
+assert.match(widgetBuilder, /shows its fallback alone/i, 'A failing widget must not take its page down');
+for (const contract of [
+  'ActionRef',
+  'WidgetNode',
+  'WidgetDocument',
+  'FieldIssue',
+  'Checked',
+  'WidgetView',
+  'WidgetDefinition',
+  'SlotState',
+  'WidgetHost',
+  'Registry',
+  'DeliveryReply',
+  'ConfigClient',
+  'PublishReply',
+]) {
+  assert.match(
+    widgetBuilderContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Widget builder must define ${contract}`,
+  );
+}
+// A fetch names the runtime and what it can render, so the service never sends a revision the app cannot read.
+assert.match(widgetBuilderContractCode, /fetch\(\n    placement: string,\n    runtimeVersion: string,\n    capabilities: string\[\],/);
+// Actions are references the host resolves; a config never carries markup or a handler.
+assert.doesNotMatch(widgetBuilderContractCode, /\b(?:html|innerHTML|script|handler|onClick)\s*:/i, 'A config must not carry markup or code');
+
+const authApp = bundleText('authenticated-app-component-architecture');
+const authAppContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('authenticated-app-component-architecture', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(authApp, /renders SessionProvider above the router/i, 'The session must live once above the router');
+assert.match(authApp, /the API, not the guard, enforces access/i, 'A route guard must not be the security boundary');
+assert.match(authApp, /HttpOnly, Secure, SameSite cookie scoped to the refresh path/i, 'The refresh token must stay out of page scripts');
+assert.match(authApp, /one refresh that every concurrent 401 waits on/i, 'Concurrent 401s must share one refresh');
+assert.match(authApp, /Web Lock/, 'Tabs must take turns refreshing');
+assert.match(authApp, /the comment keeps its text/i, 'An expired session must keep the user\'s work');
+assert.match(authApp, /never sign out on a network error/i, 'A network error must not sign the user out');
+for (const contract of [
+  'SessionStatus',
+  'SessionUser',
+  'SessionState',
+  'HttpMethod',
+  'PausedRequest',
+  'AuthMessage',
+  'RefreshResult',
+  'AuthClient',
+  'ApiResult',
+  'ApiClient',
+  'AuthChannel',
+]) {
+  assert.match(
+    authAppContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Authenticated app must define ${contract}`,
+  );
+}
+// The session that components read carries no token; only the refresh result that ApiClient consumes does.
+assert.doesNotMatch(authAppContractCode, /interface SessionState \{[^}]*\b(?:accessToken|refreshToken|token)\b/, 'Session state must not hold a token');
+assert.doesNotMatch(authAppContractCode, /\brefreshToken\b/, 'No browser type may carry the refresh token');
+// A paused request remembers whose it was, so it never replays for another user.
+assert.match(authAppContractCode, /interface PausedRequest \{[^}]*userId: string;/);
+assert.match(authAppContractCode, /replayPaused\(userId: string\): Promise<number>;/);
+// Sign-in goes through ApiClient, which keeps the token and hands components only the user.
+assert.match(authAppContractCode, /signIn\(email: string, password: string, signal: AbortSignal\): Promise<SessionUser \| null>;/);
+
+const monitors = bundleText('monitors-and-alerts-console');
+const monitorsContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('monitors-and-alerts-console', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(monitors, /notification delivery are a backend black box/i, 'Evaluation must stay behind the endpoints');
+assert.match(monitors, /The browser never decides that a monitor alerted/i, 'Alert state must come from the server');
+assert.match(monitors, /polls one status snapshot every 30 seconds with If-None-Match/i, 'Status must be polled conditionally');
+assert.match(monitors, /A hidden tab polls every few minutes/i, 'Hidden tabs must poll less');
+assert.match(monitors, /A missing point stays a gap, never a zero/i, 'Missing data must not be drawn as zero');
+assert.match(monitors, /a 412 returns their monitor/i, 'A stale save must not overwrite a colleague');
+assert.match(monitors, /one in-app notice and one polite announcement/i, 'A change into Alert must be reported once');
+assert.match(monitors, /Status as of/, 'A late list must say how old it is');
+for (const contract of [
+  'MonitorState',
+  'MonitorDefinition',
+  'Monitor',
+  'MonitorStatus',
+  'Transition',
+  'SeriesPage',
+  'ConsoleState',
+  'StatusPoll',
+  'SaveResult',
+  'PreviewReply',
+  'MonitorsApi',
+]) {
+  assert.match(
+    monitorsContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Monitors console must define ${contract}`,
+  );
+}
+// A missing point is null, never a number, so a chart cannot draw it as zero.
+assert.match(monitorsContractCode, /points: Array<\[time: string, value: number \| null\]>;/);
+// Saves and deletes name the version they were based on.
+assert.match(monitorsContractCode, /update\(id: string, definition: MonitorDefinition, ifMatchVersion: number\)/);
+assert.match(monitorsContractCode, /remove\(id: string, ifMatchVersion: number\)/);
+// The browser keeps no alert evaluation of its own.
+assert.doesNotMatch(monitorsContractCode, /\b(?:evaluate|computeState|isAlerting)\s*\(/, 'The console must not evaluate monitors');
+
+const schemaForms = bundleText('schema-driven-admin-forms');
+const schemaFormsContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('schema-driven-admin-forms', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(schemaForms, /Nothing in the schema is code/i, 'A schema must stay data');
+assert.match(schemaForms, /renders a fallback that names the field and blocks submit/i, 'An unknown field type must block submit');
+assert.match(schemaForms, /The server evaluates the same rules/i, 'The server must run the same rules');
+assert.match(schemaForms, /a hidden field is neither validated nor sent/i, 'Hidden fields must not be validated or sent');
+assert.match(schemaForms, /keeps values whose paths still exist/i, 'A newer schema must keep values by path');
+assert.match(schemaForms, /agree by test rather than by shared code/i, 'Both evaluators must run one fixture file');
+for (const contract of [
+  'FieldValue',
+  'Condition',
+  'Rule',
+  'OptionsSource',
+  'FieldSchema',
+  'FormSchema',
+  'FormPhase',
+  'FormState',
+  'FieldProps',
+  'FieldDefinition',
+  'FieldRegistry',
+  'SubmitResult',
+  'FormsGateway',
+  'EvaluateRules',
+]) {
+  assert.match(
+    schemaFormsContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Schema forms must define ${contract}`,
+  );
+}
+// Conditions and rules are closed data; nothing in a schema holds a function or a code string to run.
+assert.doesNotMatch(schemaFormsContractCode, /\b(?:expression|script|code): string/, 'A schema must not carry code strings');
+assert.doesNotMatch(schemaFormsContractCode, /interface FieldSchema \{[^}]*=>/, 'A field schema must not hold functions');
+// A submission names the schema version it was filled against.
+assert.match(schemaFormsContractCode, /submit\(formId: string, schemaVersion: number, requestId: string,/);
+
+const adoption = bundleText('pet-adoption-app-front-to-back');
+const adoptionContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('pet-adoption-app-front-to-back', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(adoption, /each back-end service stays a black box behind the API contract/i, 'The back end must stay behind the API');
+assert.match(adoption, /the phone never downloads every pet/i, 'Search must run on the server');
+assert.match(adoption, /a reply for an older query is ignored/i, 'A late search reply must not win');
+assert.match(adoption, /photos travel from the CDN to the phone without passing the API/i, 'Photos must come from the CDN');
+assert.match(adoption, /saves the step to the server with the version it started from/i, 'The draft must save per step with a version');
+assert.match(adoption, /a local copy covers a dropped connection/i, 'A dropped connection must not lose a step');
+assert.match(adoption, /checks in the same call that the pet is still available/i, 'Submit must check the pet');
+assert.match(adoption, /keeps every adopter answer/i, 'Adopter answers must survive a move to another pet');
+for (const contract of [
+  'PetStatus',
+  'StepId',
+  'PetQuery',
+  'PhotoRef',
+  'PetCard',
+  'PetDetail',
+  'Answer',
+  'ApplicationDraft',
+  'LocalDraft',
+  'SearchPage',
+  'SaveStepReply',
+  'SubmitReply',
+  'AdoptionApi',
+]) {
+  assert.match(
+    adoptionContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Pet adoption must define ${contract}`,
+  );
+}
+// Each saved step names the version it was based on, and submit carries an idempotency key.
+assert.match(adoptionContractCode, /saveStep\(applicationId: string, step: StepId, answers: Answer\[\], baseVersion: number\)/);
+assert.match(adoptionContractCode, /submit\(applicationId: string, idempotencyKey: string\)/);
+// An answer says whom it is about, so adopter answers can move to another pet.
+assert.match(adoptionContractCode, /scope: 'adopter' \| 'pet';/);
+// Photos are variants with widths, never one full-size address.
+assert.doesNotMatch(adoptionContractCode, /\bphotoUrl\s*:/, 'A listing must not carry one full-size photo address');
+
+const meterPortal = bundleText('electric-meter-usage-portal');
+const meterPortalContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('electric-meter-usage-portal', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(meterPortal, /The browser never sums raw reads/i, 'Usage totals must come from the server');
+assert.match(meterPortal, /cut in the meter's time zone/i, 'Days must follow the meter, not the viewer');
+assert.match(meterPortal, /23 or 25 bars/i, 'Daylight-saving days must keep their real number of hours');
+assert.match(meterPortal, /A missing read is a gap with a label, never a zero/i, 'A missing read must never chart as zero');
+assert.match(meterPortal, /the series gets a new revision/i, 'A late read must reach the portal as a new revision');
+assert.match(meterPortal, /the server decides which meters a request may read/i, 'The server must scope every request');
+assert.match(meterPortal, /The bars are one tab stop/i, 'The chart must work from the keyboard');
+for (const contract of [
+  'Granularity',
+  'ReadQuality',
+  'UsagePoint',
+  'UsageSeries',
+  'BillingPeriod',
+  'ViewerScope',
+  'PortalState',
+  'UsageQuery',
+  'UsageResult',
+  'AccountMatch',
+  'UsageClient',
+]) {
+  assert.match(
+    meterPortalContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Meter portal must define ${contract}`,
+  );
+}
+// A missing read has no value rather than a zero, and every series names the zone its days were cut in.
+assert.match(meterPortalContractCode, /kwh: number \| null;/);
+assert.match(meterPortalContractCode, /interface UsageSeries \{[^}]*timeZone: string;[^}]*revision: string;/);
+// An admin lookup always carries a reason.
+assert.match(meterPortalContractCode, /searchAccounts\(text: string, reason: string, signal: AbortSignal\)/);
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);

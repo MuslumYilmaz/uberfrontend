@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="scf-zone-title scf-zone-desc">
+  <title id="scf-zone-title">A New York standup seen from Istanbul across a clock change</title>
+  <desc id="scf-zone-desc">A standup repeats on Mondays at 09:30 New York time. On Monday 2 March 2026 it is 09:30 in New York, 14:30 UTC and 17:30 in Istanbul. The US clocks go forward on Sunday 8 March. On Monday 9 March it is still 09:30 in New York, but 13:30 UTC and 16:30 in Istanbul.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">The series keeps New York time; UTC and Istanbul move</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="430" y="112">Monday 2 March</text>
+    <text x="750" y="112">Monday 9 March</text>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="48" y="168" font-size="15" font-weight="700">New York</text>
+    <text x="48" y="188" font-size="12" fill="#526078">the series zone</text>
+    <text x="48" y="278" font-size="15" font-weight="700">UTC instant</text>
+    <text x="48" y="298" font-size="12" fill="#526078">what the server returns</text>
+    <text x="48" y="388" font-size="15" font-weight="700">Istanbul</text>
+    <text x="48" y="408" font-size="12" fill="#526078">the viewer, UTC+3 all year</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="330" y="140" width="200" height="70" rx="12"/>
+    <rect x="330" y="250" width="200" height="70" rx="12"/>
+    <rect x="330" y="360" width="200" height="70" rx="12"/>
+    <rect x="650" y="140" width="200" height="70" rx="12"/>
+    <rect x="650" y="250" width="200" height="70" rx="12"/>
+    <rect x="650" y="360" width="200" height="70" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="346" y="170" font-size="17" font-weight="700">09:30</text>
+    <text x="346" y="192" font-size="12" fill="#526078">EST, UTC-5</text>
+    <text x="346" y="280" font-size="17" font-weight="700">14:30</text>
+    <text x="346" y="302" font-size="12" fill="#526078">instant in UTC</text>
+    <text x="346" y="390" font-size="17" font-weight="700">17:30</text>
+    <text x="346" y="412" font-size="12" fill="#526078">drawn on Ana's grid</text>
+    <text x="666" y="170" font-size="17" font-weight="700">09:30</text>
+    <text x="666" y="192" font-size="12" fill="#526078">EDT, UTC-4, unchanged</text>
+    <text x="666" y="280" font-size="17" font-weight="700">13:30</text>
+    <text x="666" y="302" font-size="12" fill="#526078">one hour earlier</text>
+    <text x="666" y="390" font-size="17" font-weight="700">16:30</text>
+    <text x="666" y="412" font-size="12" fill="#526078">one hour earlier</text>
+  </g>
+  <path d="M590 130V440" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="590" y="466" font-family="Arial, sans-serif" font-size="13" fill="#172033" text-anchor="middle">Sunday 8 March: US clocks go forward one hour</text>
+  <text x="48" y="508" font-family="Arial, sans-serif" font-size="14" fill="#526078">The server expands the series in its own zone; the browser converts each instant to the viewer's zone only to draw it.</text>
+</svg>

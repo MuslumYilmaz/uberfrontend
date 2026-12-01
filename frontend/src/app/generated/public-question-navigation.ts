@@ -400,6 +400,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "trivia",
+    "title": "How do you handle text that overflows its container?",
+    "route": "/css/trivia/css-text-overflow-ellipsis"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
     "title": "How does z-index work in CSS?",
     "route": "/css/trivia/css-z-index"
   },
@@ -420,6 +426,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What are CSS custom properties (variables) and how are they used?",
     "route": "/css/trivia/css-custom-properties"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
+    "title": "What are CSS preprocessors such as Sass and Less used for?",
+    "route": "/css/trivia/css-preprocessors-sass-less"
   },
   {
     "tech": "css",
@@ -474,6 +486,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the purpose of the float and clear properties?",
     "route": "/css/trivia/css-float-clear"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
+    "title": "When two vertical margins collapse into one, how do you stop it?",
+    "route": "/css/trivia/css-collapsing-margins"
   },
   {
     "tech": "css",
@@ -1042,6 +1060,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "A page holds a same-origin iframe: how can the two communicate?",
+    "route": "/javascript/trivia/js-page-iframe-communication"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "AI UX in Frontend Apps: handling latency, streaming, trust, and failures",
     "route": "/javascript/trivia/ai-ux-integration-challenges"
   },
@@ -1126,6 +1150,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?",
+    "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
     "route": "/javascript/trivia/js-current-trends"
   },
@@ -1150,6 +1180,24 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How would you find out why a website loads as a blank page?",
+    "route": "/javascript/trivia/js-blank-page-on-load"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How would you implement lazy loading yourself?",
+    "route": "/javascript/trivia/js-lazy-loading-intersection-observer"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How would you load a CSS file dynamically?",
+    "route": "/javascript/trivia/js-load-css-dynamically"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How would you maintain conversation state in a chat app like ChatGPT?",
     "route": "/javascript/trivia/chat-conversation-state-management"
   },
@@ -1162,6 +1210,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How would you structure a GitHub repository for a project you start from scratch?",
+    "route": "/javascript/trivia/js-structure-new-repository"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "HTTP Caching in Frontend: Cache-Control, ETag, Last-Modified, and 304",
     "route": "/javascript/trivia/http-caching-basics"
   },
@@ -1170,6 +1224,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "In JavaScript, how many different methods can you make an object?",
     "route": "/javascript/trivia/js-object-creation-methods"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
+    "route": "/javascript/trivia/js-browser-tabs-processes-threads"
   },
   {
     "tech": "javascript",
@@ -1282,6 +1342,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Should computing load sit on the frontend or the backend?",
+    "route": "/javascript/trivia/js-compute-on-frontend-or-backend"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
     "route": "/javascript/trivia/sse-vs-websocket-real-time"
   },
@@ -1314,6 +1380,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "undefined vs not defined in JavaScript",
     "route": "/javascript/trivia/js-undefined-vs-not-defined"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Users report a button they cannot click: how do you handle it, and what happens when you click a button?",
+    "route": "/javascript/trivia/js-button-cannot-be-clicked"
   },
   {
     "tech": "javascript",
@@ -1360,6 +1432,24 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What does HTTP/2 add over HTTP/1.1, and how is multiplexing different from keep-alive?",
+    "route": "/javascript/trivia/js-http2-vs-http1-keep-alive"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What does window.history do?",
+    "route": "/javascript/trivia/js-window-history-api"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What happens after you type a URL into the browser and press Enter?",
+    "route": "/javascript/trivia/js-what-happens-when-you-type-a-url"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is currying in JavaScript?",
     "route": "/javascript/trivia/js-currying"
   },
@@ -1380,6 +1470,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is prompt engineering, and how does it relate to frontend features?",
     "route": "/javascript/trivia/prompt-engineering-frontend"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is separation of concerns, and do you prefer single-file components or a component split by language?",
+    "route": "/javascript/trivia/js-separation-of-concerns-single-file-components"
   },
   {
     "tech": "javascript",
@@ -1414,8 +1510,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is the difference between iteration and recursion?",
+    "route": "/javascript/trivia/js-iteration-vs-recursion"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is the difference between reflow and repaint in browsers?",
     "route": "/javascript/trivia/js-repaint-reflow"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between unit testing and integration testing?",
+    "route": "/javascript/trivia/js-unit-vs-integration-testing"
   },
   {
     "tech": "javascript",
@@ -1450,6 +1558,24 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Where are a function's variables kept, and how are primitive values and objects stored in memory?",
+    "route": "/javascript/trivia/js-variables-stack-heap-memory"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Which current web technologies do you know, such as service workers?",
+    "route": "/javascript/trivia/js-service-workers-modern-web-apis"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Which XMLHttpRequest property makes a request carry cookies, and what is the fetch equivalent?",
+    "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Why didn't tree shaking remove my unused import? sideEffects and barrels",
     "route": "/javascript/trivia/js-tree-shaking"
   },
@@ -1470,6 +1596,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why does my click handler fire twice? Bubbling, capturing, and event delegation",
     "route": "/javascript/trivia/js-event-delegation"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Why does requestAnimationFrame help performance, and when does it run relative to the browser's repaint?",
+    "route": "/javascript/trivia/js-request-animation-frame"
   },
   {
     "tech": "javascript",
@@ -1500,6 +1632,18 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why is this undefined in my callback? Detached methods, arrows, and bind",
     "route": "/javascript/trivia/js-this-keyword"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Why not inline every image as base64?",
+    "route": "/javascript/trivia/js-base64-inline-images"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "You used Axios: how does it differ from Ajax?",
+    "route": "/javascript/trivia/js-axios-vs-ajax-fetch-xhr"
   },
   {
     "tech": "react",
@@ -1618,8 +1762,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
+    "title": "How does Material UI's design system use the theme to decide the colors of its components?",
+    "route": "/react/trivia/react-component-library-theming"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
     "title": "How does React’s concurrent rendering improve performance?",
     "route": "/react/trivia/react-concurrent-rendering"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "How does routing work in React, and how does React Router handle it?",
+    "route": "/react/trivia/react-router-client-side-routing"
   },
   {
     "tech": "react",
@@ -1674,6 +1830,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the significance of keys in lists in React?",
     "route": "/react/trivia/react-keys-in-lists"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What is useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref"
   },
   {
     "tech": "react",
@@ -1864,6 +2026,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "vue",
     "kind": "trivia",
+    "title": "How does Vue implement its array methods?",
+    "route": "/vue/trivia/vue-array-methods-reactivity"
+  },
+  {
+    "tech": "vue",
+    "kind": "trivia",
     "title": "How does Vue interpolate reactive state into the DOM?",
     "route": "/vue/trivia/vue-reactive-interpolation-into-dom"
   },
@@ -1944,6 +2112,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What happens when you call methods inside Vue templates?",
     "route": "/vue/trivia/vue-methods-in-templates"
+  },
+  {
+    "tech": "vue",
+    "kind": "trivia",
+    "title": "What is the difference between $attrs and $props in Vue?",
+    "route": "/vue/trivia/vue-attrs-vs-props-fallthrough"
   },
   {
     "tech": "vue",

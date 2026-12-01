@@ -1,0 +1,53 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface RefreshResult {\n  outcome: 'refreshed' | 'expired' | 'revoked';\n  accessToken: string | null;\n  user: SessionUser | null;\n  idleEndsAt: string | null;\n  absoluteEndsAt: string | null;\n}\n\ninterface AuthClient {\n  refresh(signal: AbortSignal): Promise<RefreshResult>;\n  signIn(email: string, password: string, signal: AbortSignal): Promise<RefreshResult>;\n  signOut(signal: AbortSignal): Promise<void>;\n}\n\ntype ApiResult<T> =\n  | { kind: 'ok'; data: T }\n  | { kind: 'paused'; request: PausedRequest }\n  | { kind: 'forbidden' }\n  | { kind: 'failed'; status: number | null };\n\ninterface ApiClient {\n  send<T>(method: HttpMethod, path: string, body: string | null, signal: AbortSignal): Promise<ApiResult<T>>;\n  signIn(email: string, password: string, signal: AbortSignal): Promise<SessionUser | null>;\n  replayPaused(userId: string): Promise<number>;\n  clear(): void;\n}\n\ninterface AuthChannel {\n  post(message: AuthMessage): void;\n  listen(handler: (message: AuthMessage) => void): () => void;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "authenticated-app-component-architecture-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Auth endpoints and what the tracker does with each",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the app does"
+      ],
+      "rows": [
+        [
+          "POST /auth/sign-in with email and password",
+          "200 with the access token, user and end times, and a Set-Cookie for the refresh token",
+          "Token to ApiClient, the rest to SessionProvider; broadcast signed-in"
+        ],
+        [
+          "POST /auth/refresh with the cookie and a custom header",
+          "200 with a new access token and a rotated cookie; 401 when expired or revoked",
+          "Update both stores, or set expired and open ReauthDialog"
+        ],
+        [
+          "POST /auth/sign-out",
+          "204, the cookie cleared and its token family revoked",
+          "Clear caches, broadcast signed-out and show sign-in"
+        ],
+        [
+          "Any API request with a bearer token",
+          "401 when the token expired; 403 when a permission is missing",
+          "Pause and refresh on 401; explain a 403 and refresh permissions"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Warnings, dialogs and focus around the session",
+      "text": "Before the server's idle limit, an alert dialog says how much time is left and puts focus on Stay signed in, so one key press extends the session, as WCAG 2.2 asks of time limits. ReauthDialog is a modal dialog that says why it opened, keeps the page inert behind it and returns focus to the control that started the request. After a guard redirect and sign-in, focus lands on the page's main heading, and a sign-in page reached because another tab signed out says so in text."
+    }
+  ]
+}

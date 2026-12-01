@@ -1,0 +1,133 @@
+{
+  "id": "authenticated-app-component-architecture",
+  "title": "Design the Component Architecture of an Authenticated Web App",
+  "description": "Design the component architecture of a signed-in web app: one session above the router, guards that shape the screen while the API enforces access, tokens kept out of page scripts, and an expired session that keeps the user's work.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "authentication",
+    "components",
+    "concurrency",
+    "cookies",
+    "error-handling",
+    "frontend-architecture",
+    "guards",
+    "routing",
+    "security",
+    "state-management"
+  ],
+  "companies": [
+    "amazon"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Authenticated App Component Architecture System Design",
+    "description": "Design the component tree of a signed-in app: one session provider, route guards, in-memory tokens, a shared refresh and cross-tab sign-out."
+  },
+  "premiumPreview": {
+    "summary": "Design the component architecture of a signed-in project tracker where one session provider sits above the router, tokens stay out of page scripts, and an expired session keeps the user's work.",
+    "learningOutcomes": [
+      "Place the session, the route guards and permission checks in the component tree without spreading tokens.",
+      "Keep the refresh token in an HttpOnly cookie and the access token in memory, with one shared refresh.",
+      "Recover from a session that expires mid-action and replay the paused request for the same user.",
+      "Coordinate refreshes and sign-out across tabs with a lock and a broadcast channel."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of a comment saved after the session ran out, the typed session and client contracts, the auth endpoint semantics and the failure playbook."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/authenticated-app-component-architecture.md",
+    "primaryKeyword": "authenticated app component architecture",
+    "searchIntent": "Prepare a frontend system design answer on the component architecture of a web app with sign-in, guarded routes and token refresh.",
+    "readerPromise": "The reader can explain where the session lives in the component tree, why route guards shape the screen while the API enforces access, how tokens are stored and refreshed once across requests and tabs, and how an expired session differs from a sign-out.",
+    "uniqueAngle": "Follow one long comment through an expired session, a failed refresh, a sign-in and a replay, then two tabs that refresh at once and a sign-out that reaches both.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "amazon",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/1503301/",
+        "sourceTitle": "Amazon front end engineer loop, October 2021 (LeetCode)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "LeetCode: Amazon front end engineer loop, October 2021",
+      "url": "https://leetcode.com/discuss/post/1503301/",
+      "company": "amazon",
+      "publisher": "LeetCode",
+      "date": "2021-10",
+      "note": "A front end engineer account with no offer lists a loop round that walked through the component architecture of an application, with questions on authentication. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the component architecture of a project tracker web app. People sign in, browse projects, edit tasks and write long comments, and some pages are for project admins only. Walk through the component tree, where the session lives and how routes are guarded. Then cover where tokens are stored and refreshed, a session that expires while someone saves a comment, and signing out with several tabs open.",
+    "constraints": [
+      "The API checks every request on its own.",
+      "Page scripts never read a refresh token.",
+      "People keep several tabs open for hours."
+    ],
+    "expectedDecisions": [
+      "Put one session provider above the router that holds status, user and permissions but no token, with layout routes as guards and a permission gate for actions.",
+      "Keep the refresh token in an HttpOnly cookie and the access token in the API client's memory, and share one refresh between concurrent 401s and, through a lock, between tabs.",
+      "Treat an expired session as an interruption that keeps the page and replays the paused request after sign-in, and a sign-out as a broadcast that clears every tab."
+    ],
+    "prerequisites": [
+      "Cookies and SameSite",
+      "Client-side routing",
+      "HTTP 401 and 403"
+    ],
+    "coreSkills": [
+      "Component boundaries for auth state",
+      "Token storage and refresh",
+      "Recovering from expiry mid-action",
+      "Cross-tab session coordination"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "The session lives once, above the router, without tokens.",
+        "Guards shape the screen; the API enforces access."
+      ],
+      "strongSignals": [
+        "Concurrent 401s share one refresh, and tabs take turns.",
+        "Expiry keeps the user's work and replays it after sign-in."
+      ],
+      "expertStretch": "A refresh that returns another user reloads the tab.",
+      "redFlag": "Tokens in localStorage, read by components."
+    }
+  },
+  "contentSchemaVersion": 2
+}

@@ -1,0 +1,133 @@
+{
+  "id": "electric-meter-usage-portal",
+  "title": "Design an Electric Meter Usage Portal for Customers and Admins",
+  "description": "Design an electric meter usage portal: customer and admin views with server-checked access, usage from 15-minute reads to billing periods in the meter's time zone, honest gaps and estimates, and an accessible chart.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "caching",
+    "charts",
+    "date-time",
+    "error-handling",
+    "frontend-architecture",
+    "loading-states",
+    "roles",
+    "state-management",
+    "time-zones",
+    "ux"
+  ],
+  "companies": [
+    "capital-one"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Electric Meter Usage Portal Frontend System Design",
+    "description": "Design an electric meter usage portal: customer and admin views, usage from 15-minute reads to billing periods, honest gaps and an accessible chart."
+  },
+  "premiumPreview": {
+    "summary": "Design an electric meter usage portal where customers and admins read the same server-computed usage, cut in the meter's time zone, with gaps, estimates and late reads shown as they are.",
+    "learningOutcomes": [
+      "Fetch usage by meter, granularity and range, and cache each series with its revision.",
+      "Cut days and billing periods in the meter's time zone, including daylight-saving days.",
+      "Draw missing reads as gaps, estimates with a pattern and late reads as revised.",
+      "Give customers and admins one chart and table with server-checked access."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of two billing periods compared, the typed usage contracts, the usage service semantics and the late-read walkthrough."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/electric-meter-usage-portal.md",
+    "primaryKeyword": "electric meter usage portal",
+    "searchIntent": "Prepare a frontend system design answer for an electric meter usage web app with customer and admin views.",
+    "readerPromise": "The reader can explain server-computed usage at several granularities, day boundaries in the meter's time zone, billing periods, honest display of missing, estimated and revised reads, role-scoped views and an accessible chart with a table.",
+    "uniqueAngle": "Follow one customer comparing two billing periods and one late read that arrives after the bill, with the usage service computing every total and the portal drawing each read's quality.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "capital-one",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/interview-question/1277236/capital-one-power-day-questions/",
+        "sourceTitle": "Capital One Power Day questions, June 2021 (LeetCode)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "LeetCode: Capital One Power Day questions, June 2021",
+      "url": "https://leetcode.com/discuss/interview-question/1277236/capital-one-power-day-questions/",
+      "company": "capital-one",
+      "publisher": "LeetCode",
+      "date": "2021-06",
+      "note": "A Power Day account lists a frontend design round on the web app of an electric meter system, where customers and admins see their utility usage, and advises giving the UI and UX design real attention. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "mid",
+    "timeboxMinutes": 15,
+    "candidatePrompt": "Design the web app of an electric meter system. Customers see their own electricity usage, and admins look up any customer to answer questions. Meters report every 15 minutes, but people think in days and billing periods, and some reads arrive late or never. Walk through both views, fetching and charting usage at each granularity, and showing gaps and estimates. Treat the screens and their states as part of the design.",
+    "constraints": [
+      "Customers see only their own meters.",
+      "Some reads arrive late or never.",
+      "Billing periods do not follow calendar months."
+    ],
+    "expectedDecisions": [
+      "Ask the usage service for a series by meter, range and granularity, cut in the meter's time zone, and cache each series with its revision.",
+      "Give every point a quality, so a missing read stays a gap, an estimate carries a pattern and a word, and a late read marks the value revised.",
+      "Share one chart and table between the customer and admin views, with server-checked permissions deciding the meters and details each can see."
+    ],
+    "prerequisites": [
+      "Time zones and daylight saving",
+      "Role-based access",
+      "Accessible charts"
+    ],
+    "coreSkills": [
+      "Usage at several granularities",
+      "Honest gaps and estimates",
+      "Role-scoped views",
+      "Accessible charts and tables"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "A missing read is a gap, never a zero.",
+        "Days follow the meter's time zone."
+      ],
+      "strongSignals": [
+        "The server totals every granularity.",
+        "A late read replaces its estimate as revised."
+      ],
+      "expertStretch": "Daylight-saving days chart 23 or 25 hourly bars.",
+      "redFlag": "Summing a year of raw reads in the browser."
+    }
+  },
+  "contentSchemaVersion": 2
+}

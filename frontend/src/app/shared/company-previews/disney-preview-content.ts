@@ -19,6 +19,8 @@ const DISNEY_D20_URL = `${DISNEY_TARO}/software-engineer-glendale-ca-september-2
 const DISNEY_D20_LABEL = 'Public report: Taro frontend-focused contract role loop, 2024';
 const DISNEY_D21_URL = `${DISNEY_TARO}/software-engineer-new-york-ny-august-18-2023-accepted-offer-neutral-1e34dfa8/`;
 const DISNEY_D21_LABEL = 'Public report: Taro software engineer loop with a React take-home, 2023';
+const DISNEY_D29_URL = `${DISNEY_TARO}/software-engineer-canada-september-1-2019-no-offer-negative-3505625b/`;
+const DISNEY_D29_LABEL = 'Public report: Taro full-stack software engineer loop, 2019';
 const DISNEY_DC8_URL =
   'https://prachub.com/interview-experiences/disney-seniorplus-lead-software-engineer-interview-experience-four-part-onsite-with-a-code-review-and-whiteboard-system-design';
 const DISNEY_DC8_LABEL = 'Public report: PracHub lead software engineer (frontend) loop, 2025';
@@ -550,7 +552,9 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'Sources and evidence limits',
     intro:
       'Every account and Disney page that the process table and the question list cite, once each, with where this page uses it: {reports} public reports and {official} official pages.',
-    items: [],
+    items: [
+      { label: DISNEY_D29_LABEL, url: DISNEY_D29_URL, note: 'A full-stack software engineer candidate with no offer. In the engineering team manager\'s session the candidate walked through the design of a pet adoption mobile app from the front end to the back end; this page uses it for that design question.', kind: 'report' },
+    ],
   },
   cta: {
     kicker: 'Full company practice',

@@ -1,5 +1,567 @@
 [
   {
+    "id": "shared-calendar-frontend",
+    "title": "Design a Shared Calendar App with Week and Month Views",
+    "description": "Design a shared calendar frontend: week and month views fetched by week-aligned ranges, a normalised GraphQL cache that survives paging, recurring events kept in their own time zone, and edits two people make at once.",
+    "discovery": {
+      "teaser": "A month built from cached weeks, a standup that shifts with daylight saving and two teammates dragging one event must leave every grid true.",
+      "guideLabel": "Page through a shared week"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "date-time",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "pagination",
+      "state-management",
+      "time-zones"
+    ],
+    "companies": [
+      "uber"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the frontend of a calendar app a team shares. People switch between week and month views, page through dates and create repeating events. Teammates in different time zones edit the same calendar at once. The API is GraphQL. Walk through how each view queries its dates, how the cache stays correct through paging and edits, and how repeats and time zones render.",
+      "constraints": [
+        "Single occurrences of a repeating event can change.",
+        "Two teammates can edit one event at once.",
+        "A week seen once reappears without a request."
+      ],
+      "expectedDecisions": [
+        "Fetch whole weeks in the viewer's zone: the week view asks for one, and the month view asks for its five or six in one request with an alias per week.",
+        "Normalise occurrences by type and id, and when an edit moves one to another week, take its reference out of one cached week list and add it to the other.",
+        "Let the server expand repeating series in the series' zone, keep all-day events as plain dates, and send each edit with the version it was based on."
+      ],
+      "prerequisites": [
+        "GraphQL fragments",
+        "Normalised caches",
+        "IANA time zones"
+      ],
+      "coreSkills": [
+        "Range-based GraphQL queries",
+        "Normalised cache updates",
+        "Recurrence and time zones",
+        "Concurrent edits"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Week-aligned windows let month and week views share cached results.",
+          "Each occurrence has one id, so one edit updates every view."
+        ],
+        "strongSignals": [
+          "Series expand on the server in the event's own zone.",
+          "A conflict shows the teammate's change instead of overwriting it."
+        ],
+        "expertStretch": "Evicting only the cached weeks a series edit touches.",
+        "redFlag": "Storing all-day events as midnight UTC instants."
+      }
+    }
+  },
+  {
+    "id": "web-file-browser",
+    "title": "Design a Web File Browser for Large Shared Folders",
+    "description": "Design a web file browser: folders that load when opened, a listing that stays fast with tens of thousands of items, selection by id, and uploads and moves that report each item and ask once about taken names.",
+    "discovery": {
+      "teaser": "A folder of 40,000 files, a drop of 40 photos and a move that races a colleague must keep the selection right and ask once about taken names.",
+      "guideLabel": "Follow a move through conflicts"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "drag-drop",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "lazy-loading",
+      "tree",
+      "upload",
+      "virtualization"
+    ],
+    "companies": [
+      "amazon"
+    ],
+    "type": "system-design",
+    "access": "free",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "mid",
+      "timeboxMinutes": 15,
+      "candidatePrompt": "Design the frontend of a web file browser for a shared drive. People open nested folders, some holding tens of thousands of files, and select items by mouse or keyboard. They upload files and folders and move items while colleagues change the same folders. Walk through how folders load, how a big folder stays fast and how selection works. Then cover uploads and moves that hit a taken name, and the API the browser needs.",
+      "constraints": [
+        "A folder can hold tens of thousands of items.",
+        "The server owns names and folder versions.",
+        "Every action works from the keyboard."
+      ],
+      "expectedDecisions": [
+        "Cache children by folder id with the folder version and a cursor, load a folder only when it opens, and let the tree and the listing read that one cache.",
+        "Keep selection as item ids and an anchor, with select-all stored as every item except a list, so paging, sorting and live changes never select the wrong file.",
+        "Send moves and uploads with a request id and take a result per item; ask once about taken names, and send Replace with the version of the file it replaces."
+      ],
+      "prerequisites": [
+        "ARIA tree view",
+        "Cursor pagination",
+        "Conditional requests"
+      ],
+      "coreSkills": [
+        "Lazy folder loading",
+        "Large listings with stable selection",
+        "Per-item results and name conflicts",
+        "Keyboard paths for drag actions"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Folders load when opened, cached by folder id.",
+          "Selection holds item ids, never row positions."
+        ],
+        "strongSignals": [
+          "A move returns a result per item; taken names ask once.",
+          "Replace sends the version of the file it replaces."
+        ],
+        "expertStretch": "Change events patch open folders and mark closed ones stale.",
+        "redFlag": "Loading the whole drive tree at start-up."
+      }
+    }
+  },
+  {
+    "id": "config-driven-widget-builder",
+    "title": "Design a Config-Driven Builder for UI Widgets",
+    "description": "Design a config-driven widget builder and the runtime client apps embed: a versioned config schema, a registry of widget types, validation at three crossings, delivery by runtime capability, and configs treated as untrusted input.",
+    "discovery": {
+      "teaser": "Authors ship widgets without a client release, and an app that has not upgraded or a revision that throws still leaves every host page working.",
+      "guideLabel": "Ship one widget revision"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "components",
+      "error-handling",
+      "frontend-architecture",
+      "lazy-loading",
+      "runtime-validation",
+      "security",
+      "validation",
+      "web-components",
+      "xss"
+    ],
+    "companies": [
+      "uber"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design a builder that lets product teams create UI widgets, such as promo cards and rating prompts, from configuration instead of code. Web apps owned by other teams show those widgets. Walk through the config schema and its versions, the widget registry and where validation happens. Then explain how a client app embeds and upgrades the runtime, and how the system stays safe when a config is wrong or hostile.",
+      "constraints": [
+        "Client apps upgrade on their own schedules.",
+        "A config is untrusted input, even from a colleague.",
+        "One broken widget must not break its page."
+      ],
+      "expectedDecisions": [
+        "Keep configs to data: a widget type, its typeVersion, props its schema allows, and data sources and actions by name that the host app registers.",
+        "Validate in the builder for feedback, on publish as the gate every client trusts, and in the runtime on arrival, with a fallback for each widget.",
+        "Send the runtime version and registered types with each fetch, so the service answers with the newest revision that client can render, and upgrade older props forward in memory."
+      ],
+      "prerequisites": [
+        "JSON Schema",
+        "Content Security Policy",
+        "Semantic versioning"
+      ],
+      "coreSkills": [
+        "Config schema design",
+        "Versioning and migration",
+        "Untrusted input handling",
+        "Embeddable runtimes"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Configs carry data and names; the host app supplies all code.",
+          "Each fetch gets the newest revision that client can render."
+        ],
+        "strongSignals": [
+          "Older widget props upgrade forward in memory on arrival.",
+          "One failing widget falls back alone; the page renders on."
+        ],
+        "expertStretch": "Previewing a revision in every live runtime version.",
+        "redFlag": "Rendering HTML strings from the config into the page."
+      }
+    }
+  },
+  {
+    "id": "authenticated-app-component-architecture",
+    "title": "Design the Component Architecture of an Authenticated Web App",
+    "description": "Design the component architecture of a signed-in web app: one session above the router, guards that shape the screen while the API enforces access, tokens kept out of page scripts, and an expired session that keeps the user's work.",
+    "discovery": {
+      "teaser": "A comment saved after the session ran out and two tabs that refresh at once must keep the user's work, while a sign-out clears every tab.",
+      "guideLabel": "Follow an expired session"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "authentication",
+      "components",
+      "concurrency",
+      "cookies",
+      "error-handling",
+      "frontend-architecture",
+      "guards",
+      "routing",
+      "security",
+      "state-management"
+    ],
+    "companies": [
+      "amazon"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the component architecture of a project tracker web app. People sign in, browse projects, edit tasks and write long comments, and some pages are for project admins only. Walk through the component tree, where the session lives and how routes are guarded. Then cover where tokens are stored and refreshed, a session that expires while someone saves a comment, and signing out with several tabs open.",
+      "constraints": [
+        "The API checks every request on its own.",
+        "Page scripts never read a refresh token.",
+        "People keep several tabs open for hours."
+      ],
+      "expectedDecisions": [
+        "Put one session provider above the router that holds status, user and permissions but no token, with layout routes as guards and a permission gate for actions.",
+        "Keep the refresh token in an HttpOnly cookie and the access token in the API client's memory, and share one refresh between concurrent 401s and, through a lock, between tabs.",
+        "Treat an expired session as an interruption that keeps the page and replays the paused request after sign-in, and a sign-out as a broadcast that clears every tab."
+      ],
+      "prerequisites": [
+        "Cookies and SameSite",
+        "Client-side routing",
+        "HTTP 401 and 403"
+      ],
+      "coreSkills": [
+        "Component boundaries for auth state",
+        "Token storage and refresh",
+        "Recovering from expiry mid-action",
+        "Cross-tab session coordination"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "The session lives once, above the router, without tokens.",
+          "Guards shape the screen; the API enforces access."
+        ],
+        "strongSignals": [
+          "Concurrent 401s share one refresh, and tabs take turns.",
+          "Expiry keeps the user's work and replays it after sign-in."
+        ],
+        "expertStretch": "A refresh that returns another user reloads the tab.",
+        "redFlag": "Tokens in localStorage, read by components."
+      }
+    }
+  },
+  {
+    "id": "monitors-and-alerts-console",
+    "title": "Design a Monitors and Alerts Console with Live Status and Charts",
+    "description": "Design a monitors and alerts console: monitor CRUD and its key endpoints, a status list kept current by conditional polling, a time-series chart with thresholds and alert periods, and alert state changes that reach the right people.",
+    "discovery": {
+      "teaser": "The server decides every monitor state, and the console polls it cheaply, charts it honestly and announces each alert once.",
+      "guideLabel": "Trace one monitor into Alert"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "charts",
+      "concurrency",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "performance",
+      "real-time",
+      "state-management"
+    ],
+    "companies": [
+      "datadog"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the frontend of an app where engineers create monitors on metrics, such as average CPU load above a threshold, and watch their state. A list shows every monitor with its live status. A detail page charts the metric with its thresholds and the periods it alerted. Walk through the key endpoints, how status stays current, how the chart shows thresholds, and how alert state changes reach the user.",
+      "constraints": [
+        "Monitor evaluation is a backend black box.",
+        "A team owns hundreds of monitors.",
+        "Two engineers may edit one monitor at once."
+      ],
+      "expectedDecisions": [
+        "Keep evaluation on the server: the list and the detail page show the state, transitions and series the API returns, and the browser never recomputes an alert from chart points.",
+        "Poll one status snapshot with an ETag at about the evaluation interval, slow down in hidden tabs, and announce only transitions into Alert for monitors the user follows.",
+        "Draw thresholds from the definition and alert periods from the transitions over a series the server rolls up to the chart width, with gaps where data is missing."
+      ],
+      "prerequisites": [
+        "HTTP conditional requests",
+        "Time-series charts",
+        "ARIA live regions"
+      ],
+      "coreSkills": [
+        "CRUD endpoint design",
+        "Polling with conditional requests",
+        "Time-series chart semantics",
+        "Accessible status changes"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "The server evaluates monitors; the browser never computes alert state.",
+          "The chart draws thresholds and alert periods from server data."
+        ],
+        "strongSignals": [
+          "Status polling uses ETags and slows down in hidden tabs.",
+          "Edits send If-Match, and a 412 shows the newer monitor."
+        ],
+        "expertStretch": "Previewing a threshold against past data before saving.",
+        "redFlag": "Treating a missing point as zero on the chart."
+      }
+    }
+  },
+  {
+    "id": "schema-driven-admin-forms",
+    "title": "Design Schema-Driven Forms for a Back-Office Console",
+    "description": "Design a back-office console whose forms come from schemas: a schema with no code in it, a renderer with a field registry, rules that run in the browser and on the server, conditional fields and schema versions.",
+    "discovery": {
+      "teaser": "A promotion form whose fields depend on its type, a check only the server can run and a schema that changes mid-edit must still save the right values.",
+      "guideLabel": "Render forms from schema versions"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "components",
+      "conditional-rendering",
+      "dynamic-ui",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "state-management",
+      "validation"
+    ],
+    "companies": [
+      "shopee"
+    ],
+    "type": "system-design",
+    "access": "free",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "mid",
+      "timeboxMinutes": 15,
+      "candidatePrompt": "Design the frontend of a back-office console whose forms come from schemas, not hand-written pages. Staff use it to set up promotions, edit seller details and approve refunds, and new forms ship without a frontend release. Walk through the schema, the renderer and its field registry, and how validation runs in the browser and on the server. Then cover fields shown only for some answers, and a schema that changes while someone fills it in.",
+      "constraints": [
+        "New forms ship without a frontend release.",
+        "The server re-checks every submitted value.",
+        "Every field works with a screen reader."
+      ],
+      "expectedDecisions": [
+        "Describe each form as data: typed fields, a closed set of rules and declarative conditions, with no code in the schema.",
+        "Render through a field registry that maps each type to a component with one shared contract, and fall back for unknown types without allowing submit.",
+        "Submit with the schema version; the server applies the same conditions and rules, and an outdated version returns the current schema to redraw with values kept by path."
+      ],
+      "prerequisites": [
+        "JSON data structures",
+        "Accessible form errors",
+        "Server-side validation"
+      ],
+      "coreSkills": [
+        "Schema design without code",
+        "Renderer and field registry",
+        "Shared validation rules",
+        "Schema versioning"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "The schema is data that browser and server both read.",
+          "Hidden fields are neither validated nor sent."
+        ],
+        "strongSignals": [
+          "Unknown field types render a fallback that blocks submit.",
+          "An outdated version redraws with values kept by path."
+        ],
+        "expertStretch": "One fixture file keeps both rule evaluators in step.",
+        "redFlag": "Running code strings stored in the schema."
+      }
+    }
+  },
+  {
+    "id": "pet-adoption-app-front-to-back",
+    "title": "Design a Pet Adoption App from Front End to Back End",
+    "description": "Design a pet adoption app from front end to back end: filtered search run by the server, listings with responsive photos, an application that saves step by step and survives interruptions, and the API boundary to the services behind it.",
+    "discovery": {
+      "teaser": "From a search on a bus to an application finished on a laptop, nothing an adopter types is lost, even when the pet is adopted first.",
+      "guideLabel": "Walk one adoption end to end"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "autosave",
+      "error-handling",
+      "filtering",
+      "frontend-architecture",
+      "images",
+      "lazy-loading",
+      "multi-step",
+      "pagination",
+      "responsive",
+      "search"
+    ],
+    "companies": [
+      "disney"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "mid",
+      "timeboxMinutes": 15,
+      "candidatePrompt": "Design a pet adoption app that people mostly use on their phones. They search for pets nearby, filter by species, age, size and how a pet gets on with children or animals, and browse listings with photos. Applying for a pet takes a form that can run to twenty minutes and must survive interruptions. Walk through the app from its screens to the API and the back-end services behind it.",
+      "constraints": [
+        "Most visits come from phones on mobile data.",
+        "A pet can be adopted while someone applies.",
+        "An application takes several sittings."
+      ],
+      "expectedDecisions": [
+        "Keep search state in the URL and let a search service filter, sort by distance and page by cursor, cancelling stale requests and ignoring late replies.",
+        "Serve each photo as CDN variants that the API names, with srcset, a reserved aspect ratio and lazy loading below the first screen.",
+        "Save the application draft to the server at each step with its version, keep a local copy for a dropped connection, and submit once with an idempotency key that also checks the pet's status."
+      ],
+      "prerequisites": [
+        "Responsive images",
+        "REST API design",
+        "Form state"
+      ],
+      "coreSkills": [
+        "Search and filter state",
+        "Responsive images",
+        "Resumable multi-step forms",
+        "Frontend and API boundaries"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Search filters live in the URL and run on the server.",
+          "The application draft saves to the server step by step."
+        ],
+        "strongSignals": [
+          "Photos come as sized variants with reserved space.",
+          "An adopted pet keeps the adopter's answers for another pet."
+        ],
+        "expertStretch": "Splitting adopter answers from pet answers for reuse.",
+        "redFlag": "Downloading every listing to filter on the phone."
+      }
+    }
+  },
+  {
+    "id": "electric-meter-usage-portal",
+    "title": "Design an Electric Meter Usage Portal for Customers and Admins",
+    "description": "Design an electric meter usage portal: customer and admin views with server-checked access, usage from 15-minute reads to billing periods in the meter's time zone, honest gaps and estimates, and an accessible chart.",
+    "discovery": {
+      "teaser": "Two estimated days on a bill, a late read that arrives afterwards and an admin in another time zone must all see usage that matches the bill.",
+      "guideLabel": "Chart a meter's missing days"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "charts",
+      "date-time",
+      "error-handling",
+      "frontend-architecture",
+      "loading-states",
+      "roles",
+      "state-management",
+      "time-zones",
+      "ux"
+    ],
+    "companies": [
+      "capital-one"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficulty": "intermediate",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "mid",
+      "timeboxMinutes": 15,
+      "candidatePrompt": "Design the web app of an electric meter system. Customers see their own electricity usage, and admins look up any customer to answer questions. Meters report every 15 minutes, but people think in days and billing periods, and some reads arrive late or never. Walk through both views, fetching and charting usage at each granularity, and showing gaps and estimates. Treat the screens and their states as part of the design.",
+      "constraints": [
+        "Customers see only their own meters.",
+        "Some reads arrive late or never.",
+        "Billing periods do not follow calendar months."
+      ],
+      "expectedDecisions": [
+        "Ask the usage service for a series by meter, range and granularity, cut in the meter's time zone, and cache each series with its revision.",
+        "Give every point a quality, so a missing read stays a gap, an estimate carries a pattern and a word, and a late read marks the value revised.",
+        "Share one chart and table between the customer and admin views, with server-checked permissions deciding the meters and details each can see."
+      ],
+      "prerequisites": [
+        "Time zones and daylight saving",
+        "Role-based access",
+        "Accessible charts"
+      ],
+      "coreSkills": [
+        "Usage at several granularities",
+        "Honest gaps and estimates",
+        "Role-scoped views",
+        "Accessible charts and tables"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "A missing read is a gap, never a zero.",
+          "Days follow the meter's time zone."
+        ],
+        "strongSignals": [
+          "The server totals every granularity.",
+          "A late read replaces its estimate as revised."
+        ],
+        "expertStretch": "Daylight-saving days chart 23 or 25 hourly bars.",
+        "redFlag": "Summing a year of raw reads in the browser."
+      }
+    }
+  },
+  {
     "id": "object-triage-console",
     "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
     "description": "Design a console where operators flag thousands of live, unidentified objects as known or unknown: a snapshot and a resumable stream, one store, a queue that keeps focus still, and versioned flags that survive conflicts.",

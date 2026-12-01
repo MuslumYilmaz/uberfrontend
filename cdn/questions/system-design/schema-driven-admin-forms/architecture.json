@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Schema, registry and rules shared with the server",
+      "text": "SchemaClient loads FormSchema with its version, and the renderer builds a dependency map from every Condition before asking FieldRegistry for each type. FormState keeps values, touched paths and errors by path, and recomputes visibility only for fields whose conditions mention the field that changed. EvaluateRules runs the closed Rule set in the browser; on submit the server runs the same set with the schemaVersion, skips hidden fields and returns errors by path, or schema-outdated with the current FormSchema.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/schema-driven-admin-forms/schema-form-render-flow.svg",
+      "alt": "Flow from a versioned schema through the schema client, the renderer, the field registry and the conditions to field components and form state, which submits values with the version and gets back errors by path or a newer schema.",
+      "caption": "One schema drives the screen; the server applies the same rules and conditions.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: The schema client loads version 13, the renderer asks the registry for each type, conditions pick the visible fields, and a submission with the version returns errors by path or a 409 with the current schema."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a free-shipping promotion",
+      "steps": [
+        {
+          "title": "The form loads",
+          "text": "An admin opens Create promotion. SchemaClient returns version 13 with the sections Basics, Discount and Limits, and the renderer builds the dependency map once."
+        },
+        {
+          "title": "The type decides the fields",
+          "text": "Basics has a Type select. Percentage shows Discount percent with min 1 and max 90; Free shipping hides it and shows Shipping regions, which is required only for that type."
+        },
+        {
+          "title": "A switch keeps the value",
+          "text": "The admin had typed 15 in Discount percent before switching to Free shipping. The value stays in FormState while hidden, so switching back restores it, but it is neither validated nor sent."
+        },
+        {
+          "title": "The server adds its check",
+          "text": "The browser rules pass on submit. The server runs them again, skips Discount percent because its condition is false, and finds the code SPRING already in use at the path basics.code."
+        },
+        {
+          "title": "The error lands on its field",
+          "text": "The renderer maps basics.code to the Code field, the error summary links to it and takes focus, and the promotion saves once the admin picks a new code."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "The promotion form's field registry",
+      "columns": [
+        "Type",
+        "Component",
+        "Stored value"
+      ],
+      "rows": [
+        [
+          "text",
+          "TextField",
+          "A string"
+        ],
+        [
+          "money",
+          "MoneyField with a currency",
+          "Integer minor units and a currency code"
+        ],
+        [
+          "select",
+          "SelectField, with static or remote options",
+          "The option value"
+        ],
+        [
+          "date-range",
+          "DateRangeField",
+          "Two dates in the business time zone"
+        ],
+        [
+          "region-picker",
+          "RegionPicker, loaded on first use",
+          "A list of region codes"
+        ],
+        [
+          "An unknown type",
+          "FallbackField",
+          "None; submit is blocked and the field is named"
+        ]
+      ]
+    }
+  ]
+}

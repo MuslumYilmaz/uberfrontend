@@ -1977,6 +1977,31 @@
     "assetRef": "questions/css/trivia.json#css-hardware-acceleration"
   },
   {
+    "id": "css-text-overflow-ellipsis",
+    "family": "question",
+    "title": "How do you handle text that overflows its container?",
+    "route": "/css/trivia/css-text-overflow-ellipsis",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "Decide per element whether text should wrap, truncate or scroll.",
+    "tags": [
+      "accessibility",
+      "css",
+      "flexbox",
+      "grid",
+      "layout",
+      "responsive",
+      "text",
+      "typography",
+      "ui"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-text-overflow-ellipsis"
+  },
+  {
     "id": "css-z-index",
     "family": "question",
     "title": "How does z-index work in CSS?",
@@ -2172,6 +2197,32 @@
     "assetRef": "questions/css/trivia.json#css-custom-properties"
   },
   {
+    "id": "css-preprocessors-sass-less",
+    "family": "question",
+    "title": "What are CSS preprocessors such as Sass and Less used for?",
+    "route": "/css/trivia/css-preprocessors-sass-less",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "Sass and Less are stylesheet languages that compile to plain CSS at build time, adding variables, nesting, mixins, functions, loops and partials to keep large stylesheets consistent.",
+    "tags": [
+      "build",
+      "cascade",
+      "compilation",
+      "css",
+      "custom-properties",
+      "maintainability",
+      "mixins",
+      "theming",
+      "tooling",
+      "variables"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-preprocessors-sass-less"
+  },
+  {
     "id": "css-pseudo-classes-elements",
     "family": "question",
     "title": "What are pseudo-classes and pseudo-elements? Give examples.",
@@ -2359,6 +2410,32 @@
     "updatedAt": "2026-04-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-float-clear"
+  },
+  {
+    "id": "css-collapsing-margins",
+    "family": "question",
+    "title": "When two vertical margins collapse into one, how do you stop it?",
+    "route": "/css/trivia/css-collapsing-margins",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "Vertical margins of block boxes in normal flow collapse when nothing separates them: between adjacent siblings, between a parent and its first or last child, and through empty blocks.",
+    "tags": [
+      "border",
+      "box-model",
+      "css",
+      "display",
+      "flexbox",
+      "grid",
+      "layout",
+      "margin",
+      "padding",
+      "spacing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-collapsing-margins"
   },
   {
     "id": "css-cascade-order",
@@ -3233,6 +3310,31 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-three-sum"
+  },
+  {
+    "id": "js-page-iframe-communication",
+    "family": "question",
+    "title": "A page holds a same-origin iframe: how can the two communicate?",
+    "route": "/javascript/trivia/js-page-iframe-communication",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "parent. Beyond postMessage, they can use a MessageChannel, a BroadcastChannel, or the storage event that fires when the other side writes localStorage.",
+    "tags": [
+      "iframe",
+      "embedding",
+      "web-apis",
+      "events",
+      "same-origin",
+      "security",
+      "local-storage",
+      "cookies",
+      "browser"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-page-iframe-communication"
   },
   {
     "id": "js-abortable-helpers",
@@ -4940,6 +5042,31 @@
     "assetRef": "questions/javascript/coding.json#js-hash-map-class"
   },
   {
+    "id": "js-webpack-5-vs-4-and-vite",
+    "family": "question",
+    "title": "Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?",
+    "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "js polyfills. Vite changes the development model instead: it serves source files as native ES modules, pre-bundles only the dependencies, and bundles the app for production.",
+    "tags": [
+      "build",
+      "tooling",
+      "modules",
+      "migration",
+      "caching",
+      "polyfills",
+      "optimization",
+      "performance",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-webpack-5-vs-4-and-vite"
+  },
+  {
     "id": "js-current-trends",
     "family": "question",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
@@ -5057,6 +5184,85 @@
     "assetRef": "questions/javascript/trivia.json#js-compare-two-objects"
   },
   {
+    "id": "js-blank-page-on-load",
+    "family": "question",
+    "title": "How would you find out why a website loads as a blank page?",
+    "route": "/javascript/trivia/js-blank-page-on-load",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Check the evidence in the order the page loads: the HTML that arrived, the console, the network panel, then the root element and its styles.",
+    "tags": [
+      "debugging",
+      "devtools",
+      "errors",
+      "error-handling",
+      "rendering",
+      "script-loading",
+      "spa",
+      "routing",
+      "build",
+      "security"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-blank-page-on-load"
+  },
+  {
+    "id": "js-lazy-loading-intersection-observer",
+    "family": "question",
+    "title": "How would you implement lazy loading yourself?",
+    "route": "/javascript/trivia/js-lazy-loading-intersection-observer",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Start with loading=\"lazy\" on images and iframes.",
+    "tags": [
+      "dom",
+      "images",
+      "imports",
+      "intersection-observer",
+      "layout",
+      "lazy-loading",
+      "modules",
+      "performance",
+      "srcset",
+      "web-apis",
+      "web-performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-lazy-loading-intersection-observer"
+  },
+  {
+    "id": "js-load-css-dynamically",
+    "family": "question",
+    "title": "How would you load a CSS file dynamically?",
+    "route": "/javascript/trivia/js-load-css-dynamically",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Create a link element with rel=\"stylesheet\", insert it where its rules should sit in the cascade, and wrap its load and error events in a promise so the UI that needs the styles renders only after they apply.",
+    "tags": [
+      "cascade",
+      "css",
+      "dom",
+      "external-stylesheet",
+      "lazy-loading",
+      "performance",
+      "promise",
+      "shadow-dom",
+      "stylesheets",
+      "web-components"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-load-css-dynamically"
+  },
+  {
     "id": "chat-conversation-state-management",
     "family": "question",
     "title": "How would you maintain conversation state in a chat app like ChatGPT?",
@@ -5104,6 +5310,32 @@
     "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-secure-cors-handling"
+  },
+  {
+    "id": "js-structure-new-repository",
+    "family": "question",
+    "title": "How would you structure a GitHub repository for a project you start from scratch?",
+    "route": "/javascript/trivia/js-structure-new-repository",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Make it easy to start, hard to break and cheap to change: a README that gets a newcomer running, one package manager with a committed lockfile, source grouped by feature with tests beside the code, and a formatter, linter, type check and tests that CI runs on every pull request behind branch protection.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "structure",
+      "tooling",
+      "build",
+      "testing",
+      "maintainability",
+      "scalability",
+      "best-practices",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-structure-new-repository"
   },
   {
     "id": "http-caching-basics",
@@ -5395,6 +5627,31 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-object-creation-methods"
+  },
+  {
+    "id": "js-browser-tabs-processes-threads",
+    "family": "question",
+    "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
+    "route": "/javascript/trivia/js-browser-tabs-processes-threads",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A tab's page runs in a sandboxed renderer process, separate from the browser process that owns the window, so a crash or hang stays with the tabs that process served.",
+    "tags": [
+      "browser",
+      "event-loop",
+      "security",
+      "performance",
+      "memory",
+      "web-workers",
+      "noopener",
+      "same-origin",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-browser-tabs-processes-threads"
   },
   {
     "id": "js-block-scoped-or-function-scoped",
@@ -6341,6 +6598,32 @@
     "assetRef": "questions/javascript/trivia.json#js-shallow-vs-deep-copy"
   },
   {
+    "id": "js-compute-on-frontend-or-backend",
+    "family": "question",
+    "title": "Should computing load sit on the frontend or the backend?",
+    "route": "/javascript/trivia/js-compute-on-frontend-or-backend",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Decide per computation, not per app.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "system-design",
+      "performance",
+      "security",
+      "validation",
+      "web-workers",
+      "caching",
+      "concurrency",
+      "scalability"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-compute-on-frontend-or-backend"
+  },
+  {
     "id": "js-sleep",
     "family": "question",
     "title": "Sleep / Delay Promise",
@@ -6741,6 +7024,34 @@
     "assetRef": "questions/javascript/coding.json#js-update-at-index"
   },
   {
+    "id": "js-button-cannot-be-clicked",
+    "family": "question",
+    "title": "Users report a button they cannot click: how do you handle it, and what happens when you click a button?",
+    "route": "/javascript/trivia/js-button-cannot-be-clicked",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A click is hit-tested to the topmost element under the pointer, dispatched as pointer, mouse and click events, and then the button's default action runs.",
+    "tags": [
+      "events",
+      "event-handling",
+      "debugging",
+      "devtools",
+      "overlays",
+      "z-index",
+      "stacking-context",
+      "performance",
+      "security",
+      "iframe",
+      "accessibility",
+      "testing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-button-cannot-be-clicked"
+  },
+  {
     "id": "js-valid-anagram",
     "family": "question",
     "title": "Valid Anagram",
@@ -6951,6 +7262,81 @@
     "assetRef": "questions/javascript/trivia.json#js-use-strict-describe"
   },
   {
+    "id": "js-http2-vs-http1-keep-alive",
+    "family": "question",
+    "title": "What does HTTP/2 add over HTTP/1.1, and how is multiplexing different from keep-alive?",
+    "route": "/javascript/trivia/js-http2-vs-http1-keep-alive",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "1 reuse a connection, but for one request at a time, so browsers open about six connections per host.",
+    "tags": [
+      "http",
+      "browser",
+      "performance",
+      "web-performance",
+      "headers",
+      "concurrency",
+      "streaming",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-http2-vs-http1-keep-alive"
+  },
+  {
+    "id": "js-window-history-api",
+    "family": "question",
+    "title": "What does window.history do?",
+    "route": "/javascript/trivia/js-window-history-api",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "history gives a page its tab's session history: back(), forward() and go() move through the entries like the browser buttons, and pushState() and replaceState() add or rewrite same-origin entries with a state object and no page load.",
+    "tags": [
+      "browser",
+      "events",
+      "history",
+      "navigation",
+      "router",
+      "routing",
+      "same-origin",
+      "spa",
+      "state",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-window-history-api"
+  },
+  {
+    "id": "js-what-happens-when-you-type-a-url",
+    "family": "question",
+    "title": "What happens after you type a URL into the browser and press Enter?",
+    "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The browser finds the server through DNS, opens a TCP connection and a TLS session, sends an HTTP request, and parses the response while it streams in: DOM and CSSOM, render tree, layout, paint.",
+    "tags": [
+      "browser",
+      "http",
+      "navigation",
+      "rendering",
+      "parsing",
+      "script-loading",
+      "performance",
+      "caching",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-what-happens-when-you-type-a-url"
+  },
+  {
     "id": "js-currying",
     "family": "question",
     "title": "What is currying in JavaScript?",
@@ -6987,7 +7373,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-memoization"
   },
@@ -7032,6 +7418,31 @@
     "updatedAt": "2026-02-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#prompt-engineering-frontend"
+  },
+  {
+    "id": "js-separation-of-concerns-single-file-components",
+    "family": "question",
+    "title": "What is separation of concerns, and do you prefer single-file components or a component split by language?",
+    "route": "/javascript/trivia/js-separation-of-concerns-single-file-components",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Separation of concerns means dividing code so each part handles one responsibility and changes for one reason, such as data fetching, state or presentation.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "components",
+      "sfc",
+      "maintainability",
+      "encapsulation",
+      "design-patterns",
+      "styling",
+      "refactoring"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-separation-of-concerns-single-file-components"
   },
   {
     "id": "js-bigint-data-type",
@@ -7136,6 +7547,32 @@
     "assetRef": "questions/javascript/trivia.json#js-call-apply-bind"
   },
   {
+    "id": "js-iteration-vs-recursion",
+    "family": "question",
+    "title": "What is the difference between iteration and recursion?",
+    "route": "/javascript/trivia/js-iteration-vs-recursion",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Iteration repeats work in a loop and keeps its progress in a few variables, so memory stays flat.",
+    "tags": [
+      "recursion",
+      "iteration",
+      "loops",
+      "algorithms",
+      "data-structures",
+      "tree",
+      "traversal",
+      "memoization",
+      "performance",
+      "functions"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-iteration-vs-recursion"
+  },
+  {
     "id": "js-repaint-reflow",
     "family": "question",
     "title": "What is the difference between reflow and repaint in browsers?",
@@ -7156,6 +7593,29 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-repaint-reflow"
+  },
+  {
+    "id": "js-unit-vs-integration-testing",
+    "family": "question",
+    "title": "What is the difference between unit testing and integration testing?",
+    "route": "/javascript/trivia/js-unit-vs-integration-testing",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A unit test checks one piece of logic in isolation, such as a pure function, a hook or a single component, with its collaborators replaced, so it is fast and points at the broken line.",
+    "tags": [
+      "testing",
+      "best-practices",
+      "components",
+      "hooks",
+      "api-calls",
+      "architecture",
+      "maintainability"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-unit-vs-integration-testing"
   },
   {
     "id": "js-null-coalescing-operator",
@@ -7265,6 +7725,85 @@
     "assetRef": "questions/javascript/trivia.json#js-async-await-example-when-promise-is-preferred"
   },
   {
+    "id": "js-variables-stack-heap-memory",
+    "family": "question",
+    "title": "Where are a function's variables kept, and how are primitive values and objects stored in memory?",
+    "route": "/javascript/trivia/js-variables-stack-heap-memory",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Engines keep a call's local variables in its stack frame, which disappears when the call returns, unless an inner function captures them: captured variables move to a context object on the heap and live as long as a closure holding that context is reachable.",
+    "tags": [
+      "memory",
+      "garbage-collection",
+      "closure",
+      "lexical-environment",
+      "scope",
+      "variables",
+      "primitives",
+      "references",
+      "objects",
+      "values"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-variables-stack-heap-memory"
+  },
+  {
+    "id": "js-service-workers-modern-web-apis",
+    "family": "question",
+    "title": "Which current web technologies do you know, such as service workers?",
+    "route": "/javascript/trivia/js-service-workers-modern-web-apis",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Answer with service workers in depth: a script the browser runs apart from your pages that sits between them and the network, so it can answer requests from the Cache API, keep the app usable offline and receive push messages.",
+    "tags": [
+      "browser",
+      "cache",
+      "caching",
+      "http-cache",
+      "intersection-observer",
+      "offline-first",
+      "performance",
+      "security",
+      "service-worker",
+      "web-apis",
+      "web-workers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-service-workers-modern-web-apis"
+  },
+  {
+    "id": "js-xhr-withcredentials-fetch-credentials",
+    "family": "question",
+    "title": "Which XMLHttpRequest property makes a request carry cookies, and what is the fetch equivalent?",
+    "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "withCredentials = true; with fetch, pass credentials: 'include'.",
+    "tags": [
+      "cookies",
+      "cors",
+      "fetch",
+      "http",
+      "headers",
+      "authentication",
+      "security",
+      "same-origin",
+      "preflight",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-xhr-withcredentials-fetch-credentials"
+  },
+  {
     "id": "js-tree-shaking",
     "family": "question",
     "title": "Why didn't tree shaking remove my unused import? sideEffects and barrels",
@@ -7355,6 +7894,31 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-event-delegation"
+  },
+  {
+    "id": "js-request-animation-frame",
+    "family": "question",
+    "title": "Why does requestAnimationFrame help performance, and when does it run relative to the browser's repaint?",
+    "route": "/javascript/trivia/js-request-animation-frame",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "requestAnimationFrame runs a callback once, right before the browser's next style calculation, layout and paint, so visual changes land exactly once per frame instead of drifting like a timer.",
+    "tags": [
+      "animation",
+      "browser",
+      "event-loop",
+      "layout-thrashing",
+      "performance",
+      "rendering",
+      "repaint",
+      "timers",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-request-animation-frame"
   },
   {
     "id": "js-spread-vs-rest-parameters",
@@ -7466,6 +8030,59 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-this-keyword"
+  },
+  {
+    "id": "js-base64-inline-images",
+    "family": "question",
+    "title": "Why not inline every image as base64?",
+    "route": "/javascript/trivia/js-base64-inline-images",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Base64 writes every 3 bytes as 4 characters, so an inlined image grows by about a third, and compression wins most of that back only on the wire.",
+    "tags": [
+      "caching",
+      "css",
+      "html",
+      "http-cache",
+      "images",
+      "inline",
+      "optimization",
+      "performance",
+      "rendering",
+      "web-performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-base64-inline-images"
+  },
+  {
+    "id": "js-axios-vs-ajax-fetch-xhr",
+    "family": "question",
+    "title": "You used Axios: how does it differ from Ajax?",
+    "route": "/javascript/trivia/js-axios-vs-ajax-fetch-xhr",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Ajax is the technique of loading data in the background and updating part of the page without a reload.",
+    "tags": [
+      "abort-controller",
+      "api-calls",
+      "async-await",
+      "cancellation",
+      "comparison",
+      "error-handling",
+      "fetch",
+      "http",
+      "promise",
+      "upload",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
   },
   {
     "id": "react-battery-site-layout",
@@ -8134,6 +8751,29 @@
     "assetRef": "questions/react/trivia.json#react-jsx-transform-and-why-not-required"
   },
   {
+    "id": "react-component-library-theming",
+    "family": "question",
+    "title": "How does Material UI's design system use the theme to decide the colors of its components?",
+    "route": "/react/trivia/react-component-library-theming",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "secondary to colors, and a provider passes it down through React context. In Material UI each palette color carries main, light, dark and contrastText, and dark mode swaps the mapping, not the components.",
+    "tags": [
+      "react",
+      "theming",
+      "design-system",
+      "design-tokens",
+      "dark-mode",
+      "context",
+      "custom-properties"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-component-library-theming"
+  },
+  {
     "id": "react-concurrent-rendering",
     "family": "question",
     "title": "How does React’s concurrent rendering improve performance?",
@@ -8153,6 +8793,29 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-concurrent-rendering"
+  },
+  {
+    "id": "react-router-client-side-routing",
+    "family": "question",
+    "title": "How does routing work in React, and how does React Router handle it?",
+    "route": "/react/trivia/react-router-client-side-routing",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "React has no built-in router: a router library keeps the URL and the rendered tree in sync through the History API. html.",
+    "tags": [
+      "react",
+      "routing",
+      "router",
+      "spa",
+      "navigation",
+      "history",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-router-client-side-routing"
   },
   {
     "id": "react-image-slider",
@@ -9357,6 +10020,28 @@
     "assetRef": "questions/react/trivia.json#react-keys-in-lists"
   },
   {
+    "id": "react-useimperativehandle-forwardref",
+    "family": "question",
+    "title": "What is useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node.",
+    "tags": [
+      "react",
+      "hooks",
+      "dom",
+      "focus",
+      "encapsulation",
+      "components"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-useimperativehandle-forwardref"
+  },
+  {
     "id": "react-function-treated-as-component-rules",
     "family": "question",
     "title": "What rules must a function follow to be treated as a React component?",
@@ -9924,6 +10609,33 @@
     "assetRef": "questions/system-design/car-rental-booking-frontend/meta.json"
   },
   {
+    "id": "config-driven-widget-builder",
+    "family": "question",
+    "title": "Design a Config-Driven Builder for UI Widgets",
+    "route": "/system-design/config-driven-widget-builder",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design a config-driven builder for UI widgets and the runtime that client apps embed, from a versioned config schema and a widget registry to validation and untrusted configs.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "components",
+      "error-handling",
+      "frontend-architecture",
+      "lazy-loading",
+      "runtime-validation",
+      "security",
+      "validation",
+      "web-components",
+      "xss"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/config-driven-widget-builder/meta.json"
+  },
+  {
     "id": "credit-card-application-page",
     "family": "question",
     "title": "Design a Credit Card Application Page and Its Confirmation Page",
@@ -10001,6 +10713,60 @@
     "assetRef": "questions/system-design/object-triage-console/meta.json"
   },
   {
+    "id": "monitors-and-alerts-console",
+    "family": "question",
+    "title": "Design a Monitors and Alerts Console with Live Status and Charts",
+    "route": "/system-design/monitors-and-alerts-console",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design the frontend of a monitors and alerts console, from monitor CRUD and its key endpoints to a live status list, a chart with thresholds and the alert state changes engineers act on.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "charts",
+      "concurrency",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "performance",
+      "real-time",
+      "state-management"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/monitors-and-alerts-console/meta.json"
+  },
+  {
+    "id": "pet-adoption-app-front-to-back",
+    "family": "question",
+    "title": "Design a Pet Adoption App from Front End to Back End",
+    "route": "/system-design/pet-adoption-app-front-to-back",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design a pet adoption app from front end to back end, from filtered search and listings with photos to an application that saves step by step and the API to the services behind it.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "autosave",
+      "error-handling",
+      "filtering",
+      "frontend-architecture",
+      "images",
+      "lazy-loading",
+      "multi-step",
+      "pagination",
+      "responsive",
+      "search"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/pet-adoption-app-front-to-back/meta.json"
+  },
+  {
     "id": "messaging-inbox-frontend",
     "family": "question",
     "title": "Design a Real-Time Messaging Inbox",
@@ -10053,6 +10819,33 @@
     "assetRef": "questions/system-design/resilient-checkout-payment-flow/meta.json"
   },
   {
+    "id": "shared-calendar-frontend",
+    "family": "question",
+    "title": "Design a Shared Calendar App with Week and Month Views",
+    "route": "/system-design/shared-calendar-frontend",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the frontend of a calendar a team shares, from week and month views fetched by range to a normalised cache, recurring events across time zones and edits made at once.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "date-time",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "pagination",
+      "state-management",
+      "time-zones"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/shared-calendar-frontend/meta.json"
+  },
+  {
     "id": "notification-toast-system",
     "family": "question",
     "title": "Design a Toast Notification System",
@@ -10077,6 +10870,34 @@
     "updatedAt": "2026-08-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/notification-toast-system/meta.json"
+  },
+  {
+    "id": "web-file-browser",
+    "family": "question",
+    "title": "Design a Web File Browser for Large Shared Folders",
+    "route": "/system-design/web-file-browser",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design a web file browser: folders that load when opened, a listing that stays fast with tens of thousands of items, selection by id, and uploads and moves that report each item and ask once about taken names.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "drag-drop",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "lazy-loading",
+      "tree",
+      "upload",
+      "virtualization"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/web-file-browser/meta.json"
   },
   {
     "id": "ai-chat-textarea-design",
@@ -10145,6 +10966,88 @@
     "updatedAt": "2026-08-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/ai-ux-considerations/meta.json"
+  },
+  {
+    "id": "electric-meter-usage-portal",
+    "family": "question",
+    "title": "Design an Electric Meter Usage Portal for Customers and Admins",
+    "route": "/system-design/electric-meter-usage-portal",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design an electric meter usage portal where customers and admins read the same server-computed usage, cut in the meter's time zone, with gaps, estimates and late reads shown as they are.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "charts",
+      "date-time",
+      "error-handling",
+      "frontend-architecture",
+      "loading-states",
+      "roles",
+      "state-management",
+      "time-zones",
+      "ux"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/electric-meter-usage-portal/meta.json"
+  },
+  {
+    "id": "schema-driven-admin-forms",
+    "family": "question",
+    "title": "Design Schema-Driven Forms for a Back-Office Console",
+    "route": "/system-design/schema-driven-admin-forms",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design a back-office console whose forms come from schemas: a schema with no code in it, a renderer with a field registry, rules that run in the browser and on the server, conditional fields and schema versions.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "components",
+      "conditional-rendering",
+      "dynamic-ui",
+      "error-handling",
+      "forms",
+      "frontend-architecture",
+      "state-management",
+      "validation"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/schema-driven-admin-forms/meta.json"
+  },
+  {
+    "id": "authenticated-app-component-architecture",
+    "family": "question",
+    "title": "Design the Component Architecture of an Authenticated Web App",
+    "route": "/system-design/authenticated-app-component-architecture",
+    "tech": "system-design",
+    "difficulty": "intermediate",
+    "summary": "Design the component architecture of a signed-in project tracker where one session provider sits above the router, tokens stay out of page scripts, and an expired session keeps the user's work.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "authentication",
+      "components",
+      "concurrency",
+      "cookies",
+      "error-handling",
+      "frontend-architecture",
+      "guards",
+      "routing",
+      "security",
+      "state-management"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/authenticated-app-component-architecture/meta.json"
   },
   {
     "id": "dashboard-widgets-draggable-resizable",
@@ -10677,6 +11580,28 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-conditional-list-rendering"
+  },
+  {
+    "id": "vue-array-methods-reactivity",
+    "family": "question",
+    "title": "How does Vue implement its array methods?",
+    "route": "/vue/trivia/vue-array-methods-reactivity",
+    "tech": "vue",
+    "difficulty": "hard",
+    "summary": "set existed. Vue 3 sees index and length writes through a Proxy, yet still wraps search methods for raw values and length-changing methods to keep dependency tracking correct.",
+    "tags": [
+      "vue",
+      "reactivity",
+      "arrays",
+      "array-methods",
+      "proxy",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/vue/trivia.json#vue-array-methods-reactivity"
   },
   {
     "id": "vue-reactive-interpolation-into-dom",
@@ -11502,6 +12427,29 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-methods-in-templates"
+  },
+  {
+    "id": "vue-attrs-vs-props-fallthrough",
+    "family": "question",
+    "title": "What is the difference between $attrs and $props in Vue?",
+    "route": "/vue/trivia/vue-attrs-vs-props-fallthrough",
+    "tech": "vue",
+    "difficulty": "intermediate",
+    "summary": "$props holds the props a component declares, after validation and name normalization; $attrs holds everything else the parent passed, including class, style and v-on listeners.",
+    "tags": [
+      "vue",
+      "props",
+      "attributes",
+      "components",
+      "v-bind",
+      "emits",
+      "composition-api"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/vue/trivia.json#vue-attrs-vs-props-fallthrough"
   },
   {
     "id": "vue-native-vs-component-events",

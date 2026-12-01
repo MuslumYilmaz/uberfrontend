@@ -1,0 +1,63 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type StatusPoll =\n  | { status: 'changed'; etag: string; asOf: string; statuses: MonitorStatus[] }\n  | { status: 'not-modified' };\n\ntype SaveResult =\n  | { status: 'saved'; monitor: Monitor }\n  | { status: 'stale'; current: Monitor }\n  | { status: 'invalid'; fieldErrors: Record<string, string> };\n\ninterface PreviewReply {\n  series: SeriesPage;\n  wouldHaveFired: Transition[];\n}\n\ninterface MonitorsApi {\n  list(query: { team: string; cursor: string | null }, signal: AbortSignal): Promise<{ monitors: Monitor[]; nextCursor: string | null }>;\n  pollStatus(team: string, etag: string | null, signal: AbortSignal): Promise<StatusPoll>;\n  create(definition: MonitorDefinition, idempotencyKey: string): Promise<SaveResult>;\n  update(id: string, definition: MonitorDefinition, ifMatchVersion: number): Promise<SaveResult>;\n  remove(id: string, ifMatchVersion: number): Promise<{ status: 'deleted' } | { status: 'stale'; current: Monitor }>;\n  mute(id: string, until: string): Promise<Monitor>;\n  series(id: string, from: string, to: string, maxPoints: number, signal: AbortSignal): Promise<SeriesPage>;\n  transitions(id: string, from: string, to: string, signal: AbortSignal): Promise<Transition[]>;\n  preview(definition: MonitorDefinition, signal: AbortSignal): Promise<PreviewReply>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "monitors-and-alerts-console-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Monitor API semantics",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the console does"
+      ],
+      "rows": [
+        [
+          "GET /monitors/status?team= with If-None-Match",
+          "304, or 200 with every state in the team and a new ETag",
+          "Compare by id and derive transitions"
+        ],
+        [
+          "POST /monitors with Idempotency-Key",
+          "201 with the monitor, or 422 with field errors",
+          "A retried create returns the same monitor"
+        ],
+        [
+          "PUT or DELETE /monitors/{id} with If-Match",
+          "200, 412 with the current monitor, or 422",
+          "Show the newer monitor beside the unsaved edits"
+        ],
+        [
+          "GET /monitors/{id}/series?from&to&maxPoints",
+          "Points at a step the server chose, null where data is missing",
+          "Draw gaps; never aggregate again"
+        ],
+        [
+          "GET /monitors/{id}/transitions?from&to",
+          "Changes of state with their times",
+          "Draw bands and the timeline"
+        ],
+        [
+          "POST /monitors/preview",
+          "The series and transitions a draft would have produced",
+          "Shown under the editor"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Monitor states as words and icons",
+      "text": "Each state is an icon and a word, OK, Warn, Alert or No data, and a row's accessible name gives the monitor, its state and since when. Above the chart sits a text summary, such as peak 7.1 at 14:12 and Alert from 14:09 to 14:23, and a Show as table control lists the points for keyboard and screen-reader users. A polite live region announces each change into Alert for a followed monitor once."
+    }
+  ]
+}

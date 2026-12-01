@@ -4991,5 +4991,262 @@
       "correctOptionId": "index-keys-break-identity-when-list-order-changes",
       "rereadPrompt": "Not quite. The core lesson is that Vue keys represent identity, not position. When you key by index, reorders and inserts make Vue reuse the wrong DOM nodes and component state, which is why inputs and row state can jump to the wrong item."
     }
+  },
+  {
+    "id": "vue-attrs-vs-props-fallthrough",
+    "title": "What is the difference between $attrs and $props in Vue?",
+    "description": "$props holds the props a component declares, after validation and name normalization; $attrs holds everything else the parent passed, including class, style and v-on listeners. Vue 3 applies $attrs to the root element unless inheritAttrs: false lets you bind them elsewhere with v-bind=\"$attrs\".",
+    "type": "trivia",
+    "technology": "vue",
+    "difficulty": "intermediate",
+    "tags": [
+      "vue",
+      "props",
+      "attributes",
+      "components",
+      "v-bind",
+      "emits",
+      "composition-api"
+    ],
+    "importance": 4,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-comment-dots'></i> <strong>Declared input versus everything else</strong>\n\n<code>$props</code> is the component's declared input: only the keys listed in <code>props</code> or <code>defineProps</code>, after Vue has checked their types, applied defaults and normalized their names. <code>$attrs</code> is everything else the parent wrote on the component tag that is neither a declared prop nor a declared emit: <code>id</code>, <code>type</code>, <code>placeholder</code>, <code>aria-*</code> attributes, <code>class</code>, <code>style</code> and, in Vue 3, <code>v-on</code> listeners stored as <code>onClick</code>, <code>onBlur</code> and so on. Vue calls these fallthrough attributes and applies them to the component's root element automatically. <code>inheritAttrs: false</code> switches that off, so you can put them where they belong with <code>v-bind=\"$attrs\"</code>."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "<code>$props</code>",
+            "<code>$attrs</code>"
+          ],
+          "rows": [
+            [
+              "What ends up in it",
+              "Keys declared in <code>props</code> or <code>defineProps</code>",
+              "Everything on the tag that is not a declared prop or emit"
+            ],
+            [
+              "Checks and defaults",
+              "Type checks, <code>required</code>, defaults, Boolean casting",
+              "None: values arrive exactly as written"
+            ],
+            [
+              "Key names",
+              "Declared names: <code>user-id</code> in the template becomes <code>userId</code>",
+              "As written: <code>$attrs['data-id']</code>, listeners as <code>onClick</code>"
+            ],
+            [
+              "Where it goes",
+              "Wherever your template uses it",
+              "The root element, unless <code>inheritAttrs: false</code>"
+            ],
+            [
+              "In script logic",
+              "Safe to use in <code>computed</code> and <code>watch</code>",
+              "Read it in the template; declare a prop if logic depends on the value"
+            ]
+          ],
+          "caption": "Declared input against everything else on the tag"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a wrapper whose root is the wrong element</strong>\n\nA <code>BaseInput</code> renders a <code>&lt;label&gt;</code> around an <code>&lt;input&gt;</code> and declares one prop, <code>label</code>. By default, <code>type</code>, <code>placeholder</code> and the parent's <code>@blur</code> fall through to the label. The placeholder does nothing there, and the blur handler never runs, because <code>blur</code> does not bubble from the input to the label. Turning off inheritance and binding <code>$attrs</code> on the input fixes both."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- BaseInput.vue -->\n<script setup>\ndefineOptions({ inheritAttrs: false })\ndefineProps({ label: String })\n</script>\n\n<template>\n  <label class=\"field\">\n    {{ label }}\n    <input v-bind=\"$attrs\" />\n  </label>\n</template>\n\n<!-- Parent.vue -->\n<BaseInput\n  label=\"Email\"\n  type=\"email\"\n  placeholder=\"you@example.com\"\n  class=\"wide\"\n  @blur=\"validate\"\n/>\n\n<!-- What BaseInput receives from that parent:\n  $props: { label: 'Email' }\n  $attrs: { type: 'email', placeholder: 'you@example.com', class: 'wide', onBlur: validate }\n-->"
+        },
+        {
+          "type": "text",
+          "text": "In Vue 3, <code>class</code> and <code>style</code> travel inside <code>$attrs</code> too, so <code>class=\"wide\"</code> now styles the input while the label keeps its own <code>field</code> class. If the wrapper should receive the class instead, split it off with <code>useAttrs()</code>, shown below."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>What changed from Vue 2</strong>\n\n- Vue 2 kept listeners in a separate <code>$listeners</code> object, so wrappers wrote <code>v-bind=\"$attrs\" v-on=\"$listeners\"</code>. Vue 3 removed <code>$listeners</code>: listeners are part of <code>$attrs</code>, and <code>v-bind=\"$attrs\"</code> forwards both.\n- Vue 2 left <code>class</code> and <code>style</code> out of <code>$attrs</code> and always put them on the root, even with <code>inheritAttrs: false</code>. In Vue 3 they are ordinary entries of <code>$attrs</code> and go wherever you bind it.\n- Vue 2 needed the <code>.native</code> modifier to attach a DOM listener to a component's root. Vue 3 removed it: an undeclared listener falls through to the root as a DOM listener, and declaring its name in <code>emits</code> turns it into a component event only."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-branch'></i> <strong>useAttrs in &lt;script setup&gt;</strong>\n\n<code>useAttrs()</code> returns the object the template sees as <code>$attrs</code>, for code inside <code>&lt;script setup&gt;</code>. Pair it with <code>defineOptions({ inheritAttrs: false })</code>, available since Vue 3.3; older components used a second, plain <code>&lt;script&gt;</code> block for the option. The object always holds the latest values, but it is not reactive state the way props are: read it during render, as in this example, and when a <code>computed</code> or <code>watch</code> needs a value, declare that value as a prop."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<script setup>\nimport { useAttrs } from 'vue'\n\ndefineOptions({ inheritAttrs: false })\nconst attrs = useAttrs()\n\n// Called from the template, so it reads the current attrs on every render.\nfunction inputAttrs() {\n  const { class: className, style, ...rest } = attrs\n  return rest\n}\n</script>\n\n<template>\n  <!-- class and style stay on the wrapper, everything else goes to the input -->\n  <div class=\"field\" :class=\"attrs.class\" :style=\"attrs.style\">\n    <input v-bind=\"inputAttrs()\" />\n  </div>\n</template>"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- <strong>Fallthrough onto a wrapper element.</strong> A root <code>&lt;div&gt;</code> or <code>&lt;label&gt;</code> collects <code>placeholder</code>, <code>aria-describedby</code> and listeners that were meant for the inner control. Use <code>inheritAttrs: false</code> and bind <code>$attrs</code> on the control.\n- <strong>Multi-root components.</strong> With several root nodes there is no single target, so nothing falls through and Vue warns about extraneous non-props attributes. Bind <code>$attrs</code> on one of the roots.\n- <strong>Declaring a native event name.</strong> With <code>emits: ['click']</code>, the parent's <code>@click</code> stops being a DOM listener on the root; it fires only when the component calls <code>emit('click')</code>.\n- <strong>Reading a Boolean from <code>$attrs</code>.</strong> <code>&lt;BaseButton disabled /&gt;</code> puts an empty string in <code>$attrs.disabled</code>, which is falsy. Declare <code>disabled: Boolean</code> as a prop when logic depends on it.\n- <strong>Expecting listeners to replace each other.</strong> If the root already has its own <code>@click</code>, the parent's <code>@click</code> is added next to it and both run."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\n<em>What if the root is another component?</em> The attributes pass on to that component. The outer component's declared props and emits are removed first, and the inner component can accept some of the rest as its own props.\n\n<em>Why not declare every native attribute as a prop?</em> It is a trade-off between control and upkeep. Declared props give you validation and types, but a wrapper that lists <code>autocomplete</code>, <code>inputmode</code>, <code>maxlength</code> and every ARIA attribute as props never catches up with HTML. Declare what the component's own logic uses and let the rest fall through.\n\n<em>How does this relate to events?</em> Declared emits are the component's event API, and undeclared listeners are fallthrough. The <a href=\"/vue/trivia/vue-native-vs-component-events\">native vs component events answer</a> covers how the two kinds of listeners propagate."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- <code>$props</code>: declared, validated, normalized input that script logic can depend on.\n- <code>$attrs</code>: everything else on the tag, including <code>class</code>, <code>style</code> and, in Vue 3, listeners.\n- Fallthrough puts <code>$attrs</code> on a single root; <code>inheritAttrs: false</code> plus <code>v-bind=\"$attrs\"</code> moves them to the right element.\n- <code>$listeners</code> and <code>.native</code> belong to Vue 2; <code>useAttrs()</code> is the way in from <code>&lt;script setup&gt;</code>."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Vue $attrs vs $props: Fallthrough and inheritAttrs",
+      "description": "$props holds declared props; $attrs holds the rest, including class, style and listeners. How fallthrough, inheritAttrs and useAttrs work in Vue 3."
+    },
+    "incidentCard": {
+      "title": "Wrapper Attribute Check",
+      "scenario": "A BaseInput component renders a label element that wraps an input. Parents write <BaseInput label=\"Email\" placeholder=\"you@example.com\" @blur=\"validate\" />, yet the placeholder never shows and validate never runs. What is the best explanation?",
+      "options": [
+        {
+          "id": "vue3-listeners-need-separate-binding",
+          "label": "Vue 3 still keeps listeners in $listeners, separate from $attrs, so v-bind=\"$attrs\" on the input forwards the placeholder but not blur; the input also needs v-on=\"$listeners\"."
+        },
+        {
+          "id": "fallthrough-lands-on-root-label",
+          "label": "Undeclared attributes and listeners fall through to the root element, the label, where a placeholder does nothing and blur never arrives because it does not bubble. Set inheritAttrs: false and put v-bind=\"$attrs\" on the input."
+        },
+        {
+          "id": "declared-props-forward-automatically",
+          "label": "placeholder and blur have to be declared in props and emits first. Vue forwards declared props and emits to the first input inside the component automatically, so declaring them is the whole fix."
+        }
+      ],
+      "correctOptionId": "fallthrough-lands-on-root-label",
+      "rereadPrompt": "Not quite. Re-read where fallthrough attributes go: anything that is not a declared prop or emit lands on the root element, here the label. In Vue 3 listeners travel inside $attrs, so inheritAttrs: false plus v-bind=\"$attrs\" on the input moves all of them at once."
+    }
+  },
+  {
+    "id": "vue-array-methods-reactivity",
+    "title": "How does Vue implement its array methods?",
+    "description": "Vue 2 gives each reactive array a prototype whose seven mutation methods notify watchers, because its defineProperty getters never cover indices or length; that gap is why Vue.set existed. Vue 3 sees index and length writes through a Proxy, yet still wraps search methods for raw values and length-changing methods to keep dependency tracking correct.",
+    "type": "trivia",
+    "technology": "vue",
+    "difficulty": "hard",
+    "tags": [
+      "vue",
+      "reactivity",
+      "arrays",
+      "array-methods",
+      "proxy",
+      "migration"
+    ],
+    "importance": 3,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bolt'></i> <strong>Short answer</strong>\n\nVue 2 cannot see writes to array indices or <code>length</code>: its reactivity rests on getters and setters from <code>Object.defineProperty</code>, and it never defines them there. So each reactive array gets a prototype whose seven mutation methods (<code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code>, <code>reverse</code>) call the native method and then notify watchers. <code>items[i] = x</code> goes unnoticed, which is why <code>Vue.set</code> existed.\n\nVue 3 wraps the array in a Proxy that sees index and <code>length</code> writes, so <code>Vue.set</code> is gone. It still overrides <code>includes</code>, <code>indexOf</code> and <code>lastIndexOf</code> so raw objects are found among reactive items, and <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code> and <code>splice</code> so they do not make the running effect depend on <code>length</code>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>Vue 2: a patched prototype</strong>\n\nWhen Vue 2 observes an array, it does not walk its indices. It points the array's prototype at an object that inherits from <code>Array.prototype</code> and overrides the seven methods, or copies those methods onto the array where <code>__proto__</code> is unavailable. Each override runs the real method, makes newly inserted items reactive and notifies the dependency stored on the array's observer. A component subscribed to that dependency when its render read the array through the parent property's getter. The sketch keeps only the mechanism."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// A sketch of Vue 2's approach, not its full source\nconst arrayProto = Array.prototype;\nconst arrayMethods = Object.create(arrayProto);\n\n['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse'].forEach((method) => {\n  const original = arrayProto[method];\n  Object.defineProperty(arrayMethods, method, {\n    value(...args) {\n      const result = original.apply(this, args);\n      const ob = this.__ob__; // the observer Vue attached to this array\n      let inserted = null;\n      if (method === 'push' || method === 'unshift') inserted = args;\n      if (method === 'splice') inserted = args.slice(2);\n      if (inserted) ob.observeArray(inserted); // new items become reactive too\n      ob.dep.notify(); // re-run every watcher that read this array\n      return result;\n    },\n    writable: true,\n    configurable: true,\n  });\n});\n\n// Observing an array then swaps its prototype:\n// items.__proto__ = arrayMethods;"
+        },
+        {
+          "type": "text",
+          "text": "<strong>Why indices and length were out of reach</strong>\n\n<code>Object.defineProperty</code> puts a getter and setter on a key that exists when Vue walks the object, so an index appended later would never get one. Vue 2 does not define them on array indices at all: a getter per item is costly for long lists, and new indices would still be missed. And <code>length</code> cannot become an accessor: <code>Object.defineProperty([], 'length', { get() {} })</code> throws <code>TypeError: Cannot redefine property: length</code>. Objects hit the same limit, since a property added after creation has no setter, so Vue 2 also needed <code>Vue.set</code> for new object keys."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Example: which Vue 2 writes the view sees</strong>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Vue 2: each line on its own, in a component whose data has items: ['a', 'x', 'c']\nthis.items[1] = 'b';            // the data changes, the view does not\nthis.items.length = 0;          // same: nothing is notified\nthis.$set(this.items, 1, 'b');  // works: Vue.set calls the patched splice\nthis.items.splice(1, 1, 'b');   // works\nthis.items.splice(0);           // empties the array and notifies"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Vue 3: a Proxy sees the writes</strong>\n\n<code>reactive([])</code>, and the array inside <code>ref([])</code>, is a Proxy. Its <code>get</code> trap records the indices and the <code>length</code> an effect reads. Its <code>set</code> trap fires for any index write, including one past the end, and for <code>length</code> writes, so shrinking an array also re-runs effects that read the removed indices. Plain JavaScript assignments are enough; <code>Vue.set</code> and <code>this.$set</code> no longer exist outside the migration build."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import { reactive, watchEffect } from 'vue';\n\nconst items = reactive(['a', 'b', 'c']);\nwatchEffect(() => console.log(items[1], items.length), { flush: 'sync' });\n// logs: b 3\n\nitems[1] = 'B';   // logs: B 3\nitems.length = 1; // logs: undefined 1 (index 1 no longer exists)\nitems.push('d');  // logs: d 2"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Methods",
+            "Why Vue 3 wraps them"
+          ],
+          "rows": [
+            [
+              "<code>includes</code>, <code>indexOf</code>, <code>lastIndexOf</code>",
+              "Reading an object item returns its reactive proxy, so a native search would compare a proxy with the raw object you pass and fail. Vue searches the raw array, and when that fails for an argument that is itself a proxy, it searches again with the proxy's raw object."
+            ],
+            [
+              "<code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>",
+              "They read <code>length</code> as well as write it. Vue runs them with tracking paused, so an effect that pushes does not subscribe to <code>length</code>; otherwise a push from anywhere else would re-run that effect, and it would push again."
+            ],
+            [
+              "Iteration and copy methods such as <code>map</code>, <code>filter</code>, <code>forEach</code>, <code>find</code>, <code>reduce</code>, <code>join</code>, <code>toSorted</code> (Vue 3.5 and later)",
+              "One dependency on the whole array instead of one per index, which makes large arrays cheaper to track; callbacks still receive reactive items."
+            ]
+          ],
+          "caption": "The array methods Vue 3 still overrides"
+        },
+        {
+          "type": "text",
+          "text": "<code>sort</code> and <code>reverse</code> need no wrapper in Vue 3: each index they rewrite goes through the <code>set</code> trap. The search wrapper is easiest to see with an object item."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import { reactive, toRaw } from 'vue';\n\nconst raw = { id: 1 };\nconst list = reactive([raw]);\n\nlist[0] === raw;               // false: reading an item returns its reactive proxy\nlist.includes(raw);            // true: Vue searched the raw array\nlist.indexOf(list[0]);         // 0: Vue retried with the proxy's raw object\ntoRaw(list).indexOf(list[0]);  // -1: a plain search compares a proxy with a raw object"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Pitfalls</strong>\n\n- <strong>Vue 2 index and length writes.</strong> Use <code>splice</code> or <code>this.$set</code>. Replacing the whole array, as in <code>this.items = this.items.map(fix)</code>, also works because the property setter fires.\n- <strong>Migration leftovers.</strong> Vue 3 has no <code>$set</code>. A plain assignment replaces each call; code that still uses it needs the migration build or a rewrite.\n- <strong>Bypassing the proxy.</strong> Mutating <code>toRaw(list)</code>, or the original array you passed to <code>reactive()</code>, changes the data without triggering anything.\n- <strong><code>shallowRef</code> arrays.</strong> Only replacing <code>.value</code> triggers. <code>list.value.push(x)</code> does not, unless you follow it with <code>triggerRef(list)</code>.\n- <strong>Identity checks outside Vue.</strong> A plain <code>Set</code> or <code>Map</code> filled with raw objects will not find the proxies you read from a reactive array. Compare by id, or compare <code>toRaw()</code> values."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\n<em>Why could Vue 2 not use a Proxy?</em> Vue 2 supported browsers without <code>Proxy</code>, such as Internet Explorer 11, and a Proxy cannot be polyfilled: no ES5 code can intercept every property operation.\n\n<em>Does <code>ref()</code> or <code>reactive()</code> in Vue 2.7 lift the limits?</em> No. Vue 2.7 backported the Composition API on top of the same getter and setter system, so the Vue 2 change detection caveats still apply.\n\n<em>Is the Vue 3 approach free?</em> It is a trade-off: every read of an object item goes through a trap and returns a proxy, which is why identity checks need care. The <a href=\"/vue/trivia/vue-reactivity-system\">Vue reactivity answer</a> covers how those reads become dependencies."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- Vue 2: a swapped prototype with seven patched mutation methods. Index and <code>length</code> writes are invisible, so <code>Vue.set</code> or <code>splice</code> fills the gap.\n- Vue 3: a Proxy sees every index and <code>length</code> write, and <code>Vue.set</code> is gone.\n- Vue 3 still wraps search methods for raw values, length-changing methods to keep effects off <code>length</code> and, since 3.5, iteration methods for cheaper tracking."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "How Vue Intercepts Array Methods: Vue 2 vs Vue 3",
+      "description": "Vue 2 patched push, splice and five more methods because index writes were invisible; Vue 3 Proxies see them but still wrap search and length methods."
+    },
+    "incidentCard": {
+      "title": "Array Update Check",
+      "scenario": "In a Vue 2 component, a handler runs this.rows[2] = updatedRow. Logging this.rows shows the new row, but the table on screen does not change. Another handler that calls this.rows.push(newRow) updates the table fine. What is the best explanation?",
+      "options": [
+        {
+          "id": "vue2-patches-methods-not-indices",
+          "label": "Vue 2 tracks arrays through patched mutation methods such as push and splice, which notify watchers. No setter exists on an index, so the assignment changes the data silently. Use this.$set(this.rows, 2, updatedRow) or this.rows.splice(2, 1, updatedRow)."
+        },
+        {
+          "id": "index-writes-wait-for-next-tick",
+          "label": "Vue queues index writes and applies them on the next tick, so the table catches up after the handler finishes; awaiting this.$nextTick() before checking the screen shows the new row."
+        },
+        {
+          "id": "array-needs-observable-again",
+          "label": "rows lost its reactivity when the component assigned it, so Vue no longer tracks the array; wrapping it in Vue.observable() again restores tracking for index writes as well as push."
+        }
+      ],
+      "correctOptionId": "vue2-patches-methods-not-indices",
+      "rereadPrompt": "Not quite. push works, so the array is reactive; the question is which writes Vue 2 can see. Re-read how Vue 2 patches seven mutation methods and why an index assignment never reaches a setter."
+    }
   }
 ]

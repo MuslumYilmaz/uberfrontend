@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="wfb-flow-title wfb-flow-desc">
+  <title id="wfb-flow-title">Web file browser data flow</title>
+  <desc id="wfb-flow-desc">The file service sends folder pages with the folder version, change events and one result per item for moves and uploads. In the browser, FolderCache keeps pages by folder id, versions, cursors and stale marks; SelectionModel keeps ids or select-all with exceptions; TransferQueue keeps requests, results and open questions. The folder tree and the listing render from the cache, the listing shares selection with SelectionModel, and TransferQueue asks one conflict question for taken names.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Panes read one folder cache; writes return a result per item</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="140" y="98">File service</text>
+    <text x="480" y="98">Browser state</text>
+    <text x="820" y="98">Screen</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="118" width="200" height="78" rx="12"/>
+    <rect x="40" y="226" width="200" height="78" rx="12"/>
+    <rect x="40" y="358" width="200" height="88" rx="12"/>
+    <rect x="360" y="118" width="240" height="160" rx="14"/>
+    <rect x="360" y="294" width="240" height="58" rx="12"/>
+    <rect x="360" y="368" width="240" height="78" rx="12"/>
+    <rect x="720" y="118" width="200" height="78" rx="12"/>
+    <rect x="720" y="226" width="200" height="90" rx="12"/>
+    <rect x="720" y="358" width="200" height="78" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="142" font-size="15" font-weight="700">Folder pages</text>
+    <text x="54" y="162" font-size="12" fill="#526078">children by cursor,</text>
+    <text x="54" y="180" font-size="12" fill="#526078">with the folder version</text>
+    <text x="54" y="250" font-size="15" font-weight="700">Change feed</text>
+    <text x="54" y="270" font-size="12" fill="#526078">folder ids and versions</text>
+    <text x="54" y="288" font-size="12" fill="#526078">since a cursor</text>
+    <text x="54" y="382" font-size="15" font-weight="700">Moves and uploads</text>
+    <text x="54" y="402" font-size="12" fill="#526078">a request id in,</text>
+    <text x="54" y="420" font-size="12" fill="#526078">one result per item out</text>
+    <text x="376" y="144" font-size="16" font-weight="700">FolderCache</text>
+    <text x="376" y="170" font-size="12" fill="#526078">pages by folder id</text>
+    <text x="376" y="192" font-size="12" fill="#526078">folder versions and cursors</text>
+    <text x="376" y="214" font-size="12" fill="#526078">stale marks, loads in flight</text>
+    <text x="376" y="246" font-size="12" fill="#526078">a newer folder version</text>
+    <text x="376" y="264" font-size="12" fill="#526078">replaces the loaded pages</text>
+    <text x="376" y="318" font-size="15" font-weight="700">SelectionModel</text>
+    <text x="376" y="338" font-size="12" fill="#526078">ids or all-except, anchor</text>
+    <text x="376" y="392" font-size="15" font-weight="700">TransferQueue</text>
+    <text x="376" y="412" font-size="12" fill="#526078">requests and results,</text>
+    <text x="376" y="430" font-size="12" fill="#526078">questions waiting</text>
+    <text x="734" y="142" font-size="15" font-weight="700">FolderTree</text>
+    <text x="734" y="162" font-size="12" fill="#526078">expanded folder ids,</text>
+    <text x="734" y="180" font-size="12" fill="#526078">tree focus</text>
+    <text x="734" y="250" font-size="15" font-weight="700">FolderListing</text>
+    <text x="734" y="270" font-size="12" fill="#526078">rows in view, sort,</text>
+    <text x="734" y="288" font-size="12" fill="#526078">listing focus</text>
+    <text x="734" y="382" font-size="15" font-weight="700">Conflict question</text>
+    <text x="734" y="402" font-size="12" fill="#526078">Replace, Keep both, Skip,</text>
+    <text x="734" y="420" font-size="12" fill="#526078">asked once</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M240 157H360" stroke="#315ee8"/>
+    <path d="m348 147 12 10-12 10" stroke="#315ee8"/>
+    <path d="M240 258H360" stroke="#315ee8" stroke-dasharray="8 6"/>
+    <path d="m348 248 12 10-12 10" stroke="#315ee8"/>
+    <path d="M360 388H240" stroke="#7950b8"/>
+    <path d="m252 378-12 10 12 10" stroke="#7950b8"/>
+    <path d="M240 424H360" stroke="#268455"/>
+    <path d="m348 414 12 10-12 10" stroke="#268455"/>
+    <path d="M600 157H720" stroke="#315ee8"/>
+    <path d="m708 147 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 258H720" stroke="#315ee8"/>
+    <path d="m708 248 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 306H720" stroke="#7950b8"/>
+    <path d="m612 296-12 10 12 10" stroke="#7950b8"/>
+    <path d="M600 397H720" stroke="#c2410c"/>
+    <path d="m708 387 12 10-12 10" stroke="#c2410c"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="252" y="148">pages, version</text>
+    <text x="252" y="249">patch or stale</text>
+    <text x="252" y="379">request id</text>
+    <text x="252" y="442">result per item</text>
+    <text x="612" y="148">subfolders</text>
+    <text x="612" y="249">rows in view</text>
+    <text x="626" y="328">selected ids</text>
+    <text x="612" y="388">taken names</text>
+  </g>
+  <text x="48" y="494" font-family="Arial, sans-serif" font-size="14" fill="#526078">Panes never fetch on their own; the file service decides every final name and checks every write.</text>
+</svg>

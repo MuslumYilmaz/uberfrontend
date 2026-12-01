@@ -1,0 +1,65 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "The file browser in fifteen minutes",
+      "steps": [
+        {
+          "title": "Draw the screen and its edges",
+          "text": "A folder tree sits on the left and the open folder's listing on the right, under a breadcrumb. People open folders, select items, upload files and folders, and move items by dragging or through Move to. The file service owns every name and size and a version per folder, and stays a black box behind its contract. Search, previews and sharing are out of scope."
+        },
+        {
+          "title": "Load a folder when it opens",
+          "text": "One cache keyed by folder id keeps each loaded folder's children, its version and a cursor for the next page. The tree and the listing both read it and ask the server only for what is missing, so the browser holds only the folders a person has opened. The tree lists only folders; the listing shows folders, then files, in the server's order."
+        },
+        {
+          "title": "Keep a big folder fast",
+          "text": "A folder with 40,000 files arrives in pages of a few hundred as the person scrolls, and the listing renders only the rows in view at a fixed row height. A new sort starts a new cursor on the server instead of sorting a partial list in the browser. The header shows the total the server reports, not the number loaded."
+        },
+        {
+          "title": "Select by id",
+          "text": "Selection is a set of item ids with an anchor for Shift ranges, which extend over loaded rows. Select all is stored as every item in the folder except a list of ids, and the server expands it when an action runs. Rows shift when pages load or a colleague renames a file, so a position never identifies what is selected."
+        },
+        {
+          "title": "Report each item of a write",
+          "text": "Uploads and moves carry a request id, and the server answers per item: done, name taken, gone or not allowed. One taken name does not fail the batch; the browser asks once, Replace, Keep both or Skip, with an option for all, and resends only those items. Replace carries the version of the file it replaces, so a file changed after the question is never overwritten."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "table",
+      "title": "What the file service decides and what the browser decides",
+      "columns": [
+        "Decision",
+        "File service",
+        "Browser"
+      ],
+      "rows": [
+        [
+          "Final names, paths and sizes",
+          "Stores them and settles a taken name",
+          "Shows them as returned"
+        ],
+        [
+          "Folder contents and order",
+          "Pages children by cursor in the requested sort",
+          "Caches pages and renders the rows in view"
+        ],
+        [
+          "Who may change a folder",
+          "Checks every write",
+          "Hides actions the person lacks and shows each refusal"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: fetch the whole drive tree at sign-in",
+      "text": "Loading every folder and file when the app starts makes later clicks instant, but a drive with 200,000 items keeps people waiting on the first screen, holds memory for folders nobody opens and goes stale the moment a colleague renames something. Loading per folder keeps the first screen quick for every user, and each folder refreshes by its own version."
+    }
+  ]
+}

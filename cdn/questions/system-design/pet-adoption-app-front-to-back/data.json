@@ -1,0 +1,58 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Where the adoption app keeps each piece of state",
+      "columns": [
+        "State",
+        "Lives in",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Filters and sort",
+          "The URL",
+          "The back button and shared links restore the search"
+        ],
+        [
+          "Result pages",
+          "Memory, by query key",
+          "Back from a pet page shows the same list and scroll position"
+        ],
+        [
+          "Saved pets",
+          "The account, or the device until sign-in",
+          "They follow the adopter to a laptop"
+        ],
+        [
+          "Saved answers",
+          "The server, with a version",
+          "Any device can continue the draft"
+        ],
+        [
+          "The current step's unsaved answers",
+          "IndexedDB until the save lands",
+          "A dropped connection loses nothing"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type PetStatus = 'available' | 'pending' | 'adopted';\ntype StepId = 'about-you' | 'home' | 'household' | 'experience' | 'this-pet';\n\ninterface PetQuery {\n  near: string;\n  radiusKm: number;\n  species: 'dog' | 'cat' | 'rabbit' | null;\n  ageGroups: string[];\n  sizes: string[];\n  goodWith: Array<'children' | 'cats' | 'dogs'>;\n  sort: 'distance' | 'newest';\n}\n\ninterface PhotoRef {\n  alt: string;\n  aspectRatio: number;\n  placeholderColor: string;\n  variants: Array<{ width: number; url: string }>;\n}\n\ninterface PetCard {\n  petId: string;\n  name: string;\n  species: string;\n  ageGroup: string;\n  distanceKm: number;\n  status: PetStatus;\n  photo: PhotoRef;\n}\n\ninterface PetDetail extends PetCard {\n  description: string;\n  photos: PhotoRef[];\n  shelterName: string;\n}\n\ninterface Answer {\n  questionId: string;\n  scope: 'adopter' | 'pet';\n  value: string;\n}\n\ninterface ApplicationDraft {\n  applicationId: string;\n  petId: string;\n  version: number;\n  completedSteps: StepId[];\n  answers: Answer[];\n  status: 'draft' | 'submitted' | 'under-review' | 'approved' | 'declined';\n}\n\ninterface LocalDraft {\n  applicationId: string;\n  baseVersion: number;\n  step: StepId;\n  unsaved: Answer[];\n  savedAt: string;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "pet-adoption-app-front-to-back-contract"
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "What stays out of URLs and analytics",
+      "text": "Address, phone and household answers go to the applications endpoints and nowhere else: never into the URL, analytics events or crash reports. The local copy is deleted once its step saves, and signing out on a shared device clears every local copy."
+    }
+  ]
+}

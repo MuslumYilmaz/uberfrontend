@@ -2779,5 +2779,494 @@
       "correctOptionId": "transform-and-opacity-are-usually-safer-for-smooth-animation",
       "rereadPrompt": "Not quite. The key lesson is that animation performance depends on which rendering steps get triggered. Composite-only properties like `transform` and `opacity` are usually cheaper, while layout- or paint-triggering properties can make motion noticeably less smooth."
     }
+  },
+  {
+    "id": "css-collapsing-margins",
+    "title": "When two vertical margins collapse into one, how do you stop it?",
+    "description": "Vertical margins of block boxes in normal flow collapse when nothing separates them: between adjacent siblings, between a parent and its first or last child, and through empty blocks. Stop it by putting padding or a border between them, by giving the parent its own formatting context with display: flow-root, or by using a flex or grid container, whose items never collapse margins.",
+    "type": "trivia",
+    "technology": "css",
+    "difficulty": "intermediate",
+    "tags": [
+      "border",
+      "box-model",
+      "css",
+      "display",
+      "flexbox",
+      "grid",
+      "layout",
+      "margin",
+      "padding",
+      "spacing"
+    ],
+    "importance": 4,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrows-up-down'></i> <strong>What to say first</strong>\n\nMargin collapsing is specified behavior, not a browser bug. When the vertical margins of block boxes in normal flow touch with nothing between them, they merge into one margin the size of the larger one. It happens in three places: between adjacent siblings, between a parent and its first or last child, and through an empty block. To stop it, put something between the margins (padding or a border), give the parent its own block formatting context with <code>display: flow-root</code>, or lay the children out with flex or grid, where margins never collapse. Horizontal margins never collapse at all."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Example: the margin that leaks out of a card</strong>\n\nThe report you hear most often is a child's margin showing up outside its parent:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<section class=\"card\">\n  <h2>Billing</h2>\n  <p>Your plan renews on the first of each month.</p>\n</section>"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".card {\n  background: #f1f5f9;\n  margin-top: 16px;\n}\n\n.card h2 {\n  margin-top: 24px;\n}"
+        },
+        {
+          "type": "text",
+          "text": "You might expect 16px above the gray card and 24px of gray above the heading. Instead there is one 24px gap above the card, and the heading touches the card's top edge. The card has no top padding or border, so its 16px top margin and the heading's 24px top margin are adjoining: they collapse into one 24px margin that sits outside the card's background. The paragraph's bottom margin escapes through the bottom edge in the same way. One declaration fixes both:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".card {\n  display: flow-root; /* new block formatting context: child margins stay inside */\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Situation",
+            "Collapses?",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Two block siblings in normal flow",
+              "Yes",
+              "One's bottom margin touches the next one's top margin."
+            ],
+            [
+              "Parent and first child",
+              "Yes, if no padding, border or inline content separates their top edges",
+              "The child's top margin ends up outside the parent."
+            ],
+            [
+              "Parent and last child",
+              "Yes, if the parent's height is <code>auto</code> and it has no bottom padding or border",
+              "The same rule at the bottom edge."
+            ],
+            [
+              "Empty block",
+              "Yes",
+              "With no height, padding, border or content, its top and bottom margins merge and join the margins around it."
+            ],
+            [
+              "Flex items and grid items",
+              "No",
+              "Flex and grid layout never collapse margins, between items or with the container."
+            ],
+            [
+              "Floats, absolutely positioned boxes, inline-block boxes",
+              "No",
+              "They are not block boxes in normal flow."
+            ],
+            [
+              "A parent with <code>display: flow-root</code>, or <code>overflow</code> other than <code>visible</code> or <code>clip</code>",
+              "Not with its children",
+              "It starts a new block formatting context, but its own margins can still collapse with its siblings."
+            ],
+            [
+              "Left and right margins",
+              "No",
+              "Only margins in the block direction collapse."
+            ]
+          ],
+          "caption": "Where margins collapse, and where they do not"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-calculator'></i> <strong>How big the merged margin is</strong>\n\nTwo positive margins produce the larger one: 24px and 16px become 24px, not 40px. When a negative margin is involved, the result is the largest positive margin plus the most negative one, so 24px and -10px become 14px. If all of them are negative, the most negative wins."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Fix",
+            "What it stops",
+            "Trade-off"
+          ],
+          "rows": [
+            [
+              "<code>display: flow-root</code> on the parent",
+              "Parent and child collapsing",
+              "Made for this, with no clipping side effects, and it also contains floats. The parent's own margins still meet its siblings as before."
+            ],
+            [
+              "Padding or a border on the parent's edge",
+              "Parent and child collapsing",
+              "Changes the box size, and a 1px padding added only to stop collapsing hides the intent."
+            ],
+            [
+              "<code>overflow: hidden</code> or <code>auto</code> on the parent",
+              "Parent and child collapsing",
+              "The older trick. It clips shadows, focus outlines and dropdowns, or adds scrollbars."
+            ],
+            [
+              "A flex column or grid container with <code>gap</code>",
+              "Both cases",
+              "Children become flex or grid items, so their sizing rules change, which a stack of components usually wants anyway."
+            ],
+            [
+              "Margins on one side only, such as <code>margin-block-end</code>",
+              "Merging between siblings",
+              "Nothing is left to merge between siblings, but the last child's margin can still leak out of the parent."
+            ]
+          ],
+          "caption": "Pick the fix by which margins merge"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": "/* The container owns the spacing, so nothing is left to collapse. */\n.stack {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n}\n\n.stack > * {\n  margin-block: 0;\n}"
+        },
+        {
+          "type": "text",
+          "text": "In a component library this is usually the cleanest fix: inside <code>.stack</code>, only <code>gap</code> decides the spacing, so a heading's default margin can neither merge nor leak out. For the other job <code>flow-root</code> does, containing floats, see <a href=\"/css/trivia/css-float-clear\">float and clear</a>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- Adding <code>position: relative</code> or a <code>z-index</code> to the parent. Neither starts a block formatting context, so the margin still escapes.\n- Putting <code>display: flow-root</code> on two siblings to widen the gap between them. It keeps each one's children inside, but the siblings' own margins still collapse. Use a flex or grid parent, or wrap one sibling in a <code>flow-root</code> box.\n- Fixing it with <code>overflow: hidden</code> and later losing a box shadow or a dropdown menu to the clipping.\n- Spacer <code>&lt;div&gt;</code> elements that only carry a margin. An empty block collapses through, so its margin merges with its neighbors' instead of adding to them.\n- Moving paragraphs into a flex column and being surprised that the spacing grows. Nothing collapses in flex layout, so 16px and 24px now add up to 40px."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Debugging it</strong>\n\nIn DevTools, hover the child in the Elements panel: its margin overlay appears above the parent's edge instead of inside it, which shows which margin is escaping. The computed margin values do not change when margins collapse, only where the space ends up, so reading the CSS alone rarely reveals the cause."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ: Why does the space above a page header show the page background instead of the header's color?\nA: The header's first child has a top margin that collapsed through the header. Give the header <code>display: flow-root</code> or some top padding.\n\nQ: Is <code>display: flow-root</code> a hack?\nA: No. It is the value designed to create a block formatting context with no other side effect, which is why it replaced <code>overflow: hidden</code> and the clearfix for containing floats and margins."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>In short</strong>\n\nVertical margins of normal-flow block boxes merge when nothing separates them, and for positive margins the larger one wins. Name which margins are merging (siblings, parent and child, or an empty block), then separate them with padding or a border, contain them with <code>display: flow-root</code>, or let a flex or grid container own the spacing with <code>gap</code>. How margins relate to width and padding is covered in <a href=\"/css/trivia/css-box-model\">box-sizing and the box model</a>."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "CSS margin collapse: why it happens and how to stop it",
+      "description": "Interview answer on margin collapse: sibling, parent-child and empty-block cases, why flex and grid items never collapse, and the display: flow-root fix."
+    },
+    "incidentCard": {
+      "title": "Margin Escape Check",
+      "scenario": "A card has a gray background and `margin-top: 16px`. Its first child, an `h2`, has `margin-top: 24px`. On screen the gap above the card is 24px, and the heading touches the card's top edge with no gray above it. What is the right explanation and fix?",
+      "options": [
+        {
+          "id": "parent-and-child-margins-collapse",
+          "label": "The card's top margin and the heading's top margin touch with nothing between them, so they collapse into one 24px margin outside the card. Give the card `display: flow-root`, or top padding or a border, so the heading's margin stays inside it."
+        },
+        {
+          "id": "position-relative-contains-margins",
+          "label": "Child margins are measured from the nearest positioned ancestor. Add `position: relative` to the card and the heading's 24px will move inside it."
+        },
+        {
+          "id": "specificity-dropped-a-margin",
+          "label": "Parent and child margins always add up, so the gap should be 40px. The browser dropped the card's margin because of a specificity conflict; raise the specificity of the card's `margin-top`."
+        }
+      ],
+      "correctOptionId": "parent-and-child-margins-collapse",
+      "rereadPrompt": "Not quite. The two top margins are adjoining in the same block formatting context, so they merge into one margin that sits outside the card. Positioning and specificity do not change that. Separate the margins with padding or a border, or make the card a formatting context root with display: flow-root."
+    }
+  },
+  {
+    "id": "css-text-overflow-ellipsis",
+    "title": "How do you handle text that overflows its container?",
+    "description": "Decide per element whether text should wrap, truncate or scroll. Let prose wrap and break long strings with overflow-wrap, truncate one line with overflow: hidden, white-space: nowrap and text-overflow: ellipsis, clamp longer text to a few lines, add min-width: 0 to flex items, and keep the full text reachable, since truncation only hides it visually.",
+    "type": "trivia",
+    "technology": "css",
+    "difficulty": "intermediate",
+    "tags": [
+      "accessibility",
+      "css",
+      "flexbox",
+      "grid",
+      "layout",
+      "responsive",
+      "text",
+      "typography",
+      "ui"
+    ],
+    "importance": 4,
+    "companies": [
+      "bytedance"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-text-width'></i> <strong>Start with the decision, then the CSS</strong>\n\nText that does not fit can <strong>wrap</strong>, be <strong>truncated</strong>, or <strong>scroll</strong>. Wrapping is the default and the right choice for prose. Truncation fits fixed-size UI such as table cells, tabs, chips and card titles. Scrolling suits content that must stay intact, such as code or logs. The three building blocks below cover most cases; the traps are flex rows, long unbroken strings, and keeping the cut text readable."
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": "/* One line, then an ellipsis. All three declarations are needed. */\n.truncate {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}\n\n/* At most three lines, then an ellipsis. */\n.clamp-3 {\n  display: -webkit-box;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n  overflow: hidden;\n}\n\n/* Long URLs, hashes and email addresses wrap instead of overflowing. */\n.long-strings {\n  overflow-wrap: anywhere;\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scissors'></i> <strong>Why the one-line ellipsis needs all three</strong>\n\n<code>text-overflow</code> does not create overflow; it only changes how inline content that already overflows is drawn at the edge. <code>white-space: nowrap</code> keeps the text on one line so it overflows instead of wrapping, and <code>overflow: hidden</code> clips it, which <code>text-overflow</code> requires: with <code>overflow: visible</code> it has no effect. The element must also be a block container whose width is limited. On a plain inline <code>&lt;span&gt;</code> nothing happens until it becomes <code>display: block</code> or <code>inline-block</code>, or a flex or grid item."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrows-left-right'></i> <strong>Example: the ellipsis that never appears in a flex row</strong>\n\nThis is the case interviewers like to probe. Each line below has the <code>.truncate</code> rules, yet a long email pushes the Edit button out of the card:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<li class=\"row\">\n  <img class=\"avatar\" src=\"/avatars/42.png\" alt=\"\">\n  <div class=\"meta\">\n    <p class=\"truncate\">Customer Success Team, Europe and Middle East</p>\n    <p class=\"truncate\">customer-success-europe-middle-east@example.com</p>\n  </div>\n  <button type=\"button\">Edit</button>\n</li>"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.meta {\n  flex: 1;\n  min-width: 0; /* without this, .meta will not shrink below its longest line */\n}"
+        },
+        {
+          "type": "text",
+          "text": "Flex items start with <code>min-width: auto</code>, which keeps an item at least as wide as the minimum width of its content. With <code>white-space: nowrap</code> that minimum is the entire line, so <code>.meta</code> refuses to shrink, its paragraphs never overflow their own boxes, and the row overflows instead. <code>min-width: 0</code> on <code>.meta</code> lets it shrink, and the ellipsis appears. Put it on every flex item between the text and the container whose width is limited; a truncating element that is itself the flex item already shrinks, because its <code>overflow: hidden</code> removes that minimum. Grid has the same trap with <code>1fr</code> columns, whose minimum comes from the content; use <code>minmax(0, 1fr)</code> instead."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-link'></i> <strong>Long words, URLs and IDs</strong>\n\nA long URL, hash or ID has no spaces and few other break points, so it can overflow even a container that wraps. <code>overflow-wrap: anywhere</code> breaks such a string only where it would otherwise overflow, and those breaks also lower the element's minimum width, so it works inside flex items and table cells. <code>overflow-wrap: break-word</code> breaks the same way in a normal block, but its breaks do not lower the minimum width, so a flex item or table cell can stay too wide. <code>word-break: break-all</code> breaks between any two letters, even in ordinary words: fine for a column of IDs, hard to read in prose."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Content",
+            "Behavior",
+            "CSS"
+          ],
+          "rows": [
+            [
+              "Paragraphs, descriptions, error messages",
+              "Wrap; never truncate",
+              "Default wrapping, plus <code>overflow-wrap: anywhere</code> for pasted URLs"
+            ],
+            [
+              "Table cells, tabs, breadcrumbs, chips",
+              "One line with an ellipsis",
+              "<code>overflow: hidden</code>, <code>white-space: nowrap</code>, <code>text-overflow: ellipsis</code>"
+            ],
+            [
+              "Card titles and previews",
+              "A fixed number of lines",
+              "<code>-webkit-line-clamp</code> with <code>display: -webkit-box</code> and <code>-webkit-box-orient: vertical</code>"
+            ],
+            [
+              "Code, logs, wide data",
+              "Keep intact and scroll",
+              "<code>overflow-x: auto</code>, with <code>white-space: pre</code> for code"
+            ],
+            [
+              "File names and IDs whose end matters",
+              "Keep the end visible",
+              "Wrap them, or shorten the middle in script while the full value stays available"
+            ]
+          ],
+          "caption": "Pick the behavior per element, then the CSS."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-universal-access'></i> <strong>Keep the full text reachable</strong>\n\nCSS truncation only changes what is painted. The DOM keeps the whole string, so screen readers announce all of it, which is a strong reason to truncate in CSS rather than with <code>text.slice(0, 40) + '…'</code>: slicing removes the rest for everyone and guesses at a width it cannot know. Sighted users still need a way to read what was cut:\n\n- A <code>title</code> attribute is the cheapest option, but it shows on mouse hover only; touch and keyboard users usually cannot open it.\n- A tooltip that also opens on focus works for keyboard users, as long as the truncated element can receive focus, such as a link or a button.\n- An expand control, a details view, or wrapping on narrow screens works for everyone.\n\nShow the tooltip only when the text is cut, by comparing <code>scrollWidth</code> with <code>clientWidth</code> (or <code>scrollHeight</code> with <code>clientHeight</code> for a clamp). Do not hide the original text from assistive technology with <code>aria-hidden</code>; it is the copy screen readers rely on."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common pitfalls</strong>\n\n- Putting <code>text-overflow</code> on the flex container instead of the element whose own text overflows.\n- Clamping with a fixed <code>max-height</code> and <code>overflow: hidden</code>. There is no ellipsis, and a different font size or line height cuts a line in half.\n- Using <code>-webkit-line-clamp</code> without <code>display: -webkit-box</code> and <code>-webkit-box-orient: vertical</code>. That combination is the one browsers support.\n- Testing only with short English strings. Try a long German compound word, a pasted URL and a 320px wide viewport."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ: The ellipsis works in a block but not in a table cell. Why?\nA: With automatic table layout, a column grows to fit its content. Give the table <code>table-layout: fixed</code> and a width, or wrap the cell text in an element with a fixed <code>max-width</code>.\n\nQ: Is <code>-webkit-line-clamp</code> safe to ship?\nA: Yes, in the <code>display: -webkit-box</code> combination shown above, which current browsers support despite the prefix. An unprefixed <code>line-clamp</code> is defined in the CSS Overflow specification; check support before relying on it alone."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nWrap by default and break long strings with <code>overflow-wrap: anywhere</code>. Truncate only fixed-size UI, and when you do, use all three ellipsis properties, give the flex item around the text <code>min-width: 0</code>, and keep the full text available to every user. For how flex items size themselves, see <a href=\"/css/trivia/css-display-flex\">what display: flex does</a>."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Text overflow in CSS: ellipsis, line clamp, long words",
+      "description": "Interview answer for overflowing text: one-line ellipsis, line clamps, wrapping long URLs, min-width: 0 in flex rows, and keeping the full text reachable."
+    },
+    "incidentCard": {
+      "title": "Ellipsis Check",
+      "scenario": "A list row is a flex container with an avatar, a `.meta` wrapper holding the user's name and email, and an Edit button. Both lines use `overflow: hidden; white-space: nowrap; text-overflow: ellipsis;`, yet a long email pushes the Edit button out of the card and no ellipsis appears. What fixes it?",
+      "options": [
+        {
+          "id": "fixed-width-is-required",
+          "label": "`text-overflow` only works with a fixed pixel width, so give both lines a width such as 180px and the ellipsis will appear."
+        },
+        {
+          "id": "min-width-zero-on-flex-item",
+          "label": "`.meta` is a flex item with the default `min-width: auto`, so it will not shrink below its longest unwrapped line, and its text never overflows its own box. Add `min-width: 0` to `.meta` so it can shrink and the ellipsis can appear."
+        },
+        {
+          "id": "ellipsis-on-the-row",
+          "label": "The ellipsis is drawn by the container that clips, so move `overflow: hidden` and `text-overflow: ellipsis` to the flex row itself."
+        }
+      ],
+      "correctOptionId": "min-width-zero-on-flex-item",
+      "rereadPrompt": "Not quite. The truncation rules are right, but the flex item around them will not shrink: flex items default to min-width: auto, which keeps them at least as wide as their content's minimum width. Set min-width: 0 on that item so the text inside can overflow and show the ellipsis."
+    }
+  },
+  {
+    "id": "css-preprocessors-sass-less",
+    "title": "What are CSS preprocessors such as Sass and Less used for?",
+    "description": "Sass and Less are stylesheet languages that compile to plain CSS at build time, adding variables, nesting, mixins, functions, loops and partials to keep large stylesheets consistent. Native CSS now covers much of that, but one difference decides most choices: preprocessor variables are replaced at compile time, while custom properties live at runtime and cascade through the DOM.",
+    "type": "trivia",
+    "technology": "css",
+    "difficulty": "easy",
+    "tags": [
+      "build",
+      "cascade",
+      "compilation",
+      "css",
+      "custom-properties",
+      "maintainability",
+      "mixins",
+      "theming",
+      "tooling",
+      "variables"
+    ],
+    "importance": 3,
+    "companies": [
+      "amazon"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>A 30-second answer</strong>\n\nA preprocessor is a stylesheet language that compiles to plain CSS before the browser ever sees it. Sass (usually written in its SCSS syntax) and Less add variables, nesting, mixins, functions and math, loops and conditionals, and partials that are combined into one output file. Teams adopted them to keep large stylesheets consistent and to stop repeating values and blocks of declarations. Native CSS has since caught up on several of those features, so the point worth making in an interview is the difference that remains: a Sass or Less variable is replaced by its value at compile time and disappears from the output, while a CSS custom property exists in the browser, inherits through the DOM, and can change per element, per media query or from JavaScript."
+        },
+        {
+          "type": "code",
+          "language": "scss",
+          "code": "// Resolved at build time: variables, a mixin and nesting\n$brand: #0a66c2;\n$space: 8px;\n\n@mixin focus-ring($color: $brand) {\n  outline: 2px solid $color;\n  outline-offset: 2px;\n}\n\n.button {\n  padding: $space * 1.5 $space * 3;\n  background: $brand;\n\n  &:focus-visible {\n    @include focus-ring;\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The compiled CSS keeps no trace of the variables or the mixin:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ".button {\n  padding: 12px 24px;\n  background: #0a66c2;\n}\n.button:focus-visible {\n  outline: 2px solid #0a66c2;\n  outline-offset: 2px;\n}"
+        },
+        {
+          "type": "text",
+          "text": "To offer a dark theme from that file, you would compile a second stylesheet. The native version keeps the value alive in the browser:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": ":root {\n  --brand: #0a66c2;\n  --space: 8px;\n}\n\n.button {\n  padding: calc(var(--space) * 1.5) calc(var(--space) * 3);\n  background: var(--brand);\n\n  &:focus-visible {\n    outline: 2px solid var(--brand);\n    outline-offset: 2px;\n  }\n}\n\n/* Runtime overrides, no rebuild */\n[data-theme=\"dark\"] {\n  --brand: #78b4ff;\n}\n\n.danger-zone {\n  --brand: #c62828;\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-palette'></i> <strong>The decisive difference: compile time vs runtime</strong>\n\nEvery <code>.button</code> inside <code>.danger-zone</code> turns red because <code>--brand</code> inherits down that part of the DOM, and setting <code>data-theme=\"dark\"</code> on the root element from JavaScript recolors the page without loading anything. A Sass variable cannot do either. Writing <code>.danger-zone { $brand: #c62828; }</code> only declares a local variable inside that block of source code, and the compiled output does not change. Sass scope follows the nesting of the stylesheet, while custom properties follow the DOM tree and the cascade. See <a href=\"/css/trivia/css-custom-properties\">CSS custom properties</a> for fallbacks and scoping."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Feature",
+            "Sass or Less",
+            "Native CSS today"
+          ],
+          "rows": [
+            [
+              "Variables",
+              "<code>$brand</code> in Sass, <code>@brand</code> in Less, replaced at compile time",
+              "Custom properties: <code>--brand</code> read with <code>var(--brand)</code>, resolved per element at runtime"
+            ],
+            [
+              "Nesting",
+              "Yes; inside <code>.card</code>, <code>&amp;__title</code> builds the class name <code>.card__title</code>",
+              "Yes, with <code>&amp;</code>, but it cannot join text onto a selector to form a new class name"
+            ],
+            [
+              "Math",
+              "Arithmetic with units, computed at build time",
+              "<code>calc()</code>, <code>min()</code>, <code>max()</code> and <code>clamp()</code>, computed by the browser"
+            ],
+            [
+              "Color functions",
+              "Sass <code>color.adjust()</code>, Less <code>darken()</code>",
+              "<code>color-mix()</code> and relative color syntax"
+            ],
+            [
+              "Mixins with arguments",
+              "Yes",
+              "No cross-browser equivalent yet"
+            ],
+            [
+              "Loops and maps",
+              "<code>@each</code>, <code>@for</code> and maps",
+              "None"
+            ],
+            [
+              "Splitting files",
+              "Partials combined into one file at build time",
+              "<code>@import</code> exists, but every import is another request at runtime"
+            ]
+          ],
+          "caption": "What still needs a build step, and what the browser now does itself"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hammer'></i> <strong>Where a preprocessor still earns its place</strong>\n\nNative CSS cannot use a custom property where the browser needs a value before any element is styled: in a media query condition, in a selector or as a property name. <code>@media (min-width: var(--bp))</code> does not work, while <code>@media (min-width: $bp)</code> compiles to a fixed number. Sass also offers compile-time errors with <code>@error</code>, a module system with <code>@use</code> and <code>@forward</code> (its old <code>@import</code> is deprecated), and rules generated by loops. A common split keeps design tokens in a Sass map and lets Sass write them out as custom properties, so the build generates them and the browser can still override them:"
+        },
+        {
+          "type": "code",
+          "language": "scss",
+          "code": "$colors: (\n  primary: #0a66c2,\n  danger: #c62828,\n);\n\n:root {\n  @each $name, $value in $colors {\n    --color-#{$name}: #{$value};\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- Writing <code>--brand: $brand;</code> in SCSS and expecting the Sass value. Sass passes custom property values through as written, so the output contains the literal text <code>$brand</code>. Use interpolation: <code>--brand: #{$brand};</code>.\n- Nesting four or five levels deep because it is easy to type. The output selectors grow long and specific, and every override turns into a specificity fight (see <a href=\"/css/trivia/css-cascade-order\">cascade and specificity</a>).\n- Treating native nesting as Sass nesting. Native CSS cannot build <code>.card__title</code> from <code>&amp;__title</code>, and a rule nested under a selector list matches like <code>:is()</code>, taking the highest specificity in that list.\n- Compiling one stylesheet per theme when custom properties could switch themes at runtime from a single file.\n- Removing the preprocessor from a large codebase that relies on mixins and loops without planning a replacement. The trade-off is a build step against features native CSS still lacks."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ: Is PostCSS a preprocessor?\nA: Not in the same sense. PostCSS parses CSS and runs plugins over it, for example Autoprefixer adding vendor prefixes or a plugin that rewrites newer syntax for older browsers. Many builds run Sass first and PostCSS after it.\n\nQ: Sass or Less for a new project?\nA: Sass is the more widely used of the two, and most build tools compile either once the compiler package is installed. In practice the choice follows the design system or component library the project already uses.\n\nQ: Do you still need a preprocessor?\nA: For a small app, custom properties, native nesting and <code>calc()</code> often cover it. Reach for Sass when you need generated classes, mixins with arguments or compile-time checks."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Summary</strong>\n\nPreprocessors are build-time languages that add variables, nesting, mixins, functions, loops and partials, and compile to plain CSS. Native CSS now covers custom properties, nesting, <code>calc()</code> and color mixing, so the remaining reasons to use Sass or Less are generated rules and compile-time logic. The sentence to land in the interview: a preprocessor variable is a constant baked into the output, while a custom property is a live value that cascades."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "CSS preprocessors: Sass and Less vs native CSS today",
+      "description": "Interview answer on CSS preprocessors: what Sass and Less add, what native CSS covers, and why compiled variables differ from runtime custom properties."
+    },
+    "incidentCard": {
+      "title": "Theme Variable Check",
+      "scenario": "A team themes its app with Sass. Card styles use `background: $surface;`, and a teammate adds `.theme-dark { $surface: #111; }`, expecting every card inside `.theme-dark` to turn dark. After the build, nothing changes. What is the better explanation?",
+      "options": [
+        {
+          "id": "raise-theme-specificity",
+          "label": "The `.theme-dark` rule loses to the card rule on specificity. Raise it, for example to `body .theme-dark`, and the new `$surface` value will reach the cards."
+        },
+        {
+          "id": "move-override-above-cards",
+          "label": "Sass reads variables from top to bottom, so the override has to come before the card styles. Move the `.theme-dark` block to the top of the file and the cards inside it will turn dark."
+        },
+        {
+          "id": "sass-variables-are-compile-time",
+          "label": "A Sass variable is resolved when the file compiles, and `$surface` inside `.theme-dark` is only a local variable of that block, so the output never changes. Emit a custom property such as `--surface`, override it on `.theme-dark`, and read it with `var(--surface)` in the card rule; it then cascades through the DOM at runtime."
+        }
+      ],
+      "correctOptionId": "sass-variables-are-compile-time",
+      "rereadPrompt": "Not quite. Sass variables live in the source code, not in the page. They become fixed values at build time and follow the nesting of the stylesheet, not the DOM tree. A value that should change per theme or per part of the page needs a custom property."
+    }
   }
 ]

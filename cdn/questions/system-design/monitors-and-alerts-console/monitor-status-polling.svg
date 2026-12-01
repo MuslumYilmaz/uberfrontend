@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="mac-poll-title mac-poll-desc">
+  <title id="mac-poll-title">Conditional polling of monitor status</title>
+  <desc id="mac-poll-desc">The status poller sends If-None-Match with the last ETag. At 14:04:50 and 14:05:50 the server answers 304 and nothing re-renders. At 14:05:20 it answers 200 with ETag st-42 and checkout-load in Warn, and the row shows Warn since 14:05. At 14:09:20 it answers 200 with ETag st-43 and checkout-load in Alert, which raises one notice and one announcement. A hidden tab polls every 5 minutes and polls at once when shown again, and the list says Status as of when a poll is late.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Status polls stay cheap until a state changes</text>
+  <g font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#526078">
+    <text x="48" y="160">Poll from</text>
+    <text x="48" y="178">the browser</text>
+    <text x="48" y="290">Server reply</text>
+    <text x="48" y="396">What the</text>
+    <text x="48" y="414">console does</text>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <rect x="176" y="130" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="188" y="158" font-size="14" font-weight="700" fill="#172033">14:04:50</text>
+    <text x="188" y="180" font-size="12" fill="#526078">If-None-Match st-41</text>
+    <rect x="176" y="260" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="188" y="288" font-size="14" font-weight="700" fill="#172033">304 Not Modified</text>
+    
+    <text x="188" y="396" font-size="13" fill="#172033">nothing re-renders</text>
+    
+    <path d="M246 200V260" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="m236 248 10 12 10-12" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="M246 330V370" fill="none" stroke="#268455" stroke-width="2"/>
+    <path d="m236 358 10 12 10-12" fill="none" stroke="#268455" stroke-width="2"/>
+    <rect x="332" y="130" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="344" y="158" font-size="14" font-weight="700" fill="#172033">14:05:20</text>
+    <text x="344" y="180" font-size="12" fill="#526078">If-None-Match st-41</text>
+    <rect x="332" y="260" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="344" y="288" font-size="14" font-weight="700" fill="#172033">200, ETag st-42</text>
+    <text x="344" y="310" font-size="12" fill="#526078">checkout-load: Warn</text>
+    <text x="344" y="396" font-size="13" fill="#172033">row shows Warn</text>
+    <text x="344" y="416" font-size="13" fill="#172033">since 14:05</text>
+    <path d="M402 200V260" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="m392 248 10 12 10-12" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="M402 330V370" fill="none" stroke="#268455" stroke-width="2"/>
+    <path d="m392 358 10 12 10-12" fill="none" stroke="#268455" stroke-width="2"/>
+    <rect x="488" y="130" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="500" y="158" font-size="14" font-weight="700" fill="#172033">14:05:50</text>
+    <text x="500" y="180" font-size="12" fill="#526078">If-None-Match st-42</text>
+    <rect x="488" y="260" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="500" y="288" font-size="14" font-weight="700" fill="#172033">304 Not Modified</text>
+    
+    <text x="500" y="396" font-size="13" fill="#172033">nothing re-renders</text>
+    
+    <path d="M558 200V260" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="m548 248 10 12 10-12" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="M558 330V370" fill="none" stroke="#268455" stroke-width="2"/>
+    <path d="m548 358 10 12 10-12" fill="none" stroke="#268455" stroke-width="2"/>
+    <rect x="644" y="130" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="656" y="158" font-size="14" font-weight="700" fill="#172033">14:09:20</text>
+    <text x="656" y="180" font-size="12" fill="#526078">If-None-Match st-42</text>
+    <rect x="644" y="260" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="656" y="288" font-size="14" font-weight="700" fill="#172033">200, ETag st-43</text>
+    <text x="656" y="310" font-size="12" fill="#526078">checkout-load: Alert</text>
+    <text x="656" y="396" font-size="13" fill="#172033">one notice and one</text>
+    <text x="656" y="416" font-size="13" fill="#172033">announcement</text>
+    <path d="M714 200V260" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="m704 248 10 12 10-12" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="M714 330V370" fill="none" stroke="#268455" stroke-width="2"/>
+    <path d="m704 358 10 12 10-12" fill="none" stroke="#268455" stroke-width="2"/>
+    <rect x="800" y="130" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="812" y="158" font-size="14" font-weight="700" fill="#172033">Tab hidden</text>
+    <text x="812" y="180" font-size="12" fill="#526078">polls every 5 minutes</text>
+    <rect x="800" y="260" width="140" height="70" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="812" y="288" font-size="14" font-weight="700" fill="#172033">Tab shown again</text>
+    <text x="812" y="310" font-size="12" fill="#526078">polls at once</text>
+    <text x="812" y="396" font-size="13" fill="#172033">Status as of 14:22</text>
+    <text x="812" y="416" font-size="13" fill="#172033">if a poll is late</text>
+    <path d="M870 200V260" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="m860 248 10 12 10-12" fill="none" stroke="#315ee8" stroke-width="2"/>
+    <path d="M870 330V370" fill="none" stroke="#268455" stroke-width="2"/>
+    <path d="m860 358 10 12 10-12" fill="none" stroke="#268455" stroke-width="2"/>
+  </g>
+  <text x="48" y="490" font-family="Arial, sans-serif" font-size="14" fill="#526078">The evaluator runs about once a minute, so a poll every 30 seconds sees each change and costs a 304 otherwise.</text>
+</svg>

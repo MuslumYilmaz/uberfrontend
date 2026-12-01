@@ -3425,6 +3425,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'CSS preprocessors',
         question: 'What are CSS preprocessors such as Sass and Less used for?',
         sources: [AMAZON_PHONE_NO_LP_2020],
+        practice: { label: 'Sass, Less and custom properties', path: '/css/trivia/css-preprocessors-sass-less' },
       },
       {
         id: 'microtasks-and-macrotasks',
@@ -3442,6 +3443,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Unit vs integration testing',
         question: 'What is the difference between unit testing and integration testing?',
         sources: [AMAZON_PHONE_NO_LP_2020],
+        practice: { label: 'Unit vs integration tests', path: '/javascript/trivia/js-unit-vs-integration-testing' },
       },
       {
         id: 'browser-memory-leaks',
@@ -3679,6 +3681,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Walk through the component architecture of an application, with questions on authentication.',
         sources: [AMAZON_ONSITE_2021],
+        practice: { label: 'Authenticated app component architecture', path: '/system-design/authenticated-app-component-architecture' },
       },
       {
         id: 'restaurant-ordering-app',
@@ -3697,6 +3700,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design a file browser for the web. It replaced a backend design question once the candidate mentioned frontend experience, but the account says the questions that followed were mostly on the backend.',
         sources: [AMAZON_SEATTLE_2024],
+        practice: { label: 'Web file browser design', path: '/system-design/web-file-browser' },
       },
     ],
     // Left out: "Tell me about a time you went about the status quo?" (Seattle, 2019), whose wording is unclear, and
@@ -5225,6 +5229,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'What happens on a link click',
         question: 'Describe what happens in the browser when a user clicks a link.',
         sources: [GOOGLE_FE_THREAD],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'google-doc-outline-view',
@@ -5912,6 +5917,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Material UI theming',
         question: 'How does Material UI\'s design system use the theme to decide the colours of its components?',
         sources: [MICROSOFT_MS4],
+        practice: { label: 'Theming a component library', path: '/react/trivia/react-component-library-theming' },
       },
       {
         id: 'react-lifecycle-hooks-redux',
@@ -6411,6 +6417,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Structuring a new repository',
         question: 'How would you structure a GitHub repository for a project you start from scratch? A hiring manager asked it in a 45-minute screen.',
         sources: [APPLE_AP9],
+        practice: { label: 'Structuring a new repository', path: '/javascript/trivia/js-structure-new-repository' },
       },
       {
         id: 'square-root-function',
@@ -6511,6 +6518,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'How would you find out why a website loads as a blank page? The interviewer wanted the likely causes rather than a fix, and the talk turned to how frameworks report errors.',
         sources: [APPLE_AP2],
+        practice: { label: 'Debugging a blank page', path: '/javascript/trivia/js-blank-page-on-load' },
       },
       {
         id: 'website-performance',
@@ -6528,6 +6536,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Loading CSS at runtime',
         question: 'How would you load a CSS file dynamically?',
         sources: [APPLE_AP2],
+        practice: { label: 'Loading CSS at runtime', path: '/javascript/trivia/js-load-css-dynamically' },
       },
       {
         id: 'tooltip-library',
@@ -6746,6 +6755,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Lazy loading',
         question: 'How would you implement lazy loading yourself?',
         sources: [APPLE_MEDIA_2020],
+        practice: { label: 'Lazy loading by hand', path: '/javascript/trivia/js-lazy-loading-intersection-observer' },
       },
       {
         id: 'javascript-dom-api',
@@ -7204,6 +7214,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design a calendar application like Google Calendar; in one of two 2025 loops the interviewer pressed on GraphQL queries for paginated week and month views and on how caching works with GraphQL.',
         sources: [UBER_UB4, UBER_UB5],
+        practice: { label: 'Shared calendar design', path: '/system-design/shared-calendar-frontend' },
       },
       // A separate row: the 2022 task was a collaborative calendar, a different set of requirements.
       {
@@ -7213,6 +7224,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Collaborative calendar design',
         question: 'Design a collaborative calendar to requirements the interviewer set.',
         sources: [UBER_UB2],
+        practice: { label: 'Shared calendar design', path: '/system-design/shared-calendar-frontend' },
       },
       {
         id: 'config-driven-widget-builder',
@@ -7221,6 +7233,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Config-driven UI widget builder',
         question: 'Design a config-driven builder for UI widgets and explain how client applications would integrate it.',
         sources: [UBER_L5A_BANGALORE_2025],
+        practice: { label: 'Config-driven widget builder design', path: '/system-design/config-driven-widget-builder' },
       },
       {
         id: 'concurrency-scheduler',
@@ -7994,6 +8007,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'useImperativeHandle',
         question: 'What is useImperativeHandle in React?',
         sources: [BYTEDANCE_TT6],
+        practice: { label: 'useImperativeHandle and refs', path: '/react/trivia/react-useimperativehandle-forwardref' },
       },
       {
         id: 'css-text-overflow',
@@ -8001,6 +8015,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Text overflow handling',
         question: 'How do you handle text that overflows its container?',
         sources: [BYTEDANCE_TT6],
+        practice: { label: 'Text overflow: wrap, truncate or clamp', path: '/css/trivia/css-text-overflow-ellipsis' },
       },
       {
         id: 'ordering-app',
@@ -8563,6 +8578,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'A take-home: a small web app that monitors load, with time-series data in a chart and alerts. Suggested times were 4 to 6 hours, and one account also gives 6 to 8.',
         promptNotShared: true,
         sources: [DATADOG_DD4, DATADOG_DD11, DATADOG_DD12],
+        practice: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
       },
       {
         id: 'word-repetitions-in-paragraph',
@@ -8668,6 +8684,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design an app that handles monitors. The candidate kept to the frontend design and its key endpoints and treated the backend as a black box.',
         sources: [DATADOG_DD4],
+        practice: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
       },
       {
         id: 'data-and-tables-design',
@@ -9950,6 +9967,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Clicking a button on a website',
         question: 'What happens when you click a button on a website? The recruiter asked it as a basic question in a phone interview.',
         sources: [SPOTIFY_STOCKHOLM_JS_2018],
+        practice: { label: 'A button users cannot click', path: '/javascript/trivia/js-button-cannot-be-clicked' },
       },
       {
         id: 'console-output-order',
@@ -12095,6 +12113,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Where JavaScript stores variables',
         question: 'Where are a function\'s variables kept, and how are primitive values and objects stored in memory?',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Where variables live in memory', path: '/javascript/trivia/js-variables-stack-heap-memory' },
       },
       {
         id: 'scope-chain-execution-context',
@@ -12149,6 +12168,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Sending cookies with XMLHttpRequest',
         question: 'Which XMLHttpRequest property makes a request carry cookies automatically?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Cookies with XHR and fetch', path: '/javascript/trivia/js-xhr-withcredentials-fetch-credentials' },
       },
       {
         id: 'url-to-page',
@@ -12158,6 +12178,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'What happens after you type a URL into the browser? A 2022 Singapore graduate round took it through the network: how DNS is organised and resolves a name, and how HTTP works.',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S37_MEDIUM_2022],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'browser-rendering',
@@ -12186,6 +12207,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'What does HTTP/2 add over HTTP/1.1? When one candidate named multiplexing, the interviewer asked how it differs from keep-alive, which also reuses a connection.',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'HTTP/2 multiplexing vs keep-alive', path: '/javascript/trivia/js-http2-vs-http1-keep-alive' },
       },
       {
         id: 'css-centring',
@@ -12222,6 +12244,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Newer web technologies',
         question: 'Which current web technologies do you know, such as service workers?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Service workers and other current APIs', path: '/javascript/trivia/js-service-workers-modern-web-apis' },
       },
       {
         id: 'vue-and-react-compared',
@@ -12276,6 +12299,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Vue $attrs and $props',
         question: 'What is the difference between $attrs and $props in Vue?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Vue $attrs and $props', path: '/vue/trivia/vue-attrs-vs-props-fallthrough' },
       },
       {
         id: 'vue-list-keys',
@@ -12293,6 +12317,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How Vue implements array methods',
         question: 'Do you know how Vue implements its array methods?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'How Vue tracks array methods', path: '/vue/trivia/vue-array-methods-reactivity' },
       },
       {
         id: 'vue-component-communication',
@@ -12366,6 +12391,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Is each browser tab a process or a thread? One account followed up: why does opening a tab start a process, do processes affect each other, and does a crashing tab take the others down?',
         sources: [SHOPEE_S11_CAMPUS_2020, SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'Tabs, processes and threads', path: '/javascript/trivia/js-browser-tabs-processes-threads' },
       },
       {
         id: 'repaint-and-reflow',
@@ -12383,6 +12409,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Collapsing margins',
         question: 'When two vertical margins collapse into one, how do you stop it?',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Collapsing margins and how to stop them', path: '/css/trivia/css-collapsing-margins' },
       },
       {
         id: 'clearing-floats',
@@ -12418,6 +12445,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Axios compared with Ajax',
         question: 'You used axios: how does it differ from Ajax?',
         sources: [SHOPEE_S9_CAMPUS_2021],
+        practice: { label: 'Axios, Ajax, fetch and XHR', path: '/javascript/trivia/js-axios-vs-ajax-fetch-xhr' },
       },
       {
         id: 'what-promises-are-for',
@@ -12435,6 +12463,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Messaging a same-origin iframe',
         question: 'A page holds a same-origin iframe: how can the two communicate? The candidate offered postMessage and cookies and was asked for more.',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Page and iframe communication', path: '/javascript/trivia/js-page-iframe-communication' },
       },
       {
         id: 'reverse-a-string',
@@ -12579,6 +12608,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Webpack 4, webpack 5 and Vite',
         question: 'Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?',
         sources: [SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'Webpack 4 to 5, and Vite', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
       },
       {
         id: 'many-svg-requests',
@@ -12680,6 +12710,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Questions about schemas for back-office forms; the account names the subject only.',
         promptNotShared: true,
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Schema-driven admin forms design', path: '/system-design/schema-driven-admin-forms' },
       },
       {
         id: 'frontend-security-overview',
@@ -12733,6 +12764,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'A button users cannot click',
         question: 'Users report that a button cannot be clicked: how do you handle it, and what would you do next time? The interviewer hinted at performance and security.',
         sources: [SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'A button users cannot click', path: '/javascript/trivia/js-button-cannot-be-clicked' },
       },
       {
         id: 'request-animation-frame',
@@ -12741,6 +12773,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'When requestAnimationFrame runs',
         question: 'Why does requestAnimationFrame help performance, and when does it run relative to the browser\'s repaint?',
         sources: [SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'When requestAnimationFrame runs', path: '/javascript/trivia/js-request-animation-frame' },
       },
       {
         id: 'position-fixed-failure',
@@ -12794,6 +12827,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Routing with React Router',
         question: 'How does routing work in React, and how does React Router handle it?',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Client-side routing with React Router', path: '/react/trivia/react-router-client-side-routing' },
       },
       {
         id: 'frontend-engineering',
@@ -12821,6 +12855,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Limits of base64 images',
         question: 'Why not inline every image as base64?',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Why not inline every image as base64', path: '/javascript/trivia/js-base64-inline-images' },
       },
       {
         id: 'sort-and-dedupe-descending',
@@ -12888,6 +12923,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Frontend or backend for computation',
         question: 'Should computing load sit on the frontend or the backend?',
         sources: [SHOPEE_S5_TAIPEI_2021],
+        practice: { label: 'Where computation should run', path: '/javascript/trivia/js-compute-on-frontend-or-backend' },
       },
       {
         id: 'word-abbreviation',
@@ -14673,6 +14709,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design the web app of an electric-meter system, where customers and admins see their utility usage; the account\'s tip was to give the UI and UX design real attention.',
         sources: [CAPITALONE_CO52_2021],
+        practice: { label: 'Electric meter usage portal design', path: '/system-design/electric-meter-usage-portal' },
       },
       {
         id: 'spa-build-pair-programming',
@@ -15273,6 +15310,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Separation of concerns',
         question: 'What is separation of concerns?',
         sources: [CROWDSTRIKE_CS1_EM_FE_2025],
+        practice: { label: 'Separation of concerns and single-file components', path: '/javascript/trivia/js-separation-of-concerns-single-file-components' },
       },
       {
         id: 'single-file-components',
@@ -15280,6 +15318,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Single-file components or split files',
         question: 'Do you prefer single-file components, or a component split by language into HTML, CSS and JavaScript files?',
         sources: [CROWDSTRIKE_CS1_EM_FE_2025],
+        practice: { label: 'Separation of concerns and single-file components', path: '/javascript/trivia/js-separation-of-concerns-single-file-components' },
       },
       {
         id: 'framework-pros-and-cons',
@@ -15296,6 +15335,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Iteration and recursion',
         question: 'What is the difference between iteration and recursion?',
         sources: [CROWDSTRIKE_CS9_SENIOR_FE_2023],
+        practice: { label: 'Iteration vs recursion', path: '/javascript/trivia/js-iteration-vs-recursion' },
       },
       {
         id: 'javascript-threads',
@@ -15950,6 +15990,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Pet adoption app, front to back',
         question: 'Walk through the design of a pet adoption mobile app from the front end to the back end, in the engineering team manager\'s session.',
         sources: [DISNEY_D29_FULLSTACK_2019],
+        practice: { label: 'Pet adoption app design', path: '/system-design/pet-adoption-app-front-to-back' },
       },
       {
         id: 'react-dom-internals',
@@ -16039,6 +16080,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'The window.history object',
         question: 'What does window.history do?',
         sources: [DISNEY_D7_FULLSTACK_2021],
+        practice: { label: 'What window.history does', path: '/javascript/trivia/js-window-history-api' },
       },
       {
         id: 'why-not-mutate-state',

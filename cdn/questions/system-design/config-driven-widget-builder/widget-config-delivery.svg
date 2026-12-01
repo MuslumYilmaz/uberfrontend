@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="cdw-flow-title cdw-flow-desc">
+  <title id="cdw-flow-title">Widget config publish and delivery</title>
+  <desc id="cdw-flow-desc">An author publishes revision 8 of the checkout sidebar from the builder, and the config service validates and stores it next to revision 7. Revision 7 needs promo-card version 2 and revision 8 needs version 3. The checkout app runs runtime 4.3, sends capabilities that include promo-card version 3 and receives revision 8. The help centre app runs runtime 4.1, sends promo-card version 2 only and keeps receiving revision 7.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Authors publish data; each app gets a revision it can render</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="150" y="104">Builder</text>
+    <text x="480" y="104">Config service</text>
+    <text x="810" y="104">Client apps</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="130" width="220" height="110" rx="12"/>
+    <rect x="370" y="130" width="220" height="310" rx="14"/>
+    <rect x="700" y="130" width="220" height="110" rx="12"/>
+    <rect x="700" y="300" width="220" height="110" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="156" font-size="15" font-weight="700">Author's builder</text>
+    <text x="54" y="178" font-size="12" fill="#526078">form from the type schema</text>
+    <text x="54" y="198" font-size="12" fill="#526078">preview in runtime 4.3 and 4.1</text>
+    <text x="54" y="218" font-size="12" fill="#526078">who will see the revision</text>
+    <text x="386" y="160" font-size="16" font-weight="700">checkout.sidebar</text>
+    <text x="386" y="190" font-size="12" fill="#526078">revision 7</text>
+    <text x="386" y="208" font-size="12" fill="#526078">needs promo-card@2</text>
+    <text x="386" y="238" font-size="12" fill="#526078">revision 8, newest</text>
+    <text x="386" y="256" font-size="12" fill="#526078">needs promo-card@3</text>
+    <text x="386" y="296" font-size="12" fill="#526078">publish: schema, URL</text>
+    <text x="386" y="314" font-size="12" fill="#526078">allowlist and size limits</text>
+    <text x="386" y="354" font-size="12" fill="#526078">delivery: the newest</text>
+    <text x="386" y="372" font-size="12" fill="#526078">revision the caller's</text>
+    <text x="386" y="390" font-size="12" fill="#526078">capabilities can render</text>
+    <text x="714" y="156" font-size="15" font-weight="700">Checkout app</text>
+    <text x="714" y="178" font-size="12" fill="#526078">runtime 4.3</text>
+    <text x="714" y="198" font-size="12" fill="#526078">promo-card@2 and @3</text>
+    <text x="714" y="218" font-size="12" fill="#526078">renders revision 8</text>
+    <text x="714" y="326" font-size="15" font-weight="700">Help centre app</text>
+    <text x="714" y="348" font-size="12" fill="#526078">runtime 4.1</text>
+    <text x="714" y="368" font-size="12" fill="#526078">promo-card@2 only</text>
+    <text x="714" y="388" font-size="12" fill="#526078">keeps revision 7</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M260 165H370" stroke="#315ee8"/>
+    <path d="m358 155 12 10-12 10" stroke="#315ee8"/>
+    <path d="M370 205H260" stroke="#c2410c"/>
+    <path d="m272 195-12 10 12 10" stroke="#c2410c"/>
+    <path d="M700 160H590" stroke="#315ee8"/>
+    <path d="m602 150-12 10 12 10" stroke="#315ee8"/>
+    <path d="M590 205H700" stroke="#268455"/>
+    <path d="m688 195 12 10-12 10" stroke="#268455"/>
+    <path d="M700 330H590" stroke="#315ee8"/>
+    <path d="m602 320-12 10 12 10" stroke="#315ee8"/>
+    <path d="M590 375H700" stroke="#268455"/>
+    <path d="m688 365 12 10-12 10" stroke="#268455"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="272" y="156">publish rev 8</text>
+    <text x="276" y="227">201 or 422</text>
+    <text x="604" y="151">fetch, @3</text>
+    <text x="604" y="227">revision 8</text>
+    <text x="604" y="321">fetch, @2</text>
+    <text x="604" y="397">revision 7</text>
+  </g>
+  <text x="48" y="494" font-family="Arial, sans-serif" font-size="14" fill="#526078">Each runtime checks every widget again, upgrades older props in memory and mounts it with the host's code.</text>
+</svg>

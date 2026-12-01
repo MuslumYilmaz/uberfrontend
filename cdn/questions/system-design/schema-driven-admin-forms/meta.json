@@ -1,0 +1,121 @@
+{
+  "id": "schema-driven-admin-forms",
+  "title": "Design Schema-Driven Forms for a Back-Office Console",
+  "description": "Design a back-office console whose forms come from schemas: a schema with no code in it, a renderer with a field registry, rules that run in the browser and on the server, conditional fields and schema versions.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "components",
+    "conditional-rendering",
+    "dynamic-ui",
+    "error-handling",
+    "forms",
+    "frontend-architecture",
+    "state-management",
+    "validation"
+  ],
+  "companies": [
+    "shopee"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Schema-Driven Admin Forms Frontend System Design",
+    "description": "Design schema-driven admin forms: a schema with no code, a field registry, the same rules in browser and server, conditional fields and versions."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/schema-driven-admin-forms.md",
+    "primaryKeyword": "schema-driven admin forms",
+    "searchIntent": "Prepare a frontend system design answer for back-office forms rendered from schemas, with validation and versions.",
+    "readerPromise": "The reader can explain a form schema with no code in it, a renderer with a field registry, rules evaluated in the browser and on the server, conditional fields that are neither validated nor sent while hidden, and schema versions that redraw a form with values kept.",
+    "uniqueAngle": "Follow a promotion form through a type switch and a server-only check, then a refund form whose schema changes mid-edit, with the forms service owning schemas and the final check.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "shopee",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://juejin.cn/post/6880722165982429197",
+        "sourceTitle": "Shopee frontend engineer interviews, March 2020 (Juejin)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Juejin: Shopee frontend engineer interviews, March 2020",
+      "url": "https://juejin.cn/post/6880722165982429197",
+      "company": "shopee",
+      "publisher": "Juejin",
+      "date": "2020-03",
+      "note": "A frontend engineer account that ended in an accepted offer says the second technical interview asked about schemas for back-office forms; it names only the subject, not the prompt. This case practises that subject; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "mid",
+    "timeboxMinutes": 15,
+    "candidatePrompt": "Design the frontend of a back-office console whose forms come from schemas, not hand-written pages. Staff use it to set up promotions, edit seller details and approve refunds, and new forms ship without a frontend release. Walk through the schema, the renderer and its field registry, and how validation runs in the browser and on the server. Then cover fields shown only for some answers, and a schema that changes while someone fills it in.",
+    "constraints": [
+      "New forms ship without a frontend release.",
+      "The server re-checks every submitted value.",
+      "Every field works with a screen reader."
+    ],
+    "expectedDecisions": [
+      "Describe each form as data: typed fields, a closed set of rules and declarative conditions, with no code in the schema.",
+      "Render through a field registry that maps each type to a component with one shared contract, and fall back for unknown types without allowing submit.",
+      "Submit with the schema version; the server applies the same conditions and rules, and an outdated version returns the current schema to redraw with values kept by path."
+    ],
+    "prerequisites": [
+      "JSON data structures",
+      "Accessible form errors",
+      "Server-side validation"
+    ],
+    "coreSkills": [
+      "Schema design without code",
+      "Renderer and field registry",
+      "Shared validation rules",
+      "Schema versioning"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "The schema is data that browser and server both read.",
+        "Hidden fields are neither validated nor sent."
+      ],
+      "strongSignals": [
+        "Unknown field types render a fallback that blocks submit.",
+        "An outdated version redraws with values kept by path."
+      ],
+      "expertStretch": "One fixture file keeps both rule evaluators in step.",
+      "redFlag": "Running code strings stored in the schema."
+    }
+  },
+  "contentSchemaVersion": 2
+}

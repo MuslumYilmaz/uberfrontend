@@ -1,0 +1,132 @@
+{
+  "id": "config-driven-widget-builder",
+  "title": "Design a Config-Driven Builder for UI Widgets",
+  "description": "Design a config-driven widget builder and the runtime client apps embed: a versioned config schema, a registry of widget types, validation at three crossings, delivery by runtime capability, and configs treated as untrusted input.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "components",
+    "error-handling",
+    "frontend-architecture",
+    "lazy-loading",
+    "runtime-validation",
+    "security",
+    "validation",
+    "web-components",
+    "xss"
+  ],
+  "companies": [
+    "uber"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Config-Driven Widget Builder Frontend System Design",
+    "description": "Design a config-driven widget builder: a versioned config schema, a widget registry, layered validation, delivery by capability and untrusted configs."
+  },
+  "premiumPreview": {
+    "summary": "Design a config-driven builder for UI widgets and the runtime that client apps embed, from a versioned config schema and a widget registry to validation and untrusted configs.",
+    "learningOutcomes": [
+      "Shape a config that carries only data and names, while the host app supplies components, data sources and actions.",
+      "Version the document format, each widget type's props and the runtime package separately.",
+      "Validate in the builder, on publish and in the runtime, with a fallback for each widget.",
+      "Serve every client app the newest revision it can render, and roll back a bad one in one step."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of a promo card across two runtime versions, the typed registry and delivery contracts, the config limits and the rollback walkthrough."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/config-driven-widget-builder.md",
+    "primaryKeyword": "config-driven widget builder frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a config-driven builder of UI widgets that other teams' apps embed.",
+    "readerPromise": "The reader can explain a data-only config schema with versions, a registry of widget types with upgrade steps, validation in the builder, on publish and in the runtime, delivery by runtime capability, and the limits that keep untrusted configs safe.",
+    "uniqueAngle": "Follow one promo card through a new props version that one client app can render and another cannot yet, with the config service choosing each revision and the host app supplying every line of code.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "uber",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/7228490/",
+        "sourceTitle": "Uber frontend engineer (L5A) interview, India, September 2025 (LeetCode)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "LeetCode: Uber frontend engineer (L5A) interview, India, September 2025",
+      "url": "https://leetcode.com/discuss/post/7228490/",
+      "company": "uber",
+      "publisher": "LeetCode",
+      "date": "2025-09",
+      "note": "A frontend engineer L5A loop in India whose system design round asked for a config-driven builder for UI widgets and how client applications would integrate it. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design a builder that lets product teams create UI widgets, such as promo cards and rating prompts, from configuration instead of code. Web apps owned by other teams show those widgets. Walk through the config schema and its versions, the widget registry and where validation happens. Then explain how a client app embeds and upgrades the runtime, and how the system stays safe when a config is wrong or hostile.",
+    "constraints": [
+      "Client apps upgrade on their own schedules.",
+      "A config is untrusted input, even from a colleague.",
+      "One broken widget must not break its page."
+    ],
+    "expectedDecisions": [
+      "Keep configs to data: a widget type, its typeVersion, props its schema allows, and data sources and actions by name that the host app registers.",
+      "Validate in the builder for feedback, on publish as the gate every client trusts, and in the runtime on arrival, with a fallback for each widget.",
+      "Send the runtime version and registered types with each fetch, so the service answers with the newest revision that client can render, and upgrade older props forward in memory."
+    ],
+    "prerequisites": [
+      "JSON Schema",
+      "Content Security Policy",
+      "Semantic versioning"
+    ],
+    "coreSkills": [
+      "Config schema design",
+      "Versioning and migration",
+      "Untrusted input handling",
+      "Embeddable runtimes"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Configs carry data and names; the host app supplies all code.",
+        "Each fetch gets the newest revision that client can render."
+      ],
+      "strongSignals": [
+        "Older widget props upgrade forward in memory on arrival.",
+        "One failing widget falls back alone; the page renders on."
+      ],
+      "expertStretch": "Previewing a revision in every live runtime version.",
+      "redFlag": "Rendering HTML strings from the config into the page."
+    }
+  },
+  "contentSchemaVersion": 2
+}

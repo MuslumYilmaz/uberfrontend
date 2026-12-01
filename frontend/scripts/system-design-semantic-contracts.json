@@ -1853,6 +1853,1393 @@
           ]
         }
       ]
+    },
+    "shared-calendar-frontend": {
+      "assertions": [
+        {
+          "id": "server-expands-and-settles",
+          "target": "visible",
+          "require": [
+            "expands series and settles competing edits",
+            "everything behind its schema stays a black box"
+          ]
+        },
+        {
+          "id": "week-aligned-windows",
+          "target": "visible",
+          "require": [
+            "whole weeks in the viewer's zone",
+            "an alias per week",
+            "Ask for weeks, not pages"
+          ]
+        },
+        {
+          "id": "normalised-occurrences",
+          "target": "all",
+          "require": [
+            "one record per occurrence",
+            "__typename and id",
+            "an alias only names the response",
+            "Both views select one fragment"
+          ]
+        },
+        {
+          "id": "series-zone-and-all-day-dates",
+          "target": "visible",
+          "require": [
+            "expands a repeating series in the series' zone",
+            "an all-day event is a plain date with no zone",
+            "167 or 169 hours"
+          ]
+        },
+        {
+          "id": "versioned-edits",
+          "target": "all",
+          "require": [
+            "sends the version it started from",
+            "conflict with the current record",
+            "baseVersion"
+          ]
+        },
+        {
+          "id": "references-move-between-weeks",
+          "target": "visible",
+          "require": [
+            "moves a reference between cached weeks",
+            "Evict cached weeks from that date"
+          ]
+        },
+        {
+          "id": "no-cursor-pages",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: cursor pages over the event list"
+          ]
+        },
+        {
+          "id": "reconnect-without-replay",
+          "target": "visible",
+          "require": [
+            "does not replay what it missed",
+            "marked stale"
+          ]
+        },
+        {
+          "id": "accessible-grids",
+          "target": "visible",
+          "require": [
+            "roving tab stop",
+            "path without dragging",
+            "polite live region"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "Occurrence",
+          "requiredMembers": [
+            "id",
+            "seriesId",
+            "originalStart",
+            "calendarId",
+            "title",
+            "span",
+            "version",
+            "updatedBy"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "TimedSpan",
+          "requiredMembers": [
+            "startUtc",
+            "endUtc",
+            "timeZone"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "AllDaySpan",
+          "requiredMembers": [
+            "startDate",
+            "endDate"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "WeekWindow",
+          "requiredMembers": [
+            "key",
+            "weekStart",
+            "startUtc",
+            "endUtc",
+            "occurrenceIds",
+            "stale"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "EditScope",
+          "requiredLiterals": [
+            "this",
+            "following",
+            "series"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "EditInput",
+          "requiredMembers": [
+            "occurrenceId",
+            "scope",
+            "span",
+            "baseVersion",
+            "mutationId"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "EditResult",
+          "requiredLiterals": [
+            "saved",
+            "series-changed",
+            "conflict",
+            "gone"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "CalendarChange",
+          "requiredLiterals": [
+            "upsert",
+            "removed",
+            "series-changed"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "CalendarState",
+          "requiredMembers": [
+            "view",
+            "anchorDate",
+            "displayZone",
+            "calendarIds",
+            "occurrences",
+            "weeks",
+            "pending",
+            "connection",
+            "notice"
+          ]
+        },
+        {
+          "group": "shared-calendar-frontend-contract",
+          "name": "CalendarClient",
+          "requiredMembers": [
+            "loadWeeks",
+            "edit",
+            "subscribe"
+          ]
+        }
+      ]
+    },
+    "web-file-browser": {
+      "assertions": [
+        {
+          "id": "service-owns-names",
+          "target": "visible",
+          "require": [
+            "stays a black box behind its contract",
+            "settles a taken name"
+          ]
+        },
+        {
+          "id": "folders-load-on-open",
+          "target": "visible",
+          "require": [
+            "One cache keyed by folder id",
+            "only the folders a person has opened"
+          ]
+        },
+        {
+          "id": "large-folder-rows-in-view",
+          "target": "visible",
+          "require": [
+            "renders only the rows in view",
+            "starts a new cursor on the server"
+          ]
+        },
+        {
+          "id": "selection-by-id",
+          "target": "all",
+          "require": [
+            "position never identifies what is selected",
+            "every item in the folder except a list of ids",
+            "all-except"
+          ]
+        },
+        {
+          "id": "per-item-results",
+          "target": "all",
+          "require": [
+            "answers per item",
+            "One taken name does not fail the batch",
+            "ItemResult"
+          ]
+        },
+        {
+          "id": "replace-carries-version",
+          "target": "all",
+          "require": [
+            "Replace carries the version of the file it replaces",
+            "replaceVersions",
+            "asks again rather than overwrite"
+          ]
+        },
+        {
+          "id": "no-whole-tree",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: fetch the whole drive tree"
+          ]
+        },
+        {
+          "id": "keyboard-and-drag",
+          "target": "visible",
+          "require": [
+            "Dragging is never the only path",
+            "aria-selected",
+            "one tab stop"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "web-file-browser-contract",
+          "name": "DriveItem",
+          "requiredMembers": [
+            "id",
+            "parentId",
+            "name",
+            "kind",
+            "size",
+            "modifiedAt",
+            "version"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "FolderEntry",
+          "requiredMembers": [
+            "folderId",
+            "folderVersion",
+            "sort",
+            "itemIds",
+            "nextCursor",
+            "total",
+            "stale"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "Selection",
+          "requiredLiterals": [
+            "ids",
+            "all-except"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "ConflictChoice",
+          "requiredLiterals": [
+            "replace",
+            "keep-both",
+            "skip"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "TransferStatus",
+          "requiredLiterals": [
+            "queued",
+            "sending",
+            "needs-choice",
+            "done",
+            "skipped",
+            "failed"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "BrowserState",
+          "requiredMembers": [
+            "openFolderId",
+            "expanded",
+            "items",
+            "folders",
+            "selection",
+            "focusedId",
+            "transfers"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "ItemResult",
+          "requiredLiterals": [
+            "done",
+            "name-taken",
+            "version-changed",
+            "gone",
+            "not-allowed",
+            "into-itself"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "MoveRequest",
+          "requiredMembers": [
+            "requestId",
+            "source",
+            "destinationId",
+            "onConflict",
+            "replaceVersions"
+          ]
+        },
+        {
+          "group": "web-file-browser-contract",
+          "name": "FileApi",
+          "requiredMembers": [
+            "list",
+            "move",
+            "startUpload",
+            "changes"
+          ]
+        }
+      ]
+    },
+    "config-driven-widget-builder": {
+      "assertions": [
+        {
+          "id": "service-behind-contract",
+          "target": "visible",
+          "require": [
+            "config service is a black box behind its publish and delivery contract"
+          ]
+        },
+        {
+          "id": "config-is-data",
+          "target": "visible",
+          "require": [
+            "It never carries script, HTML, CSS or addresses to fetch",
+            "The host app supplies everything that runs"
+          ]
+        },
+        {
+          "id": "three-versions",
+          "target": "all",
+          "require": [
+            "schemaVersion",
+            "typeVersion",
+            "upgrades older props forward in memory",
+            "never downgrades props"
+          ]
+        },
+        {
+          "id": "validation-at-three-crossings",
+          "target": "visible",
+          "require": [
+            "validates while the author types",
+            "validates again on publish, because it is the gate every client trusts",
+            "checks once more on arrival"
+          ]
+        },
+        {
+          "id": "delivery-by-capability",
+          "target": "all",
+          "require": [
+            "newest published revision that client can render",
+            "none-compatible",
+            "capabilities"
+          ]
+        },
+        {
+          "id": "one-fallback-per-widget",
+          "target": "visible",
+          "require": [
+            "shows its fallback alone",
+            "error boundary"
+          ]
+        },
+        {
+          "id": "no-script-in-config",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: script or markup inside the config"
+          ]
+        },
+        {
+          "id": "accessible-slots",
+          "target": "visible",
+          "require": [
+            "keyboard and screen-reader tests",
+            "label every field and link each error"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "WidgetNode",
+          "requiredMembers": [
+            "key",
+            "type",
+            "typeVersion",
+            "props",
+            "dataSource",
+            "actions"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "WidgetDocument",
+          "requiredMembers": [
+            "schemaVersion",
+            "placement",
+            "revision",
+            "widgets"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "ActionRef",
+          "requiredLiterals": [
+            "navigate",
+            "open-link",
+            "track"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "WidgetDefinition",
+          "requiredMembers": [
+            "type",
+            "versions",
+            "sizeHint",
+            "check",
+            "upgrade",
+            "load"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "SlotState",
+          "requiredLiterals": [
+            "loading",
+            "ready",
+            "collapsed",
+            "none-compatible",
+            "unavailable"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "WidgetHost",
+          "requiredMembers": [
+            "navigate",
+            "openLink",
+            "track",
+            "dataSources",
+            "theme",
+            "locale"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "Registry",
+          "requiredMembers": [
+            "register",
+            "capabilities"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "DeliveryReply",
+          "requiredLiterals": [
+            "ok",
+            "not-modified",
+            "none-compatible"
+          ]
+        },
+        {
+          "group": "config-driven-widget-builder-contract",
+          "name": "PublishReply",
+          "requiredLiterals": [
+            "published",
+            "invalid",
+            "conflict"
+          ]
+        }
+      ]
+    },
+    "authenticated-app-component-architecture": {
+      "assertions": [
+        {
+          "id": "api-enforces-access",
+          "target": "visible",
+          "require": [
+            "stay a black box behind their contract",
+            "the API, not the guard, enforces access"
+          ]
+        },
+        {
+          "id": "one-session-above-router",
+          "target": "visible",
+          "require": [
+            "renders SessionProvider above the router",
+            "never a token"
+          ]
+        },
+        {
+          "id": "no-flash-while-unknown",
+          "target": "visible",
+          "require": [
+            "While the status is unknown, ProtectedLayout renders a skeleton",
+            "same-origin"
+          ]
+        },
+        {
+          "id": "tokens-out-of-scripts",
+          "target": "visible",
+          "require": [
+            "HttpOnly, Secure, SameSite cookie scoped to the refresh path",
+            "access token lives only inside ApiClient"
+          ]
+        },
+        {
+          "id": "one-shared-refresh",
+          "target": "all",
+          "require": [
+            "one refresh that every concurrent 401 waits on",
+            "Web Lock",
+            "PausedRequest"
+          ]
+        },
+        {
+          "id": "expiry-keeps-work",
+          "target": "visible",
+          "require": [
+            "the comment keeps its text",
+            "another user means a reload",
+            "stores the comment once"
+          ]
+        },
+        {
+          "id": "sign-out-reaches-tabs",
+          "target": "all",
+          "require": [
+            "broadcasts to every tab",
+            "signed-out"
+          ]
+        },
+        {
+          "id": "no-local-storage-tokens",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: keep both tokens in localStorage"
+          ]
+        },
+        {
+          "id": "network-error-is-not-sign-out",
+          "target": "visible",
+          "require": [
+            "never sign out on a network error"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "SessionStatus",
+          "requiredLiterals": [
+            "unknown",
+            "authenticated",
+            "refreshing",
+            "expired",
+            "signed-out"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "SessionState",
+          "requiredMembers": [
+            "status",
+            "user",
+            "idleEndsAt",
+            "absoluteEndsAt"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "SessionUser",
+          "requiredMembers": [
+            "userId",
+            "displayName",
+            "permissions"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "PausedRequest",
+          "requiredMembers": [
+            "requestId",
+            "method",
+            "path",
+            "body",
+            "userId"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "AuthMessage",
+          "requiredLiterals": [
+            "signed-out",
+            "signed-in",
+            "session-extended"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "RefreshResult",
+          "requiredMembers": [
+            "outcome",
+            "accessToken",
+            "user",
+            "idleEndsAt",
+            "absoluteEndsAt"
+          ],
+          "requiredLiterals": [
+            "refreshed",
+            "expired",
+            "revoked"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "ApiResult",
+          "requiredLiterals": [
+            "ok",
+            "paused",
+            "forbidden",
+            "failed"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "ApiClient",
+          "requiredMembers": [
+            "send",
+            "signIn",
+            "replayPaused",
+            "clear"
+          ]
+        },
+        {
+          "group": "authenticated-app-component-architecture-contract",
+          "name": "AuthChannel",
+          "requiredMembers": [
+            "post",
+            "listen"
+          ]
+        }
+      ]
+    },
+    "monitors-and-alerts-console": {
+      "assertions": [
+        {
+          "id": "evaluation-is-a-black-box",
+          "target": "visible",
+          "require": [
+            "notification delivery are a backend black box",
+            "reads and writes only through its endpoints"
+          ]
+        },
+        {
+          "id": "key-endpoints",
+          "target": "visible",
+          "require": [
+            "CRUD lives under /monitors",
+            "idempotency key",
+            "If-Match",
+            "A preview endpoint evaluates an unsaved monitor"
+          ]
+        },
+        {
+          "id": "conditional-polling",
+          "target": "visible",
+          "require": [
+            "polls one status snapshot every 30 seconds with If-None-Match",
+            "A hidden tab polls every few minutes",
+            "Status as of"
+          ]
+        },
+        {
+          "id": "server-decides-state",
+          "target": "visible",
+          "require": [
+            "The browser never decides that a monitor alerted",
+            "Rejected alternative: alert state worked out in the browser"
+          ]
+        },
+        {
+          "id": "chart-from-server-data",
+          "target": "visible",
+          "require": [
+            "A missing point stays a gap, never a zero",
+            "Drawn at their values, never fitted to the series",
+            "bands from the transitions"
+          ]
+        },
+        {
+          "id": "versioned-saves",
+          "target": "all",
+          "require": [
+            "a 412 returns their monitor",
+            "ifMatchVersion"
+          ]
+        },
+        {
+          "id": "transitions-announced-once",
+          "target": "visible",
+          "require": [
+            "one in-app notice and one polite announcement",
+            "accessible name gives the monitor, its state and since when",
+            "Show as table"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "MonitorState",
+          "requiredLiterals": [
+            "ok",
+            "warn",
+            "alert",
+            "no-data"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "MonitorDefinition",
+          "requiredMembers": [
+            "name",
+            "query",
+            "comparison",
+            "warnAt",
+            "alertAt",
+            "windowMinutes",
+            "noDataAfterMinutes"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "Monitor",
+          "requiredMembers": [
+            "id",
+            "version",
+            "definition",
+            "state",
+            "stateSince",
+            "mutedUntil",
+            "owner"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "MonitorStatus",
+          "requiredMembers": [
+            "id",
+            "state",
+            "stateSince",
+            "mutedUntil"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "Transition",
+          "requiredMembers": [
+            "monitorId",
+            "from",
+            "to",
+            "at"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "SeriesPage",
+          "requiredMembers": [
+            "from",
+            "to",
+            "stepSeconds",
+            "points"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "ConsoleState",
+          "requiredMembers": [
+            "monitors",
+            "statusEtag",
+            "statusAsOf",
+            "pollSeconds",
+            "followed",
+            "notices",
+            "polling"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "StatusPoll",
+          "requiredLiterals": [
+            "changed",
+            "not-modified"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "SaveResult",
+          "requiredLiterals": [
+            "saved",
+            "stale",
+            "invalid"
+          ]
+        },
+        {
+          "group": "monitors-and-alerts-console-contract",
+          "name": "MonitorsApi",
+          "requiredMembers": [
+            "list",
+            "pollStatus",
+            "create",
+            "update",
+            "remove",
+            "mute",
+            "series",
+            "transitions",
+            "preview"
+          ]
+        }
+      ]
+    },
+    "schema-driven-admin-forms": {
+      "assertions": [
+        {
+          "id": "service-owns-schemas",
+          "target": "visible",
+          "require": [
+            "forms service that stores schemas and records stays behind its contract"
+          ]
+        },
+        {
+          "id": "schema-is-data",
+          "target": "visible",
+          "require": [
+            "Nothing in the schema is code",
+            "Rejected alternative: let the schema carry JavaScript"
+          ]
+        },
+        {
+          "id": "registry-contract",
+          "target": "all",
+          "require": [
+            "asks the field registry for each type",
+            "renders a fallback that names the field and blocks submit",
+            "FieldRegistry"
+          ]
+        },
+        {
+          "id": "rules-on-both-sides",
+          "target": "visible",
+          "require": [
+            "The server evaluates the same rules",
+            "errors keyed by field path"
+          ]
+        },
+        {
+          "id": "hidden-fields-not-sent",
+          "target": "visible",
+          "require": [
+            "a hidden field is neither validated nor sent",
+            "the server skips it the same way"
+          ]
+        },
+        {
+          "id": "schema-versions",
+          "target": "all",
+          "require": [
+            "keeps values whose paths still exist",
+            "schema-outdated",
+            "schemaVersion"
+          ]
+        },
+        {
+          "id": "shared-fixtures",
+          "target": "visible",
+          "require": [
+            "agree by test rather than by shared code"
+          ]
+        },
+        {
+          "id": "accessible-fields",
+          "target": "visible",
+          "require": [
+            "aria-describedby",
+            "focus never jumps",
+            "error summary"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "Condition",
+          "requiredLiterals": [
+            "equals",
+            "one-of",
+            "filled",
+            "all",
+            "any"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "Rule",
+          "requiredLiterals": [
+            "required",
+            "min",
+            "max",
+            "pattern",
+            "after",
+            "server"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "FieldSchema",
+          "requiredMembers": [
+            "path",
+            "type",
+            "label",
+            "help",
+            "defaultValue",
+            "rules",
+            "visibleWhen",
+            "requiredWhen",
+            "options"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "FormSchema",
+          "requiredMembers": [
+            "formId",
+            "version",
+            "title",
+            "sections"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "FormState",
+          "requiredMembers": [
+            "schema",
+            "values",
+            "touched",
+            "errors",
+            "visible",
+            "dependents",
+            "phase"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "FieldProps",
+          "requiredMembers": [
+            "id",
+            "label",
+            "help",
+            "value",
+            "errors",
+            "required",
+            "disabled",
+            "onChange",
+            "onBlur"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "FieldRegistry",
+          "requiredMembers": [
+            "register",
+            "resolve"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "SubmitResult",
+          "requiredLiterals": [
+            "saved",
+            "field-errors",
+            "schema-outdated",
+            "forbidden"
+          ]
+        },
+        {
+          "group": "schema-driven-admin-forms-contract",
+          "name": "FormsGateway",
+          "requiredMembers": [
+            "schema",
+            "submit",
+            "options"
+          ]
+        }
+      ]
+    },
+    "pet-adoption-app-front-to-back": {
+      "assertions": [
+        {
+          "id": "api-boundary",
+          "target": "visible",
+          "require": [
+            "each back-end service stays a black box behind the API contract",
+            "photos travel from the CDN to the phone without passing the API"
+          ]
+        },
+        {
+          "id": "server-side-search-in-the-url",
+          "target": "visible",
+          "require": [
+            "live in the query string",
+            "the phone never downloads every pet",
+            "a reply for an older query is ignored"
+          ]
+        },
+        {
+          "id": "responsive-photos",
+          "target": "visible",
+          "require": [
+            "srcset and sizes",
+            "reserve the space before it arrives",
+            "load lazily below the first screen"
+          ]
+        },
+        {
+          "id": "draft-saved-per-step",
+          "target": "all",
+          "require": [
+            "saves the step to the server with the version it started from",
+            "a local copy covers a dropped connection",
+            "baseVersion"
+          ]
+        },
+        {
+          "id": "idempotent-submit-checks-the-pet",
+          "target": "all",
+          "require": [
+            "Submit sends an idempotency key",
+            "checks in the same call that the pet is still available",
+            "pet-unavailable"
+          ]
+        },
+        {
+          "id": "answers-outlive-the-pet",
+          "target": "visible",
+          "require": [
+            "adopter answers can follow the adopter",
+            "keeps every adopter answer"
+          ]
+        },
+        {
+          "id": "no-phone-only-draft",
+          "target": "visible",
+          "require": [
+            "Rejected alternative: a draft kept only on the phone"
+          ]
+        },
+        {
+          "id": "accessible-small-screen",
+          "target": "visible",
+          "require": [
+            "keeps focus inside and returns it",
+            "Show more button",
+            "redundant entry"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "PetQuery",
+          "requiredMembers": [
+            "near",
+            "radiusKm",
+            "species",
+            "ageGroups",
+            "sizes",
+            "goodWith",
+            "sort"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "PhotoRef",
+          "requiredMembers": [
+            "alt",
+            "aspectRatio",
+            "placeholderColor",
+            "variants"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "PetCard",
+          "requiredMembers": [
+            "petId",
+            "name",
+            "species",
+            "ageGroup",
+            "distanceKm",
+            "status",
+            "photo"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "PetStatus",
+          "requiredLiterals": [
+            "available",
+            "pending",
+            "adopted"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "Answer",
+          "requiredMembers": [
+            "questionId",
+            "scope",
+            "value"
+          ],
+          "requiredLiterals": [
+            "adopter",
+            "pet"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "ApplicationDraft",
+          "requiredMembers": [
+            "applicationId",
+            "petId",
+            "version",
+            "completedSteps",
+            "answers",
+            "status"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "LocalDraft",
+          "requiredMembers": [
+            "applicationId",
+            "baseVersion",
+            "step",
+            "unsaved",
+            "savedAt"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "SubmitReply",
+          "requiredLiterals": [
+            "submitted",
+            "pet-unavailable"
+          ]
+        },
+        {
+          "group": "pet-adoption-app-front-to-back-contract",
+          "name": "AdoptionApi",
+          "requiredMembers": [
+            "searchPets",
+            "getPet",
+            "startApplication",
+            "saveStep",
+            "submit",
+            "moveToPet",
+            "getApplication"
+          ]
+        }
+      ]
+    },
+    "electric-meter-usage-portal": {
+      "assertions": [
+        {
+          "id": "service-owns-totals",
+          "target": "visible",
+          "require": [
+            "meter data service and billing stay a black box behind their contract",
+            "The browser never sums raw reads"
+          ]
+        },
+        {
+          "id": "one-series-cache",
+          "target": "all",
+          "require": [
+            "SeriesCache keys it by those three with its revision",
+            "UsageSeries"
+          ]
+        },
+        {
+          "id": "meter-time-zone",
+          "target": "visible",
+          "require": [
+            "cut in the meter's time zone",
+            "23 or 25 bars",
+            "Intl.DateTimeFormat"
+          ]
+        },
+        {
+          "id": "gaps-not-zeros",
+          "target": "visible",
+          "require": [
+            "A missing read is a gap with a label, never a zero",
+            "Rejected alternative: draw a missing read as zero"
+          ]
+        },
+        {
+          "id": "late-read-revised",
+          "target": "all",
+          "require": [
+            "marked revised",
+            "the series gets a new revision",
+            "revised"
+          ]
+        },
+        {
+          "id": "role-scoped-views",
+          "target": "visible",
+          "require": [
+            "the server decides which meters a request may read",
+            "each lookup logged"
+          ]
+        },
+        {
+          "id": "accessible-chart",
+          "target": "visible",
+          "require": [
+            "The bars are one tab stop",
+            "A Table button shows the same points as rows",
+            "pattern and words as well as fill"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "Granularity",
+          "requiredLiterals": [
+            "interval",
+            "hour",
+            "day",
+            "billing-period"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "ReadQuality",
+          "requiredLiterals": [
+            "actual",
+            "estimated",
+            "missing",
+            "revised"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "UsagePoint",
+          "requiredMembers": [
+            "start",
+            "end",
+            "kwh",
+            "quality"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "UsageSeries",
+          "requiredMembers": [
+            "meterId",
+            "granularity",
+            "timeZone",
+            "from",
+            "to",
+            "points",
+            "totalKwh",
+            "estimatedPoints",
+            "missingPoints",
+            "dataThrough",
+            "revision"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "BillingPeriod",
+          "requiredMembers": [
+            "periodId",
+            "start",
+            "end",
+            "status",
+            "billedKwh",
+            "billedOnEstimate"
+          ],
+          "requiredLiterals": [
+            "open",
+            "billed",
+            "rebilled"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "ViewerScope",
+          "requiredMembers": [
+            "userId",
+            "role",
+            "ownMeterIds",
+            "canSearchAccounts",
+            "seesReadDetails"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "UsageResult",
+          "requiredLiterals": [
+            "series",
+            "not-modified",
+            "too-fine",
+            "forbidden"
+          ]
+        },
+        {
+          "group": "electric-meter-usage-portal-contract",
+          "name": "UsageClient",
+          "requiredMembers": [
+            "series",
+            "billingPeriods",
+            "searchAccounts",
+            "meterHealth"
+          ]
+        }
+      ]
     }
   }
 }

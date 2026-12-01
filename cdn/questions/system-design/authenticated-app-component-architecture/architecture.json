@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "questions/system-design/authenticated-app-component-architecture/auth-app-component-tree.svg",
+      "alt": "Component tree: AppRoot holds SessionProvider above the router, which renders a public layout and a protected layout with the project pages, while ApiClient, the refresh cookie, ReauthDialog and AuthChannel sit beside the tree.",
+      "caption": "The session lives once above the router; tokens stay in ApiClient and the cookie jar.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: AppRoot, SessionProvider and the router; PublicLayout with sign-in; ProtectedLayout with projects, the task and its comment editor, and settings in a permission gate; ApiClient with the access token; the HttpOnly refresh cookie; ReauthDialog and AuthChannel."
+    },
+    {
+      "type": "table",
+      "title": "Where each piece of the tracker's session lives",
+      "columns": [
+        "Piece",
+        "Lives in",
+        "Read by"
+      ],
+      "rows": [
+        [
+          "Status, user and permissions",
+          "SessionProvider state",
+          "Layouts, PermissionGate and pages through useSession"
+        ],
+        [
+          "Access token",
+          "A variable inside ApiClient",
+          "ApiClient only, for the Authorization header"
+        ],
+        [
+          "Refresh token",
+          "An HttpOnly cookie on the refresh path",
+          "The browser sends it; no script can read it"
+        ],
+        [
+          "Paused requests",
+          "ApiClient, keyed by request id",
+          "ReauthDialog, to say what will be retried"
+        ],
+        [
+          "Unsaved comment text",
+          "The comment editor's own state",
+          "The editor, which survives because the page stays mounted"
+        ],
+        [
+          "Tab identity",
+          "A random id per tab",
+          "AuthChannel, to ignore its own messages"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One session provider, one API client, one refresh at a time",
+      "text": "SessionProvider owns SessionState: status, user, permissions and end times, but no token. ApiClient keeps the access token in a closure and sends every request; on a 401 it parks a PausedRequest and calls refresh, which runs once per tab behind a shared promise and once per browser behind the session-refresh Web Lock. A refreshed RefreshResult updates both; an expired one sets the status to expired and opens ReauthDialog over the page. AuthChannel carries AuthMessage values between tabs.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a comment saved after the session ran out",
+      "steps": [
+        {
+          "title": "A long comment",
+          "text": "Maya has been writing a comment on task t_412 since before lunch. Her access token expired long ago, and the server's idle limit has ended the refresh token too."
+        },
+        {
+          "title": "Save meets a 401",
+          "text": "She presses Save. ApiClient sends the comment with request id q_77, gets a 401, parks the request and starts a refresh."
+        },
+        {
+          "title": "The refresh fails",
+          "text": "The refresh endpoint answers 401 expired. SessionProvider sets the status to expired, and ReauthDialog opens over the task with focus on its heading; the comment and its text stay underneath."
+        },
+        {
+          "title": "Maya signs in again",
+          "text": "The reply carries her user id, u_9, which matches the user that parked q_77, so ApiClient keeps the new access token."
+        },
+        {
+          "title": "The save completes",
+          "text": "ApiClient replays q_77 with the same body and request id, and the server stores the comment once. The dialog closes, focus returns to Save and a status message says the comment was saved."
+        }
+      ]
+    }
+  ]
+}

@@ -46,7 +46,7 @@
       "angular": 23,
       "vue": 23,
       "javascript": 64,
-      "systemDesign": 22
+      "systemDesign": 28
     },
     "familyMembers": {
       "accordion": {
@@ -645,6 +645,14 @@
       ],
       "family": "transfer-list"
     },
+    "authenticated-app-component-architecture": {
+      "id": "authenticated-app-component-architecture",
+      "title": "Design the Component Architecture of an Authenticated Web App",
+      "route": "/system-design/authenticated-app-component-architecture",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
     "car-rental-booking-frontend": {
       "id": "car-rental-booking-frontend",
       "title": "Design a Car Rental Booking Frontend",
@@ -670,6 +678,14 @@
       "id": "component-design-system-architecture",
       "title": "Component-driven Design System Architecture",
       "route": "/system-design/component-design-system-architecture",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
+    "config-driven-widget-builder": {
+      "id": "config-driven-widget-builder",
+      "title": "Design a Config-Driven Builder for UI Widgets",
+      "route": "/system-design/config-driven-widget-builder",
       "kind": "system-design",
       "access": "premium",
       "minutes": 45
@@ -826,6 +842,14 @@
       "route": "/system-design/dashboard-widgets-draggable-resizable",
       "kind": "system-design",
       "access": "free",
+      "minutes": 45
+    },
+    "electric-meter-usage-portal": {
+      "id": "electric-meter-usage-portal",
+      "title": "Design an Electric Meter Usage Portal for Customers and Admins",
+      "route": "/system-design/electric-meter-usage-portal",
+      "kind": "system-design",
+      "access": "premium",
       "minutes": 45
     },
     "endless-short-video-feed": {
@@ -1900,6 +1924,19 @@
         "algo"
       ]
     },
+    "js-iteration-vs-recursion": {
+      "id": "js-iteration-vs-recursion",
+      "title": "What is the difference between iteration and recursion?",
+      "route": "/javascript/trivia/js-iteration-vs-recursion",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-json-stringify": {
       "id": "js-json-stringify",
       "title": "Implement JSON.stringify",
@@ -2537,6 +2574,19 @@
         "js"
       ]
     },
+    "js-window-history-api": {
+      "id": "js-window-history-api",
+      "title": "What does window.history do?",
+      "route": "/javascript/trivia/js-window-history-api",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-xss-dom-sinks": {
       "id": "js-xss-dom-sinks",
       "title": "DOM XSS Prevention in JavaScript: Dangerous Sinks, Safe APIs, and Trusted Types",
@@ -2578,6 +2628,14 @@
       "id": "model-training-progress-dashboard",
       "title": "Real-time Model Training Dashboard",
       "route": "/system-design/model-training-progress-dashboard",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
+    "monitors-and-alerts-console": {
+      "id": "monitors-and-alerts-console",
+      "title": "Design a Monitors and Alerts Console with Live Status and Charts",
+      "route": "/system-design/monitors-and-alerts-console",
       "kind": "system-design",
       "access": "premium",
       "minutes": 45
@@ -2633,6 +2691,14 @@
       "route": "/system-design/offline-email-client",
       "kind": "system-design",
       "access": "free",
+      "minutes": 45
+    },
+    "pet-adoption-app-front-to-back": {
+      "id": "pet-adoption-app-front-to-back",
+      "title": "Design a Pet Adoption App from Front End to Back End",
+      "route": "/system-design/pet-adoption-app-front-to-back",
+      "kind": "system-design",
+      "access": "premium",
       "minutes": 45
     },
     "prompt-engineering-frontend": {
@@ -3654,6 +3720,22 @@
       "access": "premium",
       "minutes": 45
     },
+    "schema-driven-admin-forms": {
+      "id": "schema-driven-admin-forms",
+      "title": "Design Schema-Driven Forms for a Back-Office Console",
+      "route": "/system-design/schema-driven-admin-forms",
+      "kind": "system-design",
+      "access": "free",
+      "minutes": 45
+    },
+    "shared-calendar-frontend": {
+      "id": "shared-calendar-frontend",
+      "title": "Design a Shared Calendar App with Week and Month Views",
+      "route": "/system-design/shared-calendar-frontend",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
     "sse-vs-websocket-real-time": {
       "id": "sse-vs-websocket-real-time",
       "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
@@ -3962,6 +4044,14 @@
         "ui"
       ],
       "family": "transfer-list"
+    },
+    "web-file-browser": {
+      "id": "web-file-browser",
+      "title": "Design a Web File Browser for Large Shared Folders",
+      "route": "/system-design/web-file-browser",
+      "kind": "system-design",
+      "access": "free",
+      "minutes": 45
     },
     "web-performance-optimize-load-time": {
       "id": "web-performance-optimize-load-time",
@@ -5570,6 +5660,16 @@
               ]
             },
             {
+              "id": "web-file-browser",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2024-10"
+              },
+              "rounds": [
+                "loop-front-end-system-design"
+              ]
+            },
+            {
               "id": "react-pagination-table",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -5579,6 +5679,16 @@
                 "loop-coding-interviews"
               ],
               "prompt": true
+            },
+            {
+              "id": "authenticated-app-component-architecture",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-10"
+              },
+              "rounds": [
+                "loop-front-end-system-design"
+              ]
             },
             {
               "id": "js-array-prototype-filter",
@@ -5835,7 +5945,13 @@
               "id": "react-tictactoe"
             },
             {
+              "id": "authenticated-app-component-architecture"
+            },
+            {
               "id": "image-upload-preview"
+            },
+            {
+              "id": "web-file-browser"
             }
           ]
         }
@@ -8012,6 +8128,13 @@
               "prompt": true
             },
             {
+              "id": "electric-meter-usage-portal",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-06"
+              }
+            },
+            {
               "id": "react-minesweeper",
               "report": {
                 "publisher": "Taro",
@@ -8162,6 +8285,9 @@
             },
             {
               "id": "credit-card-application-page"
+            },
+            {
+              "id": "electric-meter-usage-portal"
             },
             {
               "id": "multi-step-form-autosave"
@@ -9366,6 +9492,9 @@
               "id": "react-take-home-table-review-questions"
             },
             {
+              "id": "js-iteration-vs-recursion"
+            },
+            {
               "id": "js-secure-cors-handling"
             }
           ]
@@ -9703,6 +9832,17 @@
               ]
             },
             {
+              "id": "monitors-and-alerts-console",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-10",
+                "approx": true
+              },
+              "rounds": [
+                "frontend-system-design"
+              ]
+            },
+            {
               "id": "react-dynamic-table",
               "report": {
                 "publisher": "Taro",
@@ -9990,6 +10130,13 @@
               }
             },
             {
+              "id": "pet-adoption-app-front-to-back",
+              "report": {
+                "publisher": "Taro",
+                "date": "2019-09"
+              }
+            },
+            {
               "id": "react-take-home-table-review-questions",
               "prompt": true,
               "rounds": [
@@ -10012,9 +10159,6 @@
             },
             {
               "id": "js-closures"
-            },
-            {
-              "id": "react-useeffect-purpose"
             }
           ]
         },
@@ -10126,6 +10270,9 @@
               "id": "react-webhook-deliveries-four-tasks"
             },
             {
+              "id": "pet-adoption-app-front-to-back"
+            },
+            {
               "id": "ui-component-state-from-mock"
             },
             {
@@ -10133,6 +10280,9 @@
             },
             {
               "id": "react-useeffect-purpose"
+            },
+            {
+              "id": "js-window-history-api"
             },
             {
               "id": "react-state-management-redux"
@@ -10208,6 +10358,9 @@
               "id": "react-webhook-deliveries-four-tasks"
             },
             {
+              "id": "pet-adoption-app-front-to-back"
+            },
+            {
               "id": "ui-component-state-from-mock"
             },
             {
@@ -10215,6 +10368,9 @@
             },
             {
               "id": "react-useeffect-purpose"
+            },
+            {
+              "id": "js-window-history-api"
             },
             {
               "id": "react-state-management-redux"
@@ -14572,6 +14728,9 @@
             },
             {
               "id": "js-valid-parentheses"
+            },
+            {
+              "id": "schema-driven-admin-forms"
             }
           ]
         },
@@ -14701,6 +14860,9 @@
             },
             {
               "id": "js-valid-parentheses"
+            },
+            {
+              "id": "schema-driven-admin-forms"
             }
           ]
         },
@@ -14894,6 +15056,18 @@
               ]
             },
             {
+              "id": "schema-driven-admin-forms",
+              "report": {
+                "publisher": "Juejin",
+                "date": "2020-03"
+              },
+              "rounds": [
+                "first-technical-interview",
+                "second-technical-interview",
+                "hr-interview-and-offer"
+              ]
+            },
+            {
               "id": "http-caching-basics",
               "prompt": true,
               "rounds": [
@@ -15061,6 +15235,9 @@
             },
             {
               "id": "js-valid-parentheses"
+            },
+            {
+              "id": "schema-driven-admin-forms"
             }
           ]
         }
@@ -16351,6 +16528,26 @@
                 "publisher": "LeetCode",
                 "date": "2026-01"
               }
+            },
+            {
+              "id": "shared-calendar-frontend",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-11"
+              },
+              "rounds": [
+                "system-design"
+              ]
+            },
+            {
+              "id": "config-driven-widget-builder",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-09"
+              },
+              "rounds": [
+                "system-design"
+              ]
             },
             {
               "id": "react-drag-drop-board",

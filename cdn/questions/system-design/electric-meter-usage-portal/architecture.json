@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One series cache keyed by meter, granularity and range",
+      "text": "UsageClient requests a UsageSeries for one meter, Granularity and range, and SeriesCache keys it by those three with its revision. SummaryCard, UsageChart and UsageTable render from the same series, so the sentence, the bars and the rows always match. Each UsagePoint carries its quality, and the series carries the meter's timeZone and dataThrough, so drawing gaps, estimates and day boundaries needs no rules of its own in the browser. ViewerScope, from the session, picks the meters and details a view may ask for, and the server enforces it.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "table",
+      "title": "Usage portal parts and their jobs",
+      "columns": [
+        "Part",
+        "Owns",
+        "Talks to"
+      ],
+      "rows": [
+        [
+          "PortalShell",
+          "The selected meter, granularity and range, kept in the URL",
+          "ViewerScope and SeriesCache"
+        ],
+        [
+          "AccountSearch",
+          "An admin's search and the reason for each lookup",
+          "UsageClient"
+        ],
+        [
+          "SeriesCache",
+          "Series by meter, granularity and range, with revisions",
+          "UsageClient"
+        ],
+        [
+          "UsageChart",
+          "Bars, gaps, hatching and focus on one bar",
+          "SeriesCache"
+        ],
+        [
+          "SummaryCard and UsageTable",
+          "The sentence above the chart and the same points as rows",
+          "SeriesCache"
+        ],
+        [
+          "BillingPeriodBar",
+          "Periods with their status and estimate flag",
+          "UsageClient"
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/electric-meter-usage-portal/meter-usage-data-flow.svg",
+      "alt": "Flow from usage series, billing periods and admin account search into a series cache and a viewer scope, out to the summary card, the usage chart, the usage table and admin read details.",
+      "caption": "One series cache feeds the summary, the chart and the table; the scope decides what a viewer may ask for.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Series and billing periods fill one cache keyed by meter, granularity and range; the summary, chart and table read it, and only admins see read details."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a customer compares two billing periods",
+      "steps": [
+        {
+          "title": "The question",
+          "text": "Grace's bill for 14 March to 12 April looks higher than last year's. She opens the portal, which shows that period by day."
+        },
+        {
+          "title": "Two series",
+          "text": "PortalShell asks for this period and last year's at daily granularity. Both arrive with totals: 412 kWh over 30 days now, 371 kWh over 29 days then."
+        },
+        {
+          "title": "A fair comparison",
+          "text": "The summary compares daily averages, 13.7 kWh against 12.8, because the periods differ by a day, and says it in words: about 7 percent more per day."
+        },
+        {
+          "title": "The estimated days",
+          "text": "Two days, 3 and 4 April, are hatched and marked estimated, and the summary says the total includes 2 estimated days."
+        },
+        {
+          "title": "Drilling in",
+          "text": "She moves to 3 April with the arrow keys and presses Enter. The hourly view of that day comes from the cache or the service and says its reads are estimated."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Five steps through the usage portal",
+      "steps": [
+        {
+          "title": "Open with the customer's question",
+          "text": "A customer opens the portal to learn how much they have used this billing period, how that compares with last year and why a bill looks high, so the first screen replies in a sentence and a chart before any controls. Admins are support staff who look up a customer to answer the same question on a call. The meter data service and billing stay a black box behind their contract; payments and outage maps are out of scope."
+        },
+        {
+          "title": "Let the server add things up",
+          "text": "Meters send a read every 15 minutes, 35,040 a year. The browser asks for a series by meter, range and granularity, 15-minute, hourly, daily or billing period, and the usage service returns points with totals it computed. The browser never sums raw reads into days or bills, because the bill is computed on the server and the two have to agree."
+        },
+        {
+          "title": "Use the meter's clock",
+          "text": "Days, hours and billing periods are cut in the meter's time zone, which the series carries, so an admin in another zone sees the same day boundaries as the customer. The axis names the zone when it differs from the viewer's. A daylight-saving day has 23 or 25 hours, and the hourly view draws 23 or 25 bars instead of forcing 24."
+        },
+        {
+          "title": "Show gaps and estimates as they are",
+          "text": "Every point carries a quality: actual, estimated, missing or revised. A missing read is a gap with a label, never a zero; an estimate gets a hatched bar and the word estimated; a late read that replaces an estimate is marked revised. Totals say how many days were estimated, so a high bill built on estimates explains itself."
+        },
+        {
+          "title": "Two roles, one chart",
+          "text": "The customer and admin views share the chart, the table and the summary. The session carries the viewer's role, and the server decides which meters a request may read: a customer gets their own, an admin any meter after a search, with each lookup logged. Admins also see read sources and meter health, which customers never receive."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: draw a missing read as zero",
+      "text": "Treating a missing read as zero makes the chart and the totals simple, and the customer sees a day of no usage. Then the bill, built on an estimate for that day, looks wrong, and the customer calls support or disputes it. A gap with a label, an estimate with a pattern and a word, and a total that says what was estimated tell the same story as the bill."
+    },
+    {
+      "type": "table",
+      "title": "Customer view and admin view side by side",
+      "columns": [
+        "Part",
+        "Customer",
+        "Admin"
+      ],
+      "rows": [
+        [
+          "Finding a meter",
+          "Their own meters, from a list",
+          "Search by account, address or meter number, with a logged reason"
+        ],
+        [
+          "Usage chart, table and summary",
+          "Their usage at each granularity",
+          "The same views, for the customer on the call"
+        ],
+        [
+          "Read details",
+          "The quality of each point",
+          "Quality, read source and estimation method"
+        ],
+        [
+          "Meter health",
+          "Not shown",
+          "Meters with missing or late reads in the last day"
+        ],
+        [
+          "Actions",
+          "Download their usage",
+          "Request a re-read; usage itself is never edited here"
+        ]
+      ]
+    }
+  ]
+}

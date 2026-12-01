@@ -1,0 +1,123 @@
+{
+  "id": "web-file-browser",
+  "title": "Design a Web File Browser for Large Shared Folders",
+  "description": "Design a web file browser: folders that load when opened, a listing that stays fast with tens of thousands of items, selection by id, and uploads and moves that report each item and ask once about taken names.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "caching",
+    "concurrency",
+    "drag-drop",
+    "error-handling",
+    "frontend-architecture",
+    "keyboard",
+    "lazy-loading",
+    "tree",
+    "upload",
+    "virtualization"
+  ],
+  "companies": [
+    "amazon"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Web File Browser Frontend System Design",
+    "description": "Design a web file browser: folders loaded on open, large listings, selection by id, and uploads and moves that settle name conflicts per item."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/web-file-browser.md",
+    "primaryKeyword": "web file browser frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a web file browser with nested folders, large listings, uploads and moves.",
+    "readerPromise": "The reader can explain lazy folder loading with a cache keyed by folder id, a large listing that renders the rows in view, selection by id with select-all exceptions, and uploads and moves that return a result per item with one conflict question.",
+    "uniqueAngle": "Follow one drop of 40 photos and one move of 12 files through taken names, a deleted file and a Replace that meets a newer version, with the file service owning every name.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "amazon",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/5934170/",
+        "sourceTitle": "Amazon Front End Engineer II (L5) loop, United States, October 2024 (LeetCode)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "LeetCode: Amazon Front End Engineer II (L5) loop, United States, October 2024",
+      "url": "https://leetcode.com/discuss/post/5934170/",
+      "company": "amazon",
+      "publisher": "LeetCode",
+      "date": "2024-10",
+      "note": "A Front End Engineer II (L5) account with no offer says a web file browser replaced the backend design question once the candidate mentioned frontend experience, though most follow-ups were on the backend. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "mid",
+    "timeboxMinutes": 15,
+    "candidatePrompt": "Design the frontend of a web file browser for a shared drive. People open nested folders, some holding tens of thousands of files, and select items by mouse or keyboard. They upload files and folders and move items while colleagues change the same folders. Walk through how folders load, how a big folder stays fast and how selection works. Then cover uploads and moves that hit a taken name, and the API the browser needs.",
+    "constraints": [
+      "A folder can hold tens of thousands of items.",
+      "The server owns names and folder versions.",
+      "Every action works from the keyboard."
+    ],
+    "expectedDecisions": [
+      "Cache children by folder id with the folder version and a cursor, load a folder only when it opens, and let the tree and the listing read that one cache.",
+      "Keep selection as item ids and an anchor, with select-all stored as every item except a list, so paging, sorting and live changes never select the wrong file.",
+      "Send moves and uploads with a request id and take a result per item; ask once about taken names, and send Replace with the version of the file it replaces."
+    ],
+    "prerequisites": [
+      "ARIA tree view",
+      "Cursor pagination",
+      "Conditional requests"
+    ],
+    "coreSkills": [
+      "Lazy folder loading",
+      "Large listings with stable selection",
+      "Per-item results and name conflicts",
+      "Keyboard paths for drag actions"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Folders load when opened, cached by folder id.",
+        "Selection holds item ids, never row positions."
+      ],
+      "strongSignals": [
+        "A move returns a result per item; taken names ask once.",
+        "Replace sends the version of the file it replaces."
+      ],
+      "expertStretch": "Change events patch open folders and mark closed ones stale.",
+      "redFlag": "Loading the whole drive tree at start-up."
+    }
+  },
+  "contentSchemaVersion": 2
+}

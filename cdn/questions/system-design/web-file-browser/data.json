@@ -1,0 +1,56 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type ItemKind = 'folder' | 'file';\n\ninterface DriveItem {\n  id: string;\n  parentId: string;\n  name: string;\n  kind: ItemKind;\n  size: number | null;\n  modifiedAt: string;\n  version: number;\n}\n\ntype SortKey = 'name' | 'size' | 'modified';\n\ninterface FolderEntry {\n  folderId: string;\n  folderVersion: number;\n  sort: SortKey;\n  itemIds: string[];\n  nextCursor: string | null;\n  total: number;\n  stale: boolean;\n}\n\ntype Selection =\n  | { mode: 'ids'; ids: Set<string>; anchorId: string | null }\n  | { mode: 'all-except'; folderId: string; excluded: Set<string>; anchorId: string | null };\n\ntype ConflictChoice = 'replace' | 'keep-both' | 'skip';\n\ntype TransferStatus = 'queued' | 'sending' | 'needs-choice' | 'done' | 'skipped' | 'failed';\n\ninterface TransferItem {\n  requestId: string;\n  kind: 'upload' | 'move';\n  name: string;\n  destinationId: string;\n  status: TransferStatus;\n  existing: DriveItem | null;\n}\n\ninterface BrowserState {\n  openFolderId: string;\n  expanded: Set<string>;\n  items: Map<string, DriveItem>;\n  folders: Map<string, FolderEntry>;\n  selection: Selection;\n  focusedId: string | null;\n  transfers: TransferItem[];\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "web-file-browser-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Folder cache update rules",
+      "columns": [
+        "Event",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "A cached folder opens again",
+          "Show its rows at once and revalidate with its version"
+        ],
+        [
+          "A reply with a newer folder version",
+          "Replace the loaded pages; keep selected ids that still exist"
+        ],
+        [
+          "A change event for an open folder",
+          "Patch it when the event is one version ahead; reload after a gap"
+        ],
+        [
+          "A change event for a closed folder",
+          "Mark it stale; it reloads when it opens"
+        ],
+        [
+          "A new sort",
+          "Start a new cursor; the selection stays"
+        ],
+        [
+          "Folders nobody has open",
+          "Evict their pages; the expanded tree keeps ids and names"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Why a row position never identifies a selection",
+      "text": "Row 214 holds a different file after a page loads above it, a colleague renames a file or the sort changes, while ids survive all three. Select all in a folder of 40,000 is one folder id and a short exception list, which costs nothing to keep and lets the server expand it when the move runs, so nobody loads 40,000 ids to move them."
+    }
+  ]
+}

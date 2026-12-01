@@ -1,0 +1,53 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "const MONTH_WEEKS = `\n  query MonthWeeks($ids: [ID!]!, $s0: DateTime!, $e0: DateTime!, $s1: DateTime!, $e1: DateTime!) {\n    w0: occurrences(calendarIds: $ids, start: $s0, end: $e0) { ...OccurrenceCard }\n    w1: occurrences(calendarIds: $ids, start: $s1, end: $e1) { ...OccurrenceCard }\n  }\n  fragment OccurrenceCard on Occurrence {\n    id seriesId originalStart calendarId title version updatedBy\n    span { ... on TimedSpan { startUtc endUtc timeZone } ... on AllDaySpan { startDate endDate } }\n  }\n`;\n\ninterface EditInput {\n  occurrenceId: string;\n  scope: EditScope;\n  span: TimedSpan | AllDaySpan;\n  baseVersion: number;\n  mutationId: string;\n}\n\ntype EditResult =\n  | { outcome: 'saved'; occurrence: Occurrence }\n  | { outcome: 'series-changed'; seriesId: string; fromDate: string }\n  | { outcome: 'conflict'; current: Occurrence }\n  | { outcome: 'gone' };\n\ntype CalendarChange =\n  | { kind: 'upsert'; occurrence: Occurrence }\n  | { kind: 'removed'; occurrenceId: string }\n  | { kind: 'series-changed'; seriesId: string; fromDate: string };\n\ninterface CalendarClient {\n  loadWeeks(ids: string[], weeks: WeekWindow[], signal: AbortSignal): Promise<Map<string, Occurrence[]>>;\n  edit(input: EditInput): Promise<EditResult>;\n  subscribe(\n    ids: string[],\n    onChange: (change: CalendarChange) => void,\n    onConnection: (connection: CalendarState['connection']) => void,\n  ): () => void;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "shared-calendar-frontend-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Calendar GraphQL operations and their cache effect",
+      "columns": [
+        "Operation",
+        "Arguments",
+        "Cache effect"
+      ],
+      "rows": [
+        [
+          "query occurrences, one alias per week",
+          "calendarIds and the week bounds as instants",
+          "Records by id; each week list stored under its arguments"
+        ],
+        [
+          "mutation editOccurrence",
+          "occurrenceId, scope, the new span, baseVersion and a mutationId",
+          "Optimistic record first; saved, conflict, series-changed or gone settles it"
+        ],
+        [
+          "subscription calendarChanged",
+          "The ids of the open calendars",
+          "Inserts, updates, removals and series changes through the same writer"
+        ],
+        [
+          "query occurrence detail",
+          "occurrenceId, when an event opens",
+          "Adds attendees and notes to the same record"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Calendar grids without a mouse",
+      "text": "Each event is a button named with its title, day, time range in the viewer's zone and calendar, and arrow keys move between days and events with a roving tab stop. Every drag has a path without dragging: the event dialog sets the date and time in typed fields, as WCAG 2.5.7 asks. Each calendar's name sits beside its swatch. A polite live region announces the new range after paging and a conflict once, and the overflow link in a busy month cell opens a list that keeps focus until it closes."
+    }
+  ]
+}

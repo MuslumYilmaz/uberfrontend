@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="scf-flow-title scf-flow-desc">
+  <title id="scf-flow-title">Shared calendar data flow</title>
+  <desc id="scf-flow-desc">The calendar route turns the view, anchor date and display zone into week keys. The normalised cache asks the GraphQL server for the missing weeks with one alias per week and stores occurrence records by id and week lists by query arguments. The week and month grids read cached weeks. The edit coordinator writes an optimistic record and sends the edit with its base version; saved or conflict replies and pushed changes from the subscription go through the same cache writer.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Weeks in by range, one occurrence store, grids read the cache</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="150" y="104">Browser views</text>
+    <text x="480" y="104">Normalised cache</text>
+    <text x="810" y="104">GraphQL server</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="130" width="220" height="70" rx="12"/>
+    <rect x="40" y="250" width="220" height="70" rx="12"/>
+    <rect x="40" y="370" width="220" height="70" rx="12"/>
+    <rect x="370" y="130" width="220" height="310" rx="14"/>
+    <rect x="700" y="130" width="220" height="70" rx="12"/>
+    <rect x="700" y="250" width="220" height="70" rx="12"/>
+    <rect x="700" y="370" width="220" height="70" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="156" font-size="15" font-weight="700">CalendarRoute</text>
+    <text x="54" y="178" font-size="12" fill="#526078">view, anchor date and zone</text>
+    <text x="54" y="276" font-size="15" font-weight="700">WeekGrid, MonthGrid</text>
+    <text x="54" y="298" font-size="12" fill="#526078">draw cached weeks only</text>
+    <text x="54" y="396" font-size="15" font-weight="700">EditCoordinator</text>
+    <text x="54" y="418" font-size="12" fill="#526078">optimistic edit, baseVersion</text>
+    <text x="386" y="160" font-size="16" font-weight="700">One cache writer</text>
+    <text x="386" y="190" font-size="12" fill="#526078">Occurrence records by id</text>
+    <text x="386" y="212" font-size="12" fill="#526078">week lists stored under</text>
+    <text x="386" y="230" font-size="12" fill="#526078">their query arguments</text>
+    <text x="386" y="252" font-size="12" fill="#526078">a stale mark per week</text>
+    <text x="386" y="274" font-size="12" fill="#526078">pending edits by mutationId</text>
+    <text x="386" y="318" font-size="12" fill="#526078">a move across a week edge</text>
+    <text x="386" y="336" font-size="12" fill="#526078">shifts one reference</text>
+    <text x="386" y="370" font-size="12" fill="#526078">a series change evicts</text>
+    <text x="386" y="388" font-size="12" fill="#526078">weeks from its date on</text>
+    <text x="714" y="156" font-size="15" font-weight="700">query occurrences</text>
+    <text x="714" y="178" font-size="12" fill="#526078">start and end per week</text>
+    <text x="714" y="276" font-size="15" font-weight="700">mutation editOccurrence</text>
+    <text x="714" y="298" font-size="12" fill="#526078">scope, span, baseVersion</text>
+    <text x="714" y="396" font-size="15" font-weight="700">subscription</text>
+    <text x="714" y="418" font-size="12" fill="#526078">calendarChanged, no replay</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M260 165H370" stroke="#315ee8"/>
+    <path d="m358 155 12 10-12 10" stroke="#315ee8"/>
+    <path d="M370 285H260" stroke="#268455"/>
+    <path d="m272 275-12 10 12 10" stroke="#268455"/>
+    <path d="M260 405H370" stroke="#7950b8"/>
+    <path d="m358 395 12 10-12 10" stroke="#7950b8"/>
+    <path d="M590 150H700" stroke="#315ee8"/>
+    <path d="m688 140 12 10-12 10" stroke="#315ee8"/>
+    <path d="M700 185H590" stroke="#268455"/>
+    <path d="m602 175-12 10 12 10" stroke="#268455"/>
+    <path d="M590 270H700" stroke="#7950b8"/>
+    <path d="m688 260 12 10-12 10" stroke="#7950b8"/>
+    <path d="M700 305H590" stroke="#c2410c"/>
+    <path d="m602 295-12 10 12 10" stroke="#c2410c"/>
+    <path d="M700 405H590" stroke="#268455" stroke-dasharray="8 6"/>
+    <path d="m602 395-12 10 12 10" stroke="#268455"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="272" y="156">week keys</text>
+    <text x="276" y="276">cached weeks</text>
+    <text x="272" y="396">optimistic</text>
+    <text x="604" y="142">missing weeks</text>
+    <text x="608" y="207">records, lists</text>
+    <text x="604" y="262">edit, version</text>
+    <text x="608" y="327">saved or 409</text>
+    <text x="608" y="396">changes</text>
+  </g>
+  <text x="48" y="494" font-family="Arial, sans-serif" font-size="14" fill="#526078">Aliases only name the response; the cache keys each week by its arguments, so the month and week views share it.</text>
+</svg>

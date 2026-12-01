@@ -1,0 +1,133 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Pet adoption budget on mobile data",
+      "columns": [
+        "Moment",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "First results",
+          "Readable before the photos finish",
+          "Text first with a flat tint per photo; photos lazy below the first screen"
+        ],
+        [
+          "Photo bytes",
+          "The smallest variant that looks sharp",
+          "srcset over 320, 640 and 1280 pixel widths"
+        ],
+        [
+          "Layout",
+          "No jumps as photos arrive",
+          "Width and height from the aspect ratio"
+        ],
+        [
+          "Back to results",
+          "The same list at once",
+          "Result pages kept per query key with the scroll position"
+        ],
+        [
+          "Between steps",
+          "No spinner",
+          "Save in the background and move on at once"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "When the shelter decides first"
+    },
+    {
+      "type": "text",
+      "text": "The search index catches up with the listings after a delay, so a card can still show a pet adopted minutes ago. The pet page reads live status from the listings, and submit checks it again, so the race ends with a clear message rather than an application nobody can accept."
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: Biscuit is adopted before Sam submits",
+      "steps": [
+        {
+          "title": "Another family first",
+          "text": "At 15:10 the shelter approves another family for Biscuit, and the listing turns adopted."
+        },
+        {
+          "title": "Sam taps Submit",
+          "text": "At 19:40 Sam submits from the laptop. The reply is 409 pet-unavailable, with two similar dogs from the same shelter."
+        },
+        {
+          "title": "Nothing typed is lost",
+          "text": "The page says Biscuit has found a home, keeps every answer, and moves focus to the message and the two suggestions."
+        },
+        {
+          "title": "The answers move to Pepper",
+          "text": "Sam picks Pepper. The new draft keeps every adopter answer, and only the step about this pet is empty."
+        },
+        {
+          "title": "One submit despite a retry",
+          "text": "Sam answers it and submits. The reply is lost when the connection drops, the app retries with the same key, and the server returns the one application it created."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/pet-adoption-app-front-to-back/adoption-draft-lifecycle.svg",
+      "alt": "Life of an application draft: a step saves with its base version, waits in a local copy while offline, and on submit becomes either one submitted application or a pet-unavailable reply whose answers move to another pet.",
+      "caption": "A draft saves per step, survives a dropped connection and outlives the pet it began with.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Steps save with a base version or wait offline in a local copy. Submit with a key gives one application, or a pet-unavailable reply whose adopter answers move to another pet."
+    },
+    {
+      "type": "checklist",
+      "title": "Adoption app tests that protect applicants",
+      "items": [
+        "Change a filter while a search is in flight; assert the old reply never replaces the new results.",
+        "Open a shared search link; assert the same filters and the same first page.",
+        "Load results on a narrow phone; assert 320 or 640 pixel photos and no layout shift.",
+        "Drop the connection during a step; assert the answers survive and save on reconnect.",
+        "Submit for an adopted pet; assert every answer stays and a move keeps the adopter answers.",
+        "Run keyboard and screen-reader passes over the filters, the results and every step."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Measure the time to the first results, photo bytes per session, completion and drop-off per step, drafts resumed on another device, and submits that meet an adopted pet. A steep drop-off at one step usually points at its questions, which the shelter can shorten, rather than at the code."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "MDN img element",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+          "description": "srcset, sizes, width, height and lazy loading for listing photos."
+        },
+        {
+          "label": "MDN IndexedDB API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+          "description": "A local copy of unsaved answers."
+        },
+        {
+          "label": "IETF Idempotency-Key HTTP header draft",
+          "href": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+          "description": "One application per submit, even after a retry."
+        },
+        {
+          "label": "WCAG 2.2 Understanding Redundant Entry",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html",
+          "description": "Filling in answers an adopter has already given."
+        },
+        {
+          "label": "MDN AbortController",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+          "description": "Cancelling a search a newer filter replaced."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

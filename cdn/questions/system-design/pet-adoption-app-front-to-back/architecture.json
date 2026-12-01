@@ -1,0 +1,80 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Pet adoption screens and what each one owns",
+      "columns": [
+        "Screen or layer",
+        "Owns",
+        "Gets data from"
+      ],
+      "rows": [
+        [
+          "SearchPage",
+          "Filters in the URL, result pages, the Show more cursor",
+          "GET /pets"
+        ],
+        [
+          "PetPage",
+          "Photos, facts, live status, the save button",
+          "GET /pets/{id} and the CDN"
+        ],
+        [
+          "ApplicationFlow",
+          "Current step, unsaved answers, the local copy, the draft version",
+          "The applications endpoints"
+        ],
+        [
+          "MyApplications",
+          "Each application and its status",
+          "GET /applications"
+        ],
+        [
+          "API layer",
+          "Sign-in, rate limits, replies shaped for the phone",
+          "Search, listings, applications, notifications"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "URL-owned search, CDN photos and a draft saved per step",
+      "text": "SearchPage turns the URL into a PetQuery and asks for a SearchPage by cursor, ignoring any reply whose queryKey is no longer current. PetCard and PetDetail carry PhotoRef variants with widths, alt text and an aspect ratio, so photos travel from the CDN to the phone without passing the API. ApplicationFlow keeps an ApplicationDraft with a version: each step saves with its baseVersion, a LocalDraft covers a dropped connection, and submit sends an idempotency key and learns the pet status in the same reply.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: Sam applies for Biscuit on two devices",
+      "steps": [
+        {
+          "title": "A search on the bus",
+          "text": "Sam searches for medium dogs within 10 km that are good with cats. The URL holds all four filters, and the first page shows 12 of 31 dogs, nearest first."
+        },
+        {
+          "title": "Biscuit's page",
+          "text": "Sam opens Biscuit, a three-year-old terrier cross. The phone downloads the 640-pixel photos, the main one first, and the page reads live status from the listings: available."
+        },
+        {
+          "title": "Three steps and a tunnel",
+          "text": "Sam taps Apply and finishes About you and Home, each saved, so the draft reaches version 2. The Household answers stay in the local copy while the bus is in a tunnel and save as version 3 when it comes out."
+        },
+        {
+          "title": "The laptop at home",
+          "text": "That evening Sam opens My applications on a laptop. The draft loads at version 3 with three steps done, and Sam finishes the last two."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/pet-adoption-app-front-to-back/adoption-front-to-back.svg",
+      "alt": "Map from four phone screens to one API and the back-end services behind it, search index, listings, applications and notifications, with photo variants going from the media CDN straight to the phone.",
+      "caption": "The phone talks to one API and the CDN; every service behind the API stays a black box.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Search, application, status and pet screens call one API, which reaches the search index, listings, applications and notifications. Photos come from the CDN directly."
+    }
+  ]
+}

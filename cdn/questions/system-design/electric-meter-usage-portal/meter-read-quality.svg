@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="emu-quality-title emu-quality-desc">
+  <title id="emu-quality-title">Life of a meter read and how the chart draws it</title>
+  <desc id="emu-quality-desc">An expected read either arrives on time and becomes actual, drawn as a solid bar, or never arrives and becomes missing, drawn as a gap with the words No read. The usage service estimates a missing read, which is drawn as a hatched bar marked estimated. When the late read arrives, the estimate becomes revised, drawn as a solid bar with a small marker. Totals say how many points were estimated or missing.</desc>
+  <defs>
+    <pattern id="emu-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="3" height="6" fill="#315ee8"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="50" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Every read has a quality, and the chart draws each one differently</text>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="226" width="210" height="76" rx="12"/>
+    <rect x="400" y="110" width="240" height="72" rx="12"/>
+    <rect x="400" y="340" width="240" height="72" rx="12"/>
+    <rect x="690" y="340" width="240" height="72" rx="12"/>
+    <rect x="690" y="110" width="240" height="72" rx="12"/>
+  </g>
+  <rect x="598" y="128" width="22" height="40" fill="#315ee8"/>
+  <rect x="598" y="356" width="22" height="40" fill="none" stroke="#9aa7bc" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="888" y="356" width="22" height="40" fill="url(#emu-hatch)" stroke="#315ee8" stroke-width="2"/>
+  <rect x="888" y="132" width="22" height="36" fill="#315ee8"/>
+  <path d="m892 128 7-10 7 10z" fill="#c2410c"/>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="56" y="252" font-size="15" font-weight="700">Expected read</text>
+    <text x="56" y="272" font-size="12" fill="#526078">every 15 minutes,</text>
+    <text x="56" y="290" font-size="12" fill="#526078">in the meter's time zone</text>
+    <text x="416" y="138" font-size="15" font-weight="700">Actual</text>
+    <text x="416" y="160" font-size="12" fill="#526078">solid bar, the value</text>
+    <text x="416" y="368" font-size="15" font-weight="700">Missing</text>
+    <text x="416" y="390" font-size="12" fill="#526078">a gap and the words No read</text>
+    <text x="706" y="368" font-size="15" font-weight="700">Estimated</text>
+    <text x="706" y="390" font-size="12" fill="#526078">hatched, marked estimated</text>
+    <text x="706" y="138" font-size="15" font-weight="700">Revised</text>
+    <text x="706" y="160" font-size="12" fill="#526078">solid, marked revised</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M250 250H320V146H400" stroke="#268455"/>
+    <path d="m388 136 12 10-12 10" stroke="#268455"/>
+    <path d="M250 278H320V376H400" stroke="#526078" stroke-dasharray="7 5"/>
+    <path d="m388 366 12 10-12 10" stroke="#526078"/>
+    <path d="M640 376H690" stroke="#c2410c"/>
+    <path d="m678 366 12 10-12 10" stroke="#c2410c"/>
+    <path d="M810 340V182" stroke="#315ee8"/>
+    <path d="m800 194 10-12 10 12" stroke="#315ee8"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="330" y="136">on time</text>
+    <text x="330" y="398">no read</text>
+    <text x="665" y="434" text-anchor="middle">service estimates</text>
+    <text x="818" y="266">late read arrives</text>
+  </g>
+  <text x="48" y="470" font-family="Arial, sans-serif" font-size="14" fill="#526078">Totals say how many points were estimated or missing, so the chart and the bill tell the same story.</text>
+</svg>

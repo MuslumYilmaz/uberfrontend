@@ -1,0 +1,114 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Large-folder budget for the file browser",
+      "columns": [
+        "Moment",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "Scrolling a folder of 40,000 items",
+          "No pause while pages load",
+          "Request the next page before the last loaded row comes into view"
+        ],
+        [
+          "Rows in the DOM",
+          "The rows in view plus a margin",
+          "A fixed row height, so a scroll offset maps to an index"
+        ],
+        [
+          "A dropped folder of files",
+          "Steady progress without starving the listing",
+          "A few uploads at a time, with each folder created before its files"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A move that races a colleague"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: moving 12 files while a colleague edits the folder",
+      "steps": [
+        {
+          "title": "The move leaves",
+          "text": "Ana selects 12 files in Drafts and moves them to Q3 reports. The request carries r_31, the 12 ids and onConflict ask; the rows dim as moving."
+        },
+        {
+          "title": "The colleague was busy",
+          "text": "A moment earlier Ben renamed one file to notes.txt, a name Q3 already holds, and deleted another."
+        },
+        {
+          "title": "One result per item",
+          "text": "The service moves 10, answers name taken for notes.txt with the existing file at version 7, and gone for the deleted one."
+        },
+        {
+          "title": "The browser applies them",
+          "text": "The 10 rows leave Drafts and join Q3 if it is cached, the gone row leaves with a note, and one question asks about notes.txt."
+        },
+        {
+          "title": "Replace meets a newer version",
+          "text": "Ana picks Replace, which sends version 7. Ben has edited that file since, so the service answers version changed at 8, and the browser asks again rather than overwrite his edit."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/web-file-browser/file-browser-move-results.svg",
+      "alt": "A move of 12 files gets a result per item, 10 moved, 1 gone and 1 name taken, and the taken name leads to one question whose stale Replace is refused.",
+      "caption": "A taken name never fails the batch, and Replace carries the version it expects to overwrite.",
+      "width": 960,
+      "height": 560,
+      "fallbackText": "Text fallback: The service answers each of the 12 files: 10 moved, 1 gone, 1 name taken. Replace with version 7 is refused because the file is now at version 8."
+    },
+    {
+      "type": "checklist",
+      "title": "File browser checks that protect people's files",
+      "items": [
+        "Open a folder of 40,000 items; assert only the rows in view are in the DOM and the header shows the server's total.",
+        "Select three files, load two more pages and re-sort; assert the same three ids stay selected.",
+        "Move 12 items where one name is taken and one is gone; assert 10 move and one question appears.",
+        "Answer Replace after the existing file changed; assert the browser asks again.",
+        "Retry a move with the same request id; assert no item moves twice.",
+        "Drive both panes, Move to and the summary with the keyboard alone and with a screen reader."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Measure the time to first rows by folder size, pages fetched per session, the share of writes that meet a taken name, Replace refusals and folders reloaded after a change-feed gap. A high taken-name rate on uploads suggests making Keep both the default."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "WAI-ARIA APG Tree View pattern",
+          "href": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/",
+          "description": "Roles and keys for the folder tree."
+        },
+        {
+          "label": "WAI-ARIA APG Grid pattern",
+          "href": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+          "description": "A selectable listing with one tab stop."
+        },
+        {
+          "label": "WCAG 2.2 Dragging Movements",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+          "description": "Why Move to has to exist beside drag and drop."
+        },
+        {
+          "label": "MDN ETag",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag",
+          "description": "Revalidating a folder against the version the browser holds."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

@@ -566,8 +566,8 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
   },
   'capital-one': {
     // The 2020 front end developer account behind Minesweeper is cited on no stage and names no level, so the game
-    // goes to the first list.
-    reportVariants: { 'react-minesweeper': ['senior'] },
+    // goes to the first list; so does the 2021 Power Day account behind the electric meter design case.
+    reportVariants: { 'react-minesweeper': ['senior'], 'electric-meter-usage-portal': ['senior'] },
     // The 2024 account behind the case task is cited on most Power Day stages; the task practises the case.
     reportRounds: {
       'js-debug-intern-budget-summary': ['power-day-case'],
@@ -869,6 +869,9 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   disney: {
+    // The 2019 full-stack account behind the pet adoption design case is cited on no stage; its candidate was no
+    // intern, so the case goes to the frontend list.
+    reportVariants: { 'pet-adoption-app-front-to-back': ['frontend'] },
     variants: [
       {
         id: 'frontend',

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="pet-draft-title pet-draft-desc">
+  <title id="pet-draft-title">Life of an adoption application draft</title>
+  <desc id="pet-draft-desc">Answers typed in a step are saved to the server when the adopter moves on, with the version they started from. If the connection drops, they wait in a local copy and save on reconnect. Submit sends an idempotency key. If the pet is still available, the application is submitted and its status is read by id. If the pet has been adopted, the reply is pet unavailable with similar pets and the answers stay; moving to another pet starts a new draft at the pet step with the adopter answers carried over.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">A draft saves per step and outlives the pet it began with</text>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="200" width="180" height="70" rx="12"/>
+    <rect x="320" y="200" width="200" height="70" rx="12"/>
+    <rect x="320" y="380" width="200" height="70" rx="12"/>
+    <rect x="650" y="100" width="260" height="70" rx="12"/>
+    <rect x="650" y="300" width="260" height="70" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="56" y="230" font-size="15" font-weight="700">Typing a step</text>
+    <text x="56" y="250" font-size="12" fill="#526078">answers in the form</text>
+    <text x="336" y="230" font-size="15" font-weight="700">Saved draft</text>
+    <text x="336" y="250" font-size="12" fill="#526078">version n on the server</text>
+    <text x="336" y="410" font-size="15" font-weight="700">Local copy</text>
+    <text x="336" y="430" font-size="12" fill="#526078">waits for the connection</text>
+    <text x="666" y="130" font-size="15" font-weight="700">Submitted</text>
+    <text x="666" y="150" font-size="12" fill="#526078">one application, status read by id</text>
+    <text x="666" y="330" font-size="15" font-weight="700">Pet unavailable</text>
+    <text x="666" y="350" font-size="12" fill="#526078">answers kept, similar pets offered</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M220 235H320" stroke="#315ee8"/>
+    <path d="m308 225 12 10-12 10" stroke="#315ee8"/>
+    <path d="M370 270V380" stroke="#7950b8" stroke-dasharray="8 6"/>
+    <path d="m360 368 10 12 10-12" stroke="#7950b8"/>
+    <path d="M470 380V270" stroke="#7950b8"/>
+    <path d="m460 282 10-12 10 12" stroke="#7950b8"/>
+    <path d="M520 215H585V135H650" stroke="#268455"/>
+    <path d="m638 125 12 10-12 10" stroke="#268455"/>
+    <path d="M520 255H585V335H650" stroke="#c2410c"/>
+    <path d="m638 325 12 10-12 10" stroke="#c2410c"/>
+    <path d="M780 370V490H130V270" stroke="#526078"/>
+    <path d="m120 282 10-12 10 12" stroke="#526078"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="228" y="226">next step</text>
+    <text x="228" y="258">baseVersion</text>
+    <text x="318" y="330">offline</text>
+    <text x="478" y="330">reconnect</text>
+    <text x="594" y="188">submit, key</text>
+    <text x="594" y="290">409, adopted</text>
+    <text x="150" y="480">move to another pet: adopter answers carry over and the pet step starts empty</text>
+  </g>
+</svg>

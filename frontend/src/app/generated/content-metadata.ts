@@ -1533,8 +1533,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 568,
-  "premiumPracticeCount": 224,
+  "totalQuestions": 605,
+  "premiumPracticeCount": 230,
   "companyCounts": {
     "agoda": {
       "all": 12,
@@ -1558,10 +1558,10 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "amazon": {
-      "all": 42,
+      "all": 46,
       "coding": 18,
-      "trivia": 23,
-      "system": 1,
+      "trivia": 25,
+      "system": 3,
       "debug": 0
     },
     "anduril": {
@@ -1572,9 +1572,9 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "apple": {
-      "all": 39,
+      "all": 43,
       "coding": 25,
-      "trivia": 14,
+      "trivia": 18,
       "system": 0,
       "debug": 0
     },
@@ -1593,17 +1593,17 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "bytedance": {
-      "all": 23,
+      "all": 25,
       "coding": 9,
-      "trivia": 14,
+      "trivia": 16,
       "system": 0,
       "debug": 0
     },
     "capital-one": {
-      "all": 11,
+      "all": 12,
       "coding": 2,
       "trivia": 3,
-      "system": 3,
+      "system": 4,
       "debug": 3
     },
     "cloudflare": {
@@ -1614,24 +1614,24 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "crowdstrike": {
-      "all": 11,
+      "all": 13,
       "coding": 2,
-      "trivia": 7,
+      "trivia": 9,
       "system": 2,
       "debug": 0
     },
     "datadog": {
-      "all": 8,
+      "all": 9,
       "coding": 6,
       "trivia": 0,
-      "system": 2,
+      "system": 3,
       "debug": 0
     },
     "disney": {
-      "all": 6,
+      "all": 8,
       "coding": 2,
-      "trivia": 3,
-      "system": 1,
+      "trivia": 4,
+      "system": 2,
       "debug": 0
     },
     "elevenlabs": {
@@ -1649,9 +1649,9 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "google": {
-      "all": 46,
+      "all": 47,
       "coding": 15,
-      "trivia": 31,
+      "trivia": 32,
       "system": 0,
       "debug": 0
     },
@@ -1677,9 +1677,9 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "microsoft": {
-      "all": 19,
+      "all": 20,
       "coding": 7,
-      "trivia": 12,
+      "trivia": 13,
       "system": 0,
       "debug": 0
     },
@@ -1719,16 +1719,16 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "shopee": {
-      "all": 24,
+      "all": 42,
       "coding": 12,
-      "trivia": 12,
-      "system": 0,
+      "trivia": 29,
+      "system": 1,
       "debug": 0
     },
     "spotify": {
-      "all": 12,
+      "all": 13,
       "coding": 3,
-      "trivia": 9,
+      "trivia": 10,
       "system": 0,
       "debug": 0
     },
@@ -1747,10 +1747,10 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "uber": {
-      "all": 10,
+      "all": 12,
       "coding": 6,
       "trivia": 4,
-      "system": 0,
+      "system": 2,
       "debug": 0
     },
     "verkada": {

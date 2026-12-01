@@ -1,0 +1,39 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Fifteen minutes from a search to a submitted application",
+      "steps": [
+        {
+          "title": "Draw the line from phone to services",
+          "text": "The app is a mobile-first web app over one API, the same API a native app would call. Behind the API sit a search index, the listings shelters publish, an applications service and notifications; each back-end service stays a black box behind the API contract, and the shelter tools are out of scope. The frontend owns the screens, the URL, the choice of image sizes and the draft while it is being typed."
+        },
+        {
+          "title": "Search on the server, state in the URL",
+          "text": "Species, age, size, distance and good with children, cats or dogs live in the query string, so the back button and a shared link restore the search. The search service filters, sorts by distance and pages by cursor; the phone never downloads every pet. A new filter cancels the request in flight, and a reply for an older query is ignored."
+        },
+        {
+          "title": "Photos sized for a phone",
+          "text": "Each listing names its photos as CDN variants with their widths, alt text and aspect ratio. Cards use srcset and sizes, so a phone downloads a 320 or 640 pixel image, reserve the space before it arrives, and load lazily below the first screen. The first card and the main photo on a pet page load first."
+        },
+        {
+          "title": "An application that survives interruptions",
+          "text": "The application has five steps. Moving on saves the step to the server with the version it started from, and a local copy covers a dropped connection until that save lands. Each answer is about the adopter, such as home and household, or about this pet, so adopter answers can follow the adopter to the next application."
+        },
+        {
+          "title": "Submit once, and check the pet",
+          "text": "Submit sends an idempotency key, so a double tap or a retry creates one application. The server checks in the same call that the pet is still available; if it has been adopted, the reply says so, every answer stays, and the app offers similar pets to move the draft to. After submit, a status page reads the application by id."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: a draft kept only on the phone",
+      "text": "Saving answers only in browser storage spares a request per step, but the draft vanishes when the browser clears site data, and it cannot follow an adopter from a phone on the bus to a laptop at home. Losing twenty minutes of answers about a home and a family is the moment people give up on adopting through the app."
+    }
+  ]
+}

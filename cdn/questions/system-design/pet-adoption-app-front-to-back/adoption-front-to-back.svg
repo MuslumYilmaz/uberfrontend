@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="pet-map-title pet-map-desc">
+  <title id="pet-map-title">Pet adoption app from screens to services</title>
+  <desc id="pet-map-desc">Four phone screens, search, application steps, my applications and the pet page, call one API. The API reaches the search index, the listings that shelters publish, the applications service and notifications. Photos do not pass through the API: the pet page and the result cards load sized variants straight from the media CDN.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Screens call one API; photos come straight from the CDN</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="145" y="102">Phone screens</text>
+    <text x="480" y="102">API</text>
+    <text x="815" y="102">Back-end services</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="120" width="210" height="60" rx="12"/>
+    <rect x="40" y="200" width="210" height="60" rx="12"/>
+    <rect x="40" y="280" width="210" height="60" rx="12"/>
+    <rect x="40" y="360" width="210" height="60" rx="12"/>
+    <rect x="360" y="120" width="240" height="300" rx="14"/>
+    <rect x="710" y="120" width="210" height="50" rx="12"/>
+    <rect x="710" y="185" width="210" height="50" rx="12"/>
+    <rect x="710" y="250" width="210" height="50" rx="12"/>
+    <rect x="710" y="315" width="210" height="50" rx="12"/>
+    <rect x="710" y="380" width="210" height="50" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="145" font-size="15" font-weight="700">Search and filters</text>
+    <text x="54" y="166" font-size="12" fill="#526078">filters in the URL</text>
+    <text x="54" y="225" font-size="15" font-weight="700">Application steps</text>
+    <text x="54" y="246" font-size="12" fill="#526078">draft saved per step</text>
+    <text x="54" y="305" font-size="15" font-weight="700">My applications</text>
+    <text x="54" y="326" font-size="12" fill="#526078">status read by id</text>
+    <text x="54" y="385" font-size="15" font-weight="700">Pet page</text>
+    <text x="54" y="406" font-size="12" fill="#526078">photos, facts, live status</text>
+    <text x="376" y="150" font-size="16" font-weight="700">One API for the app</text>
+    <text x="376" y="180" font-size="12" fill="#526078">GET /pets with filters, cursor</text>
+    <text x="376" y="204" font-size="12" fill="#526078">GET /pets/{id}</text>
+    <text x="376" y="228" font-size="12" fill="#526078">PATCH /applications/{id}</text>
+    <text x="376" y="252" font-size="12" fill="#526078">POST .../submit, idempotent</text>
+    <text x="376" y="276" font-size="12" fill="#526078">POST .../move to another pet</text>
+    <text x="376" y="300" font-size="12" fill="#526078">GET /applications/{id}</text>
+    <text x="376" y="340" font-size="12" fill="#526078">sign-in, rate limits, and</text>
+    <text x="376" y="358" font-size="12" fill="#526078">replies shaped for a phone</text>
+    <text x="726" y="142" font-size="14" font-weight="700">Search index</text>
+    <text x="726" y="160" font-size="11" fill="#526078">geo and filters, a little behind</text>
+    <text x="726" y="207" font-size="14" font-weight="700">Listings</text>
+    <text x="726" y="225" font-size="11" fill="#526078">shelters publish, live status</text>
+    <text x="726" y="272" font-size="14" font-weight="700">Applications</text>
+    <text x="726" y="290" font-size="11" fill="#526078">drafts, submits, decisions</text>
+    <text x="726" y="337" font-size="14" font-weight="700">Notifications</text>
+    <text x="726" y="355" font-size="11" fill="#526078">email and push on a decision</text>
+    <text x="726" y="402" font-size="14" font-weight="700">Media CDN</text>
+    <text x="726" y="420" font-size="11" fill="#526078">photo variants by width</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M250 150H360" stroke="#315ee8"/>
+    <path d="m348 140 12 10-12 10" stroke="#315ee8"/>
+    <path d="M250 230H360" stroke="#315ee8"/>
+    <path d="m348 220 12 10-12 10" stroke="#315ee8"/>
+    <path d="M250 310H360" stroke="#315ee8"/>
+    <path d="m348 300 12 10-12 10" stroke="#315ee8"/>
+    <path d="M250 390H360" stroke="#315ee8"/>
+    <path d="m348 380 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 145H710" stroke="#7950b8"/>
+    <path d="m698 135 12 10-12 10" stroke="#7950b8"/>
+    <path d="M600 210H710" stroke="#7950b8"/>
+    <path d="m698 200 12 10-12 10" stroke="#7950b8"/>
+    <path d="M600 275H710" stroke="#7950b8"/>
+    <path d="m698 265 12 10-12 10" stroke="#7950b8"/>
+    <path d="M600 340H710" stroke="#7950b8"/>
+    <path d="m698 330 12 10-12 10" stroke="#7950b8"/>
+    <path d="M815 430V455H145V420" stroke="#268455"/>
+    <path d="m135 432 10-12 10 12" stroke="#268455"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="330" y="474">photo variants go from the CDN to the phone, never through the API</text>
+  </g>
+  <text x="48" y="510" font-family="Arial, sans-serif" font-size="14" fill="#526078">Every back-end service stays a black box behind the API contract; the phone sees only the API and the CDN.</text>
+</svg>
