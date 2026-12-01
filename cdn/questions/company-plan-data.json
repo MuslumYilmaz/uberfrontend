@@ -6282,9 +6282,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 34,
       "promptCount": 0,
-      "questionCount": 66,
+      "questionCount": 78,
       "variants": [
         {
           "id": "main",
@@ -11424,9 +11424,9 @@
       "signature": "Craft demonstration",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 29,
       "promptCount": 5,
-      "questionCount": 30,
+      "questionCount": 42,
       "variants": [
         {
           "id": "main",
@@ -12923,9 +12923,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 15,
+      "sourceCount": 21,
       "promptCount": 5,
-      "questionCount": 13,
+      "questionCount": 18,
       "variants": [
         {
           "id": "experienced",
@@ -14292,9 +14292,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 15,
+      "sourceCount": 19,
       "promptCount": 4,
-      "questionCount": 30,
+      "questionCount": 36,
       "variants": [
         {
           "id": "main",
@@ -16274,9 +16274,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 16,
+      "sourceCount": 26,
       "promptCount": 0,
-      "questionCount": 30,
+      "questionCount": 38,
       "variants": [
         {
           "id": "main",
