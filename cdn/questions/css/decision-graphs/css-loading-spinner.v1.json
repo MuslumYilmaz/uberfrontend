@@ -1,0 +1,72 @@
+{
+  "questionId": "css-loading-spinner",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "code": "/* Given: the page around the spinner. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f9fafb;\n}\n\n.stage {\n  display: grid;\n  justify-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n}\n\n.caption {\n  margin: 0;\n  color: #4b5563;\n}\n\n/* A 48px ring, border included, with a blue arc on top. */\n.spinner {\n  width: 48px;\n  height: 48px;\n  border: 4px solid #e5e7eb;\n  border-top-color: #2563eb;\n  border-radius: 50%;\n  animation: spinner-turn 0.8s linear infinite;\n}\n\n@keyframes spinner-turn {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n/* Out of sight, still read by screen readers: a clipped 1px box, not display: none. */\n.visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* Fewer turns for people who ask for less motion. */\n@media (prefers-reduced-motion: reduce) {\n  .spinner {\n    animation-duration: 2.4s;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-ring",
+          "title": "A grey ring with a blue top",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "border-top-color: #2563eb;"
+          },
+          "why": "One border colour for the ring and another for the top side is all a spinner arc needs.",
+          "alternative": "Draw the arc with a conic-gradient and a mask.",
+          "tradeoff": "A gradient draws arcs of any length, but needs a mask to cut the middle out and reads harder."
+        },
+        {
+          "id": "d2-round",
+          "title": "Round the box into a circle",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "border-radius: 50%;"
+          },
+          "why": "Half the width on every corner turns a square into a circle at any size.",
+          "alternative": "A large fixed radius such as 999px.",
+          "tradeoff": "Also round, but this task names border-radius 50%."
+        },
+        {
+          "id": "d3-turn",
+          "title": "One keyframe for a full turn",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "transform: rotate(360deg);"
+          },
+          "why": "From the element's own transform to a full turn ends where it started, so the repeat has no jump.",
+          "alternative": "Rotate in steps such as 0, 90, 180 and 270 degrees.",
+          "tradeoff": "Steps make a ticking spinner, which is a different look."
+        },
+        {
+          "id": "d4-animation",
+          "title": "Even speed, without end",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "animation: spinner-turn 0.8s linear infinite;"
+          },
+          "why": "Linear timing keeps the speed the same through the turn, and infinite repeats it until the spinner goes.",
+          "alternative": "The default ease timing.",
+          "tradeoff": "Ease slows down at the end of every turn, which reads as a stutter."
+        },
+        {
+          "id": "d5-hidden",
+          "title": "Hidden from sight only",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "clip-path: inset(50%);"
+          },
+          "why": "Clipping a one-pixel box shows nothing, while the text stays in the accessibility tree.",
+          "alternative": "display: none on the label.",
+          "tradeoff": "Simpler, but screen readers would skip the label too."
+        }
+      ]
+    }
+  }
+}

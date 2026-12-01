@@ -254,3 +254,69 @@ Re-read on the pages before writing: AN1 (onsite shape, recruiter prediction), A
 | Caveats | the evidence limits moved into one block under the hero; the trust note, source section, process caveat and section intros no longer repeat them | 2026-10-23 |
 | Indexing request | after the main deploy | |
 | First readout | four weeks after deploy, against ElevenLabs's first week (9 clicks, 38 impressions) | |
+
+## Addendum 2026-11-28: second search round
+
+Asked for by the user on 2026-11-28 ("hepsi için bir tur daha soru araması"). One research agent swept Blind, Taro, Aced, PracHub, FrontendLead, LeetCode (URLs only), Medium RSS, dev.to, Hashnode, HN, GitHub and the Greenhouse board; the coordinating session re-read every page cited below. Access that day: Taro answered HTTP 429 (Vercel checkpoint) to every probe; Blind answered 403 to curl and 402 to WebFetch but rendered in Claude in Chrome, logged out; PracHub answered 403 to curl and read in full through WebFetch; FrontendLead and Aced read through curl. Nothing in the catalog, the guide or the process table was changed.
+
+**Verdict.** Two new first-person frontend accounts, both on FrontendLead (2025-03 and 2025-05, read in full), add five frontend rows: a memory card game under time, three concept questions (JavaScript threading, React lifecycle, re-render triggers) and a frontend system design prompt (thousands of unidentified objects from an API, flag each as known or unknown). The senior onsite account repeats the known file explorer task, the third independent account of it. One PracHub account from 2026 (a role "billed as fullstack") adds eight general rows with JavaScript touchpoints (an array calculator, a JavaScript memory-leak question, an API-backed typeahead follow-up). No 2026 frontend-titled account surfaced. Anduril had 8 frontend-titled postings open on 2026-11-28, all React.
+
+### New sources
+
+| id | URL | publisher, date | role | access | content |
+|---|---|---|---|---|---|
+| AN-N1 | https://frontendlead.com/discuss/t/anduril-frontend-codepen/1622 | FrontendLead Discuss, anon, JSON-LD datePublished 2025-03-18 | frontend engineer, L2, 2 YOE | F (curl, re-read) | "Create memory card game pretty limited on time" (a CodePen link); "JS Multi threaded or single?"; "React component life cycle?"; "What triggers rerenders?"; no replies |
+| AN-N2 | https://frontendlead.com/discuss/t/anduril-senior-front-end-engineer-onsite-interview/1905 | FrontendLead Discuss, tag #anduril, 2025-05-18 | Senior Front End Engineer, L5, 4 YOE | F (curl, re-read) | onsite with one coding and one system design round: "Build a recursive directory expanding component in React" (the known file explorer); "Design a FE system that recieves thousands of unidentified objects from an API and how to flag each object as unknown or known"; no replies |
+| AN-N3 | https://prachub.com/interview-experiences/anduril-software-engineer-interview-experience-onsite-coding-went-great-then-the-hms-system-design-round-sank-it | PracHub, header "Software Engineer · Aug 2026", published 2026-08-25, "Curated and edited by PracHub", no origin named | Software Engineer, "This role was billed as fullstack, but the interviews barely touched anything front-end related." | F (WebFetch, quotes re-checked) | phone screen "on 4/17" (no year); VO Coding 1: "a simple calculator that only needs to support addition and subtraction." (["+", 1, 2, 3] => 6, ["-", 10, 5, 3] => 2; follow-up multiplication and division), "explain how a hashmap works, then what happens on a collision, and asked about complexity.", "binary tree traversal (forgot which order)", "how would you debug a memory leak in a JS web app.", "the Rabbit Hunter Puzzle, just needed to explain it"; VO Coding 2: opening "talk about a hard problem from the last few years that you had to \"dig deep\" to solve, ideally related to front-end.", "Add Word + Suffix Search. The answer is supposed to be reversing the input and solving it with a trie.", "if you hooked that search up to an API, how would you implement the front-end typeahead component?" (request racing, debounce, SQL injection); "Solo BQ Round"; hiring-manager design: "the classic overdone TinyURL" at small scale ("Didn't you hear me say small scale? Why are you using a database?"); rejected |
+| AN-N4 | https://www.teamblind.com/post/anduril-onsite-interview-rejection-sj50q4kk | Blind, OP (DocuSign badge), 2024-05-01, 6 YOE | software engineer, onsite, rejected | F (Chrome) | behavioural, system design on scalability and reliability, coding "composed of 3 parts" around "a medium level array question" with O(n), O(1)-space and O(n log n) follow-ups. Not a frontend account: the search snippet "the front-end challenge was just building a react interface" that surfaced this URL is not on the page and belongs to the known thread AN1 |
+
+### New reported questions (not on the page; candidates for the list)
+
+Frontend accounts, read in full:
+
+| # | Source | Round | Kind | Topic | Question (our words) | Practice on the site |
+|---|---|---|---|---|---|---|
+| 1 | AN-N1 | not stated | UI build | Memory card game under time | Build a memory card game in a short time limit; the framework is not stated (the post links a CodePen) | nearest: `react-tictactoe`, `react-chessboard-click-highlight` (board state); no memory-game item; new-item candidate shared with Uber row 21 |
+| 2 | AN-N1 | not stated | JavaScript | JavaScript threading model | Is JavaScript single-threaded or multi-threaded, and what does that mean for the browser? | `/javascript/trivia/js-event-loop`, `/javascript/trivia/js-web-workers-basics` |
+| 3 | AN-N1 | not stated | React concepts | React component lifecycle | Explain the React component lifecycle | `/react/trivia/react-useeffect-purpose`, `/react/trivia/react-functional-vs-class-components` |
+| 4 | AN-N1 | not stated | React concepts | What triggers a re-render | What makes a React component re-render? | `/react/trivia/react-rerender-decision-and-render` |
+| 5 | AN-N2 | onsite system design | Frontend system design | Flagging thousands of unidentified objects | Design a frontend that receives thousands of unidentified objects from an API and lets an operator flag each one as known or unknown | `/system-design/infinite-scroll-list`, `/react/coding/react-virtualized-list-recycling` (volume); no classification-queue item |
+
+General account (AN-N3, "billed as fullstack"), for a general group or for context:
+
+| # | Round | Kind | Topic | Question (our words) | Practice on the site |
+|---|---|---|---|---|---|
+| 6 | VO Coding 1 | Practical coding | Array calculator | Evaluate ["+", 1, 2, 3] to 6 and ["-", 10, 5, 3] to 2, then add multiplication and division | none exact; `/javascript/coding/js-sum-numbers` is the trivial neighbour |
+| 7 | VO Coding 1 | Algorithm | Hash map internals and collisions | How a hash map works, what happens on a collision, and the complexity | `/javascript/trivia/js-map-vs-object` (weak) |
+| 8 | VO Coding 1 | Algorithm | Binary tree traversal | Traverse a binary tree (order forgotten), output as JSON or logs | `/javascript/coding/js-dom-find-node` |
+| 9 | VO Coding 1 | Web fundamentals | Debugging a JavaScript memory leak | How would you debug a memory leak in a JavaScript web app? | `/javascript/trivia/js-memory-leaks-common-sources` |
+| 10 | VO Coding 1 | Algorithm | Rabbit Hunter puzzle | Explain the puzzle and its worst, best and average cases | none |
+| 11 | VO Coding 2 | Algorithm | Add Word and Suffix Search | Add words, then search by suffix; expected answer reverses the words into a trie | none exact; `/javascript/coding/js-autocomplete-engine` for prefix matching |
+| 12 | VO Coding 2 | Frontend system design | API-backed typeahead | If the search sat behind an API, how would you build the typeahead: request racing, debounce, input hygiene | `/react/coding/react-autocomplete-search-starter`, `/javascript/coding/js-autocomplete-engine` |
+| 13 | hiring manager | Frontend system design (backend-leaning) | URL shortener at small scale | TinyURL with the constraint of a small scale; collisions and sharding as follow-ups | none (backend design) |
+
+Behavioural, new: "talk about a hard problem from the last few years that you had to dig deep to solve" (AN-N3, Coding 2 opener); a standard behavioural round with no prompts given (AN-N3).
+
+### Official pages (Greenhouse board `andurilindustries`, read 2026-11-28; the `anduril` token is 404)
+
+2,598 postings; 8 frontend- or UI-titled: Frontend Software Engineer (Costa Mesa, 5147775007, $129,000–$173,000) and (London, 5278015007); Mission Software Engineer, Vehicle Software, Frontend (4672911007); Senior Frontend Software Engineer, Discovery (5241676007, React and TypeScript); Senior Front End Software Engineer, React (5262987007); Senior UI Engineer, EW (5291181007, React and Electron); Software Engineer (Frontend), Space (5138370007); Staff Software Engineer, Frontend Platform (5246672007, ArsenalOS). Eleven more are full-stack-titled. React appears in every frontend-titled posting. No frontend posting carries interview-process text; two Strategic Defense SWE postings say candidates "will complete live coding interviews". No AI-tools policy for candidates was found; AI tooling appears only as job duties.
+
+### Unread or excluded
+
+- Blind, unread (U) and general by snippet: anduril-interview-8u4trtiy, anduril-interview-for-swe-51xpt4px, anduril-onsite-experiences-k7kz6czo, anduril-chances-just-coding-rounds-yyqlrukv, had-my-worst-phone-screen-experience-with-anduril-oswm1hmp, anduril-interview-waWZMgSv, experience-at-anduril-industries-bxh6n1jk, Anduril-System-Design-umCkVsK2, anduril-phone-screen-fqkkqhy2, anduril-interview-technical-phone-screen-wnlmgfpm, Anduril-phone-screen-PcE78Vgk, anduril-instant-rejection-emgsmrzz, anduril-interview-language-epitvzhg. Blind renders in Chrome now, so these can be read on request.
+- Taro, unread (U): software-engineer-october-11-2025-declined-offer-positive-e3ec3714, senior-software-engineer-united-states-may-1-2025-…-5f6eb9b4, engineer-costa-mesa-ca-june-13-2025-…-c7205aff, three internship accounts from 2025 and one from 2026-04.
+- Aced: seven Anduril experiences, none frontend (prefix word search; Group Anagrams; Course Schedule; a new-grad recruiter screen "Why Anduril, especially when it's not a popular company for everyone?").
+- PracHub: nine Anduril stories; only AN-N3 carries JavaScript content. All carry "Curated and edited by PracHub" and name no origin.
+- Not used by rule: Glassdoor question pages, aced.io/blog, interviewlegend, job mirrors.
+
+### Counts after this round
+
+Page today: 11 reported questions (10 locked, 1 open) and 2 behavioural. New, read in full: 5 frontend rows and 8 general rows, plus 2 behavioural. If the frontend rows were added the list would hold 16 questions (24 with the general group).
+
+**Status, 2026-11-28 (later the same day):** the strong matches were added to the page in the working tree (not committed): five new rows (JavaScript threading, React lifecycle, re-render triggers, binary tree traversal, memory-leak debugging), AN-N2 on the file explorer row, AN-N3 on the autocomplete row, the dig-deep behavioural question; the guide copy that the new rows contradicted was corrected and the system design FAQ now gives AN-N2's prompt. The list went from 11 to 16. Not added: the memory card game and the object-flagging design (no catalog item), the general AN-N3 rows without a strong match.
+
+**Status, 2026-11-28 (evening):** committed to local dev, beside the frontend relevance audit that removed rows outside frontend from every company list. Here it removed the seven general software engineer loop rows: the drone zone sensor class, the largest sensor distance, Course Schedule, a dynamic programming problem, breadth-first and depth-first search, binary tree traversal (AN-N3, a loop billed as full-stack that barely touched frontend) and the graph problems. The list now holds 9 reported questions.
+
+**Status, 2026-11-28 (night):** the memory card game (AN-N1) went on the page with the new practice item `react-memory-card-game`, which also backs Uber's memory game row. The list now holds 10 reported questions.
+
+**Status, 2026-11-30:** the system design prompt of AN-N2 (thousands of unidentified objects from an API, each flagged as known or unknown) went on the page as an Onsite row with the new Premium system design case `object-triage-console`; both sources were re-read that day (the FrontendLead post, dated 2025-05-18, and the AN-O4 posting, still open). The system design FAQ now points to the row instead of naming the case, since Premium practice names stay hidden from visitors. The list now holds 11 reported questions.

@@ -1,0 +1,44 @@
+<!-- Wrong: the Full name field is named by aria-label while its label still points at an id no field has. -->
+<header class="site-header">
+  <img class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 34 15 12l8 13 5-7 9 16Z' fill='%23065f46'/%3E%3C/svg%3E" width="40" height="40" alt="Peak Trail Running Club">
+  <button class="menu" type="button">Menu</button>
+  <nav class="site-nav"><a href="#runs">Runs</a> <a href="#signup">Sign up</a></nav>
+</header>
+<main class="page">
+  <h1>Peak Trail Running Club</h1>
+  <div class="intro">
+    <p>We meet three times a week:</p>
+    <ul>
+      <li>Tuesday hill repeats</li>
+      <li>Thursday tempo loop</li>
+      <li>Sunday long run</li>
+    </ul>
+  </div>
+  <a class="join" href="#signup">Join a run</a>
+  <section class="features" id="runs">
+    <h2>What we offer</h2>
+    <ul class="feature-list">
+      <li>Paced groups for every level</li>
+      <li>Trail maps for each route</li>
+      <li>Coffee after the long run</li>
+    </ul>
+  </section>
+  <section class="safety">
+    <h2>Safety</h2>
+    <p>Bring water, a phone and a light after sunset.</p>
+  </section>
+  <section class="signup" id="signup">
+    <h2>Sign up</h2>
+    <form class="signup-form" action="#signup">
+      <label for="name">Full name</label>
+      <input id="fullname" name="name" type="text" aria-label="Full name">
+      <label for="email">Email</label>
+      <p id="email-hint" class="hint">We only use it to send the run schedule.</p>
+      <input id="email" name="email" type="email" aria-describedby="email-hint">
+      <div class="actions">
+        <button type="submit">Join</button>
+        <button class="clear" type="reset">Clear</button>
+      </div>
+    </form>
+  </section>
+</main>

@@ -31,7 +31,7 @@
           "When data changes, Vue automatically re-runs or re-renders the parts of the app that depend on that data."
         ],
         "followUpConfusion": [
-          "Vue wraps them in a proxy that intercepts reads and writes to track changes.",
+          "reactive() returns a Proxy that intercepts property reads and writes.",
           "When a component renders and accesses reactive properties, Vue records which reactive values were used."
         ]
       },

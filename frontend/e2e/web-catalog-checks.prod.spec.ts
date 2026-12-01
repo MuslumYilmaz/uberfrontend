@@ -9,6 +9,7 @@ type WebTask = {
   tech: 'html' | 'css';
   id: string;
   checks: number;
+  checkIds: string[];
   starter: { html: string; css: string };
   solution: { html: string; css: string };
 };
@@ -23,6 +24,7 @@ function readWebTasks(): WebTask[] {
       tech,
       id: question.id,
       checks: (question.frameworkTests ?? []).length,
+      checkIds: (question.frameworkTests ?? []).map((check: { id: string }) => String(check.id)),
       starter: { html: unescape(question.web?.starterHtml), css: unescape(question.web?.starterCss) },
       solution: { html: unescape(question.webSolutionHtml), css: unescape(question.webSolutionCss) },
     }));
@@ -71,24 +73,61 @@ async function runChecks(page: Page, count: number): Promise<Locator> {
   return page.getByTestId('web-results-panel');
 }
 
+async function openWithPremiumSession(page: Page, baseURL: string | undefined): Promise<void> {
+  if (!baseURL) throw new Error('Playwright baseURL is required for the web catalog regression');
+  // A static same-origin document, so the premium session below is seeded on the app origin.
+  await page.goto('/robots.txt');
+  await seedPremiumSession(page, baseURL);
+}
+
+async function openTask(page: Page, task: WebTask): Promise<void> {
+  await page.goto(`/${task.tech}/coding/${task.id}`);
+  await expect(page.getByTestId('web-panel')).toBeVisible({ timeout: 30_000 });
+  await page.waitForFunction(() => ((window as any).monaco?.editor?.getModels?.() || []).length >= 2, undefined, { timeout: 30_000 });
+}
+
 const tasks = readWebTasks();
+
+// Wrong solutions that once passed every check (docs/ai-context/coding-item-checks.md, A4). Each fixture under
+// e2e/web-wrong-solutions is a whole stylesheet run with the official markup, or a whole page body (.html) run with the
+// official styles, and must fail exactly the checks listed.
+const WRONG_SOLUTIONS: Array<{ tech: 'html' | 'css'; id: string; fixture: string; fails: string[] }> = [
+  { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-on-top.css', fails: ['flag-red-cross'] },
+  { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-red-faded.css', fails: ['flag-red-cross'] },
+  { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-across-over-red.css', fails: ['flag-red-cross'] },
+  { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-behind-blue.css', fails: ['flag-white-cross'] },
+  { tech: 'css', id: 'css-iceland-flag', fixture: 'css-flag-white-faded.css', fails: ['flag-white-cross'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-content-box.css', fails: ['spinner-ring'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-partial-ring.css', fails: ['spinner-ring'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-leaf.css', fails: ['spinner-ring'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-ease.css', fails: ['spinner-turns'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-paused.css', fails: ['spinner-turns'] },
+  { tech: 'css', id: 'css-loading-spinner', fixture: 'css-spinner-label-display-none.css', fails: ['spinner-label-hidden'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-logo-no-alt.html', fails: ['fix-logo-and-menu'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-logo-empty-alt.html', fails: ['fix-logo-and-menu'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-menu-hidden.html', fails: ['fix-logo-and-menu'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-list-in-paragraph.html', fails: ['fix-intro-list'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-features-not-list.html', fails: ['fix-feature-list'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-link-left-open.html', fails: ['fix-join-link'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-headings-skip-to-h3.html', fails: ['fix-heading-levels'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-label-points-nowhere.html', fails: ['fix-field-labels', 'fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-hint-shares-id.html', fails: ['fix-field-labels', 'fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-email-typo.html', fails: ['fix-field-labels'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-fields-unnamed.html', fails: ['fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-clear-submits.html', fails: ['fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-join-not-submit.html', fails: ['fix-form-fields'] },
+  { tech: 'html', id: 'html-fix-broken-page', fixture: 'html-fix-named-by-aria-label.html', fails: ['fix-field-labels'] },
+];
 
 test.describe('Every HTML/CSS task checks its preview: the official solution passes, the starter does not', () => {
   test.describe.configure({ mode: 'parallel', timeout: 120_000 });
 
-  test.beforeEach(async ({ page, baseURL }) => {
-    if (!baseURL) throw new Error('Playwright baseURL is required for the web catalog regression');
-    // A static same-origin document, so the premium session below is seeded on the app origin.
-    await page.goto('/robots.txt');
-    await seedPremiumSession(page, baseURL);
-  });
+  test.beforeEach(async ({ page, baseURL }) => openWithPremiumSession(page, baseURL));
 
   for (const task of tasks) {
     test(`${task.tech}/${task.id} passes all ${task.checks} checks with its solution and fails its starter`, async ({ page }) => {
       expect(task.checks).toBeGreaterThanOrEqual(2);
-      await page.goto(`/${task.tech}/coding/${task.id}`);
-      await expect(page.getByTestId('web-panel')).toBeVisible({ timeout: 30_000 });
-      await page.waitForFunction(() => ((window as any).monaco?.editor?.getModels?.() || []).length >= 2, undefined, { timeout: 30_000 });
+      await openTask(page, task);
 
       await writeCode(page, task.id, task.starter);
       const starter = await runChecks(page, task.checks);
@@ -99,6 +138,26 @@ test.describe('Every HTML/CSS task checks its preview: the official solution pas
       const summary = (await solution.locator('.web-check-results__summary').innerText()).trim();
       const failures = await solution.locator('.web-check-result__error').allInnerTexts();
       expect({ summary, failures }).toEqual({ summary: `${task.checks}/${task.checks} passed`, failures: [] });
+    });
+  }
+});
+
+test.describe('Known wrong HTML/CSS solutions fail the checks written for their mistake', () => {
+  test.describe.configure({ mode: 'parallel', timeout: 120_000 });
+
+  test.beforeEach(async ({ page, baseURL }) => openWithPremiumSession(page, baseURL));
+
+  for (const wrong of WRONG_SOLUTIONS) {
+    test(`${wrong.tech}/${wrong.id}: ${wrong.fixture} fails ${wrong.fails.join(', ')}`, async ({ page }) => {
+      const task = tasks.find((candidate) => candidate.tech === wrong.tech && candidate.id === wrong.id);
+      if (!task) throw new Error(`${wrong.tech}/${wrong.id} is not in the catalog`);
+      const code = readFileSync(join(process.cwd(), 'e2e/web-wrong-solutions', wrong.fixture), 'utf8');
+      await openTask(page, task);
+
+      await writeCode(page, task.id, wrong.fixture.endsWith('.html') ? { html: code, css: task.solution.css } : { html: task.solution.html, css: code });
+      const panel = await runChecks(page, task.checks);
+      const kinds = await panel.getByTestId('web-check-result').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-failure-kind')));
+      expect(task.checkIds.filter((_, index) => kinds[index])).toEqual(wrong.fails);
     });
   }
 });

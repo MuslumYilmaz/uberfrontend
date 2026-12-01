@@ -1,0 +1,56 @@
+{
+  "id": "js-promise-polyfill",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "863a655d0b694bff72e35eeae61aaa483dc759a3bc1d19afe33042f5d1acfe9e",
+  "pageHash": "02d3c7934d5cdbd26dd167f98e41a452516c37921bf70cc7097fbf71987ed194",
+  "checksHash": "39594401935ec2fb15117ea0110160f0c327cb904bd77488f58ac1519d7ff1bb",
+  "reviewedAt": "2026-12-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The no-built-in-Promise check covers the synchronous paths, where wrapping a built-in promise or scheduling with one shows; use limited to the deferred follow of a thenable is a known gap. A missing lock fails both lock checks, which test one rule from the executor and from a thenable.",
+    "B1": "The smallest solver missed the lock after resolving with a pending promise or thenable, which the page states twice. Both larger solvers passed every check."
+  }
+}

@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-11-26T13:52:11.270Z",
+  "generatedAt": "2026-12-01T05:00:02.658Z",
   "strictMode": true,
   "buildDir": "dist/frontendatlas/browser",
   "thresholds": {
     "initialBytes": 1475000,
     "eagerJsBytes": 1260000,
-    "codingHtmlBytes": 740000,
-    "totalHtmlBytes": 75000000,
+    "codingHtmlBytes": 820000,
+    "totalHtmlBytes": 80000000,
     "sentryLazyChunkBytes": 260000,
     "showcaseLazyHeavyBytes": 620000
   },
   "metrics": {
-    "initialBytes": 1457258,
-    "eagerJsBytes": 1245473,
+    "initialBytes": 1460881,
+    "eagerJsBytes": 1249096,
     "eagerJsFileCount": 56,
     "modulePreloadBytes": 73013,
     "modulePreloadCount": 10,
-    "entryScriptBytes": 278527,
+    "entryScriptBytes": 281745,
     "entryScriptCount": 2,
     "stylesheetBytes": 211785,
     "stylesheetCount": 14,
-    "totalHtmlBytes": 74095622,
-    "htmlFileCount": 677,
-    "codingHtmlBytes": 732237,
+    "totalHtmlBytes": 75936216,
+    "htmlFileCount": 703,
+    "codingHtmlBytes": 809710,
     "sentryLazyChunkBytes": 0,
     "sentryLazyChunkFile": null,
     "showcaseLazyHeavyBytes": 0,
@@ -32,27 +32,27 @@
     {
       "route": "/coding",
       "file": "dist/frontendatlas/browser/coding/index.html",
-      "bytes": 732237
+      "bytes": 809710
     },
     {
       "route": "/companies/shopee/preview",
       "file": "dist/frontendatlas/browser/companies/shopee/preview/index.html",
-      "bytes": 462520
+      "bytes": 438013
     },
     {
       "route": "/companies/walmart/preview",
       "file": "dist/frontendatlas/browser/companies/walmart/preview/index.html",
-      "bytes": 353330
+      "bytes": 365045
     },
     {
       "route": "/companies/apple/preview",
       "file": "dist/frontendatlas/browser/companies/apple/preview/index.html",
-      "bytes": 352022
+      "bytes": 363013
     },
     {
       "route": "/companies/bytedance/preview",
       "file": "dist/frontendatlas/browser/companies/bytedance/preview/index.html",
-      "bytes": 328402
+      "bytes": 339367
     },
     {
       "route": "/companies/binance/preview",
@@ -60,14 +60,14 @@
       "bytes": 314173
     },
     {
-      "route": "/interview-questions/essential",
-      "file": "dist/frontendatlas/browser/interview-questions/essential/index.html",
-      "bytes": 291891
-    },
-    {
       "route": "/companies/microsoft/preview",
       "file": "dist/frontendatlas/browser/companies/microsoft/preview/index.html",
-      "bytes": 288704
+      "bytes": 292512
+    },
+    {
+      "route": "/interview-questions/essential",
+      "file": "dist/frontendatlas/browser/interview-questions/essential/index.html",
+      "bytes": 291845
     },
     {
       "route": "/companies/agoda/preview",
@@ -77,57 +77,57 @@
     {
       "route": "/companies/uber/preview",
       "file": "dist/frontendatlas/browser/companies/uber/preview/index.html",
-      "bytes": 267890
-    },
-    {
-      "route": "/companies/cloudflare/preview",
-      "file": "dist/frontendatlas/browser/companies/cloudflare/preview/index.html",
-      "bytes": 258909
-    },
-    {
-      "route": "/guides/framework-prep/angular-prep-path",
-      "file": "dist/frontendatlas/browser/guides/framework-prep/angular-prep-path/index.html",
-      "bytes": 256948
-    },
-    {
-      "route": "/companies/crowdstrike/preview",
-      "file": "dist/frontendatlas/browser/companies/crowdstrike/preview/index.html",
-      "bytes": 254737
-    },
-    {
-      "route": "/companies/disney/preview",
-      "file": "dist/frontendatlas/browser/companies/disney/preview/index.html",
-      "bytes": 254495
+      "bytes": 285787
     },
     {
       "route": "/companies/tesla/preview",
       "file": "dist/frontendatlas/browser/companies/tesla/preview/index.html",
-      "bytes": 253031
+      "bytes": 264046
     },
     {
       "route": "/companies/stripe/preview",
       "file": "dist/frontendatlas/browser/companies/stripe/preview/index.html",
-      "bytes": 246570
+      "bytes": 258581
     },
     {
-      "route": "/companies/amazon/preview",
-      "file": "dist/frontendatlas/browser/companies/amazon/preview/index.html",
-      "bytes": 245168
+      "route": "/guides/framework-prep/angular-prep-path",
+      "file": "dist/frontendatlas/browser/guides/framework-prep/angular-prep-path/index.html",
+      "bytes": 256998
     },
     {
-      "route": "/guides/framework-prep/vue-prep-path",
-      "file": "dist/frontendatlas/browser/guides/framework-prep/vue-prep-path/index.html",
-      "bytes": 242478
+      "route": "/companies/crowdstrike/preview",
+      "file": "dist/frontendatlas/browser/companies/crowdstrike/preview/index.html",
+      "bytes": 255275
     },
     {
       "route": "/companies/airbnb/preview",
       "file": "dist/frontendatlas/browser/companies/airbnb/preview/index.html",
-      "bytes": 238317
+      "bytes": 250176
     },
     {
-      "route": "/guides/framework-prep/react-prep-path",
-      "file": "dist/frontendatlas/browser/guides/framework-prep/react-prep-path/index.html",
-      "bytes": 233266
+      "route": "/companies/amazon/preview",
+      "file": "dist/frontendatlas/browser/companies/amazon/preview/index.html",
+      "bytes": 246991
+    },
+    {
+      "route": "/companies/cloudflare/preview",
+      "file": "dist/frontendatlas/browser/companies/cloudflare/preview/index.html",
+      "bytes": 243671
+    },
+    {
+      "route": "/companies/disney/preview",
+      "file": "dist/frontendatlas/browser/companies/disney/preview/index.html",
+      "bytes": 242586
+    },
+    {
+      "route": "/guides/framework-prep/vue-prep-path",
+      "file": "dist/frontendatlas/browser/guides/framework-prep/vue-prep-path/index.html",
+      "bytes": 242453
+    },
+    {
+      "route": "/companies/zalando/preview",
+      "file": "dist/frontendatlas/browser/companies/zalando/preview/index.html",
+      "bytes": 234883
     }
   ],
   "bundleStatsSource": null,

@@ -783,7 +783,8 @@ function opaqueChildBootstrap(config: ChildConfig): void {
   };
   const implicitRole = (element: Element): string => {
     const tag = element.tagName.toLowerCase();
-    const type = (element.getAttribute('type') || '').toLowerCase();
+    // An input reads its type as the browser does: a misspelt or unknown type is a text field.
+    const type = tag === 'input' ? (element as HTMLInputElement).type.toLowerCase() : (element.getAttribute('type') || '').toLowerCase();
     if (tag === 'button') return 'button';
     if (tag === 'a' || tag === 'area') return element.hasAttribute('href') ? 'link' : '';
     if (tag === 'input') {
@@ -1653,6 +1654,62 @@ function opaqueChildBootstrap(config: ChildConfig): void {
         }
       });
     }
+    if (type === 'expectBox') {
+      // The target's box measured from the top-left corner of another element, within a pixel: `left` and `top`
+      // offsets, `width` and `height`, as each band of a flag drawn from a measured reference. Only the given ones count.
+      const reference = { selector: step.than?.selector, by: step.than?.by } as FrameworkTestStep;
+      const other = queryElement(reference);
+      if (!other) throw new Error(`${describeTarget(reference)} was not found`);
+      return laidOutRects([element, other]).then(([own, theirs]) => {
+        const within = describeTarget(reference);
+        const offsets: Array<[string, number | undefined, number]> = [
+          ['left', step.left, own.left - theirs.left],
+          ['top', step.top, own.top - theirs.top],
+        ];
+        for (const [edge, expected, actual] of offsets) {
+          if (expected !== undefined && Math.abs(actual - Number(expected)) > 1) {
+            throw new Error(`${target} starts ${Math.round(actual)}px from the ${edge} edge of ${within}; expected ${Number(expected)}px`);
+          }
+        }
+        const sizes: Array<[string, number | undefined, number]> = [
+          ['wide', step.width, own.width],
+          ['tall', step.height, own.height],
+        ];
+        for (const [dimension, expected, actual] of sizes) {
+          if (expected !== undefined && Math.abs(actual - Number(expected)) > 1) {
+            throw new Error(`${target} is ${Math.round(actual)}px ${dimension}; expected ${Number(expected)}px`);
+          }
+        }
+      });
+    }
+    if (type === 'expectOnTop') {
+      // The target is what shows at a point of its own box, `left` and `top` from its top-left corner (its centre when
+      // they are left out): no other box paints over it there and it is neither hidden nor faded, as a red cross over a
+      // white one. Hit testing skips boxes that ignore the pointer, so the target takes pointer events while it runs.
+      finishAnimations([element]);
+      return laidOutRects([element]).then(([own]) => {
+        if (!own.width || !own.height) throw new Error(`${target} has no box to show`);
+        if (getComputedStyle(element).visibility !== 'visible') throw new Error(`${target} is hidden`);
+        const across = step.left === undefined ? own.width / 2 : Number(step.left);
+        const down = step.top === undefined ? own.height / 2 : Number(step.top);
+        const where = `${Math.round(across)}px right and ${Math.round(down)}px down from its top-left corner`;
+        const inline = (element as HTMLElement).style;
+        const previous = inline.getPropertyValue('pointer-events');
+        const priority = inline.getPropertyPriority('pointer-events');
+        inline.setProperty('pointer-events', 'auto', 'important');
+        const hit = document.elementFromPoint(own.left + across, own.top + down);
+        if (previous) inline.setProperty('pointer-events', previous, priority);
+        else inline.removeProperty('pointer-events');
+        if (!hit) throw new Error(`nothing shows ${where} of ${target}; the frame may be too small`);
+        if (hit !== element && !element.contains(hit)) {
+          const classes = Array.from(hit.classList).join('.');
+          throw new Error(`${hit.tagName.toLowerCase()}${classes ? `.${classes}` : ''} paints over ${target} ${where}`);
+        }
+        let opacity = 1;
+        for (let node: Element | null = element; node; node = node.parentElement) opacity *= Number(getComputedStyle(node).opacity);
+        if (opacity < 0.99) throw new Error(`${target} shows at an opacity of ${opacity.toFixed(2)}; expected 1`);
+      });
+    }
     if (type === 'addClass' || type === 'removeClass') {
       // Sets or clears a class the task's styles key off, as a theme class on the root element.
       const className = String(step.className || '').trim();
@@ -1793,6 +1850,93 @@ function opaqueChildBootstrap(config: ChildConfig): void {
       commonAncestor(element, other).dispatchEvent(new MouseEvent('click', pointerInit(other, 0, 0, step, null, true)));
       return delay(50);
     }
+    if (type === 'dragDrop') {
+      // An HTML drag and drop of the target onto `to`, passing over `through` on the way, as a browser runs one:
+      // dragstart on the target, dragenter and dragover on each element in turn and dragleave as the pointer moves
+      // on, a drop only where the last dragover was cancelled, then dragend on the target. Data set in dragstart reads
+      // back in drop alone, as browsers protect it until then. Without `cancelled` the destination must accept the
+      // drop; with `cancelled: false` it must refuse it. No object spread here: this code runs inside the check frame.
+      const source = element as HTMLElement;
+      if (!source.draggable) throw new Error(`${target} is not draggable, so a browser would not start a drag`);
+      const destination = { selector: step.to?.selector, by: step.to?.by } as FrameworkTestStep;
+      const end = queryElement(destination);
+      if (!end) throw new Error(`${describeTarget(destination)} was not found`);
+      const stops: Element[] = [];
+      for (const stop of Array.isArray(step.through) ? step.through : []) {
+        const waypoint = { selector: stop?.selector, by: stop?.by } as FrameworkTestStep;
+        const found = queryElement(waypoint);
+        if (!found) throw new Error(`${describeTarget(waypoint)} was not found`);
+        stops.push(found);
+      }
+      stops.push(end);
+      const transfer = new DataTransfer();
+      // Before the drop, getData reads empty, as in a browser's protected mode; the types still show.
+      const protect = (on: boolean) => {
+        if (on) Object.defineProperty(transfer, 'getData', { configurable: true, value: () => '' });
+        else delete (transfer as unknown as Record<string, unknown>)['getData'];
+      };
+      return laidOutRects([source as Element].concat(stops)).then((rects) => {
+        // The pointer sits at the centre of the dragged element, and a quarter of the way down each element it passes,
+        // so a drop on a card lands before that card whether the page reads the card or the half the pointer is in.
+        const pointAt = (index: number, fraction: number) => ({
+          clientX: rects[index].left + rects[index].width / 2,
+          clientY: rects[index].top + rects[index].height * fraction,
+        });
+        const send = (node: Element, name: string, point: { clientX: number; clientY: number }, related: Element | null) =>
+          node.dispatchEvent(new DragEvent(name, {
+            bubbles: true,
+            cancelable: name !== 'dragleave' && name !== 'dragend',
+            dataTransfer: transfer,
+            relatedTarget: related,
+            clientX: point.clientX,
+            clientY: point.clientY,
+          }));
+        if (!send(source, 'dragstart', pointAt(0, 0.5), null)) {
+          throw new Error(`${target} cancelled dragstart, so the drag never started`);
+        }
+        protect(true);
+        let accepted = false;
+        let previous: Element | null = null;
+        // The events come a frame apart, as a browser moves a drag, so state set in one handler is rendered before the
+        // next. Promise chains, not async functions: the production build would turn those into helpers this frame lacks.
+        let chain = delay(16);
+        stops.forEach((stop, index) => {
+          chain = chain.then(() => {
+            const point = pointAt(index + 1, 0.25);
+            if (previous) send(previous, 'dragleave', point, stop);
+            send(stop, 'dragenter', point, previous);
+            accepted = !send(stop, 'dragover', point, null);
+            previous = stop;
+            return delay(16);
+          });
+        });
+        return chain.then(() => {
+          const last = pointAt(stops.length, 0.25);
+          if (accepted) {
+            // Only the drop reads the data.
+            protect(false);
+            send(end, 'drop', last, null);
+            protect(true);
+          } else {
+            send(end, 'dragleave', last, null);
+          }
+          return delay(16);
+        }).then(() => {
+          // dragend reports what happened: a move after a drop, none without one. A DataTransfer made outside a real
+          // drag ignores writes to dropEffect, so the value is shadowed, as getData is.
+          Object.defineProperty(transfer, 'dropEffect', { configurable: true, get: () => (accepted ? 'move' : 'none'), set: () => undefined });
+          send(source, 'dragend', pointAt(0, 0.5), null);
+          protect(false);
+          if (step.cancelled === false && accepted) {
+            throw new Error(`${describeTarget(destination)} cancelled dragover, so a browser would drop there`);
+          }
+          if (step.cancelled !== false && !accepted) {
+            throw new Error(`${describeTarget(destination)} did not cancel dragover, so a browser would not allow the drop`);
+          }
+          return delay(50);
+        });
+      });
+    }
     if (type === 'hover' || type === 'unhover') {
       // A pointer moving onto the target from outside the page (hover) or off it (unhover). The over and out events
       // bubble, and React builds onMouseEnter and onMouseLeave from them; the enter and leave events go to the target
@@ -1874,6 +2018,26 @@ function opaqueChildBootstrap(config: ChildConfig): void {
         throw new Error(`${target} sits in a live region that is ${atomic ? '' : 'not '}atomic, expected ${step.atomic ? '' : 'not '}atomic`);
       }
       return Promise.resolve();
+    }
+    if (type === 'expectCentered') {
+      // The target's box centred in `than`, or in the frame when it is left out, within a pixel across and down: a
+      // dialog in the viewport, an icon in its button. Any way of centring passes, since only the boxes are read.
+      const reference = step.than ? { selector: step.than.selector, by: step.than.by } as FrameworkTestStep : null;
+      const other = reference ? queryElement(reference) : null;
+      if (reference && !other) throw new Error(`${describeTarget(reference)} was not found`);
+      finishAnimations([element]);
+      return laidOutRects(other ? [element, other] : [element]).then(([own, theirs]) => {
+        const outer = theirs || { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+        const across = own.left + own.width / 2 - (outer.left + outer.width / 2);
+        const down = own.top + own.height / 2 - (outer.top + outer.height / 2);
+        const within = reference ? describeTarget(reference) : 'the frame';
+        if (Math.abs(across) > 1) {
+          throw new Error(`${target} sits ${Math.round(Math.abs(across))}px ${across > 0 ? 'right' : 'left'} of the centre of ${within}`);
+        }
+        if (Math.abs(down) > 1) {
+          throw new Error(`${target} sits ${Math.round(Math.abs(down))}px ${down > 0 ? 'below' : 'above'} the centre of ${within}`);
+        }
+      });
     }
     if (type === 'expectPlaced') {
       // Where the target sits once laid out, within a pixel: `gap` px below or above another element (a tooltip

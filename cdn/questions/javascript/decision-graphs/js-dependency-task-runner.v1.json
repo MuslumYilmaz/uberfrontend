@@ -1,0 +1,121 @@
+{
+  "questionId": "js-dependency-task-runner",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Checks the shape of the input and returns a map from id to task, or throws a TypeError.\nconst indexTasks = (tasks) => {\n  if (!Array.isArray(tasks)) throw new TypeError('runTasks: tasks must be an array');\n  const byId = new Map();\n  for (const task of tasks) {\n    const validTask =\n      task !== null && typeof task === 'object' && typeof task.id === 'string' && task.id !== '' && typeof task.run === 'function';\n    if (!validTask) throw new TypeError('runTasks: each task needs a non-empty string id and a run function');\n    const validDeps = task.deps === undefined || (Array.isArray(task.deps) && task.deps.every((dep) => typeof dep === 'string'));\n    if (!validDeps) throw new TypeError(`runTasks: the deps of ${task.id} must be an array of ids`);\n    if (byId.has(task.id)) throw new TypeError(`runTasks: two tasks have the id ${task.id}`);\n    byId.set(task.id, task);\n  }\n  return byId;\n};\n\n// Returns one cycle as a list of ids that starts and ends with the same task, or null when there is none.\nconst findCycle = (tasks, depsOf) => {\n  const position = new Map(tasks.map((task, index) => [task.id, index]));\n  const state = new Map(); // id -> 'open' while on the current path, 'done' once every path from it is checked\n  const path = [];\n  const visit = (id) => {\n    state.set(id, 'open');\n    path.push(id);\n    for (const dep of depsOf.get(id)) {\n      if (state.get(dep) === 'open') return path.slice(path.indexOf(dep));\n      if (!state.has(dep)) {\n        const cycle = visit(dep);\n        if (cycle) return cycle;\n      }\n    }\n    path.pop();\n    state.set(id, 'done');\n    return null;\n  };\n  for (const task of tasks) {\n    const cycle = state.has(task.id) ? null : visit(task.id);\n    if (!cycle) continue;\n    // Name it from the task that comes first in the input.\n    const first = cycle.reduce((best, id, index) => (position.get(id) < position.get(cycle[best]) ? index : best), 0);\n    const named = [...cycle.slice(first), ...cycle.slice(0, first)];\n    return [...named, named[0]];\n  }\n  return null;\n};\n\nexport default async function runTasks(tasks) {\n  const byId = indexTasks(tasks);\n  // A dependency listed twice counts once.\n  const depsOf = new Map(tasks.map((task) => [task.id, [...new Set(task.deps ?? [])]]));\n  for (const task of tasks) {\n    const unknown = depsOf.get(task.id).find((dep) => !byId.has(dep));\n    if (unknown !== undefined) throw new TypeError(`runTasks: ${task.id} depends on unknown task ${unknown}`);\n  }\n  const cycle = findCycle(tasks, depsOf);\n  if (cycle) throw new TypeError(`runTasks: dependency cycle ${cycle.join(' -> ')}`);\n\n  // For each task, how many of its dependencies have not finished, and which tasks wait for it, in input order.\n  const waitingOn = new Map(tasks.map((task) => [task.id, depsOf.get(task.id).length]));\n  const dependents = new Map(tasks.map((task) => [task.id, []]));\n  for (const task of tasks) for (const dep of depsOf.get(task.id)) dependents.get(dep).push(task);\n\n  return new Promise((resolve, reject) => {\n    const started = [];\n    let running = 0;\n    let failure = null;\n\n    // Settle only when nothing is running: with the start order, or with the first failure.\n    const settleIfIdle = () => {\n      if (running > 0) return;\n      if (failure) reject(failure.error);\n      else resolve(started);\n    };\n\n    const start = (task) => {\n      started.push(task.id);\n      running += 1;\n      let result;\n      try {\n        result = Promise.resolve(task.run());\n      } catch (error) {\n        result = Promise.reject(error);\n      }\n      result.then(\n        () => {\n          running -= 1;\n          for (const next of dependents.get(task.id)) {\n            const left = waitingOn.get(next.id) - 1;\n            waitingOn.set(next.id, left);\n            if (left === 0) start(next);\n          }\n          settleIfIdle();\n        },\n        (error) => {\n          running -= 1;\n          // The tasks that depend on this one never reach 0 and never start.\n          if (!failure) failure = { error };\n          settleIfIdle();\n        },\n      );\n    };\n\n    for (const task of tasks) if (waitingOn.get(task.id) === 0) start(task);\n    settleIfIdle();\n  });\n}\n",
+      "nodes": [
+        {
+          "id": "n1-refuse-as-a-rejection",
+          "title": "Let an async function turn each refusal into a rejection",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "export default async function runTasks(tasks) {"
+          },
+          "why": "Callers await the run, so bad input should arrive the same way a failed task does: as a rejected promise. In an async function every throw from the checks becomes that rejection, and since the checks run before the first task starts, a refused run never starts anything.",
+          "alternative": "A plain function that throws for bad input and returns a promise otherwise.",
+          "tradeoff": "The caller then needs both a try around the call and a catch on the promise, and forgetting either one lets an error through."
+        },
+        {
+          "id": "n2-count-a-dependency-once",
+          "title": "Count a dependency listed twice once",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "const depsOf = new Map(tasks.map((task) => [task.id, [...new Set(task.deps ?? [])]]));"
+          },
+          "why": "Passing each deps list through a Set removes repeats, so a task's count of unfinished dependencies and the lists of tasks that wait for it agree. A missing deps becomes an empty list here, once, so no later step has to check for it.",
+          "alternative": "Use deps.length as the count, or count each id once but register the task once per listing.",
+          "tradeoff": "Either half on its own breaks. With ['fetch', 'fetch'] a count of 2 is counted down once and the task waits for ever. A count of 1 registered twice is counted down twice, so with ['fast', 'fast', 'slow'] the task starts when fast finishes, before slow has."
+        },
+        {
+          "id": "n3-open-marks-a-cycle",
+          "title": "Mark tasks open while they are on the current path",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (state.get(dep) === 'open') return path.slice(path.indexOf(dep));"
+          },
+          "why": "A depth-first walk marks a task open on the way in and done on the way out. Reaching a task that is still open means the walk came back to a task on its own path, which is a cycle, and the path from that task to the current one is exactly the cycle. Done tasks are never walked again, so the check is linear.",
+          "alternative": "Run the tasks and treat whatever never became ready as a cycle.",
+          "tradeoff": "It finds that something is stuck, but only after the tasks that could run have run, which the task forbids, and the leftovers also hold tasks that only depend on a cycle."
+        },
+        {
+          "id": "n4-name-it-from-the-first-task",
+          "title": "Name the cycle from its task that comes first in the input",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "const first = cycle.reduce("
+          },
+          "why": "The walk enters a cycle wherever its path happens to meet it, which depends on the other tasks. Turning the cycle to start at its earliest task in the input gives one stable message for the same cycle, and repeating that task at the end shows the loop closing.",
+          "alternative": "Report the path the walk took, from the task where it started.",
+          "tradeoff": "Shorter, but the message would include tasks that only lead into the cycle, and would change when unrelated tasks are added in front."
+        },
+        {
+          "id": "n5-count-unfinished-dependencies",
+          "title": "Keep a count of unfinished dependencies per task",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "const waitingOn = new Map(tasks.map((task) => [task.id, depsOf.get(task.id).length]));"
+          },
+          "why": "A task may start when its count reaches zero. Counting down as each dependency finishes makes that check O(1) per finished dependency, instead of scanning every task after every finish.",
+          "alternative": "After each finish, scan all tasks that have not started and test whether all their deps are done.",
+          "tradeoff": "Simple and correct, with input order for free, but O(V × E) over a run, which shows with a few hundred tasks."
+        },
+        {
+          "id": "n6-dependents-in-input-order",
+          "title": "Build the waiting lists in input order",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "for (const task of tasks) for (const dep of depsOf.get(task.id)) dependents.get(dep).push(task);"
+          },
+          "why": "When a task finishes, the tasks it frees are found in its list. Walking the tasks in input order to build the lists keeps each list in input order, so tasks freed at the same moment start in input order with no sorting.",
+          "alternative": "Keep the ready tasks in a stack, or sort them by id.",
+          "tradeoff": "A stack starts the last freed task first and sorting starts them alphabetically; either way the order no longer follows the input, and sorting adds a log factor."
+        },
+        {
+          "id": "n7-treat-every-result-alike",
+          "title": "Call run inside try, and wrap the result in Promise.resolve",
+          "anchor": {
+            "lineStart": 80,
+            "lineEnd": 80,
+            "snippet": "result = Promise.resolve(task.run());"
+          },
+          "why": "run may return a promise, a plain value or nothing, and it may throw before returning. Promise.resolve gives one promise for all of these, and the try turns a synchronous throw into a rejected one, so the bookkeeping below has a single path for finishing and a single path for failing.",
+          "alternative": "Call task.run().then(...) directly.",
+          "tradeoff": "It works when every run is async, but a plain return value has no then, and a synchronous throw escapes into the code that started the task."
+        },
+        {
+          "id": "n8-start-at-zero",
+          "title": "Start a task the moment its count reaches zero",
+          "anchor": {
+            "lineStart": 90,
+            "lineEnd": 90,
+            "snippet": "if (left === 0) start(next);"
+          },
+          "why": "Each finish counts down the tasks waiting for it, and a task whose last dependency has finished starts right there, without waiting for unrelated tasks. Nothing caps how many run at once: five tasks with no dependencies start together, and one finish can free four. A failed task never counts its dependents down, so they and everything below them never start, while the rest of the graph goes on.",
+          "alternative": "Run the tasks level by level: start a whole level, wait for all of it, then the next.",
+          "tradeoff": "Short to write with Promise.all, but every task waits for the slowest task of the level before, even one it does not depend on."
+        },
+        {
+          "id": "n9-settle-when-idle",
+          "title": "Settle only when nothing is running",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "if (running > 0) return;"
+          },
+          "why": "The run settles when the last running task settles. Tasks freed by a finish start before this check, so zero running means nothing more can start: every task has finished, or the rest are blocked by a failure. A failed run therefore waits for the tasks still running, and no task runs after the caller has been told the result. The first failure is kept as { error }, so a task that rejects with undefined or throws null still counts as failed: testing the error itself for truthiness would let that run resolve.",
+          "alternative": "Reject as soon as the first task fails, like Promise.all.",
+          "tradeoff": "The caller hears about the failure sooner, but tasks keep running after the run has settled, and the caller cannot know when they stop."
+        }
+      ]
+    }
+  }
+}

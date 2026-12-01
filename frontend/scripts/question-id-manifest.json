@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-26T07:46:16.806Z",
+  "generatedAt": "2026-12-01T03:41:01.971Z",
   "entries": [
     {
       "tech": "angular",
@@ -473,7 +473,19 @@
     {
       "tech": "css",
       "kind": "coding",
+      "id": "css-iceland-flag",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
       "id": "css-inline-centering",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
+      "id": "css-loading-spinner",
       "file": "css/coding.json"
     },
     {
@@ -636,6 +648,12 @@
       "tech": "html",
       "kind": "coding",
       "id": "html-dialog-confirm-a11y",
+      "file": "html/coding.json"
+    },
+    {
+      "tech": "html",
+      "kind": "coding",
+      "id": "html-fix-broken-page",
       "file": "html/coding.json"
     },
     {
@@ -911,6 +929,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-chainable-ride-queue",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-color-contrast-ratio",
       "file": "javascript/coding.json"
     },
@@ -971,6 +995,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-currency-to-cents",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-curry-function",
       "file": "javascript/coding.json"
     },
@@ -1019,6 +1049,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-dependency-task-runner",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-dom-find-node",
       "file": "javascript/coding.json"
     },
@@ -1026,6 +1062,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-dom-to-html-string",
       "file": "javascript/coding.json"
     },
     {
@@ -1073,6 +1115,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-expect-matchers",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-fetch-json-timeout",
       "file": "javascript/coding.json"
     },
@@ -1086,6 +1134,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-flatten-depth",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-flatten-object-keys",
       "file": "javascript/coding.json"
     },
     {
@@ -1122,6 +1176,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-group-by",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-hash-map-class",
       "file": "javascript/coding.json"
     },
     {
@@ -1248,6 +1308,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-promise-any",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-promise-polyfill",
       "file": "javascript/coding.json"
     },
     {
@@ -1391,6 +1457,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-thousands-separator",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-three-sum",
       "file": "javascript/coding.json"
     },
@@ -1410,6 +1482,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-timer-manager-and-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-trim-by-hand",
       "file": "javascript/coding.json"
     },
     {
@@ -2021,7 +2099,19 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-code-entry",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-command-palette-sources",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-connect-four",
       "file": "react/coding.json"
     },
     {
@@ -2064,6 +2154,24 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-debug-transcript-sync",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-dice-roller",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-doc-outline",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-drag-drop-board",
       "file": "react/coding.json"
     },
     {
@@ -2141,6 +2249,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-journey-date-calendar",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-json-tree-viewer",
       "file": "react/coding.json"
     },
@@ -2159,7 +2273,25 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-live-task-list",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-living-room-home",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-memory-card-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-minesweeper",
       "file": "react/coding.json"
     },
     {
@@ -2202,6 +2334,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-pagination-table",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-poll-percentages",
       "file": "react/coding.json"
     },
     {
@@ -2256,6 +2394,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-tictactoe",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-toast-notifications",
       "file": "react/coding.json"
     },
     {
@@ -2598,6 +2742,12 @@
       "tech": "vue",
       "kind": "coding",
       "id": "vue-debounced-search",
+      "file": "vue/coding.json"
+    },
+    {
+      "tech": "vue",
+      "kind": "coding",
+      "id": "vue-dialog-on-demand",
       "file": "vue/coding.json"
     },
     {

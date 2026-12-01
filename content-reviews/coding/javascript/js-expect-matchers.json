@@ -1,0 +1,55 @@
+{
+  "id": "js-expect-matchers",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "b64dbce7880198e32e10e1dc54977b4e0b931659f49ef222c3abe53960249699",
+  "pageHash": "749e9d26de50fde2976a4cec520d85cbedee41999b17a8e62d8ef18b36f7026a",
+  "checksHash": "42122dcbbdf2eac25e8a4b928baba7edc549ffbbfb19d21b9c3cddbb1c2288aa",
+  "reviewedAt": "2026-12-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: a string expected by toThrow matched against the error as text instead of its message, and plain objects recognised by their constructor property. failureOf requires the stated message prefix so that crashes do not count as failed checks."
+  }
+}

@@ -101,7 +101,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 21 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 11 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [
@@ -300,9 +300,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Spotify',
     route: '/companies/spotify/preview',
-    title: 'Spotify Frontend Interview Questions: 29 Reported + Prep Guide',
+    title: 'Spotify Frontend Interview Questions: 28 Reported + Prep Guide',
     description:
-      'Spotify web engineer interview: the recruiter call, the JavaScript and CSS screen, a framework-free web hour in the final and 29 reported questions.',
+      'Spotify web engineer interview: the recruiter call, the JavaScript and CSS screen, a framework-free web hour in the final and 28 reported questions.',
     h1: 'Spotify Frontend Interview Questions',
     kicker: 'Public Spotify prep guide',
     headings: [
@@ -327,7 +327,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/xai/preview',
     title: 'xAI (now SpaceXSI) Frontend Interview Questions and Process Guide',
     description:
-      'Prepare for an xAI (SpaceXSI) frontend interview with 7 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
+      'Prepare for an xAI (SpaceXSI) frontend interview with 6 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
     h1: 'xAI (now SpaceXSI) Frontend Interview Questions',
     kicker: 'Public xAI prep guide',
     headings: [
@@ -358,7 +358,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/jpmorgan/preview',
     title: 'JPMorgan Chase Frontend Interview Questions and React Round Guide',
     description:
-      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 28 reported questions.',
+      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 27 reported questions.',
     h1: 'JPMorgan Chase Frontend Interview Questions',
     kicker: 'Public JPMorgan Chase prep guide',
     headings: [
@@ -415,9 +415,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Shopee',
     route: '/companies/shopee/preview',
-    title: 'Shopee Frontend Interview Questions: 133 Reported + Prep Guide',
+    title: 'Shopee Frontend Interview Questions: 121 Reported + Prep Guide',
     description:
-      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 133 reported questions.',
+      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 121 reported questions.',
     h1: 'Shopee Frontend Interview Questions',
     kicker: 'Public Shopee prep guide',
     headings: [
@@ -447,7 +447,7 @@ const AUTHORED_GUIDE_SMOKE = [
     kicker: 'Public Anduril prep guide',
     headings: [
       'What Anduril frontend loops reward: working UI inside the hour, in React or plain JavaScript',
-      'What Blind and Taro accounts show about the Anduril loop, and where they stop',
+      'What public accounts show about the Anduril loop, and where they stop',
       'questions candidates reported',
       'Scope the file explorer before the first line',
       'A 7-day Anduril frontend interview preparation plan',
@@ -470,9 +470,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'GitLab',
     route: '/companies/gitlab/preview',
-    title: 'GitLab Frontend Interview Questions: 27 Reported + Prep Guide',
+    title: 'GitLab Frontend Interview Questions: 26 Reported + Prep Guide',
     description:
-      'GitLab frontend interview: the merge request you review at home and improve in a 90-minute call, the written assessment and 27 reported questions.',
+      'GitLab frontend interview: the merge request you review at home and improve in a 90-minute call, the written assessment and 26 reported questions.',
     h1: 'GitLab Frontend Interview Questions',
     kicker: 'Public GitLab prep guide',
     headings: [
@@ -502,7 +502,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/capital-one/preview',
     title: 'Capital One Frontend Interview Questions and Power Day Guide',
     description:
-      'Capital One frontend interview: Power Day explained (frontend design, React or Angular technical, case and behavioral hours), CodeSignal and 29 reported questions.',
+      'Capital One frontend interview: Power Day explained (frontend design, React or Angular technical, case and behavioral hours), CodeSignal and 20 reported questions.',
     h1: 'Capital One Frontend Interview Questions',
     kicker: 'Public Capital One prep guide',
     headings: [
@@ -556,9 +556,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Disney',
     route: '/companies/disney/preview',
-    title: 'Disney Frontend Interview Questions: 30 Reported + Prep Guide',
+    title: 'Disney Frontend Interview Questions: 25 Reported + Prep Guide',
     description:
-      'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and 30 reported questions.',
+      'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and 25 reported questions.',
     h1: 'Disney Frontend Interview Questions',
     kicker: 'Public Disney prep guide',
     headings: [
@@ -584,9 +584,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Cloudflare',
     route: '/companies/cloudflare/preview',
-    title: 'Cloudflare Frontend Interview Questions: 26 Reported + Prep Guide',
+    title: 'Cloudflare Frontend Interview Questions: 18 Reported + Prep Guide',
     description:
-      'Cloudflare frontend interview: the Orange Cloud Interview, the JavaScript screen, an hour of React and TypeScript coding, and 26 reported questions.',
+      'Cloudflare frontend interview: the Orange Cloud Interview, the JavaScript screen, an hour of React and TypeScript coding, and 18 reported questions.',
     h1: 'Cloudflare Frontend Interview Questions',
     kicker: 'Public Cloudflare prep guide',
     headings: [

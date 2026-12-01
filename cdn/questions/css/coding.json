@@ -2014,5 +2014,740 @@
         "note": "One senior Apple front end account lists how you would build a light and dark theme among its questions and answers it with CSS variables swapped per theme. This drill practises that approach, not the reported wording."
       }
     ]
+  },
+  {
+    "id": "css-iceland-flag",
+    "title": "Flag of Iceland from a Measured Reference",
+    "type": "coding",
+    "technology": "css",
+    "difficulty": "easy",
+    "importance": 3,
+    "estimatedMinutes": 15,
+    "tags": [
+      "css",
+      "layout",
+      "positioning",
+      "absolute",
+      "relative"
+    ],
+    "companies": [
+      "xai"
+    ],
+    "sources": [
+      {
+        "label": "FrontendLead: xAI senior front end engineer interview, round 2, December 2025",
+        "url": "https://frontendlead.com/discuss/t/xai-senior-front-end-engineer-interview-round-2/2969",
+        "publisher": "FrontendLead",
+        "date": "2025-12",
+        "note": "A senior front end candidate lists the flag of Iceland in CSS among the round's tasks, beside a stopwatch and an output question. This item practises building that flag from a measured reference; it is not the reported task.",
+        "company": "xai"
+      },
+      {
+        "label": "Built In London: xAI Frontend Engineer posting, February 2026",
+        "url": "https://www.builtinlondon.uk/job/frontend-engineer/7805551",
+        "publisher": "Built In London",
+        "date": "2026-02",
+        "note": "The closed posting lists an HTML, CSS and Tailwind interview of 45 minutes; other xAI frontend postings describe it as implementing a UI from a screenshot. This item practises reproducing a reference exactly.",
+        "company": "xai"
+      }
+    ],
+    "description": {
+      "summary": "Turn a measured reference into CSS: build the flag of Iceland at 250 by 180 pixels from the given markup, a blue field with a white cross and a red cross drawn over it, each band exactly where the reference puts it. The checks measure every band from the flag's top-left corner, so any layout technique that lands on the right pixels passes. A 2025 xAI senior front end round asked for the flag of Iceland in CSS, and xAI frontend postings describe an HTML and CSS interview built from a screenshot.",
+      "specs": {
+        "practice": [
+          "Reading measurements off a reference",
+          "Positioning children inside a containing block",
+          "Paint order of overlapping boxes",
+          "Exact colors from hex values"
+        ],
+        "requirements": [
+          "Write CSS only. Keep the given markup: `.flag` with four `.band` spans, the white pair first and the red pair after it, and the reference figure. Keep the given page styles above the TODO comments as they are.",
+          "`.flag` is 250px wide and 180px tall with the background `#02529c`. Every band is measured from its top-left corner.",
+          "The white cross is `#ffffff`. `.band-white.band-down` runs the full height of the flag, 40px wide, starting 70px from its left edge; `.band-white.band-across` runs the full width, 40px tall, starting 70px from its top edge.",
+          "The red cross is `#dc1e35` and covers the white one where they overlap. `.band-red.band-down` runs the full height, 20px wide, starting 80px from the left edge; `.band-red.band-across` runs the full width, 20px tall, starting 80px from the top edge."
+        ],
+        "acceptanceCriteria": [
+          "The flag measures 250 by 180 pixels, and its blue is #02529c.",
+          "Each white band is 40 pixels thick and starts 70 pixels in; each red band is 20 pixels thick and starts 80 pixels in, so 10 pixels of white show on each side of the red.",
+          "The bands stay inside the flag, and red covers white where the two crosses meet."
+        ],
+        "expectedBehaviorIntro": "Your CSS should:",
+        "expectedBehavior": [
+          "Draw a flag that matches the reference beside it, pixel for pixel.",
+          "Keep the cross 70 pixels from the left edge, left of the flag's middle, where Nordic crosses sit.",
+          "Run the vertical bands the full 180 pixels and the horizontal bands the full 250."
+        ],
+        "implementationNotes": [
+          "The checks measure where each band sits from the top-left corner of `.flag`, within a pixel, and read each background color. Absolute positioning and CSS grid both pass.",
+          "Overlapping boxes paint in source order unless a z-index changes it, and the red spans come after the white ones in the markup."
+        ],
+        "commonMistakes": [
+          "Positioning the bands without making `.flag` their containing block, so they are measured from the page instead.",
+          "Centring the cross in the flag, when the reference puts it 70 pixels from the left and 70 from the top.",
+          "Drawing the white as a border around each red band, which lets each band's white border cover the other band's red where they cross.",
+          "Estimating the measurements by eye instead of using the numbers under the reference."
+        ],
+        "interviewExplanation": "A screenshot-to-CSS round checks whether you can turn a picture into exact numbers, and the numbers into layout. The flag takes minutes yet asks three questions that matter in real interfaces: which box positioned children are measured from, what paints on top when boxes overlap, and whether each value comes from the reference or from a guess.",
+        "testingChecklist": [
+          "Compare your flag with the reference beside it at the same size.",
+          "Inspect each band in the browser's tools and read its offset from the flag in pixels.",
+          "Look at the crossing: red on top, with 10 pixels of white on every side."
+        ]
+      },
+      "arguments": [
+        {
+          "name": ".flag",
+          "type": "containing block",
+          "desc": "The box the bands are measured from: 250 by 180 pixels and blue."
+        },
+        {
+          "name": ".band-white",
+          "type": "white cross",
+          "desc": "Two bands 40 pixels thick, starting 70 pixels from the left and top edges."
+        },
+        {
+          "name": ".band-red",
+          "type": "red cross",
+          "desc": "Two bands 20 pixels thick, starting 80 pixels from the left and top edges, painted over the white."
+        }
+      ],
+      "returns": {
+        "type": "markup+style",
+        "desc": "The flag of Iceland drawn from the given markup at 250 by 180 pixels."
+      },
+      "examples": [
+        "Across: 70 blue, 10 white, 20 red, 10 white, 140 blue, 250 in all.",
+        "Down: 70 blue, 10 white, 20 red, 10 white, 70 blue, 180 in all."
+      ]
+    },
+    "web": {
+      "starterHtml": "<main class=\"stage\">\n  <div class=\"flag\" role=\"img\" aria-label=\"Flag of Iceland\">\n    <span class=\"band band-white band-down\"></span>\n    <span class=\"band band-white band-across\"></span>\n    <span class=\"band band-red band-down\"></span>\n    <span class=\"band band-red band-across\"></span>\n  </div>\n  <figure class=\"reference\">\n    <img src=\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='180' viewBox='0 0 250 180'><rect width='250' height='180' fill='%2302529c'/><rect x='70' width='40' height='180' fill='%23ffffff'/><rect y='70' width='250' height='40' fill='%23ffffff'/><rect x='80' width='20' height='180' fill='%23dc1e35'/><rect y='80' width='250' height='20' fill='%23dc1e35'/></svg>\" alt=\"Reference: the flag of Iceland, 250 by 180 pixels\">\n    <figcaption>Reference, 250 by 180 px. Across: 70 blue, 10 white, 20 red, 10 white, 140 blue. Down: 70 blue, 10 white, 20 red, 10 white, 70 blue.</figcaption>\n  </figure>\n</main>\n",
+      "starterCss": "/* Given: the page around the flag. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f3f4f6;\n}\n\n.stage {\n  display: grid;\n  gap: 24px;\n  justify-items: start;\n  padding: 24px;\n}\n\n.reference {\n  margin: 0;\n}\n\n.reference img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.reference figcaption {\n  max-width: 32rem;\n  margin-top: 8px;\n  font-size: 13px;\n  line-height: 1.5;\n  color: #4b5563;\n}\n\n/* TODO 1: .flag is 250px by 180px, blue #02529c, and the box the four bands are measured from. */\n.flag {\n}\n\n/* TODO 2: the white cross, #ffffff, 40px wide, 70px from the flag's left and top edges.\n   TODO 3: the red cross, #dc1e35, 20px wide, 80px from the flag's left and top edges, drawn over the white one. */\n.band {\n}\n"
+    },
+    "decisionGraphAsset": "assets/questions/css/decision-graphs/css-iceland-flag.v1.json",
+    "solutionBlock": {
+      "overview": "Make the flag the containing block, size it and paint it blue, then place four bands by measurement. The white pair is 40 pixels thick and starts 70 pixels in; the red pair is 20 pixels thick, starts 80 pixels in and comes later in the markup, so it paints over the white.",
+      "approaches": [
+        {
+          "title": "Approach: a positioned flag and four absolutely placed bands",
+          "decisionGraphKey": "approach1",
+          "prose": "1. Give `.flag` `position: relative`, the 250 by 180 size and the blue background, so every band is measured from its top-left corner. `overflow: hidden` keeps a mistaken band from spilling out.\n2. Make every `.band` `position: absolute`. The vertical bands get `top: 0` and the full height; the horizontal ones `left: 0` and the full width.\n3. Place the white pair at 70 pixels with a thickness of 40, and the red pair at 80 with a thickness of 20, so 10 pixels of white show on each side of the red.\n4. Leave the paint order to the markup: the red spans come after the white ones, so with no z-index they cover the white where the crosses meet.\n\n**Another way:** make `.flag` a grid with columns of 70, 10, 20, 10 and 140 pixels and rows of 70, 10, 20, 10 and 70 pixels, and place each band on the tracks it covers. The checks measure the result, so both pass.\n\n**Follow-ups an interviewer asks**\n- Scaling: set the width once in a custom property and derive every offset from it with calc(), or use percentages.\n- Fewer elements: draw both crosses with layered linear-gradient backgrounds on `.flag` alone, or with pseudo-elements.\n- Accessibility: the flag is an image, so `role=\"img\"` with an `aria-label` names it, and the bands need no text.",
+          "codeHtml": "<main class=\"stage\">\n  <div class=\"flag\" role=\"img\" aria-label=\"Flag of Iceland\">\n    <span class=\"band band-white band-down\"></span>\n    <span class=\"band band-white band-across\"></span>\n    <span class=\"band band-red band-down\"></span>\n    <span class=\"band band-red band-across\"></span>\n  </div>\n  <figure class=\"reference\">\n    <img src=\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='180' viewBox='0 0 250 180'><rect width='250' height='180' fill='%2302529c'/><rect x='70' width='40' height='180' fill='%23ffffff'/><rect y='70' width='250' height='40' fill='%23ffffff'/><rect x='80' width='20' height='180' fill='%23dc1e35'/><rect y='80' width='250' height='20' fill='%23dc1e35'/></svg>\" alt=\"Reference: the flag of Iceland, 250 by 180 pixels\">\n    <figcaption>Reference, 250 by 180 px. Across: 70 blue, 10 white, 20 red, 10 white, 140 blue. Down: 70 blue, 10 white, 20 red, 10 white, 70 blue.</figcaption>\n  </figure>\n</main>\n",
+          "codeCss": "/* Given: the page around the flag. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f3f4f6;\n}\n\n.stage {\n  display: grid;\n  gap: 24px;\n  justify-items: start;\n  padding: 24px;\n}\n\n.reference {\n  margin: 0;\n}\n\n.reference img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.reference figcaption {\n  max-width: 32rem;\n  margin-top: 8px;\n  font-size: 13px;\n  line-height: 1.5;\n  color: #4b5563;\n}\n\n/* The flag is the positioned box every band is measured from. */\n.flag {\n  position: relative;\n  width: 250px;\n  height: 180px;\n  overflow: hidden;\n  background: #02529c;\n}\n\n/* Bands paint in source order, so the red ones, later in the markup, cover the white ones. */\n.band {\n  position: absolute;\n}\n\n.band-white {\n  background: #ffffff;\n}\n\n.band-red {\n  background: #dc1e35;\n}\n\n.band-down {\n  top: 0;\n  height: 100%;\n}\n\n.band-across {\n  left: 0;\n  width: 100%;\n}\n\n.band-white.band-down {\n  left: 70px;\n  width: 40px;\n}\n\n.band-white.band-across {\n  top: 70px;\n  height: 40px;\n}\n\n.band-red.band-down {\n  left: 80px;\n  width: 20px;\n}\n\n.band-red.band-across {\n  top: 80px;\n  height: 20px;\n}\n"
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Without `position: relative` on `.flag`, absolute bands are measured from the page, not from the flag.",
+          "A 10-pixel white border on each red band paints over the other band's red where the crosses meet.",
+          "A stray z-index on the white bands puts white over red at the crossing."
+        ],
+        "techniques": [
+          "A positioned parent gives its absolute children a local coordinate system.",
+          "Boxes with no z-index paint in source order, so later markup lands on top.",
+          "Percentages for full-height and full-width bands keep them in step with the flag's size."
+        ]
+      },
+      "relatedLinks": [
+        {
+          "title": "Review position: relative, absolute and fixed",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-position-relative-absolute-fixed"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review how z-index decides what paints on top",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-z-index"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practise a relative parent with an absolute badge",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-positioning-badge"
+          ],
+          "label": "CSS"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN: position",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"
+        },
+        {
+          "title": "MDN: Layout and the containing block",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Containing_block"
+        }
+      ]
+    },
+    "webSolutionHtml": "<main class=\"stage\">\n  <div class=\"flag\" role=\"img\" aria-label=\"Flag of Iceland\">\n    <span class=\"band band-white band-down\"></span>\n    <span class=\"band band-white band-across\"></span>\n    <span class=\"band band-red band-down\"></span>\n    <span class=\"band band-red band-across\"></span>\n  </div>\n  <figure class=\"reference\">\n    <img src=\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='180' viewBox='0 0 250 180'><rect width='250' height='180' fill='%2302529c'/><rect x='70' width='40' height='180' fill='%23ffffff'/><rect y='70' width='250' height='40' fill='%23ffffff'/><rect x='80' width='20' height='180' fill='%23dc1e35'/><rect y='80' width='250' height='20' fill='%23dc1e35'/></svg>\" alt=\"Reference: the flag of Iceland, 250 by 180 pixels\">\n    <figcaption>Reference, 250 by 180 px. Across: 70 blue, 10 white, 20 red, 10 white, 140 blue. Down: 70 blue, 10 white, 20 red, 10 white, 70 blue.</figcaption>\n  </figure>\n</main>\n",
+    "webSolutionCss": "/* Given: the page around the flag. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f3f4f6;\n}\n\n.stage {\n  display: grid;\n  gap: 24px;\n  justify-items: start;\n  padding: 24px;\n}\n\n.reference {\n  margin: 0;\n}\n\n.reference img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.reference figcaption {\n  max-width: 32rem;\n  margin-top: 8px;\n  font-size: 13px;\n  line-height: 1.5;\n  color: #4b5563;\n}\n\n/* The flag is the positioned box every band is measured from. */\n.flag {\n  position: relative;\n  width: 250px;\n  height: 180px;\n  overflow: hidden;\n  background: #02529c;\n}\n\n/* Bands paint in source order, so the red ones, later in the markup, cover the white ones. */\n.band {\n  position: absolute;\n}\n\n.band-white {\n  background: #ffffff;\n}\n\n.band-red {\n  background: #dc1e35;\n}\n\n.band-down {\n  top: 0;\n  height: 100%;\n}\n\n.band-across {\n  left: 0;\n  width: 100%;\n}\n\n.band-white.band-down {\n  left: 70px;\n  width: 40px;\n}\n\n.band-white.band-across {\n  top: 70px;\n  height: 40px;\n}\n\n.band-red.band-down {\n  left: 80px;\n  width: 20px;\n}\n\n.band-red.band-across {\n  top: 80px;\n  height: 20px;\n}\n",
+    "frameworkTests": [
+      {
+        "id": "flag-field",
+        "name": "The flag is 250 by 180 pixels with the blue #02529c",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".flag",
+            "than": {
+              "selector": ".stage"
+            },
+            "width": 250,
+            "height": 180
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".flag",
+            "property": "background-color",
+            "value": "rgb(2, 82, 156)"
+          }
+        ]
+      },
+      {
+        "id": "flag-white-cross",
+        "name": "The white cross is 40 pixels thick, starts 70 pixels from the flag's left and top edges and shows over the blue",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".band-white.band-down",
+            "than": {
+              "selector": ".flag"
+            },
+            "left": 70,
+            "top": 0,
+            "width": 40,
+            "height": 180
+          },
+          {
+            "type": "expectBox",
+            "selector": ".band-white.band-across",
+            "than": {
+              "selector": ".flag"
+            },
+            "left": 0,
+            "top": 70,
+            "width": 250,
+            "height": 40
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".band-white.band-down",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".band-white.band-across",
+            "property": "background-color",
+            "value": "rgb(255, 255, 255)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-white.band-down",
+            "left": 5,
+            "top": 20
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-white.band-across",
+            "left": 20,
+            "top": 5
+          }
+        ]
+      },
+      {
+        "id": "flag-red-cross",
+        "name": "The red cross is 20 pixels thick, starts 80 pixels from the flag's left and top edges and covers the white one where they overlap",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".band-red.band-down",
+            "than": {
+              "selector": ".flag"
+            },
+            "left": 80,
+            "top": 0,
+            "width": 20,
+            "height": 180
+          },
+          {
+            "type": "expectBox",
+            "selector": ".band-red.band-across",
+            "than": {
+              "selector": ".flag"
+            },
+            "left": 0,
+            "top": 80,
+            "width": 250,
+            "height": 20
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".band-red.band-down",
+            "property": "background-color",
+            "value": "rgb(220, 30, 53)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".band-red.band-across",
+            "property": "background-color",
+            "value": "rgb(220, 30, 53)"
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-down",
+            "left": 10,
+            "top": 40
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-down",
+            "left": 10,
+            "top": 75
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-across",
+            "left": 40,
+            "top": 10
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".band-red.band-across",
+            "left": 75,
+            "top": 10
+          }
+        ]
+      }
+    ],
+    "access": "free",
+    "updatedAt": "2026-11-28",
+    "seo": {
+      "title": "CSS Flag of Iceland: Build It from a Measured Reference",
+      "description": "Practise turning a screenshot into CSS: build the flag of Iceland at 250 by 180 pixels with a white and a red cross placed to the pixel."
+    }
+  },
+  {
+    "id": "css-loading-spinner",
+    "title": "Loading Spinner in CSS Only",
+    "type": "coding",
+    "technology": "css",
+    "difficulty": "easy",
+    "importance": 3,
+    "estimatedMinutes": 15,
+    "tags": [
+      "css",
+      "animation",
+      "accessibility",
+      "loading-states"
+    ],
+    "companies": [
+      "microsoft"
+    ],
+    "sources": [
+      {
+        "label": "LeetCode: Microsoft SDE 2 (frontend) interview, July 2024",
+        "url": "https://leetcode.com/discuss/interview-experience/5456468/",
+        "publisher": "LeetCode",
+        "date": "2024-07",
+        "note": "A frontend SDE 2 candidate wrote that a machine coding round paired two data-structure problems with frontend questions, one of them a spinner made with CSS. This item practises that spinner; it is not the reported task.",
+        "company": "microsoft"
+      }
+    ],
+    "description": {
+      "summary": "Draw a loading spinner with CSS only: a 48px ring with a coloured arc that turns at an even speed without end, inside a status region whose Loading… text stays readable to screen readers while it takes no visible space. A 2024 Microsoft frontend round asked for a spinner made with CSS. Concepts: css, animations, keyframes, accessibility.",
+      "specs": {
+        "practice": [
+          "Rings from borders",
+          "Keyframe animations",
+          "Hiding text from sight only",
+          "Box sizing"
+        ],
+        "requirements": [
+          "Write CSS only. Keep the given markup: `.spinner` with `role=\"status\"` holding the `.visually-hidden` text `Loading…`, and the caption. Keep the given page styles above the TODO comments as they are.",
+          "`.spinner` is 48px by 48px with its border included: a 4px solid `#e5e7eb` border whose top side is `#2563eb`, made round with `border-radius: 50%`.",
+          "The ring turns a full circle every `0.8s`, at an even speed, without end: a keyframe animation that rotates it, running linearly and infinitely.",
+          "`.visually-hidden` takes no visible space and stays in the page for screen readers: an absolutely positioned 1px by 1px box with hidden overflow, no wrapping and a clip, never `display: none` or `visibility: hidden`."
+        ],
+        "acceptanceCriteria": [
+          "The spinner measures 48 by 48 pixels, border included, with a blue arc on a light grey ring.",
+          "It keeps turning, a full circle every 0.8 seconds, at an even speed.",
+          "The Loading… text is not visible, and a screen reader still reads it in the status region."
+        ],
+        "expectedBehaviorIntro": "Your CSS should:",
+        "expectedBehavior": [
+          "Draw a light grey ring with a blue arc on its top side.",
+          "Turn the ring at an even speed, a full circle every 0.8 seconds, without stopping.",
+          "Leave nothing of the Loading… text on screen while the status region still holds it."
+        ],
+        "implementationNotes": [
+          "The checks read the spinner's size, borders and radius, its animation's duration, timing, repeat count and play state and that it rotates the ring, and the hidden text's box, position, overflow, wrapping and clip, and that neither the status region nor its text is hidden from screen readers.",
+          "Name the keyframes as you like; any rotation that ends a full turn from where it started reads as one smooth turn, set with transform or with the rotate property.",
+          "The reference also slows the ring to 2.4s for readers who ask for reduced motion; the checks run without that setting."
+        ],
+        "commonMistakes": [
+          "Leaving the default box sizing, which makes a 48px ring 56px across once the border is added.",
+          "Using the default ease timing, which makes the ring slow down and speed up on every turn.",
+          "Hiding the text with display: none, which hides it from screen readers too."
+        ],
+        "testingChecklist": [
+          "Measure the spinner in the browser's tools: 48 by 48 pixels.",
+          "Watch a few turns: the speed never changes.",
+          "Check the accessibility tree: the status region still holds Loading…."
+        ]
+      },
+      "arguments": [
+        {
+          "name": ".spinner",
+          "type": "status region",
+          "desc": "The ring itself, 48 by 48 pixels with a 4px border and a blue top arc."
+        },
+        {
+          "name": ".visually-hidden",
+          "type": "hidden label",
+          "desc": "The Loading… text, out of sight and still read by screen readers."
+        }
+      ],
+      "returns": {
+        "type": "style",
+        "desc": "A turning ring with an accessible label, in CSS only."
+      },
+      "examples": [
+        "Ring: 48px with box-sizing border-box, 4px #e5e7eb border, #2563eb top border, border-radius 50%.",
+        "Turn: one full rotation every 0.8s, linear, infinite."
+      ]
+    },
+    "web": {
+      "starterHtml": "<main class=\"stage\">\n  <div class=\"spinner\" role=\"status\">\n    <span class=\"visually-hidden\">Loading…</span>\n  </div>\n  <p class=\"caption\">Fetching your dashboard.</p>\n</main>\n",
+      "starterCss": "/* Given: the page around the spinner. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f9fafb;\n}\n\n.stage {\n  display: grid;\n  justify-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n}\n\n.caption {\n  margin: 0;\n  color: #4b5563;\n}\n\n/* TODO 1: .spinner is a 48px ring, border included: a 4px #e5e7eb border with a #2563eb top border, and border-radius 50%. */\n\n/* TODO 2: the ring turns a full circle every 0.8s, at an even speed, without end. */\n\n/* TODO 3: .visually-hidden takes no visible space but stays in the page for screen readers. */\n"
+    },
+    "decisionGraphAsset": "assets/questions/css/decision-graphs/css-loading-spinner.v1.json",
+    "solutionBlock": {
+      "overview": "The ring is a 48px box whose border is grey on three sides and blue on top, rounded into a circle; border-box sizing keeps the border inside the 48 pixels. One keyframe rotates it a full turn, and the animation runs that turn every 0.8 seconds, linearly and without end. The label uses the clipped one-pixel pattern, which keeps it in the accessibility tree.",
+      "approaches": [
+        {
+          "title": "Approach: a bordered circle, one rotation keyframe, a clipped label",
+          "decisionGraphKey": "approach1",
+          "prose": "1. Size `.spinner` at 48px; the given `box-sizing: border-box` keeps its 4px border inside that size.\n2. Give it a 4px solid `#e5e7eb` border and override the top side with `#2563eb`; `border-radius: 50%` turns the box into a ring with a blue arc.\n3. `@keyframes` with `transform: rotate(360deg)` at its end describes one full turn from the starting angle.\n4. `animation: spinner-turn 0.8s linear infinite` runs that turn every 0.8 seconds at an even speed, without end.\n5. `.visually-hidden` is absolutely positioned, 1px by 1px, with hidden overflow, no wrapping and `clip-path: inset(50%)`, so nothing shows while the status region keeps its text.\n\n**Follow-ups an interviewer asks**\n- Reduced motion: slow the turn down, or swap it for a fade, under `prefers-reduced-motion: reduce`. The solution slows it to 2.4 seconds.\n- Sizes: read the size and thickness from custom properties, so one rule serves a small and a large spinner.\n- Announcements: a `role=\"status\"` region announces its text when it appears, so render the spinner when loading starts rather than hiding it with CSS.",
+          "codeHtml": "<main class=\"stage\">\n  <div class=\"spinner\" role=\"status\">\n    <span class=\"visually-hidden\">Loading…</span>\n  </div>\n  <p class=\"caption\">Fetching your dashboard.</p>\n</main>\n",
+          "codeCss": "/* Given: the page around the spinner. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f9fafb;\n}\n\n.stage {\n  display: grid;\n  justify-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n}\n\n.caption {\n  margin: 0;\n  color: #4b5563;\n}\n\n/* A 48px ring, border included, with a blue arc on top. */\n.spinner {\n  width: 48px;\n  height: 48px;\n  border: 4px solid #e5e7eb;\n  border-top-color: #2563eb;\n  border-radius: 50%;\n  animation: spinner-turn 0.8s linear infinite;\n}\n\n@keyframes spinner-turn {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n/* Out of sight, still read by screen readers: a clipped 1px box, not display: none. */\n.visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* Fewer turns for people who ask for less motion. */\n@media (prefers-reduced-motion: reduce) {\n  .spinner {\n    animation-duration: 2.4s;\n  }\n}\n"
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Content-box sizing adds the border to the 48px and makes the ring 56px across.",
+          "The default `ease` timing slows the ring at the end of every turn.",
+          "`display: none` or `visibility: hidden` on the label hides it from screen readers as well."
+        ],
+        "techniques": [
+          "Borders of different colours on one rounded box draw a ring with an arc.",
+          "A single `to` keyframe animates from the element's own transform to a full turn.",
+          "The clipped one-pixel box keeps text in the accessibility tree without showing it."
+        ]
+      },
+      "relatedLinks": [
+        {
+          "title": "Review the CSS box model and box-sizing",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-box-model"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review visibility: hidden versus display: none",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-visibility-vs-display"
+          ],
+          "label": "CSS"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN: Using CSS animations",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations"
+        },
+        {
+          "title": "MDN: ARIA status role",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role"
+        }
+      ]
+    },
+    "webSolutionHtml": "<main class=\"stage\">\n  <div class=\"spinner\" role=\"status\">\n    <span class=\"visually-hidden\">Loading…</span>\n  </div>\n  <p class=\"caption\">Fetching your dashboard.</p>\n</main>\n",
+    "webSolutionCss": "/* Given: the page around the spinner. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f9fafb;\n}\n\n.stage {\n  display: grid;\n  justify-items: center;\n  gap: 12px;\n  padding: 48px 16px;\n}\n\n.caption {\n  margin: 0;\n  color: #4b5563;\n}\n\n/* A 48px ring, border included, with a blue arc on top. */\n.spinner {\n  width: 48px;\n  height: 48px;\n  border: 4px solid #e5e7eb;\n  border-top-color: #2563eb;\n  border-radius: 50%;\n  animation: spinner-turn 0.8s linear infinite;\n}\n\n@keyframes spinner-turn {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n/* Out of sight, still read by screen readers: a clipped 1px box, not display: none. */\n.visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* Fewer turns for people who ask for less motion. */\n@media (prefers-reduced-motion: reduce) {\n  .spinner {\n    animation-duration: 2.4s;\n  }\n}\n",
+    "frameworkTests": [
+      {
+        "id": "spinner-ring",
+        "name": "The spinner is a 48px ring, border included, of 4px #e5e7eb with a #2563eb arc on top",
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".spinner",
+            "than": {
+              "selector": ".stage"
+            },
+            "width": 48,
+            "height": 48
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-top-width",
+            "value": "4px"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-left-width",
+            "value": "4px"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-right-width",
+            "value": "4px"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-width",
+            "value": "4px"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-top-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-right-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-left-style",
+            "value": "solid"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-top-color",
+            "value": "rgb(37, 99, 235)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-right-color",
+            "value": "rgb(229, 231, 235)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-color",
+            "value": "rgb(229, 231, 235)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-left-color",
+            "value": "rgb(229, 231, 235)"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-top-left-radius",
+            "value": "50%"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-top-right-radius",
+            "value": "50%"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-right-radius",
+            "value": "50%"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "border-bottom-left-radius",
+            "value": "50%"
+          }
+        ]
+      },
+      {
+        "id": "spinner-turns",
+        "name": "The ring turns every 0.8s, at an even speed, without end",
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "steps": [
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "animation-name",
+            "value": "none",
+            "expected": false
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "animation-duration",
+            "value": "0.8s"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "animation-timing-function",
+            "anyOf": [
+              "linear",
+              "cubic-bezier(0, 0, 1, 1)",
+              "linear(0 0%, 1 100%)"
+            ]
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "animation-iteration-count",
+            "value": "infinite"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "animation-play-state",
+            "value": "running"
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".spinner",
+            "property": "transform, rotate",
+            "value": "none",
+            "expected": false
+          }
+        ]
+      },
+      {
+        "id": "spinner-label-hidden",
+        "name": "The Loading… text sits in a clipped 1px box out of the flow and stays in the status region for screen readers",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".visually-hidden",
+            "text": "Loading…",
+            "match": "equals"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".visually-hidden",
+            "politeness": "polite"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".spinner",
+            "attribute": "aria-hidden",
+            "expected": false
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".visually-hidden",
+            "attribute": "aria-hidden",
+            "expected": false
+          },
+          {
+            "type": "expectBox",
+            "selector": ".visually-hidden",
+            "than": {
+              "selector": ".stage"
+            },
+            "width": 1,
+            "height": 1
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".visually-hidden",
+            "property": "position",
+            "value": "absolute"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".visually-hidden",
+            "property": "overflow",
+            "value": "hidden"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".visually-hidden",
+            "property": "white-space",
+            "value": "nowrap"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".visually-hidden",
+            "property": "display",
+            "value": "none",
+            "expected": false
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".visually-hidden",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".visually-hidden",
+            "property": "clip-path, clip",
+            "anyOf": [
+              "inset(50%)",
+              "inset(100%)",
+              "circle(0px)",
+              "circle(0px at 50% 50%)",
+              "polygon(0px 0px, 0px 0px, 0px 0px)",
+              "rect(0px, 0px, 0px, 0px)",
+              "rect(1px, 1px, 1px, 1px)"
+            ]
+          }
+        ]
+      }
+    ],
+    "access": "free",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "CSS Loading Spinner: A Turning Ring with an Accessible Label",
+      "description": "Practise a CSS-only loading spinner: a 48px ring with a turning arc, a linear endless animation, and Loading… text hidden from sight but not from screen readers."
+    }
   }
 ]

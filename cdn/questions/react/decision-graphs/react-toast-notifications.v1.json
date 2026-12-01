@@ -1,0 +1,85 @@
+{
+  "questionId": "react-toast-notifications",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';\nimport './App.css';\n\nexport type ToastKind = 'info' | 'success' | 'error';\n\nexport interface ToastOptions {\n  /** How the toast looks; `info` when left out. */\n  kind?: ToastKind;\n  /** How long the toast stays on screen once it appears, in milliseconds; DEFAULT_DURATION when left out. */\n  duration?: number;\n}\n\nexport interface ToastApi {\n  show(message: string, options?: ToastOptions): void;\n}\n\n/** At most this many toasts are on screen at once. */\nexport const MAX_VISIBLE = 3;\n\n/** How long a toast stays when `show` gets no duration, in milliseconds. */\nexport const DEFAULT_DURATION = 2000;\n\nconst ToastContext = createContext<ToastApi | null>(null);\n\n/** What the demo's buttons call. */\nexport function useToast(): ToastApi {\n  const api = useContext(ToastContext);\n  if (!api) throw new Error('useToast needs a ToastProvider above it');\n  return api;\n}\n\ninterface Toast {\n  id: number;\n  message: string;\n  kind: ToastKind;\n  duration: number;\n}\n\n/** A shown toast's countdown: the timeout while it runs, null while it is paused, and the time it has left. */\ninterface Clock {\n  timeout: number | null;\n  remaining: number;\n  startedAt: number;\n}\n\nexport function ToastProvider({ children }: { children: React.ReactNode }) {\n  const [toasts, setToasts] = useState<Toast[]>([]);\n  const nextId = useRef(1);\n  const clocks = useRef(new Map<number, Clock>());\n\n  const close = useCallback((id: number) => {\n    const clock = clocks.current.get(id);\n    if (clock && clock.timeout !== null) window.clearTimeout(clock.timeout);\n    clocks.current.delete(id);\n    setToasts((list) => list.filter((toast) => toast.id !== id));\n  }, []);\n\n  const run = useCallback(\n    (id: number, clock: Clock) => {\n      clock.startedAt = Date.now();\n      clock.timeout = window.setTimeout(() => close(id), clock.remaining);\n    },\n    [close],\n  );\n\n  const show = useCallback((message: string, options: ToastOptions = {}) => {\n    const toast: Toast = {\n      id: nextId.current,\n      message,\n      kind: options.kind ?? 'info',\n      duration: options.duration ?? DEFAULT_DURATION,\n    };\n    nextId.current += 1;\n    setToasts((list) => [...list, toast]);\n  }, []);\n\n  const visible = toasts.slice(0, MAX_VISIBLE);\n\n  // A toast's time starts when it appears, so each newly visible toast gets its clock here, not in show().\n  useEffect(() => {\n    for (const toast of visible) {\n      if (clocks.current.has(toast.id)) continue;\n      const clock: Clock = { timeout: null, remaining: toast.duration, startedAt: 0 };\n      clocks.current.set(toast.id, clock);\n      run(toast.id, clock);\n    }\n  });\n\n  const pause = (id: number) => {\n    const clock = clocks.current.get(id);\n    if (!clock || clock.timeout === null) return;\n    window.clearTimeout(clock.timeout);\n    clock.timeout = null;\n    clock.remaining = Math.max(0, clock.remaining - (Date.now() - clock.startedAt));\n  };\n\n  const resume = (id: number) => {\n    const clock = clocks.current.get(id);\n    if (!clock || clock.timeout !== null) return;\n    run(id, clock);\n  };\n\n  useEffect(\n    () => () => {\n      for (const clock of clocks.current.values()) {\n        if (clock.timeout !== null) window.clearTimeout(clock.timeout);\n      }\n      clocks.current.clear();\n    },\n    [],\n  );\n\n  const api = useMemo<ToastApi>(() => ({ show }), [show]);\n\n  return (\n    <ToastContext.Provider value={api}>\n      {children}\n      <section className=\"toast-region\" aria-label=\"Notifications\" aria-live=\"polite\">\n        {visible.map((toast) => (\n          <div\n            key={toast.id}\n            className=\"toast\"\n            data-kind={toast.kind}\n            onMouseEnter={() => pause(toast.id)}\n            onMouseLeave={() => resume(toast.id)}\n          >\n            <p className=\"toast-message\">{toast.message}</p>\n            <button type=\"button\" className=\"toast-close\" aria-label=\"Dismiss notification\" onClick={() => close(toast.id)}>\n              ×\n            </button>\n          </div>\n        ))}\n      </section>\n    </ToastContext.Provider>\n  );\n}\n\n/** Given: the screen that shows toasts. */\nfunction Demo() {\n  const toast = useToast();\n  const sendFive = () => {\n    for (let i = 1; i <= 5; i += 1) toast.show(`Message ${i}`, { duration: 1500 });\n  };\n\n  return (\n    <main className=\"demo\">\n      <h1>Toasts</h1>\n      <div className=\"demo-actions\">\n        <button type=\"button\" className=\"show-saved\" onClick={() => toast.show('Changes saved', { kind: 'success', duration: 1200 })}>\n          Save\n        </button>\n        <button type=\"button\" className=\"show-failed\" onClick={() => toast.show('Upload failed', { kind: 'error', duration: 2400 })}>\n          Fail an upload\n        </button>\n        <button type=\"button\" className=\"show-info\" onClick={() => toast.show('New comment')}>\n          Get a comment\n        </button>\n        <button type=\"button\" className=\"show-five\" onClick={sendFive}>\n          Send five\n        </button>\n      </div>\n    </main>\n  );\n}\n\nexport default function App() {\n  return (\n    <ToastProvider>\n      <Demo />\n    </ToastProvider>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-clock-ref",
+          "title": "A countdown per toast, kept in a ref",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "const clocks = useRef(new Map<number, Clock>());"
+          },
+          "why": "Timers are not something to render, so they live in a ref keyed by id. Pausing or resuming one never re-renders the stack or touches another toast's timer.",
+          "alternative": "Keep each toast's remaining time in the toast objects in state.",
+          "tradeoff": "State would re-render on every pause and resume, and a timeout callback would read a stale copy unless it went through an updater."
+        },
+        {
+          "id": "n2-start-on-appear",
+          "title": "The countdown starts when the toast appears",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "if (clocks.current.has(toast.id)) continue;"
+          },
+          "why": "The effect runs after every render; skipping toasts that already have a countdown means each toast starts exactly once, when it first shows.",
+          "alternative": "Start the timer inside `show`.",
+          "tradeoff": "A waiting toast would then use up its time in the queue and could close before anyone saw it."
+        },
+        {
+          "id": "n3-close-by-id",
+          "title": "Close by id, not by position",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "setToasts((list) => list.filter((toast) => toast.id !== id));"
+          },
+          "why": "An id stays the same when a toast before it closes; a position does not, so a timer that closes by position removes the wrong toast after any manual close.",
+          "alternative": "Close the toast at the position it had when its timer started.",
+          "tradeoff": "That holds only while nothing else closes in between, which the close button breaks at once."
+        },
+        {
+          "id": "n4-pause-remaining",
+          "title": "Pausing keeps the time that was left",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "clock.remaining = Math.max(0, clock.remaining - (Date.now() - clock.startedAt));"
+          },
+          "why": "Resuming with what was left means hovering never gives a toast more time than its duration plus the hover itself.",
+          "alternative": "Restart the full duration when the pointer leaves.",
+          "tradeoff": "Simpler, and some products choose it, but this task asks for the time that was left."
+        },
+        {
+          "id": "n5-unmount",
+          "title": "Clear every timer on unmount",
+          "anchor": {
+            "lineStart": 105,
+            "lineEnd": 105,
+            "snippet": "for (const clock of clocks.current.values()) {"
+          },
+          "why": "A timeout outlives the component that set it; without this cleanup it fires after unmount and sets state on a provider that is gone.",
+          "alternative": "Let each toast component own its timer and clear it in its effect cleanup.",
+          "tradeoff": "Also correct and keeps timers local, but then the toast component must own pausing too."
+        },
+        {
+          "id": "n6-live-region",
+          "title": "A polite live region",
+          "anchor": {
+            "lineStart": 118,
+            "lineEnd": 118,
+            "snippet": "<section className=\"toast-region\" aria-label=\"Notifications\" aria-live=\"polite\">"
+          },
+          "why": "Screen readers announce new toasts in a live region without moving focus, and polite waits for a pause in speech.",
+          "alternative": "Give every toast `role=\"alert\"`.",
+          "tradeoff": "An alert interrupts at once, which suits errors but is too loud for every saved message."
+        }
+      ]
+    }
+  }
+}

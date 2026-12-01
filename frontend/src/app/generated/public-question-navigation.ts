@@ -316,6 +316,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "coding",
+    "title": "Flag of Iceland from a Measured Reference",
+    "route": "/css/coding/css-iceland-flag"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
     "title": "Flexbox: Responsive Navbar",
     "route": "/css/coding/css-flexbox-navbar"
   },
@@ -336,6 +342,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Grid: Card Gallery (2→4 Columns)",
     "route": "/css/coding/css-grid-card-gallery"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
+    "title": "Loading Spinner in CSS Only",
+    "route": "/css/coding/css-loading-spinner"
   },
   {
     "tech": "css",
@@ -486,6 +498,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Contact Form with Proper Labels",
     "route": "/html/coding/html-contact-form-labeled"
+  },
+  {
+    "tech": "html",
+    "kind": "coding",
+    "title": "Fix the Mistakes in a Broken HTML Page",
+    "route": "/html/coding/html-fix-broken-page"
   },
   {
     "tech": "html",
@@ -808,8 +826,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Flatten a Nested Object into Dot-Separated Keys",
+    "route": "/javascript/coding/js-flatten-object-keys"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Flatten One Level",
     "route": "/javascript/coding/js-flatten-once"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Format a Number with Thousands Separators",
+    "route": "/javascript/coding/js-thousands-separator"
   },
   {
     "tech": "javascript",
@@ -936,6 +966,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Take Latest (Abort Previous Requests)",
     "route": "/javascript/coding/js-take-latest"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Trim Whitespace from a String Without trim()",
+    "route": "/javascript/coding/js-trim-by-hand"
   },
   {
     "tech": "javascript",
@@ -1470,6 +1506,18 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
     "route": "/react/coding/react-vanilla-dropdown-port"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Dice Roller That Counts Up to Its Roll",
+    "route": "/react/coding/react-dice-roller"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Minesweeper With Flood Opening and Flags",
+    "route": "/react/coding/react-minesweeper"
   },
   {
     "tech": "react",

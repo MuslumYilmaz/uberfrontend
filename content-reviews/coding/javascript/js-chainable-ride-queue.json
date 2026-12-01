@@ -1,0 +1,56 @@
+{
+  "id": "js-chainable-ride-queue",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "deb4ffdd36fbc3422d6304f97a758b30f0152c50cc62f94ff1ff5bbeee8a31f4",
+  "pageHash": "a163604db8592ceedd562e50368f3393178c082ffd10aae38655289f671f0e5a",
+  "checksHash": "2363187096cbaa379b33bbda10efc6acc9421fe2e2c79a808e3bbe68193acc07",
+  "reviewedAt": "2026-12-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: a call made after a queue that ended with a drive or rest, and rider names that differ only in letter case. Every round-one variant fails its own check, and the default log and its refusals share one check by design.",
+    "B1": "The smallest solver failed one check on a rule the page states: a call made while the driver waits runs after that wait and the calls queued before it. Both larger solvers passed every check."
+  }
+}

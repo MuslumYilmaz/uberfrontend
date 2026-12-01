@@ -1829,6 +1829,27 @@
     "assetRef": "questions/css/trivia.json#css-units-em-rem-percent-px"
   },
   {
+    "id": "css-iceland-flag",
+    "family": "question",
+    "title": "Flag of Iceland from a Measured Reference",
+    "route": "/css/coding/css-iceland-flag",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "Turn a measured reference into CSS: build the flag of Iceland at 250 by 180 pixels from the given markup, a blue field with a white cross and a red cross drawn over it, each band exactly where the reference puts it.",
+    "tags": [
+      "css",
+      "layout",
+      "positioning",
+      "absolute",
+      "relative"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-iceland-flag"
+  },
+  {
     "id": "css-flexbox-navbar",
     "family": "question",
     "title": "Flexbox: Responsive Navbar",
@@ -1976,6 +1997,26 @@
     "updatedAt": "2026-04-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-z-index"
+  },
+  {
+    "id": "css-loading-spinner",
+    "family": "question",
+    "title": "Loading Spinner in CSS Only",
+    "route": "/css/coding/css-loading-spinner",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "Draw a loading spinner with CSS only: a 48px ring with a coloured arc that turns at an even speed without end, inside a status region whose Loading… text stays readable to screen readers while it takes no visible space.",
+    "tags": [
+      "css",
+      "animation",
+      "accessibility",
+      "loading-states"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-loading-spinner"
   },
   {
     "id": "css-position-relative-absolute-fixed",
@@ -2429,6 +2470,28 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-dom-tree-structure"
+  },
+  {
+    "id": "html-fix-broken-page",
+    "family": "question",
+    "title": "Fix the Mistakes in a Broken HTML Page",
+    "route": "/html/coding/html-fix-broken-page",
+    "tech": "html",
+    "difficulty": "easy",
+    "summary": "Find and fix the mistakes in the HTML of a running club's page: an image with no text alternative, lists the browser pulls apart, a link that never ends, skipped heading levels and a sign-up form whose labels, fields and buttons do not work as written.",
+    "tags": [
+      "html",
+      "debugging",
+      "semantics",
+      "forms",
+      "labels",
+      "accessibility"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/html/coding.json#html-fix-broken-page"
   },
   {
     "id": "html-forms-validation-required",
@@ -3531,6 +3594,27 @@
     "assetRef": "questions/javascript/debug.json#js-debug-spoken-prefix-review"
   },
   {
+    "id": "js-chainable-ride-queue",
+    "family": "question",
+    "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
+    "route": "/javascript/coding/js-chainable-ride-queue",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a driver class whose calls chain and then run in order on a clock: log each pick-up and drop-off, wait for each drive and rest, and refuse calls that cannot work before they reach the queue.",
+    "tags": [
+      "classes",
+      "timers",
+      "async",
+      "design-patterns",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-chainable-ride-queue"
+  },
+  {
     "id": "js-palindrome-check",
     "family": "question",
     "title": "Check if a String Is a Palindrome",
@@ -3711,6 +3795,27 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-concurrency-map-limit"
+  },
+  {
+    "id": "js-currency-to-cents",
+    "family": "question",
+    "title": "Convert a Dollar String to Integer Cents by Hand",
+    "route": "/javascript/coding/js-currency-to-cents",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "56' into an integer number of cents by reading it one character at a time, with no String methods or parsing built-ins, and reject every malformed amount with an error type that says why.",
+    "tags": [
+      "parsing",
+      "strings",
+      "numbers",
+      "validation",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-currency-to-cents"
   },
   {
     "id": "js-count-vowels",
@@ -4097,6 +4202,28 @@
     "assetRef": "questions/javascript/coding.json#js-delegated-events-2"
   },
   {
+    "id": "js-dependency-task-runner",
+    "family": "question",
+    "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
+    "route": "/javascript/coding/js-dependency-task-runner",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Run async tasks in dependency order: each starts the moment its dependencies finish, independent ones run side by side, a failure stops only what depends on it, and a cycle is named before anything runs.",
+    "tags": [
+      "async",
+      "promise",
+      "concurrency",
+      "algorithms",
+      "data-structures",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-dependency-task-runner"
+  },
+  {
     "id": "js-cookie-sessionstorage-localstorage",
     "family": "question",
     "title": "Describe the difference between a cookie, sessionStorage and localStorage in browsers",
@@ -4283,7 +4410,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-02-16",
+    "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-esm-vs-cjs"
   },
@@ -4603,6 +4730,26 @@
     "assetRef": "questions/javascript/debug.json#js-debug-nullish-defaults"
   },
   {
+    "id": "js-flatten-object-keys",
+    "family": "question",
+    "title": "Flatten a Nested Object into Dot-Separated Keys",
+    "route": "/javascript/coding/js-flatten-object-keys",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "name': 'Ana' }. Arrays are opened too, with their indexes as keys.",
+    "tags": [
+      "objects",
+      "recursion",
+      "flatten",
+      "traversal"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-flatten-object-keys"
+  },
+  {
     "id": "js-flatten-once",
     "family": "question",
     "title": "Flatten One Level",
@@ -4663,6 +4810,26 @@
     "updatedAt": "2026-11-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-folder-access-over-time"
+  },
+  {
+    "id": "js-thousands-separator",
+    "family": "question",
+    "title": "Format a Number with Thousands Separators",
+    "route": "/javascript/coding/js-thousands-separator",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "891'. NumberFormat are left out of this exercise. The tests check the result, not how you build it.",
+    "tags": [
+      "numbers",
+      "strings",
+      "edge-cases",
+      "utilities"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-thousands-separator"
   },
   {
     "id": "js-format-date-timezone",
@@ -4750,6 +4917,27 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-group-by"
+  },
+  {
+    "id": "js-hash-map-class",
+    "family": "question",
+    "title": "Hash Map Class: Buckets, Collisions and Resizing",
+    "route": "/javascript/coding/js-hash-map-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a key-value map on an array of buckets: hash each key to a bucket, keep keys that collide apart, match keys as Map does, and double the table as it fills up.",
+    "tags": [
+      "data-structures",
+      "hash-map",
+      "classes",
+      "iteration",
+      "algorithms"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-hash-map-class"
   },
   {
     "id": "js-current-trends",
@@ -4913,7 +5101,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-secure-cors-handling"
   },
@@ -5107,6 +5295,28 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-lodash-get"
+  },
+  {
+    "id": "js-promise-polyfill",
+    "family": "question",
+    "title": "Implement Promise from Scratch: then, catch and finally",
+    "route": "/javascript/coding/js-promise-polyfill",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Build a Promise class from scratch: an executor that runs at once, a result that settles once, callbacks that run later in a fixed order, and chains that follow the promises and thenables their callbacks return.",
+    "tags": [
+      "promise",
+      "async",
+      "microtasks",
+      "event-loop",
+      "polyfills",
+      "classes"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-promise-polyfill"
   },
   {
     "id": "js-promise-all",
@@ -5873,6 +6083,29 @@
     "assetRef": "questions/javascript/coding.json#js-unique-array"
   },
   {
+    "id": "js-dom-to-html-string",
+    "family": "question",
+    "title": "Render a DOM Object Tree to an HTML String",
+    "route": "/javascript/coding/js-dom-to-html-string",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Turn a tree of element objects, each with a tag, attributes and children, into HTML text: escape text and attribute values, write void elements without closing tags, follow the rules for boolean attributes, and refuse what cannot be written.",
+    "tags": [
+      "dom",
+      "html",
+      "strings",
+      "recursion",
+      "tree",
+      "security",
+      "xss"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-dom-to-html-string"
+  },
+  {
     "id": "js-resolve-package-exports",
     "family": "question",
     "title": "Resolve package.json Exports (Import vs Require)",
@@ -6339,6 +6572,28 @@
     "assetRef": "questions/javascript/coding.json#js-take-latest"
   },
   {
+    "id": "js-expect-matchers",
+    "family": "question",
+    "title": "Test Matchers from Scratch: toBe, toEqual, not and toThrow",
+    "route": "/javascript/coding/js-expect-matchers",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write the function behind check(value).toBe(expected): toBe, a deep toEqual, toThrow with an expected class or message, and a not that inverts each, failing with an AssertionError and a readable message.",
+    "tags": [
+      "testing",
+      "deep-equality",
+      "equality",
+      "error-handling",
+      "closure",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-expect-matchers"
+  },
+  {
     "id": "js-testing-edge-cases-strategy",
     "family": "question",
     "title": "Testing Strategy: Edge Cases and Boundaries",
@@ -6399,6 +6654,26 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-throttle"
+  },
+  {
+    "id": "js-trim-by-hand",
+    "family": "question",
+    "title": "Trim Whitespace from a String Without trim()",
+    "route": "/javascript/coding/js-trim-by-hand",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Write trimWhitespace(text), which removes the whitespace at the start and at the end of a string and keeps everything in between.",
+    "tags": [
+      "strings",
+      "loops",
+      "edge-cases",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-trim-by-hand"
   },
   {
     "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
@@ -7028,7 +7303,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-mutability-vs-immutability"
   },
@@ -7332,6 +7607,29 @@
     "assetRef": "questions/react/trivia.json#react-conditional-rendering"
   },
   {
+    "id": "react-connect-four",
+    "family": "question",
+    "title": "Connect Four With Wins in Every Direction",
+    "route": "/react/coding/react-connect-four",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build Connect Four in React: discs that fall to the lowest empty cell, turns, wins across, down and on both diagonals, a draw on a full board, and a restart.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "grid",
+      "arrays",
+      "conditional-rendering",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-connect-four"
+  },
+  {
     "id": "react-contact-form-starter",
     "family": "question",
     "title": "Contact Form (Component + HTTP)",
@@ -7440,6 +7738,51 @@
     "assetRef": "questions/react/coding.json#react-modal-tooltip-portal"
   },
   {
+    "id": "react-dice-roller",
+    "family": "question",
+    "title": "Dice Roller That Counts Up to Its Roll",
+    "route": "/react/coding/react-dice-roller",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build a dice roller in React: Roll takes a number from the given rollDie(), the die counts up from 1 to it one face at a time, and the result and a short history appear when it lands.",
+    "tags": [
+      "react",
+      "state",
+      "timers",
+      "event-handlers",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-dice-roller"
+  },
+  {
+    "id": "react-doc-outline",
+    "family": "question",
+    "title": "Document Outline Built From Its Headings",
+    "route": "/react/coding/react-doc-outline",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a document outline in React: entries nested by heading level, unique ids for repeated headings, focus that moves to a heading, and sections that fold away and keep their state.",
+    "tags": [
+      "react",
+      "tree",
+      "state",
+      "dom",
+      "focus",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-doc-outline"
+  },
+  {
     "id": "react-files-table-select-all",
     "family": "question",
     "title": "Downloadable Files Table: Select All Across Pages",
@@ -7504,6 +7847,29 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-file-explorer"
+  },
+  {
+    "id": "react-code-entry",
+    "family": "question",
+    "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+    "route": "/react/coding/react-code-entry",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React four-digit code entry: focus that follows typing and Backspace, a paste that spreads across the boxes, and one server check with a status once the code is complete.",
+    "tags": [
+      "react",
+      "forms",
+      "focus",
+      "keyboard",
+      "async",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-code-entry"
   },
   {
     "id": "react-frame-sequence-player",
@@ -7856,6 +8222,51 @@
     "assetRef": "questions/react/coding.json#react-chips-input-autocomplete"
   },
   {
+    "id": "react-drag-drop-board",
+    "family": "question",
+    "title": "Issue Board With Drag and Drop Between Columns",
+    "route": "/react/coding/react-drag-drop-board",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React issue board with HTML drag and drop: cards that move to a column's end or right before another card, move buttons for people who cannot drag, and announced moves.",
+    "tags": [
+      "react",
+      "drag-drop",
+      "state",
+      "event-handlers",
+      "lists",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-drag-drop-board"
+  },
+  {
+    "id": "react-journey-date-calendar",
+    "family": "question",
+    "title": "Journey Date Calendar With Month Navigation",
+    "route": "/react/coding/react-journey-date-calendar",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a journey-date calendar in React: a month grid that starts on Monday, month navigation across years and leap years, past days disabled, and a choice that survives browsing.",
+    "tags": [
+      "react",
+      "date-time",
+      "state",
+      "grid",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-journey-date-calendar"
+  },
+  {
     "id": "react-json-tree-viewer",
     "family": "question",
     "title": "JSON Viewer in Stages",
@@ -7900,6 +8311,76 @@
     "updatedAt": "2026-11-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-listing-booking-widget"
+  },
+  {
+    "id": "react-live-task-list",
+    "family": "question",
+    "title": "Live Task List over a Mock API",
+    "route": "/react/coding/react-live-task-list",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a small React app against a mock API: loading, empty and error states with a retry, optimistic adds that settle or roll back, and a live change feed merged into the list without losing or repeating a change.",
+    "tags": [
+      "react",
+      "async",
+      "api-calls",
+      "loading-states",
+      "error-handling",
+      "real-time",
+      "subscriptions",
+      "effects"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 55,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-live-task-list"
+  },
+  {
+    "id": "react-memory-card-game",
+    "family": "question",
+    "title": "Memory Card Game: Pairs, Moves and Restart",
+    "route": "/react/coding/react-memory-card-game",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a memory card game in React: turn cards face up, keep pairs, turn mismatches back after a delay while the board ignores clicks, count moves, announce the win and restart cleanly.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "timers",
+      "conditional-rendering",
+      "arrays",
+      "accessibility"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-memory-card-game"
+  },
+  {
+    "id": "react-minesweeper",
+    "family": "question",
+    "title": "Minesweeper With Flood Opening and Flags",
+    "route": "/react/coding/react-minesweeper",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build Minesweeper in React on a fixed 6 by 6 board: a click opens a cell and shows the mines around it, an empty area opens up to its numbered edge, flag mode marks cells, and opening a mine loses.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "grid",
+      "algorithms",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-minesweeper"
   },
   {
     "id": "react-multi-step-signup",
@@ -8555,6 +9036,29 @@
     "assetRef": "questions/react/coding.json#react-tictactoe"
   },
   {
+    "id": "react-toast-notifications",
+    "family": "question",
+    "title": "Toast Notifications with a Queue and Timeouts",
+    "route": "/react/coding/react-toast-notifications",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React toast system behind a context hook: stack toasts oldest first, close each after its own time or from its button, queue past three, pause a toast on hover and clean up every timer.",
+    "tags": [
+      "react",
+      "context",
+      "hooks",
+      "timers",
+      "notifications",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-11-28",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-toast-notifications"
+  },
+  {
     "id": "react-todo-list",
     "family": "question",
     "title": "Todo List (Component with Local State)",
@@ -8700,6 +9204,29 @@
     "updatedAt": "2026-11-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-virtualized-list-recycling"
+  },
+  {
+    "id": "react-poll-percentages",
+    "family": "question",
+    "title": "Voting Poll with Whole Percentages That Add Up to 100",
+    "route": "/react/coding/react-poll-percentages",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React voting poll against a fake server: a vote sent once with a pending state, whole percentages that add up to 100, a vote you can change and an error you can retry.",
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "async",
+      "error-handling",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-poll-percentages"
   },
   {
     "id": "react-webhook-deliveries-four-tasks",
@@ -9448,6 +9975,32 @@
     "assetRef": "questions/system-design/hotel-search-page-frontend/meta.json"
   },
   {
+    "id": "object-triage-console",
+    "family": "question",
+    "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+    "route": "/system-design/object-triage-console",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the frontend of a console where several operators flag thousands of live, unidentified objects as known or unknown, from a resumable stream to versioned flags.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "concurrency",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "performance",
+      "real-time",
+      "state-management",
+      "virtualization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/object-triage-console/meta.json"
+  },
+  {
     "id": "messaging-inbox-frontend",
     "family": "question",
     "title": "Design a Real-Time Messaging Inbox",
@@ -9973,6 +10526,29 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-computed-vs-watchers"
+  },
+  {
+    "id": "vue-dialog-on-demand",
+    "family": "question",
+    "title": "Confirm Dialog Created on Demand",
+    "route": "/vue/coding/vue-dialog-on-demand",
+    "tech": "vue",
+    "difficulty": "intermediate",
+    "summary": "Build createDialog in Vue 3: mount a confirm dialog outside any template, return a promise of the answer, clean up after it and move focus in and back.",
+    "tags": [
+      "vue",
+      "components",
+      "promises",
+      "dialog",
+      "focus",
+      "accessibility",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-11-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/vue/coding.json#vue-dialog-on-demand"
   },
   {
     "id": "vue-contact-form-starter",
@@ -11008,7 +11584,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-06-17",
+    "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-reactivity-system"
   },

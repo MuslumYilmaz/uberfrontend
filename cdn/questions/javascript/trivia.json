@@ -7516,7 +7516,7 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Why frameworks care so much</strong>\n\nReact, Angular (OnPush), Redux, NgRx, etc. rely heavily on <strong>reference equality</strong> checks (<code>===</code>) to detect changes.\n\nIf you mutate in place:\n- The reference stays the same\n- Change detection may <strong>not run</strong>\n- UI gets <strong>out of sync</strong>"
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Why frameworks care so much</strong>\n\nReact, Angular (OnPush), Redux, NgRx, etc. rely heavily on <strong>reference equality</strong> checks (<code>Object.is</code> or <code>===</code>, which agree for objects) to detect changes.\n\nIf you mutate in place:\n- The reference stays the same\n- Change detection may <strong>not run</strong>\n- UI gets <strong>out of sync</strong>"
         },
         {
           "type": "text",
@@ -7536,14 +7536,24 @@
               "<code>[...arr, x]</code>"
             ],
             [
-              "Remove from array",
+              "Remove at index",
               "<code>arr.splice(i, 1)</code>",
-              "<code>arr.filter((_, idx) => idx !== i)</code>"
+              "<code>arr.toSpliced(i, 1)</code>"
+            ],
+            [
+              "Replace at index",
+              "<code>arr[i] = x</code>",
+              "<code>arr.with(i, x)</code>"
             ],
             [
               "Sort array",
               "<code>arr.sort()</code>",
-              "<code>[...arr].sort()</code>"
+              "<code>arr.toSorted()</code>"
+            ],
+            [
+              "Reverse array",
+              "<code>arr.reverse()</code>",
+              "<code>arr.toReversed()</code>"
             ],
             [
               "Update object field",
@@ -7552,6 +7562,10 @@
             ]
           ],
           "caption": "Same intent, different safety."
+        },
+        {
+          "type": "text",
+          "text": "<code>toSpliced()</code>, <code>with()</code>, <code>toSorted()</code> and <code>toReversed()</code> are the ES2023 copying methods: each returns a new array and leaves the original untouched. They have worked in all major browsers since July 2023 and in Node.js 20. For older targets, copy first (<code>[...arr].sort()</code>) or use <code>filter()</code> to remove an item."
         },
         {
           "type": "text",
@@ -7568,12 +7582,25 @@
         },
         {
           "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Object.freeze: a shallow guard, not a copy</strong>\n\n<code>Object.freeze(obj)</code> makes the object's own properties read-only and blocks adding or deleting properties. It works one level deep: nested objects stay mutable. In strict mode (ES modules and classes are always strict) writing to a frozen property throws a <code>TypeError</code>; in sloppy-mode scripts the write is silently ignored."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "'use strict';\nconst state = Object.freeze({ user: { name: 'Alice' }, loggedIn: true });\n\ntry {\n  state.loggedIn = false;\n} catch (err) {\n  console.log(err instanceof TypeError); // true: the top level is frozen\n}\n\nstate.user.name = 'Bob'; // allowed: freeze is shallow\nconsole.log(Object.isFrozen(state.user)); // false\n\nfunction deepFreeze(obj) {\n  Object.freeze(obj);\n  for (const value of Object.values(obj)) {\n    if (value && typeof value === 'object' && !Object.isFrozen(value)) {\n      deepFreeze(value);\n    }\n  }\n  return obj;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Use freezing as a guard that turns an accidental mutation into an error, not as a way to copy. Freezing before recursing (and skipping objects that are already frozen) also keeps <code>deepFreeze</code> from looping on circular references. Immer applies the same idea for you: it recursively freezes the state trees that <code>produce</code> returns, so a stray write outside a producer fails instead of silently changing shared state."
+        },
+        {
+          "type": "text",
           "text": "<i class='fa-solid fa-circle-check'></i> <strong>One-sentence answer</strong>\n\n<strong>Mutable</strong> data is changed in place, while <strong>immutable</strong> data is never modified — instead, you create <strong>new values</strong> and keep the old ones untouched, enabling predictable state and cheap change detection."
         }
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-11-30",
     "seo": {
       "title": "Why Changing a Copy Mutates the Original in JS",
       "description": "Explain reference bugs: objects and arrays are mutable, spread copies are shallow, const does not freeze. Immutable updates, Object.freeze, and framework impact."
@@ -7687,19 +7714,32 @@
             ],
             [
               "<code>Vary: Origin</code>",
-              "Prevents caches from mixing responses across origins."
+              "Send it on every response whose CORS headers depend on the origin, so caches do not serve one origin's response to another."
             ]
           ],
           "caption": "Core CORS headers you should understand"
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>\n\nBrowsers send a preflight when a request is not “simple” (custom headers, non-GET/POST, or JSON content type). Your server must respond to <code>OPTIONS</code> with the same CORS headers or the real request will be blocked."
+          "text": "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>\n\nThe common preflight triggers are a method other than GET, HEAD or POST, a header outside the CORS-safelisted set (such as <code>Authorization</code> or any custom header), and a <code>Content-Type</code> other than <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> or <code>text/plain</code>, which is why <code>application/json</code> triggers one. Your server must answer that <code>OPTIONS</code> request with a 2xx status and the matching CORS headers, and the real response needs <code>Access-Control-Allow-Origin</code> as well (plus <code>Access-Control-Allow-Credentials</code> when cookies are sent). If either check fails, the browser blocks the response."
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Express example (server-side)\napp.use((req, res, next) => {\n  const allowed = ['https://app.example.com'];\n  const origin = req.headers.origin || '';\n\n  if (allowed.includes(origin)) {\n    res.setHeader('Access-Control-Allow-Origin', origin);\n    res.setHeader('Vary', 'Origin');\n    res.setHeader('Access-Control-Allow-Credentials', 'true');\n  }\n\n  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE');\n  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n\n  if (req.method === 'OPTIONS') return res.sendStatus(204);\n  next();\n});"
+          "code": "// Express example (server-side)\napp.use((req, res, next) => {\n  const allowed = ['https://app.example.com'];\n  const origin = req.headers.origin || '';\n\n  // The CORS headers depend on Origin, so say so on every response,\n  // including responses to origins that are not allowed.\n  res.append('Vary', 'Origin');\n\n  if (allowed.includes(origin)) {\n    res.setHeader('Access-Control-Allow-Origin', origin);\n    res.setHeader('Access-Control-Allow-Credentials', 'true');\n  }\n\n  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE');\n  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');\n\n  if (req.method === 'OPTIONS') return res.sendStatus(204);\n  next();\n});"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Debugging a CORS failure</strong>\n\nWork from the browser's evidence to the server, one request at a time:\n\n- <strong>Read the console message.</strong> It names the failed check: no <code>Access-Control-Allow-Origin</code> header, a value that does not match the page's origin, a method or header missing from the preflight response, or a wildcard used with credentials.\n- <strong>Find the preflight in the Network panel.</strong> Look for an <code>OPTIONS</code> request to the same URL just before the real one. Check that it returns a 2xx status and the <code>Access-Control-Allow-*</code> headers the real request needs.\n- <strong>Reproduce it outside the browser.</strong> Send the same preflight with curl and read the response headers. This separates server configuration from frontend code."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "curl -i -X OPTIONS https://api.example.com/users \\\n  -H 'Origin: https://app.example.com' \\\n  -H 'Access-Control-Request-Method: PUT' \\\n  -H 'Access-Control-Request-Headers: authorization, content-type'"
+        },
+        {
+          "type": "text",
+          "text": "<strong>Common causes behind the message</strong>\n\n- Auth middleware rejects <code>OPTIONS</code> with 401 or 403. Preflight requests never carry cookies or an <code>Authorization</code> header, so answer them before authentication runs.\n- The preflight gets a redirect or another non-2xx status, and the browser treats both as a failure.\n- <code>Access-Control-Allow-Headers: *</code> does not cover <code>Authorization</code>; list it by name.\n- <code>Access-Control-Allow-Origin: *</code> is combined with credentials, which the browser rejects; echo the exact allowed origin instead.\n- The response carries two <code>Access-Control-Allow-Origin</code> values, often one from the app and one from a proxy or CDN. The header must contain exactly one origin.\n- Cookies are missing on a cross-site call. The request needs <code>credentials: 'include'</code>, the server needs <code>Access-Control-Allow-Credentials: true</code>, and the cookie needs <code>SameSite=None; Secure</code>. Browsers that restrict third-party cookies (Safari by default) may still drop it; a same-site API host or a BFF avoids that."
         },
         {
           "type": "text",
@@ -7716,7 +7756,7 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-04",
+    "updatedAt": "2026-11-30",
     "seo": {
       "title": "Secure CORS handling: server policy, preflight debug, BFF patterns",
       "description": "Explain CORS through the real security model: the browser enforces it, the server sets policy, and production fixes come from allowlists, preflight handling, or a trusted proxy."
@@ -11183,7 +11223,15 @@
         {
           "type": "code",
           "language": "json",
-          "code": "{\n  \"name\": \"ui-kit\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.js\",\n      \"require\": \"./dist/index.cjs\",\n      \"types\": \"./dist/index.d.ts\"\n    }\n  },\n  \"main\": \"./dist/index.cjs\",\n  \"module\": \"./dist/index.js\"\n}"
+          "code": "{\n  \"name\": \"ui-kit\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"import\": {\n        \"types\": \"./dist/index.d.ts\",\n        \"default\": \"./dist/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/index.d.cts\",\n        \"default\": \"./dist/index.cjs\"\n      }\n    }\n  },\n  \"main\": \"./dist/index.cjs\",\n  \"types\": \"./dist/index.d.ts\"\n}"
+        },
+        {
+          "type": "text",
+          "text": "Conditions are matched in object order and the first match wins, so <code>types</code> goes first inside each branch. If <code>import</code> or <code>require</code> comes first, TypeScript never reads a trailing <code>types</code> entry and only looks for a declaration file next to the resolved JavaScript file, so CommonJS consumers of <code>index.cjs</code> get no types unless an <code>index.d.cts</code> sits beside it."
+        },
+        {
+          "type": "text",
+          "text": "Moving one shared <code>types</code> entry to the top is not enough either: with <code>\"type\": \"module\"</code>, <code>index.d.ts</code> describes an ES module, so <code>require</code> consumers would be typed as if the CommonJS build were ESM (the \"masquerading as ESM\" problem that <code>arethetypeswrong</code> reports). Give each format its own declaration file. <code>main</code> and the top-level <code>types</code> only serve older resolvers that ignore <code>exports</code>; the bundler-only <code>module</code> field is not needed once <code>exports</code> exists."
         },
         {
           "type": "list",
@@ -11226,11 +11274,15 @@
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ1: Why does ESM help optimization? A: Static imports allow bundlers to prune unused code more safely.\nQ2: How do you ship both formats? A: Build dual outputs and define deterministic <code>exports</code> conditions.\nQ3: What breaks most often? A: Default/named interop mismatches and inconsistent runtime/tool resolver behavior."
+          "text": "Since Node.js 22.12 and 20.19, <code>require()</code> can load a synchronous ES module without a flag, and every supported Node.js LTS line now ships it. It throws <code>ERR_REQUIRE_ASYNC_MODULE</code> when the module graph uses top-level <code>await</code>, and it returns the module namespace object, so a default export is read as <code>.default</code>. An ESM-only package is therefore usable from CommonJS code on current Node.js, which makes a dual build a compatibility choice for older runtimes and tools rather than the default. <code>process.features.require_module</code> tells you at runtime whether it is available."
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Implementation checklist / takeaway</strong>\n\nPrefer ESM-first packaging, define explicit exports conditions, test import/require consumers, and avoid ambiguous entrypoints. Strong interview answers connect module format to runtime correctness and bundle quality."
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ1: Why does ESM help optimization? A: Static imports allow bundlers to prune unused code more safely.\nQ2: Do you still need to ship both formats? A: Only for consumers on older Node.js versions or tools, because current Node.js can <code>require()</code> an ES module. When you do, build two outputs and give each <code>exports</code> branch its own declaration file with <code>types</code> listed first.\nQ3: What breaks most often? A: Default/named interop mismatches and inconsistent runtime/tool resolver behavior."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Implementation checklist / takeaway</strong>\n\nPrefer ESM-first packaging, define explicit exports conditions with <code>types</code> first in each branch, test import/require consumers, and avoid ambiguous entrypoints. Strong interview answers connect module format to runtime correctness and bundle quality."
         }
       ]
     },
@@ -11255,7 +11307,7 @@
       "rereadPrompt": "Not quite. ESM and CommonJS differ in loading model, analyzability, and interop behavior. The practical fix is to make package entrypoints explicit, keep export/import shapes consistent, and validate both `import` and `require` consumption instead of hoping tools resolve the mismatch the same way."
     },
     "access": "free",
-    "updatedAt": "2026-02-16",
+    "updatedAt": "2026-11-30",
     "seo": {
       "title": "ESM vs CommonJS in JavaScript: what is the difference?",
       "description": "ESM uses static import or export syntax for modern module loading, while CommonJS uses require and module.exports at runtime."

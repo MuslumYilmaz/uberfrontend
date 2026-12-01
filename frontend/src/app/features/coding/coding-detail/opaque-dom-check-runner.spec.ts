@@ -323,6 +323,7 @@ describe('OpaqueDomCheckRunner', () => {
         </div>
         <div class="value">0</div>
         <label for="size">Board size</label><input id="size" value="8">
+        <label for="mail">Email</label><input id="mail" type="emial">
         <label class="item"><input type="checkbox"> <span>Buy milk</span></label>
         <p class="empty">No tasks yet. Add your first one above.</p>
         <p>Lon<mark>don</mark></p>
@@ -354,6 +355,8 @@ describe('OpaqueDomCheckRunner', () => {
           { type: 'expectText', selector: '.value', text: '0' },
           { type: 'expectValue', by: { label: 'Board size' }, value: '8' },
           { type: 'expectValue', by: { role: 'textbox', label: 'Board size' }, value: '8' },
+          // A misspelt type makes a text field, as in a browser.
+          { type: 'expectCount', by: { role: 'textbox', name: 'Email' }, count: 1 },
           { type: 'click', by: { role: 'checkbox', name: 'Buy milk' } },
           { type: 'expectChecked', by: { role: 'checkbox' } },
           { type: 'expectExists', by: { text: 'No tasks yet. Add your first one above.' } },
@@ -995,6 +998,99 @@ export default function App() {
       { name: 'Gap', passed: false, error: '.below sits 8px below .anchor; expected 20px', failureKind: 'assertion' },
       { name: 'Edge', passed: false, error: '.below starts 8px from the left edge; expected 0px', failureKind: 'assertion' },
       { name: 'Missing', passed: false, error: '.nowhere was not found', failureKind: 'assertion' },
+    ]);
+  });
+
+  it('reads whether a box is centred in the frame or in another element, however it was centred', async () => {
+    const page = `<!doctype html><html><head><style>
+      body { margin: 0; }
+      .overlay { position: fixed; inset: 0; display: grid; place-items: center; }
+      .box { width: 200px; height: 100px; }
+      .shifted { position: fixed; top: 50%; left: 50%; width: 120px; height: 60px; transform: translate(-50%, -40%); }
+      .frame { position: absolute; left: 10px; top: 10px; width: 300px; height: 200px; }
+      .inner { position: absolute; left: 50px; top: 50px; width: 200px; height: 100px; }
+    </style></head><body>
+      <div class="overlay"><div class="box"></div></div><div class="shifted"></div>
+      <div class="frame"><div class="inner"></div></div>
+      <script>setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);<\/script></body></html>`;
+    const results = await runner.runFramework(page, [
+      { id: 'grid', name: 'Grid', viewport: { width: 800, height: 600 }, steps: [{ type: 'expectCentered', selector: '.box' }] },
+      { id: 'inside', name: 'Inside', viewport: { width: 800, height: 600 }, steps: [{ type: 'expectCentered', selector: '.inner', than: { selector: '.frame' } }] },
+      { id: 'low', name: 'Low', viewport: { width: 800, height: 600 }, steps: [{ type: 'expectCentered', selector: '.shifted' }] },
+    ] as any);
+
+    expect(results).toEqual([
+      { name: 'Grid', passed: true },
+      { name: 'Inside', passed: true },
+      { name: 'Low', passed: false, error: '.shifted sits 6px below the centre of the frame', failureKind: 'assertion' },
+    ]);
+  });
+
+  it('drags an element onto a target as a browser does, with the data protected until the drop', async () => {
+    const page = `<!doctype html><html><body>
+      <ul><li class="card" draggable="true" data-id="a">A</li><li class="card" draggable="true" data-id="b">B</li><li class="plain">P</li></ul>
+      <div class="via">Via</div><div class="zone">Zone</div><div class="refuse">Refuse</div><p class="seen"></p>
+      <script>
+        const seen = document.querySelector('.seen');
+        const log = (text) => { seen.textContent += ' ' + text; };
+        document.querySelectorAll('.card').forEach((card) => {
+          card.addEventListener('dragstart', (event) => {
+            event.dataTransfer.setData('text/plain', card.dataset.id);
+            log('start:' + card.dataset.id);
+            // State a framework sets after the event, as React does, is in place before the drag moves on.
+            Promise.resolve().then(() => { window.picked = card.dataset.id; });
+          });
+          card.addEventListener('dragend', (event) => log('end:' + event.dataTransfer.dropEffect));
+        });
+        for (const name of ['dragenter', 'dragover', 'dragleave', 'drop']) {
+          for (const place of ['via', 'zone', 'refuse']) {
+            document.querySelector('.' + place).addEventListener(name, (event) => {
+              if (place === 'zone' && (name === 'dragover' || name === 'drop')) event.preventDefault();
+              log(name + '@' + place + '[' + event.dataTransfer.getData('text/plain') + '|' + Array.from(event.dataTransfer.types).join('+') + ']' + (name === 'drop' ? ' picked:' + window.picked : ''));
+            });
+          }
+        }
+        setTimeout(() => window.__FA_NOTIFY_PREVIEW_READY('render-ready'), 0);
+      <\/script></body></html>`;
+    const results = await runner.runFramework(page, [
+      {
+        id: 'drop',
+        name: 'Drop',
+        steps: [
+          { type: 'dragDrop', selector: '.card', index: 1, to: { selector: '.zone' }, through: [{ selector: '.via' }] },
+          {
+            type: 'expectText',
+            selector: '.seen',
+            text: 'start:b dragenter@via[|text/plain] dragover@via[|text/plain] dragleave@via[|text/plain] '
+              + 'dragenter@zone[|text/plain] dragover@zone[|text/plain] drop@zone[b|text/plain] picked:b end:move',
+            match: 'equals',
+          },
+        ],
+      },
+      {
+        id: 'refused',
+        name: 'Refused',
+        steps: [
+          { type: 'dragDrop', selector: '.card', to: { selector: '.refuse' }, cancelled: false },
+          { type: 'expectText', selector: '.seen', text: 'start:a dragenter@refuse[|text/plain] dragover@refuse[|text/plain] dragleave@refuse[|text/plain] end:none', match: 'equals' },
+        ],
+      },
+      { id: 'not-accepted', name: 'Not accepted', steps: [{ type: 'dragDrop', selector: '.card', to: { selector: '.refuse' } }] },
+      { id: 'accepted', name: 'Accepted', steps: [{ type: 'dragDrop', selector: '.card', to: { selector: '.zone' }, cancelled: false }] },
+      { id: 'not-draggable', name: 'Not draggable', steps: [{ type: 'dragDrop', selector: '.plain', to: { selector: '.zone' } }] },
+    ] as any);
+
+    expect(results).toEqual([
+      { name: 'Drop', passed: true },
+      { name: 'Refused', passed: true },
+      {
+        name: 'Not accepted',
+        passed: false,
+        error: '.refuse did not cancel dragover, so a browser would not allow the drop',
+        failureKind: 'assertion',
+      },
+      { name: 'Accepted', passed: false, error: '.zone cancelled dragover, so a browser would drop there', failureKind: 'assertion' },
+      { name: 'Not draggable', passed: false, error: '.plain is not draggable, so a browser would not start a drag', failureKind: 'assertion' },
     ]);
   });
 
@@ -2044,6 +2140,16 @@ export default function App() {
         { id: 'corner', name: 'Corner', steps: [{ type: 'expectCorner', selector: '.loose', than: { selector: '.product' }, gap: 24 }] },
         { id: 'phone', name: 'Phone', viewport: { width: 375 }, steps: [{ type: 'expectLayout', selector: '.bar > span', rows: 1, expected: false }] },
         { id: 'desktop', name: 'Desktop', viewport: { width: 1024 }, steps: [{ type: 'expectLayout', selector: '.bar > span', rows: 1, expected: false }] },
+        {
+          id: 'box',
+          name: 'Box',
+          steps: [
+            { type: 'expectBox', selector: '.badge', than: { selector: '.product' }, left: 272, top: 8, width: 40, height: 20 },
+            { type: 'expectBox', selector: '.loose', than: { selector: '.product' }, left: 10, top: 90 },
+          ],
+        },
+        { id: 'box-off', name: 'Box off', steps: [{ type: 'expectBox', selector: '.loose', than: { selector: '.product' }, left: 10, top: 80 }] },
+        { id: 'box-size', name: 'Box size', steps: [{ type: 'expectBox', selector: '.badge', than: { selector: '.product' }, width: 44 }] },
       ] as any, staticRun);
 
       expect(results).toEqual([
@@ -2057,6 +2163,58 @@ export default function App() {
         },
         { name: 'Phone', passed: true },
         { name: 'Desktop', passed: false, error: '.bar > span sit in 1 row; expected another number', failureKind: 'assertion' },
+        { name: 'Box', passed: true },
+        { name: 'Box off', passed: false, error: '.loose starts 90px from the top edge of .product; expected 80px', failureKind: 'assertion' },
+        { name: 'Box size', passed: false, error: '.badge is 40px wide; expected 44px', failureKind: 'assertion' },
+      ]);
+    });
+
+    it('expectOnTop passes the box that shows at a point of itself and names what covers, hides or fades it', async () => {
+      const page = `<!doctype html><html><head><style>
+          body { margin: 0; }
+          .flag { position: relative; width: 100px; height: 60px; margin-bottom: 10px; background: #02529c; }
+          .band { position: absolute; top: 0; height: 60px; }
+          .white { left: 20px; width: 20px; background: #fff; }
+          .red { left: 25px; width: 10px; background: #dc1e35; }
+          #inert .red { pointer-events: none; }
+          #covered .white { z-index: 1; }
+          #faded { opacity: 0.5; }
+          #faded .red { opacity: 0.4; }
+          #hidden .red { visibility: hidden; }
+        </style></head><body>
+          <div class="flag" id="ok"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="inert"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="covered"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="faded"><span class="band white"></span><span class="band red"></span></div>
+          <div class="flag" id="hidden"><span class="band white"></span><span class="band red"></span></div>
+        </body></html>`;
+      const viewport = { width: 400, height: 400 };
+      const results = await runner.runFramework(page, [
+        {
+          id: 'shows',
+          name: 'Shows',
+          viewport,
+          steps: [
+            { type: 'expectOnTop', selector: '#ok .red' },
+            { type: 'expectOnTop', selector: '#ok .red', left: 2, top: 50 },
+            { type: 'expectOnTop', selector: '#inert .red' },
+          ],
+        },
+        { id: 'covered', name: 'Covered', viewport, steps: [{ type: 'expectOnTop', selector: '#covered .red' }] },
+        { id: 'faded', name: 'Faded', viewport, steps: [{ type: 'expectOnTop', selector: '#faded .red', left: 5, top: 5 }] },
+        { id: 'hidden', name: 'Hidden', viewport, steps: [{ type: 'expectOnTop', selector: '#hidden .red' }] },
+      ] as any, staticRun);
+
+      expect(results).toEqual([
+        { name: 'Shows', passed: true },
+        {
+          name: 'Covered',
+          passed: false,
+          error: 'span.band.white paints over #covered .red 5px right and 30px down from its top-left corner',
+          failureKind: 'assertion',
+        },
+        { name: 'Faded', passed: false, error: '#faded .red shows at an opacity of 0.20; expected 1', failureKind: 'assertion' },
+        { name: 'Hidden', passed: false, error: '#hidden .red is hidden', failureKind: 'assertion' },
       ]);
     });
   });

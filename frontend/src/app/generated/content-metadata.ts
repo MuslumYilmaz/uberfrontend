@@ -1533,8 +1533,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 542,
-  "premiumPracticeCount": 206,
+  "totalQuestions": 568,
+  "premiumPracticeCount": 224,
   "companyCounts": {
     "agoda": {
       "all": 12,
@@ -1565,15 +1565,15 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "anduril": {
-      "all": 6,
-      "coding": 5,
+      "all": 8,
+      "coding": 6,
       "trivia": 1,
-      "system": 0,
+      "system": 1,
       "debug": 0
     },
     "apple": {
-      "all": 37,
-      "coding": 23,
+      "all": 39,
+      "coding": 25,
       "trivia": 14,
       "system": 0,
       "debug": 0
@@ -1593,15 +1593,15 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "bytedance": {
-      "all": 22,
-      "coding": 8,
+      "all": 23,
+      "coding": 9,
       "trivia": 14,
       "system": 0,
       "debug": 0
     },
     "capital-one": {
-      "all": 10,
-      "coding": 1,
+      "all": 11,
+      "coding": 2,
       "trivia": 3,
       "system": 3,
       "debug": 3
@@ -1649,15 +1649,15 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "google": {
-      "all": 45,
-      "coding": 14,
+      "all": 46,
+      "coding": 15,
       "trivia": 31,
       "system": 0,
       "debug": 0
     },
     "intuit": {
-      "all": 10,
-      "coding": 9,
+      "all": 11,
+      "coding": 10,
       "trivia": 0,
       "system": 1,
       "debug": 0
@@ -1670,22 +1670,22 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "meta": {
-      "all": 51,
-      "coding": 18,
+      "all": 52,
+      "coding": 19,
       "trivia": 32,
       "system": 1,
       "debug": 0
     },
     "microsoft": {
-      "all": 16,
-      "coding": 4,
+      "all": 19,
+      "coding": 7,
       "trivia": 12,
       "system": 0,
       "debug": 0
     },
     "netflix": {
-      "all": 13,
-      "coding": 7,
+      "all": 15,
+      "coding": 9,
       "trivia": 6,
       "system": 0,
       "debug": 0
@@ -1698,8 +1698,8 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "openai": {
-      "all": 9,
-      "coding": 3,
+      "all": 11,
+      "coding": 5,
       "trivia": 5,
       "system": 1,
       "debug": 0
@@ -1712,15 +1712,15 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "servicenow": {
-      "all": 7,
-      "coding": 6,
+      "all": 8,
+      "coding": 7,
       "trivia": 0,
       "system": 1,
       "debug": 0
     },
     "shopee": {
-      "all": 22,
-      "coding": 10,
+      "all": 24,
+      "coding": 12,
       "trivia": 12,
       "system": 0,
       "debug": 0
@@ -1733,8 +1733,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "stripe": {
-      "all": 6,
-      "coding": 2,
+      "all": 7,
+      "coding": 3,
       "trivia": 1,
       "system": 0,
       "debug": 3
@@ -1747,8 +1747,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "uber": {
-      "all": 5,
-      "coding": 1,
+      "all": 10,
+      "coding": 6,
       "trivia": 4,
       "system": 0,
       "debug": 0
@@ -1775,8 +1775,8 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "xai": {
-      "all": 9,
-      "coding": 4,
+      "all": 10,
+      "coding": 5,
       "trivia": 4,
       "system": 1,
       "debug": 0

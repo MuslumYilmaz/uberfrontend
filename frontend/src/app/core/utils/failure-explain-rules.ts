@@ -1405,6 +1405,804 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'react-toast-notifications-countdowns',
+    questionId: 'react-toast-notifications',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['own duration', 'keep their own time', 'at most three toasts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-toast-notifications-countdowns',
+      title: 'Give each shown toast its own countdown, closed by id',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks count the toasts in the middle of each countdown, close one from its button while the others run, and send five toasts at once.',
+      ),
+      actions: [
+        'Start a toast\'s timer when it becomes one of the first `MAX_VISIBLE` toasts, not when `show` is called, with its own `duration` or `DEFAULT_DURATION`.',
+        'Close a toast by its id, so a timer never removes whichever toast now sits where it used to be.',
+        'Keep each countdown outside render, for example in a ref keyed by id, so closing one toast does not restart the others.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-toast-notifications-pause-cleanup',
+    questionId: 'react-toast-notifications',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['time it had left', 'no timer running']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-toast-notifications-pause-cleanup',
+      title: 'Pause with the time that is left, and clear every timer you start',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The hover check keeps the pointer on one toast past its timeout and then times how long it stays; the last check counts the timers still pending.',
+      ),
+      actions: [
+        'On mouse enter, clear that toast\'s timeout and store the time it had left; on mouse leave, start a timeout for that time.',
+        'Pause only the toast under the pointer; the others keep counting.',
+        'Clear a toast\'s timeout when its close button removes it, and clear every timeout in an effect cleanup when the provider unmounts.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-toast-notifications-default',
+    questionId: 'react-toast-notifications',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-toast-notifications-default',
+      title: 'Render the toasts in a polite live region',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads `.toast` elements inside `.toast-region`, oldest first.'),
+      actions: [
+        'Keep the toasts in state; `show` appends one with its kind, `info` by default, and its duration.',
+        'Render them inside `.toast-region` with `aria-live="polite"`, each as a `.toast` with `data-kind`, a `.toast-message` and a `.toast-close` button labelled Dismiss notification.',
+        'Render only the first `MAX_VISIBLE` toasts; the rest wait in the list.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-memory-card-game-turn-back',
+    questionId: 'react-memory-card-game',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['for the delay', 'already face up', 'flip-back still waiting', 'no flip-back timer']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-memory-card-game-turn-back',
+      title: 'Turn a mismatch back on a timer you can cancel',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks look at the board while two different cards wait to turn back, click during the wait, and press Restart or unmount before the timer fires.',
+      ),
+      actions: [
+        'Ignore a click when the card is not face down, or when two cards are already waiting to turn back.',
+        'For a mismatch, start one `FLIP_BACK_MS` timeout that turns exactly those two cards face down, and keep its id in a ref.',
+        'Clear that timeout in Restart before resetting the game, and in an effect cleanup when the game unmounts.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-memory-card-game-moves-win',
+    questionId: 'react-memory-card-game',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['one move', 'number of moves']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-memory-card-game-moves-win',
+      title: 'Count a move per pair and derive the win',
+      why: buildProgressAwareWhy(snapshot, 'The checks read `.moves` after each pair, and `.status` only after the last pair is matched.'),
+      actions: [
+        'Add one move when the second card of a pair turns face up, whether it matches or not.',
+        'Show `.status` with `You won in N moves!` only when every card is matched, derived from the cards on each render.',
+        'Restart sets the moves back to 0 and removes `.status`.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-memory-card-game-default',
+    questionId: 'react-memory-card-game',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-memory-card-game-default',
+      title: 'Drive each card from a state of its own',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads each `.card`\'s `data-state`, its `.card-face` text and its `aria-label`.'),
+      actions: [
+        'Keep a state for every card: `hidden`, `flipped` or `matched`.',
+        'Render `data-state`, and when the card is face up its symbol in `.card-face` and as its `aria-label`; a face-down card is labelled Hidden card.',
+        'Turn a face-down card face up when it is clicked.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-live-task-list-feed',
+    questionId: 'react-live-task-list',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['while the list was loading', 'while your task is pending', 'no server timer running']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-task-list-feed',
+      title: 'Merge the change feed into the list, and stop listening on unmount',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The live checks switch to a busy server whose team adds and removes tasks before the list arrives, adds one while yours is pending and later replays a change; the last check counts the server timers left after the board unmounts.',
+      ),
+      actions: [
+        'Subscribe for the board\'s whole life and keep the events that come before the list; apply them in order on top of the list when it arrives.',
+        'Add an event\'s task only when its id is not on the list yet, and remove tasks by id.',
+        'Apply every change, yours and the team\'s, to the latest list with a state updater, not to a copy taken when an add started.',
+        'Return the unsubscribe function from the effect, so a scenario switch or an unmount stops the listener.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-live-task-list-add',
+    questionId: 'react-live-task-list',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['at once as pending', 'failed task back']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-task-list-add',
+      title: 'Add at once, then settle or roll back by a temporary id',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The add checks look for the pending row right after the click, then for the stored id and a single row after the server announces it, or for the row gone with a message.',
+      ),
+      actions: [
+        'Ignore a blank title; otherwise add a row with a temporary id, the author You and `data-pending="true"`, and clear the input.',
+        'When `api.add` resolves, replace the row that has the temporary id with the stored task, which has no `data-pending`; when it rejects, remove the row and show Could not add with the title.',
+        'Clear the message on the next add.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-live-task-list-default',
+    questionId: 'react-live-task-list',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-task-list-default',
+      title: 'Show the request state and the rows the server gives',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads `.loading`, `.empty`, `.error` with `.retry`, and each `li.task` with its `data-id`, `.task-title` and `.task-author`.'),
+      actions: [
+        'Keep a load state of loading, failed or ready, and render `.loading`, `.error` with a `.retry` button, or `.empty` from it.',
+        'Render each task as `li.task` with `data-id`, `.task-title` and `.task-author`, in the order the server gives them.',
+        'Retry goes back to loading and calls `api.list` again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-dice-roller-count',
+    questionId: 'react-dice-roller',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['counts the die up', 'disabled and shows Rolling', 'lands at once', 'uses up no roll']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dice-roller-count',
+      title: 'Count the die up to the number, one timeout per face',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks read the face, its label and its pips in the middle of a roll, read Roll and the result while the die counts, roll a 1, and click Roll during a count.',
+      ),
+      actions: [
+        'Call rollDie once per roll, show face 1 at once and schedule the next face every TICK_MS until the face is the number.',
+        'Land as soon as the face is the number, so a roll of 1 lands in the same click.',
+        'Disable Roll while the die counts and return early from the click handler, so a click meanwhile uses up no roll.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-dice-roller-history-timers',
+    questionId: 'react-dice-roller',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['last three rolls', 'no timer after a roll']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dice-roller-history-timers',
+      title: 'Keep the newest rolls first and clear the pending timeout',
+      why: buildProgressAwareWhy(snapshot, 'The history check rolls four times and reads three entries; the timer check counts the timers left after a roll and after an unmount.'),
+      actions: [
+        'Put each landed number at the front of the history and cut it to HISTORY_SIZE.',
+        'Keep the pending timeout id in a ref, clear it when the roll lands, and clear it in an unmount cleanup.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-dice-roller-default',
+    questionId: 'react-dice-roller',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dice-roller-default',
+      title: 'Roll, count the die up, then show the result',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks Roll and reads data-face, the label and the pips of .die, then .result and .history.'),
+      actions: [
+        'Keep the face, whether a roll is running and the history in state.',
+        'Set data-face and aria-label Die showing N on .die and render that many Pips.',
+        'Show Rolling… while the die counts and You rolled N once it lands.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-poll-percentages-math',
+    questionId: 'react-poll-percentages',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['add up to 100']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-poll-percentages-math',
+      title: 'Floor every share, then hand out the missing points',
+      why: buildProgressAwareWhy(snapshot, 'With 5, 5, 2 and 1 of 13 votes, rounding each share gives 38, 38, 15 and 8, which adds up to 99.'),
+      actions: [
+        'Floor every share and count how many points are still missing from 100.',
+        'Give those points one each to the largest remainders; on a tie, the option listed first goes first.',
+        'Set each bar\'s inline width to the same percentage, and mark the row the server says your vote is on.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'react-poll-percentages-flow',
+    questionId: 'react-poll-percentages',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['until an option is chosen', 'Voting…', 'Change vote', 'failed vote', 'tallies the server returns']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-poll-percentages-flow',
+      title: 'Drive the button from the choice and the request',
+      why: buildProgressAwareWhy(snapshot, 'These checks read Vote before a choice and while the vote is sent, change the vote, fail the first vote on purpose, and let someone else vote meanwhile.'),
+      actions: [
+        'Disable Vote while no option is chosen and while a vote runs, and label it Voting… meanwhile.',
+        'Keep the chosen option when the results show, so Change vote brings the form back with it checked.',
+        'On a rejected vote, keep the form and the choice and show the error; clear the error when the next vote is sent.',
+        'Show the options and the total from the server\'s reply, which can include other people\'s votes, not from OPTIONS.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-poll-percentages-default',
+    questionId: 'react-poll-percentages',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-poll-percentages-default',
+      title: 'Choose, vote, then show the server\'s tallies',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks the radio inputs and Vote, then reads the results the server sent back.'),
+      actions: [
+        'Render one radio input per option, named poll, with the option id as its value.',
+        'Prevent the page reload on submit and call api.vote once with the chosen id.',
+        'Replace the form with one .result per option: label, percentage, bar, your row marked and the total.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-focus',
+    questionId: 'react-code-entry',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['moves focus to the next box', 'Backspace in an empty box', 'spread their digits']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-focus',
+      title: 'Write digits from the changed box on, and move focus through refs',
+      why: buildProgressAwareWhy(snapshot, 'These checks type on the focused box, press Backspace and the arrow keys, and set several characters at once as a paste would.'),
+      actions: [
+        'Keep only the digits of a new value and write them into the boxes from the changed one on; then focus the box after the last one written.',
+        'In an empty box, Backspace clears the box before it and focuses it; on a digit it leaves focus where it is. ArrowLeft and ArrowRight focus the neighbours and stop at the ends.',
+        'Keep a ref to every box, so focus can move without querying the page.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-refocus',
+    questionId: 'react-code-entry',
+    priority: 110,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingErrorIncludes(snapshot, ['active element was body']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-refocus',
+      title: 'Move focus once the boxes are enabled again',
+      why: buildProgressAwareWhy(snapshot, 'After a wrong code the check expects focus on the first box. A box that is still disabled ignores focus, so the page ends with nothing focused.'),
+      actions: [
+        'Clear the boxes and switch the check state back, then focus the first box after that render, for example from an effect that runs when the state becomes rejected.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-check',
+    questionId: 'react-code-entry',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['send the code once', 'wrong code']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-check',
+      title: 'Send the code once, then restart cleanly after a wrong one',
+      why: buildProgressAwareWhy(snapshot, 'The checks count the calls to verify under the form, read the status while the code is checked, and try a wrong code.'),
+      actions: [
+        'Call verify from the change that fills the last box, not from an effect that can run again.',
+        'Disable the boxes and show Checking… until the reply; then show the outcome.',
+        'After a wrong code, clear the boxes and focus the first one once it is enabled again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-code-entry-default',
+    questionId: 'react-code-entry',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-code-entry-default',
+      title: 'Four labelled boxes driven by one array of digits',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the four .digit boxes, their values and which one has focus, and the .status region.'),
+      actions: [
+        'Render CODE_LENGTH input.digit boxes with inputMode numeric and the label Digit N of 4; the first has autoComplete one-time-code.',
+        'Control each box from an array of digits and send every change through one function.',
+        'Keep .status as a role="status" region for Checking… and the outcome.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'css-loading-spinner-turn',
+    questionId: 'css-loading-spinner',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['turns every 0.8s']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-loading-spinner-turn',
+      title: 'One rotation keyframe, run linearly without end',
+      why: buildProgressAwareWhy(snapshot, 'The turn check reads the animation\'s duration, timing, repeat count and play state, and that it rotates the ring.'),
+      actions: [
+        'Write @keyframes that end at a full turn: transform: rotate(360deg), or rotate: 360deg.',
+        'Run it with animation: <name> 0.8s linear infinite; the default ease timing would slow every turn.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'css-loading-spinner-label',
+    questionId: 'css-loading-spinner',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['clipped 1px box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-loading-spinner-label',
+      title: 'Hide the label from sight, not from screen readers',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The label check reads the hidden text\'s box, position, overflow, wrapping and clip, that it is still displayed, and that it stays in the status region for screen readers.',
+      ),
+      actions: [
+        'Make .visually-hidden an absolutely positioned 1px by 1px box with overflow: hidden and white-space: nowrap.',
+        'Clip it with clip-path: inset(50%), and never use display: none or visibility: hidden for it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'css-loading-spinner-default',
+    questionId: 'css-loading-spinner',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'css-loading-spinner-default',
+      title: 'A 48px ring with a blue arc',
+      why: buildProgressAwareWhy(snapshot, 'The ring check measures .spinner at 48 by 48 pixels and reads its border widths, colours and radius.'),
+      actions: [
+        'Give .spinner a width and height of 48px; the given border-box sizing keeps the border inside them.',
+        'Use a 4px solid #e5e7eb border, a #2563eb top border and border-radius: 50%.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-connect-four-lines',
+    questionId: 'react-connect-four',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['four across', 'four down', 'four on a diagonal', 'five in a row', 'right half of the board', 'not four in a row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-connect-four-lines',
+      title: 'Count matching discs both ways from the new disc, in four directions',
+      why: buildProgressAwareWhy(snapshot, 'The win checks complete lines across, down and on both diagonals, one with the last disc inside the line, and one puts discs at the end of a row and the start of the next.'),
+      actions: [
+        'After each drop, walk from the new disc both ways across, down and along both diagonals, counting the discs of its colour.',
+        'Stop at the edge of the board by checking the row and the column, so a line never runs from one row into the next.',
+        'On four or more, store the winner and the cells of the line, mark them with data-win="true" and disable every drop button.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-connect-four-end',
+    questionId: 'react-connect-four',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['is a draw', '42nd disc', 'Restart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-connect-four-end',
+      title: 'End on a full board, and reset everything on Restart',
+      why: buildProgressAwareWhy(snapshot, 'The draw check plays all 42 discs without a line, another game wins with its 42nd disc, and the restart check restarts after a win and in the middle of a game.'),
+      actions: [
+        'Look for a win before a draw: only a full board with no line is a draw. Then disable every drop button.',
+        'Restart sets the board, the win and the player to move back, so Red moves first again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-connect-four-default',
+    questionId: 'react-connect-four',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-connect-four-default',
+      title: 'Drop discs to the lowest empty cell and take turns',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks the .drop buttons by position and reads data-disc on the .cell elements and the .status text.'),
+      actions: [
+        'Keep the board, the player to move and the win in state.',
+        'Put each disc in the last empty cell of its column, read from the top, and pass the turn.',
+        'Disable a column\'s .drop once its top cell is taken.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-minesweeper-open',
+    questionId: 'react-minesweeper',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['eight neighbours', 'empty area']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-minesweeper-open',
+      title: 'Count all eight neighbours, then open empty areas outward',
+      why: buildProgressAwareWhy(snapshot, 'These checks open numbered cells, a corner cell and an empty area, and read the number of every opened cell.'),
+      actions: [
+        'Count the mines among the up to eight cells around each cell, corners included, and stay on the board at its edges.',
+        'When an opened cell has no mines around it, open its hidden neighbours too and go on from every empty one; numbered cells open but stop the spread.',
+        'Leave flagged cells alone while the area opens.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-minesweeper-flags-end',
+    questionId: 'react-minesweeper',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['flag mode', 'loses', 'wins', 'New game']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-minesweeper-flags-end',
+      title: 'Keep the flags, the mode and the result in state',
+      why: buildProgressAwareWhy(snapshot, 'These checks flag cells in flag mode, open a mine, open every safe cell, and start a new game.'),
+      actions: [
+        'In flag mode a click toggles a flag on a hidden or flagged cell; outside it, a flagged cell ignores clicks. Mines left is the mines minus the flags.',
+        'Opening a mine shows every unflagged mine and loses; opening the last safe cell wins. Disable every cell either way.',
+        'New game hides every cell, turns flag mode off and starts playing again.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-minesweeper-default',
+    questionId: 'react-minesweeper',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-minesweeper-default',
+      title: 'Open a cell when it is clicked',
+      why: buildProgressAwareWhy(snapshot, 'Every check clicks the .cell buttons by position and reads their data-state, their text and .status.'),
+      actions: [
+        'Keep what each cell shows in state, starting with every cell hidden.',
+        'Set data-state and the label from cellLabel on each .cell, and show its number once it is open.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-journey-date-calendar-grid',
+    questionId: 'react-journey-date-calendar',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['under its weekday', 'Lays out every month', 'one month at a time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-journey-date-calendar-grid',
+      title: 'Work out each month from Date',
+      why: buildProgressAwareWhy(snapshot, 'These checks count the blanks and the days of every month from February 2028 to February 2029, and step back from January 2029 to December 2028.'),
+      actions: [
+        'A month has as many days as day 0 of the next month says: new Date(year, month + 1, 0).getDate().',
+        'getDay() counts from Sunday; shift it so that Monday is 0 and Sunday is 6, and put that many .blank cells before the 1st.',
+        'Move months by building the 1st of the next or previous month and reading its year and month back, so December leads to January.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-journey-date-calendar-choice',
+    questionId: 'react-journey-date-calendar',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['before today', 'Choosing a day', 'chosen date']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-journey-date-calendar-choice',
+      title: 'Keep the chosen date apart from the month on screen',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the disabled days, choose days, and change months after a choice.'),
+      actions: [
+        'Disable the days before TODAY, and Previous month while today\'s month shows.',
+        'Store the chosen Date, mark a day pressed only when its year, month and day match it, and show it with formatDate.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-journey-date-calendar-default',
+    questionId: 'react-journey-date-calendar',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-journey-date-calendar-default',
+      title: 'Render the month of TODAY',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads .month-label, the .blank and .day cells in .days, and .selected-date.'),
+      actions: [
+        'Keep the year and month on screen in state, starting at TODAY.',
+        'Render a button.day per day with its number as text and formatDate as its accessible name, and mark today with aria-current="date".',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-doc-outline-tree',
+    questionId: 'react-doc-outline',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['Nests each entry', 'telling repeated headings apart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-doc-outline-tree',
+      title: 'Build the tree with a stack, and number repeated ids',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the ids of the headings and count the entries at each depth, with a repeated Overview and an h3 right under an h1.'),
+      actions: [
+        'Count each slug as it appears and add -2, -3 and so on to repeats.',
+        'Walk the headings once with a stack of open entries: pop those of the same level or deeper, join the one left on top, then push the new entry.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-doc-outline-focus-fold',
+    questionId: 'react-doc-outline',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['moves focus', 'toggle']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-doc-outline-focus-fold',
+      title: 'Focus the heading, and keep the folding state above the tree',
+      why: buildProgressAwareWhy(snapshot, 'These checks click entries and read focus and aria-current, then fold and unfold entries and count what shows.'),
+      actions: [
+        'Give the headings tabIndex={-1}, focus the heading of the clicked entry, and keep one current id for aria-current="location".',
+        'Keep the collapsed entries in one set in App, so a sub-entry stays collapsed while its parent is folded.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-doc-outline-default',
+    questionId: 'react-doc-outline',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-doc-outline-default',
+      title: 'List the headings in .outline',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the .entry buttons in .outline or the headings in .doc.'),
+      actions: [
+        'Give each heading with text an id from slugify.',
+        'Render a button.entry per heading with text, in document order, in the ul of .outline.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-drag-drop-board-drop',
+    questionId: 'react-drag-drop-board',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['Dropping a card', 'drop that leaves']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-drag-drop-board-drop',
+      title: 'Make cards draggable and let the columns accept the drop',
+      why: buildProgressAwareWhy(snapshot, 'These checks drag cards with the browser\'s drag events onto a column\'s list and onto other cards.'),
+      actions: [
+        'Make each card draggable and put its key in the data transfer on dragstart.',
+        'Cancel dragover on the columns, or the browser never fires drop there; read the key back in drop.',
+        'Insert the card before the card under the pointer, or at the end of the column, its own included, and leave the board alone when no column\'s order would change.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-drag-drop-board-buttons',
+    questionId: 'react-drag-drop-board',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['Move buttons', 'announced']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-drag-drop-board-buttons',
+      title: 'Give every move a button and an announcement',
+      why: buildProgressAwareWhy(snapshot, 'These checks click the move buttons and read their names, their disabled states and the status line, then drop a card on a column the buttons emptied.'),
+      actions: [
+        'Name each button Move <key> to <column>, and disable it where there is no column to move to.',
+        'Move the card to the end of that column, and after a real move set the status to <key> moved to <column>.',
+        'Keep a column on the board, with its list and a count of 0, after its last card leaves, so it still takes a drop.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-drag-drop-board-default',
+    questionId: 'react-drag-drop-board',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-drag-drop-board-default',
+      title: 'Keep the board as one ordered list of issues',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads each column\'s cards in order by data-key, and the counts.'),
+      actions: [
+        'Keep the issues in state and render each column from them, in order.',
+        'Show the number of cards in each column\'s .count.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'html-fix-broken-page-tree',
+    questionId: 'html-fix-broken-page',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['intro keeps its list', 'items of a list', 'join link', 'heading sits']),
+    buildHint: (snapshot) => ({
+      ruleId: 'html-fix-broken-page-tree',
+      title: 'Fix the tree the browser builds from your HTML',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the page as the browser parsed it, which can differ from the source as written.'),
+      actions: [
+        'A list cannot sit inside a paragraph, and list items need a list around them.',
+        'Close every element you open, or what follows ends up inside it.',
+        'Headings go one level at a time below the h1.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'html-fix-broken-page-names',
+    questionId: 'html-fix-broken-page',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['text alternative', 'named by its label', 'send their values']),
+    buildHint: (snapshot) => ({
+      ruleId: 'html-fix-broken-page-names',
+      title: 'Give the image, the button and the fields what they need',
+      why: buildProgressAwareWhy(snapshot, 'These checks find the logo, the menu button and the fields the way a screen reader does, then read their attributes and labels.'),
+      actions: [
+        'An informative image needs alt text, and aria-hidden removes a control from screen readers.',
+        'A label\'s for must match its field\'s id, and no element earlier in the page may use that id.',
+        'A field needs a name to be sent and an email field needs type email. Join stays the form\'s submit button; a button that should only empty the form needs another type.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'html-fix-broken-page-default',
+    questionId: 'html-fix-broken-page',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'html-fix-broken-page-default',
+      title: 'Fix the HTML, not the CSS',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the page your HTML produces with the given styles.'),
+      actions: [
+        'Keep the class names and the text, and change only the markup.',
+        'Compare the browser\'s elements panel with your source to see what it repaired.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'vue-dialog-on-demand-lifecycle',
+    questionId: 'vue-dialog-on-demand',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['answers true', 'answer false', 'Focus moves']),
+    buildHint: (snapshot) => ({
+      ruleId: 'vue-dialog-on-demand-lifecycle',
+      title: 'Resolve on close, then clean up and give focus back',
+      why: buildProgressAwareWhy(snapshot, 'These checks close the dialog every way it can close, count the dialogs and hosts left in the page, and read focus.'),
+      actions: [
+        'Pass an onClose prop to createApp: it listens to the dialog\'s close event.',
+        'In that listener unmount the app, remove the host, focus the element that had focus before, and resolve with the answer.',
+        'Right after mounting, focus the confirm button.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'vue-dialog-on-demand-centred',
+    questionId: 'vue-dialog-on-demand',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['middle of the viewport', 'middle of a viewport']),
+    buildHint: (snapshot) => ({
+      ruleId: 'vue-dialog-on-demand-centred',
+      title: 'Fix the backdrop to the viewport and centre the dialog in it',
+      why: buildProgressAwareWhy(snapshot, 'These checks measure the backdrop and the dialog in an 800 by 600 viewport, then the dialog again in a 1200 by 900 one.'),
+      actions: [
+        'Give .dialog-backdrop position: fixed and inset: 0.',
+        'Centre .dialog in it across and down, for example as a one-cell grid with place-items: center, without stretching it to the full height.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'vue-dialog-on-demand-default',
+    questionId: 'vue-dialog-on-demand',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'vue-dialog-on-demand-default',
+      title: 'Mount the dialog yourself, outside the templates',
+      why: buildProgressAwareWhy(snapshot, 'Every check opens the dialog through Delete draft and looks for it in a host at the end of the body.'),
+      actions: [
+        'Create a div.dialog-host, append it to document.body and mount ConfirmDialog there with createApp(ConfirmDialog, props).',
+        'Return a promise and keep its resolve for the close listener.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'css-iceland-flag-paint-order',
+    questionId: 'css-iceland-flag',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingErrorIncludes(snapshot, ['paints over .band-', 'shows at an opacity', 'is hidden', 'does not show']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-iceland-flag-paint-order',
+      title: 'Let the white cross show over the blue and the red over the white',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'The cross checks look at points of each band, where white lies over the blue and red over the white, and expect that band itself there, fully opaque.',
+      ),
+      actions: [
+        'Drop any z-index on the bands. In markup order the white spans paint over the flag\'s blue and the red spans over the white.',
+        'Keep every band visible and fully opaque: no opacity below 1 on it or on `.flag`, no visibility: hidden, and no negative z-index that sends it behind `.flag`.',
+      ],
+      confidence: 0.85,
+    }),
+  },
+  {
+    ruleId: 'css-iceland-flag-measure',
+    questionId: 'css-iceland-flag',
+    priority: 100,
+    matches: (snapshot) =>
+      anyFailingTestNameIncludes(snapshot, ['white cross', 'red cross']) || anyFailingErrorIncludes(snapshot, ['from the left edge', 'from the top edge']),
+    buildHint: (snapshot) => ({
+      ruleId: 'css-iceland-flag-measure',
+      title: 'Measure every band from the flag',
+      why: buildProgressAwareWhy(snapshot, 'The cross checks measure each band from the top-left corner of `.flag`, within a pixel.'),
+      actions: [
+        'Make `.flag` the containing block with `position: relative`, so absolutely positioned bands are measured from it.',
+        'The white bands are 40px thick and start 70px from the left and top edges; the red bands are 20px thick and start 80px in. Each runs the full width or height.',
+        'Keep the red spans after the white ones and add no z-index, so red paints on top.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'css-iceland-flag-default',
+    questionId: 'css-iceland-flag',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'css-iceland-flag-default',
+      title: 'Size the flag and use the exact colors',
+      why: buildProgressAwareWhy(snapshot, 'The field check reads the size of `.flag`, and every check reads exact background colors.'),
+      actions: [
+        'Give `.flag` a width of 250px, a height of 180px and the background #02529c.',
+        'Use #ffffff for the white bands and #dc1e35 for the red ones.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
     ruleId: 'react-webhook-deliveries-four-tasks-default',
     questionId: 'react-webhook-deliveries-four-tasks',
     priority: 40,
@@ -6926,6 +7724,946 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Disable Start while running or at zero, Pause unless running, and Reset when nothing changed.',
       ],
       confidence: 0.74,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-timing',
+    questionId: 'js-promise-polyfill',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'runs the executor at once',
+        'after the current synchronous code',
+        'order they were registered',
+        'before a timer',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-timing',
+      title: 'Check when your callbacks run',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests log around then, resolve and reject, register several callbacks on one promise, and queue a timer before a chain starts. The executor runs during the constructor; callbacks run later, after the synchronous code, before any timer, in the order they were registered.',
+      ),
+      actions: [
+        'Call the executor inside the constructor, not later.',
+        'Never call a callback from inside then, resolve or reject, even when the promise has already settled: queue it.',
+        'Queue the callbacks so that they run before a timer that was waiting already: a timer turn is too late.',
+        'Keep the callbacks of one promise in a list that runs first in, first out.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-resolution',
+    questionId: 'js-promise-polyfill',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'waits for a promise a callback returns',
+        'built-in promise given',
+        'then method',
+        'primitives',
+        "thenable's first call",
+        'ignores later resolve and reject',
+        'a throw that comes after resolve',
+        'reading then',
+        'calling then',
+        'resolved with itself',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-resolution',
+      title: 'Send every value through one resolution step',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests resolve promises with MyPromises, built-in promises, objects and functions that have a then method, values whose then is not a function, getters that throw, thenables that answer twice or throw after answering, and the promise itself.',
+      ),
+      actions: [
+        'Use the same step for the executor resolve and for what a callback returns.',
+        'Refuse the promise itself with a TypeError, and fulfil at once with anything that is not an object or a function.',
+        'Read then once, inside try, and follow the value only when what you read is a function, calling it with the value as this.',
+        'Give each thenable a pair of functions of which only the first call counts, and remember that resolve with a pending promise already counts as the first call: a later call or throw changes nothing.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-chaining',
+    questionId: 'js-promise-polyfill',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'executor is not a function',
+        'settles once',
+        'executor throws',
+        'returns a new promise',
+        'callback that throws',
+        'no callback for it',
+        'reject keeps',
+        'catch handles',
+        'finally',
+        'MyPromise.resolve returns',
+        'await',
+        'not a built-in',
+        'global Promise is replaced',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-chaining',
+      title: 'Build the chain and the helpers on then',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests chain then, catch and finally with and without callbacks, throw inside callbacks and the executor, reject with promises, use MyPromise.resolve, MyPromise.reject, await and the built-in Promise.resolve, and replace the global Promise for a moment while MyPromise runs.',
+      ),
+      actions: [
+        'Let then return a new MyPromise that settles with what the callback returns or throws; a missing callback passes the value or the reason on unchanged.',
+        'Make catch a then with only the second callback, and let finally call its callback without arguments, wait for what it returns, then pass the original result on unless the callback failed.',
+        'Return a MyPromise unchanged from MyPromise.resolve, and never follow the reason given to reject.',
+        'Throw a TypeError for an executor that is not a function, and use no built-in Promise inside MyPromise: do not extend it, wrap it or use it to queue callbacks.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-default',
+    questionId: 'js-promise-polyfill',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-default',
+      title: 'Start with the state and the executor',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test creates MyPromise instances and reads how they settle through then, so the constructor, resolve, reject and then come first.',
+      ),
+      actions: [
+        'Keep a state (pending, fulfilled or rejected) and a result, and call the executor at once with a resolve and a reject function.',
+        'Then let then store its callbacks while the promise is pending, and run them, later, once it settles.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-timing',
+    questionId: 'js-chainable-ride-queue',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'logs nothing during the calls',
+        'waits the given seconds',
+        'rest waits like drive',
+        'fractions of a second',
+        'while the driver waits',
+        'after the queue has run out',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-timing',
+      title: 'Run the queue one step at a time',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read the log right after the calls, right before and at the end of each drive and rest, after calls made during a wait, and after calls made once the queue has run out.',
+      ),
+      actions: [
+        'Let each call only add a step to a queue; log nothing inside the call itself.',
+        'Start working through the queue once the code making the calls has finished, and stop at each wait until a timer of seconds times 1000 ms ends it.',
+        'Count each wait from the end of the step before it, not from the moment the call was made.',
+        'When the queue runs out, make sure the next call starts it again.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-checks',
+    questionId: 'js-chainable-ride-queue',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['not in the car', 'already in the car', 'not a non-empty string', 'any non-empty string', 'not a finite number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-checks',
+      title: 'Check each call before you queue it',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests drop riders who were never picked up or are already gone, pick up a rider twice, pass empty or non-string names, names made of spaces, and negative, infinite, NaN or string seconds, with valid calls before and after.',
+      ),
+      actions: [
+        'Keep a set of who will be in the car once every call made so far has run, and update it at the call.',
+        'Throw a TypeError for a name that is not a string or is empty, before you look at the car; any other string is a valid name, as it is. Throw a RangeError for a car that does not allow the call.',
+        'Throw a RangeError for seconds that are not a finite number of 0 or more, without converting strings.',
+        'Throw before you push anything, so a refused call leaves the queue and the car as they were.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-setup',
+    questionId: 'js-chainable-ride-queue',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['returns the driver', 'console.log', 'every driver separate']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-setup',
+      title: 'Keep the state on each driver, and return it from every call',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests chain calls, run two drivers at once, and create a driver without a log function or with a value that is not one.',
+      ),
+      actions: [
+        'Return the driver itself from pick, drop, drive and rest.',
+        'Keep the queue, the car and the log on the instance, never in variables shared by every driver.',
+        'Fall back to console.log only when the log is left out, and throw a TypeError for any other value that is not a function, falsy ones included.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-default',
+    questionId: 'js-chainable-ride-queue',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-default',
+      title: 'Queue the calls, then run them',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test makes calls on a driver, then moves the fake clock and reads the lines the driver logged.',
+      ),
+      actions: [
+        "Make every method return the driver, and queue 'online' first from the constructor.",
+        'Then run the queued steps in order after the current code has finished, logging each pick-up and drop-off.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-order',
+    questionId: 'js-dependency-task-runner',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'no dependencies at once',
+        'any number of tasks side by side',
+        'as soon as the last task',
+        'only once the last task',
+        'freed by one finished task',
+        'listed twice',
+        'plain value',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-order',
+      title: 'Start each task the moment its last dependency finishes',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read which tasks have started right before and right after a dependency finishes, mix fast and slow tasks that do not depend on each other, start five at once and free four with one finish, list a dependency twice next to a slower one, and return plain values from run.',
+      ),
+      actions: [
+        'Keep, for each task, how many of its dependencies have not finished, and start it when that number reaches zero.',
+        'Do not wait for a whole level of tasks, and do not cap how many run at once: a task depends only on the tasks it lists.',
+        'Keep the tasks that each task frees in input order, and count a repeated dependency once.',
+        'Treat whatever run returns, a promise or a plain value, the same way, and resolve only after the last task has finished.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-failure',
+    questionId: 'js-dependency-task-runner',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['failed task', 'first task that failed', 'exactly the value a task failed with']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-failure',
+      title: 'Let a failure stop only what depends on it',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests fail a task while others are running, throw from run before it returns, fail two tasks at different times, and fail with undefined and null.',
+      ),
+      actions: [
+        'Never start a task whose dependency failed, nor anything that depends on that task; keep starting every other task.',
+        'Treat a throw from run like a rejected promise.',
+        'Settle only when no task is running, and reject with exactly what the task that failed first rejected with or threw, even undefined or null: keep a separate flag that says a task has failed.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-input',
+    questionId: 'js-dependency-task-runner',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['cycle', 'unknown task', 'cannot run', 'empty list', 'unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-input',
+      title: 'Check the whole graph before starting anything',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass cycles of one, two and three tasks next to tasks that could run, dependencies on ids that do not exist, malformed tasks and duplicate ids, an empty list, and compare every own key of the input before and after a run.',
+      ),
+      actions: [
+        'Reject with a TypeError before the first task starts, as a rejected promise, never a throw.',
+        'Find a cycle by walking the dependencies and noticing when you come back to a task on the path you are on.',
+        'Write the cycle from its task that comes first in the input, following dependencies, and end with that task again.',
+        'Build your own maps and counters instead of changing the tasks or their deps arrays.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-default',
+    questionId: 'js-dependency-task-runner',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-default',
+      title: 'Start with tasks that depend on nothing',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test passes a list of tasks to runTasks, moves the fake clock, and reads which tasks have started and how the returned promise settled.',
+      ),
+      actions: [
+        'Call run for every task with no dependencies, in input order, and resolve with their ids once all of them have finished.',
+        'Then start each other task when the last task it depends on finishes.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-thousands-separator-grouping',
+    questionId: 'js-thousands-separator',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['counted from the right', 'in front of the first group', 'minus sign']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thousands-separator-grouping',
+      title: 'Count the groups from the last digit of the integer part',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests format integers with one to ten digits, positive and negative, and check where the separators land: between groups of three counted from the right, never in front of the first group, and never between the minus sign and the digits.',
+      ),
+      actions: [
+        'Take the minus sign off before you count digits, and put it back in front at the end.',
+        'Start counting at the last digit: 1234 is 1,234, not 123,4.',
+        'Make sure a first group of exactly three digits, as in 123456, gets nothing in front of it.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-thousands-separator-notation',
+    questionId: 'js-thousands-separator',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['fraction digits', 'exponent notation', 'NaN, Infinity', 'MAX_SAFE_INTEGER', '0 and -0']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thousands-separator-notation',
+      title: 'Group only the integer digits String writes',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass decimals with long fractions, integers past Number.MAX_SAFE_INTEGER, -0, values String writes in exponent notation, and NaN and Infinity. The expected text is always String(value) with separators added to the plain integer digits, or String(value) unchanged.',
+      ),
+      actions: [
+        'Compare your output with String(value) for the failing value: removing your separators should give it back exactly.',
+        'Keep everything after the decimal point out of the grouping.',
+        'Text with an e in it, NaN, Infinity and -Infinity have no plain integer digits: return them as they are.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-thousands-separator-arguments',
+    questionId: 'js-thousands-separator',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'separator it is given',
+        'several characters',
+        'as plain text',
+        'undefined separator',
+        'not a number',
+        'not a string',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thousands-separator-arguments',
+      title: 'Check the arguments and use the separator as given',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests pass separators such as ' ', '.', a no-break space, ', ', '--', '$&' and '', leave the separator undefined, and pass values and separators of the wrong type, including values that have nothing to group, such as 12, NaN and 1e21.",
+      ),
+      actions: [
+        "Only a missing or undefined separator becomes ','. An empty string is a valid separator, and null is an error.",
+        'Insert every character of the separator as it is. A replacement string passed to replace() reads $& and $1 as patterns, not as text.',
+        'Check both arguments before any early return, so formatThousands(12, null) throws as well.',
+        'Throw a TypeError for a value whose typeof is not number: numeric strings, BigInts and Number objects included.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-thousands-separator-default',
+    questionId: 'js-thousands-separator',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thousands-separator-default',
+      title: 'Start with positive integers',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Most tests build on one step: putting a separator between groups of three digits of a positive integer.',
+      ),
+      actions: [
+        "Make formatThousands(1234567) return '1,234,567' and formatThousands(999) return '999' first.",
+        'Then handle the sign, the fraction and the values that have no plain integer digits.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-trim-by-hand-whitespace-set',
+    questionId: 'js-trim-by-hand',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'tabs, line feeds and carriage returns',
+        'Unicode spaces',
+        'vertical tab',
+        'byte order mark',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trim-by-hand-whitespace-set',
+      title: 'Count exactly four characters as whitespace',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests put tabs, line feeds and carriage returns at the ends, which must go, and the no-break space, the em space, the thin space, the line separator, the ideographic space, the vertical tab, the form feed and the byte order mark, which must stay.",
+      ),
+      actions: [
+        "Treat ' ', '\\t', '\\n' and '\\r' as whitespace, and nothing else.",
+        'A Windows line ending is two characters, a carriage return and a line feed: both go.',
+        'Stop trimming at the first character that is not one of the four, even if it looks like a space.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-trim-by-hand-ends',
+    questionId: 'js-trim-by-hand',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['at the start and at the end', 'between other characters', 'all-whitespace']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trim-by-hand-ends',
+      title: 'Remove whole runs at the ends, and only at the ends',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests put runs of several whitespace characters at one or both ends, keep whitespace between words, and pass strings made only of whitespace.',
+      ),
+      actions: [
+        'Keep removing while the next character at an end is whitespace, not only once.',
+        'Whitespace with other characters on both sides of it stays where it is.',
+        "When every character is whitespace, the two ends meet and the result is ''. Check what your code returns for ' '.",
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-trim-by-hand-type',
+    questionId: 'js-trim-by-hand',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['not a string']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trim-by-hand-type',
+      title: 'Refuse anything that is not a string',
+      why: buildProgressAwareWhy(snapshot, 'This test passes null, undefined, a number, an array and a String object.'),
+      actions: ['Throw a TypeError before trimming when typeof text is not string, instead of converting the argument.'],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-trim-by-hand-default',
+    questionId: 'js-trim-by-hand',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-trim-by-hand-default',
+      title: 'Find where the kept text starts and ends',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test compares the returned string with the input minus its leading and trailing whitespace.',
+      ),
+      actions: [
+        "Make trimWhitespace('  hello  ') return 'hello' first.",
+        'Then handle tabs and line breaks, a string of whitespace only, and arguments that are not strings.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-currency-to-cents-format',
+    questionId: 'js-currency-to-cents',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'groups of three',
+        'with or without the dollar sign',
+        'leading zeros',
+        'no digit after it',
+        'lone sign',
+        'no digit before the dot',
+        'spaces, a plus sign',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-to-cents-format',
+      title: 'Read the parts in their fixed order, and nothing else',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests pass amounts with and without '$', negative amounts with no '$', whole dollars with leading zeros, commas in the right and the wrong places, dots with too few or too many digits after them, empty strings, a lone sign or dollar sign, and strings with spaces, signs or letters where the format has none.",
+      ),
+      actions: [
+        "Take an optional '-', then an optional '$', then at least one digit of whole dollars, then optionally '.' and one or two digits. Any other character anywhere is a SyntaxError.",
+        'A comma closes a group: the first group has one to three digits, every later one exactly three, and the last group before the dot or the end needs three as well.',
+        'Do not skip anything to be forgiving: a space at either end is an error too.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-currency-to-cents-value',
+    questionId: 'js-currency-to-cents',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['tenths', 'converts whole dollars', 'negative after a leading minus', 'not -0', 'cent exact']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-to-cents-value',
+      title: 'Build the cents as an integer, digit by digit',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests check the number you return: whole dollars, one or two cent digits, negative amounts, a negative amount of zero, and amounts close to Number.MAX_SAFE_INTEGER, where a single cent shows.",
+      ),
+      actions: [
+        "A single digit after the dot is tenths: '.5' is 50 cents, '.05' is 5.",
+        'Multiply by 10 and add each digit; a float multiplied by 100 cannot hold every cent of a very large amount.',
+        "An amount of zero has no sign: '-$0.00' returns 0, and Object.is(-0, 0) is false.",
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-currency-to-cents-errors',
+    questionId: 'js-currency-to-cents',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['RangeError', 'also too large', 'not a string']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-to-cents-errors',
+      title: 'Throw the error type that matches the problem',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass arguments that are not strings, well-formed amounts one cent past the limit and far past it, and long strings that are both malformed and too large.',
+      ),
+      actions: [
+        'A value that is not a string is a TypeError, before anything else.',
+        'Compare the total with Number.MAX_SAFE_INTEGER only after the whole string has been read, so a malformed string is always a SyntaxError.',
+        'A well-formed amount past the limit on either side of zero is a RangeError, never a rounded number.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-currency-to-cents-default',
+    questionId: 'js-currency-to-cents',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-to-cents-default',
+      title: 'Start with whole dollars',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test either expects a number of cents or a specific error type, so the parser needs both a result and a clear refusal.',
+      ),
+      actions: [
+        "Make currencyToCents('$42') return 4200 first, reading the digits one character at a time.",
+        "Then add the cents after a dot, the minus sign, the comma groups, and a SyntaxError for any character the format has no place for.",
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-hash-map-class-buckets',
+    questionId: 'js-hash-map-class',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'share a bucket',
+        'same object',
+        'still found after',
+        'negative hash',
+        'bucket by bucket',
+        'order within a bucket',
+        'end of its bucket',
+        'very large hashes',
+        'built-in Map',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-hash-map-class-buckets',
+      title: 'Follow each key to its bucket',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass their own hash, so they know the bucket of every key: they make keys collide, use negative and very large hashes, grow the table, read the keys back in bucket order, and take the built-in Map and Set away while they run.',
+      ),
+      actions: [
+        'Take the remainder of the whole hash by the bucket count, without cutting it to 32 bits, and move a negative remainder up into 0 to bucketCount - 1.',
+        'Keep every key that lands in a bucket in a list of your own, not in a built-in Map or Set, and tell keys apart by comparing the keys, not their hashes.',
+        'When the table doubles, move every key to the bucket the new count gives it, and keep the order of the keys inside each bucket.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-hash-map-class-keys',
+    questionId: 'js-hash-map-class',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['NaN is a key', '0 and -0', 'the string "1"', 'takes any number', 'not a string or a number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-hash-map-class-keys',
+      title: 'Match keys as Map does',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests use NaN, 0 and -0, the number 1 next to the string "1", fractions and infinities as keys, and keys that the default hash refuses.',
+      ),
+      actions: [
+        'NaN must find NaN and 0 must find -0, while the number 1 and the string "1" stay two keys: neither === nor Object.is gives all three on its own.',
+        'Make the default hash turn every number into an integer, fractions and infinities included, and throw a TypeError for keys that are neither strings nor numbers.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-hash-map-class-growth',
+    questionId: 'js-hash-map-class',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'doubles the bucket count',
+        'never changes the bucket count',
+        'starts with 8',
+        'cannot be changed from outside',
+        'rejects a bucketCount',
+        'rejects a hash',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-hash-map-class-growth',
+      title: 'Grow at the stated point, and only there',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read bucketCount after every set, replace values one key below the threshold, delete keys, try to overwrite size and bucketCount, and pass bad options.',
+      ),
+      actions: [
+        'Check the load only after a set added a new key: grow when size is greater than three quarters of bucketCount, not when it equals it.',
+        'Never grow on a replaced value, and never shrink on delete.',
+        'Expose size and bucketCount as getters, and throw a RangeError for a bucket count that is not a positive integer and a TypeError for a hash that is not a function.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-hash-map-class-default',
+    questionId: 'js-hash-map-class',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-hash-map-class-default',
+      title: 'Store and find one key first',
+      why: buildProgressAwareWhy(snapshot, 'Every test creates a HashMap, sets a few keys and reads them back through get, has, size or the iterators.'),
+      actions: [
+        'Create bucketCount empty buckets in the constructor, 8 by default, and make set put an entry in the bucket its hash picks.',
+        'Make get and has search that one bucket, make delete report whether it removed something, and let set return the map.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-cycles',
+    questionId: 'js-flatten-object-keys',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['circular reference', 'appears in two places', 'levels deep', 'input unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-cycles',
+      title: 'Tell a cycle from a shared object, without touching the input',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass objects and arrays that contain themselves, directly or two levels down, objects that appear under two different keys, objects nested 200 levels deep without any cycle, and an input whose every own key, hidden and symbol keys included, is compared before and after the call.',
+      ),
+      actions: [
+        'A cycle is a container the walk reaches while it is still inside that same container. Something you saw on an earlier branch is not a cycle, and neither is depth alone.',
+        'Keep what you need to know about visited containers in your own structure, not on the objects themselves.',
+        'A stack overflow is a RangeError: detect the cycle before it happens and throw a TypeError.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-leaves',
+    questionId: 'js-flatten-object-keys',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty object or array', 'null, undefined', 'class instances', 'null prototype', 'array indexes']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-leaves',
+      title: 'Decide what to open and what to keep',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests mix arrays, empty objects and arrays, null and undefined values, Dates, functions, Maps, a class instance with fields, and objects created with Object.create(null).',
+      ),
+      actions: [
+        'Open arrays and plain objects, those whose prototype is Object.prototype or null, and nothing else.',
+        'A container with no keys is a value: keep it under its own path.',
+        "typeof null is 'object', and so is typeof of a Date, a Map or a class instance: none of them is opened.",
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-order',
+    questionId: 'js-flatten-object-keys',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['depth-first', 'not a plain object']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-order',
+      title: 'Follow the input order, and check the input first',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests compare Object.keys of the result with the depth-first order of the input, and pass null, undefined, a number, a string, a boolean, a function, a Date, a Map, a Set, a regular expression and a class instance as the input.',
+      ),
+      actions: [
+        'Finish everything under a key before moving on to the next key of the same object.',
+        'Throw a TypeError before walking when the input is not a plain object or an array.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-default',
+    questionId: 'js-flatten-object-keys',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-default',
+      title: 'Build the dotted keys first',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test compares the result with an object whose keys are paths joined with dots.',
+      ),
+      actions: [
+        "Make flattenObject({ a: { b: { c: 1 } }, d: 2 }) return { 'a.b.c': 1, d: 2 } first, carrying the path down as you go.",
+        'Then add arrays, empty containers, values that are not plain objects, and cycles.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-expect-matchers-equality',
+    questionId: 'js-expect-matchers',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'toBe passes only',
+        'toEqual compares arrays',
+        'toEqual compares plain objects',
+        'toEqual compares primitives',
+        'set to undefined',
+        'array with a plain object',
+        'any other object',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-expect-matchers-equality',
+      title: 'Settle what equal means for each kind of value',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests compare NaN, 0 and -0, arrays of different lengths, objects with keys in another order or set to undefined, arrays against objects, and dates and class instances.',
+      ),
+      actions: [
+        'Use one rule for primitives in toBe and toEqual: NaN equals NaN, 0 does not equal -0.',
+        'Compare arrays by length and then item by item; compare only objects whose prototype is Object.prototype or null by their keys, from both sides.',
+        'Leave out properties whose value is undefined before counting keys, but never array items; any other object equals only itself.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-expect-matchers-throw',
+    questionId: 'js-expect-matchers',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'throws anything',
+        'returns normally',
+        'calls the function once',
+        'only toThrow calls',
+        'toThrow with a class',
+        'toThrow with a string',
+        'not.toThrow passes',
+        'not a function',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-expect-matchers-throw',
+      title: 'Call the function once and remember whether it threw',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests throw errors, strings, undefined and objects with and without a string message, expect a class or part of a message, count the calls, and pass values that are not functions.',
+      ),
+      actions: [
+        'Call the function inside toThrow, each time toThrow runs and never earlier, and set a flag in the catch block: a function may throw undefined, null or 0.',
+        'Match a class with instanceof, and a string against the message property when it is a string, or the thrown value as text otherwise.',
+        'Throw a TypeError for a value that is not a function before any check runs, so not cannot turn it into a pass.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-expect-matchers-report',
+    questionId: 'js-expect-matchers',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['returns undefined', 'named AssertionError', 'messages', 'not passes exactly', 'reading not']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-expect-matchers-report',
+      title: 'Report a failure the same way from every matcher',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read what a passing matcher returns, the name and message of the error a failing one throws, and whether reading not changes the matchers it came from.',
+      ),
+      actions: [
+        "Return nothing from a passing matcher, and throw an Error with the name 'AssertionError' from a failing one.",
+        'Build each message from format() and the words of the matcher, with not before to in the inverted set.',
+        'Give not its own set of matchers instead of a flag on the plain set.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-expect-matchers-default',
+    questionId: 'js-expect-matchers',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-expect-matchers-default',
+      title: 'Make toBe pass and fail first',
+      why: buildProgressAwareWhy(snapshot, 'Every test calls check(value) and then a matcher, and expects undefined when the check passes or an AssertionError when it fails.'),
+      actions: [
+        'Return an object whose toBe compares actual and expected with Object.is and throws an AssertionError when they differ.',
+        'Then add toEqual and toThrow, and a not property with the same three matchers, inverted.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-dom-to-html-string-escaping',
+    questionId: 'js-dom-to-html-string',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['escapes &', 'escapes attribute values', 'number as text', '0 and the empty string', 'renders nothing']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dom-to-html-string-escaping',
+      title: 'Escape every character once, and keep 0',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests put each of the five special characters, several times over, into text and attribute values, and pass 0, the empty string, null and the booleans as children and values.',
+      ),
+      actions: [
+        'Replace every match, not only the first, and make sure the ampersand of an entity you already wrote is not escaped a second time.',
+        'Escape attribute values with the same rule as text.',
+        'Leave out only null, undefined, true and false: 0 and the empty string are real values.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-dom-to-html-string-elements',
+    questionId: 'js-dom-to-html-string',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['void element', 'bare attribute name', 'order given', 'without children', 'children inside it']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dom-to-html-string-elements',
+      title: 'Follow the HTML rules for tags and attributes',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read the exact text of void elements, boolean attributes, attributes in a given order and elements with no children.',
+      ),
+      actions: [
+        'Write the thirteen void elements as an opening tag only, with no slash, and throw when one of them has children.',
+        'For true write the attribute name alone; for false, null and undefined leave the attribute out.',
+        'Keep the attributes in the order attrs gives them, and give every other element a closing tag, even with no children.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-dom-to-html-string-input',
+    questionId: 'js-dom-to-html-string',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['not a valid name', 'attribute name that is not valid', 'attribute value that is not', 'node that is not', 'input unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dom-to-html-string-input',
+      title: 'Refuse what cannot be written safely',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass tags and attribute names with spaces, quotes and brackets, attribute values that are arrays, objects or functions, nodes that are functions or nested arrays, and compare the input before and after.',
+      ),
+      actions: [
+        'Check tag names and attribute names against the patterns on the page before writing them, and throw a TypeError when they do not match.',
+        'Accept only strings, numbers, booleans, null and undefined as attribute values, and only elements, strings, numbers, booleans, null and undefined as nodes.',
+        'Read defaults into local variables instead of writing them onto the nodes you were given.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-dom-to-html-string-default',
+    questionId: 'js-dom-to-html-string',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dom-to-html-string-default',
+      title: 'Render one element with text first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes a node to toHtml and compares the exact string it returns, or expects a TypeError.'),
+      actions: [
+        'Make a string return itself, escaped, and an element return its opening tag, its rendered children and its closing tag.',
+        'Then add the attributes, the void elements and the checks that throw a TypeError.',
+      ],
+      confidence: 0.7,
     }),
   },
 ];

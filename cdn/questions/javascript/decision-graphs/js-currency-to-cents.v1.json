@@ -1,0 +1,121 @@
+{
+  "questionId": "js-currency-to-cents",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const DIGITS = '0123456789';\n\n// The value of the digit character ch, or -1 when ch is not one of 0-9.\nfunction digitValue(ch) {\n  for (let digit = 0; digit < 10; digit += 1) {\n    if (ch === DIGITS[digit]) return digit;\n  }\n  return -1;\n}\n\nexport default function currencyToCents(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('currencyToCents: text must be a string');\n  }\n  const malformed = () => new SyntaxError(`currencyToCents: not a dollar amount: \"${text}\"`);\n  let i = 0;\n  const negative = text[i] === '-';\n  if (negative) i += 1;\n  if (text[i] === '$') i += 1;\n\n  // Whole dollars: digits, and when commas are used, one before every group of three.\n  let dollars = 0;\n  let digits = 0;\n  let groups = 0; // commas so far\n  let groupSize = 0; // digits since the start or the last comma\n  for (; i < text.length && text[i] !== '.'; i += 1) {\n    if (text[i] === ',') {\n      // The group a comma closes: one to three digits when it is the first, exactly three after that.\n      if (groupSize === 0 || groupSize > 3 || (groups > 0 && groupSize !== 3)) throw malformed();\n      groups += 1;\n      groupSize = 0;\n      continue;\n    }\n    const digit = digitValue(text[i]);\n    if (digit === -1) throw malformed();\n    dollars = dollars * 10 + digit;\n    digits += 1;\n    groupSize += 1;\n  }\n  if (digits === 0 || (groups > 0 && groupSize !== 3)) throw malformed();\n\n  // Cents: nothing, or a dot and one or two digits. One digit is tenths: '.5' is 50 cents.\n  let cents = 0;\n  if (i < text.length) {\n    const tens = digitValue(text[i + 1]);\n    const ones = i + 2 < text.length ? digitValue(text[i + 2]) : 0;\n    if (tens === -1 || ones === -1 || i + 3 < text.length) throw malformed();\n    cents = tens * 10 + ones;\n  }\n\n  // Exact up to the limit, and anything past it still compares as larger. Only a well-formed amount gets here.\n  const total = dollars * 100 + cents;\n  if (total > Number.MAX_SAFE_INTEGER) {\n    throw new RangeError('currencyToCents: the amount is past Number.MAX_SAFE_INTEGER cents');\n  }\n  return negative && total !== 0 ? -total : total;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-strings-only",
+          "title": "Refuse anything that is not a string",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "if (typeof text !== 'string') {"
+          },
+          "why": "A number such as 12.5 has already lost its formatting, and a String object or null is not text to parse. The wrong type gets its own error, a TypeError, before any character is read.",
+          "alternative": "Convert with String(text) and parse whatever comes out.",
+          "tradeoff": "12.5 would parse as 1250 cents, but 1e21 becomes '1e+21' and fails as a SyntaxError, and null fails as 'null': the error would describe the converted text, not the mistake."
+        },
+        {
+          "id": "n2-digit-without-built-ins",
+          "title": "Find a digit by its position in a string of digits",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (ch === DIGITS[digit]) return digit;"
+          },
+          "why": "The task rules out Number(), parseInt and charCodeAt, so a character's value comes from comparing it with '0' to '9'. The index where it matches is its value, and no match means the character is not a digit, which also catches spaces, letters and full-width digits.",
+          "alternative": "Subtract: ch - '0', or compare ch >= '0' && ch <= '9'.",
+          "tradeoff": "ch - '0' converts with the same rules as Number(), so ' ' - '0' is 0 and a space would pass as a zero; the comparison is safe for one character, but it still needs a conversion for the value."
+        },
+        {
+          "id": "n3-sign-then-dollar",
+          "title": "Take the minus, then the dollar sign, in that order",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const negative = text[i] === '-';"
+          },
+          "why": "Each prefix is optional, has one place, and is checked on its own: '-5' and '-12.50' are valid without a dollar sign. Reading them in a fixed order means '$-5' and '--$5' leave a minus for the digit loop to refuse, with no extra rule.",
+          "alternative": "Expect a dollar sign right after a minus, or skip any mix of signs and dollar signs before the digits.",
+          "tradeoff": "The first rejects '-5', which the format allows. The second is more forgiving, but it accepts '$-5', '-$-5' and '$$5', and then the meaning of a second minus has to be decided."
+        },
+        {
+          "id": "n4-comma-groups",
+          "title": "Check each group when its comma arrives",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "if (groupSize === 0 || groupSize > 3 || (groups > 0 && groupSize !== 3)) throw malformed();"
+          },
+          "why": "A comma closes the group before it. The first group may be one to three digits, every later group exactly three, and a comma with no digits before it is never right. Checking at the comma catches ',123', '1,,234', '1234,567' and a short or long middle group, as in '1,23,456' or '1,2345,678', without looking back.",
+          "alternative": "Remove the commas first, or check only that every group has one to three digits.",
+          "tradeoff": "Removing them reads '1,23' and '12,34' as 123 and 1234 dollars, which is exactly the misread the format exists to prevent. The one-to-three check accepts '1,23,456', the Indian grouping, which this format does not use."
+        },
+        {
+          "id": "n5-horner-accumulation",
+          "title": "Add the digits up as an integer",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "dollars = dollars * 10 + digit;"
+          },
+          "why": "Multiplying by 10 and adding the next digit builds the whole dollars exactly, with no floating-point fraction anywhere, as long as the total stays within the safe integer range. A leading zero adds nothing, so '$007' is 7 dollars and '$0,123' is 123, with no rule of their own.",
+          "alternative": "Parse the whole amount as a float and multiply by 100.",
+          "tradeoff": "Built-ins aside, a float cannot hold every cent above about 35 trillion dollars, so '$90071992547409.07' would come out a cent off even after rounding."
+        },
+        {
+          "id": "n6-finish-the-whole-part",
+          "title": "Require digits, and a full last group",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "if (digits === 0 || (groups > 0 && groupSize !== 3)) throw malformed();"
+          },
+          "why": "The comma check only sees groups that a comma closes. The last group ends at the dot or at the end of the text, so it is checked here: '12,34' and '1,234,' fail. No digit at all covers '', '-', '$' and '$.50'.",
+          "alternative": "Treat missing whole dollars as zero, so '$.50' is 50 cents.",
+          "tradeoff": "Some formats allow '.50', but '' and '-' would then be valid amounts of zero, and an empty form field would turn into a price."
+        },
+        {
+          "id": "n7-one-digit-is-tenths",
+          "title": "Read one cent digit as tenths",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "const ones = i + 2 < text.length ? digitValue(text[i + 2]) : 0;"
+          },
+          "why": "'$1.5' is a dollar fifty, so a single cent digit is worth ten cents. Reading the tens digit first and the ones digit only when it is there gives 50 for '.5' and 5 for '.05'.",
+          "alternative": "Read the digits after the dot as one integer.",
+          "tradeoff": "That reads '.5' as 5 cents, and it only works when there are always two digits."
+        },
+        {
+          "id": "n8-range-after-format",
+          "title": "Check the range only after the whole string is read",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "if (total > Number.MAX_SAFE_INTEGER) {"
+          },
+          "why": "Below the limit every step is exact, and an amount past it rounds to a value that still compares as larger, so one check at the end is enough. Placed after the parse, it also gives the contract its order: a malformed string is a SyntaxError whatever its size.",
+          "alternative": "Throw as soon as the running total passes the limit.",
+          "tradeoff": "It stops early on long input, but a long string with a typo near its end then throws a RangeError instead of the SyntaxError the contract asks for."
+        },
+        {
+          "id": "n9-no-negative-zero",
+          "title": "Never return -0",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "return negative && total !== 0 ? -total : total;"
+          },
+          "why": "Negating 0 gives -0, which equals 0 with === but not with Object.is, and prints as '-0' in some formatters. An amount of zero has no sign, so it returns 0.",
+          "alternative": "Return -total whenever there was a minus sign.",
+          "tradeoff": "It is one condition shorter, and '-$0.00' becomes -0."
+        }
+      ]
+    }
+  }
+}

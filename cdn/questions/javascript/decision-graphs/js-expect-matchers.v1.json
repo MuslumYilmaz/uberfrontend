@@ -1,0 +1,121 @@
+{
+  "questionId": "js-expect-matchers",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Given: writes a value for a failure message. Strings get double quotes, -0 keeps its sign, arrays and\n// plain objects show their contents, and a function shows its name. Use it for every value a message shows.\nfunction format(value) {\n  if (typeof value === 'string') return JSON.stringify(value);\n  if (Object.is(value, -0)) return '-0';\n  if (typeof value === 'function') return `[Function ${value.name || 'anonymous'}]`;\n  if (Array.isArray(value)) return `[${value.map((item) => format(item)).join(', ')}]`;\n  if (value !== null && typeof value === 'object') {\n    const proto = Object.getPrototypeOf(value);\n    if (proto === Object.prototype || proto === null) {\n      const fields = Object.keys(value).map((key) => `${key}: ${format(value[key])}`);\n      return fields.length > 0 ? `{ ${fields.join(', ')} }` : '{}';\n    }\n  }\n  return String(value);\n}\n\n// Arrays, and objects whose prototype is Object.prototype or null, are compared by content; nothing else is.\nconst isPlainObject = (value) => {\n  if (value === null || typeof value !== 'object') return false;\n  const proto = Object.getPrototypeOf(value);\n  return proto === Object.prototype || proto === null;\n};\n\n// A property whose value is undefined counts as missing.\nconst definedKeys = (object) => Object.keys(object).filter((key) => object[key] !== undefined);\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (Array.isArray(a) || Array.isArray(b)) {\n    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;\n    for (let index = 0; index < a.length; index += 1) {\n      if (!deepEqual(a[index], b[index])) return false;\n    }\n    return true;\n  }\n  if (!isPlainObject(a) || !isPlainObject(b)) return false;\n  const keys = definedKeys(a);\n  if (keys.length !== definedKeys(b).length) return false;\n  return keys.every((key) => Object.hasOwn(b, key) && deepEqual(a[key], b[key]));\n}\n\n// What toThrow matches a string against: the message of an error, or the thrown value as text.\nconst messageOf = (thrown) =>\n  thrown !== null && thrown !== undefined && typeof thrown.message === 'string' ? thrown.message : String(thrown);\n\nfunction fail(message) {\n  const error = new Error(message);\n  error.name = 'AssertionError';\n  throw error;\n}\n\nfunction matchers(actual, negated) {\n  const not = negated ? 'not ' : '';\n  // The plain set fails when a check does not hold; the inverted set fails when it does.\n  const assert = (holds, message) => {\n    if (holds === negated) fail(message);\n  };\n  return {\n    toBe(expected) {\n      assert(Object.is(actual, expected), `Expected ${format(actual)} ${not}to be ${format(expected)}`);\n    },\n    toEqual(expected) {\n      assert(deepEqual(actual, expected), `Expected ${format(actual)} ${not}to equal ${format(expected)}`);\n    },\n    toThrow(expected) {\n      // A value that cannot be called is a mistake in the test, not a failed check, so not must not turn it into a pass.\n      if (typeof actual !== 'function') throw new TypeError(`toThrow needs a function to call, not ${format(actual)}`);\n      let threw = false;\n      let thrown;\n      try {\n        actual();\n      } catch (error) {\n        threw = true;\n        thrown = error;\n      }\n      let holds = threw;\n      if (threw && typeof expected === 'function') holds = thrown instanceof expected;\n      if (threw && typeof expected === 'string') holds = messageOf(thrown).includes(expected);\n      const named = expected === undefined ? '' : ` ${typeof expected === 'function' ? expected.name : format(expected)}`;\n      assert(holds, `Expected the function ${not}to throw${named}`);\n    },\n  };\n}\n\nexport default function check(actual) {\n  return { ...matchers(actual, false), not: matchers(actual, true) };\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-assert",
+          "title": "Throw from one place for both sets",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "if (holds === negated) fail(message);"
+          },
+          "why": "Every matcher only works out whether its check holds. A plain matcher fails when the check does not hold and an inverted one when it does, so comparing the result with negated covers both, and not needs no code of its own.",
+          "alternative": "Write each matcher twice, once for the plain set and once for not.",
+          "tradeoff": "Each copy can be read on its own, but six matchers drift apart: a fix to toEqual has to be made twice, and a forgotten copy inverts the wrong way."
+        },
+        {
+          "id": "n2-name-the-error",
+          "title": "Name the error AssertionError",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "error.name = 'AssertionError';"
+          },
+          "why": "A failed check and a crash in the code under test both end the test with an Error. The name tells them apart in a report, and lets a caller tell a failed assertion from a TypeError thrown by a mistake in the test.",
+          "alternative": "Throw a plain Error.",
+          "tradeoff": "Simpler, but a failed check and a bug in the matcher look the same, and nothing can tell them apart without reading the message."
+        },
+        {
+          "id": "n3-same-value-first",
+          "title": "Start every comparison with Object.is",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "if (Object.is(a, b)) return true;"
+          },
+          "why": "Equal primitives, NaN against NaN and the same object twice all pass at once, and 0 against -0 falls through to a comparison that fails, so primitives follow the toBe rule without a case of their own.",
+          "alternative": "Start with ===.",
+          "tradeoff": "NaN would never equal NaN and 0 would equal -0, so toEqual would disagree with toBe on primitives."
+        },
+        {
+          "id": "n4-arrays-by-length-and-items",
+          "title": "Compare arrays by length and item",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;"
+          },
+          "why": "Both values must be arrays, so an array never equals an object with the same keys, and a length check first makes an extra item on either side fail. The items are then compared in order, undefined ones included.",
+          "alternative": "Compare arrays through Object.keys like objects.",
+          "tradeoff": "Less code, but [] equals {} and ['a'] equals { 0: 'a' }, and the rule that drops undefined properties would then drop undefined items too."
+        },
+        {
+          "id": "n5-plain-objects-only",
+          "title": "Compare only plain objects by content",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "return proto === Object.prototype || proto === null;"
+          },
+          "why": "A Date keeps its time in an internal slot and has no own keys, so comparing keys would call every two Dates equal. Limiting content comparison to objects from {} or with a null prototype makes every other object equal only to itself, as the task defines.",
+          "alternative": "Compare any object by its own keys.",
+          "tradeoff": "Class instances with equal fields would match, but so would any two Dates, Maps or Sets, which is a false pass the tests catch."
+        },
+        {
+          "id": "n6-undefined-counts-as-missing",
+          "title": "Drop properties whose value is undefined",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "const definedKeys = (object) => Object.keys(object).filter((key) => object[key] !== undefined);"
+          },
+          "why": "Reading a missing property and one set to undefined gives the same value, and the task treats them alike. Counting only defined keys on both sides makes { a: 1, b: undefined } equal { a: 1 } in either order, while the count still catches a real extra key.",
+          "alternative": "Count every own key.",
+          "tradeoff": "That is the stricter rule Jest calls toStrictEqual: useful when an explicit undefined matters, but it is not the rule this toEqual states."
+        },
+        {
+          "id": "n7-misuse-is-not-a-failure",
+          "title": "Throw a TypeError before assert for a value that cannot be called",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "if (typeof actual !== 'function') throw new TypeError"
+          },
+          "why": "toThrow on a number is a bug in the test. Throwing before assert runs means not.toThrow cannot invert it into a pass, so a misuse is reported instead of silently passing.",
+          "alternative": "Treat a value that is not a function as a function that does not throw.",
+          "tradeoff": "not.toThrow would then pass for any value, and a test that forgot to wrap its call in a function would never notice."
+        },
+        {
+          "id": "n8-flag-the-throw",
+          "title": "Record that the call threw, not only what it threw",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "threw = true;"
+          },
+          "why": "JavaScript can throw any value, undefined and 0 included, so checking the caught value for truthiness would read throw undefined as no throw; a separate flag is set only in the catch block. The rest of toThrow tests for presence in the same way: an expected value counts as given whenever it is not undefined, so toThrow('') still writes \"\" in its message, and a message property counts only when it is a string, so a thrown { message: 42 } is matched as [object Object], the thrown value converted to text.",
+          "alternative": "Test the caught value, the expected value and the message property for truthiness.",
+          "tradeoff": "Shorter, but throw undefined, null or 0 would look like a normal return, toThrow('') would drop the \"\" from its message, and { message: 42 } would be matched as 42."
+        },
+        {
+          "id": "n9-not-built-once",
+          "title": "Build not as a separate set of matchers",
+          "anchor": {
+            "lineStart": 87,
+            "lineEnd": 87,
+            "snippet": "return { ...matchers(actual, false), not: matchers(actual, true) };"
+          },
+          "why": "check only builds the two sets of matchers and never calls actual, so a function handed to toBe or toEqual is compared, not run, and each toThrow call runs it afresh. not is a plain property holding its own matchers, so reading it changes no state, and the plain matchers keep working after a check through not.",
+          "alternative": "Call actual once in check and keep the outcome for toThrow, or make not a getter that sets a negated flag on the same object.",
+          "tradeoff": "Caching saves a call, but it runs functions that are only compared, before any toThrow asks for it, and a second toThrow reuses the first outcome. The flag reads well in a chain, but it stays set, and later checks on the same object run inverted."
+        }
+      ]
+    }
+  }
+}

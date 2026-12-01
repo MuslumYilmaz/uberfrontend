@@ -1,0 +1,97 @@
+{
+  "questionId": "react-minesweeper",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\n/** The board: 6 rows and 6 columns, numbered from 0 at the top left. */\nexport const ROWS = 6;\nexport const COLS = 6;\n\n/** Given: where the mines are, as [row, column], so every run and every check sees the same board. */\nexport const MINES: Array<[number, number]> = [\n  [2, 4],\n  [3, 0],\n  [4, 2],\n  [4, 5],\n  [5, 1],\n];\n\nexport const isMine = (row: number, col: number) => MINES.some(([r, c]) => r === row && c === col);\n\n/** What a cell shows, as its data-state attribute reads. */\nexport type CellState = 'hidden' | 'flagged' | 'open' | 'mine';\n\n/** Given: what a cell announces; count is the number of mines among its neighbours. */\nexport function cellLabel(row: number, col: number, state: CellState, count: number): string {\n  const shows = state !== 'open' ? state : count === 0 ? 'no mines around' : `${count} ${count === 1 ? 'mine' : 'mines'} around`;\n  return `Row ${row + 1}, column ${col + 1}: ${shows}`;\n}\n\ntype Status = 'playing' | 'won' | 'lost';\n\nconst STATUS_TEXT: Record<Status, string> = { playing: 'Playing', won: 'You win', lost: 'You lose' };\n\n/** The up to eight cells around a cell that are on the board. */\nfunction neighbours(row: number, col: number): Array<[number, number]> {\n  const around: Array<[number, number]> = [];\n  for (let dr = -1; dr <= 1; dr += 1) {\n    for (let dc = -1; dc <= 1; dc += 1) {\n      const r = row + dr;\n      const c = col + dc;\n      if ((dr !== 0 || dc !== 0) && r >= 0 && r < ROWS && c >= 0 && c < COLS) around.push([r, c]);\n    }\n  }\n  return around;\n}\n\n/** How many mines touch each cell, worked out once because the mines never move. */\nconst COUNTS = Array.from({ length: ROWS }, (_, row) =>\n  Array.from({ length: COLS }, (_, col) => neighbours(row, col).filter(([r, c]) => isMine(r, c)).length),\n);\n\nconst SAFE_CELLS = ROWS * COLS - MINES.length;\n\nconst hiddenBoard = (): CellState[][] => Array.from({ length: ROWS }, () => Array<CellState>(COLS).fill('hidden'));\n\nexport default function App() {\n  const [cells, setCells] = useState<CellState[][]>(hiddenBoard);\n  const [flagMode, setFlagMode] = useState(false);\n  const [status, setStatus] = useState<Status>('playing');\n\n  const over = status !== 'playing';\n  const flags = cells.flat().filter((state) => state === 'flagged').length;\n\n  const open = (row: number, col: number) => {\n    const next = cells.map((states) => [...states]);\n    if (isMine(row, col)) {\n      for (const [r, c] of MINES) if (next[r][c] === 'hidden') next[r][c] = 'mine';\n      setCells(next);\n      setStatus('lost');\n      return;\n    }\n    next[row][col] = 'open';\n    const queue: Array<[number, number]> = [[row, col]];\n    for (let i = 0; i < queue.length; i += 1) {\n      const [r, c] = queue[i];\n      if (COUNTS[r][c] > 0) continue;\n      for (const [nr, nc] of neighbours(r, c)) {\n        if (next[nr][nc] !== 'hidden') continue;\n        next[nr][nc] = 'open';\n        queue.push([nr, nc]);\n      }\n    }\n    setCells(next);\n    if (next.flat().filter((state) => state === 'open').length === SAFE_CELLS) setStatus('won');\n  };\n\n  const press = (row: number, col: number) => {\n    if (over) return;\n    const state = cells[row][col];\n    if (flagMode) {\n      if (state === 'open') return;\n      const next = cells.map((states) => [...states]);\n      next[row][col] = state === 'flagged' ? 'hidden' : 'flagged';\n      setCells(next);\n      return;\n    }\n    if (state === 'hidden') open(row, col);\n  };\n\n  const restart = () => {\n    setCells(hiddenBoard());\n    setFlagMode(false);\n    setStatus('playing');\n  };\n\n  return (\n    <main className=\"game\">\n      <h1 className=\"game-title\">Minesweeper</h1>\n      <div className=\"bar\">\n        <p className=\"mines-left\">Mines left: {MINES.length - flags}</p>\n        <button type=\"button\" className=\"flag-mode\" aria-pressed={flagMode} onClick={() => setFlagMode(!flagMode)}>\n          Flag mode\n        </button>\n        <button type=\"button\" className=\"restart\" onClick={restart}>\n          New game\n        </button>\n      </div>\n      <p className=\"status\" role=\"status\">\n        {STATUS_TEXT[status]}\n      </p>\n      <div className=\"board\" role=\"group\" aria-label=\"Minefield\">\n        {cells.flat().map((state, index) => {\n          const row = Math.floor(index / COLS);\n          const col = index % COLS;\n          const count = COUNTS[row][col];\n          return (\n            <button\n              key={index}\n              type=\"button\"\n              className=\"cell\"\n              data-state={state}\n              aria-label={cellLabel(row, col, state, count)}\n              disabled={over}\n              onClick={() => press(row, col)}\n            >\n              {state === 'open' && count > 0 ? count : state === 'flagged' ? '⚑' : state === 'mine' ? '✹' : ''}\n            </button>\n          );\n        })}\n      </div>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-counts-once",
+          "title": "Neighbour counts are worked out once",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "const COUNTS = Array.from({ length: ROWS }, (_, row) =>"
+          },
+          "why": "The mines are fixed, so the counts never change; computing them once keeps render to reading numbers.",
+          "alternative": "Count the neighbours of a cell each time it renders.",
+          "tradeoff": "Also correct at 36 cells, but it repeats the same work on every render and in every flood step."
+        },
+        {
+          "id": "n2-on-board",
+          "title": "Neighbours are only the cells on the board",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "if ((dr !== 0 || dc !== 0) && r >= 0 && r < ROWS && c >= 0 && c < COLS) around.push([r, c]);"
+          },
+          "why": "Edge and corner cells have five and three neighbours; filtering here keeps every caller from reading outside the grid.",
+          "alternative": "Pad the board with a ring of empty cells.",
+          "tradeoff": "Padding removes the bounds checks but shifts every index by one, which the markup then has to undo."
+        },
+        {
+          "id": "n3-flag-mode",
+          "title": "Flag mode decides what a click means",
+          "anchor": {
+            "lineStart": 88,
+            "lineEnd": 88,
+            "snippet": "if (flagMode) {"
+          },
+          "why": "One click handler with a mode works for mouse, touch and keyboard alike, since every cell is a button.",
+          "alternative": "Flag on a right-click.",
+          "tradeoff": "That is what desktop players expect, but a touch screen and a keyboard have no right-click, so it works best next to a mode or a key."
+        },
+        {
+          "id": "n4-loss",
+          "title": "A mine reveals the others and keeps the flags",
+          "anchor": {
+            "lineStart": 65,
+            "lineEnd": 65,
+            "snippet": "for (const [r, c] of MINES) if (next[r][c] === 'hidden') next[r][c] = 'mine';"
+          },
+          "why": "The player sees where every mine was, and the flags they placed stay as they were.",
+          "alternative": "Reveal only the mine that was opened.",
+          "tradeoff": "Less to draw, but the player cannot see which of their guesses were right."
+        },
+        {
+          "id": "n5-queue",
+          "title": "The empty area opens through a queue",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "const queue: Array<[number, number]> = [[row, col]];"
+          },
+          "why": "A loop over a growing array opens the area breadth first without recursion, and the open state doubles as the visited mark.",
+          "alternative": "Recurse into each neighbour.",
+          "tradeoff": "Recursion reads naturally and is fine on a small board, but a large board can exhaust the call stack."
+        },
+        {
+          "id": "n6-stop-at-numbers",
+          "title": "Numbered cells open but go no further",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "if (COUNTS[r][c] > 0) continue;"
+          },
+          "why": "A number tells the player a mine is near, so the area stops there; going on would open mines.",
+          "alternative": "Open the neighbours of every opened cell.",
+          "tradeoff": "That spreads past the numbers and reaches the mines behind them."
+        },
+        {
+          "id": "n7-win",
+          "title": "The win is counted on the new board",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "if (next.flat().filter((state) => state === 'open').length === SAFE_CELLS) setStatus('won');"
+          },
+          "why": "Counting open cells on the board just built gives the exact number after the move, however many cells it opened.",
+          "alternative": "Keep a running count of opened cells.",
+          "tradeoff": "A counter has to be told exactly how many cells each move opened and reset on a new game; one slip ends the game early or never."
+        }
+      ]
+    }
+  }
+}

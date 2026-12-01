@@ -478,6 +478,22 @@
         ]
       },
       {
+        "id": "react-memory-card-game",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Memory Card Game: Pairs, Moves and Restart",
+        "access": "premium",
+        "route": "/react/coding/react-memory-card-game",
+        "sources": [
+          {
+            "label": "FrontendLead: Anduril frontend interview, March 2025",
+            "url": "https://frontendlead.com/discuss/t/anduril-frontend-codepen/1622",
+            "publisher": "FrontendLead",
+            "date": "2025-03"
+          }
+        ]
+      },
+      {
         "id": "react-countdown-timer",
         "kind": "coding",
         "tech": "react",
@@ -490,6 +506,27 @@
             "url": "https://www.jointaro.com/interviews/companies/anduril/experiences/software-engineer-united-states-december-24-2024-no-offer-positive-64f81210/",
             "publisher": "Taro",
             "date": "2024-12"
+          }
+        ]
+      },
+      {
+        "id": "object-triage-console",
+        "kind": "system-design",
+        "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+        "access": "premium",
+        "route": "/system-design/object-triage-console",
+        "sources": [
+          {
+            "label": "FrontendLead: Anduril senior front end engineer onsite, May 2025",
+            "url": "https://frontendlead.com/discuss/t/anduril-senior-front-end-engineer-onsite-interview/1905",
+            "publisher": "FrontendLead",
+            "date": "2025-05"
+          },
+          {
+            "label": "Greenhouse: Anduril Frontend Software Engineer posting, Costa Mesa",
+            "url": "https://boards.greenhouse.io/andurilindustries/jobs/5147775007",
+            "publisher": "Greenhouse",
+            "date": "2026-06"
           }
         ]
       }
@@ -524,6 +561,38 @@
             "url": "https://leetcode.com/discuss/post/6979238/",
             "publisher": "LeetCode Discuss",
             "date": "2025-07"
+          }
+        ]
+      },
+      {
+        "id": "react-dice-roller",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Dice Roller That Counts Up to Its Roll",
+        "access": "free",
+        "route": "/react/coding/react-dice-roller",
+        "sources": [
+          {
+            "label": "Taro: Apple senior frontend engineer (React) interview, Austin, August 2026",
+            "url": "https://www.jointaro.com/interviews/companies/apple/experiences/senior-frontend-engineer-react-austin-texas-august-12-2026-no-offer-positive-c90210be/",
+            "publisher": "Taro",
+            "date": "2026-08"
+          }
+        ]
+      },
+      {
+        "id": "html-fix-broken-page",
+        "kind": "coding",
+        "tech": "html",
+        "title": "Fix the Mistakes in a Broken HTML Page",
+        "access": "free",
+        "route": "/html/coding/html-fix-broken-page",
+        "sources": [
+          {
+            "label": "Taro: Apple front end developer interview, 2022 (approximate date)",
+            "url": "https://www.jointaro.com/interviews/companies/apple/experiences/front-end-developer-cupertino-ca-july-1-2022-no-offer-negative-9299c7ea/",
+            "publisher": "Taro",
+            "date": "2022-07"
           }
         ]
       },
@@ -932,6 +1001,22 @@
             "date": "2024-09"
           }
         ]
+      },
+      {
+        "id": "js-dom-to-html-string",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Render a DOM Object Tree to an HTML String",
+        "access": "premium",
+        "route": "/javascript/coding/js-dom-to-html-string",
+        "sources": [
+          {
+            "label": "Taro: ByteDance frontend engineer interview, Singapore, 2025",
+            "url": "https://www.jointaro.com/interviews/companies/tiktok/experiences/frontend-engineer-singapore-september-16-2025-no-offer-neutral-cc1b7edd/",
+            "publisher": "Taro",
+            "date": "2025-09"
+          }
+        ]
       }
     ],
     "capital-one": [
@@ -948,6 +1033,22 @@
             "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-web-front-end-engineer-mclean-va-february-1-2023-no-offer-negative-b9f0a15e/",
             "publisher": "Taro",
             "date": "2023-02"
+          }
+        ]
+      },
+      {
+        "id": "react-minesweeper",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Minesweeper With Flood Opening and Flags",
+        "access": "free",
+        "route": "/react/coding/react-minesweeper",
+        "sources": [
+          {
+            "label": "Taro: Capital One front end developer interview, San Francisco, March 2020",
+            "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/front-end-developer-san-francisco-ca-march-11-2020-no-offer-positive-918799ef/",
+            "publisher": "Taro",
+            "date": "2020-03"
           }
         ]
       },
@@ -1722,6 +1823,22 @@
         ]
       },
       {
+        "id": "react-doc-outline",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Document Outline Built From Its Headings",
+        "access": "premium",
+        "route": "/react/coding/react-doc-outline",
+        "sources": [
+          {
+            "label": "Blind: Google frontend interview questions thread, November 2026",
+            "url": "https://www.teamblind.com/post/google-frontend-interview-questions-thread-yqyqmvon",
+            "publisher": "Blind",
+            "date": "2026-11"
+          }
+        ]
+      },
+      {
         "id": "js-promise-all",
         "kind": "coding",
         "tech": "javascript",
@@ -1806,6 +1923,22 @@
             "url": "https://leetcode.com/discuss/post/7320927/",
             "publisher": "LeetCode Discuss",
             "date": "2025-11"
+          }
+        ]
+      },
+      {
+        "id": "js-currency-to-cents",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Convert a Dollar String to Integer Cents by Hand",
+        "access": "premium",
+        "route": "/javascript/coding/js-currency-to-cents",
+        "sources": [
+          {
+            "label": "Taro: Intuit staff frontend engineer interview, United States, 2024",
+            "url": "https://www.jointaro.com/interviews/companies/intuit/experiences/staff-frontend-engineer-united-states-august-1-2024-no-offer-negative-3a91fb0d/",
+            "publisher": "Taro",
+            "date": "2024-08"
           }
         ]
       },
@@ -2103,6 +2236,28 @@
         ]
       },
       {
+        "id": "js-hash-map-class",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Hash Map Class: Buckets, Collisions and Resizing",
+        "access": "premium",
+        "route": "/javascript/coding/js-hash-map-class",
+        "sources": [
+          {
+            "label": "Blind: Meta front end phone interview, 2023",
+            "url": "https://www.teamblind.com/post/meta-front-end-phone-interview-beroc46d",
+            "publisher": "Blind",
+            "date": "2023-09"
+          },
+          {
+            "label": "Blind: Meta frontend interview question list, 2021",
+            "url": "https://www.teamblind.com/post/Went-through-Frontend-Interviews-recently-here-are-the-kinda-questions-they-ask-dbyQb3ob",
+            "publisher": "Blind",
+            "date": "2021-10"
+          }
+        ]
+      },
+      {
         "id": "js-array-prototype-map",
         "kind": "coding",
         "tech": "javascript",
@@ -2166,6 +2321,62 @@
         ]
       }
     ],
+    "microsoft": [
+      {
+        "id": "js-promise-polyfill",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Implement Promise from Scratch: then, catch and finally",
+        "access": "premium",
+        "route": "/javascript/coding/js-promise-polyfill",
+        "sources": [
+          {
+            "label": "dev.to: Microsoft Software Engineer II (UI) interview, India, 2020",
+            "url": "https://dev.to/dhilipkmr/software-engineer-2-ui-interview-at-microsoft-1i0b",
+            "publisher": "dev.to",
+            "date": "2020-10"
+          },
+          {
+            "label": "Taro: Microsoft front-end developer interview, Tel Aviv, 2022",
+            "url": "https://www.jointaro.com/interviews/companies/microsoft/experiences/front-end-developer-tel-aviv-yafo-october-1-2022-no-offer-negative-7d7887be/",
+            "publisher": "Taro",
+            "date": "2022-10"
+          }
+        ]
+      },
+      {
+        "id": "react-journey-date-calendar",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Journey Date Calendar With Month Navigation",
+        "access": "premium",
+        "route": "/react/coding/react-journey-date-calendar",
+        "sources": [
+          {
+            "label": "Taro: Microsoft frontend developer interview, Bengaluru, April 2020",
+            "url": "https://www.jointaro.com/interviews/companies/microsoft/experiences/frontend-developer-bengaluru-april-1-2020-no-offer-negative-4d89aa0e/",
+            "publisher": "Taro",
+            "date": "2020-04"
+          }
+        ]
+      },
+      {
+        "id": "css-loading-spinner",
+        "kind": "coding",
+        "tech": "css",
+        "title": "Loading Spinner in CSS Only",
+        "access": "free",
+        "route": "/css/coding/css-loading-spinner",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft SDE 2 (frontend) interview, July 2024",
+            "url": "https://leetcode.com/discuss/interview-experience/5456468/",
+            "publisher": "LeetCode",
+            "date": "2024-07"
+          }
+        ]
+      }
+    ],
     "netflix": [
       {
         "id": "js-debounce",
@@ -2184,6 +2395,22 @@
         ]
       },
       {
+        "id": "js-flatten-object-keys",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Flatten a Nested Object into Dot-Separated Keys",
+        "access": "free",
+        "route": "/javascript/coding/js-flatten-object-keys",
+        "sources": [
+          {
+            "label": "LeetCode: Netflix frontend engineer screen, Poland, December 2025",
+            "url": "https://leetcode.com/discuss/post/7421643/",
+            "publisher": "LeetCode",
+            "date": "2025-12"
+          }
+        ]
+      },
+      {
         "id": "react-debounced-search",
         "kind": "coding",
         "tech": "react",
@@ -2196,6 +2423,22 @@
             "url": "https://www.jointaro.com/interviews/companies/netflix/experiences/senior-frontend-engineer-warsaw-masovia-november-1-2024-no-offer-negative-c999399f/",
             "publisher": "Taro",
             "date": "2024-11"
+          }
+        ]
+      },
+      {
+        "id": "js-expect-matchers",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Test Matchers from Scratch: toBe, toEqual, not and toThrow",
+        "access": "premium",
+        "route": "/javascript/coding/js-expect-matchers",
+        "sources": [
+          {
+            "label": "LeetCode: Netflix frontend engineer screen, Poland, December 2025",
+            "url": "https://leetcode.com/discuss/post/7421643/",
+            "publisher": "LeetCode",
+            "date": "2025-12"
           }
         ]
       }
@@ -2214,6 +2457,38 @@
             "url": "https://www.jointaro.com/interviews/companies/openai/experiences/senior-frontend-software-engineer-united-states-may-30-2024-no-offer-negative-32a807aa/",
             "publisher": "Taro",
             "date": "2024-05"
+          }
+        ]
+      },
+      {
+        "id": "react-live-task-list",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Live Task List over a Mock API",
+        "access": "premium",
+        "route": "/react/coding/react-live-task-list",
+        "sources": [
+          {
+            "label": "PracHub: OpenAI full-stack software engineer interview, August 2026",
+            "url": "https://prachub.com/interview-experiences/openai-full-stack-engineer-interview-experience-ship-a-working-app-not-just-leetcode",
+            "publisher": "PracHub",
+            "date": "2026-08"
+          }
+        ]
+      },
+      {
+        "id": "react-toast-notifications",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Toast Notifications with a Queue and Timeouts",
+        "access": "premium",
+        "route": "/react/coding/react-toast-notifications",
+        "sources": [
+          {
+            "label": "FrontendLead: OpenAI tech screen, February 2026",
+            "url": "https://frontendlead.com/discuss/t/openai-tech-screen/3179",
+            "publisher": "FrontendLead",
+            "date": "2026-02"
           }
         ]
       },
@@ -2399,6 +2674,22 @@
         ]
       },
       {
+        "id": "react-poll-percentages",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Voting Poll with Whole Percentages That Add Up to 100",
+        "access": "premium",
+        "route": "/react/coding/react-poll-percentages",
+        "sources": [
+          {
+            "label": "LeetCode: ServiceNow software engineer (UI) interview, March 2025",
+            "url": "https://leetcode.com/discuss/post/6508672/",
+            "publisher": "LeetCode",
+            "date": "2025-03"
+          }
+        ]
+      },
+      {
         "id": "notification-toast-system",
         "kind": "system-design",
         "title": "Design a Toast Notification System",
@@ -2502,6 +2793,22 @@
         ]
       },
       {
+        "id": "js-thousands-separator",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Format a Number with Thousands Separators",
+        "access": "free",
+        "route": "/javascript/coding/js-thousands-separator",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend campus interview, July 2020",
+            "url": "https://www.nowcoder.com/discuss/463919",
+            "publisher": "Nowcoder",
+            "date": "2020-07"
+          }
+        ]
+      },
+      {
         "id": "js-implement-new",
         "kind": "coding",
         "tech": "javascript",
@@ -2566,6 +2873,22 @@
         ]
       },
       {
+        "id": "js-trim-by-hand",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Trim Whitespace from a String Without trim()",
+        "access": "free",
+        "route": "/javascript/coding/js-trim-by-hand",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend campus interview, August 2020",
+            "url": "https://www.nowcoder.com/discuss/353156758342410240",
+            "publisher": "Nowcoder",
+            "date": "2020-08"
+          }
+        ]
+      },
+      {
         "id": "js-valid-parentheses",
         "kind": "coding",
         "tech": "javascript",
@@ -2583,6 +2906,22 @@
       }
     ],
     "stripe": [
+      {
+        "id": "react-code-entry",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+        "access": "premium",
+        "route": "/react/coding/react-code-entry",
+        "sources": [
+          {
+            "label": "Taro: Stripe frontend engineer interview, San Francisco, August 2025",
+            "url": "https://www.jointaro.com/interviews/companies/stripe/experiences/frontend-engineer-san-francisco-ca-august-1-2025-no-offer-neutral-8ad7d78f/",
+            "publisher": "Taro",
+            "date": "2025-08"
+          }
+        ]
+      },
       {
         "id": "js-group-by",
         "kind": "coding",
@@ -2851,6 +3190,22 @@
     ],
     "uber": [
       {
+        "id": "js-chainable-ride-queue",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
+        "access": "premium",
+        "route": "/javascript/coding/js-chainable-ride-queue",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 (frontend) interview, India, June 2025",
+            "url": "https://leetcode.com/discuss/post/6820731/",
+            "publisher": "LeetCode",
+            "date": "2025-06"
+          }
+        ]
+      },
+      {
         "id": "js-concurrency-map-limit",
         "kind": "coding",
         "tech": "javascript",
@@ -2863,6 +3218,70 @@
             "url": "https://leetcode.com/discuss/post/2409192/",
             "publisher": "LeetCode Discuss",
             "date": "2022-08"
+          }
+        ]
+      },
+      {
+        "id": "react-connect-four",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Connect Four With Wins in Every Direction",
+        "access": "premium",
+        "route": "/react/coding/react-connect-four",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 (full-stack) interview experience, January 2026",
+            "url": "https://leetcode.com/discuss/post/7506720/",
+            "publisher": "LeetCode",
+            "date": "2026-01"
+          }
+        ]
+      },
+      {
+        "id": "js-dependency-task-runner",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
+        "access": "premium",
+        "route": "/javascript/coding/js-dependency-task-runner",
+        "sources": [
+          {
+            "label": "Taro: Uber frontend engineer II interview, Bengaluru, 2022",
+            "url": "https://www.jointaro.com/interviews/companies/uber/experiences/frontend-engineer-ii-bengaluru-april-1-2022-no-offer-positive-f0d40cc2/",
+            "publisher": "Taro",
+            "date": "2022-04"
+          }
+        ]
+      },
+      {
+        "id": "react-drag-drop-board",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Issue Board With Drag and Drop Between Columns",
+        "access": "premium",
+        "route": "/react/coding/react-drag-drop-board",
+        "sources": [
+          {
+            "label": "LeetCode: Uber frontend engineer (L5A) interview, September 2025",
+            "url": "https://leetcode.com/discuss/post/7228490/",
+            "publisher": "LeetCode",
+            "date": "2025-09"
+          }
+        ]
+      },
+      {
+        "id": "react-memory-card-game",
+        "kind": "coding",
+        "tech": "react",
+        "title": "Memory Card Game: Pairs, Moves and Restart",
+        "access": "premium",
+        "route": "/react/coding/react-memory-card-game",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 frontend interview, India, June 2025",
+            "url": "https://leetcode.com/discuss/post/6820731/",
+            "publisher": "LeetCode",
+            "date": "2025-06"
           }
         ]
       }
@@ -3205,6 +3624,28 @@
             "url": "https://www.jointaro.com/interviews/companies/xai/experiences/frontend-engineer-london-england-august-13-2025-no-offer-positive-45b410e6/",
             "publisher": "Taro",
             "date": "2025-08"
+          }
+        ]
+      },
+      {
+        "id": "css-iceland-flag",
+        "kind": "coding",
+        "tech": "css",
+        "title": "Flag of Iceland from a Measured Reference",
+        "access": "free",
+        "route": "/css/coding/css-iceland-flag",
+        "sources": [
+          {
+            "label": "FrontendLead: xAI senior front end engineer interview, round 2, December 2025",
+            "url": "https://frontendlead.com/discuss/t/xai-senior-front-end-engineer-interview-round-2/2969",
+            "publisher": "FrontendLead",
+            "date": "2025-12"
+          },
+          {
+            "label": "Built In London: xAI Frontend Engineer posting, February 2026",
+            "url": "https://www.builtinlondon.uk/job/frontend-engineer/7805551",
+            "publisher": "Built In London",
+            "date": "2026-02"
           }
         ]
       },

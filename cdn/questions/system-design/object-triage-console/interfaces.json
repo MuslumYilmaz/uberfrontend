@@ -1,0 +1,48 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface SnapshotPage {\n  reports: ObjectReport[];\n  tracks: ObjectTrack[];\n  seq: number;\n  nextCursor: string | null;\n}\n\ninterface SnapshotClient {\n  load(cursor: string | null, signal: AbortSignal): Promise<SnapshotPage>;\n}\n\ninterface ObjectStream {\n  open(\n    fromSeq: number,\n    onBatch: (events: StreamEvent[]) => void,\n    onConnection: (connection: Connection) => void,\n  ): () => void;\n}\n\ninterface FlagRequest {\n  status: TriageStatus;\n  baseVersion: number;\n  requestId: string;\n}\n\ntype FlagResult =\n  | { outcome: 'stored'; report: ObjectReport }\n  | { outcome: 'conflict'; report: ObjectReport }\n  | { outcome: 'gone' }\n  | { outcome: 'forbidden' };\n\ninterface FlagClient {\n  send(objectId: string, request: FlagRequest, signal: AbortSignal): Promise<FlagResult>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "object-triage-console-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Triage console API semantics",
+      "columns": [
+        "Request",
+        "Reply",
+        "Browser behavior"
+      ],
+      "rows": [
+        [
+          "GET /objects?status=unreviewed with a cursor",
+          "A page of reports and tracks, and the sequence number they reflect",
+          "Fill the store page by page; open the stream from the first page's number"
+        ],
+        [
+          "GET /objects/events from a sequence number",
+          "Server-sent events whose id is their sequence number",
+          "Apply in order; on reset, or a number the server no longer holds, reload the snapshot"
+        ],
+        [
+          "POST /objects/{id}/flag with status, baseVersion and requestId",
+          "200 with the stored record, 409 with the current one, 410 when the object is gone",
+          "Confirm the row, show the other flag, or remove the row"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Keyboard triage with a screen reader",
+      "text": "The queue is a listbox that keeps DOM focus while aria-activedescendant points at the active row, so a screen reader follows the active row. Rows carry aria-setsize and aria-posinset, so the count stays right while most rows are not rendered. Arrow keys move, K and U flag, Z undoes and N jumps to the newest arrivals; each key appears in aria-keyshortcuts and in a visible legend. A flag shows as an icon and a word, never color alone, and the live region announces a flag result or a conflict once and arrivals only as a count."
+    }
+  ]
+}

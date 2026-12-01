@@ -128,7 +128,9 @@ export type FrameworkTestStepType =
   | 'expectReferenced'
   | 'expectIndented'
   | 'expectPlaced'
+  | 'expectCentered'
   | 'fileDrag'
+  | 'dragDrop'
   | 'chooseFiles'
   | 'mockStorage'
   | 'expectStorage'
@@ -221,15 +223,22 @@ export type FrameworkTestStep = {
   /** expectLayout: how many columns and rows the matches form once laid out. */
   columns?: number;
   rows?: number;
-  /** expectIndented: the element the target must start further right than. */
+  /**
+   * expectIndented: the element the target must start further right than. expectCentered: the element the target must
+   * be centred in; the frame when left out.
+   */
   than?: { selector?: string; by?: FrameworkTestLocator };
-  /** drag: the element the press is released over. fileDrag: the element the pointer moves to (relatedTarget). */
+  /**
+   * drag: the element the press is released over. dragDrop: the element the dragged target is dropped on. fileDrag:
+   * the element the pointer moves to (relatedTarget).
+   */
   to?: { selector?: string; by?: FrameworkTestLocator };
   /**
    * drag: the elements the pointer passes over, in order, between the press and the release over `to`. With it (empty
    * too) the pointer travels with the button down and each element gets the out, leave, over, enter and move events a
    * browser sends, a frame apart; a page that captures the pointer gets them on the captured element. Without it, the
-   * drag is a press and a release only.
+   * drag is a press and a release only. dragDrop: the elements the dragged target passes over before `to`, each getting
+   * dragenter and dragover, then dragleave as it moves on.
    */
   through?: { selector?: string; by?: FrameworkTestLocator }[];
   /**
@@ -239,7 +248,10 @@ export type FrameworkTestStep = {
   files?: { name?: string; type?: string; size?: number }[];
   /** fileDrag: which drag event to send. */
   event?: 'dragenter' | 'dragover' | 'dragleave' | 'drop';
-  /** fileDrag: true when the page must cancel the event, false when it must not. */
+  /**
+   * fileDrag: true when the page must cancel the event, false when it must not. dragDrop: false when `to` must refuse
+   * the drop by leaving dragover alone; without it, `to` must accept the drop.
+   */
   cancelled?: boolean;
   /** mockStorage: the check's localStorage entries, set before the preview boots. */
   entries?: Record<string, string>;
@@ -250,9 +262,14 @@ export type FrameworkTestStep = {
   /**
    * scroll: the scroll position to set on the target, in CSS pixels from the top and from the left.
    * expectPlaced: `left` is where the target's left edge must be, in CSS pixels from the frame's left edge.
+   * expectBox: where the target's left and top edges must be, in CSS pixels from the top-left corner of `than`.
+   * expectOnTop: the point to test, in CSS pixels from the target's own top-left corner; its centre when left out.
    */
   top?: number;
   left?: number;
+  /** expectBox: the target's width and height in CSS pixels, each within a pixel. */
+  width?: number;
+  height?: number;
   /**
    * expectPlaced: the side of `than` the target must sit on, and the space between them in CSS pixels. expectCorner:
    * the most the target may sit from the corner, in or out.

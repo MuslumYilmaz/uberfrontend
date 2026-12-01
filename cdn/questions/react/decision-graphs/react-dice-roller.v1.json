@@ -1,0 +1,85 @@
+{
+  "questionId": "react-dice-roller",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n/** How long each face stays up while the die counts, in milliseconds. */\nexport const TICK_MS = 250;\n\n/** How many rolls the history keeps, newest first. */\nexport const HISTORY_SIZE = 3;\n\n/** The rolls rollDie returns, in turn, so every run and every check sees the same ones. */\nexport const ROLLS = [3, 1, 6, 4, 2, 5];\n\nlet rollsMade = 0;\n\n/** Given: the next roll of the die. Swap in Math.floor(Math.random() * 6) + 1 once the roller works. */\nexport function rollDie(): number {\n  const roll = ROLLS[rollsMade % ROLLS.length];\n  rollsMade += 1;\n  return roll;\n}\n\n/** Given: one .pip per point of the face; App.css places them from the die's data-face. */\nfunction Pips({ face }: { face: number }) {\n  return (\n    <>\n      {Array.from({ length: face }, (_, index) => (\n        <span key={index} className=\"pip\" />\n      ))}\n    </>\n  );\n}\n\nexport default function App() {\n  const [face, setFace] = useState(1);\n  const [rolling, setRolling] = useState(false);\n  const [history, setHistory] = useState<number[]>([]);\n  const timer = useRef<number | null>(null);\n\n  useEffect(\n    () => () => {\n      if (timer.current !== null) window.clearTimeout(timer.current);\n    },\n    [],\n  );\n\n  const roll = () => {\n    if (rolling) return;\n    const target = rollDie();\n    setRolling(true);\n    setFace(1);\n    const reach = (shown: number) => {\n      if (shown === target) {\n        timer.current = null;\n        setRolling(false);\n        setHistory((past) => [target, ...past].slice(0, HISTORY_SIZE));\n        return;\n      }\n      timer.current = window.setTimeout(() => {\n        setFace(shown + 1);\n        reach(shown + 1);\n      }, TICK_MS);\n    };\n    reach(1);\n  };\n\n  const result = rolling ? 'Rolling…' : history.length > 0 ? `You rolled ${history[0]}` : '';\n\n  return (\n    <main className=\"dice\">\n      <h1 className=\"dice-title\">Dice roller</h1>\n      <div className=\"die\" role=\"img\" aria-label={`Die showing ${face}`} data-face={face}>\n        <Pips face={face} />\n      </div>\n      <button type=\"button\" className=\"roll\" onClick={roll} disabled={rolling}>\n        Roll\n      </button>\n      <p className=\"result\" aria-live=\"polite\">\n        {result}\n      </p>\n      <ol className=\"history\" aria-label=\"Last rolls\">\n        {history.map((value, index) => (\n          <li key={index}>{value}</li>\n        ))}\n      </ol>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-timer-ref",
+          "title": "The pending timeout lives in a ref",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "const timer = useRef<number | null>(null);"
+          },
+          "why": "A timeout id is not something to render, and the unmount cleanup needs the latest one, which a ref always holds.",
+          "alternative": "Keep the id in state.",
+          "tradeoff": "Every scheduled face would re-render twice, and the cleanup would read the id from its first render."
+        },
+        {
+          "id": "n2-guard",
+          "title": "A click during the count does nothing",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "if (rolling) return;"
+          },
+          "why": "The disabled button already blocks a pointer, and the guard covers any other caller of roll, so no second count starts and no roll is used up.",
+          "alternative": "Cancel the running count and start a new roll.",
+          "tradeoff": "Some games do that, but this task asks for the click to be ignored."
+        },
+        {
+          "id": "n3-pick-once",
+          "title": "The number is picked once, before the count",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "const target = rollDie();"
+          },
+          "why": "The count only shows the way to a number that is already decided, so the result never depends on timing.",
+          "alternative": "Pick a new random face at every tick and stop after a set time.",
+          "tradeoff": "That shows a tumble, but the number of faces shown would no longer match the roll."
+        },
+        {
+          "id": "n4-land",
+          "title": "The roll lands when the face reaches the number",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "if (shown === target) {"
+          },
+          "why": "Checking before scheduling the next face makes a roll of 1 land at once and every roll end on its own number.",
+          "alternative": "Count a fixed number of ticks and land after the last one.",
+          "tradeoff": "An extra tick either delays the result or shows a face past the number."
+        },
+        {
+          "id": "n5-history",
+          "title": "The history keeps the newest rolls first",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "setHistory((past) => [target, ...past].slice(0, HISTORY_SIZE));"
+          },
+          "why": "An updater reads the latest history, and cutting after the new entry keeps exactly the last three.",
+          "alternative": "Append and reverse when rendering.",
+          "tradeoff": "Also works, but the cut then has to drop the oldest end, which is easy to get backwards."
+        },
+        {
+          "id": "n6-unmount",
+          "title": "An unmount clears the pending timeout",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "if (timer.current !== null) window.clearTimeout(timer.current);"
+          },
+          "why": "A timeout outlives the component that set it; clearing it stops a face change on a roller that is gone.",
+          "alternative": "Let each tick check whether the component is still mounted.",
+          "tradeoff": "The timer would still run until its time came, which the timer check counts."
+        }
+      ]
+    }
+  }
+}

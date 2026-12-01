@@ -31,7 +31,7 @@
           "Secure CORS handling is mostly a server-policy and preflight debugging problem, not a frontend workaround. The production-safe fixes are trusted origin allowlists, correct headers, and a BFF or proxy when direct browser access is the wrong architecture."
         ],
         "actionableExamples": [
-          "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>  Browsers send a preflight when a request is not “simple” (custom headers, non-GET/POST, or JSON content type). Your server must respond to <code>OPTIONS</code> with the same CORS headers or the real request will be blocked."
+          "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>\n\nThe common preflight triggers are a method other than GET, HEAD or POST, a header outside the CORS-safelisted set (such as <code>Authorization</code> or any custom header), and a <code>Content-Type</code> other than <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> or <code>text/plain</code>, which is why <code>application/json</code> triggers one. Your server must answer that <code>OPTIONS</code> request with a 2xx status and the matching CORS headers, and the real response needs <code>Access-Control-Allow-Origin</code> as well (plus <code>Access-Control-Allow-Credentials</code> when cookies are sent). If either check fails, the browser blocks the response."
         ],
         "followUpConfusion": [
           "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Avoid these</strong>  - Disabling CORS in the browser or using extensions (not a real fix). - Using <code>mode: 'no-cors'</code> (opaque responses you cannot read). - Setting <code>Access-Control-Allow-Origin: *</code> with credentials."
@@ -76,7 +76,7 @@
           "Secure CORS handling is mostly a server-policy and preflight debugging problem, not a frontend workaround. The production-safe fixes are trusted origin allowlists, correct headers, and a BFF or proxy when direct browser access is the wrong architecture."
         ],
         "actionableExamples": [
-          "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>  Browsers send a preflight when a request is not “simple” (custom headers, non-GET/POST, or JSON content type). Your server must respond to <code>OPTIONS</code> with the same CORS headers or the real request will be blocked."
+          "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>\n\nThe common preflight triggers are a method other than GET, HEAD or POST, a header outside the CORS-safelisted set (such as <code>Authorization</code> or any custom header), and a <code>Content-Type</code> other than <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> or <code>text/plain</code>, which is why <code>application/json</code> triggers one. Your server must answer that <code>OPTIONS</code> request with a 2xx status and the matching CORS headers, and the real response needs <code>Access-Control-Allow-Origin</code> as well (plus <code>Access-Control-Allow-Credentials</code> when cookies are sent). If either check fails, the browser blocks the response."
         ],
         "followUpConfusion": [
           "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Avoid these</strong>  - Disabling CORS in the browser or using extensions (not a real fix). - Using <code>mode: 'no-cors'</code> (opaque responses you cannot read). - Setting <code>Access-Control-Allow-Origin: *</code> with credentials."
@@ -121,7 +121,7 @@
           "Secure CORS handling is mostly a server-policy and preflight debugging problem, not a frontend workaround. The production-safe fixes are trusted origin allowlists, correct headers, and a BFF or proxy when direct browser access is the wrong architecture."
         ],
         "actionableExamples": [
-          "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>  Browsers send a preflight when a request is not “simple” (custom headers, non-GET/POST, or JSON content type). Your server must respond to <code>OPTIONS</code> with the same CORS headers or the real request will be blocked."
+          "<i class='fa-solid fa-route'></i> <strong>Preflight (OPTIONS) requests</strong>\n\nThe common preflight triggers are a method other than GET, HEAD or POST, a header outside the CORS-safelisted set (such as <code>Authorization</code> or any custom header), and a <code>Content-Type</code> other than <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> or <code>text/plain</code>, which is why <code>application/json</code> triggers one. Your server must answer that <code>OPTIONS</code> request with a 2xx status and the matching CORS headers, and the real response needs <code>Access-Control-Allow-Origin</code> as well (plus <code>Access-Control-Allow-Credentials</code> when cookies are sent). If either check fails, the browser blocks the response."
         ],
         "followUpConfusion": [
           "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Avoid these</strong>  - Disabling CORS in the browser or using extensions (not a real fix). - Using <code>mode: 'no-cors'</code> (opaque responses you cannot read). - Setting <code>Access-Control-Allow-Origin: *</code> with credentials."

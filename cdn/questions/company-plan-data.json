@@ -42,11 +42,11 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 46,
+      "react": 55,
       "angular": 23,
-      "vue": 22,
-      "javascript": 57,
-      "systemDesign": 21
+      "vue": 23,
+      "javascript": 64,
+      "systemDesign": 22
     },
     "familyMembers": {
       "accordion": {
@@ -755,6 +755,19 @@
         "ui"
       ]
     },
+    "css-iceland-flag": {
+      "id": "css-iceland-flag",
+      "title": "Flag of Iceland from a Measured Reference",
+      "route": "/css/coding/css-iceland-flag",
+      "kind": "coding",
+      "tech": "css",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "css",
+        "ui"
+      ]
+    },
     "css-inline-centering": {
       "id": "css-inline-centering",
       "title": "Display & Centering: Center Inline Content",
@@ -768,17 +781,17 @@
         "ui"
       ]
     },
-    "css-position-relative-absolute-fixed": {
-      "id": "css-position-relative-absolute-fixed",
-      "title": "position: fixed vs absolute vs relative, and why absolute ignores the parent",
-      "route": "/css/trivia/css-position-relative-absolute-fixed",
-      "kind": "trivia",
+    "css-loading-spinner": {
+      "id": "css-loading-spinner",
+      "title": "Loading Spinner in CSS Only",
+      "route": "/css/coding/css-loading-spinner",
+      "kind": "coding",
       "tech": "css",
       "access": "free",
-      "minutes": 10,
+      "minutes": 15,
       "focus": [
-        "concepts",
-        "js"
+        "css",
+        "ui"
       ]
     },
     "css-positioning-badge": {
@@ -807,19 +820,6 @@
         "ui"
       ]
     },
-    "css-visibility-vs-display": {
-      "id": "css-visibility-vs-display",
-      "title": "visibility: hidden vs display: none: layout, focus, and screen readers",
-      "route": "/css/trivia/css-visibility-vs-display",
-      "kind": "trivia",
-      "tech": "css",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "dashboard-widgets-draggable-resizable": {
       "id": "dashboard-widgets-draggable-resizable",
       "title": "Drag-and-Drop Dashboard Frontend System Design",
@@ -827,19 +827,6 @@
       "kind": "system-design",
       "access": "free",
       "minutes": 45
-    },
-    "debounce-vs-throttle-search-input": {
-      "id": "debounce-vs-throttle-search-input",
-      "title": "Debounce vs Throttle in JavaScript: Which One Should You Use for Search Inputs?",
-      "route": "/javascript/trivia/debounce-vs-throttle-search-input",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
     },
     "endless-short-video-feed": {
       "id": "endless-short-video-feed",
@@ -894,6 +881,19 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "html-fix-broken-page": {
+      "id": "html-fix-broken-page",
+      "title": "Fix the Mistakes in a Broken HTML Page",
+      "route": "/html/coding/html-fix-broken-page",
+      "kind": "coding",
+      "tech": "html",
+      "access": "free",
+      "minutes": 20,
+      "focus": [
+        "css",
+        "ui"
       ]
     },
     "html-forms-validation-required": {
@@ -1185,6 +1185,19 @@
         "js"
       ]
     },
+    "js-chainable-ride-queue": {
+      "id": "js-chainable-ride-queue",
+      "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
+      "route": "/javascript/coding/js-chainable-ride-queue",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-classes": {
       "id": "js-classes",
       "title": "What are classes in JavaScript?",
@@ -1335,6 +1348,19 @@
       "kind": "coding",
       "tech": "javascript",
       "access": "free",
+      "minutes": 30,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
+    "js-currency-to-cents": {
+      "id": "js-currency-to-cents",
+      "title": "Convert a Dollar String to Integer Cents by Hand",
+      "route": "/javascript/coding/js-currency-to-cents",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
       "minutes": 30,
       "focus": [
         "js",
@@ -1536,6 +1562,19 @@
         "algo"
       ]
     },
+    "js-dependency-task-runner": {
+      "id": "js-dependency-task-runner",
+      "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
+      "route": "/javascript/coding/js-dependency-task-runner",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-dom-find-node": {
       "id": "js-dom-find-node",
       "title": "Find a Node in a DOM Tree (DFS/BFS)",
@@ -1553,6 +1592,19 @@
       "id": "js-dom-renderer",
       "title": "Build a DOM Renderer from a Nested Object",
       "route": "/javascript/coding/js-dom-renderer",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-dom-to-html-string": {
+      "id": "js-dom-to-html-string",
+      "title": "Render a DOM Object Tree to an HTML String",
+      "route": "/javascript/coding/js-dom-to-html-string",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -1679,6 +1731,19 @@
         "js"
       ]
     },
+    "js-expect-matchers": {
+      "id": "js-expect-matchers",
+      "title": "Test Matchers from Scratch: toBe, toEqual, not and toThrow",
+      "route": "/javascript/coding/js-expect-matchers",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-fetch-json-timeout": {
       "id": "js-fetch-json-timeout",
       "title": "Fetch JSON with Timeout + Abort",
@@ -1716,6 +1781,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-flatten-object-keys": {
+      "id": "js-flatten-object-keys",
+      "title": "Flatten a Nested Object into Dot-Separated Keys",
+      "route": "/javascript/coding/js-flatten-object-keys",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-flatten-once": {
@@ -1781,6 +1859,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-hash-map-class": {
+      "id": "js-hash-map-class",
+      "title": "Hash Map Class: Buckets, Collisions and Resizing",
+      "route": "/javascript/coding/js-hash-map-class",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-implement-bind": {
@@ -2056,6 +2147,19 @@
         "algo"
       ]
     },
+    "js-promise-polyfill": {
+      "id": "js-promise-polyfill",
+      "title": "Implement Promise from Scratch: then, catch and finally",
+      "route": "/javascript/coding/js-promise-polyfill",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-promises-async-await": {
       "id": "js-promises-async-await",
       "title": "Why does my .then() get undefined? Promise chains, async/await, and callback hell",
@@ -2212,19 +2316,6 @@
         "algo"
       ]
     },
-    "js-spread-vs-rest-parameters": {
-      "id": "js-spread-vs-rest-parameters",
-      "title": "Why does the spread copy still share nested objects? Spread vs rest",
-      "route": "/javascript/trivia/js-spread-vs-rest-parameters",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "js-stack-queue-implementation": {
       "id": "js-stack-queue-implementation",
       "title": "Implement Stack and Queue in JavaScript",
@@ -2235,19 +2326,6 @@
       "minutes": 30,
       "focus": [
         "algo",
-        "js"
-      ]
-    },
-    "js-static-vs-dynamic-typing": {
-      "id": "js-static-vs-dynamic-typing",
-      "title": "Is JavaScript static or dynamically typed?",
-      "route": "/javascript/trivia/js-static-vs-dynamic-typing",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
         "js"
       ]
     },
@@ -2316,6 +2394,19 @@
         "js"
       ]
     },
+    "js-thousands-separator": {
+      "id": "js-thousands-separator",
+      "title": "Format a Number with Thousands Separators",
+      "route": "/javascript/coding/js-thousands-separator",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-three-sum": {
       "id": "js-three-sum",
       "title": "3Sum (find unique triplets that sum to zero)",
@@ -2368,17 +2459,17 @@
         "algo"
       ]
     },
-    "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case": {
-      "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
-      "title": "Truthy/falsy, pass-by-value vs reference, and strict equality: practical use case",
-      "route": "/javascript/trivia/js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
-      "kind": "trivia",
+    "js-trim-by-hand": {
+      "id": "js-trim-by-hand",
+      "title": "Trim Whitespace from a String Without trim()",
+      "route": "/javascript/coding/js-trim-by-hand",
+      "kind": "coding",
       "tech": "javascript",
       "access": "free",
-      "minutes": 10,
+      "minutes": 15,
       "focus": [
-        "concepts",
-        "js"
+        "js",
+        "algo"
       ]
     },
     "js-unique-array": {
@@ -2405,19 +2496,6 @@
       "focus": [
         "js",
         "algo"
-      ]
-    },
-    "js-use-strict-describe": {
-      "id": "js-use-strict-describe",
-      "title": "What does 'use strict' do in JavaScript?",
-      "route": "/javascript/trivia/js-use-strict-describe",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
       ]
     },
     "js-valid-anagram": {
@@ -2541,6 +2619,14 @@
       "access": "free",
       "minutes": 45
     },
+    "object-triage-console": {
+      "id": "object-triage-console",
+      "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+      "route": "/system-design/object-triage-console",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
     "offline-email-client": {
       "id": "offline-email-client",
       "title": "Gmail-Style Offline Email Client Frontend System Design",
@@ -2643,6 +2729,18 @@
       ],
       "family": "chips-input-autocomplete"
     },
+    "react-code-entry": {
+      "id": "react-code-entry",
+      "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",
+      "route": "/react/coding/react-code-entry",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-command-palette-sources": {
       "id": "react-command-palette-sources",
       "title": "Command Palette with Three Sources",
@@ -2651,6 +2749,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 75,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-connect-four": {
+      "id": "react-connect-four",
+      "title": "Connect Four With Wins in Every Direction",
+      "route": "/react/coding/react-connect-four",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
       "focus": [
         "ui"
       ]
@@ -2736,6 +2846,18 @@
         "ui"
       ]
     },
+    "react-dice-roller": {
+      "id": "react-dice-roller",
+      "title": "Dice Roller That Counts Up to Its Roll",
+      "route": "/react/coding/react-dice-roller",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 25,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-diffing-algorithm": {
       "id": "react-diffing-algorithm",
       "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
@@ -2747,6 +2869,30 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-doc-outline": {
+      "id": "react-doc-outline",
+      "title": "Document Outline Built From Its Headings",
+      "route": "/react/coding/react-doc-outline",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-drag-drop-board": {
+      "id": "react-drag-drop-board",
+      "title": "Issue Board With Drag and Drop Between Columns",
+      "route": "/react/coding/react-drag-drop-board",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
       ]
     },
     "react-dynamic-counter-buttons": {
@@ -2915,6 +3061,18 @@
         "ui"
       ]
     },
+    "react-journey-date-calendar": {
+      "id": "react-journey-date-calendar",
+      "title": "Journey Date Calendar With Month Navigation",
+      "route": "/react/coding/react-journey-date-calendar",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-json-tree-viewer": {
       "id": "react-json-tree-viewer",
       "title": "JSON Viewer in Stages",
@@ -2963,6 +3121,42 @@
       "access": "premium",
       "minutes": 30,
       "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-live-task-list": {
+      "id": "react-live-task-list",
+      "title": "Live Task List over a Mock API",
+      "route": "/react/coding/react-live-task-list",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 55,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-memory-card-game": {
+      "id": "react-memory-card-game",
+      "title": "Memory Card Game: Pairs, Moves and Restart",
+      "route": "/react/coding/react-memory-card-game",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-minesweeper": {
+      "id": "react-minesweeper",
+      "title": "Minesweeper With Flood Opening and Flags",
+      "route": "/react/coding/react-minesweeper",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -3043,6 +3237,18 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-poll-percentages": {
+      "id": "react-poll-percentages",
+      "title": "Voting Poll with Whole Percentages That Add Up to 100",
+      "route": "/react/coding/react-poll-percentages",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
       ]
     },
     "react-rerender-decision-and-render": {
@@ -3187,6 +3393,18 @@
         "ui"
       ],
       "family": "tictactoe"
+    },
+    "react-toast-notifications": {
+      "id": "react-toast-notifications",
+      "title": "Toast Notifications with a Queue and Timeouts",
+      "route": "/react/coding/react-toast-notifications",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
     },
     "react-todo-list": {
       "id": "react-todo-list",
@@ -4606,7 +4824,7 @@
       "signature": "Live React task",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 25,
+      "sourceCount": 20,
       "promptCount": 6,
       "questionCount": 9,
       "variants": [
@@ -5639,7 +5857,7 @@
           "ask": "Interviewing for a full-time role?",
           "default": true,
           "sourceCount": 8,
-          "newestReport": "2025-04",
+          "newestReport": "2026-06",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -5765,6 +5983,21 @@
               "rounds": [
                 "onsite"
               ]
+            },
+            {
+              "id": "object-triage-console",
+              "report": {
+                "publisher": "Greenhouse",
+                "date": "2026-06",
+                "posting": true
+              }
+            },
+            {
+              "id": "react-memory-card-game",
+              "report": {
+                "publisher": "FrontendLead",
+                "date": "2025-03"
+              }
             },
             {
               "id": "react-vanilla-dropdown-port",
@@ -5915,6 +6148,12 @@
               "id": "react-countdown-timer"
             },
             {
+              "id": "react-memory-card-game"
+            },
+            {
+              "id": "object-triage-console"
+            },
+            {
               "id": "js-classes"
             }
           ]
@@ -5935,7 +6174,7 @@
           "id": "main",
           "title": "Frontend roles (the loop varies by team)",
           "sourceCount": 20,
-          "newestReport": "2026-06",
+          "newestReport": "2026-08",
           "rounds": [
             {
               "id": "online-assessment",
@@ -6095,6 +6334,13 @@
               ]
             },
             {
+              "id": "react-dice-roller",
+              "report": {
+                "publisher": "Taro",
+                "date": "2026-08"
+              }
+            },
+            {
               "id": "react-autocomplete-search-starter",
               "report": {
                 "publisher": "Taro",
@@ -6121,6 +6367,18 @@
                 "date": "2022-07"
               },
               "rounds": [
+                "team-loop"
+              ]
+            },
+            {
+              "id": "html-fix-broken-page",
+              "report": {
+                "publisher": "Taro",
+                "date": "2022-07",
+                "approx": true
+              },
+              "rounds": [
+                "technical-screen",
                 "team-loop"
               ]
             },
@@ -6922,7 +7180,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 29,
       "promptCount": 0,
-      "questionCount": 57,
+      "questionCount": 56,
       "variants": [
         {
           "id": "us",
@@ -7151,13 +7409,13 @@
               "id": "js-build-tree-from-flat-list"
             },
             {
+              "id": "js-dom-to-html-string"
+            },
+            {
               "id": "js-flatten-depth"
             },
             {
               "id": "js-three-sum"
-            },
-            {
-              "id": "css-cascade-order"
             }
           ]
         },
@@ -7273,6 +7531,17 @@
           ],
           "tasks": [
             {
+              "id": "js-dom-to-html-string",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-09"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-rounds"
+              ]
+            },
+            {
               "id": "js-array-prototype-map"
             },
             {
@@ -7304,9 +7573,6 @@
             },
             {
               "id": "js-event-delegation"
-            },
-            {
-              "id": "js-event-loop"
             }
           ]
         },
@@ -7429,6 +7695,9 @@
               "id": "js-add-strings"
             },
             {
+              "id": "js-dom-to-html-string"
+            },
+            {
               "id": "js-flatten-depth"
             },
             {
@@ -7442,9 +7711,6 @@
             },
             {
               "id": "js-event-delegation"
-            },
-            {
-              "id": "js-event-loop"
             }
           ]
         }
@@ -7456,9 +7722,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-10-23",
-      "sourceCount": 30,
+      "sourceCount": 25,
       "promptCount": 5,
-      "questionCount": 29,
+      "questionCount": 20,
       "variants": [
         {
           "id": "senior",
@@ -7746,6 +8012,13 @@
               "prompt": true
             },
             {
+              "id": "react-minesweeper",
+              "report": {
+                "publisher": "Taro",
+                "date": "2020-03"
+              }
+            },
+            {
               "id": "js-valid-parentheses",
               "rounds": [
                 "online-assessment"
@@ -7762,9 +8035,6 @@
               "rounds": [
                 "online-assessment"
               ]
-            },
-            {
-              "id": "react-state-management-redux"
             }
           ]
         },
@@ -7888,13 +8158,13 @@
               "id": "js-debug-intern-budget-summary"
             },
             {
+              "id": "react-minesweeper"
+            },
+            {
               "id": "credit-card-application-page"
             },
             {
               "id": "multi-step-form-autosave"
-            },
-            {
-              "id": "react-state-management-redux"
             }
           ]
         }
@@ -7905,9 +8175,9 @@
       "signature": "Orange Cloud Interview",
       "framework": "react",
       "checkedAt": "2026-11-14",
-      "sourceCount": 46,
+      "sourceCount": 43,
       "promptCount": 6,
-      "questionCount": 26,
+      "questionCount": 18,
       "variants": [
         {
           "id": "frontend",
@@ -9463,9 +9733,9 @@
         "ESPN"
       ],
       "checkedAt": "2026-11-14",
-      "sourceCount": 39,
+      "sourceCount": 37,
       "promptCount": 6,
-      "questionCount": 30,
+      "questionCount": 25,
       "variants": [
         {
           "id": "frontend",
@@ -9958,9 +10228,9 @@
       "signature": "Timed coding assessment",
       "framework": "react",
       "checkedAt": "2026-11-21",
-      "sourceCount": 26,
-      "promptCount": 19,
-      "questionCount": 21,
+      "sourceCount": 22,
+      "promptCount": 10,
+      "questionCount": 11,
       "variants": [
         {
           "id": "main",
@@ -10156,8 +10426,7 @@
               },
               "rounds": [
                 "live-technical-round"
-              ],
-              "prompt": true
+              ]
             },
             {
               "id": "js-poll-until",
@@ -10192,8 +10461,7 @@
               },
               "rounds": [
                 "live-technical-round"
-              ],
-              "prompt": true
+              ]
             },
             {
               "id": "react-debug-transcript-sync",
@@ -10270,27 +10538,6 @@
               "rounds": [
                 "coding-assessment"
               ]
-            },
-            {
-              "id": "js-maze-path",
-              "prompt": true,
-              "rounds": [
-                "coding-assessment"
-              ]
-            },
-            {
-              "id": "js-merge-sorted-arrays",
-              "prompt": true,
-              "rounds": [
-                "coding-assessment"
-              ]
-            },
-            {
-              "id": "js-longest-substring-without-repeating",
-              "prompt": true,
-              "rounds": [
-                "coding-assessment"
-              ]
             }
           ]
         }
@@ -10303,7 +10550,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 39,
       "promptCount": 5,
-      "questionCount": 27,
+      "questionCount": 26,
       "variants": [
         {
           "id": "frontend",
@@ -10927,6 +11174,9 @@
               ]
             },
             {
+              "id": "react-doc-outline"
+            },
+            {
               "id": "js-retry-with-delay",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -11304,6 +11554,19 @@
               ]
             },
             {
+              "id": "js-currency-to-cents",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-08",
+                "approx": true
+              },
+              "rounds": [
+                "technical-phone-interview",
+                "craft-demonstration",
+                "assessor-or-technical-rounds"
+              ]
+            },
+            {
               "id": "js-curry-function",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -11355,7 +11618,7 @@
       "checkedAt": "2026-10-21",
       "sourceCount": 29,
       "promptCount": 5,
-      "questionCount": 28,
+      "questionCount": 27,
       "variants": [
         {
           "id": "main",
@@ -11840,6 +12103,17 @@
               ]
             },
             {
+              "id": "js-hash-map-class",
+              "report": {
+                "publisher": "Blind",
+                "date": "2023-09"
+              },
+              "rounds": [
+                "initial-technical-screen",
+                "full-loop-coding"
+              ]
+            },
+            {
               "id": "realtime-search-debounce-cache",
               "report": {
                 "publisher": "Blind",
@@ -12084,6 +12358,9 @@
               "id": "js-event-emitter-mini"
             },
             {
+              "id": "js-hash-map-class"
+            },
+            {
               "id": "js-memoize-function"
             },
             {
@@ -12127,7 +12404,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 12,
       "promptCount": 0,
-      "questionCount": 45,
+      "questionCount": 41,
       "variants": [
         {
           "id": "frontend",
@@ -12354,6 +12631,45 @@
               ]
             },
             {
+              "id": "css-loading-spinner",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2024-07"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
+              "id": "js-promise-polyfill",
+              "report": {
+                "publisher": "Taro",
+                "date": "2022-10",
+                "approx": true
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager",
+                "as-appropriate"
+              ]
+            },
+            {
+              "id": "react-journey-date-calendar",
+              "report": {
+                "publisher": "Taro",
+                "date": "2020-04",
+                "approx": true
+              },
+              "rounds": [
+                "machine-coding"
+              ]
+            },
+            {
               "id": "react-snake-game"
             },
             {
@@ -12364,15 +12680,6 @@
             },
             {
               "id": "js-async-await-example-when-promise-is-preferred"
-            },
-            {
-              "id": "js-block-scoped-or-function-scoped"
-            },
-            {
-              "id": "js-compare-two-objects"
-            },
-            {
-              "id": "js-null-coalescing-operator"
             }
           ]
         },
@@ -12415,6 +12722,15 @@
           ],
           "tasks": [
             {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "css-loading-spinner"
+            },
+            {
+              "id": "react-journey-date-calendar"
+            },
+            {
               "id": "react-snake-game"
             },
             {
@@ -12440,15 +12756,6 @@
             },
             {
               "id": "js-promises-async-await"
-            },
-            {
-              "id": "js-spread-vs-rest-parameters"
-            },
-            {
-              "id": "js-static-vs-dynamic-typing"
-            },
-            {
-              "id": "js-use-strict-describe"
             }
           ]
         }
@@ -12629,6 +12936,26 @@
               ]
             },
             {
+              "id": "js-expect-matchers",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-12"
+              },
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "js-flatten-object-keys",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-12"
+              },
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
               "id": "react-debounced-search",
               "report": {
                 "publisher": "Taro",
@@ -12764,6 +13091,12 @@
               "id": "js-debounce"
             },
             {
+              "id": "js-expect-matchers"
+            },
+            {
+              "id": "js-flatten-object-keys"
+            },
+            {
               "id": "js-throttle"
             },
             {
@@ -12771,12 +13104,6 @@
             },
             {
               "id": "js-recover-bst-swapped-nodes"
-            },
-            {
-              "id": "js-closures"
-            },
-            {
-              "id": "debounce-vs-throttle-search-input"
             }
           ]
         }
@@ -13355,9 +13682,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 12,
+      "sourceCount": 20,
       "promptCount": 0,
-      "questionCount": 8,
+      "questionCount": 13,
       "variants": [
         {
           "id": "main",
@@ -13506,6 +13833,12 @@
                 "technical-screen"
               ],
               "lead": true
+            },
+            {
+              "id": "react-live-task-list"
+            },
+            {
+              "id": "react-toast-notifications"
             },
             {
               "id": "react-chat-streaming-ui",
@@ -14013,6 +14346,17 @@
               "prompt": true
             },
             {
+              "id": "react-poll-percentages",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-03"
+              },
+              "rounds": [
+                "javascript-fundamentals",
+                "second-technical-round"
+              ]
+            },
+            {
               "id": "js-dom-renderer",
               "report": {
                 "publisher": "Blind",
@@ -14060,9 +14404,9 @@
       "signature": "CS-fundamentals round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 21,
+      "sourceCount": 18,
       "promptCount": 5,
-      "questionCount": 133,
+      "questionCount": 121,
       "variants": [
         {
           "id": "ho-chi-minh",
@@ -14221,10 +14565,13 @@
               "id": "js-flatten-once"
             },
             {
-              "id": "js-valid-parentheses"
+              "id": "js-thousands-separator"
             },
             {
-              "id": "css-cascade-order"
+              "id": "js-trim-by-hand"
+            },
+            {
+              "id": "js-valid-parentheses"
             }
           ]
         },
@@ -14347,10 +14694,13 @@
               "id": "js-flatten-once"
             },
             {
-              "id": "js-valid-parentheses"
+              "id": "js-thousands-separator"
             },
             {
-              "id": "css-cascade-order"
+              "id": "js-trim-by-hand"
+            },
+            {
+              "id": "js-valid-parentheses"
             }
           ]
         },
@@ -14482,6 +14832,28 @@
               "report": {
                 "publisher": "Nowcoder",
                 "date": "2022-04"
+              },
+              "rounds": [
+                "first-technical-interview",
+                "second-technical-interview"
+              ]
+            },
+            {
+              "id": "js-trim-by-hand",
+              "report": {
+                "publisher": "Nowcoder",
+                "date": "2020-08"
+              },
+              "rounds": [
+                "first-technical-interview",
+                "second-technical-interview"
+              ]
+            },
+            {
+              "id": "js-thousands-separator",
+              "report": {
+                "publisher": "Nowcoder",
+                "date": "2020-07"
               },
               "rounds": [
                 "first-technical-interview",
@@ -14682,10 +15054,13 @@
               "id": "js-flatten-once"
             },
             {
-              "id": "js-valid-parentheses"
+              "id": "js-thousands-separator"
             },
             {
-              "id": "css-cascade-order"
+              "id": "js-trim-by-hand"
+            },
+            {
+              "id": "js-valid-parentheses"
             }
           ]
         }
@@ -14699,7 +15074,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 37,
       "promptCount": 5,
-      "questionCount": 29,
+      "questionCount": 28,
       "variants": [
         {
           "id": "main",
@@ -15195,6 +15570,17 @@
               ]
             },
             {
+              "id": "react-code-entry",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-08",
+                "approx": true
+              },
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
               "id": "js-group-by",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -15255,7 +15641,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 17,
       "promptCount": 0,
-      "questionCount": 22,
+      "questionCount": 21,
       "variants": [
         {
           "id": "engineers",
@@ -15726,7 +16112,7 @@
             "who": "L4 to L5A candidates"
           },
           "sourceCount": 12,
-          "newestReport": "2025-11",
+          "newestReport": "2026-01",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -15960,6 +16346,45 @@
               ]
             },
             {
+              "id": "react-connect-four",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2026-01"
+              }
+            },
+            {
+              "id": "react-drag-drop-board",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-09"
+              },
+              "rounds": [
+                "frontend-specialization"
+              ]
+            },
+            {
+              "id": "js-chainable-ride-queue",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-06"
+              },
+              "rounds": [
+                "phone-screen",
+                "algorithms-and-data-structures",
+                "frontend-specialization"
+              ]
+            },
+            {
+              "id": "react-memory-card-game",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-06"
+              },
+              "rounds": [
+                "frontend-specialization"
+              ]
+            },
+            {
               "id": "js-concurrency-map-limit",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -15970,16 +16395,17 @@
               ]
             },
             {
-              "id": "css-position-relative-absolute-fixed"
-            },
-            {
-              "id": "js-promises-async-await"
-            },
-            {
-              "id": "js-truthy-falsy-pass-by-value-reference-strict-equality-use-case"
-            },
-            {
-              "id": "css-visibility-vs-display"
+              "id": "js-dependency-task-runner",
+              "report": {
+                "publisher": "Taro",
+                "date": "2022-04",
+                "approx": true
+              },
+              "rounds": [
+                "phone-screen",
+                "algorithms-and-data-structures",
+                "frontend-specialization"
+              ]
             }
           ]
         }
@@ -15990,7 +16416,7 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 29,
+      "sourceCount": 26,
       "promptCount": 6,
       "questionCount": 10,
       "variants": [
@@ -17285,9 +17711,9 @@
         "x.ai"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 15,
+      "sourceCount": 17,
       "promptCount": 1,
-      "questionCount": 7,
+      "questionCount": 6,
       "variants": [
         {
           "id": "main",
@@ -17499,14 +17925,13 @@
           ],
           "tasks": [
             {
-              "id": "css-grid-card-gallery",
+              "id": "css-iceland-flag",
               "report": {
                 "publisher": "Built In London",
                 "date": "2026-02",
                 "posting": true
               },
               "rounds": [
-                "react-coding-interview",
                 "html-css-interview"
               ],
               "lead": true
@@ -17544,6 +17969,18 @@
             },
             {
               "id": "css-flexbox-navbar",
+              "report": {
+                "publisher": "Built In London",
+                "date": "2026-02",
+                "posting": true
+              },
+              "rounds": [
+                "react-coding-interview",
+                "html-css-interview"
+              ]
+            },
+            {
+              "id": "css-grid-card-gallery",
               "report": {
                 "publisher": "Built In London",
                 "date": "2026-02",

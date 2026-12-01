@@ -73,6 +73,7 @@ The starter is `sdk.asset` and the solution is `solutionAsset`. Both point into 
 ### HTML, CSS (`web`, `frameworkTests`)
 The starter is `web.starterHtml` and `web.starterCss`. The solution is `webSolutionHtml` and `webSolutionCss`.
 - **A1, A2:** `e2e/web-catalog-checks.prod.spec.ts`, part of `npm run test:e2e:framework-catalog:prod`, requires the solution to pass every check and the starter to fail.
+- **A4:** a wrong stylesheet that once passed goes under `e2e/web-wrong-solutions/` as the whole CSS, with an entry in `WRONG_SOLUTIONS` of the same spec naming exactly the checks it must fail (static layout, so the match is exact).
 - Checks can set a `viewport` so media queries and grid tracks lay out. Without one, the frame is 1×1 px. `expectStyle` takes bounds such as `atMost`.
 
 ## Blind solve and blind review (A3, A4, B1, B2)
@@ -108,6 +109,11 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - `expectNoText` throws when the element is missing. To check that a stale value is gone, put the value in a data attribute and assert `expectCount '<sel>[data-x="old"]' 0`.
   - The accessible name ignores `img alt` inside a button. Check the `alt` attribute instead.
   - `expectNoPreviewTimers` counts only timers created after the check starts. Switch to a new scenario first, then `unmountPreview`.
+  - `expectBox` measures the target from the top-left corner of `than`: `left` and `top` offsets, `width` and `height`, each within 1 px. Only the given ones count. Set a `viewport` so percentage sizes resolve.
+  - `expectOnTop` hit-tests a point of the target's own box (`left` and `top` from its top-left corner, its centre when left out): `document.elementFromPoint` must return the target or a descendant, and its opacity times its ancestors' must be 1. It catches a box painted over (z-index), hidden or faded. The point must lie inside the frame, so set a `viewport`. The target takes pointer events during the test, so `pointer-events: none` does not fail a correct solution.
+  - `dragDrop` runs an HTML drag and drop of the target onto `to`, through `through` on the way: `dragstart` on the target, `dragenter` and `dragover` on each element and `dragleave` as it moves on, `drop` only where the last `dragover` was cancelled, then `dragend`. The target must be draggable. `getData` reads empty outside the drop, as in a browser, and `dragend` reports `dropEffect` as `move` after a drop and `none` without one. Without `cancelled` the destination must accept the drop; `cancelled: false` asserts it refuses. The pointer sits a quarter of the way down each element it passes, so a drop on a card lands before that card under either common rule.
+  - `expectCentered` reads whether the target's box is centred, within 1 px across and down, in `than` or in the frame when it is left out. Only the boxes are read, so grid, flex, transforms and auto margins all pass. Set a `viewport` for a frame-centred check.
+  - An `[attr=""]` selector in `expectCount` matched in the Karma harness but not in the built app's check frame (11-30). Read one element with `expectAttribute ... expected: false` instead.
 - **Given-code traps.**
   - A given hook built on `useSyncExternalStore` breaks correct solutions that set state during render. Give stores as `useState` plus a subscription in an effect.
   - Effects run children first. An App effect that clears what a child's effect set uses a stale closure; name the symptom on the page if a check covers it.
@@ -118,9 +124,8 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
 
 ## Pipeline (generated files and side effects)
 - **JSON edits.**
-  - `react/coding.json` is byte-exact `JSON.stringify(list, null, 2) + '\n'`.
-  - `javascript/coding.json` is not: append the entry as text before the closing `]`.
-  - Either way, `git diff` must show only the new entry.
+  - No catalog `coding.json` (`react`, `css`, `javascript`) is byte-exact `JSON.stringify` output: short arrays stay on one line. Append or replace the entry as text, then parse the file to prove it is still valid.
+  - `git diff` must show only the new entry.
 - **Sandbox CSS.** Run `node scripts/format-framework-css.mjs --write`. It formats sandbox CSS and mirrors `cdn/sb` into `frontend/src/assets/sb`.
   - `node scripts/framework-content-regressions.test.mjs` pins the corpus counts (they move with each new sandbox file) and the starter marker, `/\b(TODO|FIXME|BUG)\b|Implement in the solution|Not implemented|throw new Error\(/i`. A `TASK 1:` comment fails it; write `// TODO Task 1:`.
   - Some React decision graphs must mirror the solution's `App.tsx` exactly.

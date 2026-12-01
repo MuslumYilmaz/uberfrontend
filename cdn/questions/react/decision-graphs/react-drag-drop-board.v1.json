@@ -1,0 +1,109 @@
+{
+  "questionId": "react-drag-drop-board",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type ColumnId = 'todo' | 'doing' | 'done';\n\nexport const COLUMNS: Array<{ id: ColumnId; title: string }> = [\n  { id: 'todo', title: 'To do' },\n  { id: 'doing', title: 'In progress' },\n  { id: 'done', title: 'Done' },\n];\n\nexport interface Issue {\n  key: string;\n  title: string;\n  column: ColumnId;\n}\n\n/** Given: the issues at the start, in board order: each column lists its issues in the order they appear here. */\nexport const ISSUES: Issue[] = [\n  { key: 'FA-1', title: 'Set up the board', column: 'todo' },\n  { key: 'FA-2', title: 'Add the login form', column: 'todo' },\n  { key: 'FA-3', title: 'Write the API client', column: 'todo' },\n  { key: 'FA-4', title: 'Fix the date picker', column: 'doing' },\n  { key: 'FA-5', title: 'Ship the release notes', column: 'done' },\n];\n\nconst titleOf = (id: ColumnId) => COLUMNS.find((column) => column.id === id)?.title ?? id;\n\n/** Each column's keys in order: what the board shows, whatever order the array keeps between columns. */\nconst layout = (issues: Issue[]) =>\n  COLUMNS.map((column) => issues.filter((issue) => issue.column === column.id).map((issue) => issue.key).join(',')).join('|');\n\n/** The issues with `key` moved to `column`, before `beforeKey` or at the end; the same array when nothing moves. */\nfunction place(issues: Issue[], key: string, column: ColumnId, beforeKey: string | null): Issue[] {\n  const card = issues.find((issue) => issue.key === key);\n  if (!card || beforeKey === key) return issues;\n  const rest = issues.filter((issue) => issue.key !== key);\n  const moved = { ...card, column };\n  const index = beforeKey === null ? -1 : rest.findIndex((issue) => issue.key === beforeKey);\n  const next = index < 0 ? [...rest, moved] : [...rest.slice(0, index), moved, ...rest.slice(index)];\n  return layout(next) === layout(issues) ? issues : next;\n}\n\nexport default function App() {\n  const [issues, setIssues] = useState<Issue[]>(ISSUES);\n  const [message, setMessage] = useState('');\n\n  const move = (key: string, column: ColumnId, beforeKey: string | null) => {\n    const next = place(issues, key, column, beforeKey);\n    if (next === issues) return;\n    setIssues(next);\n    setMessage(`${key} moved to ${titleOf(column)}`);\n  };\n\n  const onDrop = (event: React.DragEvent<HTMLElement>, column: ColumnId) => {\n    event.preventDefault();\n    const key = event.dataTransfer.getData('text/plain');\n    const over = (event.target as Element).closest('.card');\n    move(key, column, over ? over.getAttribute('data-key') : null);\n  };\n\n  return (\n    <main className=\"board-page\">\n      <h1 className=\"board-title\">Sprint board</h1>\n      <div className=\"board\">\n        {COLUMNS.map((column, columnIndex) => {\n          const cards = issues.filter((issue) => issue.column === column.id);\n          const prev = COLUMNS[columnIndex - 1];\n          const next = COLUMNS[columnIndex + 1];\n          return (\n            <section\n              key={column.id}\n              className=\"column\"\n              data-column={column.id}\n              aria-labelledby={`title-${column.id}`}\n              onDragOver={(event) => event.preventDefault()}\n              onDrop={(event) => onDrop(event, column.id)}\n            >\n              <h2 id={`title-${column.id}`} className=\"column-title\">\n                {column.title} <span className=\"count\">{cards.length}</span>\n              </h2>\n              <ul className=\"cards\">\n                {cards.map((issue) => (\n                  <li\n                    key={issue.key}\n                    className=\"card\"\n                    data-key={issue.key}\n                    draggable\n                    onDragStart={(event) => {\n                      event.dataTransfer.setData('text/plain', issue.key);\n                      event.dataTransfer.effectAllowed = 'move';\n                    }}\n                  >\n                    <span className=\"card-key\">{issue.key}</span>\n                    <span className=\"card-title\">{issue.title}</span>\n                    <span className=\"card-moves\">\n                      <button\n                        type=\"button\"\n                        className=\"move-prev\"\n                        aria-label={prev ? `Move ${issue.key} to ${prev.title}` : `Move ${issue.key} back`}\n                        disabled={!prev}\n                        onClick={() => prev && move(issue.key, prev.id, null)}\n                      >\n                        ←\n                      </button>\n                      <button\n                        type=\"button\"\n                        className=\"move-next\"\n                        aria-label={next ? `Move ${issue.key} to ${next.title}` : `Move ${issue.key} on`}\n                        disabled={!next}\n                        onClick={() => next && move(issue.key, next.id, null)}\n                      >\n                        →\n                      </button>\n                    </span>\n                  </li>\n                ))}\n              </ul>\n            </section>\n          );\n        })}\n      </div>\n      <p className=\"announce\" role=\"status\">\n        {message}\n      </p>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-draggable",
+          "title": "Cards are draggable elements",
+          "anchor": {
+            "lineStart": 88,
+            "lineEnd": 88,
+            "snippet": "draggable"
+          },
+          "why": "An element only starts an HTML drag when it is draggable; links and images are by default, list items are not.",
+          "alternative": "Drive the drag with pointer events.",
+          "tradeoff": "Pointer events also work on touch screens, but the page then has to find the drop target and move a preview itself."
+        },
+        {
+          "id": "n2-set-data",
+          "title": "dragstart puts the key in the data transfer",
+          "anchor": {
+            "lineStart": 90,
+            "lineEnd": 90,
+            "snippet": "event.dataTransfer.setData('text/plain', issue.key);"
+          },
+          "why": "The data transfer travels with the drag, so the drop needs no shared state to know which card arrived.",
+          "alternative": "Keep the dragged key in state from dragstart.",
+          "tradeoff": "Also works inside one page, but the state has to be cleared on dragend, or a later drop from outside reads a stale key."
+        },
+        {
+          "id": "n3-dragover",
+          "title": "Every column cancels dragover",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "onDragOver={(event) => event.preventDefault()}"
+          },
+          "why": "Cancelling dragover is how an element tells the browser it accepts a drop; without it, drop never fires.",
+          "alternative": "Cancel dragover only for cards whose data you recognise.",
+          "tradeoff": "Safer against drags from other pages, but the data is protected until the drop, so only its types can be read in dragover."
+        },
+        {
+          "id": "n4-get-data",
+          "title": "The drop reads the key back",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "const key = event.dataTransfer.getData('text/plain');"
+          },
+          "why": "The drop is the first event allowed to read the data set in dragstart.",
+          "alternative": "Read the data in dragover to show where it would land.",
+          "tradeoff": "Browsers return an empty string there, so a preview has to rely on state from dragstart instead."
+        },
+        {
+          "id": "n5-before-card",
+          "title": "The card under the pointer decides the place",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "const over = (event.target as Element).closest('.card');"
+          },
+          "why": "A drop on a card means \"before this one\"; a drop anywhere else in the column means \"at the end\".",
+          "alternative": "Compare the pointer with the middle of the card to drop before or after it.",
+          "tradeoff": "Closer to what tools such as Jira do, at the cost of measuring cards during the drag."
+        },
+        {
+          "id": "n6-no-op",
+          "title": "Nothing moves, nothing changes",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "return layout(next) === layout(issues) ? issues : next;"
+          },
+          "why": "The board shows each column in order, so a move is a change in some column's order; when none changed, the same array goes back and no update or announcement follows.",
+          "alternative": "Always set the new array.",
+          "tradeoff": "The board would look the same, but every drop in place would announce a move that did not happen."
+        },
+        {
+          "id": "n7-edges",
+          "title": "Move buttons are disabled at the edges",
+          "anchor": {
+            "lineStart": 101,
+            "lineEnd": 101,
+            "snippet": "disabled={!prev}"
+          },
+          "why": "There is no column before the first one, and a disabled button says so to every user.",
+          "alternative": "Hide the button at the edges.",
+          "tradeoff": "Hiding it shifts the other button and changes the tab order from card to card."
+        },
+        {
+          "id": "n8-announce",
+          "title": "Real moves are announced",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "setMessage(`${key} moved to ${titleOf(column)}`);"
+          },
+          "why": "A screen reader user cannot see a card change columns; the status region tells them where it went.",
+          "alternative": "Announce on every drop.",
+          "tradeoff": "Drops that change nothing would then announce moves that did not happen."
+        }
+      ]
+    }
+  }
+}

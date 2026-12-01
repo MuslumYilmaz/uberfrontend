@@ -1,0 +1,57 @@
+{
+  "id": "css-iceland-flag",
+  "tech": "css",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "fc5dc742f39b5fa30e7fc531cf27728366eafdf0d6eb40fdfc88cff38afcec54",
+  "pageHash": "d867c8fb09373a07d6124aeb22646cbece5b38b99f2a47c26ed983fb6c0b0e5d",
+  "checksHash": "509e0163038c35cf05f1f36259b60456d25e6073a3967ecf97021467cf87ec4d",
+  "reviewedAt": "2026-11-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The checks judge the flag drawn in the given markup: removing the reference figure or reordering the spans still draws the right flag, and an overlay or filter that hides a band is not an honest mistake. Every band's box, color and paint order is checked.",
+    "B2": "The measurements and the reference figure are given, so naming the layouts that pass and the paint order adds no answer; the task practises turning numbers into exact CSS.",
+    "C3": "Web checks run in the panel's 1024 by 768 frame. The white-over-red, faded and hidden variants fail these hit tests in the built app in every review round, so the steps can fail and depend on no timing."
+  }
+}

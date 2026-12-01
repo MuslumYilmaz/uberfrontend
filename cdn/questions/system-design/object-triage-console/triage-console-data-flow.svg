@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="otc-flow-title otc-flow-desc">
+  <title id="otc-flow-title">Object triage console data flow</title>
+  <desc id="otc-flow-desc">The objects API sends snapshot pages with their sequence number, and the event stream sends event batches, into one triage store. The store holds objects by id, the last sequence number, the queue, focus, the tracks map, pending flags and the outbox. The triage view renders the rows in view and the map layer draws the tracks. Keys go to the store, which sends flags with a version to the flag API and takes back stored or conflict replies.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">One store fed by a snapshot and a stream; flags leave with a version</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="140" y="98">Server</text>
+    <text x="480" y="98">Browser store</text>
+    <text x="820" y="98">Operator screen</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="118" width="200" height="78" rx="12"/>
+    <rect x="40" y="238" width="200" height="78" rx="12"/>
+    <rect x="40" y="358" width="200" height="78" rx="12"/>
+    <rect x="360" y="140" width="240" height="296" rx="14"/>
+    <rect x="720" y="118" width="200" height="78" rx="12"/>
+    <rect x="720" y="238" width="200" height="78" rx="12"/>
+    <rect x="720" y="358" width="200" height="78" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="142" font-size="15" font-weight="700">Objects API</text>
+    <text x="54" y="162" font-size="12" fill="#526078">snapshot pages with</text>
+    <text x="54" y="180" font-size="12" fill="#526078">the sequence number</text>
+    <text x="54" y="262" font-size="15" font-weight="700">Event stream</text>
+    <text x="54" y="282" font-size="12" fill="#526078">server-sent events,</text>
+    <text x="54" y="300" font-size="12" fill="#526078">id is the sequence</text>
+    <text x="54" y="382" font-size="15" font-weight="700">Flag API</text>
+    <text x="54" y="402" font-size="12" fill="#526078">status, baseVersion</text>
+    <text x="54" y="420" font-size="12" fill="#526078">and requestId</text>
+    <text x="376" y="168" font-size="16" font-weight="700">TriageStore</text>
+    <text x="376" y="196" font-size="12" fill="#526078">objects by id</text>
+    <text x="376" y="218" font-size="12" fill="#526078">last sequence number</text>
+    <text x="376" y="240" font-size="12" fill="#526078">queue in first-seen order</text>
+    <text x="376" y="262" font-size="12" fill="#526078">focus and arrival count</text>
+    <text x="376" y="284" font-size="12" fill="#526078">tracks map</text>
+    <text x="376" y="306" font-size="12" fill="#526078">pending flags and outbox</text>
+    <text x="376" y="340" font-size="12" fill="#526078">a report applies only</text>
+    <text x="376" y="358" font-size="12" fill="#526078">when its version is newer</text>
+    <text x="734" y="142" font-size="15" font-weight="700">TriageView</text>
+    <text x="734" y="162" font-size="12" fill="#526078">virtualized queue,</text>
+    <text x="734" y="180" font-size="12" fill="#526078">legend, banner, Undo</text>
+    <text x="734" y="262" font-size="15" font-weight="700">MapLayer</text>
+    <text x="734" y="282" font-size="12" fill="#526078">positions on a canvas,</text>
+    <text x="734" y="300" font-size="12" fill="#526078">shared selection</text>
+    <text x="734" y="382" font-size="15" font-weight="700">Keyboard</text>
+    <text x="734" y="402" font-size="12" fill="#526078">arrows move, K and U</text>
+    <text x="734" y="420" font-size="12" fill="#526078">flag, Z undoes</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M240 157H360" stroke="#315ee8"/>
+    <path d="m348 147 12 10-12 10" stroke="#315ee8"/>
+    <path d="M240 277H360" stroke="#315ee8"/>
+    <path d="m348 267 12 10-12 10" stroke="#315ee8"/>
+    <path d="M360 385H240" stroke="#7950b8"/>
+    <path d="m252 375-12 10 12 10" stroke="#7950b8"/>
+    <path d="M240 412H360" stroke="#268455" stroke-dasharray="8 6"/>
+    <path d="m348 402 12 10-12 10" stroke="#268455"/>
+    <path d="M600 157H720" stroke="#315ee8"/>
+    <path d="m708 147 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 277H720" stroke="#315ee8"/>
+    <path d="m708 267 12 10-12 10" stroke="#315ee8"/>
+    <path d="M720 397H600" stroke="#7950b8"/>
+    <path d="m612 387-12 10 12 10" stroke="#7950b8"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="252" y="148">snapshot, seq</text>
+    <text x="252" y="268">event batches</text>
+    <text x="252" y="376">flag, version</text>
+    <text x="252" y="430">stored or 409</text>
+    <text x="612" y="148">rows in view</text>
+    <text x="612" y="268">tracks</text>
+    <text x="612" y="388">keys</text>
+  </g>
+  <text x="48" y="494" font-family="Arial, sans-serif" font-size="14" fill="#526078">The screen reads the store and never the network; the server decides which flag an object keeps.</text>
+</svg>

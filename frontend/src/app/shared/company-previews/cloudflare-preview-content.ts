@@ -221,7 +221,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         title: 'Software engineers on other teams',
         description:
-          'Hiring manager screens with web fundamentals and your debugging method; HackerRank tests; technical screens with 3Sum and 4Sum, the fewest partitions to hold the data, a stack with an increment and a Battleship-style game; onsites with a hit counter, Design Twitter, a project retrospective, debugging and code review and a PM-focused interview; and in 2026 an AI-assisted coding challenge and a senior leadership round on coding agents.',
+          'Hiring manager screens with web fundamentals and your debugging method; HackerRank tests; onsites with a project retrospective, debugging and code review and a PM-focused interview; and in 2026 an AI-assisted coding challenge and a senior leadership round on coding agents.',
         practiceFocus:
           'Medium algorithm problems with their complexity, debugging and reviewing code aloud, a 20-minute tour of how the web works, and a clear account of how you use AI tools.',
       },
@@ -500,7 +500,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Do Cloudflare frontend interviews include LeetCode-style problems?',
         answer:
-          "None of the frontend accounts names one. Their technical rounds were a JavaScript screen, React and TypeScript coding, debugging and design, and a 2025 account from Portugal mentions small problems beside its TypeScript and debugging tasks without saying what they were. Loops on other teams did include them, in HackerRank tests, in technical screens with problems such as 3Sum and 4Sum, and in an onsite with a hit counter, so ask whether your team's loop has a HackerRank test.",
+          "None of the frontend accounts names one. Their technical rounds were a JavaScript screen, React and TypeScript coding, debugging and design, and a 2025 account from Portugal mentions small problems beside its TypeScript and debugging tasks without saying what they were. Loops on other teams did include them in HackerRank tests, so ask whether your team's loop has a HackerRank test.",
       },
       {
         question: "Are AI tools allowed in Cloudflare's coding rounds?",

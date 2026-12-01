@@ -1,0 +1,109 @@
+{
+  "questionId": "js-thousands-separator",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function formatThousands(value, separator = ',') {\n  if (typeof value !== 'number') {\n    throw new TypeError('formatThousands: value must be a number');\n  }\n  if (typeof separator !== 'string') {\n    throw new TypeError('formatThousands: separator must be a string');\n  }\n  const text = String(value);\n  // NaN, Infinity and exponent notation have no plain run of integer digits to group.\n  if (!Number.isFinite(value) || text.includes('e')) return text;\n  const sign = text[0] === '-' ? '-' : '';\n  const unsigned = text.slice(sign.length);\n  const dot = unsigned.indexOf('.');\n  const integer = dot === -1 ? unsigned : unsigned.slice(0, dot);\n  const fraction = dot === -1 ? '' : unsigned.slice(dot);\n  // Cut the integer digits into groups of three from the right; the first group keeps what is left.\n  const groups = [];\n  for (let end = integer.length; end > 0; end -= 3) {\n    groups.unshift(integer.slice(Math.max(0, end - 3), end));\n  }\n  return sign + groups.join(separator) + fraction;\n}\n",
+      "nodes": [
+        {
+          "id": "n1-numbers-only",
+          "title": "Accept numbers only",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "if (typeof value !== 'number') {"
+          },
+          "why": "A numeric string such as '1234' already has text to group, and coercing it would hide a caller passing the wrong type. typeof also turns away a BigInt and a Number object, which the contract leaves out.",
+          "alternative": "Convert the argument with Number(value) and format whatever comes out.",
+          "tradeoff": "It accepts more input, but '' and null become 0 and a typo becomes 'NaN' on screen instead of an error where the call was made."
+        },
+        {
+          "id": "n2-check-the-separator",
+          "title": "Check the separator after the default applies",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "if (typeof separator !== 'string') {"
+          },
+          "why": "The default parameter has already replaced a missing or undefined separator with ',', so this check only sees what the caller passed: '' is a string and stays, null is not and throws. It runs before any early return, so formatThousands(12, null), formatThousands(NaN, 0) and formatThousands(1e21, [',']) throw as well, although they have nothing to group.",
+          "alternative": "Default with separator || ',' or separator ?? ',', or check the separator only once there are groups to join.",
+          "tradeoff": "|| turns an empty separator into a comma, and both let null through as a comma. A late check lets a wrong separator pass for 12, NaN or 1e21, so the same mistake throws for some numbers and not for others."
+        },
+        {
+          "id": "n3-read-the-digits-string-writes",
+          "title": "Work on the digits String writes",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const text = String(value);"
+          },
+          "why": "String gives the sign, the shortest digits that round-trip, the decimal point and the fraction in one call, so the fraction keeps exactly the digits the contract asks for, and 2 ** 64 keeps the digits 18446744073709552000.",
+          "alternative": "Build the integer groups with % 1000 and Math.floor.",
+          "tradeoff": "No string work for the integer part, but past Number.MAX_SAFE_INTEGER the remainders read the stored binary value and the divisions round, so 2 ** 64 comes out as 18,446,744,073,709,552,616 instead of the 18,446,744,073,709,552,000 String writes. The fraction still has to come from the text."
+        },
+        {
+          "id": "n4-leave-other-notations-alone",
+          "title": "Return text without plain integer digits unchanged",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "if (!Number.isFinite(value) || text.includes('e')) return text;"
+          },
+          "why": "NaN, Infinity and exponent notation such as 1e+21 have no run of integer digits to group. Grouping their text would give 'In,fin,ity' or '1e,+21', so they leave before the split.",
+          "alternative": "Expand exponent notation into plain digits first.",
+          "tradeoff": "It would format 1e21 as '1,000,000,000,000,000,000,000', which some products want, but it needs a digit-shifting routine and is a different contract from this one."
+        },
+        {
+          "id": "n5-take-the-sign-off",
+          "title": "Take the sign off before counting digits",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "const sign = text[0] === '-' ? '-' : '';"
+          },
+          "why": "Counted as a digit, the minus sign becomes a group of its own whenever the digit count is a multiple of three: -123456 turns into '-,123,456'. Removing it first and adding it back at the end keeps it in front of the first group. String(-0) is '0', so -0 needs no special case.",
+          "alternative": "Compare value < 0 and format Math.abs(value).",
+          "tradeoff": "It works too, and -0 still gives 0, but it calls String a second time on a different number and splits the reasoning between the number and its text."
+        },
+        {
+          "id": "n6-split-at-the-dot",
+          "title": "Split at the decimal point",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "const dot = unsigned.indexOf('.');"
+          },
+          "why": "Only the integer part is grouped. The fraction, dot included, is kept aside and appended unchanged, so 1234.5678 never becomes 1,234.5,678.",
+          "alternative": "Run a lookahead regular expression such as /\\B(?=(\\d{3})+(?!\\d))/g over the whole text.",
+          "tradeoff": "It is one line, but it groups any run of four or more fraction digits as well, so it has to be applied to the integer part alone."
+        },
+        {
+          "id": "n7-groups-from-the-right",
+          "title": "Cut groups of three from the right",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "for (let end = integer.length; end > 0; end -= 3) {"
+          },
+          "why": "Groups are counted from the last digit, so the loop starts at the end and steps back three at a time. Math.max(0, end - 3) lets the last slice taken, the first group, have one, two or three digits.",
+          "alternative": "Walk the digits from the right with a counter and add the separator before every third one that is not the first digit.",
+          "tradeoff": "It builds the result in one pass, but the condition is where the off-by-one lives: without the not-the-first-digit part, a full first group gets a separator in front of it."
+        },
+        {
+          "id": "n8-join-and-reassemble",
+          "title": "Join with the separator and put the parts back",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "return sign + groups.join(separator) + fraction;"
+          },
+          "why": "join puts the separator only between groups, never before the first or after the last, and it inserts the whole string as it is: ', ' and '--' keep every character, '$&' and '$1' stay text, and '' adds nothing.",
+          "alternative": "Treat the separator as one character, or pass it to String.prototype.replace as the replacement string.",
+          "tradeoff": "Both work for ',' and ' '. One character cuts ', ' to ',' and '--' to '-', and a replacement string reads $& and $1 as patterns, so '$&' inserts the zero-width match, an empty string, instead of its two characters. join, or replace with a replacer function, inserts the separator as it is."
+        }
+      ]
+    }
+  }
+}

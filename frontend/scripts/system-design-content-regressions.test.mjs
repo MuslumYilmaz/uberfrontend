@@ -88,6 +88,7 @@ const pilotExpectations = {
   'hotel-search-page-frontend': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'credit-card-application-page': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
   'ai-voice-shopping-assistant': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
+  'object-triage-console': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -680,6 +681,44 @@ assert.match(voiceShopping, /Only words the transcript contains/i, 'Query words 
 assert.match(voiceShoppingContractCode, /NonNullable<SearchFilters\[K\]>/, 'A patch must clear through clear, not by setting null');
 assert.doesNotMatch(voiceShoppingContractCode, /kind: 'patch'[^}]*ProductCard/, 'A patch must not carry products');
 assert.doesNotMatch(voiceShoppingContractCode, /kind: 'choose'[^}]*\b(?:text|question)\b/, 'A choice must not carry free model text');
+
+const triage = bundleText('object-triage-console');
+const triageContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('object-triage-console', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(triage, /object service stays a black box behind its contract/i, 'The server must own every flag');
+assert.match(triage, /not newer than the stored one changes nothing/i, 'A late or replayed report must not undo a newer flag');
+assert.match(triage, /focused object stays on its row/i, 'Arriving objects must not move the focused row');
+assert.match(triage, /version the operator saw and a request id/i, 'A flag must carry its base version and a request id');
+assert.match(triage, /conflict and its stored record/i, 'A conflict must come back with the stored record');
+assert.match(triage, /Last-Event-ID/, 'The stream must resume from the last event id');
+assert.match(triage, /outbox with their request ids/i, 'Flags made offline must wait in an outbox');
+for (const contract of [
+  'TriageStatus',
+  'ObjectReport',
+  'ObjectTrack',
+  'StreamEvent',
+  'PendingFlag',
+  'TriageState',
+  'SnapshotPage',
+  'SnapshotClient',
+  'ObjectStream',
+  'FlagRequest',
+  'FlagResult',
+  'FlagClient',
+]) {
+  assert.match(
+    triageContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Object triage must define ${contract}`,
+  );
+}
+// A flag names the version it was based on and its own id, so a retried request cannot apply twice.
+assert.match(triageContractCode, /interface FlagRequest \{\n  status: TriageStatus;\n  baseVersion: number;\n  requestId: string;\n\}/);
+// Positions travel apart from the triage fields, so a burst of position updates never touches the queue.
+assert.doesNotMatch(triageContractCode, /interface ObjectReport \{[^}]*\b(?:lat|lon)\b/, 'A report must not carry positions');
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);

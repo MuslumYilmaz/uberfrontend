@@ -1,5 +1,74 @@
 [
   {
+    "id": "object-triage-console",
+    "title": "Design a Live Triage Console for Thousands of Unidentified Objects",
+    "description": "Design a console where operators flag thousands of live, unidentified objects as known or unknown: a snapshot and a resumable stream, one store, a queue that keeps focus still, and versioned flags that survive conflicts.",
+    "discovery": {
+      "teaser": "Thousands of live objects, several operators and a dropped connection must leave every flag stored once and the operator's place untouched.",
+      "guideLabel": "Trace one shift of object triage"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "concurrency",
+      "error-handling",
+      "frontend-architecture",
+      "keyboard",
+      "performance",
+      "real-time",
+      "state-management",
+      "virtualization"
+    ],
+    "companies": [
+      "anduril"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-11-30",
+    "updatedAt": "2026-11-30",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the frontend of a console that receives thousands of unidentified objects from an API as a sensor network reports them. An operator works through the objects and flags each one as known or unknown. Several operators work at once, and new objects keep arriving. Walk through how objects reach the screen, how flagging stays fast, and what happens when two operators flag one object or the connection drops.",
+      "constraints": [
+        "Objects arrive faster than one operator can review them.",
+        "Every object has one flag, and the server keeps it.",
+        "Triage works from the keyboard alone."
+      ],
+      "expectedDecisions": [
+        "Load a snapshot with the sequence number it reflects, then apply the stream from that number to one store keyed by object id, in batches once per frame.",
+        "Keep a stable queue: the focused object stays on its row, new objects join below with a count, and the list renders only the rows in view.",
+        "Flag at once with the object's version and a request id; on a conflict, show the other operator's flag and keep the operator's place."
+      ],
+      "prerequisites": [
+        "Server-sent events",
+        "List virtualization",
+        "Optimistic updates"
+      ],
+      "coreSkills": [
+        "Live data with a resumable stream",
+        "Virtualized lists with stable focus",
+        "Versioned writes and conflicts",
+        "Keyboard-first accessible triage"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Arriving objects never move the focused row.",
+          "Each flag carries the object version; a conflict shows the other flag."
+        ],
+        "strongSignals": [
+          "The stream resumes from the last sequence number.",
+          "Flags made while offline wait in an outbox."
+        ],
+        "expertStretch": "Position updates kept out of the list render path.",
+        "redFlag": "Locking an object while an operator views it."
+      }
+    }
+  },
+  {
     "id": "ai-voice-shopping-assistant",
     "title": "Design an AI Voice Shopping Assistant for an Online Store",
     "description": "Design an AI voice assistant that helps shoppers find products: a simple loop first, one phase machine, a model limited to filter patches and choices, products from the catalog, and a typed path in every state.",

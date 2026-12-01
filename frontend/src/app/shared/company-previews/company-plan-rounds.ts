@@ -364,6 +364,9 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   anduril: {
+    // The 2025 FrontendLead accounts behind the memory card game (a full-time L2 loop) and the object triage console (a
+    // senior L5 onsite) are United States frontend loops that no stage cites.
+    reportVariants: { 'react-memory-card-game': ['us'], 'object-triage-console': ['us'] },
     variants: [
       {
         id: 'us',
@@ -562,6 +565,9 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   'capital-one': {
+    // The 2020 front end developer account behind Minesweeper is cited on no stage and names no level, so the game
+    // goes to the first list.
+    reportVariants: { 'react-minesweeper': ['senior'] },
     // The 2024 account behind the case task is cited on most Power Day stages; the task practises the case.
     reportRounds: {
       'js-debug-intern-budget-summary': ['power-day-case'],
@@ -1697,6 +1703,10 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   uber: {
+    // The 2025 SDE 2 account is cited on the phone screen, the algorithms round and the specialization; its memory game
+    // was the specialization's task. The 2025 L5A account is cited on the algorithms round and the specialization; its
+    // Jira-style drag and drop was the specialization's task.
+    reportRounds: { 'react-memory-card-game': ['frontend-specialization'], 'react-drag-drop-board': ['frontend-specialization'] },
     variants: [
       {
         id: 'main',
@@ -1918,6 +1928,8 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     ],
   },
   xai: {
+    // The London posting behind the flag is cited on the React and the HTML/CSS stages; the flag is the CSS round's task.
+    reportRounds: { 'css-iceland-flag': ['html-css-interview'] },
     variants: [
       {
         id: 'main',

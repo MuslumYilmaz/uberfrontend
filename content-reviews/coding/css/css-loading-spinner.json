@@ -1,0 +1,62 @@
+{
+  "id": "css-loading-spinner",
+  "tech": "css",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "c25bd18b77074b81882096ed579a6857385c283841ea81f528b7a47964913c1f",
+  "pageHash": "d9f30c6856cebc536a564e2d59251d138cf8f854d7333f007dfb2f22f5ac3376",
+  "checksHash": "7a7b580c3c04ecd137cccede087e2ace8559c50fec17cab726524bc6cf117e58",
+  "reviewedAt": "2026-11-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "review",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "review",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 8,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "The rotate property passes, as two reviewer variants show. Keyframes that start at an angle other than 0 or a quarter turn can measure larger because the box is read as the page loads; that is a rare way to write the turn.",
+    "A4": "The check frame does not run the animation timeline reliably enough to sample angles, so the full turn is stated on the page and shown in the hint rather than measured.",
+    "B2": "Exact sizes, colours and timing are the contract an exact visual check needs, and this is an easy task.",
+    "B3": "The common mistake explains why the given box-sizing rule matters when a ring is written from scratch.",
+    "B4": "The reduced-motion sentence describes the reference; the check pins no-preference so that a visitor setting cannot change what it reads.",
+    "C2": "As for A4: angles are not sampled because the check frame animation timing is not reliable enough.",
+    "C3": "The ring is measured before its animation applies a rotation; every harness and e2e run read 48 by 48.",
+    "C4": "The names say what each check reads; the failure text for a missing animation comes from the shared runner."
+  }
+}

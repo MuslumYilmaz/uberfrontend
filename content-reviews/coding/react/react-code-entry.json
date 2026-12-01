@@ -1,0 +1,59 @@
+{
+  "id": "react-code-entry",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "5364e3e14848cd3e9d8296bba97147c59f28edc9c1fab59ea495a5313063d87e",
+  "pageHash": "1cb7bc0840f5da62dab463403ea9807f05004b27099e8bd1ecad8dffcd75d16e",
+  "checksHash": "4f97990e20ef2bfe4a69d07115d4239deca5a966ae13edf6b8370fa5d1fc6727",
+  "reviewedAt": "2026-11-30",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The remaining variants change markup the page gives, such as the status role, or focus after a paste, which both pastes read on the last box; the page states each rule.",
+    "A5": "The typed codes and the two pastes cover the rules the page states; focus after a paste runs through the same code whichever box it starts from.",
+    "B1": "The one failing solver moves focus to the first box while the boxes are still disabled, which a browser ignores. The check waits 100 ms, and a hint now explains the cause.",
+    "B4": "Keeping the digits after a right code is how a code entry behaves; the page says that only a wrong code clears the boxes.",
+    "C4": "The runner does not perform the browser deletion on a Backspace key step, so the check sets the emptied value itself; the name states the behaviour it reads."
+  }
+}

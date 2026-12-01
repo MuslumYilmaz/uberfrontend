@@ -1,0 +1,84 @@
+{
+  "questionId": "css-iceland-flag",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "code": "/* Given: the page around the flag. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #111827;\n  background: #f3f4f6;\n}\n\n.stage {\n  display: grid;\n  gap: 24px;\n  justify-items: start;\n  padding: 24px;\n}\n\n.reference {\n  margin: 0;\n}\n\n.reference img {\n  display: block;\n  max-width: 100%;\n  height: auto;\n}\n\n.reference figcaption {\n  max-width: 32rem;\n  margin-top: 8px;\n  font-size: 13px;\n  line-height: 1.5;\n  color: #4b5563;\n}\n\n/* The flag is the positioned box every band is measured from. */\n.flag {\n  position: relative;\n  width: 250px;\n  height: 180px;\n  overflow: hidden;\n  background: #02529c;\n}\n\n/* Bands paint in source order, so the red ones, later in the markup, cover the white ones. */\n.band {\n  position: absolute;\n}\n\n.band-white {\n  background: #ffffff;\n}\n\n.band-red {\n  background: #dc1e35;\n}\n\n.band-down {\n  top: 0;\n  height: 100%;\n}\n\n.band-across {\n  left: 0;\n  width: 100%;\n}\n\n.band-white.band-down {\n  left: 70px;\n  width: 40px;\n}\n\n.band-white.band-across {\n  top: 70px;\n  height: 40px;\n}\n\n.band-red.band-down {\n  left: 80px;\n  width: 20px;\n}\n\n.band-red.band-across {\n  top: 80px;\n  height: 20px;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-containing-block",
+          "title": "Make the flag the containing block",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "position: relative;"
+          },
+          "why": "An absolutely positioned box is measured from its nearest positioned ancestor. Without this line the bands are measured from the page.",
+          "alternative": "Make `.flag` a grid and place the bands on its tracks.",
+          "tradeoff": "A grid needs no offsets, but five column sizes and five row sizes are more to read than four offsets."
+        },
+        {
+          "id": "d2-absolute-bands",
+          "title": "Take the bands out of the flow",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "position: absolute;"
+          },
+          "why": "Absolutely positioned bands can overlap each other and the flag, which a cross needs.",
+          "alternative": "Inline-block spans moved into place with negative margins.",
+          "tradeoff": "Margins depend on the bands before them; absolute offsets depend only on the flag."
+        },
+        {
+          "id": "d3-white-offset",
+          "title": "The white cross starts 70 pixels in",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "left: 70px;"
+          },
+          "why": "The reference shows 70 pixels of blue before the white band; the 40-pixel band then covers 10 of white, 20 of red and 10 of white.",
+          "alternative": "Centre the cross with `left: 50%` and a transform.",
+          "tradeoff": "A centred cross is a different flag: the Nordic cross sits nearer the hoist."
+        },
+        {
+          "id": "d4-red-offset",
+          "title": "The red cross sits inside the white one",
+          "anchor": {
+            "lineStart": 81,
+            "lineEnd": 81,
+            "snippet": "left: 80px;"
+          },
+          "why": "Starting 10 pixels later and 20 pixels thick leaves 10 pixels of white on each side.",
+          "alternative": "Draw the white as a 10-pixel border around each red band.",
+          "tradeoff": "A border paints with its own band, so where the crosses meet the later band's white border covers the earlier band's red."
+        },
+        {
+          "id": "d5-paint-order",
+          "title": "Red paints over white by source order",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": ".band-red {"
+          },
+          "why": "Positioned boxes with no z-index paint in the order they appear in the markup, and the red spans come last.",
+          "alternative": "Give the red bands `z-index: 1`.",
+          "tradeoff": "An explicit z-index states the intent but is not needed here, and a z-index on the white bands would flip the crossing."
+        },
+        {
+          "id": "d6-full-span",
+          "title": "Vertical bands run the full height",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "height: 100%;"
+          },
+          "why": "A percentage height resolves against the flag's 180 pixels, so the bands follow the flag if its size changes.",
+          "alternative": "Write `height: 180px`.",
+          "tradeoff": "Fixed pixels match today but drift if the flag is resized."
+        }
+      ]
+    }
+  }
+}

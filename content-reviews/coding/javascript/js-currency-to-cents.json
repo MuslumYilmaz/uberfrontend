@@ -1,0 +1,56 @@
+{
+  "id": "js-currency-to-cents",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e9021017b6920274111d196911a1928d261cad09781a24ac8a837adea90f2590",
+  "pageHash": "0d87c354f92b79b1b2a5e0738a3b68a74c448790539d5c1e2d3e1f40bd55889a",
+  "checksHash": "024ba97f9f1ac9f1a66abcd01ae21c89d86701655255aec608d7e104e63584fc",
+  "reviewedAt": "2026-12-01",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: comma groups before a cents part, the order of the range and format checks for long malformed input, and whitespace other than a space. Every round-one variant fails its own check.",
+    "B4": "Leading zeros follow from whole dollars as one or more digits, and the checks state that reading with three amounts."
+  }
+}

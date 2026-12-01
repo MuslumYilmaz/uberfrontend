@@ -10037,5 +10037,424 @@
         ]
       }
     ]
+  },
+  {
+    "id": "vue-dialog-on-demand",
+    "title": "Confirm Dialog Created on Demand",
+    "type": "coding",
+    "technology": "vue",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 20,
+    "tags": [
+      "vue",
+      "components",
+      "promises",
+      "dialog",
+      "focus",
+      "accessibility",
+      "typescript"
+    ],
+    "sources": [
+      {
+        "label": "Nowcoder: Shopee frontend engineer interview, April 2022",
+        "url": "https://www.nowcoder.com/discuss/353159545788768256",
+        "publisher": "Nowcoder",
+        "date": "2022-04",
+        "note": "A frontend engineer candidate wrote that a Shopee first technical interview asked for a vertically centred Vue dialog that no template mounts, created through a createDialog call, with Vue.extend in mind. This item practises the idea with Vue 3; it is not the reported task."
+      }
+    ],
+    "description": {
+      "summary": "Build createDialog in Vue 3: a call that mounts a confirm dialog outside every template, returns a promise of the answer, and takes the dialog away again once it is answered, with focus moved in and back and the dialog centred in the viewport. A Shopee interview asked for a dialog created on demand through a createDialog call. Concepts: vue, programmatic mounting, promises, focus management, CSS centring.",
+      "specs": {
+        "requirements": [
+          "Work in `src/createDialog.ts` and in the styles of `src/ConfirmDialog.vue`. `App.vue` and the dialog's template and script are given: the Delete draft button awaits `createDialog` and shows Deleted or Kept, and `ConfirmDialog` emits `close` with true from its confirm button and false from Cancel, Escape or a click on its backdrop.",
+          "Task 1: `createDialog(options)` mounts a `ConfirmDialog` with those options in a new `div.dialog-host` at the end of `document.body`, never in a template, and returns a promise that resolves with the dialog's answer.",
+          "Task 2: when the dialog closes, unmount it and remove its host, so nothing of it stays in the page.",
+          "Task 3: in the styles of `ConfirmDialog.vue`, fix `.dialog-backdrop` to the viewport and centre `.dialog` in it, across and down.",
+          "Task 4: when the dialog opens, move focus to its confirm button; when it closes, return focus to the element that had it before."
+        ],
+        "expectedBehavior": [
+          "Delete draft opens a dialog named Delete the draft? whose host sits outside #app.",
+          "Delete shows Deleted; Cancel, a click on the backdrop or Escape shows Kept, and the host is gone each time.",
+          "In an 800 by 600 viewport the dialog's centre is the viewport's centre."
+        ],
+        "implementationNotes": [
+          "The preview runs Vue 3, so `createApp` (or `h` with `render`) mounts a component outside a template; Vue 2's `Vue.extend` does not exist here.",
+          "The checks open the dialog with the Delete draft button, count `.dialog` and `.dialog-host` elements, read the result line, press Escape on the confirm button, read focus, and measure the dialog in an 800 by 600 viewport."
+        ],
+        "techFocus": [
+          "Mounting outside a template",
+          "Promises from UI",
+          "Focus management",
+          "Centring in CSS"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "dialog-mounts-on-demand",
+        "name": "Opens a dialog that no template holds, in a host at the end of the page, with the given title, message and confirm label",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".dialog",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog-host",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "#app .dialog",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "body > .dialog-host .dialog",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "body > .dialog-host:last-child",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "dialog",
+              "name": "Delete the draft?"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".dialog-message",
+            "text": "You cannot undo this.",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": ".dialog-ok",
+            "text": "Delete",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "dialog-confirm",
+        "name": "The confirm button answers true and takes the dialog and its host away",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Deleted",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog-host",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "dialog-dismiss",
+        "name": "Cancel, a click outside the dialog and Escape answer false and take it away",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-cancel"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Kept",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog-host",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Deleted",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-backdrop"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Kept",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog-host",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Deleted",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "key",
+            "selector": ".dialog-ok",
+            "key": "Escape"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result",
+            "text": "Kept",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".dialog-host",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "dialog-focus",
+        "name": "Focus moves to the confirm button when the dialog opens and back to where it was when it closes",
+        "steps": [
+          {
+            "type": "focus",
+            "selector": ".delete"
+          },
+          {
+            "type": "key",
+            "key": "Enter",
+            "defaultAction": true
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-cancel"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".delete"
+          },
+          {
+            "type": "key",
+            "key": "Enter",
+            "defaultAction": true
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "key",
+            "selector": ".dialog-ok",
+            "key": "Escape"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".delete"
+          },
+          {
+            "type": "key",
+            "key": "Enter",
+            "defaultAction": true
+          },
+          {
+            "type": "click",
+            "selector": ".dialog-ok"
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".delete"
+          }
+        ]
+      },
+      {
+        "id": "dialog-centred",
+        "name": "The dialog sits in the middle of the viewport, across and down and not stretched, over a backdrop that covers it",
+        "viewport": {
+          "width": 800,
+          "height": 600
+        },
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "position",
+            "value": "fixed"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "top",
+            "atMost": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "right",
+            "atMost": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "bottom",
+            "atMost": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog-backdrop",
+            "property": "left",
+            "atMost": 0
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".dialog-backdrop"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".dialog"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".dialog",
+            "property": "height",
+            "atMost": 300
+          }
+        ]
+      },
+      {
+        "id": "dialog-centred-any-size",
+        "name": "The dialog stays in the middle of a viewport of another size",
+        "viewport": {
+          "width": 1200,
+          "height": 900
+        },
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".delete"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".dialog"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/vue/question/vue-dialog-on-demand.v1.json",
+      "openFile": "/src/createDialog.ts",
+      "storageKey": "v1:ui:vue:vue-dialog-on-demand"
+    },
+    "solutionAsset": "assets/sb/vue/solution/vue-dialog-on-demand-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/vue/decision-graphs/vue-dialog-on-demand.v1.json",
+    "premiumPreview": {
+      "summary": "Build createDialog in Vue 3: mount a confirm dialog outside any template, return a promise of the answer, clean up after it and move focus in and back.",
+      "learningOutcomes": [
+        "Mount a component on demand with createApp in a host element you create and remove.",
+        "Turn a component event into the answer of a promise.",
+        "Move focus into a dialog and give it back to the element that opened it.",
+        "Centre a box in the viewport with CSS that holds at any size."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "createDialog creates its own host at the end of the body and mounts the dialog there as a separate Vue app, passing the options as props and a close listener. The listener unmounts the app, removes the host, gives focus back and resolves the promise; the backdrop centres the dialog with a fixed grid.",
+      "approaches": [
+        {
+          "title": "A small app per dialog, resolved by its close event",
+          "prose": "1. Before anything moves, createDialog remembers the element that has focus, so it can give focus back.\n2. It creates `div.dialog-host`, appends it to `document.body` and mounts `ConfirmDialog` there with `createApp`, so no template of the page holds the dialog.\n3. The options become props, and an `onClose` prop listens to the dialog's `close` event; createApp passes props starting with on as listeners.\n4. The close listener unmounts the app, removes the host, returns focus and resolves the promise with the answer, in that order, so the page is clean by the time the caller reads it.\n5. Right after mounting, focus moves to the confirm button, which also puts Escape where the dialog listens for it.\n6. The backdrop is fixed to the viewport and centres the dialog as a one-cell grid.\n\n**Follow-ups an interviewer asks**\n- Vue 2: the same function with `Vue.extend(ConfirmDialog)`, `new Ctor({ propsData }).$mount()` and `$destroy()`.\n- A focus trap: keep Tab inside the dialog while it is open.\n- Several dialogs at once: stack them, and give focus back in the order they close."
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-11-30",
+    "seo": {
+      "title": "Vue Dialog Created on Demand: createDialog With a Promise",
+      "description": "Practise a Vue 3 createDialog call: mount a confirm dialog outside every template, resolve its answer as a promise, clean up, and return focus."
+    }
   }
 ]

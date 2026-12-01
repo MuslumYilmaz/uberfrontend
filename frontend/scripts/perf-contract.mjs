@@ -75,6 +75,27 @@ const noWrite = process.argv.includes('--no-write');
 // room for about three more locked rows. Brotli puts the page near 36 KB, so
 // this cap guards DOM size rather than transfer size.
 //
+// 2026-11-28, missing frontend items step 2: the Iceland flag (open) and the live
+// task list (locked) took /coding from 738,950 to 744,818 bytes on a clean build
+// of dev, past the 740,000 above. The threshold moves to 750,000, room for one
+// more row. Steps 4 to 8 of the same plan add about 21 coding tasks, about
+// 67 KB at today's row sizes, so before them either raise it for the whole wave
+// or trim the row markup (class attributes, _ngcontent, inline SVG and empty
+// anchors are about 2.1 KB of a 3.1 KB row).
+//
+// 2026-11-30, before steps 4 to 8 of the same plan: the user chose to raise the
+// threshold for the whole wave rather than trim the row markup. /coding read
+// 744,818 bytes; the wave adds about 21 coding rows, about 67 KB at today's row
+// sizes (3,479 bytes locked, 2,583 open), so the threshold moves to 820,000.
+// Measure again after step 8 and lower it to the page plus a few rows.
+//
+// 2026-11-30, after step 4 of the same plan: the prerender total read
+// 74,682,262 bytes, about 318 KB under 75,000,000. The rest of the plan adds
+// about 4 MB (an open coding page is about 100 KB, a locked one about 51 KB, a
+// locked system design page about 63 KB, plus the lists and hubs that link
+// them), so the user chose to raise the total threshold to 80,000,000 for the
+// whole plan. Measure it after every step and lower it once the plan ends.
+//
 // "Eager JS" is the static import closure of the module scripts in index.html,
 // i.e. everything the browser must load before the app boots. The modulepreload
 // hints are not used as a budget: Angular only emits hints for the first ten
@@ -84,8 +105,8 @@ const noWrite = process.argv.includes('--no-write');
 const THRESHOLDS = {
   initialBytes: 1_475_000,
   eagerJsBytes: 1_260_000,
-  codingHtmlBytes: 740_000,
-  totalHtmlBytes: 75_000_000,
+  codingHtmlBytes: 820_000,
+  totalHtmlBytes: 80_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

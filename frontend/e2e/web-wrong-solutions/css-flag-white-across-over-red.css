@@ -1,0 +1,90 @@
+/* Wrong: the white horizontal band is lifted above the red vertical band, which shows a white gap in the red. */
+/* Given: the page around the flag. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #111827;
+  background: #f3f4f6;
+}
+
+.stage {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding: 24px;
+}
+
+.reference {
+  margin: 0;
+}
+
+.reference img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.reference figcaption {
+  max-width: 32rem;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+/* The flag is the positioned box every band is measured from. */
+.flag {
+  position: relative;
+  width: 250px;
+  height: 180px;
+  overflow: hidden;
+  background: #02529c;
+}
+
+/* Bands paint in source order, so the red ones, later in the markup, cover the white ones. */
+.band {
+  position: absolute;
+}
+
+.band-white {
+  background: #ffffff;
+}
+
+.band-red {
+  background: #dc1e35;
+}
+
+.band-down {
+  top: 0;
+  height: 100%;
+}
+
+.band-across {
+  left: 0;
+  width: 100%;
+}
+
+.band-white.band-down {
+  left: 70px;
+  width: 40px;
+}
+
+.band-white.band-across {
+  z-index: 1;
+  top: 70px;
+  height: 40px;
+}
+
+.band-red.band-down {
+  left: 80px;
+  width: 20px;
+}
+
+.band-red.band-across {
+  top: 80px;
+  height: 20px;
+}
