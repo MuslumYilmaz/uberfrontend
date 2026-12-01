@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="emu-flow-title emu-flow-desc">
+  <title id="emu-flow-title">Electric meter usage portal data flow</title>
+  <desc id="emu-flow-desc">The usage service sends usage series with totals at each granularity, the meter's time zone and a revision, and billing periods with their status, into one series cache keyed by meter, granularity and range. The summary card, the usage chart and the usage table render from that cache. Admin account search feeds the viewer scope, which comes from the session and decides which meters and details a viewer may ask for; only admins see read details. The service checks every request against the scope.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="50" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">One series cache feeds the summary, the chart and the table</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="140" y="92">Usage service</text>
+    <text x="480" y="92">Browser state</text>
+    <text x="820" y="92">Screen</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="110" width="200" height="78" rx="12"/>
+    <rect x="40" y="210" width="200" height="78" rx="12"/>
+    <rect x="40" y="360" width="200" height="78" rx="12"/>
+    <rect x="360" y="110" width="240" height="150" rx="14"/>
+    <rect x="360" y="330" width="240" height="110" rx="14"/>
+    <rect x="720" y="110" width="200" height="60" rx="12"/>
+    <rect x="720" y="190" width="200" height="80" rx="12"/>
+    <rect x="720" y="290" width="200" height="60" rx="12"/>
+    <rect x="720" y="370" width="200" height="70" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="134" font-size="15" font-weight="700">Usage series</text>
+    <text x="54" y="154" font-size="12" fill="#526078">totals at each granularity,</text>
+    <text x="54" y="172" font-size="12" fill="#526078">meter time zone, revision</text>
+    <text x="54" y="234" font-size="15" font-weight="700">Billing periods</text>
+    <text x="54" y="254" font-size="12" fill="#526078">dates and status,</text>
+    <text x="54" y="272" font-size="12" fill="#526078">billed on an estimate or not</text>
+    <text x="54" y="384" font-size="15" font-weight="700">Account search</text>
+    <text x="54" y="404" font-size="12" fill="#526078">admins only,</text>
+    <text x="54" y="422" font-size="12" fill="#526078">each lookup logged</text>
+    <text x="376" y="136" font-size="16" font-weight="700">SeriesCache</text>
+    <text x="376" y="162" font-size="12" fill="#526078">key: meter, granularity, range</text>
+    <text x="376" y="184" font-size="12" fill="#526078">a revision per series</text>
+    <text x="376" y="206" font-size="12" fill="#526078">points carry their quality</text>
+    <text x="376" y="236" font-size="12" fill="#526078">the browser never sums reads</text>
+    <text x="376" y="356" font-size="16" font-weight="700">ViewerScope</text>
+    <text x="376" y="380" font-size="12" fill="#526078">role from the session,</text>
+    <text x="376" y="400" font-size="12" fill="#526078">own meters or a search,</text>
+    <text x="376" y="420" font-size="12" fill="#526078">read details for admins</text>
+    <text x="734" y="134" font-size="15" font-weight="700">SummaryCard</text>
+    <text x="734" y="154" font-size="12" fill="#526078">the sentence comes first</text>
+    <text x="734" y="214" font-size="15" font-weight="700">UsageChart</text>
+    <text x="734" y="234" font-size="12" fill="#526078">bars, gaps and hatching,</text>
+    <text x="734" y="252" font-size="12" fill="#526078">one tab stop, arrow keys</text>
+    <text x="734" y="314" font-size="15" font-weight="700">UsageTable</text>
+    <text x="734" y="334" font-size="12" fill="#526078">the same points as rows</text>
+    <text x="734" y="394" font-size="15" font-weight="700">Read details</text>
+    <text x="734" y="414" font-size="12" fill="#526078">sources and meter health</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M240 149H360" stroke="#315ee8"/>
+    <path d="m348 139 12 10-12 10" stroke="#315ee8"/>
+    <path d="M240 240H360" stroke="#315ee8"/>
+    <path d="m348 230 12 10-12 10" stroke="#315ee8"/>
+    <path d="M240 400H360" stroke="#7950b8"/>
+    <path d="m348 390 12 10-12 10" stroke="#7950b8"/>
+    <path d="M600 140H720" stroke="#315ee8"/>
+    <path d="m708 130 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 220H720" stroke="#315ee8"/>
+    <path d="m708 210 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 245H660V320H720" stroke="#315ee8"/>
+    <path d="m708 310 12 10-12 10" stroke="#315ee8"/>
+    <path d="M600 400H720" stroke="#7950b8"/>
+    <path d="m708 390 12 10-12 10" stroke="#7950b8"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="252" y="141">series, revision</text>
+    <text x="252" y="232">periods</text>
+    <text x="252" y="392">chosen account</text>
+    <text x="612" y="132">totals</text>
+    <text x="612" y="212">points, quality</text>
+    <text x="668" y="312">rows</text>
+    <text x="612" y="392">admins only</text>
+  </g>
+  <text x="48" y="494" font-family="Arial, sans-serif" font-size="14" fill="#526078">The service computes every total and checks every request against the viewer's scope.</text>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Week windows over one normalised occurrence store",
+      "text": "CalendarRoute turns the view, anchor date and display zone into week keys, and WindowPlanner queries the keys the cache lacks, one alias per week bounded by the week's start and end. NormalisedCache writes each Occurrence under its __typename and id and each week list under its arguments; WeekGrid and MonthGrid read weeks, never the network. EditCoordinator writes an optimistic Occurrence and sends baseVersion. Saved replies, conflict records and ChangeFeed events pass through the same writer, which moves a reference between cached weeks when a start crosses a week boundary.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "table",
+      "title": "Calendar client pieces and what each one holds",
+      "columns": [
+        "Piece",
+        "Holds",
+        "Never holds"
+      ],
+      "rows": [
+        [
+          "CalendarRoute",
+          "View, anchor date and display zone in the URL",
+          "Event data"
+        ],
+        [
+          "WindowPlanner",
+          "Week keys a view needs, requests in flight, idle prefetch",
+          "Drawing"
+        ],
+        [
+          "NormalisedCache",
+          "Occurrences by id, week lists by arguments, stale marks",
+          "Recurrence expansion"
+        ],
+        [
+          "WeekGrid and MonthGrid",
+          "Overlap layout, chips, overflow links in busy cells",
+          "Requests"
+        ],
+        [
+          "EditCoordinator",
+          "Optimistic edits, base versions, the scope question, conflict notices",
+          "The final say on an edit"
+        ],
+        [
+          "ChangeFeed",
+          "The subscription to open calendars and its connection state",
+          "Changes missed while closed"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a New York standup seen from Istanbul",
+      "steps": [
+        {
+          "title": "Ana opens a week",
+          "text": "Ana, in Istanbul at UTC+3 all year, opens the week of 2 March 2026, from 21:00 UTC on 1 March to 21:00 UTC on 8 March. One request returns it, with the Monday standup at 17:30."
+        },
+        {
+          "title": "A page forward, an hour earlier",
+          "text": "The standup repeats on Mondays at 09:30 New York time. US clocks go forward on 8 March, so in the week of 9 March, one more request, the server returns it at 13:30 UTC, which Ana sees as 16:30."
+        },
+        {
+          "title": "The month reuses both weeks",
+          "text": "The March grid spans six weeks from 23 February. Two of them are cached, so one request with four aliases fetches the rest."
+        },
+        {
+          "title": "Ben moves the design review",
+          "text": "Ben, in New York, drags Thursday's review from 10:00 to 11:00, version 4 to 5. Ana's subscription delivers it, one record changes, and her chip and block both show 18:00."
+        },
+        {
+          "title": "Ana's drag arrives second",
+          "text": "Ana had started dragging the same review at version 4, and her edit reaches the server after Ben's. The conflict reply carries version 5, the review returns to 18:00 and a notice names Ben."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/shared-calendar-frontend/calendar-window-flow.svg",
+      "alt": "Flow from the route's week keys to a GraphQL query per missing week and into one cache writer, which stores occurrences and week lists and applies edits and pushed changes.",
+      "caption": "Both grids read cached weeks; queries, edits and pushed changes share one writer.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Missing weeks load with one alias each, the cache stores each occurrence once, and edits and pushed changes use the same writer."
+    }
+  ]
+}

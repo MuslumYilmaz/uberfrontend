@@ -1,0 +1,58 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type Granularity = 'interval' | 'hour' | 'day' | 'billing-period';\n\ntype ReadQuality = 'actual' | 'estimated' | 'missing' | 'revised';\n\ninterface UsagePoint {\n  start: string;\n  end: string;\n  kwh: number | null;\n  quality: ReadQuality;\n}\n\ninterface UsageSeries {\n  meterId: string;\n  granularity: Granularity;\n  timeZone: string;\n  from: string;\n  to: string;\n  points: UsagePoint[];\n  totalKwh: number;\n  estimatedPoints: number;\n  missingPoints: number;\n  dataThrough: string;\n  revision: string;\n}\n\ninterface BillingPeriod {\n  periodId: string;\n  start: string;\n  end: string;\n  status: 'open' | 'billed' | 'rebilled';\n  billedKwh: number | null;\n  billedOnEstimate: boolean;\n}\n\ninterface ViewerScope {\n  userId: string;\n  role: 'customer' | 'admin';\n  ownMeterIds: string[];\n  canSearchAccounts: boolean;\n  seesReadDetails: boolean;\n}\n\ninterface PortalState {\n  scope: ViewerScope;\n  meterId: string | null;\n  granularity: Granularity;\n  from: string;\n  to: string;\n  series: Map<string, UsageSeries>;\n  focusedPoint: number | null;\n  view: 'chart' | 'table';\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "electric-meter-usage-portal-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "How each read quality is drawn",
+      "columns": [
+        "Quality",
+        "Bar",
+        "Words",
+        "In the total"
+      ],
+      "rows": [
+        [
+          "actual",
+          "Solid",
+          "The value and unit",
+          "Counted"
+        ],
+        [
+          "estimated",
+          "Hatched, with an outline",
+          "The value and estimated",
+          "Counted, and the estimated count shown"
+        ],
+        [
+          "missing",
+          "None; a gap on the axis",
+          "No read",
+          "Not counted; the missing count shown"
+        ],
+        [
+          "revised",
+          "Solid, with a small marker",
+          "The value and revised",
+          "Counted at the new value"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Day boundaries come from the meter, not the screen",
+      "text": "UsageSeries carries an IANA time zone such as America/Chicago. Axis labels and day names are formatted with Intl.DateTimeFormat in that zone, never by adding offsets by hand, so a support admin in another state sees the same 3 April as the customer. Ranges in the URL are local dates rather than instants, so a shared link means the same days to everyone."
+    }
+  ]
+}

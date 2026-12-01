@@ -1,0 +1,133 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "When the status list falls behind"
+    },
+    {
+      "type": "text",
+      "text": "If polls keep failing, the list keeps the last states, dims them and says Status as of 14:22 instead of looking live, because an engineer would trust a green row during an outage. The next successful poll replaces every state and clears the notice."
+    },
+    {
+      "type": "table",
+      "title": "Monitor polling and chart budget",
+      "columns": [
+        "Moment",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "Visible tab, no change",
+          "A 304 per poll",
+          "An ETag on the status snapshot"
+        ],
+        [
+          "Hidden tab",
+          "Few requests",
+          "Poll every few minutes, and at once when shown"
+        ],
+        [
+          "Failing polls",
+          "Recovery without a request storm",
+          "Retry with backoff and jitter; show when status was last current"
+        ],
+        [
+          "A week on the chart",
+          "About one point per pixel",
+          "The server picks the step from maxPoints"
+        ],
+        [
+          "The live end of the chart",
+          "Append, not reload",
+          "Ask for points after the last time, at the same step"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: two engineers edit one monitor's thresholds",
+      "steps": [
+        {
+          "title": "Both open the editor",
+          "text": "Mia and Omar open checkout-load at version 12 after the 14:09 alert."
+        },
+        {
+          "title": "Omar saves first",
+          "text": "Omar raises Alert to 7 and saves; the server stores version 13."
+        },
+        {
+          "title": "Mia's save is stale",
+          "text": "Mia raises Warn to 5 and saves with If-Match 12. The server answers 412 with version 13."
+        },
+        {
+          "title": "Both changes stay visible",
+          "text": "The editor shows Omar's Alert of 7 beside Mia's Warn of 5 and keeps her edit. She applies it on top and saves version 14."
+        },
+        {
+          "title": "The chart follows the definition",
+          "text": "The lines move to 5 and 7. The band from 14:09 stays, because it records what the evaluator decided under version 12."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/monitors-and-alerts-console/monitor-chart-anatomy.svg",
+      "alt": "A load chart from 14:00 to 15:00: a dashed Warn line at 4, an unbroken Alert line at 6, Warn and Alert bands from 14:05 to 14:29, and a gap from 14:16 to 14:18.",
+      "caption": "Thresholds come from the definition, bands from the transitions and points from the series.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: The load line crosses the Warn line at 4 and the Alert line at 6. Bands mark Warn from 14:05, Alert from 14:09 to 14:23 and Warn to 14:29, and the 14:16 to 14:18 gap stays empty."
+    },
+    {
+      "type": "checklist",
+      "title": "Monitor console tests for on-call engineers",
+      "items": [
+        "Answer 304 for an hour of polls; assert no render and one request per interval.",
+        "Hide the tab; assert polling slows, then polls at once when the tab is shown.",
+        "Return a snapshot with a followed monitor in Alert; assert one notice and one announcement, and none on the next poll.",
+        "Serve a series with nulls; assert gaps, not zeros.",
+        "Save with an old version; assert the 412 shows both changes and overwrites nothing.",
+        "Run keyboard and screen-reader passes over the list, the chart's table view and the editor."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Track the time from a state change to its row updating, the share of polls answered 304, notices per engineer per day, stale saves and how often the list shows Status as of. When notices climb, the fix is usually in the thresholds, which the preview helps tune."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "MDN If-None-Match",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-None-Match",
+          "description": "Conditional reads that answer 304 when nothing changed."
+        },
+        {
+          "label": "MDN 412 Precondition Failed",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/412",
+          "description": "Refusing a save made against an older version."
+        },
+        {
+          "label": "MDN Page Visibility API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API",
+          "description": "Slowing polls while the tab is hidden."
+        },
+        {
+          "label": "W3C complex images tutorial",
+          "href": "https://www.w3.org/WAI/tutorials/images/complex/",
+          "description": "Text summaries and tables for charts."
+        },
+        {
+          "label": "WCAG 2.2 Understanding Status Messages",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+          "description": "Announcing a state change without moving focus."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

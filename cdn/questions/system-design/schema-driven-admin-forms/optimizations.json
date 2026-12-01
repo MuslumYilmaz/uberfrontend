@@ -1,0 +1,127 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "When a schema form goes wrong",
+      "columns": [
+        "Failure",
+        "Detection",
+        "Response"
+      ],
+      "rows": [
+        [
+          "Unknown field type",
+          "The registry has no definition",
+          "Render the fallback, name the field, block submit and report the type"
+        ],
+        [
+          "Remote options fail",
+          "The options request errors",
+          "Keep the field and offer Retry; block submit only if it is required"
+        ],
+        [
+          "Schema changed mid-edit",
+          "409 with the current schema",
+          "Redraw, keep values by path, mark new required fields and name removed ones"
+        ],
+        [
+          "Browser passed, server failed",
+          "422 for a rule both sides run",
+          "Show the server's error and log the rule as evaluator drift"
+        ],
+        [
+          "Invalid schema",
+          "Publishing finds a missing path or an unknown rule",
+          "Refuse to publish; the previous version stays live"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A schema that changes under an open form"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: version 14 ships while an admin is typing",
+      "steps": [
+        {
+          "title": "Lena starts",
+          "text": "Lena opens Approve refund at version 13 and fills in the amount, the reason and a note."
+        },
+        {
+          "title": "Version 14 ships",
+          "text": "Meanwhile the schema owners publish version 14, which adds a required Refund method and removes Legacy channel."
+        },
+        {
+          "title": "Submit meets a 409",
+          "text": "Lena submits with schemaVersion 13, and the server answers 409 with version 14 instead of saving."
+        },
+        {
+          "title": "The form redraws",
+          "text": "The renderer draws version 14. Amount, reason and note keep their values because their paths still exist; Refund method is empty and marked required, and a notice names the removed field."
+        },
+        {
+          "title": "Lena finishes",
+          "text": "Focus moves to the notice, which links to Refund method. She picks a method, submits again with version 14, and the refund is saved."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/schema-driven-admin-forms/schema-form-version-redraw.svg",
+      "alt": "Fields of version 13 map to version 14 by path: amount, reason and note keep their values, the removed legacy channel becomes a notice, and the new required refund method waits empty.",
+      "caption": "A 409 with version 14 redraws the form; values move by path and nothing disappears unannounced.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Amount, reason and note keep their values in version 14, Legacy channel is named as removed, and Refund method is new, required and empty."
+    },
+    {
+      "type": "text",
+      "text": "A change recomputes visibility only for its dependents, from the map built when the schema loads, so a form with 150 fields stays responsive; sections below the fold mount as they come near. Published schemas never change, so the console caches them by form and version."
+    },
+    {
+      "type": "checklist",
+      "title": "Schema form checks before a release",
+      "items": [
+        "Hide a required field by switching the controlling answer; assert it is neither validated nor sent.",
+        "Run the shared rule fixtures in the browser suite; the server suite runs the same file.",
+        "Load a schema with an unregistered type; assert the fallback names the field and blocks submit.",
+        "Submit with an outdated version; assert surviving values stay and the new required field is flagged.",
+        "With a screen reader, reveal a conditional field, fail a submit and follow the summary links."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Track 409 submissions, server errors the browser missed, by rule, fallback renders by type, and the fields with the most errors. Evaluator drift should stay at zero; a field with many errors usually needs clearer help text, not a new rule."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "JSON Schema: conditional schema validation",
+          "href": "https://json-schema.org/understanding-json-schema/reference/conditionals",
+          "description": "How a standard schema language expresses fields that depend on others."
+        },
+        {
+          "label": "W3C WAI forms tutorial: validating input",
+          "href": "https://www.w3.org/WAI/tutorials/forms/validation/",
+          "description": "Validation in the browser and on the server, with accessible messages."
+        },
+        {
+          "label": "W3C WAI forms tutorial: grouping controls",
+          "href": "https://www.w3.org/WAI/tutorials/forms/grouping/",
+          "description": "Grouping related fields under a legend."
+        },
+        {
+          "label": "WCAG 2.2 Error Identification",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+          "description": "Errors described in text."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

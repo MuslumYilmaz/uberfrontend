@@ -1,0 +1,65 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type CalendarView = 'week' | 'month';\ntype EditScope = 'this' | 'following' | 'series';\n\ninterface TimedSpan {\n  __typename: 'TimedSpan';\n  startUtc: string;\n  endUtc: string;\n  timeZone: string;\n}\n\ninterface AllDaySpan {\n  __typename: 'AllDaySpan';\n  startDate: string;\n  endDate: string;\n}\n\ninterface Occurrence {\n  __typename: 'Occurrence';\n  id: string;\n  seriesId: string | null;\n  originalStart: string | null;\n  calendarId: string;\n  title: string;\n  span: TimedSpan | AllDaySpan;\n  version: number;\n  updatedBy: string;\n}\n\ninterface WeekWindow {\n  key: string;\n  weekStart: string;\n  startUtc: string;\n  endUtc: string;\n  occurrenceIds: string[];\n  stale: boolean;\n}\n\ninterface PendingEdit {\n  mutationId: string;\n  occurrenceId: string;\n  scope: EditScope;\n  baseVersion: number;\n  previous: Occurrence;\n}\n\ninterface CalendarState {\n  view: CalendarView;\n  anchorDate: string;\n  displayZone: string;\n  calendarIds: string[];\n  occurrences: Map<string, Occurrence>;\n  weeks: Map<string, WeekWindow>;\n  pending: Map<string, PendingEdit>;\n  connection: 'live' | 'reconnecting' | 'offline';\n  notice: string | null;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "shared-calendar-frontend-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "How calendar changes reach cached weeks",
+      "columns": [
+        "Change",
+        "Cache write"
+      ],
+      "rows": [
+        [
+          "A week query returns",
+          "Write each record, then replace that week list"
+        ],
+        [
+          "An occurrence moves inside its week",
+          "Rewrite the record only"
+        ],
+        [
+          "An occurrence moves to another week",
+          "Move its reference from the old week to the new one, if cached"
+        ],
+        [
+          "A change no newer than the cached version",
+          "Ignored, so a late echo never undoes a newer edit"
+        ],
+        [
+          "A series changes from a date on",
+          "Evict cached weeks from that date; refetch those on screen"
+        ],
+        [
+          "The display zone changes",
+          "New week keys, so weeks reload; records stay valid"
+        ]
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/shared-calendar-frontend/calendar-standup-time-zones.svg",
+      "alt": "The Monday standup on 2 and 9 March 2026 on three clocks: 09:30 in New York both weeks, 14:30 then 13:30 UTC, and 17:30 then 16:30 in Istanbul after the US clock change.",
+      "caption": "The series keeps New York time, so its UTC instant and Istanbul time move with New York's clocks.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: 2 March is 09:30 in New York, 14:30 UTC and 17:30 in Istanbul; 9 March is 09:30, 13:30 UTC and 16:30."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "All-day events never pass through UTC",
+      "text": "A holiday on 12 March is stored as the date 2026-03-12 and drawn in the all-day row wherever the viewer is; stored as midnight UTC, it would land on 11 March in Los Angeles. Week bounds come from zoned date arithmetic in the viewer's zone, because a week with a clock change lasts 167 or 169 hours."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A shared calendar in twenty minutes",
+      "steps": [
+        {
+          "title": "Set the calendar's edges",
+          "text": "People see their own and the team's calendars by week or month and page through dates. They create, move and delete events, make them repeat and see teammates' changes live; invitations, reminders and room booking are out of scope. The GraphQL server stores events, expands series and settles competing edits; everything behind its schema stays a black box."
+        },
+        {
+          "title": "Ask for weeks, not pages",
+          "text": "A view is a bounded stretch of time, so the occurrences query takes a start and an end instead of a cursor. Every request covers whole weeks in the viewer's zone. The week view asks for one; the month grid shows five or six and asks for the missing ones in one document, with an alias per week. Paging forward costs one week, prefetched while the browser is idle."
+        },
+        {
+          "title": "Store each occurrence once",
+          "text": "The normalised cache keeps one record per occurrence, keyed by its type and id, and stores each fetched week as a list of references under the query's arguments. Both views select one fragment and an alias only names the response, so the week view finds what the month view fetched. A chip and a block read one record, so a rename shows in both."
+        },
+        {
+          "title": "Keep each time in its zone",
+          "text": "A timed event is an instant plus the zone it was planned in; an all-day event is a plain date with no zone. The server expands a repeating series in the series' zone, so a 09:30 New York standup stays at 09:30 there when daylight saving starts and moves an hour for a viewer in Istanbul. The browser converts to the viewer's zone only to draw."
+        },
+        {
+          "title": "Edit against a version",
+          "text": "A drag updates the cache at once and sends the version it started from. If a teammate saved first, the server returns a conflict with the current record, which replaces the optimistic one, and the grid says who changed it. Changing a repeating event asks whether the change covers this occurrence, this and later ones or the whole series."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: cursor pages over the event list",
+      "text": "Cursor pagination fits an endless feed, but a month is a closed set: the grid is honest only when every day is complete. Cursors also differ between requests, so no cache can match the week view to what the month view loaded. Users would watch days fill in out of order, then wait again for a week they had just seen."
+    }
+  ]
+}

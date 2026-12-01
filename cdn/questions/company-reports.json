@@ -379,6 +379,36 @@
         ]
       },
       {
+        "id": "web-file-browser",
+        "kind": "system-design",
+        "title": "Design a Web File Browser for Large Shared Folders",
+        "access": "free",
+        "route": "/system-design/web-file-browser",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon Front End Engineer II (L5) loop, United States, October 2024",
+            "url": "https://leetcode.com/discuss/post/5934170/",
+            "publisher": "LeetCode",
+            "date": "2024-10"
+          }
+        ]
+      },
+      {
+        "id": "authenticated-app-component-architecture",
+        "kind": "system-design",
+        "title": "Design the Component Architecture of an Authenticated Web App",
+        "access": "premium",
+        "route": "/system-design/authenticated-app-component-architecture",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon front end engineer loop, October 2021",
+            "url": "https://leetcode.com/discuss/post/1503301/",
+            "publisher": "LeetCode",
+            "date": "2021-10"
+          }
+        ]
+      },
+      {
         "id": "image-upload-preview",
         "kind": "system-design",
         "title": "Image Upload & Preview Component",
@@ -1074,6 +1104,21 @@
         ]
       },
       {
+        "id": "electric-meter-usage-portal",
+        "kind": "system-design",
+        "title": "Design an Electric Meter Usage Portal for Customers and Admins",
+        "access": "premium",
+        "route": "/system-design/electric-meter-usage-portal",
+        "sources": [
+          {
+            "label": "LeetCode: Capital One Power Day questions, June 2021",
+            "url": "https://leetcode.com/discuss/interview-question/1277236/capital-one-power-day-questions/",
+            "publisher": "LeetCode",
+            "date": "2021-06"
+          }
+        ]
+      },
+      {
         "id": "multi-step-form-autosave",
         "kind": "system-design",
         "title": "Multi-step Form with Autosave",
@@ -1376,6 +1421,33 @@
         ]
       },
       {
+        "id": "monitors-and-alerts-console",
+        "kind": "system-design",
+        "title": "Design a Monitors and Alerts Console with Live Status and Charts",
+        "access": "premium",
+        "route": "/system-design/monitors-and-alerts-console",
+        "sources": [
+          {
+            "label": "Taro: Datadog senior software engineer, frontend, France, October 2024",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-software-engineer-frontend-france-october-1-2024-accepted-offer-positive-3bd8f875/",
+            "publisher": "Taro",
+            "date": "2024-10"
+          },
+          {
+            "label": "Taro: Datadog software engineer, front end, New York, July 2021",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/software-engineer-front-end-new-york-ny-july-1-2021-no-offer-positive-2833c42b/",
+            "publisher": "Taro",
+            "date": "2021-07"
+          },
+          {
+            "label": "Taro: Datadog senior frontend engineer, Paris, April 2021",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-frontend-engineer-paris-april-1-2021-accepted-offer-positive-f33dca98/",
+            "publisher": "Taro",
+            "date": "2021-04"
+          }
+        ]
+      },
+      {
         "id": "infinite-scroll-list",
         "kind": "system-design",
         "title": "Infinite Scroll System Design: Frontend Interview Answer",
@@ -1436,6 +1508,21 @@
             "url": "https://www.jointaro.com/interviews/companies/disney/experiences/software-engineer-new-york-ny-august-18-2023-accepted-offer-neutral-1e34dfa8/",
             "publisher": "Taro",
             "date": "2023-08"
+          }
+        ]
+      },
+      {
+        "id": "pet-adoption-app-front-to-back",
+        "kind": "system-design",
+        "title": "Design a Pet Adoption App from Front End to Back End",
+        "access": "premium",
+        "route": "/system-design/pet-adoption-app-front-to-back",
+        "sources": [
+          {
+            "label": "Taro: Disney software engineer interview, Canada, September 2019",
+            "url": "https://www.jointaro.com/interviews/companies/disney/experiences/software-engineer-canada-september-1-2019-no-offer-negative-3505625b/",
+            "publisher": "Taro",
+            "date": "2019-09"
           }
         ]
       },
@@ -2903,6 +2990,21 @@
             "date": "2022-04"
           }
         ]
+      },
+      {
+        "id": "schema-driven-admin-forms",
+        "kind": "system-design",
+        "title": "Design Schema-Driven Forms for a Back-Office Console",
+        "access": "free",
+        "route": "/system-design/schema-driven-admin-forms",
+        "sources": [
+          {
+            "label": "Juejin: Shopee frontend engineer interviews, March 2020",
+            "url": "https://juejin.cn/post/6880722165982429197",
+            "publisher": "Juejin",
+            "date": "2020-03"
+          }
+        ]
       }
     ],
     "stripe": [
@@ -3282,6 +3384,48 @@
             "url": "https://leetcode.com/discuss/post/6820731/",
             "publisher": "LeetCode",
             "date": "2025-06"
+          }
+        ]
+      },
+      {
+        "id": "config-driven-widget-builder",
+        "kind": "system-design",
+        "title": "Design a Config-Driven Builder for UI Widgets",
+        "access": "premium",
+        "route": "/system-design/config-driven-widget-builder",
+        "sources": [
+          {
+            "label": "LeetCode: Uber frontend engineer (L5A) interview, India, September 2025",
+            "url": "https://leetcode.com/discuss/post/7228490/",
+            "publisher": "LeetCode",
+            "date": "2025-09"
+          }
+        ]
+      },
+      {
+        "id": "shared-calendar-frontend",
+        "kind": "system-design",
+        "title": "Design a Shared Calendar App with Week and Month Views",
+        "access": "premium",
+        "route": "/system-design/shared-calendar-frontend",
+        "sources": [
+          {
+            "label": "LeetCode: Uber SDE 2 frontend interview, India, June 2025",
+            "url": "https://leetcode.com/discuss/post/6820731/",
+            "publisher": "LeetCode",
+            "date": "2025-06"
+          },
+          {
+            "label": "LeetCode: Uber front end software engineer II interview, November 2025",
+            "url": "https://leetcode.com/discuss/post/7322609/",
+            "publisher": "LeetCode",
+            "date": "2025-11"
+          },
+          {
+            "label": "Medium: Uber software engineer II frontend interview, November 2022",
+            "url": "https://medium.com/@iamjaasi/uber-sde-2-frontend-interview-experience-40c1a7437cc0",
+            "publisher": "Medium",
+            "date": "2022-11"
           }
         ]
       }

@@ -1,0 +1,133 @@
+{
+  "id": "pet-adoption-app-front-to-back",
+  "title": "Design a Pet Adoption App from Front End to Back End",
+  "description": "Design a pet adoption app from front end to back end: filtered search run by the server, listings with responsive photos, an application that saves step by step and survives interruptions, and the API boundary to the services behind it.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "autosave",
+    "error-handling",
+    "filtering",
+    "frontend-architecture",
+    "images",
+    "lazy-loading",
+    "multi-step",
+    "pagination",
+    "responsive",
+    "search"
+  ],
+  "companies": [
+    "disney"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Pet Adoption App Frontend System Design",
+    "description": "Design a pet adoption app: filtered search in the URL, responsive listing photos, an application saved step by step, and the API to the back end."
+  },
+  "premiumPreview": {
+    "summary": "Design a pet adoption app from front end to back end, from filtered search and listings with photos to an application that saves step by step and the API to the services behind it.",
+    "learningOutcomes": [
+      "Keep search filters in the URL and let the server filter, sort by distance and page by cursor.",
+      "Serve listing photos as sized CDN variants with reserved space and lazy loading.",
+      "Save an application step by step with versions, and keep a local copy for a dropped connection.",
+      "Submit once with an idempotency key, and move the answers to another pet when one is adopted."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of one application on two devices, the typed search and application contracts, the state placement rules and the walkthrough of a pet adopted mid-application."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/pet-adoption-app-front-to-back.md",
+    "primaryKeyword": "pet adoption app frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a pet adoption app, walked from the screens to the API and the back end.",
+    "readerPromise": "The reader can explain URL-owned search with server-side filters and cursors, listing photos from sized CDN variants, an application draft saved per step with versions, an idempotent submit that checks the pet's status, and the API boundary to the back-end services.",
+    "uniqueAngle": "Follow one adopter from a search on a phone to an application that starts on a bus, finishes on a laptop and outlives the pet it began with, with the API as the line between the screens and the services.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "disney",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://www.jointaro.com/interviews/companies/disney/experiences/software-engineer-canada-september-1-2019-no-offer-negative-3505625b/",
+        "sourceTitle": "Disney software engineer interview, Canada, September 2019 (Taro)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Taro: Disney software engineer interview, Canada, September 2019",
+      "url": "https://www.jointaro.com/interviews/companies/disney/experiences/software-engineer-canada-september-1-2019-no-offer-negative-3505625b/",
+      "company": "disney",
+      "publisher": "Taro",
+      "date": "2019-09",
+      "note": "A full-stack software engineer loop in Canada whose session with the engineering team manager asked for a walk through the design of a pet adoption mobile app, from the front end to the back end. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "mid",
+    "timeboxMinutes": 15,
+    "candidatePrompt": "Design a pet adoption app that people mostly use on their phones. They search for pets nearby, filter by species, age, size and how a pet gets on with children or animals, and browse listings with photos. Applying for a pet takes a form that can run to twenty minutes and must survive interruptions. Walk through the app from its screens to the API and the back-end services behind it.",
+    "constraints": [
+      "Most visits come from phones on mobile data.",
+      "A pet can be adopted while someone applies.",
+      "An application takes several sittings."
+    ],
+    "expectedDecisions": [
+      "Keep search state in the URL and let a search service filter, sort by distance and page by cursor, cancelling stale requests and ignoring late replies.",
+      "Serve each photo as CDN variants that the API names, with srcset, a reserved aspect ratio and lazy loading below the first screen.",
+      "Save the application draft to the server at each step with its version, keep a local copy for a dropped connection, and submit once with an idempotency key that also checks the pet's status."
+    ],
+    "prerequisites": [
+      "Responsive images",
+      "REST API design",
+      "Form state"
+    ],
+    "coreSkills": [
+      "Search and filter state",
+      "Responsive images",
+      "Resumable multi-step forms",
+      "Frontend and API boundaries"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Search filters live in the URL and run on the server.",
+        "The application draft saves to the server step by step."
+      ],
+      "strongSignals": [
+        "Photos come as sized variants with reserved space.",
+        "An adopted pet keeps the adopter's answers for another pet."
+      ],
+      "expertStretch": "Splitting adopter answers from pet answers for reuse.",
+      "redFlag": "Downloading every listing to filter on the phone."
+    }
+  },
+  "contentSchemaVersion": 2
+}

@@ -1,0 +1,58 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Pet adoption API semantics",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the app does"
+      ],
+      "rows": [
+        [
+          "GET /pets with near, radius, filters and a cursor",
+          "A page of cards, nextCursor and the total",
+          "Append on Show more and announce the new count"
+        ],
+        [
+          "GET /pets/{id}",
+          "Detail with photos and live status",
+          "Show an adopted pet as adopted, with similar pets"
+        ],
+        [
+          "PATCH /applications/{id} with a step, answers and baseVersion",
+          "200 with the new version, or 409 with the current draft",
+          "Keep the newer draft and show which answers differ"
+        ],
+        [
+          "POST /applications/{id}/submit with Idempotency-Key",
+          "201 submitted, or 409 pet-unavailable with similar pets",
+          "Retry with the same key; offer to move the answers"
+        ],
+        [
+          "POST /applications/{id}/move with a petId",
+          "A new draft that keeps the adopter answers",
+          "Continue at the step about this pet"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface SearchPage {\n  queryKey: string;\n  results: PetCard[];\n  nextCursor: string | null;\n  total: number;\n}\n\ntype SaveStepReply =\n  | { status: 'saved'; version: number }\n  | { status: 'conflict'; current: ApplicationDraft };\n\ntype SubmitReply =\n  | { status: 'submitted'; applicationId: string }\n  | { status: 'pet-unavailable'; petStatus: PetStatus; similar: PetCard[] };\n\ninterface AdoptionApi {\n  searchPets(query: PetQuery, cursor: string | null, signal: AbortSignal): Promise<SearchPage>;\n  getPet(petId: string, signal: AbortSignal): Promise<PetDetail>;\n  startApplication(petId: string): Promise<ApplicationDraft>;\n  saveStep(applicationId: string, step: StepId, answers: Answer[], baseVersion: number): Promise<SaveStepReply>;\n  submit(applicationId: string, idempotencyKey: string): Promise<SubmitReply>;\n  moveToPet(applicationId: string, petId: string): Promise<ApplicationDraft>;\n  getApplication(applicationId: string, signal: AbortSignal): Promise<ApplicationDraft>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "pet-adoption-app-front-to-back-contract"
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Search and application on a small screen",
+      "text": "Filters open in a sheet that keeps focus inside and returns it to the button that opened it, and each filter is a labelled checkbox or radio group. Results end with a Show more button instead of endless scrolling, so the footer stays reachable, and a polite live region reads the new total. Each application step has one heading, labelled fields with errors linked to them, and Step 3 of 5 in text. Answers given earlier are filled in rather than asked again, following WCAG 2.2 on redundant entry."
+    }
+  ]
+}

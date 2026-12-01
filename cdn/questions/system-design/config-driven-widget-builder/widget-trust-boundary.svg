@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="cdw-trust-title cdw-trust-desc">
+  <title id="cdw-trust-title">Trust boundary of a widget config</title>
+  <desc id="cdw-trust-desc">A config is untrusted data: a type and type version, plain text props and token names, links that are app routes or allowlisted https addresses, and data sources and actions by name. The runtime checks it against the type schema, the size limits and the URL allowlist, upgrades older props and gives each widget a fallback. The host app supplies the trusted code: registered components, data source functions, navigation, link opening, tracking, theme tokens and locale. Script, HTML strings, raw CSS and fetch addresses never appear in a config.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">The config names things; the host app supplies the code</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="150" y="104">Untrusted data</text>
+    <text x="480" y="104">Runtime checks</text>
+    <text x="810" y="104">Trusted host code</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="130" width="220" height="230" rx="14"/>
+    <rect x="370" y="130" width="220" height="230" rx="14"/>
+    <rect x="700" y="130" width="220" height="230" rx="14"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="56" y="160" font-size="16" font-weight="700">WidgetDocument</text>
+    <text x="56" y="190" font-size="12" fill="#526078">type and typeVersion</text>
+    <text x="56" y="214" font-size="12" fill="#526078">plain text props</text>
+    <text x="56" y="238" font-size="12" fill="#526078">theme token names</text>
+    <text x="56" y="262" font-size="12" fill="#526078">routes or allowlisted https</text>
+    <text x="56" y="286" font-size="12" fill="#526078">a data source by name</text>
+    <text x="56" y="310" font-size="12" fill="#526078">actions by name</text>
+    <text x="386" y="160" font-size="16" font-weight="700">On arrival</text>
+    <text x="386" y="190" font-size="12" fill="#526078">schema per typeVersion</text>
+    <text x="386" y="214" font-size="12" fill="#526078">size and depth limits</text>
+    <text x="386" y="238" font-size="12" fill="#526078">URL allowlist</text>
+    <text x="386" y="262" font-size="12" fill="#526078">upgrade older props</text>
+    <text x="386" y="286" font-size="12" fill="#526078">names must be registered</text>
+    <text x="386" y="310" font-size="12" fill="#526078">a fallback per widget</text>
+    <text x="716" y="160" font-size="16" font-weight="700">WidgetHost, Registry</text>
+    <text x="716" y="190" font-size="12" fill="#526078">registered components</text>
+    <text x="716" y="214" font-size="12" fill="#526078">data source functions</text>
+    <text x="716" y="238" font-size="12" fill="#526078">navigate and open a link</text>
+    <text x="716" y="262" font-size="12" fill="#526078">track an event</text>
+    <text x="716" y="286" font-size="12" fill="#526078">theme tokens, locale</text>
+    <text x="716" y="310" font-size="12" fill="#526078">a keyboard-tested widget</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M260 245H370" stroke="#315ee8"/>
+    <path d="m358 235 12 10-12 10" stroke="#315ee8"/>
+    <path d="M590 245H700" stroke="#268455"/>
+    <path d="m688 235 12 10-12 10" stroke="#268455"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="276" y="236">checked</text>
+    <text x="604" y="236">mount(props)</text>
+  </g>
+  <rect x="40" y="396" width="880" height="58" rx="12" fill="#fff4ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="60" y="431" font-family="Arial, sans-serif" font-size="15" fill="#172033">Never in a config: script, HTML strings, raw CSS, class names or addresses to fetch.</text>
+  <text x="48" y="500" font-family="Arial, sans-serif" font-size="14" fill="#526078">A failing widget shows its fallback alone; the rest of the page keeps rendering.</text>
+</svg>

@@ -1,0 +1,128 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "When a revision throws in production"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: a promo card that throws in one locale",
+      "steps": [
+        {
+          "title": "A valid revision fails",
+          "text": "Revision 9 passes every check, but the promo-card code throws when it formats endsAt in one locale. That is a code bug, not a config error."
+        },
+        {
+          "title": "The boundary holds",
+          "text": "The widget's error boundary catches it and shows the fallback, the rest of the checkout page renders, and the runtime reports the placement, revision, type version and locale."
+        },
+        {
+          "title": "Errors point at one revision",
+          "text": "Errors per thousand renders jump for revision 9 only, and the author rolls back to revision 8. Each app gets revision 8 on its next fetch because the ETag changed."
+        },
+        {
+          "title": "The fix ships as a patch",
+          "text": "The runtime team releases 4.3.1. Its capabilities are unchanged, so delivery needs nothing new, and the author republishes the countdown as revision 10 once telemetry shows the apps on 4.3.1."
+        },
+        {
+          "title": "The config service goes down",
+          "text": "A later outage makes fetches fail. Each app renders the last good document it cached for a bounded time and then collapses the slot; the host page never waits on the widgets."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/config-driven-widget-builder/widget-trust-boundary.svg",
+      "alt": "Trust boundary of a widget config: untrusted data on the left, the runtime checks in the middle, and the trusted host code on the right, with script, HTML strings, raw CSS and fetch addresses never allowed in a config.",
+      "caption": "A config only names types, data sources and actions; the code that runs always comes from the host app.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: The config carries data and names. The runtime checks it and mounts widgets with the host app code. Script, HTML, raw CSS and fetch addresses never appear in a config."
+    },
+    {
+      "type": "table",
+      "title": "Widget runtime cost on a host page",
+      "columns": [
+        "Concern",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "First paint of a slot",
+          "No layout shift",
+          "Reserve the size hint and show a skeleton"
+        ],
+        [
+          "Widget code",
+          "Only the types a page shows",
+          "One lazy chunk per type and version"
+        ],
+        [
+          "Repeat visits",
+          "No full download when nothing changed",
+          "ETag with If-None-Match, and the last good document kept"
+        ],
+        [
+          "Runtime upgrades",
+          "Each app upgrades when it chooses",
+          "Delivery by capability, and telemetry of live runtime versions"
+        ],
+        [
+          "A bad publish",
+          "Undone in one step",
+          "Rollback to an earlier revision, and a switch that collapses a placement"
+        ]
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Widget builder tests that protect client apps",
+      "items": [
+        "Fetch with promo-card@2 only; assert revision 7 arrives and revision 8 never does.",
+        "Publish a link with a script URL or a host off the allowlist; assert 422 with the field path.",
+        "Render a stored version 1 config on runtime 4.3; assert the upgrade runs in memory and the revision is unchanged.",
+        "Throw inside one widget; assert its fallback shows and the other widgets render.",
+        "Run keyboard and screen-reader passes over the builder form, the preview and every widget type."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Measure widget errors per thousand renders by revision and runtime version, the share of fetches answered none-compatible, the time from publish to first render, and how many apps run each runtime version. A growing share of none-compatible answers means apps lag behind the types authors want, and the runtime team needs to help them upgrade."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "JSON Schema",
+          "href": "https://json-schema.org/",
+          "description": "Describing and validating the props of each widget type version."
+        },
+        {
+          "label": "OWASP cross-site scripting prevention",
+          "href": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+          "description": "Why config text renders as text and links are checked by scheme."
+        },
+        {
+          "label": "MDN Content Security Policy",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
+          "description": "The host policy a config must never need to loosen."
+        },
+        {
+          "label": "MDN Using custom elements",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements",
+          "description": "A widget slot that any framework can embed."
+        },
+        {
+          "label": "Semantic Versioning",
+          "href": "https://semver.org/",
+          "description": "Runtime releases that say whether a client must change."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

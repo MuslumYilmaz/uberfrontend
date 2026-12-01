@@ -3679,6 +3679,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Walk through the component architecture of an application, with questions on authentication.',
         sources: [AMAZON_ONSITE_2021],
+        practice: { label: 'Authenticated app component architecture', path: '/system-design/authenticated-app-component-architecture' },
       },
       {
         id: 'restaurant-ordering-app',
@@ -3697,6 +3698,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design a file browser for the web. It replaced a backend design question once the candidate mentioned frontend experience, but the account says the questions that followed were mostly on the backend.',
         sources: [AMAZON_SEATTLE_2024],
+        practice: { label: 'Web file browser design', path: '/system-design/web-file-browser' },
       },
     ],
     // Left out: "Tell me about a time you went about the status quo?" (Seattle, 2019), whose wording is unclear, and
@@ -7204,6 +7206,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design a calendar application like Google Calendar; in one of two 2025 loops the interviewer pressed on GraphQL queries for paginated week and month views and on how caching works with GraphQL.',
         sources: [UBER_UB4, UBER_UB5],
+        practice: { label: 'Shared calendar design', path: '/system-design/shared-calendar-frontend' },
       },
       // A separate row: the 2022 task was a collaborative calendar, a different set of requirements.
       {
@@ -7213,6 +7216,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Collaborative calendar design',
         question: 'Design a collaborative calendar to requirements the interviewer set.',
         sources: [UBER_UB2],
+        practice: { label: 'Shared calendar design', path: '/system-design/shared-calendar-frontend' },
       },
       {
         id: 'config-driven-widget-builder',
@@ -7221,6 +7225,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Config-driven UI widget builder',
         question: 'Design a config-driven builder for UI widgets and explain how client applications would integrate it.',
         sources: [UBER_L5A_BANGALORE_2025],
+        practice: { label: 'Config-driven widget builder design', path: '/system-design/config-driven-widget-builder' },
       },
       {
         id: 'concurrency-scheduler',
@@ -8563,6 +8568,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'A take-home: a small web app that monitors load, with time-series data in a chart and alerts. Suggested times were 4 to 6 hours, and one account also gives 6 to 8.',
         promptNotShared: true,
         sources: [DATADOG_DD4, DATADOG_DD11, DATADOG_DD12],
+        practice: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
       },
       {
         id: 'word-repetitions-in-paragraph',
@@ -8668,6 +8674,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design an app that handles monitors. The candidate kept to the frontend design and its key endpoints and treated the backend as a black box.',
         sources: [DATADOG_DD4],
+        practice: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
       },
       {
         id: 'data-and-tables-design',
@@ -12680,6 +12687,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Questions about schemas for back-office forms; the account names the subject only.',
         promptNotShared: true,
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Schema-driven admin forms design', path: '/system-design/schema-driven-admin-forms' },
       },
       {
         id: 'frontend-security-overview',
@@ -14673,6 +14681,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design the web app of an electric-meter system, where customers and admins see their utility usage; the account\'s tip was to give the UI and UX design real attention.',
         sources: [CAPITALONE_CO52_2021],
+        practice: { label: 'Electric meter usage portal design', path: '/system-design/electric-meter-usage-portal' },
       },
       {
         id: 'spa-build-pair-programming',
@@ -15950,6 +15959,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Pet adoption app, front to back',
         question: 'Walk through the design of a pet adoption mobile app from the front end to the back end, in the engineering team manager\'s session.',
         sources: [DISNEY_D29_FULLSTACK_2019],
+        practice: { label: 'Pet adoption app design', path: '/system-design/pet-adoption-app-front-to-back' },
       },
       {
         id: 'react-dom-internals',

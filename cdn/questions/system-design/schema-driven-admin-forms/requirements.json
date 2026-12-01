@@ -1,0 +1,70 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Schema forms in five moves",
+      "steps": [
+        {
+          "title": "Say what the schema replaces",
+          "text": "Operations teams need dozens of forms, such as Create promotion, Edit seller and Approve refund, and today each change waits for a frontend release. A schema per form, served with a version number, lets a form change without one. The forms service that stores schemas and records stays behind its contract; how teams author and approve schema changes is out of scope."
+        },
+        {
+          "title": "Keep the schema to data",
+          "text": "A schema lists sections and fields. Each field has a path, a type such as text, money, select or date, a label, help text, a default, rules from a closed set (required, min, max, pattern, after another date) and optional conditions. A condition is data as well: equals, one of or filled, combined with all or any. Nothing in the schema is code."
+        },
+        {
+          "title": "Render through a registry",
+          "text": "The renderer walks the sections and asks the field registry for each type. Every registered component takes one set of props: value, errors, label, help, required, disabled, and change and blur callbacks. It wires its own label and error text. A type the registry does not know renders a fallback that names the field and blocks submit, instead of a blank space."
+        },
+        {
+          "title": "Run the rules on both sides",
+          "text": "The browser evaluates the rules on blur and on submit for quick feedback. The server evaluates the same rules plus checks only it can run, such as a promotion code already in use, and returns errors keyed by field path. Conditions decide which fields count: a hidden field is neither validated nor sent, and the server skips it the same way."
+        },
+        {
+          "title": "Version every schema",
+          "text": "The form loads the current version and sends it with the submission. If a newer version changed the fields in between, the server answers with it instead of saving; the renderer redraws, keeps values whose paths still exist, marks new required fields and names removed ones. A saved record keeps its version for audit views."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "table",
+      "title": "What the schema holds and what code holds",
+      "columns": [
+        "Concern",
+        "In the schema",
+        "In code"
+      ],
+      "rows": [
+        [
+          "Fields and their order",
+          "Paths, types, labels, help, defaults and sections",
+          "Nothing; layout follows the section order"
+        ],
+        [
+          "How a type looks and behaves",
+          "The type name only",
+          "The registered component and its value parsing"
+        ],
+        [
+          "Rules",
+          "Required, min, max, pattern and after, with messages",
+          "One evaluator in the browser and one on the server"
+        ],
+        [
+          "Server-only checks",
+          "The check name, such as code-unique",
+          "The server implementation"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: let the schema carry JavaScript",
+      "text": "Strings such as total > 100 && type === 'fixed', run with new Function, make any condition possible. But whoever edits a schema can then run code in every admin's browser with that admin's access, the server cannot run the string unless it is JavaScript too, and a typo breaks the form for the operator filling it in. A closed vocabulary is checked at publish time and means the same on both sides."
+    }
+  ]
+}

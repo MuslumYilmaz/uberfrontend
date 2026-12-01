@@ -1,0 +1,53 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface FolderPage {\n  folderId: string;\n  folderVersion: number;\n  items: DriveItem[];\n  nextCursor: string | null;\n  total: number;\n}\n\ntype ItemResult =\n  | { outcome: 'done'; item: DriveItem }\n  | { outcome: 'name-taken'; existing: DriveItem }\n  | { outcome: 'version-changed'; current: DriveItem }\n  | { outcome: 'gone' | 'not-allowed' | 'into-itself'; itemId: string };\n\ninterface MoveRequest {\n  requestId: string;\n  source: { itemIds: string[] } | { allExceptIn: string; excluded: string[] };\n  destinationId: string;\n  onConflict: ConflictChoice | 'ask';\n  replaceVersions: Record<string, number>;\n}\n\ninterface ChangeEvent {\n  folderId: string;\n  folderVersion: number;\n  item: DriveItem | null;\n  removedId: string | null;\n}\n\ninterface FileApi {\n  list(folderId: string, sort: SortKey, cursor: string | null, knownVersion: number | null, signal: AbortSignal): Promise<FolderPage | 'not-modified' | 'gone'>;\n  move(request: MoveRequest, signal: AbortSignal): Promise<ItemResult[]>;\n  startUpload(folderId: string, name: string, requestId: string, onConflict: ConflictChoice | 'ask', signal: AbortSignal): Promise<{ uploadUrl: string } | ItemResult>;\n  changes(cursor: string, signal: AbortSignal): Promise<{ events: ChangeEvent[]; next: string }>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "web-file-browser-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "What the browser asks the file service",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the browser does"
+      ],
+      "rows": [
+        [
+          "GET /folders/{id}/children with sort, cursor and If-None-Match",
+          "A page with the folder version and total; 304 when unchanged; 404 when the folder is gone",
+          "Fill or keep the cache; for a gone folder, open its parent and say why"
+        ],
+        [
+          "POST /moves with requestId, the ids or select-all, destinationId and onConflict",
+          "One result per item; a repeated requestId gets the same results",
+          "Apply done items, ask once about taken names, explain the rest"
+        ],
+        [
+          "POST /folders/{id}/uploads with name, size, onConflict and requestId",
+          "201 with an upload target, or 409 with the existing file and its version",
+          "Send the bytes or hold the item for the question; offline, pause and resume with the same ids"
+        ],
+        [
+          "GET /changes from a cursor",
+          "Events with folder ids and versions, and the next cursor",
+          "Patch open folders, mark closed ones stale, reload after a gap"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Two panes and a drag, all from the keyboard",
+      "text": "The tree follows the ARIA tree view pattern and the listing is a grid whose rows carry aria-selected; each pane has one tab stop, so Tab moves between them. In the listing, arrows move, Space toggles, Shift extends, Control or Command adds and Enter opens. Dragging is never the only path: Move to opens a folder picker, and Cut and Paste move the selection. A polite live region gives one summary per write, such as 12 moved, 1 needs a choice."
+    }
+  ]
+}

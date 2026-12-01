@@ -1,0 +1,39 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "From one monitor to its alert in twenty minutes",
+      "steps": [
+        {
+          "title": "Fix the edges first",
+          "text": "Engineers create, edit, mute and delete monitors. A monitor is a metric query, a comparison, Warn and Alert thresholds and an evaluation window such as the average over five minutes. Evaluation, metric storage and notification delivery are a backend black box; the console reads and writes only through its endpoints."
+        },
+        {
+          "title": "Name the key endpoints",
+          "text": "CRUD lives under /monitors: a list with a team filter and a cursor, one monitor, a create with an idempotency key, and updates and deletes that send If-Match. The detail page reads two more: the series, which the server rolls up to the chart width, and the transitions, each a change of state with its time. A preview endpoint evaluates an unsaved monitor against the past day."
+        },
+        {
+          "title": "Poll, because states change on a schedule",
+          "text": "The evaluator runs about once a minute, so the list polls one status snapshot every 30 seconds with If-None-Match. Most replies are a cheap 304; a 200 carries every state in the team with a new ETag, and the store compares it by id with what it had. A hidden tab polls every few minutes and polls at once when it is shown again."
+        },
+        {
+          "title": "Chart what the server evaluated",
+          "text": "The chart draws the series the server returns, a labelled line per threshold, and a shaded band for each Warn or Alert period in the transitions. A missing point stays a gap, never a zero. The browser never decides that a monitor alerted, because the evaluator averages raw points over its window while the chart shows rolled-up points."
+        },
+        {
+          "title": "Report each transition once",
+          "text": "A change into Alert for a monitor the user follows raises one in-app notice and one polite announcement; a return to OK only updates the row. Saving sends the version the editor loaded. If a colleague saved first, a 412 returns their monitor and the editor shows both changes instead of overwriting either."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: alert state worked out in the browser",
+      "text": "Computing state from the plotted points looks free. But the chart shows a rolled-up series while the evaluator averages raw points over its window and applies its no-data rule, so the two disagree near a threshold. An on-call engineer would see a red chart for a monitor that never paged anyone, or a calm one for a monitor that did."
+    }
+  ]
+}

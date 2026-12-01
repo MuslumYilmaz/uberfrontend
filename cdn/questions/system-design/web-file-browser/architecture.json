@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "File browser parts and what each one owns",
+      "columns": [
+        "Part",
+        "Owns",
+        "Talks to"
+      ],
+      "rows": [
+        [
+          "BrowserShell",
+          "The route with the open folder id, the breadcrumb and pane focus",
+          "FolderCache, SelectionModel"
+        ],
+        [
+          "FolderTree",
+          "Expanded folder ids and tree focus",
+          "FolderCache"
+        ],
+        [
+          "FolderListing",
+          "Rows in view, the sort and listing focus",
+          "FolderCache, SelectionModel"
+        ],
+        [
+          "FolderCache",
+          "Pages by folder id, versions, cursors and loads in flight",
+          "FileApi, the change feed"
+        ],
+        [
+          "SelectionModel",
+          "Ids or select-all with exceptions, and the anchor",
+          "FolderListing, TransferQueue"
+        ],
+        [
+          "TransferQueue",
+          "Uploads and moves, per-item results and waiting questions",
+          "FileApi"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "One folder cache, ids for selection, a result for every item",
+      "text": "FolderCache keeps a FolderEntry per folderId with the folderVersion and nextCursor its pages came with, and FolderTree and FolderListing render from it without fetching. SelectionModel stores ids, or select-all with excluded ids, plus an anchorId. TransferQueue sends each move or upload with a requestId and applies the ItemResult list: done items update the cache from the stored record, name-taken items wait for one ConflictChoice, and Replace sends replaceVersions. ChangeEvent batches patch open folders and mark closed ones stale.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/web-file-browser/file-browser-data-flow.svg",
+      "alt": "Flow from folder pages, the change feed and per-item write results into a folder cache, a selection model and a transfer queue, out to the folder tree, the listing and one conflict question.",
+      "caption": "Panes read one folder cache; moves and uploads come back with a result per item.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Folder pages and change events fill the folder cache, both panes render from it, selection holds ids, and writes return a result per item with one question for taken names."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: 40 photos dropped on a folder that already holds 3 of them",
+      "steps": [
+        {
+          "title": "The drop",
+          "text": "A person drops 40 photos on the folder Trips, f_88, which the cache holds at version 12. TransferQueue creates 40 uploads, each with a request id, and runs three at a time."
+        },
+        {
+          "title": "Three names are taken",
+          "text": "The service accepts 37 and answers name taken for beach.jpg, dunes.jpg and pier.jpg, with each existing file and its version. Those three wait; the rest keep going."
+        },
+        {
+          "title": "One question",
+          "text": "When nothing else is left to send, one dialog lists the three names with Replace, Keep both, Skip and an option for all. The person picks Keep both."
+        },
+        {
+          "title": "The service names the copies",
+          "text": "The three start again with keep-both, and the service stores beach (1).jpg and the other copies under names it picks."
+        },
+        {
+          "title": "The listing settles",
+          "text": "The cache inserts all 40 records in the current sort, Trips moves to version 52, and a polite live region says 40 uploaded, 3 kept as copies."
+        }
+      ]
+    }
+  ]
+}

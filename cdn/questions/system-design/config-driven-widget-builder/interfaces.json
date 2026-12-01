@@ -1,0 +1,48 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface WidgetHost {\n  navigate(route: string): void;\n  openLink(url: string): void;\n  track(event: string, widgetKey: string): void;\n  dataSources: Record<string, (params: Record<string, string>, signal: AbortSignal) => Promise<unknown>>;\n  theme: 'light' | 'dark';\n  locale: string;\n}\n\ninterface Registry {\n  register(definition: WidgetDefinition<unknown>): void;\n  capabilities(): string[];\n}\n\ntype DeliveryReply =\n  | { status: 'ok'; document: WidgetDocument; etag: string }\n  | { status: 'not-modified' }\n  | { status: 'none-compatible' };\n\ninterface ConfigClient {\n  fetch(\n    placement: string,\n    runtimeVersion: string,\n    capabilities: string[],\n    etag: string | null,\n    signal: AbortSignal,\n  ): Promise<DeliveryReply>;\n}\n\ntype PublishReply =\n  | { status: 'published'; revision: number; renderedBy: string[]; notYet: string[] }\n  | { status: 'invalid'; issues: FieldIssue[] }\n  | { status: 'conflict'; currentRevision: number };",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "config-driven-widget-builder-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Widget config API semantics",
+      "columns": [
+        "Request",
+        "Reply",
+        "Builder or runtime response"
+      ],
+      "rows": [
+        [
+          "GET /placements/{placement}/config with the runtime version, capabilities and If-None-Match",
+          "200 with the newest revision it can render, 304, or 204 when no revision fits",
+          "Render it, keep the cached document, or collapse the slot"
+        ],
+        [
+          "POST /placements/{placement}/revisions with the base revision",
+          "201 with the apps that can render it, 422 with field paths, 409 if someone published first",
+          "Show who will see it, mark the fields, or reload and compare"
+        ],
+        [
+          "POST /placements/{placement}/rollback with a revision",
+          "200 with the restored revision",
+          "Undo a bad publish in one step"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Embedding a widget slot in a client app",
+      "text": "A React app wraps its tree in a host provider and places slot components; any other framework uses the widget-slot custom element with the same host object. The slot reserves the type's minimum height so the page does not jump, shows a skeleton while loading, and collapses on none-compatible or a failed fetch. Widgets render in the app's DOM with its theme tokens, so tab order, keyboard use and screen-reader names follow the page, and every widget type passes keyboard and screen-reader tests before a runtime release registers it. The builder's generated forms label every field and link each error to it."
+    }
+  ]
+}

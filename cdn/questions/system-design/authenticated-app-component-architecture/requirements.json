@@ -1,0 +1,39 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Five decisions for a signed-in project tracker",
+      "steps": [
+        {
+          "title": "List the screens by who may see them",
+          "text": "Public pages are the landing page and sign-in. Signed-in pages are projects, a task with its comments, and settings; project settings and members are for project admins. The identity service and the project API decide who may do what and stay a black box behind their contract, so the frontend shows access but never grants it. Password reset and single sign-on setup are out of scope."
+        },
+        {
+          "title": "Hang the tree from one session",
+          "text": "AppRoot renders SessionProvider above the router, and the router renders PublicLayout and ProtectedLayout. SessionProvider holds the status, the user, their permissions and when the session ends, never a token. Pages read it through useSession, and ApiClient sits beside the tree as the only code that sends requests. ReauthDialog is mounted once at the root, so any page can be interrupted without unmounting."
+        },
+        {
+          "title": "Guard routes for the screen, not for safety",
+          "text": "While the status is unknown, ProtectedLayout renders a skeleton, so neither a flash of sign-in nor protected data appears. A signed-out visitor goes to sign-in with a returnTo path that must be same-origin. PermissionGate hides admin actions the user lacks, and a 403 still gets its own message, because the API, not the guard, enforces access."
+        },
+        {
+          "title": "Keep tokens out of page scripts",
+          "text": "The refresh token lives in an HttpOnly, Secure, SameSite cookie scoped to the refresh path; the short-lived access token lives only inside ApiClient. A 401 pauses the request and starts one refresh that every concurrent 401 waits on. A Web Lock makes tabs take turns, because rotation can treat two refreshes with one token as theft."
+        },
+        {
+          "title": "Tell expiry from sign-out",
+          "text": "When the refresh fails, the status becomes expired: the page stays, the comment keeps its text, and ReauthDialog opens over it. After a sign-in as the same user, the paused request replays; another user means a reload. Signing out is different: it posts to the server and broadcasts to every tab, which clears its data and shows sign-in."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: keep both tokens in localStorage",
+      "text": "It looks convenient: every tab is signed in at once, a reload keeps the session and any component can attach the token. But any script that runs on the page, including one injected through a bug, can read both tokens and use the refresh token from anywhere until it expires. With the refresh token in an HttpOnly cookie and the access token in memory, an injected script can still act while the page is open, but it cannot carry the session away. Users still stay signed in across reloads, because the cookie survives them."
+    }
+  ]
+}

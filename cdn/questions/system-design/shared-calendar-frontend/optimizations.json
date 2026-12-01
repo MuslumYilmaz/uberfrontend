@@ -1,0 +1,124 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Calendar paging budget",
+      "columns": [
+        "Moment",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "Back to a week already seen",
+          "No request",
+          "Read the cached week list"
+        ],
+        [
+          "Forward to a new week",
+          "One small request",
+          "Prefetch the next and previous weeks while idle"
+        ],
+        [
+          "Opening a month",
+          "One request for the missing weeks",
+          "Aliases in one document over one shared fragment"
+        ],
+        [
+          "A busy day",
+          "Layout only for days that changed",
+          "Memoise overlap columns per day"
+        ],
+        [
+          "A long session",
+          "Bounded memory",
+          "Keep about twelve weeks near the anchor; collect unreferenced records"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Reconnecting without replay"
+    },
+    {
+      "type": "text",
+      "text": "A GraphQL subscription over a WebSocket does not replay what it missed while it was closed. On reconnect the client marks every cached week stale and refetches the visible weeks first, so a missed change costs a refetch, never a wrong grid. Offline, the grids stay readable and editing pauses with a visible reason, because an edit queued for hours would rest on versions teammates have changed since."
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: a series edit while Ana's laptop sleeps",
+      "steps": [
+        {
+          "title": "The socket closes",
+          "text": "Ana closes her laptop at 18:10 on 12 March with the six March weeks cached."
+        },
+        {
+          "title": "Ben changes the standup from 16 March",
+          "text": "Ben moves the standup to 10:00 New York time from 16 March on. The server ends the old series on 15 March and starts a new one with new occurrence ids."
+        },
+        {
+          "title": "The laptop wakes",
+          "text": "The subscription reconnects. Nothing arrived while it was closed, so all six cached weeks are marked stale."
+        },
+        {
+          "title": "The weeks refetch in order",
+          "text": "The week of 9 March on screen reloads first and keeps the standup at 16:30. The week of 16 March reloads when Ana pages to it and shows the new standup at 17:00."
+        },
+        {
+          "title": "Old records leave",
+          "text": "Records that no cached week references any more are collected when the browser is idle."
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Calendar tests that guard shared edits",
+      "items": [
+        "Open the week of 9 March, switch to March and back; assert one request for five weeks and none on the way back.",
+        "Move an event from Friday to the next Monday; assert it leaves one cached week and joins the other.",
+        "Render a weekly 09:30 New York series for an Istanbul viewer across 8 March; assert 17:30, then 16:30.",
+        "Show one all-day event to viewers in Los Angeles and Istanbul; assert the same date for both.",
+        "Save over a teammate's newer version; assert the conflict shows their time and nothing is overwritten.",
+        "Page, open and move events with the keyboard and a screen reader; assert names, announcements and the path without dragging."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Watch the share of paging that needs no request, the time from a paging key to a painted grid, conflicts per hundred edits and refetches after reconnects. Little cached paging means windows do not line up; many conflicts mean a calendar needs clearer ownership."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "GraphQL: Pagination",
+          "href": "https://graphql.org/learn/pagination/",
+          "description": "Cursor connections, and the endless lists they suit."
+        },
+        {
+          "label": "Apollo Client: Caching overview",
+          "href": "https://www.apollographql.com/docs/react/caching/overview",
+          "description": "How a normalised cache stores records by type and id."
+        },
+        {
+          "label": "RFC 5545: iCalendar",
+          "href": "https://www.rfc-editor.org/rfc/rfc5545",
+          "description": "Recurrence rules, exception dates and single changed occurrences."
+        },
+        {
+          "label": "MDN Intl.DateTimeFormat constructor",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat",
+          "description": "Formatting an instant in a named IANA zone."
+        },
+        {
+          "label": "WCAG dragging movements",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+          "description": "A single-pointer alternative to dragging an event."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

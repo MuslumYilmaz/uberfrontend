@@ -1,0 +1,66 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The types keep tokens out of anything a component can read: SessionState has no token field, and only RefreshResult, which ApiClient consumes, carries one."
+    },
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type SessionStatus = 'unknown' | 'authenticated' | 'refreshing' | 'expired' | 'signed-out';\n\ninterface SessionUser {\n  userId: string;\n  displayName: string;\n  permissions: string[];\n}\n\ninterface SessionState {\n  status: SessionStatus;\n  user: SessionUser | null;\n  idleEndsAt: string | null;\n  absoluteEndsAt: string | null;\n}\n\ntype HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';\n\ninterface PausedRequest {\n  requestId: string;\n  method: HttpMethod;\n  path: string;\n  body: string | null;\n  userId: string;\n}\n\ntype AuthMessage =\n  | { type: 'signed-out'; tabId: string; userId: string }\n  | { type: 'signed-in'; tabId: string; userId: string }\n  | { type: 'session-extended'; tabId: string; idleEndsAt: string };",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "authenticated-app-component-architecture-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Session status transitions and what the screen does",
+      "columns": [
+        "From",
+        "Event",
+        "To, and what the screen does"
+      ],
+      "rows": [
+        [
+          "unknown",
+          "The first refresh succeeds",
+          "authenticated; protected routes render"
+        ],
+        [
+          "unknown",
+          "The first refresh fails",
+          "signed-out; protected routes go to sign-in with returnTo"
+        ],
+        [
+          "authenticated",
+          "A 401 on any request",
+          "refreshing; requests wait and the page stays"
+        ],
+        [
+          "refreshing",
+          "Refresh succeeds for the same user",
+          "authenticated; paused requests replay"
+        ],
+        [
+          "refreshing",
+          "Refresh answers expired or revoked",
+          "expired; ReauthDialog opens over the page"
+        ],
+        [
+          "refreshing",
+          "Refresh returns another user id",
+          "the tab reloads and paused requests are never sent"
+        ],
+        [
+          "any",
+          "A signed-out message from another tab",
+          "signed-out; data cleared and sign-in shown"
+        ]
+      ]
+    }
+  ]
+}

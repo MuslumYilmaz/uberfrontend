@@ -1,0 +1,56 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type ActionRef =\n  | { kind: 'navigate'; route: string }\n  | { kind: 'open-link'; url: string }\n  | { kind: 'track'; event: string };\n\ninterface WidgetNode {\n  key: string;\n  type: string;\n  typeVersion: number;\n  props: Record<string, unknown>;\n  dataSource: { name: string; params: Record<string, string> } | null;\n  actions: Record<string, ActionRef>;\n}\n\ninterface WidgetDocument {\n  schemaVersion: 3;\n  placement: string;\n  revision: number;\n  widgets: WidgetNode[];\n}\n\ninterface FieldIssue {\n  path: string;\n  message: string;\n}\n\ntype Checked<P> = { ok: true; props: P } | { ok: false; issues: FieldIssue[] };\n\ninterface WidgetView<P> {\n  mount(target: HTMLElement, props: P, host: WidgetHost): () => void;\n}\n\ninterface WidgetDefinition<P> {\n  type: string;\n  versions: number[];\n  sizeHint: { minHeight: number };\n  check(props: unknown, typeVersion: number): Checked<P>;\n  upgrade(props: unknown, fromVersion: number): unknown;\n  load(): Promise<WidgetView<P>>;\n}\n\ntype SlotState =\n  | { phase: 'loading' }\n  | { phase: 'ready'; revision: number; failedKeys: string[] }\n  | { phase: 'collapsed'; reason: 'none-compatible' | 'unavailable' };",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "config-driven-widget-builder-contract"
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Widget props upgrade forward, never back",
+      "text": "Each WidgetDefinition keeps one upgrade step per typeVersion, 1 to 2 and 2 to 3, written next to the code that renders it. A stored version 1 config is upgraded in memory on arrival and the stored revision is never rewritten. A runtime never downgrades props, which is why delivery picks a revision the runtime can read instead."
+    },
+    {
+      "type": "table",
+      "title": "Widget config limits and what each one stops",
+      "columns": [
+        "Rule",
+        "Stops"
+      ],
+      "rows": [
+        [
+          "Text props are plain text; rich text is a small tree of paragraphs, emphasis and links",
+          "Markup injected into the host page"
+        ],
+        [
+          "Links are app routes or https addresses on an allowlist",
+          "Script URLs and look-alike phishing links"
+        ],
+        [
+          "Images come only from the media host, in its sizes",
+          "Tracking pixels and oversized downloads"
+        ],
+        [
+          "Styles are theme token names",
+          "Raw CSS that hides content or breaks the layout"
+        ],
+        [
+          "Data sources and actions are names the host registered",
+          "Requests to endpoints nobody reviewed"
+        ],
+        [
+          "Caps on widgets per document, string length and tree depth",
+          "A huge document that stalls the page"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "Twenty minutes from widget config to running widget",
+      "steps": [
+        {
+          "title": "Name the two products",
+          "text": "Authors use a builder to create widget configs: they pick a widget type, fill a form generated from its schema, preview the result and publish it to a placement such as checkout.sidebar. Client apps owned by other teams embed a runtime that fetches the published config for each placement and renders it. Page layout editing is out of scope, and the config service is a black box behind its publish and delivery contract."
+        },
+        {
+          "title": "Keep the config to data",
+          "text": "A config names a widget type and its typeVersion, gives props that the type schema allows, and refers to data sources and actions by name. It never carries script, HTML, CSS or addresses to fetch. The host app supplies everything that runs: the widget components, the named data sources and the action handlers."
+        },
+        {
+          "title": "Version three things apart",
+          "text": "The document format has a schemaVersion, each widget type has typeVersions for its props, and the runtime package has a semver version. A runtime renders the type versions it registers and upgrades older props forward in memory, so a stored config keeps working after a client upgrades. It never guesses at a newer version."
+        },
+        {
+          "title": "Validate at every crossing",
+          "text": "The builder validates while the author types, so a mistake shows at its field. The config service validates again on publish, because it is the gate every client trusts, and rejects documents over the size limits or with links outside the allowlist. The runtime checks once more on arrival; a widget that fails shows its fallback, and the other widgets still render."
+        },
+        {
+          "title": "Serve each app what it can render",
+          "text": "Every fetch carries the runtime version and the registered types. The service answers with the newest published revision that client can render, or with none-compatible, so a widget that needs a newer type never breaks an app that has not upgraded. Before publishing, the builder shows which apps will see the new revision and which keep the old one."
+        }
+      ],
+      "editorialRole": "timeboxed-answer"
+    }
+  ]
+}

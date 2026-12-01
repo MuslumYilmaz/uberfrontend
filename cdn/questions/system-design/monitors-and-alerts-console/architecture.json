@@ -1,0 +1,89 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Monitors console parts and what each reads",
+      "columns": [
+        "Part",
+        "Shows or does",
+        "Reads"
+      ],
+      "rows": [
+        [
+          "MonitorList",
+          "Every monitor with state, since when, owner and mute; counts per state",
+          "The store"
+        ],
+        [
+          "StatusPoller",
+          "One timer per tab, the last ETag, slower when hidden, backoff on errors",
+          "The status snapshot"
+        ],
+        [
+          "MonitorDetail",
+          "Definition, chart, transitions timeline, mute control",
+          "Monitor, series, transitions"
+        ],
+        [
+          "SeriesChart",
+          "Line, threshold lines, state bands, gaps, table view",
+          "One series and its transitions"
+        ],
+        [
+          "MonitorEditor",
+          "Query, thresholds, window, no-data rule, preview chart",
+          "The preview endpoint"
+        ],
+        [
+          "AlertNotices",
+          "One notice per change into Alert for a followed monitor",
+          "Derived transitions"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Server-evaluated state, polled and drawn as evaluated",
+      "text": "The store keeps each Monitor by id with its definition, version, state and stateSince. StatusPoller sends the last ETag; a changed StatusPoll replaces each MonitorStatus by id, the store turns every state that differs into a Transition, and AlertNotices raises a notice when one enters Alert on a followed monitor. MonitorDetail loads the definition, a SeriesPage rolled up to the chart width and the transitions for that range; SeriesChart draws thresholds from the definition and bands from the transitions. Saving sends the loaded version, and a 412 brings back the current Monitor.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a load spike on the checkout hosts",
+      "steps": [
+        {
+          "title": "A calm monitor",
+          "text": "checkout-load averages the load of the checkout hosts over five minutes, with Warn above 4 and Alert above 6. At 14:00 it is OK and polls return 304."
+        },
+        {
+          "title": "Warn at 14:05",
+          "text": "A deploy pushes load up from 14:02. At 14:05 the evaluator's average passes 4, and the 14:05:20 poll returns a 200; the row reads Warn since 14:05."
+        },
+        {
+          "title": "Alert at 14:09",
+          "text": "The average passes 6 at 14:09. The next poll carries the change, the Alert count goes from 0 to 1, and Mia, who follows the monitor, gets one notice and one announcement."
+        },
+        {
+          "title": "Mia reads the chart",
+          "text": "Mia opens the detail page at 14:12. It loads the last hour at a 15-second step, with dashed Warn and solid Alert lines at 4 and 6 and a band marking Alert from 14:09 that is still open."
+        },
+        {
+          "title": "Mute and recover",
+          "text": "Mia mutes the monitor until 15:00 and rolls the deploy back; the hosts restart from 14:16 to 14:18, which the chart shows as a gap. The state drops to Warn at 14:23 and to OK at 14:29, and the row shows OK, muted until 15:00, with no second notice."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/monitors-and-alerts-console/monitor-status-polling.svg",
+      "alt": "Five status polls and their replies: 304 twice, a 200 moving checkout-load to Warn, a 200 moving it to Alert with one notice, and a hidden tab polling every few minutes.",
+      "caption": "Each poll sends the last ETag; only a changed snapshot costs a full reply and a render.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Polls at 14:04:50 and 14:05:50 return 304. The 14:05:20 poll returns Warn and the 14:09:20 poll returns Alert with one notice. A hidden tab polls every 5 minutes."
+    }
+  ]
+}

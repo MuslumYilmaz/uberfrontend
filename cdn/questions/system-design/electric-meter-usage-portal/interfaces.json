@@ -1,0 +1,58 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface UsageQuery {\n  meterId: string;\n  granularity: Granularity;\n  from: string;\n  to: string;\n  knownRevision: string | null;\n}\n\ntype UsageResult =\n  | { outcome: 'series'; series: UsageSeries }\n  | { outcome: 'not-modified' }\n  | { outcome: 'too-fine'; suggested: Granularity }\n  | { outcome: 'forbidden' };\n\ninterface AccountMatch {\n  accountId: string;\n  displayName: string;\n  meterIds: string[];\n}\n\ninterface UsageClient {\n  series(query: UsageQuery, signal: AbortSignal): Promise<UsageResult>;\n  billingPeriods(meterId: string, signal: AbortSignal): Promise<BillingPeriod[]>;\n  searchAccounts(text: string, reason: string, signal: AbortSignal): Promise<AccountMatch[]>;\n  meterHealth(signal: AbortSignal): Promise<{ meterId: string; lastReadAt: string; missingPoints: number }[]>;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "electric-meter-usage-portal-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Usage service requests and replies",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the portal does"
+      ],
+      "rows": [
+        [
+          "GET /meters/{id}/usage?granularity=day&from=2026-03-14&to=2026-04-12",
+          "200 with the series and its revision; 304 when the revision matches",
+          "Cache by meter, granularity and range; keep the cached copy on 304"
+        ],
+        [
+          "The same with granularity=interval over a year",
+          "422 too fine, with a suggested granularity",
+          "Switch to the suggestion and say why"
+        ],
+        [
+          "A meter outside the viewer's scope",
+          "403",
+          "Show no data and a plain explanation; clear any cached copy"
+        ],
+        [
+          "GET /meters/{id}/billing-periods",
+          "Periods with status and an estimate flag",
+          "Draw the period bar and mark rebilled periods"
+        ],
+        [
+          "GET /admin/accounts?q= with a reason",
+          "Matching accounts; the lookup is logged",
+          "Admins only; the reason is required"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "A usage chart people can read without seeing it",
+      "text": "The chart sits in a figure whose caption is the summary sentence, such as 412 kWh from 14 March to 12 April, about 7 percent more per day than last year. A Table button shows the same points as rows. The bars are one tab stop: arrow keys move between them and each announces its date, value and quality. Estimated and missing points differ by pattern and words as well as fill, bars keep 3:1 contrast against the background, and nothing depends on hovering."
+    }
+  ]
+}

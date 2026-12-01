@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="sdf-flow-title sdf-flow-desc">
+  <title id="sdf-flow-title">Schema-driven form rendering and submission</title>
+  <desc id="sdf-flow-desc">The forms service publishes schema versions. SchemaClient loads version 13 and hands it to the renderer, which builds a dependency map, asks FieldRegistry for a component per field type and lets the conditions decide which fields are visible. Field components such as TextField, MoneyField and SelectField, or a FallbackField that blocks submit, write values and blur events into FormState. FormState submits the visible values with version 13; the server runs the same rules and conditions plus its own checks and answers with errors by path or a 409 carrying the current schema.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="50" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">One schema drives the screen; the server runs the same rules</text>
+  <g font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033" text-anchor="middle">
+    <text x="310" y="92">Browser</text>
+    <text x="805" y="92">Forms service</text>
+  </g>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="110" width="260" height="70" rx="12"/>
+    <rect x="360" y="110" width="220" height="70" rx="12"/>
+    <rect x="690" y="110" width="230" height="70" rx="12"/>
+    <rect x="40" y="214" width="260" height="70" rx="12"/>
+    <rect x="360" y="214" width="220" height="70" rx="12"/>
+    <rect x="40" y="318" width="120" height="60" rx="10"/>
+    <rect x="172" y="318" width="130" height="60" rx="10"/>
+    <rect x="314" y="318" width="130" height="60" rx="10"/>
+    <rect x="40" y="412" width="540" height="60" rx="12"/>
+    <rect x="690" y="330" width="230" height="150" rx="12"/>
+  </g>
+  <rect x="456" y="318" width="124" height="60" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="54" y="134" font-size="15" font-weight="700">Renderer</text>
+    <text x="54" y="154" font-size="12" fill="#526078">walks the sections and builds</text>
+    <text x="54" y="170" font-size="12" fill="#526078">the dependency map once</text>
+    <text x="374" y="134" font-size="15" font-weight="700">SchemaClient</text>
+    <text x="374" y="154" font-size="12" fill="#526078">current version,</text>
+    <text x="374" y="170" font-size="12" fill="#526078">cached by version</text>
+    <text x="704" y="134" font-size="15" font-weight="700">Schemas</text>
+    <text x="704" y="154" font-size="12" fill="#526078">published versions,</text>
+    <text x="704" y="170" font-size="12" fill="#526078">checked when published</text>
+    <text x="54" y="238" font-size="15" font-weight="700">FieldRegistry</text>
+    <text x="54" y="258" font-size="12" fill="#526078">type to component,</text>
+    <text x="54" y="274" font-size="12" fill="#526078">unknown type to a fallback</text>
+    <text x="374" y="238" font-size="15" font-weight="700">Conditions</text>
+    <text x="374" y="258" font-size="12" fill="#526078">recomputed only for fields</text>
+    <text x="374" y="274" font-size="12" fill="#526078">that depend on a change</text>
+    <text x="52" y="342" font-size="14" font-weight="700">TextField</text>
+    <text x="52" y="362" font-size="12" fill="#526078">text</text>
+    <text x="184" y="342" font-size="14" font-weight="700">MoneyField</text>
+    <text x="184" y="362" font-size="12" fill="#526078">minor units</text>
+    <text x="326" y="342" font-size="14" font-weight="700">SelectField</text>
+    <text x="326" y="362" font-size="12" fill="#526078">static or remote</text>
+    <text x="468" y="342" font-size="14" font-weight="700">FallbackField</text>
+    <text x="468" y="362" font-size="12" fill="#526078">blocks submit</text>
+    <text x="54" y="436" font-size="15" font-weight="700">FormState</text>
+    <text x="54" y="456" font-size="12" fill="#526078">values, touched paths and errors by path, the visible set and the phase</text>
+    <text x="704" y="356" font-size="15" font-weight="700">Submissions</text>
+    <text x="704" y="378" font-size="12" fill="#526078">same rules and conditions,</text>
+    <text x="704" y="396" font-size="12" fill="#526078">hidden fields skipped,</text>
+    <text x="704" y="414" font-size="12" fill="#526078">plus checks such as</text>
+    <text x="704" y="432" font-size="12" fill="#526078">code-unique</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M690 145H580" stroke="#315ee8"/>
+    <path d="m592 135-12 10 12 10" stroke="#315ee8"/>
+    <path d="M360 145H300" stroke="#315ee8"/>
+    <path d="m312 135-12 10 12 10" stroke="#315ee8"/>
+    <path d="M170 180V214" stroke="#315ee8"/>
+    <path d="m160 202 10 12 10-12" stroke="#315ee8"/>
+    <path d="M300 165H330V249H360" stroke="#7950b8"/>
+    <path d="m348 239 12 10-12 10" stroke="#7950b8"/>
+    <path d="M170 284V318" stroke="#315ee8"/>
+    <path d="m160 306 10 12 10-12" stroke="#315ee8"/>
+    <path d="M470 284V318" stroke="#7950b8"/>
+    <path d="m460 306 10 12 10-12" stroke="#7950b8"/>
+    <path d="M310 378V412" stroke="#268455"/>
+    <path d="m300 400 10 12 10-12" stroke="#268455"/>
+    <path d="M580 428H690" stroke="#268455"/>
+    <path d="m678 418 12 10-12 10" stroke="#268455"/>
+    <path d="M690 458H580" stroke="#c2410c" stroke-dasharray="7 5"/>
+    <path d="m592 448-12 10 12 10" stroke="#c2410c"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="622" y="137">v13</text>
+    <text x="316" y="137">schema</text>
+    <text x="180" y="202">types</text>
+    <text x="180" y="306">components</text>
+    <text x="480" y="306">visible set</text>
+    <text x="320" y="400">value, blur</text>
+    <text x="594" y="420">values, v13</text>
+    <text x="594" y="476">errors or 409</text>
+  </g>
+  <text x="48" y="512" font-family="Arial, sans-serif" font-size="14" fill="#526078">The schema holds no code; an unknown field type renders a fallback that blocks submit.</text>
+</svg>

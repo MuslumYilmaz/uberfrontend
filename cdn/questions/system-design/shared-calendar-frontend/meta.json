@@ -1,0 +1,148 @@
+{
+  "id": "shared-calendar-frontend",
+  "title": "Design a Shared Calendar App with Week and Month Views",
+  "description": "Design a shared calendar frontend: week and month views fetched by week-aligned ranges, a normalised GraphQL cache that survives paging, recurring events kept in their own time zone, and edits two people make at once.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "caching",
+    "concurrency",
+    "date-time",
+    "error-handling",
+    "frontend-architecture",
+    "keyboard",
+    "pagination",
+    "state-management",
+    "time-zones"
+  ],
+  "companies": [
+    "uber"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-01",
+  "seo": {
+    "title": "Shared Calendar Frontend System Design",
+    "description": "Design a shared calendar frontend: week-aligned GraphQL range queries, a normalised cache, recurring events across time zones and concurrent edits."
+  },
+  "premiumPreview": {
+    "summary": "Design the frontend of a calendar a team shares, from week and month views fetched by range to a normalised cache, recurring events across time zones and edits made at once.",
+    "learningOutcomes": [
+      "Fetch whole weeks in the viewer's zone so the month and week views reuse each other's cached results.",
+      "Store each occurrence once by id and move it between cached weeks when an edit changes its date.",
+      "Expand recurring series in the series' own zone and keep all-day events as plain dates.",
+      "Send edits with the version they were based on and show a teammate's change on a conflict."
+    ],
+    "unlockDescription": "Premium unlocks the worked example of a standup across a clock change, the typed cache and GraphQL contracts, the cache write rules and the reconnect walkthrough."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/shared-calendar-frontend.md",
+    "primaryKeyword": "shared calendar frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a shared calendar app with week and month views, recurring events and concurrent edits over GraphQL.",
+    "readerPromise": "The reader can explain week-aligned range queries, a normalised GraphQL cache that survives paging and edits, recurring events expanded in their own zone, all-day dates, versioned edits and recovery after a dropped subscription.",
+    "uniqueAngle": "Follow a viewer in Istanbul through a New York team's calendar: a standup that moves an hour when US clocks change, a month view built from cached weeks, and a drag that collides with a teammate's.",
+    "factCheckedAt": "2026-12-01",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "uber",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://leetcode.com/discuss/post/6820731/",
+        "sourceTitle": "Uber SDE 2 frontend interview, India, June 2025 (LeetCode)",
+        "checkedAt": "2026-12-01"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "LeetCode: Uber SDE 2 frontend interview, India, June 2025",
+      "url": "https://leetcode.com/discuss/post/6820731/",
+      "company": "uber",
+      "publisher": "LeetCode",
+      "date": "2025-06",
+      "note": "An SDE 2 frontend loop in India (no offer) asked for a calendar app like Google Calendar; in one of two 2025 loops the interviewer pressed on GraphQL queries for paged week and month views and on caching. This case practises that question; the design and wording are ours."
+    },
+    {
+      "label": "LeetCode: Uber front end software engineer II interview, November 2025",
+      "url": "https://leetcode.com/discuss/post/7322609/",
+      "company": "uber",
+      "publisher": "LeetCode",
+      "date": "2025-11",
+      "note": "The second 2025 loop, for a front end software engineer II role, with the same calendar design question. This case practises that question; the design and wording are ours."
+    },
+    {
+      "label": "Medium: Uber software engineer II frontend interview, November 2022",
+      "url": "https://medium.com/@iamjaasi/uber-sde-2-frontend-interview-experience-40c1a7437cc0",
+      "company": "uber",
+      "publisher": "Medium",
+      "date": "2022-11",
+      "note": "A 2022 frontend loop whose design round asked for a collaborative calendar to requirements the interviewer set, which is where the shared edits in this case come from. This case practises that question; the design and wording are ours."
+    }
+  ],
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the frontend of a calendar app a team shares. People switch between week and month views, page through dates and create repeating events. Teammates in different time zones edit the same calendar at once. The API is GraphQL. Walk through how each view queries its dates, how the cache stays correct through paging and edits, and how repeats and time zones render.",
+    "constraints": [
+      "Single occurrences of a repeating event can change.",
+      "Two teammates can edit one event at once.",
+      "A week seen once reappears without a request."
+    ],
+    "expectedDecisions": [
+      "Fetch whole weeks in the viewer's zone: the week view asks for one, and the month view asks for its five or six in one request with an alias per week.",
+      "Normalise occurrences by type and id, and when an edit moves one to another week, take its reference out of one cached week list and add it to the other.",
+      "Let the server expand repeating series in the series' zone, keep all-day events as plain dates, and send each edit with the version it was based on."
+    ],
+    "prerequisites": [
+      "GraphQL fragments",
+      "Normalised caches",
+      "IANA time zones"
+    ],
+    "coreSkills": [
+      "Range-based GraphQL queries",
+      "Normalised cache updates",
+      "Recurrence and time zones",
+      "Concurrent edits"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Week-aligned windows let month and week views share cached results.",
+        "Each occurrence has one id, so one edit updates every view."
+      ],
+      "strongSignals": [
+        "Series expand on the server in the event's own zone.",
+        "A conflict shows the teammate's change instead of overwriting it."
+      ],
+      "expertStretch": "Evicting only the cached weeks a series edit touches.",
+      "redFlag": "Storing all-day events as midnight UTC instants."
+    }
+  },
+  "contentSchemaVersion": 2
+}

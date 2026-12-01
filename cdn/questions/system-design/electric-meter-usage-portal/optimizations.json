@@ -1,0 +1,144 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "When a late read arrives after the bill"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: a late read after the bill",
+      "steps": [
+        {
+          "title": "Reads stop",
+          "text": "Meter m_204 sends nothing on 3 and 4 April. The usage service estimates the two days at 31 kWh, and the chart shows them hatched."
+        },
+        {
+          "title": "The bill goes out",
+          "text": "The period closes on 12 April and is billed on the estimate. BillingPeriod says billed with billedOnEstimate true, and the summary says two days were estimated."
+        },
+        {
+          "title": "The reads arrive",
+          "text": "On 16 April the meter uploads its stored reads, 26 kWh for the two days. The service stores them, and the series gets a new revision."
+        },
+        {
+          "title": "The portal catches up",
+          "text": "The next request carries the old revision and gets the new series. The two bars turn solid with a revised marker, and the total falls by 5 kWh."
+        },
+        {
+          "title": "The bill question",
+          "text": "Whether the bill changes is billing's decision. The portal shows the status billing reports, and an admin taking the call sees the late upload as the read source."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/electric-meter-usage-portal/meter-read-quality.svg",
+      "alt": "State diagram of a meter read: an expected read arrives on time as actual or goes missing, the service estimates a missing read, and a late read turns the estimate into a revised value, each drawn differently.",
+      "caption": "Each quality has its own drawing, so a gap never looks like a day of no use.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Actual draws as a filled bar, missing as a gap marked No read, estimated as a hatched bar marked estimated, and revised as a filled bar with a marker."
+    },
+    {
+      "type": "table",
+      "title": "When the portal cannot show usage",
+      "columns": [
+        "Failure",
+        "What the viewer sees"
+      ],
+      "rows": [
+        [
+          "The usage service is down",
+          "The cached series with its date and a Retry button, never an empty chart"
+        ],
+        [
+          "Reads are late for every meter",
+          "The summary says how recent the data is, from dataThrough"
+        ],
+        [
+          "A new meter with no reads yet",
+          "A first-reads message instead of an empty chart"
+        ],
+        [
+          "Too fine a granularity for the range",
+          "The suggested granularity and the reason"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Usage portal speed budget",
+      "columns": [
+        "Moment",
+        "Aim",
+        "How"
+      ],
+      "rows": [
+        [
+          "First screen on a phone",
+          "The summary sentence before the chart",
+          "Render the period's totals first and load the chart code after"
+        ],
+        [
+          "Switching granularity",
+          "Never a blank chart",
+          "Show the cached series at once and fetch the rest behind a loading bar"
+        ],
+        [
+          "Long ranges",
+          "A bar count the screen can show",
+          "The service refuses too fine a granularity and suggests a coarser one"
+        ],
+        [
+          "Admin search",
+          "Results as the admin types, without a pile of requests",
+          "Abort the previous search when a new one starts"
+        ]
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Usage portal checks that protect customers' trust",
+      "items": [
+        "Render a period with two missing days; assert gaps, not zeros, and a summary that names them.",
+        "Render the spring daylight-saving day hourly; assert 23 bars in the meter's zone.",
+        "Load the portal as an admin in another zone; assert the same day boundaries as the customer.",
+        "Request another customer's meter as a customer; assert the 403 view and no cached data.",
+        "Move through the bars with the keyboard and a screen reader, then open the table; assert the values match."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Measure the time to the summary sentence, how often people open the table, series that change revision after their period was billed, 403s by role, and support calls about zero usage, which should fall once gaps stop looking like zeros."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "W3C WAI images tutorial: complex images",
+          "href": "https://www.w3.org/WAI/tutorials/images/complex/",
+          "description": "A short summary plus a full data alternative for charts."
+        },
+        {
+          "label": "WCAG 2.2 Use of Color",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+          "description": "Patterns and words, not fill alone, for estimates."
+        },
+        {
+          "label": "WCAG 2.2 Non-text Contrast",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+          "description": "Contrast for bars and markers."
+        },
+        {
+          "label": "MDN Intl.DateTimeFormat",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat",
+          "description": "Formatting days and hours in the meter's time zone."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

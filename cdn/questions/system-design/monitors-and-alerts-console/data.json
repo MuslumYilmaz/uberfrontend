@@ -1,0 +1,63 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type MonitorState = 'ok' | 'warn' | 'alert' | 'no-data';\n\ninterface MonitorDefinition {\n  name: string;\n  query: { metric: string; aggregation: 'avg' | 'max' | 'sum'; scope: string[] };\n  comparison: 'above' | 'below';\n  warnAt: number | null;\n  alertAt: number;\n  windowMinutes: number;\n  noDataAfterMinutes: number | null;\n}\n\ninterface Monitor {\n  id: string;\n  version: number;\n  definition: MonitorDefinition;\n  state: MonitorState;\n  stateSince: string;\n  mutedUntil: string | null;\n  owner: string;\n}\n\ninterface MonitorStatus {\n  id: string;\n  state: MonitorState;\n  stateSince: string;\n  mutedUntil: string | null;\n}\n\ninterface Transition {\n  monitorId: string;\n  from: MonitorState;\n  to: MonitorState;\n  at: string;\n}\n\ninterface SeriesPage {\n  from: string;\n  to: string;\n  stepSeconds: number;\n  points: Array<[time: string, value: number | null]>;\n}\n\ninterface ConsoleState {\n  monitors: Map<string, Monitor>;\n  statusEtag: string | null;\n  statusAsOf: string | null;\n  pollSeconds: number;\n  followed: Set<string>;\n  notices: Transition[];\n  polling: 'current' | 'late' | 'failing';\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "monitors-and-alerts-console-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Where each piece of monitor data comes from",
+      "columns": [
+        "Data",
+        "Source",
+        "Console rule"
+      ],
+      "rows": [
+        [
+          "State and since when",
+          "The status snapshot",
+          "Replaced by id; an id the store lacks reloads the list, a missing id removes its row"
+        ],
+        [
+          "Definition and version",
+          "The monitor endpoint",
+          "Replaced whole on a save or a 412"
+        ],
+        [
+          "Points",
+          "The series endpoint",
+          "A null value is a gap; the step comes from the server"
+        ],
+        [
+          "Threshold lines",
+          "The definition",
+          "Drawn at their values, never fitted to the series"
+        ],
+        [
+          "State bands",
+          "The transitions endpoint",
+          "From each Warn or Alert to the next change"
+        ],
+        [
+          "Mute",
+          "The mute endpoint",
+          "Shown beside the state, never in place of it"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "No data is a state of its own",
+      "text": "A monitor whose metric stops reporting is not OK. After the minutes its definition sets, the evaluator reports no-data, the list shows it with its own icon and word, and the chart leaves the missing stretch empty. Drawing a missing point as zero would show a load of 0 at the moment the hosts went dark."
+    }
+  ]
+}

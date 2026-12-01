@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="mac-chart-title mac-chart-desc">
+  <title id="mac-chart-title">What the monitor detail chart draws</title>
+  <desc id="mac-chart-desc">A chart of load on the checkout hosts from 14:00 to 15:00. A dashed Warn line sits at 4 and an unbroken Alert line at 6, both from the monitor definition. Shaded bands from the transitions mark Warn from 14:05 to 14:09, Alert from 14:09 to 14:23 and Warn from 14:23 to 14:29. The load line rises above 7 and falls after 14:20, with a gap from 14:16 to 14:18 where no data arrived, drawn as a gap and not as zero.</desc>
+  <rect width="960" height="540" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">Lines from the definition, bands from transitions, points from the series</text>
+  <rect x="100" y="120" width="800" height="320" fill="#ffffff"/>
+  <rect x="166.7" y="120" width="53.3" height="320" fill="#fff1d6"/>
+  <rect x="220.0" y="120" width="186.7" height="320" fill="#fde4e1"/>
+  <rect x="406.7" y="120" width="80.0" height="320" fill="#fff1d6"/>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="166.7" y="110">Warn</text>
+    <text x="226.0" y="110">Alert 14:09 to 14:23</text>
+    <text x="410.7" y="110">Warn to 14:29</text>
+  </g>
+  <path d="M100 280H900" fill="none" stroke="#b7791f" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M100 200H900" fill="none" stroke="#c2410c" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">
+    <text x="896" y="272" fill="#8a5a12">Warn at 4, dashed</text>
+    <text x="896" y="192" fill="#9a3412">Alert at 6</text>
+  </g>
+  <path d="M100.0 392.0 L113.3 388.0 L126.7 320.0 L140.0 260.0 L153.3 240.0 L166.7 188.0 L180.0 200.0 L193.3 176.0 L206.7 200.0 L220.0 160.0 L233.3 164.0 L260.0 156.0 L286.7 164.0 L313.3 168.0" fill="none" stroke="#315ee8" stroke-width="3"/>
+  <path d="M340.0 172.0 L353.3 176.0 L366.7 184.0 L380.0 200.0 L393.3 216.0 L406.7 232.0 L420.0 248.0 L433.3 264.0 L446.7 280.0 L460.0 296.0 L473.3 308.0 L486.7 320.0 L500.0 328.0 L540.0 344.0 L580.0 364.0 L633.3 380.0 L700.0 388.0 L766.7 392.0 L900.0 392.0" fill="none" stroke="#315ee8" stroke-width="3"/>
+  <path d="M313.3 180V400M340.0 180V400" fill="none" stroke="#526078" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#172033">
+    <text x="311.3" y="418" text-anchor="end">no data,</text>
+    <text x="311.3" y="434" text-anchor="end">a gap, not 0</text>
+  </g>
+  <path d="M100 120V440H900" fill="none" stroke="#526078" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#526078" text-anchor="end">
+    <text x="92" y="444">0</text>
+    <text x="92" y="364">2</text>
+    <text x="92" y="284">4</text>
+    <text x="92" y="204">6</text>
+    <text x="92" y="124">8</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#526078" text-anchor="middle">
+    <text x="112" y="460">14:00</text>
+    <text x="300" y="460">14:15</text>
+    <text x="500" y="460">14:30</text>
+    <text x="700" y="460">14:45</text>
+    <text x="884" y="460">15:00</text>
+  </g>
+  <text x="48" y="96" font-family="Arial, sans-serif" font-size="12" fill="#526078">load</text>
+  <text x="48" y="500" font-family="Arial, sans-serif" font-size="14" fill="#526078">The bands record what the evaluator decided; the browser never infers a state from the plotted points.</text>
+</svg>

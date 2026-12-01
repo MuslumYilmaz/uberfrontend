@@ -68,10 +68,10 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 0
     },
     "systemDesign": {
-      "total": 29,
-      "free": 7,
-      "premium": 22,
-      "premiumHard": 12
+      "total": 37,
+      "free": 9,
+      "premium": 28,
+      "premiumHard": 14
     },
     "trivia": {
       "total": 244,

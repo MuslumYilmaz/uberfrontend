@@ -1,0 +1,53 @@
+{
+  "key": "D",
+  "title": "Data",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "type FieldValue = string | number | boolean | string[] | null;\n\ntype Condition =\n  | { op: 'equals'; path: string; value: string | number | boolean }\n  | { op: 'one-of'; path: string; values: string[] }\n  | { op: 'filled'; path: string }\n  | { op: 'all' | 'any'; conditions: Condition[] };\n\ntype Rule =\n  | { kind: 'required'; message: string }\n  | { kind: 'min' | 'max'; value: number; message: string }\n  | { kind: 'pattern'; regex: string; message: string }\n  | { kind: 'after'; path: string; message: string }\n  | { kind: 'server'; check: string };\n\ntype OptionsSource =\n  | { kind: 'static'; options: { value: string; label: string }[] }\n  | { kind: 'remote'; source: string; dependsOn: string[] };\n\ninterface FieldSchema {\n  path: string;\n  type: string;\n  label: string;\n  help: string | null;\n  defaultValue: FieldValue;\n  rules: Rule[];\n  visibleWhen: Condition | null;\n  requiredWhen: Condition | null;\n  options: OptionsSource | null;\n}\n\ninterface FormSchema {\n  formId: string;\n  version: number;\n  title: string;\n  sections: { id: string; title: string; fields: FieldSchema[] }[];\n}\n\ntype FormPhase = 'loading' | 'editing' | 'submitting' | 'outdated' | 'saved' | 'failed';\n\ninterface FormState {\n  schema: FormSchema;\n  values: Record<string, FieldValue>;\n  touched: Set<string>;\n  errors: Record<string, string[]>;\n  visible: Set<string>;\n  dependents: Map<string, string[]>;\n  phase: FormPhase;\n}",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "schema-driven-admin-forms-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Condition and rule semantics in both evaluators",
+      "columns": [
+        "Case",
+        "Browser",
+        "Server"
+      ],
+      "rows": [
+        [
+          "A field's condition is false",
+          "Hide it, keep its value in memory and skip its rules",
+          "Ignore any value sent for it and skip its rules"
+        ],
+        [
+          "requiredWhen is true",
+          "Treat it as required and mark the label",
+          "Reject an empty value at that path"
+        ],
+        [
+          "A rule of kind server",
+          "Skip it",
+          "Run the named check and return its message at the path"
+        ],
+        [
+          "A condition naming a missing path",
+          "Never reaches the browser",
+          "Rejected when the schema is published"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "One fixture file for two evaluators",
+      "text": "The browser evaluator is TypeScript and the server's may not be, so the two agree by test rather than by shared code. A fixture file lists schemas, values and the errors each should produce, and both test suites run it on every change. A new rule kind ships only when both evaluators pass its fixtures, and publishing refuses a schema that uses a rule either side lacks."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "key": "A",
+  "title": "Architecture",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Who builds, checks and renders a widget",
+      "columns": [
+        "Part",
+        "Job",
+        "Trusts"
+      ],
+      "rows": [
+        [
+          "Builder app",
+          "Schema-driven forms, previews in each live runtime version, publish",
+          "The service verdict over its own checks"
+        ],
+        [
+          "Config service",
+          "Revisions per placement, publish validation, delivery by capability",
+          "Nothing the builder sends"
+        ],
+        [
+          "Widget runtime",
+          "Fetch, check, upgrade props, lazy-load widget code, one boundary per widget",
+          "Only its registry and the host"
+        ],
+        [
+          "Registry",
+          "Widget types with their versions, schemas, size hints and upgrade steps",
+          "Code shipped in a runtime release"
+        ],
+        [
+          "Host adapter",
+          "Navigation, links, tracking, data sources, theme and locale",
+          "The client app's own code"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "success",
+      "title": "Config names things; the host supplies the code",
+      "text": "A WidgetDocument lists WidgetNodes, each with a type, a typeVersion, props, an optional dataSource name and actions by name. ConfigClient fetches a placement's document with the runtime version and Registry.capabilities(), and the service answers with the newest revision this runtime can render. The runtime checks each node with its WidgetDefinition, upgrades older props, then loads the widget code and mounts it with the WidgetHost the client app registered. A node that fails its check, or throws while rendering, shows its fallback alone.",
+      "editorialRole": "canonical-model"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: script or markup inside the config",
+      "text": "Letting authors paste script or HTML would ship features without a client release, but it turns the config service into a deployment path that skips code review, type checks and the host's Content Security Policy. One bad revision could run script inside every client app, or blank a checkout page for every customer at once."
+    },
+    {
+      "type": "steps",
+      "title": "Worked example: a promo card two apps render differently",
+      "steps": [
+        {
+          "title": "Version 3 adds a countdown",
+          "text": "The promo-card type gains an endsAt prop in typeVersion 3. Runtime 4.3 registers promo-card versions 2 and 3; the help centre app still runs 4.1, which knows only version 2."
+        },
+        {
+          "title": "The author previews both",
+          "text": "The author fills the version 3 form for checkout.sidebar. The preview renders it with runtime 4.3 and 4.1 side by side, and the compatibility panel says the help centre will keep revision 7."
+        },
+        {
+          "title": "The service checks revision 8",
+          "text": "On publish, the service checks revision 8 against the version 3 schema, the link allowlist and the size limits, and stores it with the capability it needs, promo-card@3."
+        },
+        {
+          "title": "Two fetches, two answers",
+          "text": "The checkout app fetches with promo-card@3 among its capabilities and receives revision 8. The help centre fetches with promo-card@2 only and keeps receiving revision 7, unchanged."
+        },
+        {
+          "title": "The help centre catches up",
+          "text": "A week later the help centre ships runtime 4.3. Its next fetch carries promo-card@3 and receives revision 8, and nobody touched the config."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/config-driven-widget-builder/widget-config-delivery.svg",
+      "alt": "Flow from the builder publishing revision 8 of the checkout sidebar to the config service, which serves revision 8 to the checkout app on runtime 4.3 and keeps serving revision 7 to the help centre app on runtime 4.1.",
+      "caption": "The service keeps both revisions and gives each app the newest one its runtime can render.",
+      "width": 960,
+      "height": 540,
+      "fallbackText": "Text fallback: Revision 8 needs promo-card version 3. The checkout app reports that version and gets revision 8; the help centre reports version 2 only and keeps revision 7."
+    }
+  ]
+}

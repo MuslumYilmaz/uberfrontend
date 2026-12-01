@@ -136,3 +136,5 @@ keyshortcuts
 unreviewed
 Immer
 safelisted
+normalised
+srcset

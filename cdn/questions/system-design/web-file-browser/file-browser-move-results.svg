@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="wfb-move-title wfb-move-desc">
+  <title id="wfb-move-title">Per-item results of one move</title>
+  <desc id="wfb-move-desc">A move request r_31 carries 12 file ids from Drafts to Q3 reports with the conflict choice set to ask. The file service checks each item and answers per item: 10 moved, 1 gone because a colleague deleted it, and 1 name taken because Q3 already holds notes.txt at version 7. The taken name leads to one question with Replace, Keep both and Skip. Replace sends version 7; the file has changed to version 8, so the service refuses and the question is asked again.</desc>
+  <rect width="960" height="560" rx="24" fill="#f7f9fc"/>
+  <text x="48" y="56" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#172033">One move, a result per item, one question for taken names</text>
+  <g fill="#ffffff" stroke="#9aa7bc" stroke-width="2">
+    <rect x="40" y="180" width="220" height="112" rx="14"/>
+    <rect x="320" y="180" width="180" height="112" rx="14"/>
+    <rect x="580" y="96" width="340" height="64" rx="12"/>
+    <rect x="580" y="205" width="340" height="64" rx="12"/>
+    <rect x="580" y="314" width="340" height="64" rx="12"/>
+    <rect x="580" y="420" width="340" height="82" rx="12"/>
+    <rect x="160" y="420" width="360" height="82" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#172033">
+    <text x="56" y="208" font-size="15" font-weight="700">Move request r_31</text>
+    <text x="56" y="230" font-size="12" fill="#526078">12 file ids from Drafts</text>
+    <text x="56" y="250" font-size="12" fill="#526078">to Q3 reports</text>
+    <text x="56" y="270" font-size="12" fill="#526078">conflict choice: ask</text>
+    <text x="336" y="208" font-size="15" font-weight="700">File service</text>
+    <text x="336" y="230" font-size="12" fill="#526078">checks each item</text>
+    <text x="336" y="250" font-size="12" fill="#526078">and answers for each</text>
+    <text x="596" y="122" font-size="15" font-weight="700">10 moved</text>
+    <text x="596" y="144" font-size="12" fill="#526078">rows leave Drafts and join Q3 if it is cached</text>
+    <text x="596" y="231" font-size="15" font-weight="700">1 gone</text>
+    <text x="596" y="253" font-size="12" fill="#526078">deleted meanwhile; the row leaves with a note</text>
+    <text x="596" y="340" font-size="15" font-weight="700">1 name taken: notes.txt</text>
+    <text x="596" y="362" font-size="12" fill="#526078">Q3 already holds it at version 7</text>
+    <text x="596" y="446" font-size="15" font-weight="700">One question, asked once</text>
+    <text x="596" y="468" font-size="12" fill="#526078">Replace, Keep both or Skip;</text>
+    <text x="596" y="488" font-size="12" fill="#526078">Keep both lets the service name the copy</text>
+    <text x="176" y="446" font-size="15" font-weight="700">Replace sends version 7</text>
+    <text x="176" y="468" font-size="12" fill="#526078">the file is now at version 8, so the service</text>
+    <text x="176" y="488" font-size="12" fill="#526078">refuses and the question comes back</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M260 236H320" stroke="#315ee8"/>
+    <path d="m308 226 12 10-12 10" stroke="#315ee8"/>
+    <path d="M500 210H540V128H580" stroke="#268455"/>
+    <path d="m568 118 12 10-12 10" stroke="#268455"/>
+    <path d="M500 237H580" stroke="#526078"/>
+    <path d="m568 227 12 10-12 10" stroke="#526078"/>
+    <path d="M500 264H540V346H580" stroke="#c2410c"/>
+    <path d="m568 336 12 10-12 10" stroke="#c2410c"/>
+    <path d="M750 378V420" stroke="#c2410c"/>
+    <path d="m740 408 10 12 10-12" stroke="#c2410c"/>
+    <path d="M580 461H520" stroke="#7950b8"/>
+    <path d="m532 451-12 10 12 10" stroke="#7950b8"/>
+  </g>
+  <text x="48" y="536" font-family="Arial, sans-serif" font-size="14" fill="#526078">A taken name never fails the batch, and Replace never overwrites a file that changed after the question.</text>
+</svg>

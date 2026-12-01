@@ -1,0 +1,134 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Two tabs and one refresh token"
+    },
+    {
+      "type": "steps",
+      "title": "Scenario walkthrough: two tabs wake from sleep together",
+      "steps": [
+        {
+          "title": "The laptop wakes",
+          "text": "Tabs A and B both hold expired access tokens, and each sends a request at the same moment. Both get a 401."
+        },
+        {
+          "title": "Without the lock",
+          "text": "Both would post the same refresh token. Rotation accepts the first and treats the second use of the old token as theft, so the server revokes the token family and both tabs have to sign in again."
+        },
+        {
+          "title": "With the lock",
+          "text": "Tab A takes the session-refresh Web Lock and refreshes, and the cookie now holds the rotated token. Tab B waits for the lock, then refreshes with the new cookie and succeeds."
+        },
+        {
+          "title": "Both replay",
+          "text": "Each tab replays its own paused requests with its own new access token, and the user never sees a dialog."
+        },
+        {
+          "title": "A sign-out later",
+          "text": "When the user signs out in tab B, AuthChannel tells tab A, which clears its caches and paused requests and shows sign-in with a note that the session ended in another tab."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "src": "questions/system-design/authenticated-app-component-architecture/auth-app-expiry-replay.svg",
+      "alt": "Sequence diagram: a save returns 401, the refresh inside the Web Lock returns expired, a dialog opens over the page, the user signs in again as the same user and the paused request replays once.",
+      "caption": "A 401 pauses the request; only a sign-in as the same user lets it replay.",
+      "width": 960,
+      "height": 560,
+      "fallbackText": "Text fallback: The editor saves with request q_77, the API answers 401, refresh answers expired, the dialog opens, sign-in returns user u_9, q_77 replays with the same body and is stored once."
+    },
+    {
+      "type": "table",
+      "title": "When the session breaks: detection and response",
+      "columns": [
+        "Failure",
+        "Detection",
+        "Response"
+      ],
+      "rows": [
+        [
+          "Access token expired",
+          "401 on a request",
+          "One shared refresh, then replay the paused requests"
+        ],
+        [
+          "Refresh token expired or revoked",
+          "401 from the refresh endpoint",
+          "Status expired; ReauthDialog over the page with the work intact"
+        ],
+        [
+          "Network down during a refresh",
+          "The request fails without a status",
+          "Keep the session, retry with backoff and say offline; never sign out on a network error"
+        ],
+        [
+          "Signed out in another tab",
+          "An AuthChannel message",
+          "Clear data and paused requests; show sign-in with the reason"
+        ],
+        [
+          "Another user signed in elsewhere",
+          "Refresh returns a different user id",
+          "Reload the tab before anything is sent"
+        ],
+        [
+          "Permission removed",
+          "403 on an action",
+          "Explain it, hide the action and refresh permissions"
+        ]
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Session tests that protect a user's work",
+      "items": [
+        "Send five requests with an expired access token; assert one refresh and five replays.",
+        "Fail the refresh during a comment save; assert the dialog opens, the text survives and the comment is stored once after sign-in.",
+        "Refresh in two tabs at the same moment; assert the lock runs them in turn and the session survives.",
+        "Sign out in one tab; assert the other clears its data and says why.",
+        "Sign in as another user in a second tab; assert the first reloads before sending anything.",
+        "Check the idle warning, ReauthDialog and focus return with the keyboard and a screen reader."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Watch refreshes per session, refresh failures by reason, how often ReauthDialog opens and how often it ends in a replay, and revocations caused by token reuse, which should stay near zero once the lock is in place. A rise in reuse revocations after a release usually means some code path refreshes outside the lock."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "items": [
+        {
+          "label": "MDN Set-Cookie",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+          "description": "HttpOnly, Secure, SameSite and Path for the refresh cookie."
+        },
+        {
+          "label": "MDN Web Locks API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API",
+          "description": "One refresh at a time across tabs of one origin."
+        },
+        {
+          "label": "MDN Broadcast Channel API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API",
+          "description": "Telling other tabs about a sign-out."
+        },
+        {
+          "label": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+          "href": "https://datatracker.ietf.org/doc/html/rfc9700",
+          "description": "Refresh token rotation and what happens when an old token is used again."
+        },
+        {
+          "label": "WCAG 2.2 Timing Adjustable",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+          "description": "Warning before a session ends and a simple way to extend it."
+        }
+      ],
+      "editorialRole": "references"
+    }
+  ]
+}

@@ -1603,8 +1603,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/authenticated-app-component-architecture",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1629,8 +1632,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/web-file-browser",
+            "access": "free"
+          },
           "answerGuide": null
         }
       ]
@@ -4611,8 +4617,11 @@
           "latest": "2021-06",
           "newUntil": "2021-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/electric-meter-usage-portal",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -5884,8 +5893,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/monitors-and-alerts-console",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6054,8 +6066,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/monitors-and-alerts-console",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6323,8 +6338,11 @@
           "latest": "2019-09",
           "newUntil": "2019-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/pet-adoption-app-front-to-back",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12545,8 +12563,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/schema-driven-admin-forms",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -14493,8 +14514,11 @@
           "latest": "2025-11",
           "newUntil": "2026-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/shared-calendar-frontend",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14506,8 +14530,11 @@
           "latest": "2022-11",
           "newUntil": "2023-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/shared-calendar-frontend",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -14519,8 +14546,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/config-driven-widget-builder",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

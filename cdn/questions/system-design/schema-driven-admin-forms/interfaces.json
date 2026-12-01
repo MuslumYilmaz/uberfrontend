@@ -1,0 +1,53 @@
+{
+  "key": "I",
+  "title": "Interfaces",
+  "blocks": [
+    {
+      "type": "code",
+      "language": "typescript",
+      "code": "interface FieldProps {\n  id: string;\n  label: string;\n  help: string | null;\n  value: FieldValue;\n  errors: string[];\n  required: boolean;\n  disabled: boolean;\n  onChange(value: FieldValue): void;\n  onBlur(): void;\n}\n\ninterface FieldDefinition {\n  type: string;\n  mount(host: HTMLElement, props: FieldProps): { update(props: FieldProps): void; unmount(): void };\n  parse(raw: unknown): FieldValue;\n}\n\ninterface FieldRegistry {\n  register(definition: FieldDefinition): void;\n  resolve(type: string): FieldDefinition | null;\n}\n\ntype SubmitResult =\n  | { outcome: 'saved'; recordId: string }\n  | { outcome: 'field-errors'; errors: Record<string, string[]> }\n  | { outcome: 'schema-outdated'; current: FormSchema }\n  | { outcome: 'forbidden' };\n\ninterface FormsGateway {\n  schema(formId: string, version: number | 'current', signal: AbortSignal): Promise<FormSchema>;\n  submit(formId: string, schemaVersion: number, requestId: string, values: Record<string, FieldValue>, signal: AbortSignal): Promise<SubmitResult>;\n  options(source: string, params: Record<string, string>, signal: AbortSignal): Promise<{ value: string; label: string }[]>;\n}\n\ntype EvaluateRules = (schema: FormSchema, values: Record<string, FieldValue>, visible: Set<string>) => Record<string, string[]>;",
+      "validation": {
+        "kind": "contract",
+        "level": "typecheck",
+        "group": "schema-driven-admin-forms-contract"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Schema and submission requests",
+      "columns": [
+        "Request",
+        "Reply",
+        "What the console does"
+      ],
+      "rows": [
+        [
+          "GET /forms/{formId}/schema",
+          "200 with the current version, cacheable by version",
+          "Render it and remember the version"
+        ],
+        [
+          "GET /forms/{formId}/schema/{version}",
+          "200 with that version, which never changes",
+          "Render an old record read-only"
+        ],
+        [
+          "POST /forms/{formId}/submissions with schemaVersion, requestId and the visible values",
+          "201 saved; 422 with errors by path; 409 with the current schema",
+          "Show the record, map errors onto fields, or redraw with values kept"
+        ],
+        [
+          "GET /options/{source} with the parent values",
+          "200 with value and label pairs",
+          "Fill a remote select; refetch when a parent value changes"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Labels, errors and fields that appear",
+      "text": "Every registered component renders a visible label tied to its input, with help and errors linked through aria-describedby, and related choices such as the shipping regions are grouped under a visible legend. A field revealed by a choice is inserted right after the field that controls it, so Tab reaches it next and focus never jumps. A failed submit focuses an error summary that links to each field, and inline errors are text, never only a red border."
+    }
+  ]
+}
