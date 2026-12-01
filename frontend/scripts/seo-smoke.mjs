@@ -71,9 +71,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Waymo',
     route: '/companies/waymo/preview',
-    title: 'Waymo Frontend Interview Questions: 6 Reported + Prep Guide',
+    title: 'Waymo Frontend Interview Questions: 7 Reported + Prep Guide',
     description:
-      'Prepare for a Waymo frontend interview with 6 reported questions from 2026 reports: the tree filter screen, Angular debugging and a four-round onsite.',
+      'Prepare for a Waymo frontend interview with 7 reported questions from 2025 and 2026: the tree filter screen, Angular debugging and a four-round onsite.',
     h1: 'Waymo Frontend Interview Questions',
     kicker: 'Public Waymo prep guide',
     headings: [
@@ -358,7 +358,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/jpmorgan/preview',
     title: 'JPMorgan Chase Frontend Interview Questions and React Round Guide',
     description:
-      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 27 reported questions.',
+      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 30 reported questions.',
     h1: 'JPMorgan Chase Frontend Interview Questions',
     kicker: 'Public JPMorgan Chase prep guide',
     headings: [
@@ -387,7 +387,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/agoda/preview',
     title: 'Agoda Frontend Interview Questions and Platform Interview Guide',
     description:
-      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 38 reported questions.',
+      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 40 reported questions.',
     h1: 'Agoda Frontend Interview Questions',
     kicker: 'Public Agoda prep guide',
     headings: [
@@ -612,9 +612,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Binance',
     route: '/companies/binance/preview',
-    title: 'Binance Frontend Interview Questions: 40 Reported + Prep Guide',
+    title: 'Binance Frontend Interview Questions: 42 Reported + Prep Guide',
     description:
-      'Binance frontend interview: remote rounds of quick JavaScript and React questions, short utilities, an order book over a socket and 40 reported questions.',
+      'Binance frontend interview: remote rounds of quick JavaScript and React questions, short utilities, an order book over a socket and 42 reported questions.',
     h1: 'Binance Frontend Interview Questions',
     kicker: 'Public Binance prep guide',
     headings: [

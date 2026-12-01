@@ -4073,9 +4073,9 @@
       "signature": "Frontend Platform interview",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 28,
       "promptCount": 5,
-      "questionCount": 38,
+      "questionCount": 40,
       "variants": [
         {
           "id": "bangkok",
@@ -4587,9 +4587,9 @@
       "signature": "UI coding round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 19,
+      "sourceCount": 26,
       "promptCount": 0,
-      "questionCount": 13,
+      "questionCount": 16,
       "variants": [
         {
           "id": "main",
@@ -6573,9 +6573,9 @@
         "币安"
       ],
       "checkedAt": "2026-11-18",
-      "sourceCount": 23,
+      "sourceCount": 24,
       "promptCount": 21,
-      "questionCount": 40,
+      "questionCount": 42,
       "variants": [
         {
           "id": "frontend",
@@ -11772,9 +11772,9 @@
         "JP Morgan"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 29,
+      "sourceCount": 31,
       "promptCount": 5,
-      "questionCount": 27,
+      "questionCount": 30,
       "variants": [
         {
           "id": "main",
@@ -13838,9 +13838,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 21,
       "promptCount": 0,
-      "questionCount": 13,
+      "questionCount": 15,
       "variants": [
         {
           "id": "main",
@@ -15509,9 +15509,9 @@
       "signature": "Bug squash",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 25,
+      "sourceCount": 29,
       "promptCount": 0,
-      "questionCount": 17,
+      "questionCount": 19,
       "variants": [
         {
           "id": "main",
@@ -16998,9 +16998,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 31,
+      "sourceCount": 35,
       "promptCount": 0,
-      "questionCount": 69,
+      "questionCount": 73,
       "variants": [
         {
           "id": "sde3-ui",
@@ -17585,9 +17585,9 @@
       "signature": "Virtual onsite",
       "framework": "angular",
       "checkedAt": "2026-11-13",
-      "sourceCount": 5,
+      "sourceCount": 6,
       "promptCount": 6,
-      "questionCount": 6,
+      "questionCount": 7,
       "variants": [
         {
           "id": "frontend",

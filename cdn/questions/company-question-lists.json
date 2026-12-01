@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "companies": {
     "agoda": {
-      "total": 38,
+      "total": 40,
       "rounds": [
         {
           "stage": "HackerRank assessment",
@@ -33,7 +33,7 @@
           "count": 3
         }
       ],
-      "roundNotStated": 7,
+      "roundNotStated": 9,
       "newestAccount": "2026-07",
       "questions": [
         {
@@ -637,15 +637,47 @@
             "access": "premium"
           },
           "answerGuide": null
+        },
+        {
+          "id": "css-grid-system",
+          "round": null,
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-09",
+          "newUntil": "2025-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/coding/css-grid-card-gallery",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "chainable-driver-break-first",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-chainable-ride-queue",
+            "access": "premium"
+          },
+          "answerGuide": null
         }
       ]
     },
     "airbnb": {
-      "total": 13,
+      "total": 16,
       "rounds": [
         {
           "stage": "Technical screen",
-          "count": 3
+          "count": 5
         },
         {
           "stage": "Coding: UI or React",
@@ -653,7 +685,7 @@
         },
         {
           "stage": "Coding: JavaScript",
-          "count": 1
+          "count": 2
         },
         {
           "stage": "Frontend system design",
@@ -665,7 +697,7 @@
         }
       ],
       "roundNotStated": 4,
-      "newestAccount": "2025-09",
+      "newestAccount": "2025-10",
       "questions": [
         {
           "id": "card-game-ui",
@@ -780,6 +812,22 @@
           "answerGuide": null
         },
         {
+          "id": "flat-map",
+          "round": "Coding: JavaScript",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-flatten-once",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "event-loop-and-closures",
           "round": null,
           "kind": "JavaScript",
@@ -867,6 +915,38 @@
           "open": false,
           "unlockable": false,
           "practice": null,
+          "answerGuide": null
+        },
+        {
+          "id": "tabs-component",
+          "round": "Technical screen",
+          "kind": "UI build",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-tabs-switcher",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "promise-from-scratch",
+          "round": "Technical screen",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-01",
+          "newUntil": "2024-03-31",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-promise-polyfill",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -3247,11 +3327,11 @@
       ]
     },
     "binance": {
-      "total": 40,
+      "total": 42,
       "rounds": [
         {
           "stage": "Technical round 1",
-          "count": 8
+          "count": 10
         },
         {
           "stage": "Technical round 2",
@@ -3416,6 +3496,38 @@
           "open": true,
           "unlockable": false,
           "practice": null,
+          "answerGuide": null
+        },
+        {
+          "id": "react-memo-and-usememo",
+          "round": "Technical round 1",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2020-01",
+          "newUntil": "2020-03-31",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-usememo-vs-usecallback",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "simple-react-lazy",
+          "round": "Technical round 1",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2020-01",
+          "newUntil": "2020-03-31",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-code-splitting-module-federation",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -9080,15 +9192,15 @@
       ]
     },
     "jpmorgan": {
-      "total": 27,
+      "total": 30,
       "rounds": [
         {
           "stage": "Frontend technical conversation",
-          "count": 15
+          "count": 16
         },
         {
           "stage": "Live coding",
-          "count": 3
+          "count": 5
         },
         {
           "stage": "Security and framework rounds",
@@ -9391,6 +9503,38 @@
           "answerGuide": null
         },
         {
+          "id": "virtualized-list",
+          "round": "Live coding",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-virtualized-list-recycling",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "underscore-keys-to-nested-object",
+          "round": "Live coding",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-querystring-parse-3",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "what-is-cors",
           "round": "Frontend technical conversation",
           "kind": "Web fundamentals",
@@ -9527,6 +9671,22 @@
           "unlockable": true,
           "practice": {
             "route": "/react/trivia/react-functional-vs-class-components",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "large-react-app-structure",
+          "round": "Frontend technical conversation",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-structure-new-repository",
             "access": "free"
           },
           "answerGuide": null
@@ -11564,11 +11724,11 @@
       ]
     },
     "openai": {
-      "total": 13,
+      "total": 15,
       "rounds": [
         {
           "stage": "Recruiter or hiring-manager call",
-          "count": 2
+          "count": 4
         },
         {
           "stage": "Technical screen",
@@ -11767,6 +11927,38 @@
           "unlockable": true,
           "practice": {
             "route": "/react/trivia/react-core-problem-and-non-goals",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "streaming-state-without-flicker",
+          "round": "Recruiter or hiring-manager call",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/ai-streaming-data-handling",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "useref-and-usestate",
+          "round": "Recruiter or hiring-manager call",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-useref-vs-usestate",
             "access": "free"
           },
           "answerGuide": null
@@ -15393,11 +15585,11 @@
       ]
     },
     "stripe": {
-      "total": 17,
+      "total": 19,
       "rounds": [
         {
           "stage": "Technical screen",
-          "count": 7
+          "count": 9
         },
         {
           "stage": "Onsite: bug squash",
@@ -15540,6 +15732,38 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/coding/js-lodash-get",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "filtered-list-with-highlights",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2025-04",
+          "newUntil": "2025-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-filterable-user-list",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "multi-step-form",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-09",
+          "newUntil": "2025-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-multi-step-signup",
             "access": "premium"
           },
           "answerGuide": null
@@ -16980,7 +17204,7 @@
       ]
     },
     "walmart": {
-      "total": 69,
+      "total": 73,
       "rounds": [
         {
           "stage": "DSA round",
@@ -16988,7 +17212,7 @@
         },
         {
           "stage": "JavaScript, React and web fundamentals",
-          "count": 22
+          "count": 24
         },
         {
           "stage": "Hiring manager",
@@ -16996,7 +17220,7 @@
         },
         {
           "stage": "Technical rounds",
-          "count": 4
+          "count": 5
         },
         {
           "stage": "Online assessment (2026 accounts)",
@@ -17004,7 +17228,7 @@
         },
         {
           "stage": "Coding screen",
-          "count": 4
+          "count": 5
         },
         {
           "stage": "Coding rounds",
@@ -17643,6 +17867,38 @@
           "answerGuide": null
         },
         {
+          "id": "counter-then-redux",
+          "round": "JavaScript, React and web fundamentals",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-09",
+          "newUntil": "2026-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-counter",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "browser-history-navigation",
+          "round": "JavaScript, React and web fundamentals",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-09",
+          "newUntil": "2024-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-text-editor-undo-redo",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "async-await-single-thread",
           "round": "DSA round",
           "kind": "JavaScript",
@@ -17736,6 +17992,22 @@
           "answerGuide": null
         },
         {
+          "id": "innerhtml-and-document-write",
+          "round": "Technical rounds",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-04",
+          "newUntil": "2024-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-xss-dom-sinks",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "angular-feature-until-tests-pass",
           "round": "Online assessment (2026 accounts)",
           "kind": "Practical coding",
@@ -17811,6 +18083,22 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/trivia/js-this-keyword",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "job-board-load-more",
+          "round": "Coding screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/infinite-scroll-list",
             "access": "free"
           },
           "answerGuide": null
@@ -18065,11 +18353,11 @@
       ]
     },
     "waymo": {
-      "total": 6,
+      "total": 7,
       "rounds": [
         {
           "stage": "Phone or video interviews",
-          "count": 1
+          "count": 2
         },
         {
           "stage": "Virtual onsite",
@@ -18098,6 +18386,22 @@
             "access": "free"
           },
           "answerGuide": "tree-filter-render"
+        },
+        {
+          "id": "promise-all-and-any-over-urls",
+          "round": "Phone or video interviews",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-promise-all",
+            "access": "premium"
+          },
+          "answerGuide": null
         },
         {
           "id": "angular-debug-user-issues",
