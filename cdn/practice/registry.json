@@ -5042,6 +5042,31 @@
     "assetRef": "questions/javascript/coding.json#js-hash-map-class"
   },
   {
+    "id": "js-webpack-5-vs-4-and-vite",
+    "family": "question",
+    "title": "Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?",
+    "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "js polyfills. Vite changes the development model instead: it serves source files as native ES modules, pre-bundles only the dependencies, and bundles the app for production.",
+    "tags": [
+      "build",
+      "tooling",
+      "modules",
+      "migration",
+      "caching",
+      "polyfills",
+      "optimization",
+      "performance",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-webpack-5-vs-4-and-vite"
+  },
+  {
     "id": "js-current-trends",
     "family": "question",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
@@ -5159,6 +5184,59 @@
     "assetRef": "questions/javascript/trivia.json#js-compare-two-objects"
   },
   {
+    "id": "js-blank-page-on-load",
+    "family": "question",
+    "title": "How would you find out why a website loads as a blank page?",
+    "route": "/javascript/trivia/js-blank-page-on-load",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Check the evidence in the order the page loads: the HTML that arrived, the console, the network panel, then the root element and its styles.",
+    "tags": [
+      "debugging",
+      "devtools",
+      "errors",
+      "error-handling",
+      "rendering",
+      "script-loading",
+      "spa",
+      "routing",
+      "build",
+      "security"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-blank-page-on-load"
+  },
+  {
+    "id": "js-lazy-loading-intersection-observer",
+    "family": "question",
+    "title": "How would you implement lazy loading yourself?",
+    "route": "/javascript/trivia/js-lazy-loading-intersection-observer",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Start with loading=\"lazy\" on images and iframes.",
+    "tags": [
+      "dom",
+      "images",
+      "imports",
+      "intersection-observer",
+      "layout",
+      "lazy-loading",
+      "modules",
+      "performance",
+      "srcset",
+      "web-apis",
+      "web-performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-lazy-loading-intersection-observer"
+  },
+  {
     "id": "js-load-css-dynamically",
     "family": "question",
     "title": "How would you load a CSS file dynamically?",
@@ -5232,6 +5310,32 @@
     "updatedAt": "2026-11-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-secure-cors-handling"
+  },
+  {
+    "id": "js-structure-new-repository",
+    "family": "question",
+    "title": "How would you structure a GitHub repository for a project you start from scratch?",
+    "route": "/javascript/trivia/js-structure-new-repository",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Make it easy to start, hard to break and cheap to change: a README that gets a newcomer running, one package manager with a committed lockfile, source grouped by feature with tests beside the code, and a formatter, linter, type check and tests that CI runs on every pull request behind branch protection.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "structure",
+      "tooling",
+      "build",
+      "testing",
+      "maintainability",
+      "scalability",
+      "best-practices",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-structure-new-repository"
   },
   {
     "id": "http-caching-basics",
@@ -6494,6 +6598,32 @@
     "assetRef": "questions/javascript/trivia.json#js-shallow-vs-deep-copy"
   },
   {
+    "id": "js-compute-on-frontend-or-backend",
+    "family": "question",
+    "title": "Should computing load sit on the frontend or the backend?",
+    "route": "/javascript/trivia/js-compute-on-frontend-or-backend",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Decide per computation, not per app.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "system-design",
+      "performance",
+      "security",
+      "validation",
+      "web-workers",
+      "caching",
+      "concurrency",
+      "scalability"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-compute-on-frontend-or-backend"
+  },
+  {
     "id": "js-sleep",
     "family": "question",
     "title": "Sleep / Delay Promise",
@@ -6894,6 +7024,34 @@
     "assetRef": "questions/javascript/coding.json#js-update-at-index"
   },
   {
+    "id": "js-button-cannot-be-clicked",
+    "family": "question",
+    "title": "Users report a button they cannot click: how do you handle it, and what happens when you click a button?",
+    "route": "/javascript/trivia/js-button-cannot-be-clicked",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A click is hit-tested to the topmost element under the pointer, dispatched as pointer, mouse and click events, and then the button's default action runs.",
+    "tags": [
+      "events",
+      "event-handling",
+      "debugging",
+      "devtools",
+      "overlays",
+      "z-index",
+      "stacking-context",
+      "performance",
+      "security",
+      "iframe",
+      "accessibility",
+      "testing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-button-cannot-be-clicked"
+  },
+  {
     "id": "js-valid-anagram",
     "family": "question",
     "title": "Valid Anagram",
@@ -7128,6 +7286,32 @@
     "assetRef": "questions/javascript/trivia.json#js-http2-vs-http1-keep-alive"
   },
   {
+    "id": "js-window-history-api",
+    "family": "question",
+    "title": "What does window.history do?",
+    "route": "/javascript/trivia/js-window-history-api",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "history gives a page its tab's session history: back(), forward() and go() move through the entries like the browser buttons, and pushState() and replaceState() add or rewrite same-origin entries with a state object and no page load.",
+    "tags": [
+      "browser",
+      "events",
+      "history",
+      "navigation",
+      "router",
+      "routing",
+      "same-origin",
+      "spa",
+      "state",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-window-history-api"
+  },
+  {
     "id": "js-what-happens-when-you-type-a-url",
     "family": "question",
     "title": "What happens after you type a URL into the browser and press Enter?",
@@ -7236,6 +7420,31 @@
     "assetRef": "questions/javascript/trivia.json#prompt-engineering-frontend"
   },
   {
+    "id": "js-separation-of-concerns-single-file-components",
+    "family": "question",
+    "title": "What is separation of concerns, and do you prefer single-file components or a component split by language?",
+    "route": "/javascript/trivia/js-separation-of-concerns-single-file-components",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Separation of concerns means dividing code so each part handles one responsibility and changes for one reason, such as data fetching, state or presentation.",
+    "tags": [
+      "architecture",
+      "frontend-architecture",
+      "components",
+      "sfc",
+      "maintainability",
+      "encapsulation",
+      "design-patterns",
+      "styling",
+      "refactoring"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-separation-of-concerns-single-file-components"
+  },
+  {
     "id": "js-bigint-data-type",
     "family": "question",
     "title": "What is the BigInt data type in JavaScript?",
@@ -7338,6 +7547,32 @@
     "assetRef": "questions/javascript/trivia.json#js-call-apply-bind"
   },
   {
+    "id": "js-iteration-vs-recursion",
+    "family": "question",
+    "title": "What is the difference between iteration and recursion?",
+    "route": "/javascript/trivia/js-iteration-vs-recursion",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Iteration repeats work in a loop and keeps its progress in a few variables, so memory stays flat.",
+    "tags": [
+      "recursion",
+      "iteration",
+      "loops",
+      "algorithms",
+      "data-structures",
+      "tree",
+      "traversal",
+      "memoization",
+      "performance",
+      "functions"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-iteration-vs-recursion"
+  },
+  {
     "id": "js-repaint-reflow",
     "family": "question",
     "title": "What is the difference between reflow and repaint in browsers?",
@@ -7358,6 +7593,29 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-repaint-reflow"
+  },
+  {
+    "id": "js-unit-vs-integration-testing",
+    "family": "question",
+    "title": "What is the difference between unit testing and integration testing?",
+    "route": "/javascript/trivia/js-unit-vs-integration-testing",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A unit test checks one piece of logic in isolation, such as a pure function, a hook or a single component, with its collaborators replaced, so it is fast and points at the broken line.",
+    "tags": [
+      "testing",
+      "best-practices",
+      "components",
+      "hooks",
+      "api-calls",
+      "architecture",
+      "maintainability"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-unit-vs-integration-testing"
   },
   {
     "id": "js-null-coalescing-operator",
@@ -7465,6 +7723,59 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-async-await-example-when-promise-is-preferred"
+  },
+  {
+    "id": "js-variables-stack-heap-memory",
+    "family": "question",
+    "title": "Where are a function's variables kept, and how are primitive values and objects stored in memory?",
+    "route": "/javascript/trivia/js-variables-stack-heap-memory",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Engines keep a call's local variables in its stack frame, which disappears when the call returns, unless an inner function captures them: captured variables move to a context object on the heap and live as long as a closure holding that context is reachable.",
+    "tags": [
+      "memory",
+      "garbage-collection",
+      "closure",
+      "lexical-environment",
+      "scope",
+      "variables",
+      "primitives",
+      "references",
+      "objects",
+      "values"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-variables-stack-heap-memory"
+  },
+  {
+    "id": "js-service-workers-modern-web-apis",
+    "family": "question",
+    "title": "Which current web technologies do you know, such as service workers?",
+    "route": "/javascript/trivia/js-service-workers-modern-web-apis",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Answer with service workers in depth: a script the browser runs apart from your pages that sits between them and the network, so it can answer requests from the Cache API, keep the app usable offline and receive push messages.",
+    "tags": [
+      "browser",
+      "cache",
+      "caching",
+      "http-cache",
+      "intersection-observer",
+      "offline-first",
+      "performance",
+      "security",
+      "service-worker",
+      "web-apis",
+      "web-workers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-service-workers-modern-web-apis"
   },
   {
     "id": "js-xhr-withcredentials-fetch-credentials",
@@ -7719,6 +8030,59 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-this-keyword"
+  },
+  {
+    "id": "js-base64-inline-images",
+    "family": "question",
+    "title": "Why not inline every image as base64?",
+    "route": "/javascript/trivia/js-base64-inline-images",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Base64 writes every 3 bytes as 4 characters, so an inlined image grows by about a third, and compression wins most of that back only on the wire.",
+    "tags": [
+      "caching",
+      "css",
+      "html",
+      "http-cache",
+      "images",
+      "inline",
+      "optimization",
+      "performance",
+      "rendering",
+      "web-performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-base64-inline-images"
+  },
+  {
+    "id": "js-axios-vs-ajax-fetch-xhr",
+    "family": "question",
+    "title": "You used Axios: how does it differ from Ajax?",
+    "route": "/javascript/trivia/js-axios-vs-ajax-fetch-xhr",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Ajax is the technique of loading data in the background and updating part of the page without a reload.",
+    "tags": [
+      "abort-controller",
+      "api-calls",
+      "async-await",
+      "cancellation",
+      "comparison",
+      "error-handling",
+      "fetch",
+      "http",
+      "promise",
+      "upload",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
   },
   {
     "id": "react-battery-site-layout",

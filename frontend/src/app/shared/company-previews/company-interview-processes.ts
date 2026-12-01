@@ -3443,6 +3443,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Unit vs integration testing',
         question: 'What is the difference between unit testing and integration testing?',
         sources: [AMAZON_PHONE_NO_LP_2020],
+        practice: { label: 'Unit vs integration tests', path: '/javascript/trivia/js-unit-vs-integration-testing' },
       },
       {
         id: 'browser-memory-leaks',
@@ -6416,6 +6417,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Structuring a new repository',
         question: 'How would you structure a GitHub repository for a project you start from scratch? A hiring manager asked it in a 45-minute screen.',
         sources: [APPLE_AP9],
+        practice: { label: 'Structuring a new repository', path: '/javascript/trivia/js-structure-new-repository' },
       },
       {
         id: 'square-root-function',
@@ -6516,6 +6518,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'How would you find out why a website loads as a blank page? The interviewer wanted the likely causes rather than a fix, and the talk turned to how frameworks report errors.',
         sources: [APPLE_AP2],
+        practice: { label: 'Debugging a blank page', path: '/javascript/trivia/js-blank-page-on-load' },
       },
       {
         id: 'website-performance',
@@ -6752,6 +6755,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Lazy loading',
         question: 'How would you implement lazy loading yourself?',
         sources: [APPLE_MEDIA_2020],
+        practice: { label: 'Lazy loading by hand', path: '/javascript/trivia/js-lazy-loading-intersection-observer' },
       },
       {
         id: 'javascript-dom-api',
@@ -9963,6 +9967,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Clicking a button on a website',
         question: 'What happens when you click a button on a website? The recruiter asked it as a basic question in a phone interview.',
         sources: [SPOTIFY_STOCKHOLM_JS_2018],
+        practice: { label: 'A button users cannot click', path: '/javascript/trivia/js-button-cannot-be-clicked' },
       },
       {
         id: 'console-output-order',
@@ -12108,6 +12113,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Where JavaScript stores variables',
         question: 'Where are a function\'s variables kept, and how are primitive values and objects stored in memory?',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Where variables live in memory', path: '/javascript/trivia/js-variables-stack-heap-memory' },
       },
       {
         id: 'scope-chain-execution-context',
@@ -12238,6 +12244,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Newer web technologies',
         question: 'Which current web technologies do you know, such as service workers?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Service workers and other current APIs', path: '/javascript/trivia/js-service-workers-modern-web-apis' },
       },
       {
         id: 'vue-and-react-compared',
@@ -12438,6 +12445,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Axios compared with Ajax',
         question: 'You used axios: how does it differ from Ajax?',
         sources: [SHOPEE_S9_CAMPUS_2021],
+        practice: { label: 'Axios, Ajax, fetch and XHR', path: '/javascript/trivia/js-axios-vs-ajax-fetch-xhr' },
       },
       {
         id: 'what-promises-are-for',
@@ -12600,6 +12608,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Webpack 4, webpack 5 and Vite',
         question: 'Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?',
         sources: [SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'Webpack 4 to 5, and Vite', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
       },
       {
         id: 'many-svg-requests',
@@ -12755,6 +12764,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'A button users cannot click',
         question: 'Users report that a button cannot be clicked: how do you handle it, and what would you do next time? The interviewer hinted at performance and security.',
         sources: [SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'A button users cannot click', path: '/javascript/trivia/js-button-cannot-be-clicked' },
       },
       {
         id: 'request-animation-frame',
@@ -12845,6 +12855,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Limits of base64 images',
         question: 'Why not inline every image as base64?',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Why not inline every image as base64', path: '/javascript/trivia/js-base64-inline-images' },
       },
       {
         id: 'sort-and-dedupe-descending',
@@ -12912,6 +12923,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Frontend or backend for computation',
         question: 'Should computing load sit on the frontend or the backend?',
         sources: [SHOPEE_S5_TAIPEI_2021],
+        practice: { label: 'Where computation should run', path: '/javascript/trivia/js-compute-on-frontend-or-backend' },
       },
       {
         id: 'word-abbreviation',
@@ -15298,6 +15310,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Separation of concerns',
         question: 'What is separation of concerns?',
         sources: [CROWDSTRIKE_CS1_EM_FE_2025],
+        practice: { label: 'Separation of concerns and single-file components', path: '/javascript/trivia/js-separation-of-concerns-single-file-components' },
       },
       {
         id: 'single-file-components',
@@ -15305,6 +15318,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Single-file components or split files',
         question: 'Do you prefer single-file components, or a component split by language into HTML, CSS and JavaScript files?',
         sources: [CROWDSTRIKE_CS1_EM_FE_2025],
+        practice: { label: 'Separation of concerns and single-file components', path: '/javascript/trivia/js-separation-of-concerns-single-file-components' },
       },
       {
         id: 'framework-pros-and-cons',
@@ -15321,6 +15335,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Iteration and recursion',
         question: 'What is the difference between iteration and recursion?',
         sources: [CROWDSTRIKE_CS9_SENIOR_FE_2023],
+        practice: { label: 'Iteration vs recursion', path: '/javascript/trivia/js-iteration-vs-recursion' },
       },
       {
         id: 'javascript-threads',
@@ -16065,6 +16080,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'The window.history object',
         question: 'What does window.history do?',
         sources: [DISNEY_D7_FULLSTACK_2021],
+        practice: { label: 'What window.history does', path: '/javascript/trivia/js-window-history-api' },
       },
       {
         id: 'why-not-mutate-state',

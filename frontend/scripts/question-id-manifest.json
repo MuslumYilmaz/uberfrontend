@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T08:54:38.353Z",
+  "generatedAt": "2026-12-01T09:48:06.773Z",
   "entries": [
     {
       "tech": "angular",
@@ -1685,6 +1685,18 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-axios-vs-ajax-fetch-xhr",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-base64-inline-images",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-big-o-notation",
       "file": "javascript/trivia.json"
     },
@@ -1697,6 +1709,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-blank-page-on-load",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-block-scoped-or-function-scoped",
       "file": "javascript/trivia.json"
     },
@@ -1704,6 +1722,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-browser-tabs-processes-threads",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-button-cannot-be-clicked",
       "file": "javascript/trivia.json"
     },
     {
@@ -1734,6 +1758,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-compare-two-objects",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-compute-on-frontend-or-backend",
       "file": "javascript/trivia.json"
     },
     {
@@ -1842,6 +1872,18 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-intl-datetime-timezone",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-iteration-vs-recursion",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-lazy-loading-intersection-observer",
       "file": "javascript/trivia.json"
     },
     {
@@ -2003,6 +2045,18 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-separation-of-concerns-single-file-components",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-service-workers-modern-web-apis",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-shallow-vs-deep-copy",
       "file": "javascript/trivia.json"
     },
@@ -2016,6 +2070,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-static-vs-dynamic-typing",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-structure-new-repository",
       "file": "javascript/trivia.json"
     },
     {
@@ -2057,6 +2117,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-unit-vs-integration-testing",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-use-strict-describe",
       "file": "javascript/trivia.json"
     },
@@ -2064,6 +2130,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-var-hoisting-shadowing-output",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-variables-stack-heap-memory",
       "file": "javascript/trivia.json"
     },
     {
@@ -2081,6 +2153,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-webpack-5-vs-4-and-vite",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-what-happens-when-you-type-a-url",
       "file": "javascript/trivia.json"
     },
@@ -2088,6 +2166,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-why-eval-function-considered-dangerous",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-window-history-api",
       "file": "javascript/trivia.json"
     },
     {

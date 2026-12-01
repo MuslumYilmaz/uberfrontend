@@ -1924,6 +1924,19 @@
         "algo"
       ]
     },
+    "js-iteration-vs-recursion": {
+      "id": "js-iteration-vs-recursion",
+      "title": "What is the difference between iteration and recursion?",
+      "route": "/javascript/trivia/js-iteration-vs-recursion",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-json-stringify": {
       "id": "js-json-stringify",
       "title": "Implement JSON.stringify",
@@ -2555,6 +2568,19 @@
       "kind": "trivia",
       "tech": "javascript",
       "access": "premium",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
+    "js-window-history-api": {
+      "id": "js-window-history-api",
+      "title": "What does window.history do?",
+      "route": "/javascript/trivia/js-window-history-api",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
       "minutes": 10,
       "focus": [
         "concepts",
@@ -9466,6 +9492,9 @@
               "id": "react-take-home-table-review-questions"
             },
             {
+              "id": "js-iteration-vs-recursion"
+            },
+            {
               "id": "js-secure-cors-handling"
             }
           ]
@@ -10253,6 +10282,9 @@
               "id": "react-useeffect-purpose"
             },
             {
+              "id": "js-window-history-api"
+            },
+            {
               "id": "react-state-management-redux"
             }
           ]
@@ -10336,6 +10368,9 @@
             },
             {
               "id": "react-useeffect-purpose"
+            },
+            {
+              "id": "js-window-history-api"
             },
             {
               "id": "react-state-management-redux"

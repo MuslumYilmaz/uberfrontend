@@ -151,3 +151,14 @@ stylesheets
 Vite
 Autoprefixer
 nowrap
+popstate
+unobserve
+jsdom
+Turborepo
+Rspack
+Rolldown
+Cohn
+Dodds
+Axios
+esbuild
+Rollup
