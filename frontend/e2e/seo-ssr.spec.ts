@@ -617,9 +617,9 @@ const RAW_HTML_CASES: Array<{
 const HOME_TITLE = 'Frontend Interview Prep: Questions, Coding & System Design';
 
 const GOOGLE_PREVIEW_PATH = '/companies/google/preview';
-const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 24 Reported + Prep Guide';
+const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 35 Reported + Prep Guide';
 const GOOGLE_PREVIEW_DESCRIPTION =
-  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 24 reported questions and the behavioural questions asked.';
+  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 35 reported questions and the behavioural questions asked.';
 const GOOGLE_PREVIEW_H1 = 'Google Frontend Interview Questions';
 // The free practice list; the reported-question list replaced the prompt cards and their ItemList.
 const GOOGLE_PREVIEW_RESOURCES = [
@@ -1209,9 +1209,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Shopee',
     path: '/companies/shopee/preview',
-    title: 'Shopee Frontend Interview Questions: 121 Reported + Prep Guide',
+    title: 'Shopee Frontend Interview Questions: 137 Reported + Prep Guide',
     description:
-      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 121 reported questions.',
+      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 137 reported questions.',
     h1: 'Shopee Frontend Interview Questions',
     kicker: 'Public Shopee prep guide',
     headings: [
@@ -3713,7 +3713,7 @@ test.describe('seo-ssr', () => {
 
     [
       'Public Google prep guide',
-      '24 reported questions',
+      '35 reported questions',
       'What to study first for a Google frontend interview',
       'questions candidates reported',
       'Google Googleyness interview for front-end engineers: what it is and what was asked',

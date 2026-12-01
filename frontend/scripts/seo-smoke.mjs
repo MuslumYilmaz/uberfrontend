@@ -16,9 +16,9 @@ const PORT = Number(process.env.SEO_SERVER_PORT || 4173);
 const SAMPLE_GUIDE_ROUTE = '/guides/interview-blueprint/intro';
 const GOOGLE_PREVIEW_ROUTE = '/companies/google/preview';
 const GOOGLE_PREVIEW_CANONICAL = `https://frontendatlas.com${GOOGLE_PREVIEW_ROUTE}`;
-const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 24 Reported + Prep Guide';
+const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 35 Reported + Prep Guide';
 const GOOGLE_PREVIEW_DESCRIPTION =
-  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 24 reported questions and the behavioural questions asked.';
+  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 35 reported questions and the behavioural questions asked.';
 const GOOGLE_PREVIEW_H1 = 'Google Frontend Interview Questions';
 const GOOGLEBOT_USER_AGENT = 'Googlebot';
 const TRIVIA_SCHEMA_HEADLINE_SUFFIX = 'Frontend interview practice question';
@@ -415,9 +415,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Shopee',
     route: '/companies/shopee/preview',
-    title: 'Shopee Frontend Interview Questions: 121 Reported + Prep Guide',
+    title: 'Shopee Frontend Interview Questions: 137 Reported + Prep Guide',
     description:
-      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 121 reported questions.',
+      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 137 reported questions.',
     h1: 'Shopee Frontend Interview Questions',
     kicker: 'Public Shopee prep guide',
     headings: [
