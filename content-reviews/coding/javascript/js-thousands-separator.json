@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "e44f85dc63101d0d9891c273700601ea19e28a5f99635694c328b470f39be03e",
+  "hash": "b43fcce60293fcd6ae9ce747982ab35e7fe793ffdf94b7872cf7b22ee1e7a12f",
   "pageHash": "7611a0d27eda1a0e21947979c26e0d18bf92f79c61b2861541de526a8c396890",
-  "checksHash": "edec9aff41911f98ff4a7a794ea37e2249b5aeb2f8e96cd10b6cad1248ea9252",
+  "checksHash": "1d9e65e9b29e9d81cdeb86c4ad7ec962d77d95675d25ab196c203fb02165cc0f",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -18,7 +18,7 @@
     "B1": "pass",
     "B2": "review",
     "B3": "pass",
-    "B4": "review",
+    "B4": "pass",
     "B5": "pass",
     "C1": "pass",
     "C2": "pass",
@@ -29,16 +29,16 @@
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 5,
+      "passedAllChecks": 5
     },
     "A4": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 5,
+      "passedAllChecks": 2
     }
   },
   "models": {
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Leaving out toLocaleString and Intl is the exercise the page states and cannot be told apart by behaviour; the type checks sample the inputs the page names. Every round-one variant fails its own check.",
+    "B2": "The practice line names the parts of a number the contract talks about, and the check name says what a separator must keep. Neither gives the grouping away."
   }
 }

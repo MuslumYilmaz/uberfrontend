@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "1e7117dde410061b33059997ec549ea8a8d181e998fc5535462134989ba707bc",
+  "hash": "d18e0c29e92c9a0bce26f29510be15c85f9b7d7bc28eda94190c0da2e3278c5d",
   "pageHash": "a8dce49a9c64bbf8fdb83cbeccae49bc01b73c58f95d3971f4fe984c8acedaef",
-  "checksHash": "8eb9ce33dabc285444eaf33aa3f1044becbac7cac2101c27a041c08f0df4ae24",
+  "checksHash": "b4bdc5177b07e9c91f81598e9d8e13fbb01a70b193d5a83b4ceb7b021b8e9d85",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -18,7 +18,7 @@
     "B1": "pass",
     "B2": "pass",
     "B3": "pass",
-    "B4": "review",
+    "B4": "pass",
     "B5": "pass",
     "C1": "pass",
     "C2": "pass",
@@ -29,15 +29,15 @@
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 2,
-      "passedAllChecks": 2
+      "count": 3,
+      "passedAllChecks": 3
     },
     "A4": {
-      "count": 3,
+      "count": 6,
       "passedAllChecks": 3
     }
   },
@@ -48,5 +48,8 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: the void-with-children throw on the void tags not sampled, attribute names with other punctuation, and numbers of 1000 or more. Every round-one variant fails its own check."
   }
 }

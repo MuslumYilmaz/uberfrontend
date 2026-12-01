@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "310ba11680532fc76398e3615002647f0d2e13b7680030db11b849354f4f6a94",
+  "hash": "e65e32295b395166383aa15b95a6f01a2fa5fb5830490e575dafe1711c363c88",
   "pageHash": "497a1b79a2c6ca7583299e32e811d8ceb5ecf2c1c18d2f67eaabe99f3f7fa1fe",
-  "checksHash": "bbff44603c5541643d4fc0cf86f49fca0ab9989605cb4db4b3c0b6b5144b9483",
+  "checksHash": "48e4f0e2be1de687b7298ac1920cc4ad2ad431e581ebb012c8c62d16ffcc1bbe",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -20,7 +20,7 @@
     "B3": "pass",
     "B4": "review",
     "B5": "pass",
-    "C1": "review",
+    "C1": "pass",
     "C2": "pass",
     "C3": "pass",
     "C4": "pass",
@@ -29,16 +29,16 @@
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 2,
-      "passedAllChecks": 2
+      "count": 5,
+      "passedAllChecks": 5
     },
     "A4": {
-      "count": 3,
-      "passedAllChecks": 2
+      "count": 6,
+      "passedAllChecks": 3
     }
   },
   "models": {
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: key order when a nested array holds an object before a leaf, cycles further away than a parent, and non-enumerable, symbol and sparse keys. Every round-one variant fails its own check.",
+    "B4": "In the order Object.keys lists them already limits the keys to own enumerable string keys; non-enumerable, symbol and sparse cases are among the known gaps above."
   }
 }

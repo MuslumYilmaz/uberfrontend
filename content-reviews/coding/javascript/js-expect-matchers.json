@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "d2a88b5b1e60a1d06195ea789d201f3f520bfef1941d9b683143e80f6443883a",
+  "hash": "b64dbce7880198e32e10e1dc54977b4e0b931659f49ef222c3abe53960249699",
   "pageHash": "749e9d26de50fde2976a4cec520d85cbedee41999b17a8e62d8ef18b36f7026a",
-  "checksHash": "1531dd92194d1e7668dee6740d83ae7ef51469ecd15845ec025fd816365652de",
+  "checksHash": "42122dcbbdf2eac25e8a4b928baba7edc549ffbbfb19d21b9c3cddbb1c2288aa",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -18,27 +18,27 @@
     "B1": "pass",
     "B2": "pass",
     "B3": "pass",
-    "B4": "review",
+    "B4": "pass",
     "B5": "pass",
-    "C1": "review",
-    "C2": "review",
+    "C1": "pass",
+    "C2": "pass",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 4,
+      "passedAllChecks": 4
     },
     "A4": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 5,
+      "passedAllChecks": 2
     }
   },
   "models": {
@@ -48,5 +48,8 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: a string expected by toThrow matched against the error as text instead of its message, and plain objects recognised by their constructor property. failureOf requires the stated message prefix so that crashes do not count as failed checks."
   }
 }

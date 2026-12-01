@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "e0cc59b6d9dd5a3662d95bb0dca8dcc8c57abfcd02585d41472266e3e0477649",
+  "hash": "6ddb4fc6f2fde5b7379888b9356688b3862e86d6135ca89f88b95b05f0ea1938",
   "pageHash": "f558635a6ed09ae393ff514aaff0e5c54998b589fc3d0823e350244ad45afe10",
-  "checksHash": "caaf414321b9c2ed075ba58baf42ee05094778da508abb2ddabf30b72404040f",
+  "checksHash": "3a493960e4de96ed027f4fe43bbca4e823b0a6f655b76bee3ab46db0837c1b0a",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -23,22 +23,22 @@
     "C1": "pass",
     "C2": "pass",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 6,
+      "passedAllChecks": 6
     },
     "A4": {
-      "count": 2,
-      "passedAllChecks": 1
+      "count": 5,
+      "passedAllChecks": 3
     }
   },
   "models": {
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: more Unicode spaces, ASCII control characters and runs longer than five. The four whitespace characters, five Unicode spaces, the vertical tab, the form feed and the byte order mark each have a check.",
+    "B4": "However many there are is held by runs of up to four around text and five in an all-whitespace string; longer runs are a known gap for the same revision."
   }
 }

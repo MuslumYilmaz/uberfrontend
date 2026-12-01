@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "77288d6e37c760ca12c95e313ead1e8caafecf36c4eddf166d5bd28141af7784",
+  "hash": "cfc2858d0922415843419fa11682e753edf08cc78acf54b73628ce525ae332fe",
   "pageHash": "632c2e968d013c0e7e6ff12262f2901830acf34a4c94150c9fa9b3d2a6c021dd",
-  "checksHash": "29cdd62155838132d84ad6578a4bf79461b4a1ae429b29b7bb235778a133495a",
+  "checksHash": "846bfcb75dc095546e0386b0e948f348b06078d933063bc67de5ff65740d7815",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -18,27 +18,27 @@
     "B1": "pass",
     "B2": "pass",
     "B3": "pass",
-    "B4": "pass",
+    "B4": "review",
     "B5": "pass",
     "C1": "pass",
     "C2": "pass",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 1,
-      "passedAllChecks": 1
-    },
-    "A4": {
       "count": 3,
       "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 2
     }
   },
   "models": {
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Buckets show through iteration order, the growth rule and the injected hash; a flat list sorted by bucket only when iterated, and hashes above 2**53, are known gaps for a later revision. A growth bug fails the checks that read the grown table by design.",
+    "B4": "Map and Set are checked by swapping them for throwing stubs. An object used as a dictionary cannot be told apart by behaviour and stays a rule of the exercise."
   }
 }

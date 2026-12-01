@@ -3,12 +3,12 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "d13535a2fb1a1ec9379f3123629140b393c3bd7abb5ed806bcb6e721ef0ee070",
-  "pageHash": "d6173157c3d3d37a0d63879c8d4664430fe3cb2ba396f1e495f96551a1be2919",
-  "checksHash": "91d9c10982f71fea7c70cba0613477d915a41a15d84300ac6824017056c3d6ac",
+  "hash": "deb4ffdd36fbc3422d6304f97a758b30f0152c50cc62f94ff1ff5bbeee8a31f4",
+  "pageHash": "a163604db8592ceedd562e50368f3393178c082ffd10aae38655289f671f0e5a",
+  "checksHash": "2363187096cbaa379b33bbda10efc6acc9421fe2e2c79a808e3bbe68193acc07",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -18,7 +18,7 @@
     "B1": "review",
     "B2": "pass",
     "B3": "pass",
-    "B4": "review",
+    "B4": "pass",
     "B5": "pass",
     "C1": "pass",
     "C2": "pass",
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: a call made after a queue that ended with a drive or rest, and rider names that differ only in letter case. Every round-one variant fails its own check, and the default log and its refusals share one check by design.",
+    "B1": "The smallest solver failed one check on a rule the page states: a call made while the driver waits runs after that wait and the calls queued before it. Both larger solvers passed every check."
   }
 }

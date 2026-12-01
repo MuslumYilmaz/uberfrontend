@@ -3,42 +3,42 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "47b5775e28fa088ab18c13c8efb9d88423d46dfc3e80a6dd5dbdef6b4668e9d2",
+  "hash": "7cadf54935b982339a69f9dbfc23d2b01df405761519d663971f117714a51780",
   "pageHash": "a2b04558922918b427c84d3f67ee045c4fabac3cedde09966692d1e172096fbe",
-  "checksHash": "d6c59dda07b67efeef3f85e9312dae877b8712cac85ed9d462d58fb397f775e6",
+  "checksHash": "d4b9591a311655bb96f8f6625a7bc029ff1df6678d67ad05b6f2558d8f9f4a24",
   "reviewedAt": "2026-12-01",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
     "A3": "pass",
     "A4": "review",
     "A5": "pass",
-    "B1": "pass",
+    "B1": "review",
     "B2": "pass",
     "B3": "pass",
-    "B4": "pass",
-    "B5": "review",
+    "B4": "review",
+    "B5": "pass",
     "C1": "pass",
     "C2": "pass",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
     "count": 3,
-    "passedAllChecks": 3,
-    "reused": false
+    "passedAllChecks": 2,
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 1,
-      "passedAllChecks": 1
+      "count": 2,
+      "passedAllChecks": 2
     },
     "A4": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 5,
+      "passedAllChecks": 2
     }
   },
   "models": {
@@ -48,5 +48,10 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: a run that is present but not a function, a synchronous throw from a dependent task, and deps given as null or an object. Every round-one variant fails its own check.",
+    "B1": "The smallest solver treats a falsy failure as success, while the page says the run rejects with the error of the first task that failed, whatever that value is. Both larger solvers passed every check.",
+    "B4": "The failure value is what the task threw or rejected with, which the page names as the error of the first task that failed. A run that is not a function and deps that are not an array are among the known gaps above."
   }
 }
