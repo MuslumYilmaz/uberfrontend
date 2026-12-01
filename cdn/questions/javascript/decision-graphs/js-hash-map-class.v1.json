@@ -15,7 +15,7 @@
             "lineEnd": 8,
             "snippet": "const text = `${typeof key}:${key}`;"
           },
-          "why": "Writing the key as text lets one loop hash strings and numbers alike, and the type in front keeps 1 and '1' from always colliding. Numbers become text without a sign on zero, so 0 and -0, which are one key, share a hash.",
+          "why": "Writing the key as text lets one loop hash strings and numbers alike, and the type in front keeps 1 and '1' from always colliding. Numbers become text without a sign on zero, so 0 and -0, which are one key, share a hash. Only strings and numbers reach this line: a BigInt or a function would turn into text as readily, so the check above throws a TypeError for them, as for every other key, before anything is hashed.",
           "alternative": "Use a number key as its own hash.",
           "tradeoff": "Fast for small integers, but 1.5, NaN and Infinity are no use as bucket indexes, so numbers that are not integers still need a conversion."
         },
@@ -51,9 +51,9 @@
             "lineEnd": 44,
             "snippet": "return this.#buckets[((this.#hash(key) % count) + count) % count];"
           },
-          "why": "% keeps the sign of the hash, so -9 % 8 is -1. Adding the count and taking the remainder again maps every integer, however large or negative, onto 0 to count - 1.",
-          "alternative": "Math.abs(hash) % count.",
-          "tradeoff": "Also in range, but it folds -1 and 1 into one bucket, which crowds hashes near zero together and places keys differently from the stated rule."
+          "why": "% keeps the sign of the hash, so -9 % 8 is -1, and it works on the whole number, so a hash of 2 ** 32 + 3 keeps every bit. Adding the count and taking the remainder again maps every integer, however large or negative, onto 0 to count - 1: with 3 buckets, -1, -2 and -3 land in buckets 2, 1 and 0.",
+          "alternative": "Math.abs(hash) % count, or (hash & 0x7fffffff) % count.",
+          "tradeoff": "Both stay in range, but they place keys differently from the stated rule: Math.abs folds -1 and 1 into one bucket, and the mask cuts the hash to 31 bits, so a hash of 2 ** 31 or more, or a negative hash with a bucket count that is not a power of two, lands somewhere else. The iteration order shows it."
         },
         {
           "id": "n5-replace-in-place",
@@ -99,9 +99,9 @@
             "lineEnd": 88,
             "snippet": "for (const { key, value } of bucket) yield [key, value];"
           },
-          "why": "The generator walks the buckets in index order without copying the entries, and keys(), values() and Symbol.iterator reuse it, so all four agree on the order.",
-          "alternative": "Build and return arrays.",
-          "tradeoff": "The contract allows it, but every call copies all entries, even when the caller stops after the first."
+          "why": "The buckets are the only store, with no Map or Set beside them, so walking them in index order gives the order the task defines. The generator does it without copying the entries, and keys(), values() and Symbol.iterator reuse it, so all four agree.",
+          "alternative": "Keep a built-in Map beside the buckets, for lookups or to remember the order.",
+          "tradeoff": "Lookups would skip the bucket scan, but the task rules out Map and Set, the tests take both away while they run, and a Map iterates in insertion order rather than bucket order."
         },
         {
           "id": "n9-check-the-options",

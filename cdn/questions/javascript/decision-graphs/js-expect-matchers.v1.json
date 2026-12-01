@@ -99,9 +99,9 @@
             "lineEnd": 74,
             "snippet": "threw = true;"
           },
-          "why": "JavaScript can throw any value, undefined and 0 included, so checking the caught value for truthiness would read throw undefined as no throw. A separate flag is set only in the catch block.",
-          "alternative": "Keep the caught value and test it for truthiness.",
-          "tradeoff": "Works for every Error object, but throw undefined, throw null and throw 0 would all look like a normal return."
+          "why": "JavaScript can throw any value, undefined and 0 included, so checking the caught value for truthiness would read throw undefined as no throw; a separate flag is set only in the catch block. The rest of toThrow tests for presence in the same way: an expected value counts as given whenever it is not undefined, so toThrow('') still writes \"\" in its message, and a message property counts only when it is a string, so a thrown { message: 42 } is matched as [object Object], the thrown value converted to text.",
+          "alternative": "Test the caught value, the expected value and the message property for truthiness.",
+          "tradeoff": "Shorter, but throw undefined, null or 0 would look like a normal return, toThrow('') would drop the \"\" from its message, and { message: 42 } would be matched as 42."
         },
         {
           "id": "n9-not-built-once",
@@ -111,9 +111,9 @@
             "lineEnd": 87,
             "snippet": "return { ...matchers(actual, false), not: matchers(actual, true) };"
           },
-          "why": "not is a plain property holding its own matchers, so reading it changes no state, and the plain matchers keep working after a check through not.",
-          "alternative": "A not getter that sets a negated flag and returns the same object.",
-          "tradeoff": "It reads well in a chain, but the flag stays set, and every later check on the same object runs inverted."
+          "why": "check only builds the two sets of matchers and never calls actual, so a function handed to toBe or toEqual is compared, not run, and each toThrow call runs it afresh. not is a plain property holding its own matchers, so reading it changes no state, and the plain matchers keep working after a check through not.",
+          "alternative": "Call actual once in check and keep the outcome for toThrow, or make not a getter that sets a negated flag on the same object.",
+          "tradeoff": "Caching saves a call, but it runs functions that are only compared, before any toThrow asks for it, and a second toThrow reuses the first outcome. The flag reads well in a chain, but it stays set, and later checks on the same object run inverted."
         }
       ]
     }

@@ -27,9 +27,9 @@
             "lineEnd": 5,
             "snippet": "if (typeof separator !== 'string') {"
           },
-          "why": "The default parameter has already replaced a missing or undefined separator with ',', so this check only sees what the caller passed: '' is a string and stays, null is not and throws.",
-          "alternative": "Default with separator || ',' or separator ?? ','.",
-          "tradeoff": "|| turns an empty separator into a comma, and both let null through as a comma instead of reporting it."
+          "why": "The default parameter has already replaced a missing or undefined separator with ',', so this check only sees what the caller passed: '' is a string and stays, null is not and throws. It runs before any early return, so formatThousands(12, null), formatThousands(NaN, 0) and formatThousands(1e21, [',']) throw as well, although they have nothing to group.",
+          "alternative": "Default with separator || ',' or separator ?? ',', or check the separator only once there are groups to join.",
+          "tradeoff": "|| turns an empty separator into a comma, and both let null through as a comma. A late check lets a wrong separator pass for 12, NaN or 1e21, so the same mistake throws for some numbers and not for others."
         },
         {
           "id": "n3-read-the-digits-string-writes",
@@ -99,9 +99,9 @@
             "lineEnd": 21,
             "snippet": "return sign + groups.join(separator) + fraction;"
           },
-          "why": "join puts the separator only between groups, never before the first or after the last, and it puts any string there as it is, the empty string included.",
-          "alternative": "String.prototype.replace with the separator as the replacement string.",
-          "tradeoff": "A replacement string reads $& and $1 as patterns, so a separator such as '$&' would come out as the matched text; join and a replacer function insert it as it is."
+          "why": "join puts the separator only between groups, never before the first or after the last, and it inserts the whole string as it is: ', ' and '--' keep every character, '$&' and '$1' stay text, and '' adds nothing.",
+          "alternative": "Treat the separator as one character, or pass it to String.prototype.replace as the replacement string.",
+          "tradeoff": "Both work for ',' and ' '. One character cuts ', ' to ',' and '--' to '-', and a replacement string reads $& and $1 as patterns, so '$&' inserts the zero-width match, an empty string, instead of its two characters. join, or replace with a replacer function, inserts the separator as it is."
         }
       ]
     }

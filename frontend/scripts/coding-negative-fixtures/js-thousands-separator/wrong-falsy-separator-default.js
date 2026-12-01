@@ -1,6 +1,6 @@
 // Wrong: defaults with separator || ',', which turns '' into a comma and lets null and 0 through as a comma.
 // Fails: uses a comma for an undefined separator and nothing for an empty one
-// Fails: throws a TypeError when the separator is not a string
+// Fails: throws a TypeError when the separator is not a string, even when there is nothing to group
 export default function formatThousands(value, separator) {
   const sep = separator || ',';
   if (typeof value !== 'number') throw new TypeError('value must be a number');

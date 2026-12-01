@@ -39,7 +39,7 @@
             "lineEnd": 52,
             "snippet": "queueMicrotask(() => this.#next());"
           },
-          "why": "The first step queued while no run is under way schedules one. The microtask runs after the code that makes the calls, so a whole chain is queued before the first line is logged, and nothing is ever logged from inside a call.",
+          "why": "The first step queued while no run is under way schedules one. The constructor queues 'online' itself, so even a driver that never gets a call schedules a run and logs 'online' once the current code has finished. The microtask runs after the code that makes the calls, so a whole chain is queued before the first line is logged, and nothing is ever logged from inside a call.",
           "alternative": "Run the first steps straight away, inside the call.",
           "tradeoff": "The lines would come out in the same order, but some during the calls and some later, so code after the chain could not count on either; a priority follow-up also needs the whole chain queued first."
         },
@@ -87,7 +87,7 @@
             "lineEnd": 34,
             "snippet": "if (!this.#riders.has(name)) throw new RangeError("
           },
-          "why": "Every check runs before the step is pushed and before the set changes. A refused call therefore leaves the queue and the car as they were, and the caller gets the error at the line that made the mistake.",
+          "why": "Every check runs before the step is pushed and before the set changes. A refused call therefore leaves the queue and the car as they were, and the caller gets the error at the line that made the mistake. A name is refused only when it is not a string or is empty: a name of spaces is a valid name as given, while trimming would refuse pick(' ') and make ' Ana' and 'Ana' one rider.",
           "alternative": "Queue the call and log an error line when it runs.",
           "tradeoff": "Nothing throws, so a script with a typo in a name carries on and logs a ride that never happened, and only the log shows it."
         },
@@ -111,7 +111,7 @@
             "lineEnd": 21,
             "snippet": "this.#log = log ?? ((line) => console.log(line));"
           },
-          "why": "The log function makes the driver testable and lets an app send lines anywhere. Leaving it out falls back to console.log, read when a line is logged; anything else that is not a function is refused in the constructor rather than failing on the first line.",
+          "why": "The log function makes the driver testable and lets an app send lines anywhere. Only a log that is left out falls back to console.log, read when a line is logged; null, 0, '' and false are values that are not functions, so the constructor refuses them rather than failing on the first line. That is why the check compares with undefined instead of testing log for truthiness: a test such as log && typeof log !== 'function' lets 0, '' and false through to console.log.",
           "alternative": "Always write to console.log.",
           "tradeoff": "Simpler, but tests then have to replace a global to read the lines, and an app cannot route them to its own log."
         }

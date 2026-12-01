@@ -1,5 +1,5 @@
 // Wrong: treats every character code up to 32 as whitespace, so the vertical tab and the form feed are removed too.
-// Fails: keeps every other character, the no-break space included
+// Fails: keeps the vertical tab and the form feed at the ends
 export default function trimWhitespace(text) {
   if (typeof text !== 'string') throw new TypeError('text must be a string');
   let start = 0;

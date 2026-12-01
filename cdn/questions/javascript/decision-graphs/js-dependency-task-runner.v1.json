@@ -28,8 +28,8 @@
             "snippet": "const depsOf = new Map(tasks.map((task) => [task.id, [...new Set(task.deps ?? [])]]));"
           },
           "why": "Passing each deps list through a Set removes repeats, so a task's count of unfinished dependencies and the lists of tasks that wait for it agree. A missing deps becomes an empty list here, once, so no later step has to check for it.",
-          "alternative": "Use deps.length as the count.",
-          "tradeoff": "With ['fetch', 'fetch'] the count starts at 2, the finished fetch counts it down once, and the task waits for ever, unless the dependents list holds it twice as well."
+          "alternative": "Use deps.length as the count, or count each id once but register the task once per listing.",
+          "tradeoff": "Either half on its own breaks. With ['fetch', 'fetch'] a count of 2 is counted down once and the task waits for ever. A count of 1 registered twice is counted down twice, so with ['fast', 'fast', 'slow'] the task starts when fast finishes, before slow has."
         },
         {
           "id": "n3-open-marks-a-cycle",
@@ -99,7 +99,7 @@
             "lineEnd": 90,
             "snippet": "if (left === 0) start(next);"
           },
-          "why": "Each finish counts down the tasks waiting for it, and a task whose last dependency has finished starts right there, without waiting for unrelated tasks. A failed task never counts its dependents down, so they and everything below them never start, while the rest of the graph goes on.",
+          "why": "Each finish counts down the tasks waiting for it, and a task whose last dependency has finished starts right there, without waiting for unrelated tasks. Nothing caps how many run at once: five tasks with no dependencies start together, and one finish can free four. A failed task never counts its dependents down, so they and everything below them never start, while the rest of the graph goes on.",
           "alternative": "Run the tasks level by level: start a whole level, wait for all of it, then the next.",
           "tradeoff": "Short to write with Promise.all, but every task waits for the slowest task of the level before, even one it does not depend on."
         },
@@ -111,7 +111,7 @@
             "lineEnd": 70,
             "snippet": "if (running > 0) return;"
           },
-          "why": "The run settles when the last running task settles. Tasks freed by a finish start before this check, so zero running means nothing more can start: every task has finished, or the rest are blocked by a failure. A failed run therefore waits for the tasks still running, and no task runs after the caller has been told the result.",
+          "why": "The run settles when the last running task settles. Tasks freed by a finish start before this check, so zero running means nothing more can start: every task has finished, or the rest are blocked by a failure. A failed run therefore waits for the tasks still running, and no task runs after the caller has been told the result. The first failure is kept as { error }, so a task that rejects with undefined or throws null still counts as failed: testing the error itself for truthiness would let that run resolve.",
           "alternative": "Reject as soon as the first task fails, like Promise.all.",
           "tradeoff": "The caller hears about the failure sooner, but tasks keep running after the run has settled, and the caller cannot know when they stop."
         }

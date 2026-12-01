@@ -1,0 +1,52 @@
+{
+  "id": "js-flatten-object-keys",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "310ba11680532fc76398e3615002647f0d2e13b7680030db11b849354f4f6a94",
+  "pageHash": "497a1b79a2c6ca7583299e32e811d8ceb5ecf2c1c18d2f67eaabe99f3f7fa1fe",
+  "checksHash": "bbff44603c5541643d4fc0cf86f49fca0ab9989605cb4db4b3c0b6b5144b9483",
+  "reviewedAt": "2026-12-01",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "review",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

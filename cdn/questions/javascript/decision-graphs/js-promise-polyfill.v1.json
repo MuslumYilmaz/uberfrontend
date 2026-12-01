@@ -39,9 +39,9 @@
             "lineEnd": 23,
             "snippet": "let alreadyResolved = false;"
           },
-          "why": "resolve(pendingPromise) settles nothing yet, but it decides the outcome: the promise now follows that one. A flag shared by the resolve and reject pair records the first call, so a later resolve or reject is ignored although the state still says pending. Each thenable the promise follows gets a fresh pair, so it too can answer only once.",
-          "alternative": "Check only whether the state is still pending.",
-          "tradeoff": "Shorter, and right for plain values, but after resolve with a pending promise a second call settles the promise with the wrong result."
+          "why": "resolve(pendingPromise) settles nothing yet, but it decides the outcome: the promise now follows that one. A flag shared by the resolve and reject pair records the first call, so a later resolve or reject is ignored although the state still says pending, and so is a later throw: the executor's catch only calls reject, which the flag turns away. Each thenable the promise follows gets a fresh pair, so it too can answer only once, and a throw after its answer is ignored the same way.",
+          "alternative": "Check only whether the state is still pending, in resolve, in reject and in the executor's catch.",
+          "tradeoff": "Shorter, and right for plain values, but after resolve with a pending promise or thenable, a second call or a throw from the executor settles the promise with the wrong result."
         },
         {
           "id": "n4-refuse-itself",
@@ -87,9 +87,9 @@
             "lineEnd": 76,
             "snippet": "#schedule({ onFulfilled, onRejected, resolve, reject }) {"
           },
-          "why": "queueMicrotask runs the callback after the current synchronous code and before any timer, first in first out. Callbacks therefore never run during then or resolve, the callbacks of one promise keep their order, and a whole chain finishes before a setTimeout queued earlier, as with the built-in Promise.",
-          "alternative": "Schedule callbacks with setTimeout(fn, 0).",
-          "tradeoff": "Promises/A+ allows it and the order within promises stays right, but every step then waits for a timer turn: a chain finishes after timers queued earlier, and browsers hold timers nested more than a few levels deep to at least 4 ms."
+          "why": "queueMicrotask runs the callback after the current synchronous code and before any timer, first in first out. Callbacks therefore never run during then or resolve, the callbacks of one promise keep their order, and a whole chain finishes before a setTimeout queued earlier, as with the built-in Promise. It also keeps MyPromise free of the built-in Promise, which the task rules out: one test replaces the global Promise while promises are created, settled and chained.",
+          "alternative": "Schedule callbacks with Promise.resolve().then(fn), or with setTimeout(fn, 0).",
+          "tradeoff": "Promise.resolve().then gives the same order, but it is the built-in Promise the task rules out, and it breaks once the global Promise is replaced; keeping a built-in promise inside fails the same way. setTimeout is allowed by Promises/A+ and keeps the order within promises, but every step then waits for a timer turn: a chain finishes after timers queued earlier, and browsers hold timers nested more than a few levels deep to at least 4 ms."
         },
         {
           "id": "n8-pass-the-result-on",

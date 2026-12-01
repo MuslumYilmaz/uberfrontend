@@ -39,9 +39,9 @@
             "lineEnd": 12,
             "snippet": "if (!ATTRIBUTE_NAME.test(name)) throw new TypeError"
           },
-          "why": "A value is escaped inside its quotes, but a name is written as it is. A name with a space, a quote or an equals sign could close the tag or add an attribute such as an event handler, so only letters, digits, underscores, hyphens, colons and dots get through.",
-          "alternative": "Escape names like values.",
-          "tradeoff": "Nothing breaks out, but the result is an attribute no browser recognises, and the caller never hears that the name was wrong."
+          "why": "A value is escaped inside its quotes, but a name is written as it is. A name with a space, a quote or an equals sign could close the tag or add an attribute such as an event handler, so only a letter or an underscore followed by letters, digits, underscores, hyphens, colons and dots gets through: -x, :x and .x fail at the start, and x y in the middle. The name is checked before the value, so { 'bad name': false } throws although the attribute would be left out.",
+          "alternative": "Escape names like values, or check only the names of attributes that get written.",
+          "tradeoff": "Nothing breaks out either way, but escaping gives an attribute no browser recognises, and checking only written names lets a bad name through whenever its value is false, null or undefined. In both cases the caller never hears that the name was wrong."
         },
         {
           "id": "n4-leave-out-false",
@@ -87,9 +87,9 @@
             "lineEnd": 33,
             "snippet": "if (typeof tag !== 'string' || !TAG_NAME.test(tag)) throw new TypeError"
           },
-          "why": "The tag is written twice, unescaped. A tag such as img src=x onerror=alert(1) would become markup of its own, and a missing tag would print undefined, so anything but letters, digits and hyphens after a first letter is refused, nested arrays and plain objects without a tag included.",
-          "alternative": "Write whatever tag arrives.",
-          "tradeoff": "No checks to maintain, but the renderer passes any markup a caller puts into a tag straight into the page."
+          "why": "The tag is written twice, unescaped. A tag such as img src=x onerror=alert(1) would become markup of its own, and a missing tag would print undefined, so anything but letters, digits and hyphens after a first letter is refused: my_tag, -a and a.b fail as well, and so do nested arrays and plain objects without a tag.",
+          "alternative": "Write whatever tag arrives, or check it with a looser pattern that also lets underscores or dots through.",
+          "tradeoff": "No checks to maintain, but the renderer passes any markup a caller puts into a tag straight into the page, and a looser pattern accepts names such as my_tag that the task does not allow."
         },
         {
           "id": "n8-void-children-throw",
@@ -99,9 +99,9 @@
             "lineEnd": 38,
             "snippet": "if (children.length > 0) throw new TypeError"
           },
-          "why": "A browser would move such children out of the element, so the page would not match the tree. Throwing reports the mistake in the tree where it is made.",
-          "alternative": "Drop the children of a void element.",
-          "tradeoff": "Nothing throws, but content the caller meant to show disappears without a word."
+          "why": "A browser would move such children out of the element, so the page would not match the tree. The check reads the children array, not what it renders, so [null] or [false] on a br throws too: leaving children out, or an empty array, is the only way to give a void element none. Throwing reports the mistake in the tree where it is made.",
+          "alternative": "Drop the children of a void element, or throw only when they render something.",
+          "tradeoff": "Nothing throws for [null] or [false], but the tree and the page disagree, and content the caller meant to show can disappear without a word."
         },
         {
           "id": "n9-render-children-in-order",

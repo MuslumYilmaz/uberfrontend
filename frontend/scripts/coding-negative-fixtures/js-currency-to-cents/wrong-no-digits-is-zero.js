@@ -1,5 +1,5 @@
 // Wrong: treats missing whole dollars as zero, so '', '-', '$' and '$.50' are accepted instead of refused.
-// Fails: rejects an empty string and amounts with no digit before the dot
+// Fails: rejects an empty string, a lone sign or dollar sign, and no digit before the dot
 const DIGITS = '0123456789';
 const digitValue = (ch) => {
   for (let d = 0; d < 10; d += 1) if (ch === DIGITS[d]) return d;

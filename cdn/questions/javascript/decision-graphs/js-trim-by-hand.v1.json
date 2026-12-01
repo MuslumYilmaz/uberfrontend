@@ -15,9 +15,9 @@
             "lineEnd": 2,
             "snippet": "const WHITESPACE = new Set([' ', '\\t', '\\n', '\\r']);"
           },
-          "why": "The contract counts exactly four characters as whitespace. Keeping them in one Set makes that list visible, and each loop asks the same membership question.",
-          "alternative": "Compare each character with ' ', '\\t', '\\n' and '\\r' inside the loops, or test charCodeAt(i) <= 32.",
-          "tradeoff": "Inline comparisons work but repeat the list in two places. The <= 32 test is short, but it also strips control characters such as the vertical tab and the form feed, which this contract keeps."
+          "why": "The contract counts exactly four characters as whitespace. Keeping them in one Set makes that list visible, each loop asks the same membership question, and everything outside it is text: the no-break space, the em and thin spaces, the line separator U+2028, the ideographic space, the byte order mark, the vertical tab and the form feed all stay and stop the trimming.",
+          "alternative": "Compare each character with ' ', '\\t', '\\n' and '\\r' inside the loops, test charCodeAt(i) <= 32, or borrow the set that trim() and \\s use.",
+          "tradeoff": "Inline comparisons work but repeat the list in two places. The <= 32 test also strips control characters such as the vertical tab and the form feed, and the trim() set also strips the no-break space, the other Unicode spaces, U+2028 and the byte order mark, all of which this contract keeps."
         },
         {
           "id": "n2-strings-only",
@@ -27,9 +27,9 @@
             "lineEnd": 5,
             "snippet": "if (typeof text !== 'string') {"
           },
-          "why": "A String object, a number or null is not a string. Reporting it where the call is made beats converting it and trimming text the caller never meant to pass.",
-          "alternative": "Convert with String(text) and trim the result.",
-          "tradeoff": "It never throws, but null becomes 'null' and an array becomes its comma-joined items, and the mistake shows up far from the call."
+          "why": "typeof gives 'string' only for string primitives, so one check refuses null, undefined, numbers, bigints, booleans, symbols, functions, plain objects, arrays and String objects alike. Reporting the wrong type where the call is made beats converting it and trimming text the caller never meant to pass.",
+          "alternative": "Convert with String(text), or refuse only the types you expect, such as null and numbers, and convert the rest.",
+          "tradeoff": "Converting never throws, but null becomes 'null', true becomes 'true', a function becomes its source text and an array its comma-joined items. A list of refused types lets every type it forgets through in the same way."
         },
         {
           "id": "n3-skip-leading-whitespace",

@@ -53,7 +53,7 @@ export const PRICING_COUNTS: PricingCounts = {
       "total": 111,
       "free": 47,
       "premium": 64,
-      "premiumHard": 14
+      "premiumHard": 13
     },
     "debug": {
       "total": 15,

@@ -27,9 +27,9 @@
             "lineEnd": 10,
             "snippet": "if (!isContainer(obj)) {"
           },
-          "why": "Object.keys(42) is [] and Object.keys('text') is ['0', '1', '2', '3'], so without the check a number flattens to {} and a string to its characters. The same test that decides what to open decides what may be passed in.",
-          "alternative": "Return {} for anything that is not an object.",
-          "tradeoff": "It never throws, but a caller who passes the wrong variable gets an empty result instead of an error at the call."
+          "why": "Object.keys(42) is [] and Object.keys('text') is ['0', '1', '2', '3'], so without the check a number flattens to {} and a string to its characters. The same test that decides what to open decides what may be passed in, so a boolean, a function, a Date, a Map, a Set, a regular expression or a class instance is refused at the top, as it is kept whole further down.",
+          "alternative": "Refuse only null and primitives, or add the types that come to mind, such as Date and Map, and walk any other object.",
+          "tradeoff": "It looks thorough, but a list of refused types is never complete: a class instance then flattens into its fields, and a Set or a regular expression into {}, with no error at the call. The plain-object test needs no list."
         },
         {
           "id": "n3-ancestors-set",
@@ -52,8 +52,8 @@
             "snippet": "if (path.has(container)) {"
           },
           "why": "Without the check a circular reference recurses until the stack runs out, which surfaces as a RangeError from deep inside the walk. Checking on entry turns it into the TypeError the contract asks for, with the path where it happened.",
-          "alternative": "Cap the depth and stop there.",
-          "tradeoff": "A cap stops the overflow, but it cannot tell a cycle from deep data, and a cycle would still produce a long run of repeated keys up to the cap."
+          "alternative": "Treat anything deeper than a fixed limit, such as 50 levels, as a cycle.",
+          "tradeoff": "It needs no Set and stops every cycle, but it cannot tell a cycle from deep data: an object nested 200 levels deep without any cycle is refused, and the limit becomes part of a contract that promises any depth."
         },
         {
           "id": "n5-object-keys-order",

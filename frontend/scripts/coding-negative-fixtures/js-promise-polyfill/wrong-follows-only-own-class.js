@@ -8,6 +8,7 @@
 // Fails: once resolved with a pending promise or thenable, it ignores later resolve and reject calls
 // Fails: finally waits for a promise or thenable its callback returns
 // Fails: MyPromise.resolve returns a MyPromise, and the same MyPromise when given one
+// Fails: ignores a throw that comes after resolve was called with a pending promise or thenable
 const PENDING = 'pending';
 const FULFILLED = 'fulfilled';
 const REJECTED = 'rejected';

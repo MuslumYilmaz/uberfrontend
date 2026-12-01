@@ -4207,7 +4207,7 @@
     "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
     "route": "/javascript/coding/js-dependency-task-runner",
     "tech": "javascript",
-    "difficulty": "hard",
+    "difficulty": "intermediate",
     "summary": "Run async tasks in dependency order: each starts the moment its dependencies finish, independent ones run side by side, a failure stops only what depends on it, and a cycle is named before anything runs.",
     "tags": [
       "async",

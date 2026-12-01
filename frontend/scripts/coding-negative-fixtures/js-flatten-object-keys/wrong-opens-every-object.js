@@ -1,5 +1,6 @@
 // Wrong: opens every non-null value whose typeof is 'object', so a class instance is taken apart into its fields.
 // Fails: keeps Dates, functions, Maps and class instances as they are
+// Fails: throws a TypeError when the input is not a plain object or an array
 const isContainer = (value) => value !== null && typeof value === 'object';
 
 export default function flattenObject(obj) {

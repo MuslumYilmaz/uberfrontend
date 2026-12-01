@@ -2,6 +2,7 @@
 // still says pending, so a later call settles the promise with the wrong result.
 // Fails: only a thenable's first call to resolve or reject counts
 // Fails: once resolved with a pending promise or thenable, it ignores later resolve and reject calls
+// Fails: ignores a throw that comes after resolve was called with a pending promise or thenable
 const PENDING = 'pending';
 const FULFILLED = 'fulfilled';
 const REJECTED = 'rejected';

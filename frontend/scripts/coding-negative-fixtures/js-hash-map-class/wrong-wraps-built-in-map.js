@@ -1,5 +1,7 @@
 // Wrong: keeps the entries in a built-in Map and only counts buckets, so iteration follows insertion order instead of the buckets.
-// Fails: a negative hash still lands in a bucket
+// Fails: keys with a negative hash iterate in bucket order
+// Fails: keys with very large hashes iterate in bucket order
+// Fails: stores, finds and iterates keys without the built-in Map or Set
 // Fails: iterates bucket by bucket, and within a bucket in the order keys were added
 // Fails: keeps the order within a bucket when the table grows
 const DEFAULT_BUCKET_COUNT = 8;

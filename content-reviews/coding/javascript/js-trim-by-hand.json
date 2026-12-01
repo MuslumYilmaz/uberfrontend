@@ -1,0 +1,52 @@
+{
+  "id": "js-trim-by-hand",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e0cc59b6d9dd5a3662d95bb0dca8dcc8c57abfcd02585d41472266e3e0477649",
+  "pageHash": "f558635a6ed09ae393ff514aaff0e5c54998b589fc3d0823e350244ad45afe10",
+  "checksHash": "caaf414321b9c2ed075ba58baf42ee05094778da508abb2ddabf30b72404040f",
+  "reviewedAt": "2026-12-01",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

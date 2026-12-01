@@ -39,9 +39,9 @@
             "lineEnd": 17,
             "snippet": "const negative = text[i] === '-';"
           },
-          "why": "Each prefix is optional and has one place. Reading them in a fixed order means '$-5' and '--$5' leave a minus for the digit loop to refuse, with no extra rule.",
-          "alternative": "Skip any mix of signs and dollar signs before the digits.",
-          "tradeoff": "It is more forgiving, but it accepts '$-5', '-$-5' and '$$5', and then the meaning of a second minus has to be decided."
+          "why": "Each prefix is optional, has one place, and is checked on its own: '-5' and '-12.50' are valid without a dollar sign. Reading them in a fixed order means '$-5' and '--$5' leave a minus for the digit loop to refuse, with no extra rule.",
+          "alternative": "Expect a dollar sign right after a minus, or skip any mix of signs and dollar signs before the digits.",
+          "tradeoff": "The first rejects '-5', which the format allows. The second is more forgiving, but it accepts '$-5', '-$-5' and '$$5', and then the meaning of a second minus has to be decided."
         },
         {
           "id": "n4-comma-groups",
@@ -51,9 +51,9 @@
             "lineEnd": 29,
             "snippet": "if (groupSize === 0 || groupSize > 3 || (groups > 0 && groupSize !== 3)) throw malformed();"
           },
-          "why": "A comma closes the group before it. The first group may be one to three digits, every later group exactly three, and a comma with no digits before it is never right. Checking at the comma catches ',123', '1,,234' and '1234,567' without looking back.",
-          "alternative": "Remove the commas first and parse the digits that are left.",
-          "tradeoff": "It is shorter, but '1,23' and '12,34' would then parse as 123 and 1234 dollars, which is exactly the misread the format exists to prevent."
+          "why": "A comma closes the group before it. The first group may be one to three digits, every later group exactly three, and a comma with no digits before it is never right. Checking at the comma catches ',123', '1,,234', '1234,567' and a short or long middle group, as in '1,23,456' or '1,2345,678', without looking back.",
+          "alternative": "Remove the commas first, or check only that every group has one to three digits.",
+          "tradeoff": "Removing them reads '1,23' and '12,34' as 123 and 1234 dollars, which is exactly the misread the format exists to prevent. The one-to-three check accepts '1,23,456', the Indian grouping, which this format does not use."
         },
         {
           "id": "n5-horner-accumulation",
@@ -63,7 +63,7 @@
             "lineEnd": 36,
             "snippet": "dollars = dollars * 10 + digit;"
           },
-          "why": "Multiplying by 10 and adding the next digit builds the whole dollars exactly, with no floating-point fraction anywhere, as long as the total stays within the safe integer range.",
+          "why": "Multiplying by 10 and adding the next digit builds the whole dollars exactly, with no floating-point fraction anywhere, as long as the total stays within the safe integer range. A leading zero adds nothing, so '$007' is 7 dollars and '$0,123' is 123, with no rule of their own.",
           "alternative": "Parse the whole amount as a float and multiply by 100.",
           "tradeoff": "Built-ins aside, a float cannot hold every cent above about 35 trillion dollars, so '$90071992547409.07' would come out a cent off even after rounding."
         },

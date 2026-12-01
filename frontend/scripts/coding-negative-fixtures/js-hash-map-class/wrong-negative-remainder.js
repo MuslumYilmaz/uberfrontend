@@ -1,5 +1,5 @@
 // Wrong: takes hash % bucketCount as the index, which is negative for a negative hash; its own hash is never negative, so only a hash option shows it.
-// Fails: a negative hash still lands in a bucket
+// Fails: keys with a negative hash iterate in bucket order
 const DEFAULT_BUCKET_COUNT = 8;
 
 // The default hash takes strings and numbers. A number is hashed through its text, so 0 and -0 share a hash.

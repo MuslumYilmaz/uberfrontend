@@ -7727,341 +7727,580 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     }),
   },
   {
+    ruleId: 'js-promise-polyfill-timing',
+    questionId: 'js-promise-polyfill',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'runs the executor at once',
+        'after the current synchronous code',
+        'order they were registered',
+        'before a timer',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-timing',
+      title: 'Check when your callbacks run',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests log around then, resolve and reject, register several callbacks on one promise, and queue a timer before a chain starts. The executor runs during the constructor; callbacks run later, after the synchronous code, before any timer, in the order they were registered.',
+      ),
+      actions: [
+        'Call the executor inside the constructor, not later.',
+        'Never call a callback from inside then, resolve or reject, even when the promise has already settled: queue it.',
+        'Queue the callbacks so that they run before a timer that was waiting already: a timer turn is too late.',
+        'Keep the callbacks of one promise in a list that runs first in, first out.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-resolution',
+    questionId: 'js-promise-polyfill',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'waits for a promise a callback returns',
+        'built-in promise given',
+        'then method',
+        'primitives',
+        "thenable's first call",
+        'ignores later resolve and reject',
+        'a throw that comes after resolve',
+        'reading then',
+        'calling then',
+        'resolved with itself',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-resolution',
+      title: 'Send every value through one resolution step',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests resolve promises with MyPromises, built-in promises, objects and functions that have a then method, values whose then is not a function, getters that throw, thenables that answer twice or throw after answering, and the promise itself.',
+      ),
+      actions: [
+        'Use the same step for the executor resolve and for what a callback returns.',
+        'Refuse the promise itself with a TypeError, and fulfil at once with anything that is not an object or a function.',
+        'Read then once, inside try, and follow the value only when what you read is a function, calling it with the value as this.',
+        'Give each thenable a pair of functions of which only the first call counts, and remember that resolve with a pending promise already counts as the first call: a later call or throw changes nothing.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-chaining',
+    questionId: 'js-promise-polyfill',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'executor is not a function',
+        'settles once',
+        'executor throws',
+        'returns a new promise',
+        'callback that throws',
+        'no callback for it',
+        'reject keeps',
+        'catch handles',
+        'finally',
+        'MyPromise.resolve returns',
+        'await',
+        'not a built-in',
+        'global Promise is replaced',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-chaining',
+      title: 'Build the chain and the helpers on then',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests chain then, catch and finally with and without callbacks, throw inside callbacks and the executor, reject with promises, use MyPromise.resolve, MyPromise.reject, await and the built-in Promise.resolve, and replace the global Promise for a moment while MyPromise runs.',
+      ),
+      actions: [
+        'Let then return a new MyPromise that settles with what the callback returns or throws; a missing callback passes the value or the reason on unchanged.',
+        'Make catch a then with only the second callback, and let finally call its callback without arguments, wait for what it returns, then pass the original result on unless the callback failed.',
+        'Return a MyPromise unchanged from MyPromise.resolve, and never follow the reason given to reject.',
+        'Throw a TypeError for an executor that is not a function, and use no built-in Promise inside MyPromise: do not extend it, wrap it or use it to queue callbacks.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-promise-polyfill-default',
+    questionId: 'js-promise-polyfill',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promise-polyfill-default',
+      title: 'Start with the state and the executor',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test creates MyPromise instances and reads how they settle through then, so the constructor, resolve, reject and then come first.',
+      ),
+      actions: [
+        'Keep a state (pending, fulfilled or rejected) and a result, and call the executor at once with a resolve and a reject function.',
+        'Then let then store its callbacks while the promise is pending, and run them, later, once it settles.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-timing',
+    questionId: 'js-chainable-ride-queue',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'logs nothing during the calls',
+        'waits the given seconds',
+        'rest waits like drive',
+        'fractions of a second',
+        'while the driver waits',
+        'after the queue has run out',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-timing',
+      title: 'Run the queue one step at a time',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read the log right after the calls, right before and at the end of each drive and rest, after calls made during a wait, and after calls made once the queue has run out.',
+      ),
+      actions: [
+        'Let each call only add a step to a queue; log nothing inside the call itself.',
+        'Start working through the queue once the code making the calls has finished, and stop at each wait until a timer of seconds times 1000 ms ends it.',
+        'Count each wait from the end of the step before it, not from the moment the call was made.',
+        'When the queue runs out, make sure the next call starts it again.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-checks',
+    questionId: 'js-chainable-ride-queue',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['not in the car', 'already in the car', 'not a non-empty string', 'any non-empty string', 'not a finite number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-checks',
+      title: 'Check each call before you queue it',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests drop riders who were never picked up or are already gone, pick up a rider twice, pass empty or non-string names, names made of spaces, and negative, infinite, NaN or string seconds, with valid calls before and after.',
+      ),
+      actions: [
+        'Keep a set of who will be in the car once every call made so far has run, and update it at the call.',
+        'Throw a TypeError for a name that is not a string or is empty, before you look at the car; any other string is a valid name, as it is. Throw a RangeError for a car that does not allow the call.',
+        'Throw a RangeError for seconds that are not a finite number of 0 or more, without converting strings.',
+        'Throw before you push anything, so a refused call leaves the queue and the car as they were.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-setup',
+    questionId: 'js-chainable-ride-queue',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['returns the driver', 'console.log', 'every driver separate']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-setup',
+      title: 'Keep the state on each driver, and return it from every call',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests chain calls, run two drivers at once, and create a driver without a log function or with a value that is not one.',
+      ),
+      actions: [
+        'Return the driver itself from pick, drop, drive and rest.',
+        'Keep the queue, the car and the log on the instance, never in variables shared by every driver.',
+        'Fall back to console.log only when the log is left out, and throw a TypeError for any other value that is not a function, falsy ones included.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-chainable-ride-queue-default',
+    questionId: 'js-chainable-ride-queue',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-chainable-ride-queue-default',
+      title: 'Queue the calls, then run them',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test makes calls on a driver, then moves the fake clock and reads the lines the driver logged.',
+      ),
+      actions: [
+        "Make every method return the driver, and queue 'online' first from the constructor.",
+        'Then run the queued steps in order after the current code has finished, logging each pick-up and drop-off.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-order',
+    questionId: 'js-dependency-task-runner',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'no dependencies at once',
+        'any number of tasks side by side',
+        'as soon as the last task',
+        'only once the last task',
+        'freed by one finished task',
+        'listed twice',
+        'plain value',
+      ]),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-order',
+      title: 'Start each task the moment its last dependency finishes',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests read which tasks have started right before and right after a dependency finishes, mix fast and slow tasks that do not depend on each other, start five at once and free four with one finish, list a dependency twice next to a slower one, and return plain values from run.',
+      ),
+      actions: [
+        'Keep, for each task, how many of its dependencies have not finished, and start it when that number reaches zero.',
+        'Do not wait for a whole level of tasks, and do not cap how many run at once: a task depends only on the tasks it lists.',
+        'Keep the tasks that each task frees in input order, and count a repeated dependency once.',
+        'Treat whatever run returns, a promise or a plain value, the same way, and resolve only after the last task has finished.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-failure',
+    questionId: 'js-dependency-task-runner',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['failed task', 'first task that failed', 'exactly the value a task failed with']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-failure',
+      title: 'Let a failure stop only what depends on it',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests fail a task while others are running, throw from run before it returns, fail two tasks at different times, and fail with undefined and null.',
+      ),
+      actions: [
+        'Never start a task whose dependency failed, nor anything that depends on that task; keep starting every other task.',
+        'Treat a throw from run like a rejected promise.',
+        'Settle only when no task is running, and reject with exactly what the task that failed first rejected with or threw, even undefined or null: keep a separate flag that says a task has failed.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-input',
+    questionId: 'js-dependency-task-runner',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['cycle', 'unknown task', 'cannot run', 'empty list', 'unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-input',
+      title: 'Check the whole graph before starting anything',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass cycles of one, two and three tasks next to tasks that could run, dependencies on ids that do not exist, malformed tasks and duplicate ids, an empty list, and compare every own key of the input before and after a run.',
+      ),
+      actions: [
+        'Reject with a TypeError before the first task starts, as a rejected promise, never a throw.',
+        'Find a cycle by walking the dependencies and noticing when you come back to a task on the path you are on.',
+        'Write the cycle from its task that comes first in the input, following dependencies, and end with that task again.',
+        'Build your own maps and counters instead of changing the tasks or their deps arrays.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-dependency-task-runner-default',
+    questionId: 'js-dependency-task-runner',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-dependency-task-runner-default',
+      title: 'Start with tasks that depend on nothing',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test passes a list of tasks to runTasks, moves the fake clock, and reads which tasks have started and how the returned promise settled.',
+      ),
+      actions: [
+        'Call run for every task with no dependencies, in input order, and resolve with their ids once all of them have finished.',
+        'Then start each other task when the last task it depends on finishes.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-thousands-separator-grouping',
+    questionId: 'js-thousands-separator',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['counted from the right', 'in front of the first group', 'minus sign']),
+    buildHint: (snapshot) => ({
       ruleId: 'js-thousands-separator-grouping',
-      questionId: 'js-thousands-separator',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['counted from the right', 'in front of the first group', 'minus sign']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-thousands-separator-grouping',
-        title: 'Count the groups from the last digit of the integer part',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests format integers with one to ten digits, positive and negative, and check where the separators land: between groups of three counted from the right, never in front of the first group, and never between the minus sign and the digits.',
-        ),
-        actions: [
-          'Take the minus sign off before you count digits, and put it back in front at the end.',
-          'Start counting at the last digit: 1234 is 1,234, not 123,4.',
-          'Make sure a first group of exactly three digits, as in 123456, gets nothing in front of it.',
-        ],
-        confidence: 0.86,
-      }),
-    },
+      title: 'Count the groups from the last digit of the integer part',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests format integers with one to ten digits, positive and negative, and check where the separators land: between groups of three counted from the right, never in front of the first group, and never between the minus sign and the digits.',
+      ),
+      actions: [
+        'Take the minus sign off before you count digits, and put it back in front at the end.',
+        'Start counting at the last digit: 1234 is 1,234, not 123,4.',
+        'Make sure a first group of exactly three digits, as in 123456, gets nothing in front of it.',
+      ],
+      confidence: 0.86,
+    }),
+  },
   {
+    ruleId: 'js-thousands-separator-notation',
+    questionId: 'js-thousands-separator',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['fraction digits', 'exponent notation', 'NaN, Infinity', 'MAX_SAFE_INTEGER', '0 and -0']),
+    buildHint: (snapshot) => ({
       ruleId: 'js-thousands-separator-notation',
-      questionId: 'js-thousands-separator',
-      priority: 95,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['fraction digits', 'exponent notation', 'NaN, Infinity', 'MAX_SAFE_INTEGER', '0 and -0']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-thousands-separator-notation',
-        title: 'Group only the integer digits String writes',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests pass decimals with long fractions, integers past Number.MAX_SAFE_INTEGER, -0, values String writes in exponent notation, and NaN and Infinity. The expected text is always String(value) with separators added to the plain integer digits, or String(value) unchanged.',
-        ),
-        actions: [
-          'Compare your output with String(value) for the failing value: removing your separators should give it back exactly.',
-          'Keep everything after the decimal point out of the grouping.',
-          'Text with an e in it, NaN, Infinity and -Infinity have no plain integer digits: return them as they are.',
-        ],
-        confidence: 0.84,
-      }),
-    },
+      title: 'Group only the integer digits String writes',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass decimals with long fractions, integers past Number.MAX_SAFE_INTEGER, -0, values String writes in exponent notation, and NaN and Infinity. The expected text is always String(value) with separators added to the plain integer digits, or String(value) unchanged.',
+      ),
+      actions: [
+        'Compare your output with String(value) for the failing value: removing your separators should give it back exactly.',
+        'Keep everything after the decimal point out of the grouping.',
+        'Text with an e in it, NaN, Infinity and -Infinity have no plain integer digits: return them as they are.',
+      ],
+      confidence: 0.84,
+    }),
+  },
   {
+    ruleId: 'js-thousands-separator-arguments',
+    questionId: 'js-thousands-separator',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'separator it is given',
+        'several characters',
+        'as plain text',
+        'undefined separator',
+        'not a number',
+        'not a string',
+      ]),
+    buildHint: (snapshot) => ({
       ruleId: 'js-thousands-separator-arguments',
-      questionId: 'js-thousands-separator',
-      priority: 90,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['separator it is given', 'undefined separator', 'not a number', 'not a string']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-thousands-separator-arguments',
-        title: 'Check the arguments and use the separator as given',
-        why: buildProgressAwareWhy(
-          snapshot,
-          "These tests pass separators such as ' ', '.', a no-break space and '', leave the separator undefined, and pass values and separators of the wrong type.",
-        ),
-        actions: [
-          "Only a missing or undefined separator becomes ','. An empty string is a valid separator, and null is an error.",
-          'Throw a TypeError for a value whose typeof is not number: numeric strings, BigInts and Number objects included.',
-        ],
-        confidence: 0.84,
-      }),
-    },
+      title: 'Check the arguments and use the separator as given',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests pass separators such as ' ', '.', a no-break space, ', ', '--', '$&' and '', leave the separator undefined, and pass values and separators of the wrong type, including values that have nothing to group, such as 12, NaN and 1e21.",
+      ),
+      actions: [
+        "Only a missing or undefined separator becomes ','. An empty string is a valid separator, and null is an error.",
+        'Insert every character of the separator as it is. A replacement string passed to replace() reads $& and $1 as patterns, not as text.',
+        'Check both arguments before any early return, so formatThousands(12, null) throws as well.',
+        'Throw a TypeError for a value whose typeof is not number: numeric strings, BigInts and Number objects included.',
+      ],
+      confidence: 0.84,
+    }),
+  },
   {
+    ruleId: 'js-thousands-separator-default',
+    questionId: 'js-thousands-separator',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
       ruleId: 'js-thousands-separator-default',
-      questionId: 'js-thousands-separator',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-thousands-separator-default',
-        title: 'Start with positive integers',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Most tests build on one step: putting a separator between groups of three digits of a positive integer.',
-        ),
-        actions: [
-          "Make formatThousands(1234567) return '1,234,567' and formatThousands(999) return '999' first.",
-          'Then handle the sign, the fraction and the values that have no plain integer digits.',
-        ],
-        confidence: 0.72,
-      }),
-    },
+      title: 'Start with positive integers',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Most tests build on one step: putting a separator between groups of three digits of a positive integer.',
+      ),
+      actions: [
+        "Make formatThousands(1234567) return '1,234,567' and formatThousands(999) return '999' first.",
+        'Then handle the sign, the fraction and the values that have no plain integer digits.',
+      ],
+      confidence: 0.72,
+    }),
+  },
   {
+    ruleId: 'js-trim-by-hand-whitespace-set',
+    questionId: 'js-trim-by-hand',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'tabs, line feeds and carriage returns',
+        'Unicode spaces',
+        'vertical tab',
+        'byte order mark',
+      ]),
+    buildHint: (snapshot) => ({
       ruleId: 'js-trim-by-hand-whitespace-set',
-      questionId: 'js-trim-by-hand',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['tabs, line feeds and carriage returns', 'every other character']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-trim-by-hand-whitespace-set',
-        title: 'Count exactly four characters as whitespace',
-        why: buildProgressAwareWhy(
-          snapshot,
-          "These tests put tabs, line feeds and carriage returns at the ends, which must go, and the no-break space, an em space, the byte order mark, the vertical tab and the form feed, which must stay.",
-        ),
-        actions: [
-          "Treat ' ', '\\t', '\\n' and '\\r' as whitespace, and nothing else.",
-          'A Windows line ending is two characters, a carriage return and a line feed: both go.',
-          'Stop trimming at the first character that is not one of the four, even if it looks like a space.',
-        ],
-        confidence: 0.86,
-      }),
-    },
+      title: 'Count exactly four characters as whitespace',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests put tabs, line feeds and carriage returns at the ends, which must go, and the no-break space, the em space, the thin space, the line separator, the ideographic space, the vertical tab, the form feed and the byte order mark, which must stay.",
+      ),
+      actions: [
+        "Treat ' ', '\\t', '\\n' and '\\r' as whitespace, and nothing else.",
+        'A Windows line ending is two characters, a carriage return and a line feed: both go.',
+        'Stop trimming at the first character that is not one of the four, even if it looks like a space.',
+      ],
+      confidence: 0.86,
+    }),
+  },
   {
+    ruleId: 'js-trim-by-hand-ends',
+    questionId: 'js-trim-by-hand',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['at the start and at the end', 'between other characters', 'all-whitespace']),
+    buildHint: (snapshot) => ({
       ruleId: 'js-trim-by-hand-ends',
-      questionId: 'js-trim-by-hand',
-      priority: 95,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['at the start and at the end', 'between other characters', 'all-whitespace']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-trim-by-hand-ends',
-        title: 'Remove whole runs at the ends, and only at the ends',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests put runs of several whitespace characters at one or both ends, keep whitespace between words, and pass strings made only of whitespace.',
-        ),
-        actions: [
-          'Keep removing while the next character at an end is whitespace, not only once.',
-          'Whitespace with other characters on both sides of it stays where it is.',
-          "When every character is whitespace, the two ends meet and the result is ''. Check what your code returns for ' '.",
-        ],
-        confidence: 0.84,
-      }),
-    },
+      title: 'Remove whole runs at the ends, and only at the ends',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests put runs of several whitespace characters at one or both ends, keep whitespace between words, and pass strings made only of whitespace.',
+      ),
+      actions: [
+        'Keep removing while the next character at an end is whitespace, not only once.',
+        'Whitespace with other characters on both sides of it stays where it is.',
+        "When every character is whitespace, the two ends meet and the result is ''. Check what your code returns for ' '.",
+      ],
+      confidence: 0.84,
+    }),
+  },
   {
+    ruleId: 'js-trim-by-hand-type',
+    questionId: 'js-trim-by-hand',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['not a string']),
+    buildHint: (snapshot) => ({
       ruleId: 'js-trim-by-hand-type',
-      questionId: 'js-trim-by-hand',
-      priority: 90,
-      matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['not a string']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-trim-by-hand-type',
-        title: 'Refuse anything that is not a string',
-        why: buildProgressAwareWhy(snapshot, 'This test passes null, undefined, a number, an array and a String object.'),
-        actions: ['Throw a TypeError before trimming when typeof text is not string, instead of converting the argument.'],
-        confidence: 0.84,
-      }),
-    },
+      title: 'Refuse anything that is not a string',
+      why: buildProgressAwareWhy(snapshot, 'This test passes null, undefined, a number, an array and a String object.'),
+      actions: ['Throw a TypeError before trimming when typeof text is not string, instead of converting the argument.'],
+      confidence: 0.84,
+    }),
+  },
   {
+    ruleId: 'js-trim-by-hand-default',
+    questionId: 'js-trim-by-hand',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
       ruleId: 'js-trim-by-hand-default',
-      questionId: 'js-trim-by-hand',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-trim-by-hand-default',
-        title: 'Find where the kept text starts and ends',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Every test compares the returned string with the input minus its leading and trailing whitespace.',
-        ),
-        actions: [
-          "Make trimWhitespace('  hello  ') return 'hello' first.",
-          'Then handle tabs and line breaks, a string of whitespace only, and arguments that are not strings.',
-        ],
-        confidence: 0.72,
-      }),
-    },
+      title: 'Find where the kept text starts and ends',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test compares the returned string with the input minus its leading and trailing whitespace.',
+      ),
+      actions: [
+        "Make trimWhitespace('  hello  ') return 'hello' first.",
+        'Then handle tabs and line breaks, a string of whitespace only, and arguments that are not strings.',
+      ],
+      confidence: 0.72,
+    }),
+  },
   {
+    ruleId: 'js-currency-to-cents-format',
+    questionId: 'js-currency-to-cents',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, [
+        'groups of three',
+        'with or without the dollar sign',
+        'leading zeros',
+        'no digit after it',
+        'lone sign',
+        'no digit before the dot',
+        'spaces, a plus sign',
+      ]),
+    buildHint: (snapshot) => ({
       ruleId: 'js-currency-to-cents-format',
-      questionId: 'js-currency-to-cents',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, [
-          'groups of three',
-          'with or without the dollar sign',
-          'no digit after it',
-          'no digit before the dot',
-          'spaces, a plus sign',
-        ]),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-currency-to-cents-format',
-        title: 'Read the parts in their fixed order, and nothing else',
-        why: buildProgressAwareWhy(
-          snapshot,
-          "These tests pass amounts with and without '$', commas in the right and the wrong places, dots with too few or too many digits after them, empty strings, and strings with spaces, signs or letters where the format has none.",
-        ),
-        actions: [
-          "Take an optional '-', then an optional '$', then at least one digit of whole dollars, then optionally '.' and one or two digits. Any other character anywhere is a SyntaxError.",
-          'A comma closes a group: the first group has one to three digits, every later one exactly three, and the last group before the dot or the end needs three as well.',
-          'Do not skip anything to be forgiving: a space at either end is an error too.',
-        ],
-        confidence: 0.86,
-      }),
-    },
+      title: 'Read the parts in their fixed order, and nothing else',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests pass amounts with and without '$', negative amounts with no '$', whole dollars with leading zeros, commas in the right and the wrong places, dots with too few or too many digits after them, empty strings, a lone sign or dollar sign, and strings with spaces, signs or letters where the format has none.",
+      ),
+      actions: [
+        "Take an optional '-', then an optional '$', then at least one digit of whole dollars, then optionally '.' and one or two digits. Any other character anywhere is a SyntaxError.",
+        'A comma closes a group: the first group has one to three digits, every later one exactly three, and the last group before the dot or the end needs three as well.',
+        'Do not skip anything to be forgiving: a space at either end is an error too.',
+      ],
+      confidence: 0.86,
+    }),
+  },
   {
+    ruleId: 'js-currency-to-cents-value',
+    questionId: 'js-currency-to-cents',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['tenths', 'converts whole dollars', 'negative after a leading minus', 'not -0', 'cent exact']),
+    buildHint: (snapshot) => ({
       ruleId: 'js-currency-to-cents-value',
-      questionId: 'js-currency-to-cents',
-      priority: 95,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['tenths', 'converts whole dollars', 'negative after a leading minus', 'not -0', 'cent exact']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-currency-to-cents-value',
-        title: 'Build the cents as an integer, digit by digit',
-        why: buildProgressAwareWhy(
-          snapshot,
-          "These tests check the number you return: whole dollars, one or two cent digits, negative amounts, a negative amount of zero, and amounts close to Number.MAX_SAFE_INTEGER, where a single cent shows.",
-        ),
-        actions: [
-          "A single digit after the dot is tenths: '.5' is 50 cents, '.05' is 5.",
-          'Multiply by 10 and add each digit; a float multiplied by 100 cannot hold every cent of a very large amount.',
-          "An amount of zero has no sign: '-$0.00' returns 0, and Object.is(-0, 0) is false.",
-        ],
-        confidence: 0.84,
-      }),
-    },
+      title: 'Build the cents as an integer, digit by digit',
+      why: buildProgressAwareWhy(
+        snapshot,
+        "These tests check the number you return: whole dollars, one or two cent digits, negative amounts, a negative amount of zero, and amounts close to Number.MAX_SAFE_INTEGER, where a single cent shows.",
+      ),
+      actions: [
+        "A single digit after the dot is tenths: '.5' is 50 cents, '.05' is 5.",
+        'Multiply by 10 and add each digit; a float multiplied by 100 cannot hold every cent of a very large amount.',
+        "An amount of zero has no sign: '-$0.00' returns 0, and Object.is(-0, 0) is false.",
+      ],
+      confidence: 0.84,
+    }),
+  },
   {
+    ruleId: 'js-currency-to-cents-errors',
+    questionId: 'js-currency-to-cents',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['RangeError', 'also too large', 'not a string']),
+    buildHint: (snapshot) => ({
       ruleId: 'js-currency-to-cents-errors',
-      questionId: 'js-currency-to-cents',
-      priority: 90,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['RangeError', 'also too large', 'not a string']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-currency-to-cents-errors',
-        title: 'Throw the error type that matches the problem',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests pass arguments that are not strings, well-formed amounts one cent past the limit and far past it, and long strings that are both malformed and too large.',
-        ),
-        actions: [
-          'A value that is not a string is a TypeError, before anything else.',
-          'Compare the total with Number.MAX_SAFE_INTEGER only after the whole string has been read, so a malformed string is always a SyntaxError.',
-          'A well-formed amount past the limit on either side of zero is a RangeError, never a rounded number.',
-        ],
-        confidence: 0.84,
-      }),
-    },
+      title: 'Throw the error type that matches the problem',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass arguments that are not strings, well-formed amounts one cent past the limit and far past it, and long strings that are both malformed and too large.',
+      ),
+      actions: [
+        'A value that is not a string is a TypeError, before anything else.',
+        'Compare the total with Number.MAX_SAFE_INTEGER only after the whole string has been read, so a malformed string is always a SyntaxError.',
+        'A well-formed amount past the limit on either side of zero is a RangeError, never a rounded number.',
+      ],
+      confidence: 0.84,
+    }),
+  },
   {
+    ruleId: 'js-currency-to-cents-default',
+    questionId: 'js-currency-to-cents',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
       ruleId: 'js-currency-to-cents-default',
-      questionId: 'js-currency-to-cents',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-currency-to-cents-default',
-        title: 'Start with whole dollars',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Every test either expects a number of cents or a specific error type, so the parser needs both a result and a clear refusal.',
-        ),
-        actions: [
-          "Make currencyToCents('$42') return 4200 first, reading the digits one character at a time.",
-          "Then add the cents after a dot, the minus sign, the comma groups, and a SyntaxError for any character the format has no place for.",
-        ],
-        confidence: 0.72,
-      }),
-    },
-  {
-      ruleId: 'js-flatten-object-keys-cycles',
-      questionId: 'js-flatten-object-keys',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['circular reference', 'appears in two places', 'input unchanged']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-flatten-object-keys-cycles',
-        title: 'Tell a cycle from a shared object, without touching the input',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests pass objects and arrays that contain themselves, directly or two levels down, objects that appear under two different keys, and an input whose every own key, hidden and symbol keys included, is compared before and after the call.',
-        ),
-        actions: [
-          'A cycle is a container the walk reaches while it is still inside that same container. Something you saw on an earlier branch is not a cycle.',
-          'Keep what you need to know about visited containers in your own structure, not on the objects themselves.',
-          'A stack overflow is a RangeError: detect the cycle before it happens and throw a TypeError.',
-        ],
-        confidence: 0.86,
-      }),
-    },
-  {
-      ruleId: 'js-flatten-object-keys-leaves',
-      questionId: 'js-flatten-object-keys',
-      priority: 95,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['empty object or array', 'null, undefined', 'class instances', 'null prototype', 'array indexes']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-flatten-object-keys-leaves',
-        title: 'Decide what to open and what to keep',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests mix arrays, empty objects and arrays, null and undefined values, Dates, functions, Maps, a class instance with fields, and objects created with Object.create(null).',
-        ),
-        actions: [
-          'Open arrays and plain objects, those whose prototype is Object.prototype or null, and nothing else.',
-          'A container with no keys is a value: keep it under its own path.',
-          "typeof null is 'object', and so is typeof of a Date, a Map or a class instance: none of them is opened.",
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-flatten-object-keys-order',
-      questionId: 'js-flatten-object-keys',
-      priority: 90,
-      matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['depth-first', 'not a plain object']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-flatten-object-keys-order',
-        title: 'Follow the input order, and check the input first',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests compare Object.keys of the result with the depth-first order of the input, and pass null, undefined, a number, a string, a Date and a Map as the input.',
-        ),
-        actions: [
-          'Finish everything under a key before moving on to the next key of the same object.',
-          'Throw a TypeError before walking when the input is not a plain object or an array.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-flatten-object-keys-default',
-      questionId: 'js-flatten-object-keys',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-flatten-object-keys-default',
-        title: 'Build the dotted keys first',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Every test compares the result with an object whose keys are paths joined with dots.',
-        ),
-        actions: [
-          "Make flattenObject({ a: { b: { c: 1 } }, d: 2 }) return { 'a.b.c': 1, d: 2 } first, carrying the path down as you go.",
-          'Then add arrays, empty containers, values that are not plain objects, and cycles.',
-        ],
-        confidence: 0.72,
-      }),
-    },
+      title: 'Start with whole dollars',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test either expects a number of cents or a specific error type, so the parser needs both a result and a clear refusal.',
+      ),
+      actions: [
+        "Make currencyToCents('$42') return 4200 first, reading the digits one character at a time.",
+        "Then add the cents after a dot, the minus sign, the comma groups, and a SyntaxError for any character the format has no place for.",
+      ],
+      confidence: 0.72,
+    }),
+  },
   {
     ruleId: 'js-hash-map-class-buckets',
     questionId: 'js-hash-map-class',
@@ -8077,17 +8316,19 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'bucket by bucket',
         'order within a bucket',
         'end of its bucket',
+        'very large hashes',
+        'built-in Map',
       ]),
     buildHint: (snapshot) => ({
       ruleId: 'js-hash-map-class-buckets',
       title: 'Follow each key to its bucket',
       why: buildProgressAwareWhy(
         snapshot,
-        'These tests pass their own hash, so they know the bucket of every key: they make keys collide, use negative hashes, grow the table and read the keys back in bucket order.',
+        'These tests pass their own hash, so they know the bucket of every key: they make keys collide, use negative and very large hashes, grow the table, read the keys back in bucket order, and take the built-in Map and Set away while they run.',
       ),
       actions: [
-        'Take the remainder of the hash by the bucket count, and move a negative remainder up into 0 to bucketCount - 1.',
-        'Keep every key that lands in a bucket, and tell keys apart by comparing the keys, not their hashes.',
+        'Take the remainder of the whole hash by the bucket count, without cutting it to 32 bits, and move a negative remainder up into 0 to bucketCount - 1.',
+        'Keep every key that lands in a bucket in a list of your own, not in a built-in Map or Set, and tell keys apart by comparing the keys, not their hashes.',
         'When the table doubles, move every key to the bucket the new count gives it, and keep the order of the keys inside each bucket.',
       ],
       confidence: 0.84,
@@ -8126,6 +8367,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'starts with 8',
         'cannot be changed from outside',
         'rejects a bucketCount',
+        'rejects a hash',
       ]),
     buildHint: (snapshot) => ({
       ruleId: 'js-hash-map-class-growth',
@@ -8156,6 +8398,89 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Make get and has search that one bucket, make delete report whether it removed something, and let set return the map.',
       ],
       confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-cycles',
+    questionId: 'js-flatten-object-keys',
+    priority: 100,
+    // On the untouched starter every test fails; the default hint fits that first run better.
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['circular reference', 'appears in two places', 'levels deep', 'input unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-cycles',
+      title: 'Tell a cycle from a shared object, without touching the input',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests pass objects and arrays that contain themselves, directly or two levels down, objects that appear under two different keys, objects nested 200 levels deep without any cycle, and an input whose every own key, hidden and symbol keys included, is compared before and after the call.',
+      ),
+      actions: [
+        'A cycle is a container the walk reaches while it is still inside that same container. Something you saw on an earlier branch is not a cycle, and neither is depth alone.',
+        'Keep what you need to know about visited containers in your own structure, not on the objects themselves.',
+        'A stack overflow is a RangeError: detect the cycle before it happens and throw a TypeError.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-leaves',
+    questionId: 'js-flatten-object-keys',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty object or array', 'null, undefined', 'class instances', 'null prototype', 'array indexes']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-leaves',
+      title: 'Decide what to open and what to keep',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests mix arrays, empty objects and arrays, null and undefined values, Dates, functions, Maps, a class instance with fields, and objects created with Object.create(null).',
+      ),
+      actions: [
+        'Open arrays and plain objects, those whose prototype is Object.prototype or null, and nothing else.',
+        'A container with no keys is a value: keep it under its own path.',
+        "typeof null is 'object', and so is typeof of a Date, a Map or a class instance: none of them is opened.",
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-order',
+    questionId: 'js-flatten-object-keys',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['depth-first', 'not a plain object']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-order',
+      title: 'Follow the input order, and check the input first',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These tests compare Object.keys of the result with the depth-first order of the input, and pass null, undefined, a number, a string, a boolean, a function, a Date, a Map, a Set, a regular expression and a class instance as the input.',
+      ),
+      actions: [
+        'Finish everything under a key before moving on to the next key of the same object.',
+        'Throw a TypeError before walking when the input is not a plain object or an array.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flatten-object-keys-default',
+    questionId: 'js-flatten-object-keys',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flatten-object-keys-default',
+      title: 'Build the dotted keys first',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'Every test compares the result with an object whose keys are paths joined with dots.',
+      ),
+      actions: [
+        "Make flattenObject({ a: { b: { c: 1 } }, d: 2 }) return { 'a.b.c': 1, d: 2 } first, carrying the path down as you go.",
+        'Then add arrays, empty containers, values that are not plain objects, and cycles.',
+      ],
+      confidence: 0.72,
     }),
   },
   {
@@ -8199,6 +8524,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'throws anything',
         'returns normally',
         'calls the function once',
+        'only toThrow calls',
         'toThrow with a class',
         'toThrow with a string',
         'not.toThrow passes',
@@ -8209,10 +8535,10 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Call the function once and remember whether it threw',
       why: buildProgressAwareWhy(
         snapshot,
-        'These tests throw errors, strings, undefined and objects with a message, expect a class or part of a message, count the calls, and pass values that are not functions.',
+        'These tests throw errors, strings, undefined and objects with and without a string message, expect a class or part of a message, count the calls, and pass values that are not functions.',
       ),
       actions: [
-        'Set a flag in the catch block: a function may throw undefined, null or 0.',
+        'Call the function inside toThrow, each time toThrow runs and never earlier, and set a flag in the catch block: a function may throw undefined, null or 0.',
         'Match a class with instanceof, and a string against the message property when it is a string, or the thrown value as text otherwise.',
         'Throw a TypeError for a value that is not a function before any check runs, so not cannot turn it into a pass.',
       ],
@@ -8340,309 +8666,6 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
-  {
-      ruleId: 'js-promise-polyfill-timing',
-      questionId: 'js-promise-polyfill',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, [
-          'runs the executor at once',
-          'after the current synchronous code',
-          'order they were registered',
-          'before a timer',
-        ]),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-promise-polyfill-timing',
-        title: 'Check when your callbacks run',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests log around then, resolve and reject, register several callbacks on one promise, and queue a timer before a chain starts. The executor runs during the constructor; callbacks run later, after the synchronous code, before any timer, in the order they were registered.',
-        ),
-        actions: [
-          'Call the executor inside the constructor, not later.',
-          'Never call a callback from inside then, resolve or reject, even when the promise has already settled: queue it.',
-          'Queue the callbacks so that they run before a timer that was waiting already: a timer turn is too late.',
-          'Keep the callbacks of one promise in a list that runs first in, first out.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-promise-polyfill-resolution',
-      questionId: 'js-promise-polyfill',
-      priority: 95,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, [
-          'waits for a promise a callback returns',
-          'built-in promise given',
-          'then method',
-          'primitives',
-          "thenable's first call",
-          'ignores later resolve and reject',
-          'reading then',
-          'calling then',
-          'resolved with itself',
-        ]),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-promise-polyfill-resolution',
-        title: 'Send every value through one resolution step',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests resolve promises with MyPromises, built-in promises, objects and functions that have a then method, values whose then is not a function, getters that throw, thenables that answer twice, and the promise itself.',
-        ),
-        actions: [
-          'Use the same step for the executor resolve and for what a callback returns.',
-          'Refuse the promise itself with a TypeError, and fulfil at once with anything that is not an object or a function.',
-          'Read then once, inside try, and follow the value only when what you read is a function, calling it with the value as this.',
-          'Give each thenable a pair of functions of which only the first call counts, and remember that resolve with a pending promise already counts as the first call.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-promise-polyfill-chaining',
-      questionId: 'js-promise-polyfill',
-      priority: 90,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, [
-          'executor is not a function',
-          'settles once',
-          'executor throws',
-          'returns a new promise',
-          'callback that throws',
-          'no callback for it',
-          'reject keeps',
-          'catch handles',
-          'finally',
-          'MyPromise.resolve returns',
-          'await',
-          'not a built-in',
-        ]),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-promise-polyfill-chaining',
-        title: 'Build the chain and the helpers on then',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests chain then, catch and finally with and without callbacks, throw inside callbacks and the executor, reject with promises, and use MyPromise.resolve, MyPromise.reject, await and the built-in Promise.resolve.',
-        ),
-        actions: [
-          'Let then return a new MyPromise that settles with what the callback returns or throws; a missing callback passes the value or the reason on unchanged.',
-          'Make catch a then with only the second callback, and let finally call its callback without arguments, wait for what it returns, then pass the original result on unless the callback failed.',
-          'Return a MyPromise unchanged from MyPromise.resolve, and never follow the reason given to reject.',
-          'Throw a TypeError for an executor that is not a function, and do not extend or wrap the built-in Promise.',
-        ],
-        confidence: 0.82,
-      }),
-    },
-  {
-      ruleId: 'js-promise-polyfill-default',
-      questionId: 'js-promise-polyfill',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-promise-polyfill-default',
-        title: 'Start with the state and the executor',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Every test creates MyPromise instances and reads how they settle through then, so the constructor, resolve, reject and then come first.',
-        ),
-        actions: [
-          'Keep a state (pending, fulfilled or rejected) and a result, and call the executor at once with a resolve and a reject function.',
-          'Then let then store its callbacks while the promise is pending, and run them, later, once it settles.',
-        ],
-        confidence: 0.72,
-      }),
-    },
-  {
-      ruleId: 'js-chainable-ride-queue-timing',
-      questionId: 'js-chainable-ride-queue',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, [
-          'logs nothing during the calls',
-          'waits the given seconds',
-          'rest waits like drive',
-          'fractions of a second',
-          'while the driver waits',
-          'after the queue has run out',
-        ]),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-chainable-ride-queue-timing',
-        title: 'Run the queue one step at a time',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests read the log right after the calls, right before and at the end of each drive and rest, after calls made during a wait, and after calls made once the queue has run out.',
-        ),
-        actions: [
-          'Let each call only add a step to a queue; log nothing inside the call itself.',
-          'Start working through the queue once the code making the calls has finished, and stop at each wait until a timer of seconds times 1000 ms ends it.',
-          'Count each wait from the end of the step before it, not from the moment the call was made.',
-          'When the queue runs out, make sure the next call starts it again.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-chainable-ride-queue-checks',
-      questionId: 'js-chainable-ride-queue',
-      priority: 95,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, ['not in the car', 'already in the car', 'not a non-empty string', 'not a finite number']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-chainable-ride-queue-checks',
-        title: 'Check each call before you queue it',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests drop riders who were never picked up or are already gone, pick up a rider twice, and pass empty or non-string names and negative, infinite, NaN or string seconds, with valid calls before and after.',
-        ),
-        actions: [
-          'Keep a set of who will be in the car once every call made so far has run, and update it at the call.',
-          'Throw a TypeError for a bad name before you look at the car, and a RangeError for a car that does not allow the call.',
-          'Throw a RangeError for seconds that are not a finite number of 0 or more, without converting strings.',
-          'Throw before you push anything, so a refused call leaves the queue and the car as they were.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-chainable-ride-queue-setup',
-      questionId: 'js-chainable-ride-queue',
-      priority: 90,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['returns the driver', 'console.log', 'every driver separate']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-chainable-ride-queue-setup',
-        title: 'Keep the state on each driver, and return it from every call',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests chain calls, run two drivers at once, and create a driver without a log function or with a value that is not one.',
-        ),
-        actions: [
-          'Return the driver itself from pick, drop, drive and rest.',
-          'Keep the queue, the car and the log on the instance, never in variables shared by every driver.',
-          'Fall back to console.log when no log is given, and throw a TypeError for any other value that is not a function.',
-        ],
-        confidence: 0.82,
-      }),
-    },
-  {
-      ruleId: 'js-chainable-ride-queue-default',
-      questionId: 'js-chainable-ride-queue',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-chainable-ride-queue-default',
-        title: 'Queue the calls, then run them',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Every test makes calls on a driver, then moves the fake clock and reads the lines the driver logged.',
-        ),
-        actions: [
-          "Make every method return the driver, and queue 'online' first from the constructor.",
-          'Then run the queued steps in order after the current code has finished, logging each pick-up and drop-off.',
-        ],
-        confidence: 0.72,
-      }),
-    },
-  {
-      ruleId: 'js-dependency-task-runner-order',
-      questionId: 'js-dependency-task-runner',
-      priority: 100,
-      // On the untouched starter every test fails; the default hint fits that first run better.
-      matches: (snapshot) =>
-        snapshot.passCount > 0 &&
-        anyFailingTestNameIncludes(snapshot, [
-          'no dependencies at once',
-          'as soon as the last task',
-          'only once the last task',
-          'freed by one finished task',
-          'listed twice',
-          'plain value',
-        ]),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-dependency-task-runner-order',
-        title: 'Start each task the moment its last dependency finishes',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests read which tasks have started right before and right after a dependency finishes, mix fast and slow tasks that do not depend on each other, free several tasks with one finish, list a dependency twice, and return plain values from run.',
-        ),
-        actions: [
-          'Keep, for each task, how many of its dependencies have not finished, and start it when that number reaches zero.',
-          'Do not wait for a whole level of tasks: a task depends only on the tasks it lists.',
-          'Keep the tasks that each task frees in input order, and count a repeated dependency once.',
-          'Treat whatever run returns, a promise or a plain value, the same way, and resolve only after the last task has finished.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-dependency-task-runner-failure',
-      questionId: 'js-dependency-task-runner',
-      priority: 95,
-      matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['failed task', 'first task that failed']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-dependency-task-runner-failure',
-        title: 'Let a failure stop only what depends on it',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests fail a task while others are running, throw from run before it returns, and fail two tasks at different times.',
-        ),
-        actions: [
-          'Never start a task whose dependency failed, nor anything that depends on that task; keep starting every other task.',
-          'Treat a throw from run like a rejected promise.',
-          'Settle only when no task is running, and reject with the error of the task that failed first.',
-        ],
-        confidence: 0.84,
-      }),
-    },
-  {
-      ruleId: 'js-dependency-task-runner-input',
-      questionId: 'js-dependency-task-runner',
-      priority: 90,
-      matches: (snapshot) =>
-        snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['cycle', 'unknown task', 'cannot run', 'empty list', 'unchanged']),
-      buildHint: (snapshot) => ({
-        ruleId: 'js-dependency-task-runner-input',
-        title: 'Check the whole graph before starting anything',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'These tests pass cycles of one, two and three tasks next to tasks that could run, dependencies on ids that do not exist, malformed tasks and duplicate ids, an empty list, and compare every own key of the input before and after a run.',
-        ),
-        actions: [
-          'Reject with a TypeError before the first task starts, as a rejected promise, never a throw.',
-          'Find a cycle by walking the dependencies and noticing when you come back to a task on the path you are on.',
-          'Write the cycle from its task that comes first in the input, following dependencies, and end with that task again.',
-          'Build your own maps and counters instead of changing the tasks or their deps arrays.',
-        ],
-        confidence: 0.82,
-      }),
-    },
-  {
-      ruleId: 'js-dependency-task-runner-default',
-      questionId: 'js-dependency-task-runner',
-      priority: 40,
-      matches: () => true,
-      buildHint: (snapshot) => ({
-        ruleId: 'js-dependency-task-runner-default',
-        title: 'Start with tasks that depend on nothing',
-        why: buildProgressAwareWhy(
-          snapshot,
-          'Every test passes a list of tasks to runTasks, moves the fake clock, and reads which tasks have started and how the returned promise settled.',
-        ),
-        actions: [
-          'Call run for every task with no dependencies, in input order, and resolve with their ids once all of them have finished.',
-          'Then start each other task when the last task it depends on finishes.',
-        ],
-        confidence: 0.72,
-      }),
-    },
 ];
 
 function buildSnapshot(input: {
