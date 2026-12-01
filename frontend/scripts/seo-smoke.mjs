@@ -216,9 +216,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Amazon',
     route: '/companies/amazon/preview',
-    title: 'Amazon Front End Developer Interview Questions: 37 Reported + Guide',
+    title: 'Amazon Front End Developer Interview Questions: 48 Reported + Guide',
     description:
-      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 37 reported questions and the Leadership Principles questions asked.',
+      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 48 reported questions and the Leadership Principles questions asked.',
     h1: 'Amazon Front End Developer Interview Questions',
     kicker: 'Public Amazon prep guide',
     headings: [
@@ -246,9 +246,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Meta',
     route: '/companies/meta/preview',
-    title: 'Meta Frontend Interview Questions: 23 Reported + Prep Guide',
+    title: 'Meta Frontend Interview Questions: 37 Reported + Prep Guide',
     description:
-      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 23 reported questions.',
+      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 37 reported questions.',
     h1: 'Meta Frontend Interview Questions',
     kicker: 'Public Meta prep guide',
     headings: [

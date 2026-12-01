@@ -5474,9 +5474,9 @@
         "AWS"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 24,
+      "sourceCount": 42,
       "promptCount": 7,
-      "questionCount": 37,
+      "questionCount": 48,
       "variants": [
         {
           "id": "experienced",
@@ -12060,9 +12060,9 @@
         "Instagram"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 19,
+      "sourceCount": 41,
       "promptCount": 7,
-      "questionCount": 23,
+      "questionCount": 37,
       "variants": [
         {
           "id": "ic4-ic6",
@@ -12558,9 +12558,9 @@
       "signature": "Machine coding",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 12,
+      "sourceCount": 20,
       "promptCount": 0,
-      "questionCount": 41,
+      "questionCount": 53,
       "variants": [
         {
           "id": "frontend",
@@ -15816,9 +15816,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 17,
+      "sourceCount": 22,
       "promptCount": 0,
-      "questionCount": 21,
+      "questionCount": 28,
       "variants": [
         {
           "id": "engineers",
