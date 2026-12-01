@@ -617,9 +617,9 @@ const RAW_HTML_CASES: Array<{
 const HOME_TITLE = 'Frontend Interview Prep: Questions, Coding & System Design';
 
 const GOOGLE_PREVIEW_PATH = '/companies/google/preview';
-const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 24 Reported + Prep Guide';
+const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 35 Reported + Prep Guide';
 const GOOGLE_PREVIEW_DESCRIPTION =
-  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 24 reported questions and the behavioural questions asked.';
+  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 35 reported questions and the behavioural questions asked.';
 const GOOGLE_PREVIEW_H1 = 'Google Frontend Interview Questions';
 // The free practice list; the reported-question list replaced the prompt cards and their ItemList.
 const GOOGLE_PREVIEW_RESOURCES = [
@@ -637,9 +637,9 @@ const GOOGLE_PREVIEW_INBOUND_PAGES = [
 ] as const;
 
 const NETFLIX_PREVIEW_PATH = '/companies/netflix/preview';
-const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 13 Reported';
+const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 18 Reported';
 const NETFLIX_PREVIEW_DESCRIPTION =
-  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 13 questions candidates reported.';
+  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 18 questions candidates reported.';
 const NETFLIX_PREVIEW_H1 = 'Netflix Frontend Interview Questions';
 // The free practice list; the reported-question list replaced the prompt cards and their ItemList.
 const NETFLIX_PREVIEW_RESOURCES = [
@@ -867,9 +867,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Waymo',
     path: '/companies/waymo/preview',
-    title: 'Waymo Frontend Interview Questions: 6 Reported + Prep Guide',
+    title: 'Waymo Frontend Interview Questions: 7 Reported + Prep Guide',
     description:
-      'Prepare for a Waymo frontend interview with 6 reported questions from 2026 reports: the tree filter screen, Angular debugging and a four-round onsite.',
+      'Prepare for a Waymo frontend interview with 7 reported questions from 2025 and 2026: the tree filter screen, Angular debugging and a four-round onsite.',
     h1: 'Waymo Frontend Interview Questions',
     kicker: 'Public Waymo prep guide',
     headings: [
@@ -958,7 +958,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/intuit/preview',
     title: 'Intuit Frontend Interview Questions and Craft Demo Guide',
     description:
-      'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and 30 reported questions from public reports.',
+      'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and 42 reported questions from public reports.',
     h1: 'Intuit Frontend Interview Questions',
     kicker: 'Public Intuit prep guide',
     headings: [
@@ -985,9 +985,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'ServiceNow',
     path: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 30 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 36 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 30 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 36 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -1010,9 +1010,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Amazon',
     path: '/companies/amazon/preview',
-    title: 'Amazon Front End Developer Interview Questions: 37 Reported + Guide',
+    title: 'Amazon Front End Developer Interview Questions: 48 Reported + Guide',
     description:
-      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 37 reported questions and the Leadership Principles questions asked.',
+      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 48 reported questions and the Leadership Principles questions asked.',
     h1: 'Amazon Front End Developer Interview Questions',
     kicker: 'Public Amazon prep guide',
     headings: [
@@ -1040,9 +1040,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Meta',
     path: '/companies/meta/preview',
-    title: 'Meta Frontend Interview Questions: 23 Reported + Prep Guide',
+    title: 'Meta Frontend Interview Questions: 37 Reported + Prep Guide',
     description:
-      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 23 reported questions.',
+      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 37 reported questions.',
     h1: 'Meta Frontend Interview Questions',
     kicker: 'Public Meta prep guide',
     headings: [
@@ -1152,7 +1152,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/jpmorgan/preview',
     title: 'JPMorgan Chase Frontend Interview Questions and React Round Guide',
     description:
-      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 27 reported questions.',
+      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 30 reported questions.',
     h1: 'JPMorgan Chase Frontend Interview Questions',
     kicker: 'Public JPMorgan Chase prep guide',
     headings: [
@@ -1181,7 +1181,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/agoda/preview',
     title: 'Agoda Frontend Interview Questions and Platform Interview Guide',
     description:
-      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 38 reported questions.',
+      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 40 reported questions.',
     h1: 'Agoda Frontend Interview Questions',
     kicker: 'Public Agoda prep guide',
     headings: [
@@ -1209,9 +1209,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Shopee',
     path: '/companies/shopee/preview',
-    title: 'Shopee Frontend Interview Questions: 121 Reported + Prep Guide',
+    title: 'Shopee Frontend Interview Questions: 137 Reported + Prep Guide',
     description:
-      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 121 reported questions.',
+      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 137 reported questions.',
     h1: 'Shopee Frontend Interview Questions',
     kicker: 'Public Shopee prep guide',
     headings: [
@@ -1406,9 +1406,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Binance',
     path: '/companies/binance/preview',
-    title: 'Binance Frontend Interview Questions: 40 Reported + Prep Guide',
+    title: 'Binance Frontend Interview Questions: 42 Reported + Prep Guide',
     description:
-      'Binance frontend interview: remote rounds of quick JavaScript and React questions, short utilities, an order book over a socket and 40 reported questions.',
+      'Binance frontend interview: remote rounds of quick JavaScript and React questions, short utilities, an order book over a socket and 42 reported questions.',
     h1: 'Binance Frontend Interview Questions',
     kicker: 'Public Binance prep guide',
     headings: [
@@ -3655,9 +3655,9 @@ test.describe('seo-ssr', () => {
     const robots = normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '');
     const schemaTypes = extractRawJsonLdTypes(html);
 
-    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 13 Reported Questions + Prep Guide');
+    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 15 Reported Questions + Prep Guide');
     expect(extractRawMeta(html, 'description')).toBe(
-      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 13 reported questions.',
+      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 15 reported questions.',
     );
     expect(extractRawH1(html)).toBe('OpenAI Frontend Interview Questions');
     expect(extractRawCanonical(html)).toBe(expectedCanonical('/companies/openai/preview'));
@@ -3713,7 +3713,7 @@ test.describe('seo-ssr', () => {
 
     [
       'Public Google prep guide',
-      '24 reported questions',
+      '35 reported questions',
       'What to study first for a Google frontend interview',
       'questions candidates reported',
       'Google Googleyness interview for front-end engineers: what it is and what was asked',

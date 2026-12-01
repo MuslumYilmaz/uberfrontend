@@ -250,6 +250,84 @@ const AMAZON_LIST_2020: InterviewProcessSource = {
   ...report('LeetCode community list', 'https://leetcode.com/discuss/post/742791/', '2026-10'),
   reportForm: 'question-bank',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. Post 3301 gives September 2025 for its screen. The LeetCode post was re-read through the GraphQL API on 2026-12-01; PracHub marks its account "Curated and edited by PracHub".
+const AMAZON_FL_AWS_DESIGN_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/aws-fee-l5-systems-design/3590', '2026-08'),
+  role: 'Front End Engineer, AWS',
+};
+const AMAZON_PRACHUB_NEW_GRAD_2026: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-experiences/amazon-new-grad-frontend-engineer-interview-experience-phone-screen-virtual-onsite-and-bar-raiser', '2026-08'),
+  role: 'Frontend engineer, new graduate',
+};
+const AMAZON_FL_FEE2_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-frontend-interview-question/3548', '2026-06'),
+  role: 'Frontend Engineer II',
+};
+const AMAZON_FL_L5_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-front-end-engineer-phone-screen/3350', '2026-03'),
+  role: 'Front End Engineer (L5)',
+};
+const AMAZON_FL_SE5_LOOP_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-se-5-loop-interview-experience/3229', '2026-02'),
+  role: 'Senior software engineer',
+};
+const AMAZON_FL_SENIOR_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-senior-fee/3159', '2026-02'),
+  role: 'Front End Engineer (L5)',
+};
+const AMAZON_FL_SR_FEE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-sr-fee-onsite/2901', '2025-11'),
+  role: 'Senior Front End Engineer',
+};
+const AMAZON_FL_L5_PHONE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-phone-interview/2771', '2025-10'),
+  role: 'Front End Engineer (L5)',
+};
+const AMAZON_FL_FEE2_SCREEN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-fee-ii-tech-sreen/3301', '2025-09'),
+  role: 'Frontend Engineer II (L5)',
+};
+const AMAZON_FL_LIVE_CODING_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-frontend-engineer-live-coding-screen/2702', '2025-09'),
+  role: 'Front End Engineer II',
+};
+const AMAZON_FL_L4_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-onsite-l4-interview/2315', '2025-07'),
+  role: 'L4 candidate',
+};
+const AMAZON_FL_FEE2_OA_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-fee-ii-online-assessment/2115', '2025-06'),
+  role: 'Front End Engineer II',
+};
+const AMAZON_FL_FEE2_PHONE_MAY_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-phone-interveiw-question/1855', '2025-05'),
+  role: 'Front End Engineer II (L5)',
+};
+const AMAZON_FL_FEE2_REJECT_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-frontend-engineer-ii-phone-interview-reject/1827', '2025-05'),
+  role: 'Frontend Engineer II',
+  outcome: 'no offer',
+};
+const AMAZON_FL_FEE2_PHONE_PASS_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-frontend-engineer-ii-phone-interview/1828', '2025-05'),
+  role: 'Frontend Engineer II',
+};
+const AMAZON_LC_FEE2_LOOP_2025: InterviewProcessSource = {
+  ...report('LeetCode', 'https://leetcode.com/discuss/post/6722147/', '2025-05'),
+  role: 'Front End Engineer II',
+  location: 'India',
+};
+const AMAZON_FL_FE2_REJECT_APR_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-front-end-ii-interview-rejected/1749', '2025-04'),
+  role: 'Front End Engineer II',
+  outcome: 'no offer',
+};
+const AMAZON_FL_SDE2_FE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/amazon-sde-ii-fe-interview/1708', '2025-04'),
+  role: 'SDE II (front end)',
+};
 
 // No official Walmart page is cited, so every Walmart stage comes from public accounts. Blind "comment"
 // sources are answers from Walmart-badged commenters, not the poster's own loop.
@@ -385,6 +463,26 @@ const WALMART_W55_FE: InterviewProcessSource = {
   ...report('LeetCode', 'https://leetcode.com/discuss/post/2774667/', '2022-11'),
   role: 'Front-end developer',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. The LinkedIn post was re-read on 2026-12-01; the GeeksforGeeks account reports an offer without saying it was accepted.
+const WALMART_TUF_SDE3_2026: InterviewProcessSource = {
+  ...report('takeUforward', 'https://takeuforward.org/community/interview-experiences/walmart-sde-iii-frontend-interview-experience', '2026-09'),
+  role: 'SDE III (frontend, React)',
+};
+const WALMART_FL_STAFF_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tech-screening-for-staff-engineer-at-walmart/3297', '2026-03'),
+  role: 'Staff engineer',
+};
+const WALMART_LI_SDE3_2024: InterviewProcessSource = {
+  ...report('LinkedIn', 'https://www.linkedin.com/posts/girish032_walmart-interview-frontend-activity-7243514858355228672-08bX', '2024-09'),
+  role: 'SDE-3 (frontend)',
+};
+const WALMART_GFG_SDE_2024: InterviewProcessSource = {
+  ...report('GeeksforGeeks', 'https://www.geeksforgeeks.org/interview-experiences/walmart-interview-experience-for-software-development-engineer-off-campus-2024/', '2024-04'),
+  role: 'Software development engineer (off campus)',
+  location: 'India',
+};
 
 // Taro shows its own dates (often the 1st of a month) and its locations are not reliable, so Tesla labels
 // carry no city. Blind posts written before an interview are cited only for what the recruiter said.
@@ -460,6 +558,26 @@ const TESLA_C1_SDE1_2020: InterviewProcessSource = {
   ...report('Code360', 'https://www.naukri.com/code360/interview-experiences/tesla/interview-experience-nov-2020-exp-0-2-years-2-4465', '2020-11'),
   role: 'Software development engineer 1',
   location: 'United States',
+};
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. Post 1224 reads as a re-post of an older account; PracHub marks its account "Curated and edited by PracHub".
+const TESLA_FL_FE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tesla-front-end-interview-experience/3258', '2026-03'),
+  role: 'Front-end engineer',
+};
+const TESLA_PRACHUB_FULLSTACK_2025: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-experiences/tesla-full-stack-engineer-interview-react-infinite-scroll-screen-ota-fleet-update-lld-and-a-telemetry-pipeline', '2025-08'),
+  role: 'Full stack engineer (senior)',
+};
+const TESLA_FL_STRINGIFY_2024 = report('FrontendLead', 'https://frontendlead.com/discuss/t/frontend-tesla-interview-experience/1224', '2024-09');
+const TESLA_FL_FOUR_ROUNDS_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-experience-for-frontend-role-at-tesla/1220', '2024-02'),
+  role: 'Frontend engineer',
+};
+const TESLA_FL_TAKE_HOME_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/awful-interview-experience-at-tesla-for-frontend-role/1218', '2024-01'),
+  role: 'Frontend engineer',
 };
 
 // Google, Meta, Microsoft and Apple: research and sources in docs/references/company-interview-processes-2026-10.md.
@@ -587,6 +705,70 @@ const GOOGLE_FE_THREAD: InterviewProcessSource = {
   ...report('Blind question thread', 'https://www.teamblind.com/post/google-frontend-interview-questions-thread-yqyqmvon', '2026-11'),
   reportForm: 'question-bank',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30. FrontendLead dates are the posts' publication months.
+// Posts 239, 251, 490, 516, 522 and 548 read as translated re-posts, so their dates are the months they were posted.
+// Post 3584 dates its loop to 2020 without a month, so its date is approximate.
+const GOOGLE_FL_L4_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-l4-frontend-interview/2956', '2025-12'),
+  role: 'Frontend engineer (L4)',
+};
+const GOOGLE_FL_SENIOR_ROUND_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-frontend-developer-round/2860', '2025-11'),
+  role: 'Senior frontend developer',
+};
+const GOOGLE_FL_L5_SCREEN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-2024-frontend/2852', '2025-11'),
+  role: 'Software engineer, frontend (L5)',
+};
+const GOOGLE_FL_SENIOR_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-onsite-senior-engineer/2583', '2025-09'),
+  role: 'Senior engineer',
+};
+const GOOGLE_FL_X_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-x-the-moonshot-factory-front-end-engineer-virtual-onsite-experiences/2116', '2025-06'),
+  role: 'Front end engineer, Google X (L4)',
+};
+const GOOGLE_FL_FE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-frontend-interview/2148', '2025-06'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_UXE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/ux-engineer-google/2107', '2025-06'),
+  role: 'UX engineer',
+  outcome: 'no offer',
+};
+const GOOGLE_FL_L5_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-interview-frontend-virtual-onsite/490', '2024-04'),
+  role: 'Software engineer, frontend (L5)',
+};
+const GOOGLE_FL_PHONE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-front-end-interview-questions-revealed/548', '2024-04'),
+  role: 'Front-end engineer',
+};
+const GOOGLE_FL_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-frontend-virtual-onsite-at-google/516', '2024-02'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_UXE_EARLY_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-interview-frontend-experience/251', '2024-02'),
+  role: 'UX engineer, early career',
+};
+const GOOGLE_FL_REFERRAL_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/fe-google-interview-experience/239', '2024-02'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_FINAL_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/frontend-experience-at-google-frontend-interview/515', '2024-01'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_SENIOR_VIRTUAL_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-frontend-virtual-onsite-experience/522', '2023-11'),
+  role: 'Senior frontend engineer',
+};
+const GOOGLE_FL_ONSITE_2020: InterviewProcessSource = {
+  ...report('FrontendLead (approx.)', 'https://frontendlead.com/discuss/t/google-software-engineer-onsite/3584', '2020-01'),
+  role: 'Software engineer',
+};
 
 const META_HIRING = official('Meta: Hiring process', 'https://www.metacareers.com/hiring-process/');
 const META_FEE_INITIAL = official('Meta: FEE initial interview prep', 'https://www.metacareers.com/FEE-prep-initial/');
@@ -636,6 +818,94 @@ const META_ME13 = report('Taro (approx.)', `${META_TARO}/frontend-engineer-unite
 const META_ME14 = report('Taro (approx.)', `${META_TARO}/front-end-developer-palo-alto-ca-february-1-2021-no-offer-positive-7a364772/`, '2021-02');
 // The guide's stack and queue answer guide is modelled on it; it backs one question and no stage.
 const META_ME15 = report('Taro', `${META_TARO}/front-end-developer-san-francisco-ca-june-27-2024-no-offer-positive-07526bae/`, '2024-06');
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. Post 2838 dates its screen to 2024 without a month; post 2284 gives February 2021 for its loop.
+const META_FL_ONSITE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-front-end-engineer-onsite/3213', '2026-02'),
+  role: 'Front end engineer',
+};
+const META_FL_E5_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-onsite-interviews/2714', '2025-10'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_E5_PHONE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-phone-screen/2606', '2025-09'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_E5_ONSITE_SEPT_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-feontend-onsite/2607', '2025-09'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_E5_PHONE_AUG_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-interview/2363', '2025-08'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_L5_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-front-end-engineer-onsite-l5/1906', '2025-05'),
+  role: 'Front end engineer (L4 to L5)',
+};
+const META_FL_SIDEBAR_2025 = report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-interview-q/1846', '2025-05');
+const META_FL_SENIOR_DESIGN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-senior-frontend-system-design/1793', '2025-05'),
+  role: 'Senior frontend engineer (E5)',
+};
+const META_FL_ASYNC_ENGINE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-question-engine-that-process-async-callbacks/1430', '2024-11'),
+  role: 'Frontend engineer',
+};
+const META_FL_REJECTION_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/virtual-onsite-rejection-from-meta-frontend-role/866', '2024-09'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const META_FL_FE_EXPERIENCE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-interview-experience/747', '2024-09'),
+  role: 'Frontend engineer',
+};
+const META_FL_DESIGN_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-frontend-system-design-at-meta/834', '2024-07'),
+  role: 'Frontend engineer',
+};
+const META_FL_QUESTIONS_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-interview-questions-i-was-asked/744', '2024-04'),
+  role: 'Frontend engineer',
+};
+const META_FL_RECRUITER_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-interview-experience-recruiter-round/772', '2024-03'),
+  role: 'Front end engineer',
+};
+const META_FL_NEW_GRAD_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-new-grad-interview-experience/771', '2024-03'),
+  role: 'Frontend engineer, new graduate',
+};
+const META_FL_EXPERIENCE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-frontend-experience/758', '2024-01'),
+  role: 'Frontend engineer',
+};
+const META_FL_INTERN_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/virtual-onsite-interview-experience-meta/745', '2024-01'),
+  role: 'Front end intern',
+};
+const META_FL_NEW_GRAD_SCREEN_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/new-grad-frontend-interview-pre-screen-facebook/777', '2024-01'),
+  role: 'Frontend engineer, new graduate',
+};
+const META_FL_NEW_GRAD_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/new-grad-role-at-facebook-for-frontend/757', '2024-01'),
+  role: 'Frontend engineer, new graduate',
+};
+const META_FL_PHONE_2024 = report('FrontendLead (approx.)', 'https://frontendlead.com/discuss/t/phone-screen-meta-2024/2838', '2024-01');
+const META_FL_HR_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-interview-candidate-for-frontend-role/749', '2023-11'),
+  role: 'Frontend engineer',
+};
+const META_FL_TORONTO_2021: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/meta-fe-feb-2024/2284', '2021-02'),
+  role: 'Front end engineer',
+  location: 'Canada',
+  outcome: 'no offer',
+};
 
 const MICROSOFT_HIRING_TIPS = official('Microsoft: Hiring tips', 'https://careers.microsoft.com/v2/global/en/hiring-tips');
 const MICROSOFT_STUDENTS = official('Microsoft: Student interviewing', 'https://careers.microsoft.com/v2/global/en/hiring-tips/student-interviewing');
@@ -680,6 +950,39 @@ const MICROSOFT_MS9: InterviewProcessSource = {
 };
 const MICROSOFT_ROLE = 'Frontend roles; varies by team';
 const MICROSOFT_MS10 = report('Taro (approx.)', `${MICROSOFT_TARO}/frontend-developer-bengaluru-april-1-2020-no-offer-negative-4d89aa0e/`, '2020-04');
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. Posts 247 and 1129 are one account posted twice; the earlier copy is cited. The Medium post was read through the author's feed.
+const MICROSOFT_MEDIUM_SE2_2026: InterviewProcessSource = {
+  ...report('Medium', 'https://medium.com/@soumakmaji/my-first-interview-experience-with-microsoft-software-engineer-ii-c48480434541', '2026-03'),
+  role: 'Software engineer II (frontend)',
+};
+const MICROSOFT_FL_SENIOR_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-senior-frontend-engineer-interview/2561', '2025-09'),
+  role: 'Senior frontend engineer',
+};
+const MICROSOFT_FL_UI_2025 = report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-ui-interview/2271', '2025-07');
+const MICROSOFT_FL_ENTRY_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-software-engineer-front-end-2nd-round/2145', '2025-06'),
+  role: 'Software engineer (front end), entry level',
+};
+const MICROSOFT_FL_OA_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-frontend-interview-experience/1120', '2024-04'),
+  role: 'Front-end engineer',
+};
+const MICROSOFT_FL_PHONE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-virtual-onsite-frontend/1129', '2024-02'),
+  role: 'Frontend engineer',
+};
+const MICROSOFT_FL_FE2_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-frontend-ii-interview/1114', '2023-12'),
+  role: 'Frontend engineer II',
+};
+const MICROSOFT_FL_WEBXT_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/microsoft-frontend-interview-experience/1126', '2023-11'),
+  role: 'Frontend engineer (WebXT)',
+  location: 'Canada',
+};
 
 const APPLE_TARO = 'https://www.jointaro.com/interviews/companies/apple/experiences';
 // Apple accounts with who and when, 2026-11-13. The Taro pages and the Medium post (through its RSS feed) were re-read on
@@ -765,6 +1068,42 @@ const APPLE_AUSTIN_2026: InterviewProcessSource = {
   role: 'Senior frontend engineer (React), contract',
   location: 'United States',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. PracHub gives July 2026 as its interview month and marks the account "Curated and edited by PracHub".
+const APPLE_FL_SENIOR_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/apple-interview/3035', '2025-12'),
+  role: 'Senior frontend engineer',
+};
+const APPLE_PRACHUB_FULLSTACK_2026: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-experiences/apple-full-stack-engineer-interview-experience-react-js-and-java-coding-rounds', '2026-07'),
+  role: 'Full stack engineer',
+};
+const APPLE_FL_UI_ENGINEER_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/apple-ui-engineer-role/2094', '2025-06'),
+  role: 'UI engineer',
+};
+const APPLE_FL_ROUND1_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/senior-frontend-engineer-round-1-interview-question/1972', '2025-05'),
+  role: 'Senior frontend engineer',
+};
+const APPLE_FL_CANADA_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/apple-front-end-interview-experience/456', '2024-05'),
+  role: 'Front-end engineer',
+  location: 'Canada',
+};
+const APPLE_FL_SENIOR_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/apple-frontend-virtual-onsite/455', '2024-03'),
+  role: 'Senior frontend engineer',
+};
+const APPLE_FL_SCREENS_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-frontend-apple/451', '2024-02'),
+  role: 'Frontend engineer',
+};
+const APPLE_FL_CAROUSEL_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/senior-frontend-interview-experience-at-apple/452', '2023-12'),
+  role: 'Senior frontend engineer',
+};
 
 // Uber, Stripe, ByteDance/TikTok and Booking.com.
 const UBER_GUIDE = official('Uber: Frontend engineering interview guide', 'https://jobs.uber.com/en/uber-interview-guide/frontend-engineering-interview-guide/');
@@ -833,6 +1172,50 @@ const UBER_FE_BENGALURU_2018: InterviewProcessSource = {
   ),
   role: 'Software engineer II (frontend)',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. The Medium post was re-read through the author's feed on 2026-12-01.
+const UBER_MEDIUM_SENIOR_2026: InterviewProcessSource = {
+  ...report('Medium', 'https://medium.com/@anjaliraheja1850/uber-senior-frontend-engineer-interview-experience-2026-ddc9dd742dbd', '2026-08'),
+  role: 'Senior frontend engineer',
+};
+const UBER_FL_FE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-frontend-interview/3510', '2026-05'),
+  role: 'Frontend engineer',
+};
+const UBER_FL_SENIOR_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-senior-frontend-engineer-phone-screen/3429', '2026-04'),
+  role: 'Senior frontend engineer',
+};
+const UBER_FL_SENIOR_FIRST_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-fe-interview-experience/2990', '2025-12'),
+  role: 'Senior software engineer',
+  outcome: 'no offer',
+};
+const UBER_FL_MID_PHONE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-front-end-phone-screen/2963', '2025-12'),
+  role: 'Front end software engineer (mid level)',
+};
+const UBER_FL_SENIOR_SCREEN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/se-swe-interview-experience/2600', '2025-09'),
+  role: 'Senior frontend engineer',
+};
+const UBER_FL_L4_PHONE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-frontend-phone-screen-interview-experience/2152', '2025-06'),
+  role: 'Frontend engineer (L4)',
+};
+const UBER_FL_SENIOR_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-senior-frontend-engineer-onsite-interview/1872', '2025-05'),
+  role: 'Senior frontend engineer',
+};
+const UBER_FL_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/uber-frontend-interview-experience-onsite/1098', '2024-06'),
+  role: 'Frontend engineer',
+};
+const UBER_FL_SE2_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-frontend-at-uber-full/1091', '2023-11'),
+  role: 'Software engineer 2 (frontend)',
+};
 
 const STRIPE_CAREERS = official('Stripe: Careers FAQ', 'https://stripe.com/careers');
 const STRIPE_TARO = 'https://www.jointaro.com/interviews/companies/stripe/experiences';
@@ -899,6 +1282,25 @@ const STRIPE_ST24_WEB_2018: InterviewProcessSource = {
 };
 // Taro lists this account twice (9c09fcb2 and f11f37bd, the same text); only the first is cited.
 const STRIPE_ST25_SENIOR_2022 = report('Taro (approx.)', `${STRIPE_TARO}/senior-frontend-engineer-united-states-april-1-2022-no-offer-negative-9c09fcb2/`, '2022-04');
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. PracHub marks its accounts "Curated and edited by PracHub"; their dates are the interview months the pages give.
+const STRIPE_PRACHUB_FE_2025: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-experiences/stripe-frontend-engineer-interview-experience-passed-the-45-minute-live-coding-phone-screen', '2025-09'),
+  role: 'Frontend engineer',
+};
+const STRIPE_FL_SENIOR_WEB_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/senior-frontend-engineer-stripe-interview/1768', '2025-04'),
+  role: 'Senior software engineer, web',
+};
+const STRIPE_PRACHUB_FULLSTACK_2025: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-experiences/stripe-full-stack-engineer-interview-notification-system-lld-rest-api-and-map-task-debugging-and-a-react-filter', '2025-02'),
+  role: 'Full stack engineer',
+};
+const STRIPE_FL_PHONE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/stripe-front-end-interview/1312', '2024-09'),
+  role: 'Frontend engineer',
+};
 
 const BYTEDANCE_CAMPUS = official('ByteDance: Early careers interview tips', 'https://jobs.bytedance.com/en/campus/interview-tips');
 const BYTEDANCE_TIKTOK_CAMPUS = official('TikTok: Early careers interview tips', 'https://careers.tiktok.com/m/campus/interview-tips');
@@ -989,6 +1391,53 @@ const BYTEDANCE_BD11: InterviewProcessSource = {
   role: 'Front-end software engineer intern',
 };
 const BYTEDANCE_TT13 = report('Taro', `${BYTEDANCE_TARO}/frontend-software-engineer-intern-san-jose-ca-march-15-2025-no-offer-neutral-b48dd88e/`, '2025-03');
+// Added 2026-12-01 from the frontend question search of 2026-11-30. FrontendLead dates are the posts' publication months;
+// the Juejin dates are the months the posts give for the interview. The 2024 FrontendLead new-graduate post reads as a
+// translated re-post, so its date is the month it was posted.
+const BYTEDANCE_FL_SENIOR_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-senior-frontend-technical-phone-screen/3325', '2026-03'),
+  role: 'Senior frontend engineer',
+};
+const BYTEDANCE_FL_SENIOR_CODING_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tik-tok-technical-rounds-for-front-end/2827', '2025-11'),
+  role: 'Senior front end engineer',
+};
+const BYTEDANCE_FL_FE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-frontend-software-engineer/2825', '2025-10'),
+  role: 'Frontend software engineer',
+};
+const BYTEDANCE_FL_HM_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-senior-frontend-hm-screen/2756', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const BYTEDANCE_FL_OA_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/question-clarification-request/2578', '2025-09'),
+  role: 'Frontend engineer',
+};
+const BYTEDANCE_FL_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-fe-interview/2335', '2025-07'),
+  role: 'Software engineer, frontend',
+};
+const BYTEDANCE_FL_DESIGN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-fe-systems-design-interview/2336', '2025-07'),
+  role: 'Software engineer, frontend',
+};
+const BYTEDANCE_FL_TRUST_SAFETY_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-front-end-software-engineer-trust-and-safety-phone-screen/2195', '2025-06'),
+  role: 'Front end software engineer, Trust and Safety',
+};
+const BYTEDANCE_JJ_FE_2025: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7470742512538648576', '2025-02'),
+  role: 'Frontend engineer',
+};
+const BYTEDANCE_FL_NEW_GRAD_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bytedance-interview-new-grad/570', '2024-03'),
+  role: 'Frontend engineer, new graduate',
+};
+const BYTEDANCE_JJ_INTERN_2024: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7344908667039432719', '2024-03'),
+  role: 'Frontend intern',
+};
 
 const BOOKINGCOM_JOURNEY = official('Booking.com: Start your journey', 'https://careers.booking.com/start-your-journey/');
 const BOOKINGCOM_TARO = 'https://www.jointaro.com/interviews/companies/bookingcom/experiences';
@@ -1141,6 +1590,49 @@ const INTUIT_BLIND_CRAFT_2022: InterviewProcessSource = {
   ...report('Blind', 'https://www.teamblind.com/post/intuit-craft-demo-tips-swe-2-pqztez7j', '2022-09'),
   role: 'Software engineer 2',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. The LinkedIn posts were re-read on 2026-12-01; their dates are the posting months. The Hashnode, Medium and GeeksforGeeks bodies were saved on 2026-11-30.
+const INTUIT_FL_SE2_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/intuit-interview-experience/3077', '2026-01'),
+  role: 'Software engineer II',
+};
+const INTUIT_FL_FE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/frontned-interiew-at-intuit/3025', '2025-12'),
+  role: 'Frontend engineer',
+};
+const INTUIT_FL_SENIOR_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/senior-front-end-software-engineer-interview-experience/1709', '2025-04'),
+  role: 'Senior front end software engineer',
+  outcome: 'no offer',
+};
+const INTUIT_FL_L5_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/intuit-frontend-l5/1689', '2025-04'),
+  role: 'Senior software engineer (frontend), L5',
+};
+const INTUIT_LI_SE2_2025: InterviewProcessSource = {
+  ...report('LinkedIn', 'https://www.linkedin.com/posts/arunm-engineer_frontend-interviewexperience-interviewproblems-activity-7314141448386318336-uCPJ', '2025-04'),
+  role: 'Software engineer 2 (frontend)',
+};
+const INTUIT_LI_SENIOR_2025: InterviewProcessSource = {
+  ...report('LinkedIn', 'https://www.linkedin.com/posts/saiteja2145_interviewexperience-frontenddevelopment-activity-7313508065582952450-t4SJ', '2025-04'),
+  role: 'Senior software engineer (frontend)',
+};
+const INTUIT_HASHNODE_SDE2_2024: InterviewProcessSource = {
+  ...report('Hashnode', 'https://jaynil-gaglani.hashnode.dev/frontend-interview-experience-at-intuit', '2024-01'),
+  role: 'SDE 2 (frontend)',
+  location: 'India',
+};
+const INTUIT_GFG_INTERN_2023: InterviewProcessSource = {
+  ...report('GeeksforGeeks', 'https://www.geeksforgeeks.org/interview-experiences/intuit-interview-experience-for-summer-internship-2023/', '2023-08'),
+  role: 'Intern (summer 2023)',
+  location: 'India',
+};
+const INTUIT_MEDIUM_SENIOR_2023: InterviewProcessSource = {
+  ...report('Medium', 'https://medium.com/@shejwal1shivshankar/senior-frontend-engineer-interview-experience-intuit-9d9a4fa36c29', '2023-06'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+};
 
 const SERVICENOW_TARO = 'https://www.jointaro.com/interviews/companies/servicenow/experiences';
 // ServiceNow accounts with who and when, 2026-11-13. The Taro pages and the four Blind threads were re-read that day;
@@ -1225,6 +1717,27 @@ const SERVICENOW_BLIND_STAFF_2021 = report(
   'https://www.teamblind.com/post/servicenow-phone-screen-staff-engineer-interview-8msftqw8',
   '2021-09',
 );
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. PracHub gives October 2026 for the loop and marks it "Curated and edited by PracHub"; the LinkedIn and LeetCode posts were re-read on 2026-12-01.
+const SERVICENOW_PRACHUB_SENIOR_2026: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-experiences/servicenow-frontend-engineer-interview-lru-cache-javascript-scoping-and-an-accepted-offer', '2026-10'),
+  role: 'Frontend engineer (senior)',
+  location: 'United States',
+  outcome: 'accepted offer',
+};
+const SERVICENOW_FL_PHONE_2025 = report('FrontendLead', 'https://frontendlead.com/discuss/t/phone-round-at-service-now/3037', '2025-12');
+const SERVICENOW_LI_SDE2_2025: InterviewProcessSource = {
+  ...report('LinkedIn', 'https://www.linkedin.com/posts/arunm-engineer_interviewexperience-collab-javascript-activity-7367045810674466820-BusK', '2025-08'),
+  role: 'SDE-II (frontend)',
+  outcome: 'no offer',
+};
+const SERVICENOW_LC_HYDERABAD_2025: InterviewProcessSource = {
+  ...report('LeetCode', 'https://leetcode.com/discuss/post/6438636/', '2025-02'),
+  role: 'Software engineer',
+  location: 'India',
+  outcome: 'no offer',
+};
 
 // Revolut's Taro pages are anonymous interview reviews re-posted with Taro's own city and date, so the reporter shows
 // no place for them (TARO_UNRELIABLE_LOCATION). The Taro pages and both Blind posts were read again on 2026-11-13.
@@ -1582,6 +2095,17 @@ const JPMORGAN_J30_AVP_2024: InterviewProcessSource = {
   role: 'AVP, SDE3 (Java)',
   location: 'India',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. Post 2459 dates its machine-coding round to 1 August 2025. The LinkedIn repost of a SWE II account was re-read on 2026-12-01; it reports an offer without saying it was accepted.
+const JPMORGAN_LI_SWE2_2026: InterviewProcessSource = {
+  ...report('LinkedIn', 'https://www.linkedin.com/posts/tech-jobs-referrals_reposting-this-excellent-swe-2-interview-activity-7417879877133012992-N5yH', '2026-01'),
+  role: 'Software engineer II (frontend, React)',
+};
+const JPMORGAN_FL_SDE3_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/jpmc-interview-experience-sde-iii/2459', '2025-08'),
+  role: 'SDE III (frontend)',
+};
 
 // Agoda. The live careersatagoda.com returns a Cloudflare 403 to automated readers, so the careers pages were read
 // from archive captures (the interview-process post captured 2026-04-06, the interview guide 2026-10-19, the hiring
@@ -1727,6 +2251,18 @@ const AGODA_T6_FULL_STACK_2024: InterviewProcessSource = {
   ...report('Taro', `${AGODA_TARO}/senior-full-stack-software-engineer-thailand-october-3-2024-no-offer-negative-0f06eef4/`, '2024-10'),
   role: 'Senior full-stack software engineer',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. The enginebogie account was read through its JSON on 2026-11-30 and gives no place; it dates the round to 14 August 2025.
+const AGODA_FL_SENIOR_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/agoda-frontend-interview/2566', '2025-09'),
+  role: 'Senior frontend developer',
+};
+const AGODA_EB_SENIOR_2025: InterviewProcessSource = {
+  ...report('enginebogie', 'https://enginebogie.com/interview/experience/agoda-senior-frontend-developer/399', '2025-08'),
+  role: 'Senior frontend developer',
+  outcome: 'no offer',
+};
 
 // Shopee (Sea Group). Research: docs/references/shopee-questions-and-process-2026-10.md. Every label is 28
 // characters or shorter because the Evidence cell does not wrap at 360px.
@@ -1837,6 +2373,30 @@ const SHOPEE_S31_OA_2020: InterviewProcessSource = {
   role: 'Backend engineer',
   location: 'Singapore',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md). The
+// Juejin and 2021 Nowcoder bodies were saved on 2026-11-30; the 2025 Nowcoder post and the InterviewX page were re-read
+// on 2026-12-01. The 2024 written-test post names no role. S43 reports an offer without saying it was accepted.
+const SHOPEE_S42_WRITTEN_TEST_2024 = report('Juejin', 'https://juejin.cn/post/7385499574879715369', '2024-06');
+const SHOPEE_S43_SOCIAL_2022: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7142690757722243102', '2022-09'),
+  role: 'Frontend engineer (social hire)',
+};
+const SHOPEE_S44_JUEJIN_2022: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7087566369188757540', '2022-04'),
+  role: 'Frontend engineer',
+};
+const SHOPEE_S45_CAMPUS_2021: InterviewProcessSource = {
+  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353158292002250752', '2021-08'),
+  role: 'Frontend engineer (campus hire)',
+};
+const SHOPEE_S46_CAMPUS_2025: InterviewProcessSource = {
+  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/815712626595414016', '2025-11'),
+  role: 'Frontend engineer (campus hire)',
+};
+const SHOPEE_S47_CAMPUS_2026: InterviewProcessSource = {
+  ...report('InterviewX', 'https://www.interviewx.cn/interview/2321', '2026-01'),
+  role: 'Frontend engineer (campus hire)',
+};
 
 // OpenAI's interview guide answers 403 to automated clients; its sentences were read on the Wayback Machine copy
 // of 2026-10-09. Blind posts written before the interview are cited only for the plan the recruiter gave.
@@ -1940,6 +2500,13 @@ const OPENAI_PH_CHATBOT_2026: InterviewProcessSource = {
   role: 'Software engineer',
   outcome: 'no offer',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted.
+const OPENAI_FL_RECRUITER_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/openai-frontend-phone-screen/2897', '2025-11'),
+  role: 'Senior frontend engineer',
+};
 
 // Netflix publishes a process only for new graduates and interns. Netflix-tagged Blind commenters say teams run
 // their own loops, so every experienced-hire row names the account it comes from.
@@ -1997,6 +2564,33 @@ const NETFLIX_NF12_FULLSTACK_2024: InterviewProcessSource = {
   ...report('Aced', 'https://www.aced.io/experiences/netflix-senior-software-engineer-interview-de66d8', '2024-12'),
   role: 'Senior full-stack engineer (L5)',
   location: 'United States',
+};
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. Post 2357 dates its screen to summer 2025 without a month.
+const NETFLIX_FL_UI_TPS_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/ui-interview-netflix-tps/3641', '2026-09'),
+  role: 'UI engineer',
+};
+const NETFLIX_FL_UI_L4_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/netflix-ui-engineer-l4-phone-screen/3635', '2026-09'),
+  role: 'UI engineer (L4)',
+};
+const NETFLIX_FL_SENIOR_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/netflix-senior-software-engineer-frontend-phone-screen/3373', '2026-04'),
+  role: 'Senior software engineer (frontend)',
+};
+const NETFLIX_FL_L4_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/netflix-fe-interview-l4/2396', '2025-08'),
+  role: 'Frontend engineer (L4)',
+};
+const NETFLIX_FL_UI_SUMMER_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/netflix-ui-engineer-phone-screen-summer-2025/2357', '2025-08'),
+  role: 'UI engineer (L4)',
+};
+const NETFLIX_FL_NEW_GRAD_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/netflix-fullstack-engineer-new-grad-onsite/1753', '2025-04'),
+  role: 'Full stack engineer, new graduate',
 };
 
 // ElevenLabs accounts cover full-stack, software engineering and a few other titles. The Aced dates are the
@@ -2112,6 +2706,13 @@ const WAYMO_WM4_INTERN_2022 = report(
   'https://www.jointaro.com/interviews/companies/waymo/experiences/software-engineering-intern-united-states-september-12-2022-no-offer-positive-279c47ab/',
   '2022-09',
 );
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted.
+const WAYMO_FL_FULLSTACK_PHONE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/waymo-full-stack-software-engineer-phone-screen/2196', '2025-06'),
+  role: 'Full-stack software engineer (L4)',
+};
 
 // Anduril accounts are all US. Taro reports are Glassdoor re-hosts; the 2022 and 2025 ones carry placeholder dates.
 const ANDURIL_EARLY_CAREERS = official('Anduril early careers FAQ', 'https://www.anduril.com/early-careers');
@@ -2584,6 +3185,37 @@ const AIRBNB_AB19_SCREEN_2019: InterviewProcessSource = {
 };
 // An Airbnb-badged commenter describing the technical experience interview, hedged in the comment itself; no role.
 const AIRBNB_AB20_COMMENT_2024 = report('Blind comment', 'https://www.teamblind.com/post/airbnb-coding-interviews-yf2ppofe', '2024-03');
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
+// FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
+// translated re-posts keep the month they were posted. The tabs task has five accounts from 2023 to 2025.
+const AIRBNB_FL_SENIOR_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/airbnb-interview-experience/2730', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_SENIOR_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/airbnb-frontend-onsite-interview-experience/2224', '2025-07'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_L5_PHONE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/airbnb-frontend-engineer-phone-screen/1797', '2025-05'),
+  role: 'Frontend engineer (L5)',
+};
+const AIRBNB_FL_PHONE_MARCH_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/airbnb-phone-screening/1608', '2025-03'),
+  role: 'Frontend engineer (L5)',
+};
+const AIRBNB_FL_PHONE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/airbnb-frontend-interview-experience/312', '2024-04'),
+  role: 'Frontend engineer',
+};
+const AIRBNB_FL_FULLSTACK_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/frontend-interview-at-airbnb-experience/319', '2024-01'),
+  role: 'Full stack engineer (L6), frontend role',
+};
+const AIRBNB_FL_VIDEO_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-experience-at-airbnb/316', '2023-12'),
+  role: 'Frontend engineer',
+};
 
 // Disney: research and sources in docs/references/disney-questions-and-process-2026-11.md. The accounts come from many
 // teams and years, and each keeps the unit it names. Taro pages are reviews re-hosted on Taro, re-read on 2026-11-12; a
@@ -3020,6 +3652,12 @@ const BINANCE_C10_CARD_2021: InterviewProcessSource = {
   location: 'Taiwan',
 };
 const BINANCE_FE_ROLE = 'Frontend engineers in the accounts';
+// Added 2026-12-01 from the frontend question search of 2026-11-30. The pohsiu0709 account was read through the
+// author's Medium feed; it covers 2020 without a month, so its date is approximate.
+const BINANCE_MEDIUM_POHSIU_2020: InterviewProcessSource = {
+  ...report('Medium (approx.)', 'https://pohsiu0709.medium.com/%E5%89%8D%E7%AB%AF%E9%9D%A2%E8%A9%A6%E5%BF%83%E5%BE%97%E6%96%87-2020-%E6%87%89%E8%A9%B2%E4%B9%9F%E7%AE%97-3d893746969e', '2020-01'),
+  role: 'Frontend engineer',
+};
 
 // Verkada, added 2026-11-26 from docs/references/verkada-questions-and-process-2026-11.md (ids in the trailing comments).
 // The guide names no source (sourceDisplay: 'year'): these constants feed the years, the counts and the checks, and
@@ -3472,6 +4110,75 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Implement Array.prototype.map', path: '/javascript/coding/js-array-prototype-map' },
       },
       {
+        id: 'typeahead-search-bar',
+        round: 'Phone screen',
+        kind: 'UI build',
+        topic: 'Typeahead search bar',
+        question:
+          'Build a typeahead input that filters suggestions by prefix on each keystroke, fills the input when a suggestion is clicked and hides the list when the input is empty; the follow-up adds arrow-key and Enter support. A 2026 new-graduate onsite asked for a shopping search bar with the ten most relevant products, then real data from an API with debouncing.',
+        sources: [AMAZON_FL_SENIOR_PHONE_2026, AMAZON_PRACHUB_NEW_GRAD_2026],
+        practice: { label: 'Autocomplete with debounce and keyboard', path: '/react/coding/react-autocomplete-search-starter' },
+      },
+      {
+        id: 'flashcard-app',
+        round: 'Phone screen',
+        kind: 'UI build',
+        topic: 'Flashcard app',
+        question: 'Build a flashcard application in React or plain JavaScript.',
+        sources: [AMAZON_FL_L5_PHONE_2026],
+        practice: { label: 'Flashcard app: state and reveal (design)', path: '/system-design/flashcard-language-trainer' },
+      },
+      {
+        id: 'design-system-like-button',
+        round: 'Phone screen',
+        kind: 'UI build',
+        topic: 'Like button for a design system',
+        question:
+          'Design a Like button for a design system: callers pass callbacks, the button keeps its liked state, runs one callback or the other depending on that state, and flips it on click.',
+        sources: [AMAZON_FL_FEE2_SCREEN_2025],
+        practice: { label: 'Like button with a toggle (React)', path: '/react/coding/react-like-button' },
+      },
+      {
+        id: 'address-book',
+        round: 'Phone screen',
+        kind: 'UI build',
+        topic: 'Address book with validation',
+        question:
+          'Build an address book in React end to end, including fake API calls to a backend. An online assessment version in plain JavaScript was a vendor phone directory: name, mobile and email fields under strict validation rules, an error box shown and hidden, a reset after a valid submit, and new contacts appended in order to a summary table.',
+        sources: [AMAZON_FL_L5_PHONE_2025, AMAZON_FL_FEE2_OA_2025, AMAZON_FL_FEE2_PHONE_MAY_2025],
+        practice: { label: 'Contact form with validation and an HTTP call', path: '/react/coding/react-contact-form-starter' },
+      },
+      {
+        id: 'dom-queries-by-hand',
+        round: 'Phone screen',
+        kind: 'JavaScript',
+        topic: 'DOM queries by hand',
+        question:
+          'Implement getElementsByStyle(property, value), which returns every element whose computed style matches, for example all white text. Related prompts: check whether an element exists in a DOM tree, and walk an HTML DOM tree to find the parent of the element with a given class.',
+        sources: [AMAZON_FL_LIVE_CODING_2025, AMAZON_FL_SE5_LOOP_2026, AMAZON_FL_L4_ONSITE_2025],
+        practice: { label: 'Find a node in a DOM tree', path: '/javascript/coding/js-dom-find-node' },
+      },
+      {
+        id: 'dropdown-from-image',
+        round: 'Phone screen',
+        kind: 'UI build',
+        topic: 'Dropdown from an image',
+        question:
+          'Given an image of a dropdown, build it with HTML, CSS and JavaScript or React, with the stress on clean structure, semantic HTML and gathering requirements. An online assessment also had a dropdown component next to a contact form.',
+        sources: [AMAZON_FL_FEE2_REJECT_2025, AMAZON_FL_FE2_REJECT_APR_2025],
+        practice: { label: 'Dropdown in JavaScript and React', path: '/react/coding/react-vanilla-dropdown-port' },
+      },
+      {
+        id: 'pub-sub-class',
+        round: 'Phone screen',
+        kind: 'JavaScript',
+        topic: 'Publish/subscribe class',
+        question:
+          'Implement a pub/sub system with subscribe(eventName, callback), unsubscribe(eventName, callback) and publish(eventName, data) in a clean class. Edge cases: duplicate subscribers, and unsubscribing while publishing.',
+        sources: [AMAZON_FL_FEE2_PHONE_PASS_2025],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
+      },
+      {
         id: 'language-tabs-modal',
         round: 'Loop: coding interviews',
         kind: 'UI build',
@@ -3663,6 +4370,35 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Filterable and searchable list in React', path: '/react/coding/react-filterable-user-list' },
       },
       {
+        id: 'wishlist-and-form-validation',
+        round: 'Loop: coding interviews',
+        kind: 'UI build',
+        topic: 'Wishlist UI and form validation',
+        question: 'In a frontend coding and design round, design form validation and build a wishlist UI.',
+        sources: [AMAZON_FL_FEE2_2026],
+        practice: { label: 'A cart-style list: add, remove, totals (React)', path: '/react/coding/react-shopping-cart' },
+      },
+      {
+        id: 'serializers-json-and-html',
+        round: 'Loop: coding interviews',
+        kind: 'JavaScript',
+        topic: 'JSON.stringify and HTML serialisers',
+        question:
+          'Implement JSON.stringify from scratch; the same loop asked for a node type and a serialiser from a { tag, children } tree to an HTML string. A senior onsite asked the reverse: turn given HTML into JSON.',
+        sources: [AMAZON_FL_SDE2_FE_2025, AMAZON_FL_SR_FEE_2025],
+        practice: { label: 'JSON.stringify from scratch', path: '/javascript/coding/js-json-stringify' },
+      },
+      {
+        id: 'order-history-infinite-scroll',
+        round: 'Loop: coding interviews',
+        kind: 'UI build',
+        topic: 'Order history with infinite scroll',
+        question:
+          'Build a page of past orders that fetches older orders as the user scrolls, and discuss the initial load, pagination, caching the scroll position and edge cases.',
+        sources: [AMAZON_LC_FEE2_LOOP_2025],
+        practice: { label: 'Infinite scroll list design', path: '/system-design/infinite-scroll-list' },
+      },
+      {
         id: 'image-service-design',
         round: 'Loop: front-end system design',
         kind: 'Frontend system design',
@@ -3701,6 +4437,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Design a file browser for the web. It replaced a backend design question once the candidate mentioned frontend experience, but the account says the questions that followed were mostly on the backend.',
         sources: [AMAZON_SEATTLE_2024],
         practice: { label: 'Web file browser design', path: '/system-design/web-file-browser' },
+      },
+      {
+        id: 'notification-snackbars-design',
+        round: 'Loop: front-end system design',
+        kind: 'Frontend system design',
+        topic: 'Notification snackbars',
+        question:
+          'Design notification snackbars: at most five on screen (newest first), each closing itself after a set time, with info, warning and alert levels, raised from any component in the app. Follow-up: what happens when more than five arrive at once?',
+        sources: [AMAZON_FL_AWS_DESIGN_2026],
+        practice: { label: 'Toast notification system design', path: '/system-design/notification-toast-system' },
       },
     ],
     // Left out: "Tell me about a time you went about the status quo?" (Seattle, 2019), whose wording is unclear, and
@@ -3938,6 +4684,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React like button', path: '/react/coding/react-like-button' },
       },
       {
+        id: 'dataset-image-gallery',
+        round: 'Online assessment',
+        kind: 'UI build',
+        topic: 'Image gallery from a dataset',
+        question:
+          'As a first-round take-home, build a page that shows a gallery of images from a machine-learning dataset the company supplied. The candidate spent about five hours on it.',
+        sources: [TESLA_FL_TAKE_HOME_2024],
+        practice: { label: 'Responsive image grid in CSS', path: '/css/coding/css-grid-card-gallery' },
+      },
+      {
         id: 'two-duplicate-numbers',
         round: 'Technical screen',
         kind: 'Algorithm',
@@ -3945,6 +4701,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Find the two numbers that appear twice in an array, the coding question of a one-hour video interview.',
         sources: [TESLA_T2_FE_2021],
         practice: { label: 'Remove duplicates with a Set', path: '/javascript/coding/js-unique-array' },
+      },
+      {
+        id: 'time-slot-selector',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Time slot selector from an API',
+        question:
+          'In React, fetch the available time slots from an API and let the user pick one, moving between dates. The round gave five minutes to background and forty to coding.',
+        sources: [TESLA_FL_FE_2026],
+        practice: { label: 'Date picker with month navigation (React)', path: '/react/coding/react-journey-date-calendar' },
+      },
+      {
+        id: 'infinite-scroll-react',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Infinite scroll over a growing list',
+        question:
+          'In a live React session with documentation allowed, implement infinite scrolling over a list that keeps growing.',
+        sources: [TESLA_PRACHUB_FULLSTACK_2025],
+        practice: { label: 'Infinite scroll list design', path: '/system-design/infinite-scroll-list' },
       },
       {
         id: 'styled-react-component',
@@ -3966,6 +4742,27 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [TESLA_T3_FE_2025],
         practice: { label: 'Fetch and render a list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'flex-reorder-and-sibling-colours',
+        round: 'Final loop: frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'Flexbox reorder and sibling colours',
+        question:
+          'Two short CSS tasks: with flexbox, put boxes A and B side by side on a large screen and stack B above A on a small one; then give three sibling elements different colours without adding classes or ids.',
+        sources: [TESLA_FL_FOUR_ROUNDS_2024],
+        practice: { label: 'Responsive layout with Flexbox', path: '/css/coding/css-flexbox-navbar' },
+      },
+      {
+        id: 'promises-and-dom-events',
+        round: 'Final loop: frontend coding',
+        kind: 'JavaScript',
+        topic: 'Promises, async/await and DOM events',
+        question:
+          'Concept questions on JavaScript and the DOM, closures and event handling among them, and in a later round how to use promises and async/await.',
+        promptNotShared: true,
+        sources: [TESLA_FL_FOUR_ROUNDS_2024],
+        practice: { label: 'Promises and async/await', path: '/javascript/trivia/js-promises-async-await' },
       },
       {
         id: 'deque-card-game',
@@ -3993,6 +4790,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Design a system for a car rental company, the last of three back-to-back interviews in a front-end developer loop.',
         sources: [TESLA_T4_FE_2024],
         practice: { label: 'Design a car rental booking frontend', path: '/system-design/car-rental-booking-frontend' },
+      },
+      {
+        id: 'three-step-order-page',
+        round: 'Final loop: frontend system design',
+        kind: 'Frontend system design',
+        topic: 'Three-step order page',
+        question:
+          'A page orders a car in three side-by-side steps (address book, payment, confirmation); while one step is active, the others are greyed out and disabled. Explain how you would design its front-end architecture.',
+        sources: [TESLA_FL_FOUR_ROUNDS_2024],
+        practice: { label: 'Checkout flow architecture (design)', path: '/system-design/resilient-checkout-payment-flow' },
       },
       {
         id: 'semantic-html5-tags',
@@ -4098,6 +4905,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Ways to reach the n-th stair',
         question: 'Count the ways to reach the n-th stair of a staircase.',
         sources: [TESLA_C1_SDE1_2020],
+      },
+      {
+        id: 'json-stringify',
+        kind: 'JavaScript',
+        topic: 'JSON.stringify by hand',
+        question: 'Write JSON.stringify by hand, after asking which value types it must support.',
+        sources: [TESLA_FL_STRINGIFY_2024],
+        practice: { label: 'JSON.stringify from scratch', path: '/javascript/coding/js-json-stringify' },
       },
     ],
     behaviouralQuestions: [
@@ -4621,6 +5436,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Angular lifecycle hooks', path: '/angular/trivia/angular-lifecycle-hooks' },
       },
       {
+        id: 'counter-then-redux',
+        round: 'JavaScript, React and web fundamentals',
+        kind: 'React build',
+        topic: 'Counter, then the same in Redux',
+        question: 'Build a small counter application in React, then implement the same counter with Redux.',
+        sources: [WALMART_TUF_SDE3_2026],
+        practice: { label: 'React counter', path: '/react/coding/react-counter' },
+      },
+      {
+        id: 'browser-history-navigation',
+        round: 'JavaScript, React and web fundamentals',
+        kind: 'JavaScript',
+        topic: 'Browser history by hand',
+        question:
+          'Implement a browser-history feature with methods to move back and forward by a given number of steps.',
+        sources: [WALMART_LI_SDE3_2024],
+        practice: { label: 'A history with a cursor (undo and redo)', path: '/javascript/coding/js-text-editor-undo-redo' },
+      },
+      {
         id: 'async-await-single-thread',
         round: 'DSA round',
         kind: 'JavaScript',
@@ -4674,6 +5508,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'The CSS box model', path: '/css/trivia/css-box-model' },
       },
       {
+        id: 'innerhtml-and-document-write',
+        round: 'Technical rounds',
+        kind: 'Web fundamentals',
+        topic: 'innerHTML against document.write',
+        question:
+          'Using JavaScript, how do you write into an existing HTML element, and how do you write into the HTML output? Asked in an off-campus loop\'s first technical round.',
+        sources: [WALMART_GFG_SDE_2024],
+        practice: { label: 'innerHTML, document.write and safer DOM APIs', path: '/javascript/trivia/js-xss-dom-sinks' },
+      },
+      {
         id: 'angular-feature-until-tests-pass',
         round: 'Online assessment (2026 accounts)',
         kind: 'Practical coding',
@@ -4721,6 +5565,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Say what basic ES6 code snippets print, on closures, hoisting and object methods, in a 30-minute exploratory call.',
         sources: [WALMART_W12_REACT_NATIVE],
         practice: { label: 'this in detached methods', path: '/javascript/trivia/js-this-keyword' },
+      },
+      {
+        id: 'job-board-load-more',
+        round: 'Coding screen',
+        kind: 'UI build',
+        topic: 'Job board with load more',
+        question:
+          'Build a job board that shows the latest postings from a given public API, with a "load more" option, after questions on past projects and React reconciliation.',
+        sources: [WALMART_FL_STAFF_2026],
+        practice: { label: 'Paging a list with load more (design)', path: '/system-design/infinite-scroll-list' },
       },
       {
         id: 'html-css-component-then-list',
@@ -5065,6 +5919,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
+        id: 'coloured-characters-and-worker',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Coloured characters, then a worker',
+        question:
+          'Colour every character of a string in an order taken from an array and add it to the page, with extra visual features added on the spot. Then a page freezes while it computes large data for charts: the expected answer moved that work to a Web Worker.',
+        sources: [GOOGLE_FL_UXE_2025],
+        practice: { label: 'Moving heavy work to a Web Worker', path: '/javascript/trivia/js-web-workers-basics' },
+      },
+      {
+        id: 'array-iterator-next',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'An iterator with next()',
+        question: 'Implement a next() method that walks an array one item per call, keeping the position in a closure.',
+        sources: [GOOGLE_FL_PHONE_2024],
+        practice: { label: 'Closures that keep state between calls', path: '/javascript/trivia/js-closures' },
+      },
+      {
         id: 'combine-callback-results',
         round: 'Interview loop',
         kind: 'JavaScript',
@@ -5139,6 +6012,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Critical rendering path',
         question: 'Later in the same frontend round, talk about the critical rendering path and ways to optimise it.',
         sources: [GOOGLE_GO7],
+        practice: { label: 'Parsing, render blocking and the first paint', path: '/html/trivia/html-parsing-rendering' },
         answerGuide: 'frontend-performance-network-security',
       },
       {
@@ -5192,12 +6066,90 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [GOOGLE_GO1],
       },
       {
+        id: 'file-explorer-tree',
+        round: 'Interview loop',
+        kind: 'React build',
+        topic: 'File explorer tree component',
+        question:
+          'Build a component that renders nested files and folders as an indented tree: folders expand and collapse on click, folders come before files, each group is sorted by name, and empty folders are allowed. Senior follow-ups: load children lazily with a loading state, make the tree accessible (tree role, aria-expanded, keyboard focus), add a search, and plan the tests.',
+        sources: [GOOGLE_FL_L4_2025, GOOGLE_FL_SENIOR_ROUND_2025, GOOGLE_FL_SENIOR_ONSITE_2025, GOOGLE_FL_X_ONSITE_2025, GOOGLE_FL_FE_2025, GOOGLE_FL_L5_ONSITE_2024],
+        practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
+      },
+      {
+        id: 'doodle-game',
+        round: 'Interview loop',
+        kind: 'UI build',
+        topic: 'Doodle-style browser game',
+        question:
+          'Build a Google Doodle, a small game on the search page, in HTML, CSS and JavaScript on a whiteboard, with follow-up questions. It was the only frontend round of an algorithm-heavy loop.',
+        sources: [GOOGLE_FL_ONSITE_2020],
+        practice: { label: 'Build a small grid game (Snake)', path: '/react/coding/react-snake-game' },
+      },
+      {
+        id: 'pub-sub-async-subscribers',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'Pub/sub with async subscribers',
+        question:
+          'Write a publish/subscribe (or observer) class, then make publishing run the subscribers one after another even when they are async, and test its public API.',
+        sources: [GOOGLE_FL_FINAL_2024, GOOGLE_FL_ONSITE_2024, GOOGLE_FL_L5_SCREEN_2025],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
+      },
+      {
+        id: 'first-success-by-priority',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'Parallel requests, first success by priority',
+        question:
+          'Given API URLs in priority order, call them all in parallel and return the result of the highest-priority request that succeeds; reject only when every request fails.',
+        sources: [GOOGLE_FL_L5_ONSITE_2024],
+        practice: { label: 'Promise.any: first success, reject when all fail', path: '/javascript/coding/js-promise-any' },
+      },
+      {
+        id: 'query-selector-without-built-ins',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'querySelector without the built-ins',
+        question:
+          'Without getElementById, getElementsByClassName or querySelector, find a node by id, then every node with a class, then support a descendant selector such as #myNode .myClass.',
+        sources: [GOOGLE_FL_ONSITE_2024, GOOGLE_FL_UXE_EARLY_2024],
+        practice: { label: 'querySelectorAll polyfill', path: '/javascript/coding/js-selector-polyfill-qsa-3' },
+      },
+      {
+        id: 'set-interval-by-hand',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'setInterval and clearInterval by hand',
+        question: 'Implement setInterval and clearInterval in vanilla JavaScript without using the built-in versions.',
+        sources: [GOOGLE_FL_REFERRAL_2024],
+        practice: { label: 'Timer registry with your own ids', path: '/javascript/coding/js-timer-manager' },
+      },
+      {
         id: 'drone-shopping-app',
         round: 'System design',
         kind: 'Product design',
         topic: 'Drone shopping app',
         question: 'Design an app like Google Express in which drones shop for the items you order.',
         sources: [GOOGLE_ONSITE_2019],
+      },
+      {
+        id: 'news-feed-design',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'News feed front-end design',
+        question: 'Design the front end of a Facebook-style news feed.',
+        sources: [GOOGLE_FL_SENIOR_ONSITE_2025],
+        practice: { label: 'News feed design', path: '/system-design/news-feed-timeline' },
+      },
+      {
+        id: 'shared-storage-usage-ui',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'Shared storage usage UI',
+        question:
+          'Drive, Photos and Gmail share one storage quota. Design a UI that shows the storage used and warns the user when space runs low.',
+        sources: [GOOGLE_FL_SENIOR_VIRTUAL_2023],
+        practice: { label: 'Designing a usage view for customers', path: '/system-design/electric-meter-usage-portal' },
       },
       {
         id: 'dom-number-table',
@@ -5222,6 +6174,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Write Minesweeper\'s reveal(): return how many tiles a click shows, where clicking a bomb ends the game and clicking a zero reveals its neighbours.',
         sources: [GOOGLE_FE_THREAD],
+        practice: { label: 'Minesweeper with flood opening', path: '/react/coding/react-minesweeper' },
       },
       {
         id: 'link-click-in-browser',
@@ -5238,6 +6191,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Implement the outline view of a Google Doc page.',
         sources: [GOOGLE_FE_THREAD],
         practice: { label: 'Document outline built from its headings', path: '/react/coding/react-doc-outline' },
+      },
+      {
+        id: 'colour-channel-buttons',
+        kind: 'UI build',
+        topic: 'Buttons that change colour channels',
+        question: 'In vanilla JavaScript, wire four buttons that each raise or lower one colour value of a div.',
+        sources: [GOOGLE_FL_FE_2025],
+        practice: { label: 'Buttons that step a value and recolour (React)', path: '/react/coding/react-progress-bar-thresholds' },
       },
     ],
     // Google's own example questions stay in the Googleyness decoder on the guide; these are the ones accounts report.
@@ -5427,6 +6388,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         answerGuide: 'twin-dom-tree-node',
       },
       {
+        id: 'curry',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'Curry',
+        question: 'Implement curry; the final round of an internship loop asked it together with memoization.',
+        sources: [META_FL_INTERN_2024],
+        practice: { label: 'Curry function', path: '/javascript/coding/js-curry-function' },
+      },
+      {
         id: 'closures',
         round: 'Internship recruiter call',
         kind: 'JavaScript',
@@ -5543,6 +6513,45 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Roll statuses up a tree', path: '/javascript/coding/js-dubbing-review-status' },
       },
       {
+        id: 'filter-by-exclusions',
+        round: 'Initial technical screen',
+        kind: 'JavaScript',
+        topic: 'Filtering items by exclusions',
+        question:
+          'Given an array of item objects and an array of { k, v } exclusions, return the items that match none of the exclusions. Then make the slow nested-loop version fast, for example by indexing the exclusions in a map of sets, and give its complexity.',
+        sources: [META_FL_ONSITE_2026, META_FL_E5_PHONE_2025, META_FL_L5_ONSITE_2025, META_FL_QUESTIONS_2024, META_FL_NEW_GRAD_2024],
+        practice: { label: 'Map and Set for fast lookups', path: '/javascript/trivia/js-map-set-get' },
+      },
+      {
+        id: 'debounce-then-throttle',
+        round: 'Initial technical screen',
+        kind: 'JavaScript',
+        topic: 'Debounce, then throttle',
+        question:
+          'Implement debounce, then throttle as a follow-up. One onsite asked for throttle variations, including one that delays even the first call.',
+        sources: [META_FL_E5_PHONE_AUG_2025, META_FL_E5_ONSITE_2025, META_FL_REJECTION_2024],
+        practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
+        id: 'promise-class',
+        round: 'Initial technical screen',
+        kind: 'JavaScript',
+        topic: 'Promise class from scratch',
+        question: 'Write your own Promise class in JavaScript.',
+        sources: [META_FL_PHONE_2024],
+        practice: { label: 'Implement a Promise from scratch', path: '/javascript/coding/js-promise-polyfill' },
+      },
+      {
+        id: 'two-flashing-buttons',
+        round: 'Initial technical screen',
+        kind: 'React build',
+        topic: 'Two flashing buttons with calculations',
+        question:
+          'In React and without a UI library, place two buttons side by side that flash different colours; clicking one renders some calculations on the page.',
+        sources: [META_FL_TORONTO_2021],
+        practice: { label: 'Buttons that update a computed value (React)', path: '/react/coding/react-dynamic-counter-buttons' },
+      },
+      {
         id: 'dom-traversal-collect-nodes',
         round: 'Full loop: coding',
         kind: 'JavaScript',
@@ -5584,6 +6593,45 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Build a DOM renderer from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
+        id: 'animate-with-play-pause',
+        round: 'Full loop: coding',
+        kind: 'JavaScript',
+        topic: 'JavaScript animation with play and pause',
+        question:
+          'Write animation(element, duration, distance), which moves an element right by the distance over the duration in JavaScript, without CSS transitions, at about 60 frames a second. A 2025 onsite asked for the same move with play and pause.',
+        sources: [META_FL_ONSITE_2026, META_FL_E5_ONSITE_2025, META_FL_EXPERIENCE_2024],
+        practice: { label: 'Animating with requestAnimationFrame', path: '/javascript/trivia/js-request-animation-frame' },
+      },
+      {
+        id: 'mini-test-framework',
+        round: 'Full loop: coding',
+        kind: 'JavaScript',
+        topic: 'Mini test framework',
+        question:
+          'Implement it(name, fn) and expect(value).toBe(expected) so that each test logs "Success: <name>", or "Failure: <name>" when any assertion in it fails. A 2025 onsite asked for not.toBe() as well.',
+        sources: [META_FL_REJECTION_2024, META_FL_E5_ONSITE_SEPT_2025, META_FL_FE_EXPERIENCE_2024],
+        practice: { label: 'Test matchers from scratch', path: '/javascript/coding/js-expect-matchers' },
+      },
+      {
+        id: 'async-callback-queue',
+        round: 'Full loop: coding',
+        kind: 'JavaScript',
+        topic: 'Async callback queue, two at once',
+        question:
+          'Implement a QueueCallbacks class whose process(asyncFn) runs at most two async functions at once, queues the rest, starts the next one when one finishes (first in, first out by default; last in, first out when the constructor says so) and drops callbacks beyond a queue limit.',
+        sources: [META_FL_ASYNC_ENGINE_2024],
+        practice: { label: 'Run at most N async tasks at once', path: '/javascript/coding/js-concurrency-map-limit' },
+      },
+      {
+        id: 'text-between-two-nodes',
+        round: 'Full loop: coding',
+        kind: 'JavaScript',
+        topic: 'Text between two DOM nodes',
+        question: 'Write getTextBetweenNodes, which returns the text that lies between two given nodes of a DOM tree.',
+        sources: [META_FL_NEW_GRAD_ONSITE_2024],
+        practice: { label: 'Walk the DOM\'s text nodes in order', path: '/javascript/coding/js-dom-walk-text-content-1' },
+      },
+      {
         id: 'autocomplete-component-design',
         round: 'Full loop: UI architecture and design',
         kind: 'Frontend system design',
@@ -5603,6 +6651,34 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'How would you architect the front end of a messaging system? A 2025 account lists it for its design round in nearly the same words as an example in Meta\'s full loop guide, and describes the round\'s scenarios only as like a messaging UI or a dashboard.',
         sources: [META_ME11],
         practice: { label: 'Design a real-time messaging inbox', path: '/system-design/messaging-inbox-frontend' },
+      },
+      {
+        id: 'masonry-grid-design',
+        round: 'Full loop: UI architecture and design',
+        kind: 'Frontend system design',
+        topic: 'Pinterest-style masonry grid',
+        question:
+          'Design the front end of a Pinterest-style masonry grid: the server API schema, memory efficiency, balancing images of different heights across columns, and failure handling.',
+        sources: [META_FL_SENIOR_DESIGN_2025, META_FL_E5_ONSITE_SEPT_2025],
+        practice: { label: 'Infinite image list: paging, memory and failures', path: '/system-design/infinite-scroll-list' },
+      },
+      {
+        id: 'live-comments-feed-design',
+        round: 'Full loop: UI architecture and design',
+        kind: 'Frontend system design',
+        topic: 'Feed with live comment lists',
+        question: 'Design the front end of a feed in which each post\'s comment list updates live.',
+        sources: [META_FL_REJECTION_2024],
+        practice: { label: 'Live comment streams (design)', path: '/system-design/live-comments-global-stream' },
+      },
+      {
+        id: 'signups-dashboard-with-map',
+        round: 'Full loop: UI architecture and design',
+        kind: 'Frontend system design',
+        topic: 'Sign-ups dashboard with a map',
+        question: 'Design the front end of a dashboard that shows newly registered users, including a map.',
+        sources: [META_FL_DESIGN_2024],
+        practice: { label: 'Real-time dashboard design', path: '/system-design/model-training-progress-dashboard' },
       },
       {
         id: 'clear-all-timeout',
@@ -5630,6 +6706,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Implement a class with several functions for matrix operations, such as rotating a matrix; one function was easy and another harder. It was the first of two coding questions in a 2021 interview.',
         sources: [META_ME13],
+      },
+      {
+        id: 'friends-sidebar',
+        kind: 'UI build',
+        topic: 'Friends sidebar with presence',
+        question:
+          'Build a friends sidebar for a Messenger-style web app: a scrollable list of friends with their online or offline status, and a search box that filters by name.',
+        sources: [META_FL_SIDEBAR_2025],
+        practice: { label: 'Searchable user list', path: '/react/coding/react-filterable-user-list' },
+      },
+      {
+        id: 'recruiter-javascript-quiz',
+        round: 'Recruiter call',
+        kind: 'Web fundamentals',
+        topic: 'Recruiter JavaScript quiz',
+        question:
+          'Short recruiter questions: call against apply (and bind), event delegation and its benefits, how to attach event listeners, how to tell that an image has fully loaded, what data structure the DOM is, and how deep a balanced DOM tree is.',
+        sources: [META_FL_RECRUITER_2024, META_FL_NEW_GRAD_SCREEN_2024, META_FL_HR_2023],
+        practice: { label: 'call, apply and bind', path: '/javascript/trivia/js-call-apply-bind' },
       },
     ],
     // Only questions an account reports: the drill's questions written from Meta's guide stay in the drill, since a row
@@ -5816,6 +6911,43 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Journey date calendar with month navigation', path: '/react/coding/react-journey-date-calendar' },
       },
       {
+        id: 'favourites-app-with-routes',
+        round: 'Machine coding',
+        kind: 'React build',
+        topic: 'Two-route favourites app',
+        question:
+          'In React, build a small app with two routes, Home and Favourites: items can be added to and removed from favourites, Home has a search, and clicking an item opens its details on a dynamic route such as /item/:id.',
+        sources: [MICROSOFT_MEDIUM_SE2_2026],
+        practice: { label: 'Routes and dynamic params with React Router', path: '/react/trivia/react-router-client-side-routing' },
+      },
+      {
+        id: 'tic-tac-toe',
+        round: 'Machine coding',
+        kind: 'React build',
+        topic: 'Tic-tac-toe in React',
+        question: 'Build tic-tac-toe in React, in the second round of an entry-level loop.',
+        sources: [MICROSOFT_FL_ENTRY_2025],
+        practice: { label: 'Tic-tac-toe in React', path: '/react/coding/react-tictactoe' },
+      },
+      {
+        id: 'pagination-component',
+        round: 'Machine coding',
+        kind: 'UI build',
+        topic: 'Pagination component',
+        question: 'Implement a pagination component, in a UI round that tested CSS grid.',
+        sources: [MICROSOFT_FL_UI_2025],
+        practice: { label: 'Paginated data table', path: '/react/coding/react-pagination-table' },
+      },
+      {
+        id: 'file-folder-structure',
+        round: 'Machine coding',
+        kind: 'UI build',
+        topic: 'File and folder structure',
+        question: 'Render a file and folder structure in the UI, in the same round as the pagination component.',
+        sources: [MICROSOFT_FL_UI_2025],
+        practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
+      },
+      {
         id: 'promise-polyfill',
         round: 'JavaScript and React concepts',
         kind: 'JavaScript',
@@ -5968,6 +7100,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Create an LRU cache', path: '/javascript/coding/js-create-lru-cache' },
       },
       {
+        id: 'cancellable-promise',
+        round: 'JavaScript and React concepts',
+        kind: 'JavaScript',
+        topic: 'Cancelling a promise',
+        question: 'How do you cancel a promise? Then implement a CancellablePromise.',
+        sources: [MICROSOFT_FL_FE2_2023],
+        practice: { label: 'Cancelling async work with AbortController', path: '/javascript/coding/js-abortable-helpers' },
+      },
+      {
+        id: 'performance-and-bundle-size',
+        round: 'JavaScript and React concepts',
+        kind: 'Web fundamentals',
+        topic: 'Performance and bundle growth',
+        question:
+          'How do you monitor an application\'s performance, and how do you keep track of the project\'s size as more features are added?',
+        sources: [MICROSOFT_FL_PHONE_2024],
+        practice: { label: 'Measuring performance with DevTools', path: '/javascript/trivia/js-performance-profiling-workflow' },
+      },
+      {
         id: 'min-stack',
         round: 'Algorithms and problem solving',
         kind: 'Algorithm',
@@ -6072,6 +7223,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Netflix Continue Watching frontend design', path: '/system-design/netflix-scale-expansion' },
       },
       {
+        id: 'stories-design-and-build',
+        round: 'Design',
+        kind: 'Frontend system design',
+        topic: 'Instagram Stories, designed then built',
+        question:
+          'Design an Instagram Stories feature. The interviewer adds requirements step by step and asks you to implement parts of the design.',
+        sources: [MICROSOFT_MEDIUM_SE2_2026],
+        practice: { label: 'Short media playback and preloading (design)', path: '/system-design/endless-short-video-feed' },
+      },
+      {
         id: 'website-speed',
         round: 'Behavioural and hiring manager',
         kind: 'Web fundamentals',
@@ -6124,6 +7285,52 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Insert spaces so that a string splits into dictionary words, as "helloworld" becomes "hello world", returning an empty string when it cannot.',
         sources: [MICROSOFT_MS1],
+      },
+      {
+        id: 'stories-in-sequence',
+        round: 'Behavioural and hiring manager',
+        kind: 'JavaScript',
+        topic: 'Stories played in order',
+        question:
+          'Given users, each with a list of image or video stories and a per-story interval in seconds, show the stories one after another, waiting each story\'s interval before the next. An async callback inside forEach ran them out of order; a sequential loop with await fixed it.',
+        sources: [MICROSOFT_MEDIUM_SE2_2026],
+        practice: { label: 'Sleep, then await each step in order', path: '/javascript/coding/js-sleep' },
+      },
+      {
+        id: 'election-results-ui',
+        round: 'Behavioural and hiring manager',
+        kind: 'Product design',
+        topic: 'Election results website',
+        question: 'Design the UI of an election website, then code it on the spot, in the engineering manager round.',
+        sources: [MICROSOFT_FL_WEBXT_2023],
+        practice: { label: 'Show vote results as whole percentages', path: '/react/coding/react-poll-percentages' },
+      },
+      {
+        id: 'newsfeed-card-from-image',
+        kind: 'React build',
+        topic: 'Newsfeed card from an image',
+        question:
+          'Write a React component from an image of a newsfeed card: a header and a footer, a title and a centred image.',
+        sources: [MICROSOFT_FL_SENIOR_2025],
+        practice: { label: 'Build cards from a design in CSS', path: '/css/coding/css-grid-card-gallery' },
+      },
+      {
+        id: 'highest-count-table-cell',
+        kind: 'JavaScript',
+        topic: 'Table cell with the highest count',
+        question:
+          'In plain JavaScript (jQuery allowed), find the cell with the highest count across all the tables on a page. It was one of two questions in a 75-minute online assessment.',
+        sources: [MICROSOFT_FL_OA_2024],
+        practice: { label: 'Read values from the DOM tree', path: '/javascript/coding/js-dom-walk-text-content-1' },
+      },
+      {
+        id: 'fetch-from-attribute-render-list',
+        kind: 'UI build',
+        topic: 'Attribute-driven fetch and list',
+        question:
+          'In plain JavaScript, read an element\'s attribute to build an API request, fetch it, and render a list from the response.',
+        sources: [MICROSOFT_FL_OA_2024],
+        practice: { label: 'Fetch and render a list with its states (React)', path: '/react/coding/react-fetch-list-states' },
       },
     ],
     // Same-question accounts share a row.
@@ -6438,6 +7645,64 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
       },
       {
+        id: 'users-orders-details',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Users, orders and order details',
+        question:
+          'In React, list the users from a provided mock API; clicking a user shows their orders, and clicking an order shows its details. The candidate explained the design before building it; styling mattered little and all three views could share one page.',
+        sources: [APPLE_FL_ROUND1_2025],
+        practice: { label: 'Fetch and render a list with its states (React)', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'single-thread-event-loop',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Single thread and the event loop',
+        question:
+          'Is JavaScript single-threaded or multi-threaded? What is the event loop, and does JavaScript run from top to bottom?',
+        sources: [APPLE_PRACHUB_FULLSTACK_2026],
+        practice: { label: 'Event loop visualizer', path: '/javascript/trivia/js-event-loop' },
+      },
+      {
+        id: 'var-let-tdz-timeout-loop',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'var, let and temporal dead zone',
+        question:
+          'How do var and let differ, and what is the temporal dead zone? The same round asked for the output of a var-based loop that logs its counter from a zero-delay setTimeout.',
+        sources: [APPLE_PRACHUB_FULLSTACK_2026],
+        practice: { label: 'Hoisting and the temporal dead zone', path: '/javascript/trivia/js-hoisting' },
+      },
+      {
+        id: 'settimeout-and-setinterval',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'setTimeout against setInterval',
+        question: 'What is the difference between setTimeout and setInterval?',
+        sources: [APPLE_PRACHUB_FULLSTACK_2026],
+        practice: { label: 'Timers and their ids (setTimeout, clearTimeout)', path: '/javascript/coding/js-timer-manager' },
+      },
+      {
+        id: 'defer-on-script-and-img',
+        round: 'Technical screen',
+        kind: 'Web fundamentals',
+        topic: 'The defer attribute',
+        question: 'What does defer do on a script tag, and can it be used on an img tag?',
+        sources: [APPLE_PRACHUB_FULLSTACK_2026],
+        practice: { label: 'Deferred scripts', path: '/javascript/trivia/js-deferred-scripts' },
+      },
+      {
+        id: 'throttle-variation',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'A throttle variation',
+        question: 'Implement a variation of throttle, in one of two screening rounds before a six-round onsite.',
+        promptNotShared: true,
+        sources: [APPLE_FL_SCREENS_2024],
+        practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
         id: 'nuts-and-bolts',
         round: 'Team loop',
         kind: 'Algorithm',
@@ -6675,6 +7940,44 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Role-aware routes and sidebar', path: '/react/coding/react-role-aware-routes' },
       },
       {
+        id: 'redux-store-from-template',
+        round: 'Team loop',
+        kind: 'JavaScript',
+        topic: 'Your own Redux store',
+        question:
+          'Starting from a provided template, write your own Redux-style store, including the code for actions.',
+        sources: [APPLE_FL_SCREENS_2024],
+        practice: { label: 'How a Redux store works (concepts)', path: '/react/trivia/react-state-management-redux' },
+      },
+      {
+        id: 'review-vanilla-dom-code',
+        round: 'Team loop',
+        kind: 'Practical coding',
+        topic: 'Reviewing plain DOM code',
+        question: 'In the first half of a coding round, review a piece of plain JavaScript that uses the DOM API.',
+        sources: [APPLE_FL_CANADA_2024],
+        practice: { label: 'Code review practice: mark the lines and say why', path: '/javascript/debug/js-debug-spoken-prefix-review' },
+      },
+      {
+        id: 'image-popup-from-api',
+        round: 'Team loop',
+        kind: 'React build',
+        topic: 'Pop-up of images from an API',
+        question:
+          'In React, with HTML, JavaScript and CSS in one file, build a pop-up window that shows a set of images loaded through an API.',
+        sources: [APPLE_FL_CANADA_2024],
+        practice: { label: 'Modal dialogs with portals and focus (React)', path: '/react/coding/react-modal-tooltip-portal' },
+      },
+      {
+        id: 'contacts-list-design',
+        round: 'Team loop',
+        kind: 'Frontend system design',
+        topic: 'Contacts list design',
+        question: 'Design a contacts list app, in a 90-minute front-end system design round with two interviewers.',
+        sources: [APPLE_FL_SENIOR_ONSITE_2024],
+        practice: { label: 'Rendering a long list with virtualization', path: '/react/coding/react-virtualized-list-recycling' },
+      },
+      {
         id: 'reference-and-value-equality',
         kind: 'JavaScript',
         topic: 'Reference and value equality',
@@ -6820,6 +8123,23 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'How do you build an npm package?',
         sources: [APPLE_HYDERABAD_2019],
         practice: { label: 'Resolve package.json exports', path: '/javascript/coding/js-resolve-package-exports' },
+      },
+      {
+        id: 'image-carousel',
+        kind: 'UI build',
+        topic: 'Image carousel',
+        question: 'Implement an image carousel; one account had it on CoderPad with React or plain JavaScript allowed.',
+        sources: [APPLE_FL_SENIOR_2025, APPLE_FL_CAROUSEL_2023],
+        practice: { label: 'Image slider', path: '/react/coding/react-image-slider' },
+      },
+      {
+        id: 'glassmorphic-dropdown',
+        kind: 'UI build',
+        topic: 'Glassmorphic dropdown from an image',
+        question:
+          'Recreate a glassmorphism design from a given image, and build a polished dropdown that marks the selected value.',
+        sources: [APPLE_FL_UI_ENGINEER_2025],
+        practice: { label: 'Dropdown in JavaScript and React', path: '/react/coding/react-vanilla-dropdown-port' },
       },
     ],
     behaviouralQuestions: [
@@ -6967,6 +8287,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'In a 2025 L4 screening round, build a voting poll in React or another framework: four options, each a button; a click adds a vote, and every option\'s share of the votes updates at once, drawn as a coloured bar that moves smoothly as votes come in. A 2026 L5A candidate, who calls it the famous poll widget question, was then asked to make the options dynamic, entered through a form input.',
         sources: [UBER_L4_POLL_2025, UBER_UB6],
+        practice: { label: 'Voting poll with whole percentages', path: '/react/coding/react-poll-percentages' },
       },
       {
         id: 'css-position-values',
@@ -7072,6 +8393,56 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [UBER_UB3],
         practice: { label: 'useMemo versus useCallback', path: '/react/trivia/react-usememo-vs-usecallback' },
+      },
+      {
+        id: 'file-tree-with-search',
+        round: 'Phone screen',
+        kind: 'UI build',
+        topic: 'File tree with an optimised search',
+        question:
+          'Build a file and folder list like an online code editor\'s sidebar, with a search whose lookup is optimised rather than a plain scan of the list.',
+        sources: [UBER_FL_SENIOR_FIRST_2025],
+        practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
+      },
+      {
+        id: 'chat-ui-with-mock-api',
+        round: 'Phone screen',
+        kind: 'React build',
+        topic: 'Chat UI over a mock API',
+        question:
+          'Implement a chat UI in React, writing your own mock of the asynchronous API. A 2024 onsite had a simple chat app built live.',
+        sources: [UBER_FL_SENIOR_PHONE_2026, UBER_FL_ONSITE_2024],
+        practice: { label: 'Chat UI with streaming replies', path: '/react/coding/react-chat-streaming-ui' },
+      },
+      {
+        id: 'ttl-cache',
+        round: 'Phone screen',
+        kind: 'JavaScript',
+        topic: 'Cache with a time limit',
+        question:
+          'Write a cache with a time-to-live: set(key, item), get(key) returning the first unexpired item for the key, and count(key) and totalCount() over unexpired items, where a key can hold several items.',
+        sources: [UBER_FL_MID_PHONE_2025],
+        practice: { label: 'TTL cache', path: '/javascript/coding/js-storage-ttl-cache' },
+      },
+      {
+        id: 'usecallback-by-hand',
+        round: 'Phone screen',
+        kind: 'React concepts',
+        topic: 'useCallback by hand',
+        question: 'After a mapLimit task, implement the useCallback hook yourself.',
+        sources: [UBER_FL_L4_PHONE_2025],
+        practice: { label: 'What useMemo and useCallback cache', path: '/react/trivia/react-usememo-vs-usecallback' },
+      },
+      {
+        id: 'this-and-closures',
+        round: 'Phone screen',
+        kind: 'JavaScript',
+        topic: 'this and closures',
+        question:
+          'Questions on the this keyword and closures, in a senior phone screen that also had a hard algorithm problem.',
+        promptNotShared: true,
+        sources: [UBER_FL_SENIOR_SCREEN_2025],
+        practice: { label: 'The this keyword', path: '/javascript/trivia/js-this-keyword' },
       },
       {
         id: 'driver-method-chaining',
@@ -7205,6 +8576,27 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A JavaScript problem on graphs and asynchronous jobs, worked with JavaScript sets; the candidate finished it with one line left to fix.',
         promptNotShared: true,
         sources: [UBER_UB5],
+        practice: { label: 'Dependency task runner', path: '/javascript/coding/js-dependency-task-runner' },
+      },
+      {
+        id: 'social-feed-ui',
+        round: 'Frontend specialization',
+        kind: 'React build',
+        topic: 'Social media feed UI',
+        question:
+          'Design and build a responsive feed: each post shows an avatar, user name, timestamp, content and like and comment buttons, with infinite scroll or pagination, loading states and error boundaries. Discuss state and data fetching; optimistic likes and comments are the bonus. A 2023 account had a Pinterest-style page focused on infinite scroll without a visible loading state.',
+        sources: [UBER_FL_SENIOR_ONSITE_2025, UBER_FL_SE2_2023],
+        practice: { label: 'News feed design', path: '/system-design/news-feed-timeline' },
+      },
+      {
+        id: 'faulty-settimeout',
+        round: 'Frontend specialization',
+        kind: 'JavaScript',
+        topic: 'setTimeout from a faulty one',
+        question:
+          'setTimeout has been overridden so that each call clears the previous timer before scheduling. Using only this faulty version, implement a setTimeout that works when called many times.',
+        sources: [UBER_FL_FE_2026],
+        practice: { label: 'Timer registry with your own ids', path: '/javascript/coding/js-timer-manager' },
       },
       {
         id: 'calendar-app-design',
@@ -7234,6 +8626,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Design a config-driven builder for UI widgets and explain how client applications would integrate it.',
         sources: [UBER_L5A_BANGALORE_2025],
         practice: { label: 'Config-driven widget builder design', path: '/system-design/config-driven-widget-builder' },
+      },
+      {
+        id: 'stock-trading-frontend-design',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'Stock trading frontend',
+        question:
+          'Design a stock trading interface where users search and follow several stocks, see live prices and gains or losses, place trades and manage a portfolio; discuss the client-side data flow, live updates, rendering, caching and performance. A 2024 onsite whiteboard asked for a similar stock-watching app and its APIs.',
+        sources: [UBER_MEDIUM_SENIOR_2026, UBER_FL_ONSITE_2024],
+        practice: { label: 'Live market data over a socket', path: '/react/coding/react-order-book-socket-feed' },
       },
       {
         id: 'concurrency-scheduler',
@@ -7475,6 +8877,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [STRIPE_ST9],
         practice: { label: 'Implement lodash get', path: '/javascript/coding/js-lodash-get' },
+      },
+      {
+        id: 'filtered-list-with-highlights',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Searchable list with highlighted matches',
+        question:
+          'In React, render a given data list line by line, add a search input that filters it as you type, then a search by a category field, then highlight the matching text in the results.',
+        sources: [STRIPE_FL_SENIOR_WEB_2025, STRIPE_PRACHUB_FULLSTACK_2025, STRIPE_FL_PHONE_2024],
+        practice: { label: 'Searchable user list', path: '/react/coding/react-filterable-user-list' },
+      },
+      {
+        id: 'multi-step-form',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Multi-step form with a loading submit',
+        question:
+          'Implement a three-step form (basic details, address, then confirm and submit) with validation, step switching, disabled states, a loading state while submitting and error messages when it fails. Follow-ups covered a reducer against several state hooks and forms with many more steps.',
+        sources: [STRIPE_PRACHUB_FE_2025],
+        practice: { label: 'Multi-step signup form', path: '/react/coding/react-multi-step-signup' },
       },
       {
         id: 'finance-themed-algorithm',
@@ -7826,6 +9248,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Endless short-video feed (TikTok-style)', path: '/system-design/endless-short-video-feed' },
       },
       {
+        id: 'frontend-monitoring',
+        round: 'Hiring manager round',
+        kind: 'Web fundamentals',
+        topic: 'Monitoring a frontend in production',
+        question: 'How do you monitor a frontend app in production?',
+        open: true,
+        sources: [BYTEDANCE_FL_HM_2025],
+        practice: { label: 'Catching and reporting errors (blank page case)', path: '/javascript/trivia/js-blank-page-on-load' },
+      },
+      {
         id: 'forum-cards-from-json',
         round: 'Online assessment',
         kind: 'UI build',
@@ -7833,6 +9265,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Build cards for a forum in HTML from information read out of a JSON file, one of four questions on CodeSignal.',
         sources: [BYTEDANCE_TT10],
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
+      },
+      {
+        id: 'toggle-button-text-and-colour',
+        round: 'Online assessment',
+        kind: 'React build',
+        topic: 'Button that toggles text and colour',
+        question:
+          'In React, make a button that toggles its label and its colour on each click, and decide what should happen on fast repeated clicks.',
+        sources: [BYTEDANCE_FL_OA_2025],
+        practice: { label: 'Toggle a button\'s state in React', path: '/react/coding/react-like-button' },
       },
       {
         id: 'graph-problem',
@@ -7943,6 +9385,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How HTTP works',
         question: 'How does HTTP work, and what does the S in HTTPS stand for?',
         sources: [BYTEDANCE_BD3],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'css-specificity',
@@ -7963,6 +9406,104 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [BYTEDANCE_BD2],
         practice: { label: 'How would you make a page accessible?', path: '/html/trivia/web-accessibility-make-page-accessible' },
+      },
+      {
+        id: 'debounce-leading-edge',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Debounce with a leading-edge option',
+        question:
+          'Write a debounce function, then add an immediate option: the first call runs at once, and later calls are ignored until the caller has been quiet for the delay.',
+        sources: [BYTEDANCE_FL_SENIOR_PHONE_2026, BYTEDANCE_JJ_FE_2025],
+        practice: { label: 'Debounce (trailing edge)', path: '/javascript/coding/js-debounce' },
+      },
+      {
+        id: 'deep-clone',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Deep clone',
+        question: 'Implement a deep clone in JavaScript, asking clarifying questions before you write code.',
+        sources: [BYTEDANCE_FL_SENIOR_CODING_2025],
+        practice: { label: 'Deep clone', path: '/javascript/coding/js-deep-clone' },
+      },
+      {
+        id: 'prop-drilling-and-conditional-hooks',
+        round: 'Technical rounds',
+        kind: 'React concepts',
+        topic: 'Prop drilling and conditional hooks',
+        question:
+          'How do you pass data to deeply nested components without prop drilling? Follow-ups: useMemo and useContext, and whether a useState call can sit inside an if statement.',
+        sources: [BYTEDANCE_FL_FE_2025],
+        practice: { label: 'Context against external stores', path: '/react/trivia/react-state-management-redux' },
+      },
+      {
+        id: 'card-deck-pagination-shuffle',
+        round: 'Technical rounds',
+        kind: 'React build',
+        topic: 'Paginated, shuffled card deck',
+        question:
+          'Build a React component that shows a deck of cards four per page, with pagination and a control that shuffles the order.',
+        sources: [BYTEDANCE_FL_ONSITE_2025],
+        practice: { label: 'Paginate a list in React', path: '/react/coding/react-pagination-table' },
+      },
+      {
+        id: 'multi-service-dashboard-design',
+        round: 'Technical rounds',
+        kind: 'Frontend system design',
+        topic: 'Dashboard fed by several services',
+        question:
+          'On a whiteboard, lay out the frontend architecture of a dashboard whose modules each get their data from a different service, then discuss performance, trade-offs and frontend security.',
+        sources: [BYTEDANCE_FL_DESIGN_2025],
+        practice: { label: 'Widgets with their own data sources (design)', path: '/system-design/config-driven-widget-builder' },
+      },
+      {
+        id: 'cors',
+        round: 'Technical rounds',
+        kind: 'Web fundamentals',
+        topic: 'CORS',
+        question: 'What is CORS?',
+        open: true,
+        sources: [BYTEDANCE_FL_TRUST_SAFETY_2025],
+        practice: { label: 'Handling CORS securely', path: '/javascript/trivia/js-secure-cors-handling' },
+      },
+      {
+        id: 'measuring-web-performance',
+        round: 'Technical rounds',
+        kind: 'Web fundamentals',
+        topic: 'Measuring and improving performance',
+        question: 'Which tools do you use to measure web performance, and how would you make a slow frontend faster?',
+        sources: [BYTEDANCE_FL_TRUST_SAFETY_2025],
+        practice: { label: 'Optimising load time', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      },
+      {
+        id: 'responses-matching-requests',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Responses for the wrong request',
+        question:
+          'An input accidentally sends two requests. How do you make sure each response is matched with the parameters it was sent with?',
+        sources: [BYTEDANCE_JJ_FE_2025],
+        practice: { label: 'Async race conditions and stale UI', path: '/javascript/trivia/js-async-race-conditions' },
+      },
+      {
+        id: 'memo-usememo-usecallback',
+        round: 'Technical rounds',
+        kind: 'React concepts',
+        topic: 'memo, useMemo and useCallback',
+        question:
+          'What React performance work have you done? Once memo, useMemo and useCallback come up: when would you apply each, and why?',
+        sources: [BYTEDANCE_JJ_FE_2025],
+        practice: { label: 'useMemo against useCallback', path: '/react/trivia/react-usememo-vs-usecallback' },
+      },
+      {
+        id: 'event-emitter',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Event emitter',
+        question:
+          'Implement a simple event emitter with subscribe, unsubscribe and publish, in JavaScript or TypeScript.',
+        sources: [BYTEDANCE_JJ_FE_2025, BYTEDANCE_FL_NEW_GRAD_2024],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
       },
       {
         id: 'performance-focused-design',
@@ -8060,7 +9601,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'From URL to rendered page',
         question: 'Walk through every step from entering a URL in the address bar to the finished page. It came up in two of the interviews of the same loop.',
         sources: [BYTEDANCE_BDT1],
-        practice: { label: 'How the browser parses and renders HTML', path: '/html/trivia/html-parsing-rendering' },
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'dom-to-html',
@@ -8095,6 +9636,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How the internet works',
         question: 'Describe the internet, in the first of the same two interviews.',
         sources: [BYTEDANCE_TT16],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'data-types-and-declarations',
@@ -8260,6 +9802,36 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Daily Temperatures',
         question: 'Solve Daily Temperatures from LeetCode, the one coding question of the second intern round.',
         sources: [BYTEDANCE_BD11],
+      },
+      {
+        id: 'thousands-separator',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'Thousands separators',
+        question:
+          'Write formatNumber, which returns a number as a string with thousands separators and handles negative numbers and decimals. It opened the first round.',
+        sources: [BYTEDANCE_JJ_INTERN_2024],
+        practice: { label: 'Format a number with thousands separators', path: '/javascript/coding/js-thousands-separator' },
+      },
+      {
+        id: 'many-click-handlers',
+        round: 'Technical interviews',
+        kind: 'Web fundamentals',
+        topic: 'Many children with click handlers',
+        question:
+          'Many child nodes each have their own click listener and the page is slow. How do you fix it, and how do bubbling and capture come into it?',
+        sources: [BYTEDANCE_JJ_INTERN_2024],
+        practice: { label: 'Event delegation, bubbling and capturing', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
+        id: 'centring-and-split',
+        round: 'Technical interviews',
+        kind: 'Web fundamentals',
+        topic: 'Centring and a 1:2:1 split',
+        question:
+          'Centre an element horizontally and vertically, then split a container into three parts in a 1:2:1 ratio.',
+        sources: [BYTEDANCE_JJ_INTERN_2024],
+        practice: { label: 'Flexbox and Grid for centring and splits', path: '/css/trivia/css-grid-vs-flexbox' },
       },
     ],
     behaviouralQuestions: [
@@ -9031,6 +10603,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'How the browser parses and renders HTML', path: '/html/trivia/html-parsing-rendering' },
       },
       {
+        id: 'checkout-flow-craft-demo',
+        round: 'Craft demonstration',
+        kind: 'React build',
+        topic: 'Single-page checkout flow',
+        question:
+          'For the craft demonstration, build a React checkout flow on one page: products loaded from an API, an address, prices with discounts, and data kept as the user moves between steps without route changes.',
+        sources: [INTUIT_LI_SENIOR_2025],
+        practice: { label: 'Multi-step flow that keeps its data (React)', path: '/react/coding/react-multi-step-signup' },
+      },
+      {
         id: 'todo-machine-coding',
         round: 'Technical phone interview',
         kind: 'UI build',
@@ -9088,6 +10670,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Implement Promise.all', path: '/javascript/coding/js-promise-all' },
       },
       {
+        id: 'flatten-nested-array',
+        round: 'Technical phone interview',
+        kind: 'JavaScript',
+        topic: 'Flattening a nested array',
+        question:
+          'In the screening round, after JavaScript and React fundamentals, write code that flattens a nested array.',
+        sources: [INTUIT_FL_SE2_2026],
+        practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
+      },
+      {
+        id: 'promise-all-and-any',
+        round: 'Technical phone interview',
+        kind: 'JavaScript',
+        topic: 'Promise.all and Promise.any',
+        question: 'Implement Promise.all and Promise.any, in a phone screen led by a staff engineer.',
+        sources: [INTUIT_LI_SE2_2025],
+        practice: { label: 'Promise.any', path: '/javascript/coding/js-promise-any' },
+      },
+      {
         id: 'debounce-like-api-calls',
         round: 'Assessor or technical rounds',
         kind: 'JavaScript',
@@ -9134,6 +10735,96 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [INTUIT_IN6_SDE2_2021],
         practice: { label: 'Implement Array.prototype.map', path: '/javascript/coding/js-array-prototype-map' },
+      },
+      {
+        id: 'group-by',
+        round: 'Assessor or technical rounds',
+        kind: 'JavaScript',
+        topic: 'groupBy',
+        question:
+          'Implement a groupBy function in JavaScript, in a coding round that also asked how promises work and had the candidate extend their craft-round app.',
+        sources: [INTUIT_FL_SENIOR_ONSITE_2025],
+        practice: { label: 'Group by', path: '/javascript/coding/js-group-by' },
+      },
+      {
+        id: 'cities-from-dependent-apis',
+        round: 'Assessor or technical rounds',
+        kind: 'JavaScript',
+        topic: 'Every city from two dependent APIs',
+        question:
+          'Given getStates(country) and getCities(state), both returning promises, write getAllCities(country) in plain JavaScript; the interviewer wanted the dependent calls run in parallel with Promise.all.',
+        sources: [INTUIT_HASHNODE_SDE2_2024],
+        practice: { label: 'Promise.all for parallel requests', path: '/javascript/coding/js-promise-all' },
+      },
+      {
+        id: 'useeffect-object-dependencies',
+        round: 'Assessor or technical rounds',
+        kind: 'React concepts',
+        topic: 'useEffect and object dependencies',
+        question:
+          'Explain what useEffect is for, then why objects in its dependency array cause problems through referential equality, with scenarios.',
+        sources: [INTUIT_HASHNODE_SDE2_2024],
+        practice: { label: 'useEffect: timing, dependencies, cleanup', path: '/react/trivia/react-useeffect-purpose' },
+      },
+      {
+        id: 'prototypes-and-inheritance',
+        round: 'Assessor or technical rounds',
+        kind: 'JavaScript',
+        topic: 'Prototypes and prototypal inheritance',
+        question:
+          'Explain how object prototypes work, how they are used, and what prototypal inheritance is. A 2023 senior account also asked about pure functions in its first round.',
+        sources: [INTUIT_HASHNODE_SDE2_2024, INTUIT_MEDIUM_SENIOR_2023],
+        practice: { label: 'Prototypal inheritance', path: '/javascript/trivia/js-prototypal-inheritance' },
+      },
+      {
+        id: 'event-loop-and-this',
+        round: 'Assessor or technical rounds',
+        kind: 'JavaScript',
+        topic: 'The event loop and this',
+        question:
+          'In a JavaScript fundamentals round, explain the event loop, how this is bound, and the asynchronous nature of JavaScript with promises.',
+        sources: [INTUIT_FL_FE_2025],
+        practice: { label: 'The this keyword', path: '/javascript/trivia/js-this-keyword' },
+      },
+      {
+        id: 'create-react-app-tool',
+        round: 'Assessor or technical rounds',
+        kind: 'Frontend system design',
+        topic: 'A tool like Create React App',
+        question:
+          'How would you approach building a developer tool that creates and sets up React applications, like Create React App? A staff engineer asked it.',
+        sources: [INTUIT_LI_SE2_2025],
+        practice: { label: 'What a build setup does: webpack and Vite', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
+      },
+      {
+        id: 'reusable-components-design-system',
+        round: 'Assessor or technical rounds',
+        kind: 'Frontend system design',
+        topic: 'Reusable components and a design system',
+        question:
+          'In a 60-minute round with two assessors: how to structure reusable components and manage state, how to scale a design system, and practices for testing, observability and CI/CD.',
+        sources: [INTUIT_FL_L5_2025],
+        practice: { label: 'Component-driven design system', path: '/system-design/component-design-system-architecture' },
+      },
+      {
+        id: 'complex-form-data-ui',
+        round: 'Assessor or technical rounds',
+        kind: 'Frontend system design',
+        topic: 'UI for complex form data',
+        question:
+          'In the design and debugging part of the same round, design a UI that presents complex form data, with error handling, loading states and accessibility.',
+        sources: [INTUIT_FL_L5_2025],
+        practice: { label: 'Rendering complex forms from a schema (design)', path: '/system-design/schema-driven-admin-forms' },
+      },
+      {
+        id: 'react-counter-usestate',
+        round: 'Assessor or technical rounds',
+        kind: 'React build',
+        topic: 'React counter and useState',
+        question:
+          'Write a React component whose button increments a counter, then explain what the useState hook is. Asked in the second round of an internship loop.',
+        sources: [INTUIT_GFG_INTERN_2023],
+        practice: { label: 'React counter', path: '/react/coding/react-counter' },
       },
       {
         id: 'microfrontends-vitals-workers',
@@ -9309,6 +11000,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Validate a string against rules', path: '/javascript/coding/js-validate-username' },
       },
       {
+        id: 'app-performance-techniques',
+        round: 'JavaScript fundamentals',
+        kind: 'Web fundamentals',
+        topic: 'Techniques for app performance',
+        question: 'In a phone round, discuss the techniques for improving an app\'s performance.',
+        open: true,
+        sources: [SERVICENOW_FL_PHONE_2025],
+        practice: { label: 'Optimising load time', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      },
+      {
+        id: 'counter-with-lockout',
+        round: 'JavaScript fundamentals',
+        kind: 'React build',
+        topic: 'Counter with a five-second lockout',
+        question:
+          'Build and style a React counter with increment and decrement; after either action, block further actions for five seconds.',
+        sources: [SERVICENOW_LC_HYDERABAD_2025],
+        practice: { label: 'React counter', path: '/react/coding/react-counter' },
+      },
+      {
         id: 'closure-counters-in-loops',
         round: 'Second technical round',
         kind: 'JavaScript',
@@ -9382,6 +11093,24 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Filterable, searchable user list', path: '/react/coding/react-filterable-user-list' },
       },
       {
+        id: 'centre-nested-divs',
+        round: 'Design or machine coding',
+        kind: 'Web fundamentals',
+        topic: 'Centring nested divs',
+        question: 'Centre nested divs with CSS, in a round focused on frontend development.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Centring with Flexbox and Grid', path: '/css/trivia/css-grid-vs-flexbox' },
+      },
+      {
+        id: 'throttle-function',
+        round: 'Design or machine coding',
+        kind: 'JavaScript',
+        topic: 'Throttle function',
+        question: 'Implement a throttling function, in the same frontend round.',
+        sources: [SERVICENOW_PRACHUB_SENIOR_2026],
+        practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
         id: 'map-versus-object',
         round: 'Hiring manager',
         kind: 'JavaScript',
@@ -9435,6 +11164,24 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Deep-flatten an array of mixed values, from numbers and strings to null, functions, symbols and objects, group them by typeof and, as the follow-up, count each value within its type. Further questions asked why typeof null is \'object\', how to turn symbols into keys safely and how to keep raw values instead of string keys.',
         sources: [SERVICENOW_HM_IC2_2025],
         practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
+      },
+      {
+        id: 'ssr-and-seo',
+        round: 'Hiring manager',
+        kind: 'Web fundamentals',
+        topic: 'Server-side rendering and SEO',
+        question: 'Explain server-side rendering and the techniques that improve a web application\'s SEO.',
+        sources: [SERVICENOW_LI_SDE2_2025],
+        practice: { label: 'SSR and hydration', path: '/react/trivia/react-ssr-hydration' },
+      },
+      {
+        id: 'capture-and-bubbling-demo',
+        round: 'Hiring manager',
+        kind: 'Web fundamentals',
+        topic: 'Event capturing and bubbling',
+        question: 'Explain and demonstrate the capture and bubble phases of DOM event propagation.',
+        sources: [SERVICENOW_LI_SDE2_2025],
+        practice: { label: 'Bubbling, capturing and delegation', path: '/javascript/trivia/js-event-delegation' },
       },
       {
         id: 'virtual-dom',
@@ -10971,6 +12718,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'To-do list with local state', path: '/react/coding/react-todo-list' },
       },
       {
+        id: 'virtualized-list',
+        round: 'Live coding',
+        kind: 'React build',
+        topic: 'Virtualized list in React',
+        question:
+          'In a machine-coding round, implement a virtualized list in React so that only the visible rows of a long list are rendered.',
+        sources: [JPMORGAN_FL_SDE3_2025],
+        practice: { label: 'Virtualized list', path: '/react/coding/react-virtualized-list-recycling' },
+      },
+      {
+        id: 'underscore-keys-to-nested-object',
+        round: 'Live coding',
+        kind: 'JavaScript',
+        topic: 'Underscore keys into a nested object',
+        question:
+          'Transform { "a_b_c": 1, "a_b_d": 2 } into { a: { b: { c: 1, d: 2 } } }, in a JavaScript and React round.',
+        sources: [JPMORGAN_LI_SWE2_2026],
+        practice: { label: 'Build a nested object from key paths', path: '/javascript/coding/js-querystring-parse-3' },
+      },
+      {
         id: 'what-is-cors',
         round: 'Frontend technical conversation',
         kind: 'Web fundamentals',
@@ -11052,6 +12819,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'What is a stateless component, and what are the benefits and drawbacks of the React lifecycle?',
         sources: [JPMORGAN_JP5],
         practice: { label: 'Function versus class components', path: '/react/trivia/react-functional-vs-class-components' },
+      },
+      {
+        id: 'large-react-app-structure',
+        round: 'Frontend technical conversation',
+        kind: 'React concepts',
+        topic: 'Structuring a large React app',
+        question:
+          'How do you structure a large-scale React application: folders, feature modules and shared components? Asked in an architecture and managerial round.',
+        sources: [JPMORGAN_LI_SWE2_2026],
+        practice: { label: 'Feature folders and shared code', path: '/javascript/trivia/js-structure-new-repository' },
       },
     ],
     behaviouralQuestions: [
@@ -11601,6 +13378,23 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [AGODA_A6_FULL_STACK_2024],
         practice: { label: 'Find a path through a grid maze, a grid warm-up', path: '/javascript/coding/js-maze-path' },
       },
+      {
+        id: 'css-grid-system',
+        kind: 'Web fundamentals',
+        topic: 'Grid system with CSS Grid',
+        question: 'Implement a grid system with CSS Grid.',
+        sources: [AGODA_FL_SENIOR_2025],
+        practice: { label: 'Layouts with CSS Grid tracks', path: '/css/coding/css-grid-card-gallery' },
+      },
+      {
+        id: 'chainable-driver-break-first',
+        kind: 'JavaScript',
+        topic: 'Chainable class, breaks first',
+        question:
+          'Write a class whose methods (pick up, drive, take a break, status, drop off, rest) each return the instance so calls chain, and make every break run before all other actions even when it comes later in the chain; the follow-up allows several breaks, all run first in call order.',
+        sources: [AGODA_EB_SENIOR_2025],
+        practice: { label: 'Chainable ride queue', path: '/javascript/coding/js-chainable-ride-queue' },
+      },
     ],
     // Values-round topics from generic Staff loops are left out: the research record does not tie them to one URL each.
     behaviouralQuestions: [
@@ -11834,7 +13628,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Write your own Promise without using the built-in Promise: the exercise in the JavaScript part of a two-hour frontend round, after questions on how asynchronous code runs.',
         sources: [SHOPEE_S1_HCMC_2025],
-        practice: { label: 'Create a deferred promise', path: '/javascript/coding/js-create-deferred-promise' },
+        practice: { label: 'Implement a Promise from scratch', path: '/javascript/coding/js-promise-polyfill' },
         answerGuide: 'promise-without-promise',
       },
       {
@@ -11887,6 +13681,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [SHOPEE_S1_HCMC_2025],
         practice: { label: 'SSE versus WebSocket', path: '/javascript/trivia/sse-vs-websocket-real-time' },
+      },
+      {
+        id: 'camel-case-conversion',
+        round: 'Application or referral, then a written test',
+        kind: 'JavaScript',
+        topic: 'camelCase conversion',
+        question:
+          'In a written test, convert a string whose words are separated by hyphens, underscores, spaces or dots into lower camelCase.',
+        sources: [SHOPEE_S42_WRITTEN_TEST_2024],
+        practice: { label: 'Capitalize each word in a string', path: '/javascript/coding/js-capitalize-words' },
       },
       {
         id: 'implement-new-operator',
@@ -12216,7 +14020,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Centring horizontally and vertically',
         question: 'How do you centre an element horizontally and vertically? The 2021 Taipei written test asked for three ways.',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S8_CAMPUS_2020, SHOPEE_S5_TAIPEI_2021],
-        practice: { label: 'Display and centring', path: '/css/coding/css-inline-centering' },
+        practice: { label: 'Centring with Flexbox and Grid', path: '/css/trivia/css-grid-vs-flexbox' },
         answerGuide: 'written-test-and-css-questions',
       },
       {
@@ -12581,6 +14385,85 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
       },
       {
+        id: 'prevent-default-and-stop-propagation',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'preventDefault and stopPropagation',
+        question:
+          'How do preventDefault and stopPropagation differ, when would you call preventDefault, and which elements have default actions?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'Bubbling, capturing and stopPropagation', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
+        id: 'es-modules-and-commonjs',
+        round: 'First technical interview',
+        kind: 'JavaScript',
+        topic: 'ES modules and CommonJS',
+        question: 'How do ES modules differ from CommonJS?',
+        open: true,
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'ESM against CommonJS', path: '/javascript/trivia/js-esm-vs-cjs' },
+      },
+      {
+        id: 'webpack-loaders-and-plugins',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'How webpack works, loaders and plugins',
+        question: 'Explain how webpack works, and say whether you have written a loader or a plugin yourself.',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'How webpack builds (webpack 5 and Vite)', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
+      },
+      {
+        id: 'semantic-html',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Semantic HTML',
+        question: 'What does semantic HTML mean to you?',
+        open: true,
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'Semantic HTML elements', path: '/html/trivia/html-semantic-elements' },
+      },
+      {
+        id: 'block-formatting-context',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Block formatting contexts',
+        question: 'Explain what a block formatting context (BFC) is.',
+        open: true,
+        sources: [SHOPEE_S46_CAMPUS_2025],
+        practice: { label: 'Block formatting contexts and margins', path: '/css/trivia/css-collapsing-margins' },
+      },
+      {
+        id: 'offline-text-over-5mb',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Offline text larger than 5 MB',
+        question:
+          'In an offline-capable notes app that caches text in the browser, how should text larger than 5 MB be stored or handled?',
+        sources: [SHOPEE_S47_CAMPUS_2026],
+        practice: { label: 'Offline storage in IndexedDB and quotas', path: '/system-design/offline-email-client' },
+      },
+      {
+        id: 'offline-edits-after-reconnect',
+        round: 'First technical interview',
+        kind: 'Frontend system design',
+        topic: 'Reconciling offline edits',
+        question:
+          'In the same notes app, how should the browser reconcile edits made offline once it reconnects, including concurrent edits in collaboration mode?',
+        sources: [SHOPEE_S47_CAMPUS_2026],
+        practice: { label: 'Offline sync and conflicts after reconnecting', path: '/system-design/offline-email-client' },
+      },
+      {
+        id: 'very-large-pdf-in-a-worker',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'PDF too large for a worker',
+        question:
+          'A PDF of hundreds of megabytes is more than a Web Worker can process: what client-side approach would you take?',
+        sources: [SHOPEE_S47_CAMPUS_2026],
+        practice: { label: 'Where heavy work runs: workers, WebAssembly, server', path: '/javascript/trivia/js-compute-on-frontend-or-backend' },
+      },
+      {
         id: 'function-cache',
         round: 'Second technical interview',
         kind: 'JavaScript',
@@ -12858,6 +14741,65 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Why not inline every image as base64', path: '/javascript/trivia/js-base64-inline-images' },
       },
       {
+        id: 'error-capture-and-stability-monitoring',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Catching errors and monitoring stability',
+        question:
+          'How do you catch errors in a frontend app, and how do you monitor its stability in production? Asked in the last round of a two-round loop.',
+        sources: [SHOPEE_S43_SOCIAL_2022],
+        practice: { label: 'Catching and reporting errors (blank page case)', path: '/javascript/trivia/js-blank-page-on-load' },
+      },
+      {
+        id: 'frontend-memory-handling',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Handling memory in the frontend',
+        question: 'How do you handle memory in a frontend app: finding leaks and keeping memory use down?',
+        sources: [SHOPEE_S43_SOCIAL_2022],
+        practice: { label: 'Memory leaks and the DevTools workflow', path: '/javascript/trivia/js-memory-leaks-common-sources' },
+      },
+      {
+        id: 'ordered-output-of-parallel-requests',
+        round: 'Second technical interview',
+        kind: 'JavaScript',
+        topic: 'Parallel requests, results in order',
+        question:
+          'Many requests take different times. Write a function that prints their results in the original order as early as possible: each result as soon as every one before it has finished.',
+        sources: [SHOPEE_S43_SOCIAL_2022],
+        practice: { label: 'Order-preserving async map', path: '/javascript/coding/js-concurrency-map-limit' },
+      },
+      {
+        id: 'first-screen-ssr-per-user',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'First screen and per-user server rendering',
+        question:
+          'How do you speed up the first screen, and how would you render it on the server when every user gets different recommended content?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'SSR and hydration for the first screen', path: '/react/trivia/react-ssr-hydration' },
+      },
+      {
+        id: 'hooks-and-plain-functions',
+        round: 'Second technical interview',
+        kind: 'React concepts',
+        topic: 'Hooks against plain functions',
+        question:
+          'How does a hook differ from an ordinary function, and how did function components handle state before hooks?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'How hooks differ from plain functions', path: '/react/trivia/react-why-hooks-have-rules' },
+      },
+      {
+        id: 'lazy-images-fast-scrolling',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Lazy-loading images during fast scrolls',
+        question:
+          'How do you implement image lazy loading? Follow-ups: how do you tell that the user is scrolling past quickly, and how do you start the next image when the previous one has not finished loading?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'Lazy loading images with IntersectionObserver', path: '/javascript/trivia/js-lazy-loading-intersection-observer' },
+      },
+      {
         id: 'sort-and-dedupe-descending',
         round: 'Onsite written test',
         kind: 'JavaScript',
@@ -12924,6 +14866,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Should computing load sit on the frontend or the backend?',
         sources: [SHOPEE_S5_TAIPEI_2021],
         practice: { label: 'Where computation should run', path: '/javascript/trivia/js-compute-on-frontend-or-backend' },
+      },
+      {
+        id: 'objects-as-object-keys',
+        kind: 'JavaScript',
+        topic: 'Objects used as object keys',
+        question:
+          'Predict the output when two different objects are used as keys of one plain object, and explain why the second write replaces the first.',
+        sources: [SHOPEE_S44_JUEJIN_2022],
+        practice: { label: 'Object keys against Map keys', path: '/javascript/trivia/js-map-vs-object' },
       },
       {
         id: 'word-abbreviation',
@@ -13196,6 +15147,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'What React solves and what it leaves out', path: '/react/trivia/react-core-problem-and-non-goals' },
       },
       {
+        id: 'streaming-state-without-flicker',
+        round: 'Recruiter or hiring-manager call',
+        kind: 'React concepts',
+        topic: 'Streaming tokens into React state',
+        question:
+          'If you stream tokens into a chat UI in React, how do you manage state so the text does not flicker or overwrite itself? What happens when several responses stream in at once, and what data structure would you use to de-duplicate a stream of incoming text?',
+        sources: [OPENAI_FL_RECRUITER_2025],
+        practice: { label: 'Streaming data from an AI model', path: '/javascript/trivia/ai-streaming-data-handling' },
+      },
+      {
+        id: 'useref-and-usestate',
+        round: 'Recruiter or hiring-manager call',
+        kind: 'React concepts',
+        topic: 'useRef against useState',
+        question:
+          'When would you use useRef rather than useState? Asked among the streaming questions of the same screen.',
+        sources: [OPENAI_FL_RECRUITER_2025],
+        practice: { label: 'useRef against useState', path: '/react/trivia/react-useref-vs-usestate' },
+      },
+      {
         id: 'small-chatgpt-react-component',
         kind: 'React build',
         topic: 'Small ChatGPT-like React component',
@@ -13381,6 +15352,36 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Promise.all vs allSettled', path: '/javascript/trivia/js-promise-combinators-all-allsettled-race-any' },
       },
       {
+        id: 'family-tree-names',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Names from a nested family tree',
+        question:
+          'Given a JSON family tree whose nodes have a name and optional children, return every person\'s name with a depth-first walk; follow-ups build on the first answer.',
+        sources: [NETFLIX_FL_SENIOR_PHONE_2026, NETFLIX_FL_UI_TPS_2026, NETFLIX_FL_L4_2025],
+        practice: { label: 'Walk a nested tree depth-first', path: '/javascript/coding/js-filter-tree-render-indented' },
+      },
+      {
+        id: 'async-task-queue',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Async task queue with follow-ups',
+        question:
+          'Implement a queue that stores and runs async, promise-returning tasks. Follow-ups: clear the queue whenever it receives its eleventh task, and run the highest-priority task first when tasks carry priorities.',
+        sources: [NETFLIX_FL_UI_SUMMER_2025],
+        practice: { label: 'Async task queue with cancel and clear', path: '/javascript/coding/js-named-task-scheduler' },
+      },
+      {
+        id: 'hoisting',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Hoisting',
+        question: 'Explain hoisting in JavaScript.',
+        open: true,
+        sources: [NETFLIX_FL_UI_L4_PHONE_2026],
+        practice: { label: 'Hoisting and the temporal dead zone', path: '/javascript/trivia/js-hoisting' },
+      },
+      {
         id: 'netflix-like-ui-take-home',
         round: 'Take-home',
         kind: 'UI build',
@@ -13440,6 +15441,24 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [NETFLIX_NF2_SENIOR_FE_2020],
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
+      },
+      {
+        id: 'json-stringify',
+        kind: 'JavaScript',
+        topic: 'JSON.stringify by hand',
+        question: 'Write your own JSON.stringify.',
+        sources: [NETFLIX_FL_L4_2025],
+        practice: { label: 'JSON.stringify from scratch', path: '/javascript/coding/js-json-stringify' },
+      },
+      {
+        id: 'subtitles-with-scrubbing',
+        round: 'Interview rounds',
+        kind: 'UI build',
+        topic: 'Subtitles that follow scrubbing',
+        question:
+          'Given subtitle lines with the times they show, build a component that displays the right subtitle for the current time; the hard part is scrubbing back and forth through the video so that the correct line still appears.',
+        sources: [NETFLIX_FL_NEW_GRAD_2025],
+        practice: { label: 'Show the right item for the current time, with seeking', path: '/javascript/coding/js-frame-player-controller' },
       },
     ],
     // Same-question accounts share a row. Left out: the 2020 advice to study the memo and discuss it at length (the
@@ -13848,6 +15867,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [WAYMO_WM1_SENIOR_FE_2026],
         practice: { label: 'Filter a tree by substring and render it indented', path: '/javascript/coding/js-filter-tree-render-indented' },
         answerGuide: 'tree-filter-render',
+      },
+      {
+        id: 'promise-all-and-any-over-urls',
+        round: 'Phone or video interviews',
+        kind: 'JavaScript',
+        topic: 'Promise.all and Promise.any by hand',
+        question:
+          'Implement your own Promise.all and Promise.any, and use them on a list of API URLs that are fetched.',
+        sources: [WAYMO_FL_FULLSTACK_PHONE_2025],
+        practice: { label: 'Promise.all by hand', path: '/javascript/coding/js-promise-all' },
       },
       {
         id: 'angular-debug-user-issues',
@@ -15633,6 +17662,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Curry function', path: '/javascript/coding/js-curry-function' },
       },
       {
+        id: 'flat-map',
+        round: 'Coding: JavaScript',
+        kind: 'JavaScript',
+        topic: 'flatMap by hand',
+        question: 'Implement flatMap in JavaScript, in one of two web coding rounds of a senior onsite.',
+        sources: [AIRBNB_FL_SENIOR_ONSITE_2025],
+        practice: { label: 'Flatten one level (flatMap is map plus this)', path: '/javascript/coding/js-flatten-once' },
+      },
+      {
         id: 'event-loop-and-closures',
         kind: 'JavaScript',
         topic: 'Event loop and closures',
@@ -15685,6 +17723,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'In a tree whose leaves hold numbers and whose other nodes equal the sum of their children, return the value of any node; then change the tree, making a node a leaf or giving a leaf a subtree, and return values again.',
         sources: [AIRBNB_AB18_SWE_2025],
+      },
+      {
+        id: 'tabs-component',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Tabs component',
+        question:
+          'Starting from basic HTML and CSS, build tabs where clicking a tab shows its content and highlights it. Follow-ups made the component reusable, improved the given code, or turned it into a small library that initialises any DOM node.',
+        sources: [AIRBNB_FL_SENIOR_2025, AIRBNB_FL_L5_PHONE_2025, AIRBNB_FL_PHONE_MARCH_2025, AIRBNB_FL_PHONE_2024, AIRBNB_FL_VIDEO_2023],
+        practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
+      },
+      {
+        id: 'promise-from-scratch',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Promise with then',
+        question:
+          'Implement a Promise with then(resolve, reject) behaviour; aborting was a bonus, and promise chaining came after the basic version worked.',
+        sources: [AIRBNB_FL_FULLSTACK_2024],
+        practice: { label: 'Implement a Promise from scratch', path: '/javascript/coding/js-promise-polyfill' },
       },
     ],
     behaviouralQuestions: [
@@ -16812,6 +18870,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: "Why can react-redux's connect pass data into a component? Asked in the first round, beside hooks and higher-order components.",
         open: true,
         sources: [BINANCE_B4_INTERVIEWTW_2022],
+      },
+      {
+        id: 'react-memo-and-usememo',
+        round: 'Technical round 1',
+        kind: 'React concepts',
+        topic: 'React.memo against useMemo',
+        question: 'Explain the difference between React.memo and the useMemo hook.',
+        open: true,
+        sources: [BINANCE_MEDIUM_POHSIU_2020],
+        practice: { label: 'React.memo, useMemo and useCallback', path: '/react/trivia/react-usememo-vs-usecallback' },
+      },
+      {
+        id: 'simple-react-lazy',
+        round: 'Technical round 1',
+        kind: 'React concepts',
+        topic: 'A simple React.lazy',
+        question: 'Implement a simple version of React.lazy; the candidate could only describe the idea.',
+        sources: [BINANCE_MEDIUM_POHSIU_2020],
+        practice: { label: 'Code splitting with React.lazy (concepts)', path: '/react/trivia/react-code-splitting-module-federation' },
       },
       {
         id: 'order-book-over-socket',

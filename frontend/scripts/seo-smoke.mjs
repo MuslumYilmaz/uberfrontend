@@ -16,9 +16,9 @@ const PORT = Number(process.env.SEO_SERVER_PORT || 4173);
 const SAMPLE_GUIDE_ROUTE = '/guides/interview-blueprint/intro';
 const GOOGLE_PREVIEW_ROUTE = '/companies/google/preview';
 const GOOGLE_PREVIEW_CANONICAL = `https://frontendatlas.com${GOOGLE_PREVIEW_ROUTE}`;
-const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 24 Reported + Prep Guide';
+const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 35 Reported + Prep Guide';
 const GOOGLE_PREVIEW_DESCRIPTION =
-  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 24 reported questions and the behavioural questions asked.';
+  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 35 reported questions and the behavioural questions asked.';
 const GOOGLE_PREVIEW_H1 = 'Google Frontend Interview Questions';
 const GOOGLEBOT_USER_AGENT = 'Googlebot';
 const TRIVIA_SCHEMA_HEADLINE_SUFFIX = 'Frontend interview practice question';
@@ -44,9 +44,9 @@ const GOOGLE_PREVIEW_RESOURCE_ROUTES = [
 ];
 const NETFLIX_PREVIEW_ROUTE = '/companies/netflix/preview';
 const NETFLIX_PREVIEW_CANONICAL = `https://frontendatlas.com${NETFLIX_PREVIEW_ROUTE}`;
-const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 13 Reported';
+const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 18 Reported';
 const NETFLIX_PREVIEW_DESCRIPTION =
-  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 13 questions candidates reported.';
+  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 18 questions candidates reported.';
 const NETFLIX_PREVIEW_H1 = 'Netflix Frontend Interview Questions';
 const NETFLIX_PREVIEW_HEADINGS = [
   'questions candidates reported',
@@ -71,9 +71,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Waymo',
     route: '/companies/waymo/preview',
-    title: 'Waymo Frontend Interview Questions: 6 Reported + Prep Guide',
+    title: 'Waymo Frontend Interview Questions: 7 Reported + Prep Guide',
     description:
-      'Prepare for a Waymo frontend interview with 6 reported questions from 2026 reports: the tree filter screen, Angular debugging and a four-round onsite.',
+      'Prepare for a Waymo frontend interview with 7 reported questions from 2025 and 2026: the tree filter screen, Angular debugging and a four-round onsite.',
     h1: 'Waymo Frontend Interview Questions',
     kicker: 'Public Waymo prep guide',
     headings: [
@@ -164,7 +164,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/intuit/preview',
     title: 'Intuit Frontend Interview Questions and Craft Demo Guide',
     description:
-      'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and 30 reported questions from public reports.',
+      'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and 42 reported questions from public reports.',
     h1: 'Intuit Frontend Interview Questions',
     kicker: 'Public Intuit prep guide',
     headings: [
@@ -191,9 +191,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'ServiceNow',
     route: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 30 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 36 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 30 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 36 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -216,9 +216,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Amazon',
     route: '/companies/amazon/preview',
-    title: 'Amazon Front End Developer Interview Questions: 37 Reported + Guide',
+    title: 'Amazon Front End Developer Interview Questions: 48 Reported + Guide',
     description:
-      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 37 reported questions and the Leadership Principles questions asked.',
+      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 48 reported questions and the Leadership Principles questions asked.',
     h1: 'Amazon Front End Developer Interview Questions',
     kicker: 'Public Amazon prep guide',
     headings: [
@@ -246,9 +246,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Meta',
     route: '/companies/meta/preview',
-    title: 'Meta Frontend Interview Questions: 23 Reported + Prep Guide',
+    title: 'Meta Frontend Interview Questions: 37 Reported + Prep Guide',
     description:
-      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 23 reported questions.',
+      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 37 reported questions.',
     h1: 'Meta Frontend Interview Questions',
     kicker: 'Public Meta prep guide',
     headings: [
@@ -358,7 +358,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/jpmorgan/preview',
     title: 'JPMorgan Chase Frontend Interview Questions and React Round Guide',
     description:
-      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 27 reported questions.',
+      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 30 reported questions.',
     h1: 'JPMorgan Chase Frontend Interview Questions',
     kicker: 'Public JPMorgan Chase prep guide',
     headings: [
@@ -387,7 +387,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/agoda/preview',
     title: 'Agoda Frontend Interview Questions and Platform Interview Guide',
     description:
-      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 38 reported questions.',
+      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 40 reported questions.',
     h1: 'Agoda Frontend Interview Questions',
     kicker: 'Public Agoda prep guide',
     headings: [
@@ -415,9 +415,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Shopee',
     route: '/companies/shopee/preview',
-    title: 'Shopee Frontend Interview Questions: 121 Reported + Prep Guide',
+    title: 'Shopee Frontend Interview Questions: 137 Reported + Prep Guide',
     description:
-      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 121 reported questions.',
+      'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with 137 reported questions.',
     h1: 'Shopee Frontend Interview Questions',
     kicker: 'Public Shopee prep guide',
     headings: [
@@ -612,9 +612,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Binance',
     route: '/companies/binance/preview',
-    title: 'Binance Frontend Interview Questions: 40 Reported + Prep Guide',
+    title: 'Binance Frontend Interview Questions: 42 Reported + Prep Guide',
     description:
-      'Binance frontend interview: remote rounds of quick JavaScript and React questions, short utilities, an order book over a socket and 40 reported questions.',
+      'Binance frontend interview: remote rounds of quick JavaScript and React questions, short utilities, an order book over a socket and 42 reported questions.',
     h1: 'Binance Frontend Interview Questions',
     kicker: 'Public Binance prep guide',
     headings: [

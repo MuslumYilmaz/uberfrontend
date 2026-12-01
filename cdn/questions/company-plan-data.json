@@ -4073,9 +4073,9 @@
       "signature": "Frontend Platform interview",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 28,
       "promptCount": 5,
-      "questionCount": 38,
+      "questionCount": 40,
       "variants": [
         {
           "id": "bangkok",
@@ -4587,9 +4587,9 @@
       "signature": "UI coding round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 19,
+      "sourceCount": 26,
       "promptCount": 0,
-      "questionCount": 13,
+      "questionCount": 16,
       "variants": [
         {
           "id": "main",
@@ -5474,9 +5474,9 @@
         "AWS"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 24,
+      "sourceCount": 42,
       "promptCount": 7,
-      "questionCount": 37,
+      "questionCount": 48,
       "variants": [
         {
           "id": "experienced",
@@ -6282,9 +6282,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 34,
       "promptCount": 0,
-      "questionCount": 66,
+      "questionCount": 78,
       "variants": [
         {
           "id": "main",
@@ -6573,9 +6573,9 @@
         "币安"
       ],
       "checkedAt": "2026-11-18",
-      "sourceCount": 23,
+      "sourceCount": 24,
       "promptCount": 21,
-      "questionCount": 40,
+      "questionCount": 42,
       "variants": [
         {
           "id": "frontend",
@@ -7294,9 +7294,9 @@
         "TikTok"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 29,
+      "sourceCount": 40,
       "promptCount": 0,
-      "questionCount": 56,
+      "questionCount": 71,
       "variants": [
         {
           "id": "us",
@@ -11130,9 +11130,9 @@
       "signature": "Hiring committee",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 23,
+      "sourceCount": 38,
       "promptCount": 4,
-      "questionCount": 24,
+      "questionCount": 35,
       "variants": [
         {
           "id": "main",
@@ -11424,9 +11424,9 @@
       "signature": "Craft demonstration",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 29,
       "promptCount": 5,
-      "questionCount": 30,
+      "questionCount": 42,
       "variants": [
         {
           "id": "main",
@@ -11772,9 +11772,9 @@
         "JP Morgan"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 29,
+      "sourceCount": 31,
       "promptCount": 5,
-      "questionCount": 27,
+      "questionCount": 30,
       "variants": [
         {
           "id": "main",
@@ -12060,9 +12060,9 @@
         "Instagram"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 19,
+      "sourceCount": 41,
       "promptCount": 7,
-      "questionCount": 23,
+      "questionCount": 37,
       "variants": [
         {
           "id": "ic4-ic6",
@@ -12558,9 +12558,9 @@
       "signature": "Machine coding",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 12,
+      "sourceCount": 20,
       "promptCount": 0,
-      "questionCount": 41,
+      "questionCount": 53,
       "variants": [
         {
           "id": "frontend",
@@ -12923,9 +12923,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 15,
+      "sourceCount": 21,
       "promptCount": 5,
-      "questionCount": 13,
+      "questionCount": 18,
       "variants": [
         {
           "id": "experienced",
@@ -13838,9 +13838,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 21,
       "promptCount": 0,
-      "questionCount": 13,
+      "questionCount": 15,
       "variants": [
         {
           "id": "main",
@@ -14292,9 +14292,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 15,
+      "sourceCount": 19,
       "promptCount": 4,
-      "questionCount": 30,
+      "questionCount": 36,
       "variants": [
         {
           "id": "main",
@@ -14560,9 +14560,9 @@
       "signature": "CS-fundamentals round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 18,
+      "sourceCount": 24,
       "promptCount": 5,
-      "questionCount": 121,
+      "questionCount": 137,
       "variants": [
         {
           "id": "ho-chi-minh",
@@ -15509,9 +15509,9 @@
       "signature": "Bug squash",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 25,
+      "sourceCount": 29,
       "promptCount": 0,
-      "questionCount": 17,
+      "questionCount": 19,
       "variants": [
         {
           "id": "main",
@@ -15816,9 +15816,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 17,
+      "sourceCount": 22,
       "promptCount": 0,
-      "questionCount": 21,
+      "questionCount": 28,
       "variants": [
         {
           "id": "engineers",
@@ -16274,9 +16274,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 16,
+      "sourceCount": 26,
       "promptCount": 0,
-      "questionCount": 30,
+      "questionCount": 38,
       "variants": [
         {
           "id": "main",
@@ -16998,9 +16998,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 31,
+      "sourceCount": 35,
       "promptCount": 0,
-      "questionCount": 69,
+      "questionCount": 73,
       "variants": [
         {
           "id": "sde3-ui",
@@ -17585,9 +17585,9 @@
       "signature": "Virtual onsite",
       "framework": "angular",
       "checkedAt": "2026-11-13",
-      "sourceCount": 5,
+      "sourceCount": 6,
       "promptCount": 6,
-      "questionCount": 6,
+      "questionCount": 7,
       "variants": [
         {
           "id": "frontend",

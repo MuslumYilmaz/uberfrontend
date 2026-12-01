@@ -55,7 +55,7 @@ A push to `dev` runs no workflow; `dev` is first tested in CI by the open dev→
 | Frontend Unit Verify | PR, main | `verify:unit-and-content`: the pre-push set with `lint:questions:check`, which also runs `gen-data-version.mjs --check` |
 | Backend Verify | PR, main | `verify:ci`: ESLint, `generate:interview-content:check`, `validate:interview-content`, the full Jest suite |
 | Playwright Critical | PR, main | `lint:questions`, `lint:design-system:strict`, build, `perf:contract:strict`, critical e2e, then `test:e2e:react:prod`, `test:e2e:public:prod`, `test:e2e:incidents:prod` |
-| Playwright Framework Catalog | PR, main | its own build, then `test:e2e:framework-catalog:prod`: every framework task's official solution and known wrong solutions against its checks (about 180 cases, 25 minutes, so it runs beside Critical) |
+| Playwright Framework Catalog (1/3 to 3/3) | PR, main | three shards, each with its own build, then `test:e2e:framework-catalog:prod -- --shard=N/3`: every framework task's official solution and known wrong solutions against its checks (717 cases on 2026-12-01, about 17 minutes of tests per shard, so it runs beside Critical) |
 | Playwright Extended | PR, main | `test:e2e:extended:prod` (SEO SSR, editorial copy, labs, premium exposure) and `test:e2e:extended` (mobile layout, accessibility, offline replay) |
 | UI Regression | PR only | Linux screenshots (`ui-visual.spec.ts`, 138 images) and three-browser SSR style/keyboard checks |
 | Interview mocked / production full-stack, Cross-browser Gate | PR, main, when backend or shared paths change | `interview-mode.spec.ts` and the production-config lifecycle in Chromium, Firefox and WebKit |
