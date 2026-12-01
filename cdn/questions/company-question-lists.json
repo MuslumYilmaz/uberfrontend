@@ -1198,8 +1198,11 @@
           "latest": "2020-06",
           "newUntil": "2020-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/trivia/css-preprocessors-sass-less",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2341,8 +2344,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-load-css-dynamically",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -4100,8 +4106,11 @@
           "latest": "2025-10",
           "newUntil": "2025-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-useimperativehandle-forwardref",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -4113,8 +4122,11 @@
           "latest": "2025-10",
           "newUntil": "2025-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/trivia/css-text-overflow-ellipsis",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -7531,8 +7543,11 @@
           "latest": null,
           "newUntil": null,
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -9202,8 +9217,11 @@
           "latest": "2022-10",
           "newUntil": "2022-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-component-library-theming",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11667,8 +11685,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11680,8 +11701,11 @@
           "latest": "2022-01",
           "newUntil": "2022-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11725,8 +11749,11 @@
           "latest": "2020-07",
           "newUntil": "2020-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-http2-vs-http1-keep-alive",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11879,8 +11906,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/trivia/vue-attrs-vs-props-fallthrough",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -11908,8 +11938,11 @@
           "latest": "2020-03",
           "newUntil": "2020-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/vue/trivia/vue-array-methods-reactivity",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12033,8 +12066,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-browser-tabs-processes-threads",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12062,8 +12098,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/css/trivia/css-collapsing-margins",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12152,8 +12191,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-page-iframe-communication",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12672,8 +12714,11 @@
           "latest": "2020-07",
           "newUntil": "2020-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-request-animation-frame",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12765,8 +12810,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-router-client-side-routing",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

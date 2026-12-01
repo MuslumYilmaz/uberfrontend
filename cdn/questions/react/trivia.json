@@ -6953,5 +6953,335 @@
       "correctOptionId": "single-fiber-cannot-yield",
       "rereadPrompt": "Close. Re-read what yielding cannot do: the work loop checks the clock between fibers, so a single long component render blocks input even inside a transition."
     }
+  },
+  {
+    "id": "react-router-client-side-routing",
+    "title": "How does routing work in React, and how does React Router handle it?",
+    "description": "React has no built-in router: a router library keeps the URL and the rendered tree in sync through the History API. React Router intercepts link clicks, updates the URL with pushState, re-renders on Back and Forward, renders nested routes into outlets and, in data mode, runs each route's loader first, while deep links still need a server fallback to index.html.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "routing",
+      "router",
+      "spa",
+      "navigation",
+      "history",
+      "web-apis"
+    ],
+    "importance": 4,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>The URL as part of app state</strong>\n\nReact has no router of its own; it renders whatever tree you hand it. A client-side router makes the URL part of the app's state: on a link click it cancels the page load, updates the address bar with <code>history.pushState</code>, matches the new path against its routes and renders the match. On Back or Forward the browser fires <code>popstate</code>, and the router renders the route for the restored URL.\n\nReact Router adds nested routes that render into an <code>&lt;Outlet&gt;</code>, URL params and, in data mode, a <code>loader</code> per route that fetches before the route renders. The server keeps one job: every URL a user can open directly must return <code>index.html</code>."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Browser API",
+            "What it does",
+            "What it does not do"
+          ],
+          "rows": [
+            [
+              "<code>history.pushState(state, '', url)</code>",
+              "Changes the URL and adds a history entry",
+              "Request the URL from the server, fire <code>popstate</code> or render anything"
+            ],
+            [
+              "<code>history.replaceState(state, '', url)</code>",
+              "Changes the URL in place, for redirects and filter changes",
+              "Add a Back step"
+            ],
+            [
+              "<code>popstate</code> event",
+              "Fires on <code>window</code> when the user moves between this document's entries with Back, Forward or <code>history.go()</code>",
+              "Fire when your own code calls <code>pushState</code> or <code>replaceState</code>"
+            ]
+          ],
+          "caption": "The browser pieces every client-side router builds on"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: the core of a router, by hand</strong>\n\nWriting the core yourself shows what a library automates. The router keeps the path in state. It sets that state itself after calling <code>pushState</code>, which fires no event, and again on <code>popstate</code>. It takes over only plain left clicks, so Ctrl-click and middle-click still open a new tab."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { useEffect, useState } from 'react';\n\nfunction useLocationPath() {\n  const [path, setPath] = useState(window.location.pathname);\n\n  useEffect(() => {\n    const onPopState = () => setPath(window.location.pathname); // Back and Forward\n    window.addEventListener('popstate', onPopState);\n    return () => window.removeEventListener('popstate', onPopState);\n  }, []);\n\n  function navigate(to) {\n    window.history.pushState(null, '', to); // no request, no popstate event\n    setPath(to);                            // so the router updates its own state\n  }\n\n  return [path, navigate];\n}\n\nexport function App() {\n  const [path, navigate] = useLocationPath();\n\n  function onLinkClick(event) {\n    const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;\n    if (event.button !== 0 || modified) return; // let the browser open a new tab\n    event.preventDefault();\n    navigate(event.currentTarget.getAttribute('href'));\n  }\n\n  return (\n    <>\n      <nav>\n        <a href=\"/\" onClick={onLinkClick}>Home</a>\n        <a href=\"/orders\" onClick={onLinkClick}>Orders</a>\n      </nav>\n      {path === '/orders' ? <Orders /> : <Home />}\n    </>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-sitemap'></i> <strong>What React Router adds</strong>\n\n- <strong>Links.</strong> <code>&lt;Link to=\"/orders/42\"&gt;</code> renders a real <code>&lt;a href&gt;</code> and intercepts only plain clicks, as above. <code>useNavigate()</code> navigates from code, and its <code>replace</code> option swaps the current history entry instead of adding one.\n- <strong>Matching.</strong> Paths can hold params, such as <code>/orders/:orderId</code> read with <code>useParams()</code>, and a <code>*</code> splat. Since v6, routes are ranked by specificity rather than declaration order, so <code>/orders/new</code> beats <code>/orders/:orderId</code> wherever it is declared.\n- <strong>Nested routes and outlets.</strong> A parent route renders the shared layout and an <code>&lt;Outlet /&gt;</code>, and the matched child renders inside it, so moving between children keeps the layout mounted with its state.\n- <strong>Data loading per route.</strong> In data mode, <code>createBrowserRouter</code> mounted with <code>&lt;RouterProvider&gt;</code>, each route can declare a <code>loader</code>. React Router calls the loaders of all matched routes in parallel, keeps the current page on screen while they run (<code>useNavigation().state</code> is <code>'loading'</code>), and hands each loader a <code>request</code> whose <code>signal</code> aborts if the user navigates away first."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// React Router v7 exports these from 'react-router'; v6.4 and later from 'react-router-dom'.\nimport { createBrowserRouter, Link, Outlet, useLoaderData } from 'react-router';\n\nexport const router = createBrowserRouter([\n  {\n    path: '/',\n    element: <AppLayout />,\n    children: [\n      { index: true, element: <Home /> },\n      {\n        path: 'orders/:orderId',\n        element: <OrderPage />,\n        errorElement: <OrderError />, // renders if the loader throws\n        loader: async ({ params, request }) => {\n          const res = await fetch(`/api/orders/${params.orderId}`, { signal: request.signal });\n          if (!res.ok) throw new Error(`Order request failed: ${res.status}`);\n          return res.json();\n        },\n      },\n    ],\n  },\n]);\n\nfunction AppLayout() {\n  return (\n    <>\n      <nav>\n        <Link to=\"/\">Home</Link> <Link to=\"/orders/42\">Order 42</Link>\n      </nav>\n      <Outlet /> {/* the matched child route renders here */}\n    </>\n  );\n}\n\nfunction OrderPage() {\n  const order = useLoaderData(); // resolved before the first render\n  return <h1>Order {order.id}</h1>;\n}\n\n// Mount once at the root: <RouterProvider router={router} />"
+        },
+        {
+          "type": "text",
+          "text": "<strong>Why loaders instead of useEffect</strong>\n\nFetching in <code>useEffect</code> starts a request only after its component has rendered, and a nested child cannot start until its parent has rendered it: a request waterfall, with a loading state at every level. A data router knows every matched route before it renders anything, so it starts all their requests at once. The trade-off is that data needs move into the route definitions, away from the components that use them."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-server'></i> <strong>The server fallback for deep links</strong>\n\nClient-side navigation never asks the server for <code>/orders/42</code>, so an app can pass every click-through test and still fail the first time someone refreshes that page or opens a shared link to it. That request does reach the server, and a static host that only has <code>index.html</code> and asset files answers 404. The fix is a rewrite, not a redirect: serve <code>index.html</code> for app routes so the router can render the page in the browser, and keep real 404 responses for missing files."
+        },
+        {
+          "type": "code",
+          "language": "nginx",
+          "code": "location / {\n  # Serve the file when it exists, otherwise the app shell\n  try_files $uri $uri/ /index.html;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Most static hosts offer the same rule as a rewrite or a single-page app setting. <code>HashRouter</code> avoids the fallback by keeping the route after <code>#</code>, which the browser never sends to the server. The trade-off is URLs with <code>#/</code> in them, and a server that can never answer a route differently."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- <strong>Relative asset paths.</strong> On <code>/orders/42</code>, <code>&lt;script src=\"assets/app.js\"&gt;</code> resolves to <code>/orders/assets/app.js</code>. The fallback answers with HTML, and the app fails to start with a MIME type error or <code>Unexpected token '&lt;'</code>. Use root-relative URLs or the bundler's base path setting.\n- <strong>Plain anchors for in-app links.</strong> <code>&lt;a href=\"/orders\"&gt;</code> without the router reloads the whole document and drops in-memory state. Use <code>Link</code> inside the app and plain anchors for everything else.\n- <strong>Unknown URLs that return 200.</strong> With a catch-all fallback, every typo gets the app shell. Add a <code>path: '*'</code> route that renders a not-found page, and send a real 404 status when the server renders pages.\n- <strong>Scroll and focus.</strong> A client-side navigation does not reset the scroll position or announce a new page. Data mode has <code>&lt;ScrollRestoration /&gt;</code>; for screen reader users, move focus to the new page's heading."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\n<em>BrowserRouter or createBrowserRouter?</em> <code>&lt;BrowserRouter&gt;</code> with <code>&lt;Routes&gt;</code>, the declarative mode, gives you matching, nesting and links. Loaders, actions, pending states and <code>errorElement</code> need a data router from <code>createBrowserRouter</code>. React Router v7 also has a framework mode that adds server rendering on top of the same route ideas.\n\n<em>How do you split code per route?</em> Load each route's component lazily, so a page's code downloads the first time someone visits it. The <a href=\"/react/trivia/react-code-splitting-module-federation\">code splitting answer</a> covers the waterfalls and fallbacks that come with it.\n\n<em>Where should filter state live?</em> In the query string, read with <code>useSearchParams()</code>, so a shared link or a refresh restores it."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- A client-side router turns the URL into state: <code>pushState</code> on link clicks, <code>popstate</code> on Back and Forward, then match and render.\n- React Router adds ranked matching, params, nested layouts through <code>&lt;Outlet /&gt;</code> and, in data mode, per-route loaders that run in parallel.\n- Every route URL must also work as a first request, so the server rewrites app routes to <code>index.html</code>."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Client-Side Routing in React: How React Router Works",
+      "description": "React Router keeps URL and UI in sync: links call pushState, Back and Forward re-render the route, nested routes use outlets, loaders fetch per route."
+    },
+    "incidentCard": {
+      "title": "Deep Link Check",
+      "scenario": "A React Router app works while users click through it. In production, refreshing /orders/42, or opening a shared link to it, shows the host's 404 page instead of the order. What is the best explanation?",
+      "options": [
+        {
+          "id": "pushstate-requests-every-url",
+          "label": "pushState requests each new URL from the server in the background, and the host rejects every request after the first one; navigating with replace instead of push avoids the extra requests."
+        },
+        {
+          "id": "routes-matched-in-declared-order",
+          "label": "React Router matches routes in the order they are declared, so an earlier route shadows the order route; moving it above the catch-all route fixes the refresh."
+        },
+        {
+          "id": "server-must-return-app-shell",
+          "label": "Client-side navigation changed the URL with pushState and never asked the server for /orders/42. A refresh or shared link does ask, and the host has no such file; a rewrite that serves index.html for app routes fixes it."
+        }
+      ],
+      "correctOptionId": "server-must-return-app-shell",
+      "rereadPrompt": "Close. The router only runs after index.html has loaded. Re-read the deep-link section: pushState never contacts the server, so the first request for a nested URL has to be answered with the app shell by a server rewrite."
+    }
+  },
+  {
+    "id": "react-useimperativehandle-forwardref",
+    "title": "What is useImperativeHandle in React?",
+    "description": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node. Before React 19 the ref arrived through forwardRef, React 19 passes it as a prop, and props stay the first choice for anything the parent should control.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "hooks",
+      "dom",
+      "focus",
+      "encapsulation",
+      "components"
+    ],
+    "importance": 3,
+    "companies": [
+      "bytedance"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>A handle instead of the node</strong>\n\n<code>useImperativeHandle(ref, createHandle, deps)</code> decides what a parent's ref receives. Pass a ref down to an <code>&lt;input&gt;</code> and the parent gets the whole DOM node, free to change its styles, its value or its listeners. Call the hook instead and the parent gets the object <code>createHandle</code> returns, such as <code>{ focus, scrollIntoView }</code>, while the node stays private to the component.\n\nBefore React 19 a function component could only receive that ref through <code>forwardRef</code>; React 19 passes <code>ref</code> as an ordinary prop. The hook is an escape hatch for actions that props cannot express, and props come first."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a field the parent can focus, and nothing more</strong>"
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { forwardRef, useImperativeHandle, useRef } from 'react';\n\nconst PromoCodeField = forwardRef(function PromoCodeField(props, ref) {\n  const inputRef = useRef(null);\n\n  useImperativeHandle(ref, () => ({\n    focus() {\n      inputRef.current.focus();\n    },\n    scrollIntoView() {\n      inputRef.current.scrollIntoView({ block: 'center' });\n    },\n  }), []);\n\n  return <input {...props} ref={inputRef} />;\n});\n\nfunction CheckoutForm() {\n  const promoRef = useRef(null);\n\n  return (\n    <>\n      <PromoCodeField ref={promoRef} placeholder=\"Promo code\" />\n      <button type=\"button\" onClick={() => promoRef.current?.focus()}>\n        I have a promo code\n      </button>\n    </>\n  );\n}\n\n// promoRef.current is { focus, scrollIntoView }: promoRef.current.value is undefined,\n// and the parent cannot restyle or rewire the input."
+        },
+        {
+          "type": "text",
+          "text": "<strong>React 19: ref is a prop</strong>\n\nIn React 19 the same component no longer needs the wrapper. <code>forwardRef</code> still works there, but new code can drop it, and the React team has said it plans to deprecate <code>forwardRef</code> in a future version."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// React 19 and later: ref arrives as a prop, no wrapper needed\nfunction PromoCodeField({ ref, ...props }) {\n  const inputRef = useRef(null);\n\n  useImperativeHandle(ref, () => ({\n    focus: () => inputRef.current.focus(),\n    scrollIntoView: () => inputRef.current.scrollIntoView({ block: 'center' }),\n  }), []);\n\n  return <input {...props} ref={inputRef} />;\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>When the handle exists</strong>\n\nReact builds the handle during the commit, in the same step where it attaches refs and runs layout effects. It calls <code>createHandle</code>, stores the result in <code>ref.current</code> (or passes it to a callback ref), and sets the ref back to <code>null</code> when the component unmounts. Three things follow from that.\n\n- The handle is <code>null</code> during the first render, so call its methods from effects and event handlers, never while rendering.\n- The dependency array works as in <code>useEffect</code>: React rebuilds the handle when a listed value changes, and after every render if you leave the array out.\n- A method that reads props or state must list them, or it keeps the values from the render that created it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Props first: when not to use it</strong>\n\nAn imperative handle is a second API next to props, and a parent can only call it, never render from it. Take a <code>Modal</code> that exposes <code>open()</code> and <code>close()</code>. Its visibility lives in hidden child state, so the parent cannot show which modal is open, restore it from the URL, or close it on Back without calling methods in the right order. <code>&lt;Modal open={isOpen} onClose={() =&gt; setIsOpen(false)} /&gt;</code> gives that state one owner.\n\nKeep handles for one-off actions with no state to own: focus a field, scroll to the first error, select text, play or pause media, start an animation."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- <strong>Using a handle to read data.</strong> <code>formRef.current.getValues()</code> returns a value that never triggers a render. Lift the state up, or pass an <code>onChange</code> callback.\n- <strong>Adding the hook when the DOM node is the point.</strong> If the parent has a real reason to hold the node, pass the ref to the element and skip the hook. The hook earns its place when it narrows or renames what is exposed.\n- <strong>Wrapping in the wrong order.</strong> React logs an error for <code>forwardRef(memo(Component))</code> and asks for <code>memo(forwardRef(...))</code> instead.\n- <strong>Assuming the ref is set.</strong> A conditionally rendered child leaves the ref <code>null</code>, so call <code>ref.current?.focus()</code>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\n<em>How is this different from useRef?</em> <code>useRef</code> gives a component its own mutable box; <code>useImperativeHandle</code> fills a box that the parent owns. The <a href=\"/react/trivia/react-useref-vs-usestate\">useRef vs useState answer</a> covers the first.\n\n<em>How do you type the handle in TypeScript?</em> Declare it, as in <code>type PromoCodeHandle = { focus(): void; scrollIntoView(): void }</code>, then use <code>forwardRef&lt;PromoCodeHandle, Props&gt;</code>, or in React 19 a <code>ref?: React.Ref&lt;PromoCodeHandle&gt;</code> prop. The parent's <code>useRef&lt;PromoCodeHandle&gt;(null)</code> then offers only the exposed methods.\n\n<em>What did class components do?</em> A ref to a class component receives the instance with all its public methods. The hook gives function components the same ability, limited to a subset you choose."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- <code>useImperativeHandle</code> replaces what a parent's ref receives with an object you design.\n- Expose narrow actions such as focus, scroll or play, and keep the DOM node private.\n- <code>forwardRef</code> delivered the ref before React 19; React 19 passes <code>ref</code> as a prop.\n- When the parent needs to know or control state, use props and callbacks instead."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "useImperativeHandle in React: Expose Methods, Not DOM",
+      "description": "useImperativeHandle swaps the DOM node a parent ref gets for methods you choose, such as focus. forwardRef vs React 19 ref props, and when props win."
+    },
+    "incidentCard": {
+      "title": "Imperative Handle Check",
+      "scenario": "A shared Dialog component exposes open() and close() through useImperativeHandle. Teams call dialogRef.current.open() from several places, and bugs pile up: the page cannot render anything based on which dialog is open, and pressing Back does not close it. What is the better fix?",
+      "options": [
+        {
+          "id": "make-open-a-controlled-prop",
+          "label": "Move the visibility to the parent as a prop, <Dialog open={isOpen} onClose={...} />, so one owner holds the state. Keep the imperative handle for actions with no state to own, such as focusing the first field."
+        },
+        {
+          "id": "add-isopen-to-the-handle",
+          "label": "Add an isOpen() method to the handle so parents can read the dialog's state whenever they need it, which keeps the API imperative and consistent across teams."
+        },
+        {
+          "id": "forward-ref-to-dialog-element",
+          "label": "Drop the handle and forward the ref to the dialog's DOM element, so parents can toggle its open attribute directly without going through React state."
+        }
+      ],
+      "correctOptionId": "make-open-a-controlled-prop",
+      "rereadPrompt": "Not quite. Re-read the props-first section: state the parent needs to render or restore belongs in props, and an imperative handle is for actions with no state to own, such as focus or scroll."
+    }
+  },
+  {
+    "id": "react-component-library-theming",
+    "title": "How does Material UI's design system use the theme to decide the colors of its components?",
+    "description": "Components in a themed library ask for color roles, not values: a theme object maps semantic tokens such as primary, error and text.secondary to colors, and a provider passes it down through React context. In Material UI each palette color carries main, light, dark and contrastText, and dark mode swaps the mapping, not the components.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "theming",
+      "design-system",
+      "design-tokens",
+      "dark-mode",
+      "context",
+      "custom-properties"
+    ],
+    "importance": 3,
+    "companies": [
+      "microsoft"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-palette'></i> <strong>Roles, not colors</strong>\n\nIn a themed component library, components never pick a color themselves. They ask for a role, such as primary, error, text.secondary or background.paper, and the theme maps each role to a value. A provider puts the theme in React context, so every component under it reads the same mapping.\n\nIn Material UI, <code>createTheme</code> builds the theme, <code>ThemeProvider</code> passes it down, and <code>&lt;Button variant=\"contained\"&gt;</code> paints its background with <code>palette.primary.main</code> and its label with <code>palette.primary.contrastText</code>. Change the palette, or switch it to dark mode, and the components follow without a code change."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Layer",
+            "Example",
+            "Who changes it"
+          ],
+          "rows": [
+            [
+              "Raw values",
+              "<code>#00695c</code>, <code>#c62828</code>, a font size",
+              "Brand and design decisions"
+            ],
+            [
+              "Semantic tokens",
+              "<code>primary.main</code>, <code>error.main</code>, <code>text.secondary</code>, <code>background.paper</code>",
+              "The theme, once per brand and per mode"
+            ],
+            [
+              "Component styles",
+              "A contained button fills with <code>primary.main</code>, writes in <code>primary.contrastText</code> and darkens to <code>primary.dark</code> on hover",
+              "The library; apps adjust them through the theme"
+            ]
+          ],
+          "caption": "Three layers keep hex codes out of component code"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one palette per mode</strong>\n\nThis app gives each mode its own primary and error colors and lets Material UI derive the rest. Every component reads roles, so the toggle is the only code that knows dark mode exists."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { useMemo, useState } from 'react';\nimport { createTheme, ThemeProvider } from '@mui/material/styles';\nimport CssBaseline from '@mui/material/CssBaseline';\nimport Button from '@mui/material/Button';\nimport Typography from '@mui/material/Typography';\n\nexport function App() {\n  const [mode, setMode] = useState('light');\n\n  // One theme object per mode. Building it on every render would hand\n  // every themed component a new context value.\n  const theme = useMemo(() => createTheme({\n    palette: {\n      mode,\n      primary: { main: mode === 'light' ? '#00695c' : '#4db6ac' },\n      error: { main: mode === 'light' ? '#c62828' : '#ef5350' },\n      contrastThreshold: 4.5, // pick contrastText for 4.5:1, the WCAG minimum for body text\n    },\n  }), [mode]);\n\n  return (\n    <ThemeProvider theme={theme}>\n      <CssBaseline /> {/* page background and text color from the palette */}\n      <Typography color=\"text.secondary\">Saved 2 minutes ago</Typography>\n      <Button variant=\"contained\">Pay now</Button>\n      <Button variant=\"outlined\" color=\"error\">Cancel order</Button>\n      <Button onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}>\n        Switch to {mode === 'light' ? 'dark' : 'light'} mode\n      </Button>\n    </ThemeProvider>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-ol'></i> <strong>How the colors are decided, step by step</strong>\n\n1. <strong>The theme fills in the palette.</strong> For each color you give only a <code>main</code> for, <code>createTheme</code> derives <code>light</code> and <code>dark</code> shades and a <code>contrastText</code>: white when white text reaches <code>contrastThreshold</code> against <code>main</code>, otherwise a near-black. In the example, light-mode teal <code>#00695c</code> gets white text (6.6:1), and dark-mode teal <code>#4db6ac</code> gets dark text because white would reach only 2.4:1. <code>mode</code> sets the defaults for the <code>background</code>, <code>text</code>, <code>divider</code> and <code>action</code> colors.\n2. <strong>The provider shares it.</strong> <code>ThemeProvider</code> puts the theme in context. A nested provider can override part of the tree, such as a dark sidebar in a light app.\n3. <strong>Components resolve roles.</strong> The <code>color</code> prop picks a palette entry (<code>primary</code>, <code>secondary</code>, <code>error</code>, <code>warning</code>, <code>info</code>, <code>success</code>), and the variant picks the shades: a contained button fills with <code>main</code>, while outlined and text buttons draw with it. Disabled and hover states come from <code>palette.action</code> and the darker shade.\n4. <strong>Your own styles use the same roles.</strong> <code>sx={{ color: 'text.secondary', bgcolor: 'background.paper' }}</code>, <code>useTheme()</code>, or <code>theme.palette</code> inside <code>styled()</code> keep custom components on the same mapping."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-moon'></i> <strong>Dark mode and CSS variables</strong>\n\nDark mode is a second mapping of the same roles, not a second set of components. <code>palette.mode: 'dark'</code> flips the defaults for backgrounds, text and dividers, but colors you set yourself stay as written: the light-mode teal reaches only 2.8:1 against a near-black background, which is why the example sets dark-mode values.\n\nRebuilding the theme object on a toggle re-renders everything that reads it. Newer Material UI versions can also emit the palette as CSS custom properties, with <code>createTheme({ cssVariables: true, colorSchemes: { light: true, dark: true } })</code>. Components then reference variables such as <code>--mui-palette-primary-main</code>, both schemes ship in the stylesheet, and a server-rendered page can paint the right scheme without first flashing the light one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Pitfalls</strong>\n\n- <strong>Hard-coded values.</strong> <code>sx={{ bgcolor: '#fff', color: '#333' }}</code> bypasses the theme, so that card ignores dark mode and the next rebrand. Use <code>background.paper</code> and <code>text.primary</code>.\n- <strong>Trusting the default contrast.</strong> The default <code>contrastThreshold</code> is 3, the WCAG minimum for large text only. A red such as <code>#ef5350</code> gets white text at 3.5:1, below the 4.5:1 that body text needs. Raise the threshold to 4.5, as the example does, or set <code>contrastText</code> yourself.\n- <strong>A new theme object on every render.</strong> Calling <code>createTheme</code> in render without <code>useMemo</code> changes the context value each time, and every themed component re-renders.\n- <strong>Tokens named after paint.</strong> Names such as <code>blue</code> or <code>teal500</code> leak raw values into components, and a rebrand then touches every call site. Name roles such as <code>primary</code>, <code>danger</code> or <code>surface</code> instead."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\n<em>How would you build this without Material UI?</em> Define the roles as CSS custom properties on <code>:root</code>, redefine them under a <code>[data-theme='dark']</code> selector or a <code>prefers-color-scheme</code> media query, and have components use <code>var(--color-primary)</code>. A small React context then only holds the chosen mode. The <a href=\"/css/trivia/css-custom-properties\">CSS custom properties answer</a> covers the browser side.\n\n<em>How do you add a brand color that is not in the palette?</em> Add an entry to the palette, where <code>palette.augmentColor</code> can derive its shades, and in TypeScript extend the palette types and the component's color overrides so <code>color=\"brand\"</code> type-checks.\n\n<em>Why roles instead of raw values?</em> It is a trade-off: one more layer of names to agree on, in exchange for a rebrand or a dark mode that changes one mapping instead of hundreds of components."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- Components ask for roles, the theme maps roles to values, and a provider shares the theme through context.\n- Material UI palette colors carry <code>main</code>, <code>light</code>, <code>dark</code> and <code>contrastText</code>, derived from <code>main</code> when you leave them out.\n- Dark mode is another mapping of the same roles; CSS variables move the switch into the stylesheet.\n- Watch for hard-coded colors, which skip the theme, and the default contrast threshold, which accepts 3:1 text."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Material UI Theming: How Components Pick Colors",
+      "description": "A themed library maps roles like primary, error and text.secondary to colors. How Material UI derives shades and contrast text, and how dark mode works."
+    },
+    "incidentCard": {
+      "title": "Theme Color Check",
+      "scenario": "After the team turns on palette.mode: 'dark', most screens adapt, but the order summary cards stay white with dark gray text. Their styles are sx={{ bgcolor: '#fff', color: '#333' }}. What is the best explanation?",
+      "options": [
+        {
+          "id": "provider-needed-per-module",
+          "label": "Each card file needs its own ThemeProvider, because a provider only themes components declared in the same module; wrapping every card in a provider brings dark mode to them."
+        },
+        {
+          "id": "hard-coded-values-bypass-theme",
+          "label": "The cards hard-code their colors, so the theme never touches them. Switch to roles such as background.paper and text.primary, which the dark palette maps to dark-mode values."
+        },
+        {
+          "id": "theme-read-once-at-startup",
+          "label": "Material UI reads the theme once at startup, so the cards will pick up dark mode after a full page reload once the new mode is saved."
+        }
+      ],
+      "correctOptionId": "hard-coded-values-bypass-theme",
+      "rereadPrompt": "Not quite. Re-read how components get their colors: they ask the theme for a role, and dark mode changes what each role maps to. A hard-coded hex value never asks."
+    }
   }
 ]

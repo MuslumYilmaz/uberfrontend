@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T03:41:01.971Z",
+  "generatedAt": "2026-12-01T08:54:38.353Z",
   "entries": [
     {
       "tech": "angular",
@@ -527,6 +527,12 @@
     {
       "tech": "css",
       "kind": "trivia",
+      "id": "css-collapsing-margins",
+      "file": "css/trivia.json"
+    },
+    {
+      "tech": "css",
+      "kind": "trivia",
       "id": "css-color-property",
       "file": "css/trivia.json"
     },
@@ -611,7 +617,19 @@
     {
       "tech": "css",
       "kind": "trivia",
+      "id": "css-preprocessors-sass-less",
+      "file": "css/trivia.json"
+    },
+    {
+      "tech": "css",
+      "kind": "trivia",
       "id": "css-pseudo-classes-elements",
+      "file": "css/trivia.json"
+    },
+    {
+      "tech": "css",
+      "kind": "trivia",
+      "id": "css-text-overflow-ellipsis",
       "file": "css/trivia.json"
     },
     {
@@ -1685,6 +1703,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-browser-tabs-processes-threads",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-call-apply-bind",
       "file": "javascript/trivia.json"
     },
@@ -1811,7 +1835,19 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-http2-vs-http1-keep-alive",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-intl-datetime-timezone",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-load-css-dynamically",
       "file": "javascript/trivia.json"
     },
     {
@@ -1901,6 +1937,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-page-iframe-communication",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-passing-by-value-and-by-reference",
       "file": "javascript/trivia.json"
     },
@@ -1944,6 +1986,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-repaint-reflow",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-request-animation-frame",
       "file": "javascript/trivia.json"
     },
     {
@@ -2033,7 +2081,19 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-what-happens-when-you-type-a-url",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-why-eval-function-considered-dangerous",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-xhr-withcredentials-fetch-credentials",
       "file": "javascript/trivia.json"
     },
     {
@@ -2459,6 +2519,12 @@
     {
       "tech": "react",
       "kind": "trivia",
+      "id": "react-component-library-theming",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
       "id": "react-concurrent-rendering",
       "file": "react/trivia.json"
     },
@@ -2621,6 +2687,12 @@
     {
       "tech": "react",
       "kind": "trivia",
+      "id": "react-router-client-side-routing",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
       "id": "react-ssr-hydration",
       "file": "react/trivia.json"
     },
@@ -2658,6 +2730,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-useeffect-vs-uselayouteffect",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-useimperativehandle-forwardref",
       "file": "react/trivia.json"
     },
     {
@@ -2868,6 +2946,18 @@
       "tech": "vue",
       "kind": "trivia",
       "id": "vue-architecture-decisions-scalability",
+      "file": "vue/trivia.json"
+    },
+    {
+      "tech": "vue",
+      "kind": "trivia",
+      "id": "vue-array-methods-reactivity",
+      "file": "vue/trivia.json"
+    },
+    {
+      "tech": "vue",
+      "kind": "trivia",
+      "id": "vue-attrs-vs-props-fallthrough",
       "file": "vue/trivia.json"
     },
     {

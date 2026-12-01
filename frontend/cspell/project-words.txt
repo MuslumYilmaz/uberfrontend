@@ -138,3 +138,16 @@ Immer
 safelisted
 normalised
 srcset
+CSSOM
+HSTS
+ALPN
+QUIC
+HPACK
+QPACK
+macrotask
+macrotasks
+stylesheet
+stylesheets
+Vite
+Autoprefixer
+nowrap

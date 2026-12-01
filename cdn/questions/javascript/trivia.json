@@ -12050,5 +12050,979 @@
       "correctOptionId": "xss-read-localstorage-token",
       "rereadPrompt": "Close. Re-read which attack can read script-visible storage: a bearer header is never attached by the browser on its own, and the CDN never saw the token."
     }
+  },
+  {
+    "id": "js-what-happens-when-you-type-a-url",
+    "title": "What happens after you type a URL into the browser and press Enter?",
+    "description": "The browser finds the server through DNS, opens a TCP connection and a TLS session, sends an HTTP request, and parses the response while it streams in: DOM and CSSOM, render tree, layout, paint. The network steps cost round trips, and stylesheets and parser-blocking scripts decide when the first pixels appear.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "browser",
+      "http",
+      "navigation",
+      "rendering",
+      "parsing",
+      "script-loading",
+      "performance",
+      "caching",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "shopee",
+      "google"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>The answer in one breath</strong>\n\nThe browser turns what you typed into a URL, finds the server's IP address through DNS, opens a TCP connection and a TLS session on it, and sends an HTTP <code>GET</code> for the document. It parses the response while it streams in: HTML into the DOM, CSS into the CSSOM, both into a render tree, then layout and paint. The first paint waits on two things: the network round trips before the first byte of HTML, and the render-blocking resources, which are stylesheets in the head and classic scripts that stop the parser. Images do not hold it back."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "What happens",
+            "Cost or failure"
+          ],
+          "rows": [
+            [
+              "1. Address bar",
+              "URL or search? The browser adds a scheme and switches to <code>https</code> for hosts on its HSTS list. A service worker for the URL, or a fresh HTTP cache entry, can answer here.",
+              "Nothing when a cache answers."
+            ],
+            [
+              "2. DNS",
+              "Browser cache, operating system cache, then a recursive resolver.",
+              "No round trip when cached, one or more when not. A failed lookup is a network error, not an HTTP status."
+            ],
+            [
+              "3. TCP",
+              "SYN, SYN-ACK, ACK.",
+              "One round trip."
+            ],
+            [
+              "4. TLS",
+              "Keys agreed, certificate checked against the host name, HTTP version chosen through ALPN.",
+              "One round trip with TLS 1.3, two with TLS 1.2. HTTP/3 on QUIC merges steps 3 and 4."
+            ],
+            [
+              "5. HTTP",
+              "Request with method, path, headers and cookies; response with status, headers and body.",
+              "One round trip plus server time. Each redirect repeats the trip."
+            ],
+            [
+              "6. Render",
+              "DOM, CSSOM, render tree, layout, paint, composite.",
+              "Stylesheets in the head block rendering; classic scripts block parsing."
+            ]
+          ],
+          "caption": "One navigation, from the address bar to the first paint"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-sitemap'></i> <strong>How DNS is organized and resolves a name</strong>\n\nDNS is a hierarchy of zones, each delegating to the next: the root servers point to the servers for a top-level domain such as <code>.com</code>, those point to the authoritative name servers for <code>example.com</code>, and the authoritative servers hold the records. The browser does not walk this tree. After its own cache and the operating system's, it asks a recursive resolver, usually run by the internet provider or a public DNS service, which follows the referrals and returns the record: <code>A</code> for an IPv4 address, <code>AAAA</code> for IPv6, or a <code>CNAME</code> alias that needs its own lookup. Every answer carries a time to live, and each cache reuses it until it expires. That is why a changed record reaches users gradually and why a repeat visit usually skips DNS."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-stopwatch'></i> <strong>Example: the cost of a cold visit</strong>\n\nTake a first visit to <code>https://shop.example.com</code> with nothing cached in the browser and 50 ms per round trip: DNS takes one round trip to a resolver that already knows the answer, TCP one, TLS 1.3 one, and the request one more before the first byte of HTML arrives. That is about 200 ms of waiting before the server's own work is counted. A redirect from <code>example.com</code> puts a second set of lookups and handshakes in front of it. A later navigation to the same host, while the connection is still open, pays only the last round trip. That arithmetic is why removing redirects, using fewer origins and adding <code>preconnect</code> for the ones you keep are the first network fixes."
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "GET /products HTTP/1.1\nHost: shop.example.com\nAccept: text/html\nAccept-Encoding: gzip, br\nCookie: session=abc123\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nCache-Control: no-cache\nSet-Cookie: cart=7; Path=/; Secure; HttpOnly; SameSite=Lax\n\n<!doctype html>\n<html lang=\"en\">\n<head>..."
+        },
+        {
+          "type": "text",
+          "text": "<strong>How HTTP works in that exchange</strong>\n\nHTTP is a stateless request and response protocol: the request names a method and a path and carries headers, including the cookies stored for that host, and the response carries a status, headers that say how to read and cache the body, and the body. HTTP/2 and HTTP/3 send the same fields as binary frames, with pseudo-headers such as <code>:method</code> and <code>:path</code> in place of the request line."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-paintbrush'></i> <strong>From bytes to the first paint, and what blocks it</strong>\n\nThe parser builds the DOM from the first chunk on, and a preload scanner reads ahead to start downloads early. Three rules decide the first paint:\n\n- <strong>A stylesheet in the head blocks rendering.</strong> Nothing is painted until it loads, so the page never flashes unstyled.\n- <strong>A classic script blocks parsing.</strong> Without <code>defer</code> or <code>async</code> the parser stops until the script is fetched and run, and the script also waits for any stylesheet still loading, since it may read computed styles.\n- <strong>Images do not block the first paint.</strong> They hold back the <code>load</code> event instead. Web fonts can hide text briefly, depending on <code>font-display</code>.\n\nOnce content exists and nothing render-blocking is pending, the browser runs style, layout, paint and compositing, so the top of a long page can show before its end arrives. The parsing half in more depth: <a href=\"/html/trivia/html-parsing-rendering\">how the browser parses and renders HTML</a>."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<head>\n  <!-- render-blocking: nothing is painted until this stylesheet has loaded -->\n  <link rel=\"stylesheet\" href=\"/app.css\">\n\n  <!-- parser-blocking: parsing stops here until the script is fetched and run -->\n  <script src=\"/legacy-widget.js\"></script>\n\n  <!-- downloads during parsing, runs after parsing ends, in document order -->\n  <script src=\"/app.js\" defer></script>\n\n  <!-- runs as soon as it arrives, order not guaranteed -->\n  <script src=\"/analytics.js\" async></script>\n</head>\n<body>\n  <!-- fetched in parallel; never holds the first paint -->\n  <img src=\"/hero.webp\" width=\"1200\" height=\"600\" alt=\"Spring collection\">\n</body>"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrow-pointer'></i> <strong>When the user clicks a link instead</strong>\n\nThe same trip runs, with differences an interviewer listens for:\n\n- <strong>Script can take over.</strong> The <code>click</code> event fires first. A single-page app router calls <code>preventDefault()</code>, updates the address with <code>history.pushState()</code> and renders on the client, with no document request.\n- <strong>A fragment link stays on the page.</strong> <code>href=\"#reviews\"</code> scrolls to the element and fires <code>hashchange</code>.\n- <strong>The old page leaves last.</strong> It may show a <code>beforeunload</code> prompt, stays on screen while the response loads, then is unloaded or kept in the back/forward cache.\n- <strong>The request carries context.</strong> A <code>Referer</code> trimmed by the referrer policy, and cookies filtered by <code>SameSite</code>: a link from another site sends <code>Lax</code> cookies on this top-level GET but not <code>Strict</code> ones.\n- <strong>Less network work.</strong> For a link to the same host, the open connection skips DNS, TCP and TLS."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes in this answer</strong>\n\n- Saying the browser asks one DNS server. The resolver, the caches and the time to live are what is being tested.\n- Putting TLS before TCP, or skipping the round trip each handshake costs.\n- Describing parsing as starting after the whole file has downloaded.\n- Blaming images for a late first paint instead of head stylesheets and parser-blocking scripts.\n- Forgetting redirects: every hop is another request, and a new host repeats DNS, TCP and TLS."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\nQ: How would you make it faster? A: Fewer redirects and origins, <code>preconnect</code>, long caching for static files, inlined CSS for the first screen and deferred scripts. The trade-offs are in <a href=\"/javascript/trivia/web-performance-optimize-load-time\">optimizing page load time</a>.\nQ: What does HTTP/2 change? A: Many requests share one connection at once, so fewer handshakes; see <a href=\"/javascript/trivia/js-http2-vs-http1-keep-alive\">HTTP/2 multiplexing vs keep-alive</a>.\nQ: Where can you see the steps? A: A request's timing view in the DevTools Network panel splits it into DNS, connection, TLS, waiting and download."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Summary</strong>\n\nTell it as one trip with a cost at every step: name to address (DNS), address to connection (TCP, then TLS), connection to document (HTTP), document to pixels (DOM and CSSOM, render tree, layout, paint). The network half is measured in round trips; the rendering half is gated by stylesheets and parser-blocking scripts, not by images."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "What Happens After You Type a URL: DNS to First Paint",
+      "description": "What happens when you type a URL, step by step: DNS, the TCP and TLS handshakes, the HTTP exchange, parsing, layout and paint, and what blocks the first paint."
+    },
+    "incidentCard": {
+      "title": "First Paint Blocker Check",
+      "scenario": "A landing page's HTML finishes downloading at 300 ms, but the first paint happens at 2.1 s. The waterfall shows a 1.4 MB hero image that finishes at 2.6 s, a 180 KB stylesheet linked in the head that finishes at 2.0 s, and an app bundle loaded with `defer`. A teammate wants to compress the hero image to fix the first paint. What is the better explanation?",
+      "options": [
+        {
+          "id": "hero-image-holds-first-paint",
+          "label": "The hero image holds the first paint: browsers wait for the images in the first viewport so the layout does not jump, so compressing it is the right first fix."
+        },
+        {
+          "id": "head-stylesheet-blocks-rendering",
+          "label": "The stylesheet in the head blocks rendering: nothing is painted until it has loaded, which matches the paint at 2.1 s. Inline the CSS for the first screen and load the rest without blocking."
+        },
+        {
+          "id": "deferred-bundle-holds-first-paint",
+          "label": "The deferred bundle holds the first paint: `defer` scripts must run before anything is painted because they may change the DOM, so splitting the bundle comes first."
+        }
+      ],
+      "correctOptionId": "head-stylesheet-blocks-rendering",
+      "rereadPrompt": "Re-read the rules for the first paint. A stylesheet in the head blocks rendering and a classic script blocks parsing; images and deferred scripts do not hold the first frame, which is why the paint lines up with the stylesheet and not with the image."
+    }
+  },
+  {
+    "id": "js-http2-vs-http1-keep-alive",
+    "title": "What does HTTP/2 add over HTTP/1.1, and how is multiplexing different from keep-alive?",
+    "description": "Keep-alive lets HTTP/1.1 reuse a connection, but for one request at a time, so browsers open about six connections per host. HTTP/2 multiplexes many requests over one connection at once as interleaved frames and compresses headers; head-of-line blocking at the TCP level remains until HTTP/3.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "http",
+      "browser",
+      "performance",
+      "web-performance",
+      "headers",
+      "concurrency",
+      "streaming",
+      "fundamentals"
+    ],
+    "importance": 3,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-branch'></i> <strong>Reuse is not concurrency</strong>\n\nBoth reuse a TCP connection; they differ in how many exchanges it carries at once. <strong>Keep-alive</strong> (persistent connections, the default in HTTP/1.1) saves the handshakes for the next request, but the connection still carries one request and its response at a time: the next request goes out only after the current response has finished. Browsers work around that by opening several connections per host, commonly six. <strong>HTTP/2 multiplexing</strong> cuts every request and response into frames tagged with a stream id and interleaves the frames of many streams on one connection, so a slow response no longer holds up the ones behind it. HTTP/2 also brings binary framing, header compression (HPACK) and priority signals. Head-of-line blocking inside TCP remains; HTTP/3 over QUIC removes it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-chart-gantt'></i> <strong>Example: three requests on one connection</strong>\n\nRequest A is slow on the server, B and C are quick. Keep-alive makes B and C wait their turn; HTTP/2 lets their frames pass A on the same connection."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "A needs 300 ms, B and C need 50 ms each, all three requested at 0 ms\n(each character is 10 ms)\n\nHTTP/1.1 with keep-alive: one connection, one exchange at a time\n  connection   AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBBBCCCCC   C done at 400 ms\n\nHTTP/2: one connection, three streams interleaved\n  stream 1     AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA             A done at 300 ms\n  stream 3     BBBBB                                      B done at 50 ms\n  stream 5     CCCCC                                      C done at 50 ms"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Property",
+            "HTTP/1.1 with keep-alive",
+            "HTTP/2",
+            "HTTP/3"
+          ],
+          "rows": [
+            [
+              "Connection reuse",
+              "Yes, persistent by default",
+              "Yes, usually one connection per origin",
+              "Yes, one QUIC connection"
+            ],
+            [
+              "Exchanges in flight per connection",
+              "One at a time; pipelining exists, but browsers do not use it",
+              "Many concurrent streams",
+              "Many concurrent streams"
+            ],
+            [
+              "Where parallel loading comes from",
+              "About six connections per host",
+              "Streams on one connection",
+              "Streams on one connection"
+            ],
+            [
+              "Headers",
+              "Plain text, repeated in full on every request",
+              "Compressed with HPACK",
+              "Compressed with QPACK"
+            ],
+            [
+              "Head-of-line blocking",
+              "HTTP level: a slow response holds its connection",
+              "TCP level: a lost packet stalls every stream",
+              "Per stream: a lost packet stalls only its own stream"
+            ],
+            [
+              "Transport",
+              "TCP, with or without TLS",
+              "TCP; browsers require TLS",
+              "QUIC over UDP, with TLS 1.3 built in"
+            ]
+          ],
+          "caption": "Connection reuse is not the same as concurrency"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-link'></i> <strong>The follow-up: keep-alive also reuses the connection</strong>\n\nReuse and concurrency are different properties. Keep-alive removes setup cost: without it, every request would pay for a new TCP handshake and a new TLS handshake. It does not change the rule that an HTTP/1.1 connection carries messages back to back, because nothing in the bytes says which response they belong to except their order. Pipelining let a client send several requests without waiting, but the responses still had to come back in request order, so one slow response blocked the rest; buggy proxies made it worse, and browsers do not use it. HTTP/2 solves the ordering problem with framing: every frame names its stream, so the receiver can reassemble responses whose frames arrive interleaved."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// 18 requests at once to an endpoint that answers in about 500 ms\nconst start = performance.now();\nawait Promise.all(\n  Array.from({ length: 18 }, (_, i) =>\n    fetch(`/api/slow?i=${i}`).then(() => {\n      console.log(`request ${i} done at ${Math.round(performance.now() - start)} ms`);\n    }),\n  ),\n);\n// HTTP/1.1: about six run at a time, one per connection, so the answers\n//   arrive in three waves near 500, 1000 and 1500 ms; the rest wait in a queue.\n// HTTP/2: all 18 share one connection and finish together near 500 ms.\n\n// Which version did the page itself use? 'http/1.1', 'h2' or 'h3'\nconsole.log(performance.getEntriesByType('navigation')[0].nextHopProtocol);"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>What HTTP/2 does not fix</strong>\n\nAll streams share one TCP connection, and TCP delivers bytes strictly in order. When a packet is lost, every stream waits for the retransmission, even streams whose own data already arrived. On a lossy mobile network one HTTP/2 connection can therefore do worse than six HTTP/1.1 connections, where a lost packet stalls only one of them. HTTP/3 moves the streams into QUIC, which keeps order per stream on top of UDP, so a lost packet delays only its own stream; QUIC also folds the transport and TLS handshakes into one round trip."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>What changes in frontend practice</strong>\n\nSeveral HTTP/1.1 workarounds turn into costs. <strong>Domain sharding</strong>, spreading assets over extra host names to get more connections, now adds DNS lookups and handshakes and splits one busy connection into several cold ones. <strong>Sprites and one giant bundle</strong> are no longer needed to save requests, though bundling still helps compression and avoids chains of imports discovered one level at a time. <strong>Server push</strong> was meant to send files before the browser asked, but it rarely helped and Chrome and Firefox have removed it; <code>preload</code> hints, sent early with a <code>103 Early Hints</code> response where supported, cover the same need. Application code does not change: browsers agree on HTTP/2 during the TLS handshake (ALPN) and only over TLS, and the same <code>fetch()</code> call runs over either version."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Treating keep-alive and multiplexing as the same thing because both reuse a connection.\n- Saying HTTP/2 removes head-of-line blocking completely; it removes it at the HTTP level only.\n- Keeping domain sharding after the move to HTTP/2.\n- Measuring on a local server over plain <code>http://</code> and drawing conclusions about production: without TLS, browsers fall back to HTTP/1.1.\n- Opening several long-lived streams to one HTTP/1.1 host: each <code>EventSource</code> holds one of the six connections and the other requests queue behind them. More on that choice in <a href=\"/javascript/trivia/sse-vs-websocket-real-time\">SSE vs WebSocket</a>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\nQ: Why about six connections and not sixty? A: Each connection costs handshakes and memory on both ends, and many parallel connections take an unfair share of a congested link, so browsers settled on a small limit per host.\nQ: How do you check which version is in use? A: The DevTools Network panel can show a Protocol column (<code>h2</code>, <code>http/1.1</code>, <code>h3</code>), and a page can read the same value from <code>nextHopProtocol</code> on its navigation timing entry.\nQ: Does HTTP/2 make bundling pointless? A: No. Many small files cost less than before, but compression and import depth still favor some bundling."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nKeep-alive answers \"do I need a new connection?\" and multiplexing answers \"how many exchanges can share it at once?\". HTTP/1.1 reuses a connection for one exchange at a time, so browsers open several per host; HTTP/2 runs many streams over one connection with compressed headers; HTTP/3 removes the last shared bottleneck, TCP's in-order delivery."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "HTTP/2 Multiplexing vs HTTP/1.1 Keep-Alive",
+      "description": "HTTP/2 vs HTTP/1.1 for interviews: keep-alive reuses a connection one exchange at a time, multiplexing interleaves streams on one, and HTTP/3 fixes TCP stalls."
+    },
+    "incidentCard": {
+      "title": "Queued Requests Check",
+      "scenario": "A dashboard fires 30 API calls on load. Against the staging server, DevTools shows about six running at a time and the rest queued, even though the responses use persistent connections (`Connection: keep-alive`). In production, behind a CDN, nothing queues. A teammate says keep-alive should already run all 30 in parallel, so staging must be overloaded. What is the better explanation?",
+      "options": [
+        {
+          "id": "staging-server-is-overloaded",
+          "label": "Keep-alive already runs the requests in parallel over one connection, so a queue means the staging server is slow to answer; adding server capacity will remove it."
+        },
+        {
+          "id": "turn-on-pipelining",
+          "label": "The browser needs HTTP pipelining turned on for staging; with pipelining, an HTTP/1.1 connection carries many responses at once, the same as HTTP/2 multiplexing."
+        },
+        {
+          "id": "keep-alive-is-not-multiplexing",
+          "label": "Staging speaks HTTP/1.1: keep-alive reuses each connection but carries one exchange at a time, so the browser opens about six per host and queues the rest. The CDN speaks HTTP/2, which runs all 30 as streams on one connection."
+        }
+      ],
+      "correctOptionId": "keep-alive-is-not-multiplexing",
+      "rereadPrompt": "Re-read why keep-alive is not multiplexing. Keep-alive saves the handshakes for the next request but still allows one exchange at a time per connection; only HTTP/2 framing lets many responses share one connection at once."
+    }
+  },
+  {
+    "id": "js-browser-tabs-processes-threads",
+    "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
+    "description": "A tab's page runs in a sandboxed renderer process, separate from the browser process that owns the window, so a crash or hang stays with the tabs that process served. It is not strictly one process per tab: same-site tabs can share one, site isolation can split a tab across several, and inside each renderer the page's JavaScript runs on one main thread.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "browser",
+      "event-loop",
+      "security",
+      "performance",
+      "memory",
+      "web-workers",
+      "noopener",
+      "same-origin",
+      "fundamentals"
+    ],
+    "importance": 3,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-microchip'></i> <strong>Processes for pages, threads inside them</strong>\n\nIn current browsers a tab's page runs in a <strong>renderer process</strong>, not in a thread of the browser. A separate browser process owns the window, the tabs and the address bar, and helper processes take jobs such as GPU drawing and, in Chromium, networking. Processes do not share memory, so when a renderer crashes, only the tabs it was serving show an error page; the browser and the other tabs keep running. The mapping is not strictly one process per tab: same-site tabs can share a renderer, and site isolation can give one tab several. Threads live inside each process: a page's JavaScript, layout and most rendering work run on its renderer's <strong>main thread</strong>, next to helper threads such as the compositor and one thread per Web Worker."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Process",
+            "What it does",
+            "If it crashes"
+          ],
+          "rows": [
+            [
+              "Browser process",
+              "Runs the window, tabs and address bar, starts each page load, and does the privileged work, such as file access, that the sandboxed processes ask for",
+              "The whole browser closes"
+            ],
+            [
+              "Renderer processes",
+              "Parse HTML and CSS, run JavaScript, lay out and paint pages, inside a sandbox with few rights",
+              "The tabs and frames it served show a crash page; a reload starts a new process"
+            ],
+            [
+              "GPU process",
+              "Composites and draws the frames of every tab",
+              "The browser restarts it and the tabs redraw"
+            ],
+            [
+              "Network and other services",
+              "Send requests and manage the HTTP cache and cookies, among other shared jobs",
+              "The browser restarts the service; requests in flight fail"
+            ]
+          ],
+          "caption": "The split in Chromium; Firefox and Safari follow the same idea with different names and counts"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>Why opening a tab starts a process</strong>\n\n- <strong>Stability.</strong> A crash, an out-of-memory kill or a page stuck in a loop stays inside one process. Early browsers ran every tab in one process, and one bad page closed them all.\n- <strong>Security.</strong> Renderers run in an operating-system sandbox: they cannot open files or network connections themselves and must ask another process. On desktop, Chromium's <strong>site isolation</strong> goes further and puts each site in its own renderer, cross-site iframes included, so a compromised renderer, or a Spectre-style side channel that reads memory inside a process, cannot reach another site's data.\n- <strong>Responsiveness.</strong> A busy main thread in one renderer does not freeze the address bar or pages in other renderers.\n- <strong>Memory.</strong> Closing a tab can hand its whole process back to the operating system, and the browser's task manager shows which page uses what."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>The trade-off: why it is not exactly one process per tab</strong>\n\nEvery process has a memory cost of its own, so a process per page adds up. Browsers therefore share and split processes by rules that depend on the platform and the free memory: tabs of the same site may share a renderer, especially near the process limit or on phones, and with site isolation one tab can use several renderers, one for the page and others for the sites of its cross-site iframes. The sharing rule you can rely on comes from the HTML standard: pages that can script each other synchronously, such as a page and a same-origin popup it opened with <code>window.open()</code>, or a page and its same-origin iframe, share one event loop, so they live in one process and on one main thread."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>Do processes affect each other?</strong>\n\nNot through memory. One renderer cannot read or corrupt another's heap, and a crash stays inside its process: the tabs that shared it show the crash page, the rest of the browser keeps working, and with site isolation a crashing cross-site iframe, such as an embedded ad, breaks only its own frame. Processes still compete for the same CPU, memory and GPU, so a tab running a heavy loop slows the others down, and under memory pressure the browser may discard background tabs. Inside one process the coupling is direct: pages that share an event loop share its main thread, so a long task in one freezes the other."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a popup that freezes with its opener</strong>\n\nThe report page opens its chart in a same-origin popup and edits it directly. That convenience ties both pages to one event loop."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// report.html on https://app.example.com\nconst chart = window.open('/chart.html'); // same origin, keeps a reference\n\nchart.addEventListener('load', () => {\n  chart.document.title = 'Q3 revenue'; // synchronous access to the popup's DOM\n});\n\nexportButton.addEventListener('click', () => {\n  const end = Date.now() + 5000;\n  while (Date.now() < end) {} // a five-second long task\n  // chart.html cannot react to clicks or typing meanwhile: one event loop\n});\n\n// When the pages do not need each other's DOM, cut the link.\n// The browser can then give the new page its own process.\nwindow.open('/chart.html', '_blank', 'noopener'); // returns null"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Misconceptions an interviewer probes</strong>\n\n- \"Each tab is a thread of the browser.\" That describes early single-process browsers. A crashing thread takes its whole process down, which is the failure the process split exists to contain.\n- \"Each tab is always exactly one process.\" Same-site tabs can share a renderer, and site isolation splits a tab across several.\n- \"A new tab is always isolated from the page that opened it.\" A same-origin popup opened with <code>window.open()</code> shares its opener's event loop; pass <code>noopener</code> when the pages do not need each other. Links with <code>target=\"_blank\"</code> already imply <code>noopener</code> in current browsers.\n- Treating site and origin as the same thing. <code>app.example.com</code> and <code>help.example.com</code> are different origins but the same site, so site isolation may keep them in one process."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Where the interviewer goes next</strong>\n\nQ: Where do Web Workers fit? A: A worker is a thread inside the renderer process with its own event loop and no DOM access, so it keeps heavy work off the main thread but goes down with its process; see <a href=\"/javascript/trivia/js-web-workers-basics\">Web Workers</a>.\nQ: How can you see the processes? A: Chrome's task manager (More tools, then Task manager) and Firefox's <code>about:processes</code> list one row per process and show which tabs share one.\nQ: Why can a frozen page still scroll? A: Scrolling and <code>transform</code> or <code>opacity</code> animations can run on the compositor thread, while JavaScript, style and layout wait for the main thread."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>In short</strong>\n\nA tab is not a thread: its page runs in a sandboxed renderer process, and a crash or hang stays with the tabs and frames that process served. The mapping is flexible, shared for same-site tabs and split by site isolation, and the one guaranteed sharing is between pages that can script each other synchronously. Inside a renderer, the page's JavaScript and rendering share one main thread."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Is Each Browser Tab a Process or a Thread?",
+      "description": "A tab is not a thread: why browsers run pages in renderer processes, how site isolation splits them, and when one tab's crash or long task reaches another."
+    },
+    "incidentCard": {
+      "title": "Frozen Popup Check",
+      "scenario": "Users report that when the report builder runs its five-second export loop, the chart window they opened from it stops responding too, while tabs of other sites keep working. The chart window was opened with `window.open('/chart.html')` on the same origin, and the two pages call each other's functions. A teammate says every tab is its own process, so the report builder cannot be the cause. What is the better explanation?",
+      "options": [
+        {
+          "id": "same-origin-popup-shares-event-loop",
+          "label": "The popup and its opener are same-origin pages that script each other synchronously, so they share one event loop and one main thread, and the export loop blocks both. Moving the loop into a worker keeps both pages responsive."
+        },
+        {
+          "id": "tabs-are-threads-of-one-process",
+          "label": "All tabs run as threads of one browser process, so any long loop freezes every open page; the tabs of other sites only looked responsive because they were idle at the time."
+        },
+        {
+          "id": "shared-gpu-process-stall",
+          "label": "Each tab is always its own process, so the freeze must come from the GPU process that every tab shares; it is a browser stall that page code cannot avoid."
+        }
+      ],
+      "correctOptionId": "same-origin-popup-shares-event-loop",
+      "rereadPrompt": "Re-read the sharing rule. Separate tabs usually get separate processes, but pages that can script each other synchronously, such as a same-origin popup and its opener, share one event loop and main thread, so a long task in one freezes the other."
+    }
+  },
+  {
+    "id": "js-page-iframe-communication",
+    "title": "A page holds a same-origin iframe: how can the two communicate?",
+    "description": "Same-origin windows can call each other directly through iframe.contentWindow and window.parent. Beyond postMessage, they can use a MessageChannel, a BroadcastChannel, or the storage event that fires when the other side writes localStorage. Only postMessage and the ports it carries still work once the frame is cross-origin; cookies are shared state, not a channel.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "iframe",
+      "embedding",
+      "web-apis",
+      "events",
+      "same-origin",
+      "security",
+      "local-storage",
+      "cookies",
+      "browser"
+    ],
+    "importance": 3,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-window-restore'></i> <strong>Same origin opens the direct route</strong>\n\nBeing same-origin is the key fact. Same-origin windows can reach each other directly: the parent gets the frame's window through <code>iframe.contentWindow</code> (and its document through <code>contentDocument</code>), and the frame reaches the parent through <code>window.parent</code> or <code>window.top</code>. Calls are synchronous and pass real objects and functions; the two pages also share one event loop, so a long task in either freezes both. Beyond direct access and <code>postMessage</code> there are three more channels: a <strong>MessageChannel</strong> for a private two-way line, a <strong>BroadcastChannel</strong> that reaches every same-origin context listening on a name, and the <strong>storage event</strong>, which fires in the other window when one writes <code>localStorage</code>. Cookies are shared state rather than a channel: <code>document.cookie</code> has no change event, so the other side would have to poll. If the frame ever moves to another origin, only <code>postMessage</code> and the ports it carries keep working."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Channel",
+            "Same-origin frame",
+            "Cross-origin frame",
+            "Good for"
+          ],
+          "rows": [
+            [
+              "Direct access: <code>contentWindow</code>, <code>parent</code>",
+              "Yes: synchronous, objects passed by reference",
+              "No: most properties throw a <code>SecurityError</code>; only a few, such as <code>postMessage</code>, remain",
+              "Tight integration, such as an editor driving its live preview"
+            ],
+            [
+              "<code>window.postMessage</code>",
+              "Yes",
+              "Yes, with the target origin named and <code>event.origin</code> checked",
+              "Commands and events with a clear contract"
+            ],
+            [
+              "<code>MessageChannel</code> ports",
+              "Yes",
+              "Yes, once a port is handed over with <code>postMessage</code>",
+              "A private request and reply line"
+            ],
+            [
+              "<code>BroadcastChannel</code>",
+              "Yes, to every same-origin context on that channel name",
+              "No: each origin has its own channels",
+              "One-to-many news: log out or switch theme everywhere"
+            ],
+            [
+              "<code>storage</code> event",
+              "Yes, in the other windows, never in the writer",
+              "No: storage is per origin",
+              "Changes that must also survive a reload"
+            ],
+            [
+              "Cookies",
+              "Shared, but with no change event",
+              "Shared only between subdomains through <code>Domain</code>, still with no event",
+              "State the server must see, not messaging"
+            ]
+          ],
+          "caption": "Which channel works where"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a parent and its preview frame</strong>\n\nThe parent uses each channel once. It waits for the frame's <code>load</code> event first, because until then <code>contentWindow</code> holds the frame's initial empty document and none of the frame's functions exist."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Parent page: https://app.example.com/editor\nconst frame = document.querySelector('#preview');\n\nframe.addEventListener('load', () => {\n  // 1. Direct call: the frame's globals are reachable on the same origin\n  frame.contentWindow.renderPreview({ title: 'Draft' });\n\n  // 2. postMessage: name the target origin instead of '*'\n  frame.contentWindow.postMessage({ type: 'theme', value: 'dark' }, location.origin);\n\n  // 3. MessageChannel: keep port1, transfer port2 to the frame\n  const { port1, port2 } = new MessageChannel();\n  port1.onmessage = (event) => console.log('frame says', event.data);\n  frame.contentWindow.postMessage({ type: 'connect' }, location.origin, [port2]);\n});\n\n// 4. BroadcastChannel: every same-origin context on 'session' hears it\nconst session = new BroadcastChannel('session');\nlogoutButton.addEventListener('click', () => session.postMessage({ type: 'logout' }));\n\n// 5. storage event: the frame hears this write, the parent does not\nfontSizeInput.addEventListener('change', () => {\n  localStorage.setItem('fontSize', fontSizeInput.value);\n});"
+        },
+        {
+          "type": "text",
+          "text": "The frame's side registers the function the parent calls and checks every message before acting on it."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Inside the iframe: https://app.example.com/preview\nwindow.renderPreview = (doc) => {\n  document.querySelector('h1').textContent = doc.title;\n};\n\nwindow.addEventListener('message', (event) => {\n  // accept only our own origin, and only our parent\n  if (event.origin !== location.origin || event.source !== window.parent) return;\n  if (event.data.type === 'theme') document.documentElement.dataset.theme = event.data.value;\n  if (event.data.type === 'connect') event.ports[0].postMessage('ready');\n});\n\nconst session = new BroadcastChannel('session');\nsession.onmessage = (event) => {\n  if (event.data.type === 'logout') location.assign('/signed-out');\n};\n\nwindow.addEventListener('storage', (event) => {\n  if (event.key === 'fontSize') document.body.style.fontSize = `${event.newValue}px`;\n});"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Picking a channel: the trade-offs</strong>\n\nDirect calls are the simplest and fastest, but they couple the two pages: the parent depends on the frame's global functions, and the code breaks the day the frame moves to another origin or gets sandboxed. <code>postMessage</code> costs a structured clone and an asynchronous hop, and in return gives a message contract that keeps working across origins. A <code>MessageChannel</code> adds privacy: once the ports are exchanged, other scripts listening for <code>message</code> on the window never see the traffic. <code>BroadcastChannel</code> fits one-to-many news that every same-origin tab and frame should hear. The storage event suits settings that must survive a reload; it carries only strings, fires only in the other windows, and also works with <code>sessionStorage</code> between a page and its frames in the same tab."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common pitfalls</strong>\n\n- <strong>No origin check.</strong> A <code>message</code> listener that does not test <code>event.origin</code>, and ideally <code>event.source</code>, accepts commands from any window that can reach it, a common route to DOM XSS.\n- <strong>Posting to <code>'*'</code>.</strong> If the frame has navigated elsewhere, the data goes to whoever is there now. Name the origin, or pass <code>'/'</code> for the sender's own origin.\n- <strong>Talking before the other side listens.</strong> Wait for <code>load</code> or a ready message: <code>postMessage</code> and <code>BroadcastChannel</code> do not keep messages for listeners added later, unlike a <code>MessagePort</code>, which holds them until it starts.\n- <strong>A port that never starts.</strong> Setting <code>port.onmessage</code> starts the port, but <code>port.addEventListener('message', ...)</code> also needs <code>port.start()</code>.\n- <strong>Cross-window type checks.</strong> An array passed by direct access was built by the other window's <code>Array</code>, so <code>instanceof Array</code> is false; use <code>Array.isArray()</code>.\n- <strong>Cookies as a message bus.</strong> They have no change event, travel to the server with every request and hold a few kilobytes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>Older answers you may hear</strong>\n\nBefore <code>postMessage</code>, pages on sibling subdomains set <code>document.domain</code> to their shared parent domain to become same-origin, and cross-origin frames passed data through the URL fragment or <code>window.name</code>. Setting <code>document.domain</code> is deprecated, and Chromium-based browsers ignore it unless the page opts out of origin-keyed agent clusters. The fragment and <code>window.name</code> tricks are worth recognizing as history, not choosing today."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-ups</strong>\n\nQ: What changes when the frame is cross-origin? A: Direct access throws, <code>BroadcastChannel</code> and the storage event stop connecting the two because each origin has its own, and <code>postMessage</code> with origin checks, plus any port it carries, becomes the only channel.\nQ: How do you get a reply to a request? A: Send a <code>MessageChannel</code> port with the request and answer on that port, or put a request id in each message and match the reply to it.\nQ: What does the <code>sandbox</code> attribute change? A: Without <code>allow-same-origin</code> the frame gets an opaque origin, so even a page from your own server becomes cross-origin and only <code>postMessage</code> works; the attributes are covered in <a href=\"/html/trivia/html-iframe-tag\">the iframe tag</a>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Summary</strong>\n\nFor a same-origin iframe, name the direct route first, <code>contentWindow</code> and <code>parent</code>, then the channels: <code>postMessage</code> with origin checks, a <code>MessageChannel</code> for a private line, <code>BroadcastChannel</code> for every same-origin context, and the storage event for changes that persist. Then say which of them survive a move to another origin: only <code>postMessage</code> and its ports."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Same-Origin Iframe Messaging: postMessage and Beyond",
+      "description": "Same-origin iframe messaging beyond postMessage: direct access, MessageChannel ports, BroadcastChannel, the storage event, and which still work cross-origin."
+    },
+    "incidentCard": {
+      "title": "Iframe Channel Check",
+      "scenario": "A help widget used to load from the app's own origin, `https://app.example.com/help`. After it moves to `https://help.example.com`, the parent's call to `frame.contentWindow.openArticle(id)` throws a `SecurityError`, and the widget no longer hears the `BroadcastChannel('session')` logout message. A teammate proposes a cookie on `.example.com` that both pages poll every 200 ms. What is the better fix?",
+      "options": [
+        {
+          "id": "set-document-domain",
+          "label": "Set `document.domain = 'example.com'` in both pages: that makes them same-origin again, so the direct call and the BroadcastChannel both start working without other changes."
+        },
+        {
+          "id": "poll-shared-cookie",
+          "label": "Poll the shared `.example.com` cookie: cookies are the one storage both subdomains can read, which makes them the dependable channel between frames on different origins."
+        },
+        {
+          "id": "switch-to-postmessage",
+          "label": "The frame is now cross-origin, so direct access and the per-origin BroadcastChannel stop working. Send commands with `postMessage` to `https://help.example.com`, check `event.origin` on both sides, and pass a MessageChannel port for replies."
+        }
+      ],
+      "correctOptionId": "switch-to-postmessage",
+      "rereadPrompt": "Re-read which channels work across origins. Direct access, BroadcastChannel and the storage event stay within one origin; postMessage with a named target origin and an origin check, plus any port it carries, is what still connects the two windows."
+    }
+  },
+  {
+    "id": "js-xhr-withcredentials-fetch-credentials",
+    "title": "Which XMLHttpRequest property makes a request carry cookies, and what is the fetch equivalent?",
+    "description": "Set xhr.withCredentials = true; with fetch, pass credentials: 'include'. Same-origin requests send cookies by default, so the switch matters for cross-origin calls, where the server must also answer with Access-Control-Allow-Credentials: true and the exact origin, and the cookie's SameSite setting must let it travel.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "cookies",
+      "cors",
+      "fetch",
+      "http",
+      "headers",
+      "authentication",
+      "security",
+      "same-origin",
+      "preflight",
+      "web-apis"
+    ],
+    "importance": 4,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-cookie-bite'></i> <strong>One flag, and two more parties that must agree</strong>\n\nSet <code>xhr.withCredentials = true</code>. Without it, <code>XMLHttpRequest</code> still sends cookies on same-origin requests; the property matters for <strong>cross-origin</strong> requests, where it makes the browser attach the cookies stored for the target host, store the cookies the response sets, and hold the response to stricter CORS rules. Credentials here also cover HTTP authentication and TLS client certificates. The <code>fetch()</code> equivalent is <code>credentials: 'include'</code>. Three parties have to agree before a cross-origin request carries a cookie and the page can read the answer: the client opts in, the server answers with <code>Access-Control-Allow-Credentials: true</code> and the page's exact origin, and the cookie's <code>SameSite</code> attribute lets it travel."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Client setting",
+            "Same-origin request",
+            "Cross-origin request"
+          ],
+          "rows": [
+            [
+              "<code>withCredentials = false</code> (default)",
+              "Cookies sent",
+              "No cookies sent; cookies in the response are ignored"
+            ],
+            [
+              "<code>withCredentials = true</code>",
+              "Cookies sent",
+              "Cookies sent and stored, if CORS and <code>SameSite</code> allow"
+            ],
+            [
+              "<code>fetch</code> with <code>credentials: 'omit'</code>",
+              "No cookies",
+              "No cookies"
+            ],
+            [
+              "<code>fetch</code> with <code>credentials: 'same-origin'</code> (default)",
+              "Cookies sent",
+              "No cookies sent; cookies in the response are ignored"
+            ],
+            [
+              "<code>fetch</code> with <code>credentials: 'include'</code>",
+              "Cookies sent",
+              "Cookies sent and stored, if CORS and <code>SameSite</code> allow"
+            ]
+          ],
+          "caption": "withCredentials maps onto fetch's credentials modes"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// XMLHttpRequest: set the flag before send()\nconst xhr = new XMLHttpRequest();\nxhr.open('GET', 'https://api.example.com/me');\nxhr.withCredentials = true;\nxhr.onload = () => console.log(xhr.status, xhr.responseText);\nxhr.onerror = () => console.log('network or CORS failure'); // status is 0 here\nxhr.send();\n\n// fetch: the same request\nconst res = await fetch('https://api.example.com/me', { credentials: 'include' });\n\n// Axios and Angular's HttpClient expose the same switch:\n// axios.get(url, { withCredentials: true });\n// http.get(url, { withCredentials: true });"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-server'></i> <strong>What the server has to send back</strong>\n\nFor a credentialed cross-origin request, the browser hands the response to JavaScript only if it names the page's origin exactly and allows credentials. A wildcard is not enough: <code>Access-Control-Allow-Origin: *</code> fails, and with credentials a <code>*</code> in <code>Access-Control-Allow-Headers</code> or <code>Access-Control-Allow-Methods</code> counts as a literal name, not as \"any\". A preflight <code>OPTIONS</code> request, when one is needed, never carries cookies, but its response needs the same two headers."
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "HTTP/1.1 200 OK\nAccess-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Credentials: true\nVary: Origin\nContent-Type: application/json\n\n{\"id\": 42, \"name\": \"Ada\"}"
+        },
+        {
+          "type": "text",
+          "text": "The server side in more depth, with allowlists, preflight debugging and the proxy alternative: <a href=\"/javascript/trivia/js-secure-cors-handling\">secure CORS handling</a>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-filter'></i> <strong>Which cookies go: the target host and SameSite</strong>\n\n<code>withCredentials</code> does not send the page's own cookies to another server. The browser attaches the cookies that belong to the request URL's host: the ones <code>api.example.com</code> set itself, or ones set with <code>Domain=example.com</code>. <code>SameSite</code> then filters them by the site that started the request. A site is the registrable domain, so <code>app.example.com</code> calling <code>api.example.com</code> is cross-origin but same-site:\n\n- <strong>Same site, other origin</strong> (<code>app.example.com</code> to <code>api.example.com</code>): <code>Lax</code> and <code>Strict</code> cookies are sent, and CORS with credentials is still required because the origins differ.\n- <strong>Cross-site</strong> (<code>app.example.com</code> to <code>api.example.net</code>): only cookies marked <code>SameSite=None; Secure</code> are sent, and browsers that block or partition third-party cookies (Safari blocks them by default) can still drop them.\n- <strong>No <code>SameSite</code> attribute</strong>: Chromium treats the cookie as <code>Lax</code>, so it disappears from cross-site calls although nothing in the code changed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Example: reading the symptoms in DevTools</strong>\n\n- No <code>Cookie</code> header on the request: the flag is missing, the cookie belongs to another host, or <code>SameSite</code> filtered it out. The Network panel can list filtered cookies with the reason.\n- A <code>Cookie</code> header and a 200 status, yet a CORS error in the console and <code>xhr.status</code> of 0: the server sent a wildcard origin or left out <code>Access-Control-Allow-Credentials: true</code>. The request reached the server with the cookie; only the response was hidden.\n- A <code>Set-Cookie</code> on the response that never shows up in storage: the request was not credentialed, or the cookie's attributes were rejected, for example <code>SameSite=None</code> without <code>Secure</code> in Chromium."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>CORS is not CSRF protection</strong>\n\nA failed CORS check hides the response; it does not stop a simple request. A credentialed <code>POST</code> with a form-encoded body is sent, cookie and all, before the browser looks at the response headers. Protection against forged requests comes from <code>SameSite</code> cookies, an anti-CSRF token and server-side origin checks. The trade-off also runs the other way: adding <code>credentials: 'include'</code> to every call by default sends cookies to third-party APIs that never needed them, and those calls fail against APIs that answer with a wildcard origin."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Mistakes that break credentialed calls</strong>\n\n- Setting the flag after <code>send()</code>, which throws an <code>InvalidStateError</code>.\n- Pairing credentials with <code>Access-Control-Allow-Origin: *</code>.\n- Expecting the page's own cookies on a request to another host.\n- Trying to read cookies from the response: <code>Set-Cookie</code> is never exposed to <code>getResponseHeader()</code> or <code>response.headers</code>.\n- Reaching for <code>mode: 'no-cors'</code>: the response becomes opaque and unreadable."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\nQ: Why does older code pass <code>credentials: 'same-origin'</code> explicitly? A: Early <code>fetch</code> implementations defaulted to <code>'omit'</code>, so same-origin calls went out without cookies; the default is <code>'same-origin'</code> now.\nQ: How do you avoid cross-site cookies altogether? A: Serve the API from a same-site host such as <code>api.example.com</code>, or call it through your own backend, so the browser only talks to your site. The cookie attributes themselves are covered in <a href=\"/javascript/trivia/js-cookie-options\">cookie options</a>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>The short version</strong>\n\n<code>withCredentials = true</code> on XHR and <code>credentials: 'include'</code> on fetch make a cross-origin request send and store cookies. That works only when the server names your origin and allows credentials, and when the cookie's <code>SameSite</code> setting and the browser's third-party cookie rules let it travel."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "XMLHttpRequest withCredentials vs fetch credentials",
+      "description": "withCredentials and fetch credentials for interviews: when cookies go cross-origin, the CORS headers the server must return, and how SameSite filters them."
+    },
+    "incidentCard": {
+      "title": "Credentialed Request Check",
+      "scenario": "The app at `https://app.example.com` calls `https://api.example.com/me` with `xhr.withCredentials = true`. DevTools shows the session cookie in the request's `Cookie` header and a 200 response, but the console reports a CORS error and `onload` never runs. The API answers with `Access-Control-Allow-Origin: *`. What is the cause?",
+      "options": [
+        {
+          "id": "samesite-lax-stripped-cookie",
+          "label": "The session cookie is `SameSite=Lax`, so the browser stripped it from the cross-origin call; switching the cookie to `SameSite=None; Secure` will fix the error."
+        },
+        {
+          "id": "wildcard-origin-with-credentials",
+          "label": "A credentialed response cannot use the wildcard. The API must return `Access-Control-Allow-Origin: https://app.example.com` and `Access-Control-Allow-Credentials: true`; until then the cookie is sent but the response stays hidden."
+        },
+        {
+          "id": "switch-to-no-cors-fetch",
+          "label": "XMLHttpRequest can no longer send credentials across origins; switching to `fetch` with `mode: 'no-cors'` keeps the cookie and lets the code read the JSON response."
+        }
+      ],
+      "correctOptionId": "wildcard-origin-with-credentials",
+      "rereadPrompt": "Re-read what the server has to send back. The cookie already went out, since both hosts are the same site; the browser hides a credentialed response unless it names the exact origin and allows credentials."
+    }
+  },
+  {
+    "id": "js-request-animation-frame",
+    "title": "Why does requestAnimationFrame help performance, and when does it run relative to the browser's repaint?",
+    "description": "requestAnimationFrame runs a callback once, right before the browser's next style calculation, layout and paint, so visual changes land exactly once per frame instead of drifting like a timer. Browsers pause it in hidden tabs, and every callback receives the frame's timestamp, which keeps animation speed independent of the refresh rate.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "animation",
+      "browser",
+      "event-loop",
+      "layout-thrashing",
+      "performance",
+      "rendering",
+      "repaint",
+      "timers",
+      "web-apis"
+    ],
+    "importance": 4,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-film'></i> <strong>The answer to give first</strong>\n\n<code>requestAnimationFrame(callback)</code> asks the browser to run <code>callback</code> once, the next time it updates the rendering: after the current task and its microtasks have finished, and right before it recalculates styles, runs layout and paints the next frame. That timing is the performance gain. DOM writes made in the callback land in the frame about to be drawn, the callback rate follows the display's refresh rate instead of a guessed delay, and browsers stop calling it in background tabs and hidden iframes. It does not make slow code fast: a callback that takes 30 ms holds that frame back by 30 ms."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock'></i> <strong>Where the callback sits in a frame</strong>\n\nThe callback is neither a task nor a microtask. It runs inside the rendering steps that the event loop performs between tasks when a frame is due, about every 16.7 ms on a 60 Hz display and every 8.3 ms at 120 Hz."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "1. Task",
+              "A click handler, timer or network callback runs to completion."
+            ],
+            [
+              "2. Microtasks",
+              "Promise reactions and <code>queueMicrotask</code> callbacks run until the queue is empty."
+            ],
+            [
+              "3. Frame check",
+              "If the page is visible and a frame is due, the browser updates the rendering; otherwise it moves on to the next task."
+            ],
+            [
+              "4. Animation frame callbacks",
+              "Callbacks requested before this frame began run in request order, all with the same timestamp. Microtasks a callback queues run right after it returns."
+            ],
+            [
+              "5. Style and layout",
+              "Styles and layout are recalculated once for everything the callbacks changed."
+            ],
+            [
+              "6. Paint",
+              "The frame is painted and handed to the compositor for the next display refresh."
+            ]
+          ],
+          "caption": "One turn of the event loop that produces a frame"
+        },
+        {
+          "type": "text",
+          "text": "A callback that calls <code>requestAnimationFrame</code> again is queued for the following frame, not the current one, so this loop advances one step per frame:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const box = document.querySelector('.box');\nconst distance = 300; // px\nconst duration = 600; // ms\nlet start;\nlet frameId;\n\nfunction step(now) {\n  if (start === undefined) start = now;\n  const progress = Math.min((now - start) / duration, 1);\n  box.style.transform = `translateX(${progress * distance}px)`;\n\n  if (progress < 1) {\n    frameId = requestAnimationFrame(step); // runs in the next frame\n  }\n}\n\nframeId = requestAnimationFrame(step);\n\n// Stop early, for example when the component is removed:\n// cancelAnimationFrame(frameId);"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-stopwatch'></i> <strong>Use the timestamp, not a frame counter</strong>\n\nThe callback receives a <code>DOMHighResTimeStamp</code> on the same clock as <code>performance.now()</code>, and every callback in a frame gets the same value, so several animations stay in step. Derive progress from elapsed time, as the example does. A loop that adds a fixed 5 px per callback moves twice as fast on a 120 Hz display as on a 60 Hz one, and slows down whenever frames are dropped."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-moon'></i> <strong>Background tabs</strong>\n\nWhen the page is hidden, for example in a background tab, the browser stops producing frames and the callbacks stop until the page is visible again. That saves CPU and battery, and it makes <code>requestAnimationFrame</code> the wrong tool for work that must keep going, such as a heartbeat request or game logic. Timers keep firing in hidden tabs, although browsers throttle them, often to about once per second. When the page comes back, the next timestamp can be seconds after the previous one, so clamp the elapsed time or restart the animation instead of letting an element jump to its end position."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Question",
+            "<code>setTimeout(fn, 16)</code>",
+            "<code>requestAnimationFrame(fn)</code>"
+          ],
+          "rows": [
+            [
+              "When it runs",
+              "As a task at least 16 ms later, whenever the event loop gets to it",
+              "In the next rendering update, right before style, layout and paint"
+            ],
+            [
+              "How often",
+              "As scheduled, drifting against the real frame interval",
+              "Once per frame, for example 60 or 120 times per second"
+            ],
+            [
+              "What you see",
+              "Some frames get two updates (one is never shown) and some get none, which reads as stutter",
+              "One update per painted frame"
+            ],
+            [
+              "Hidden tab",
+              "Keeps firing, throttled",
+              "Paused"
+            ],
+            [
+              "Timing data",
+              "None; call <code>performance.now()</code> yourself",
+              "A frame timestamp passed to each callback"
+            ],
+            [
+              "Use it for",
+              "Delays and work that is not visual",
+              "Animation steps, DOM writes and canvas drawing"
+            ]
+          ],
+          "caption": "setTimeout schedules by time; requestAnimationFrame schedules by frame."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>It batches writes; it does not prevent forced layout</strong>\n\nBecause style and layout run once after all callbacks, ten style writes in one frame cost one layout pass. Reading <code>offsetHeight</code> or <code>getBoundingClientRect()</code> after a write breaks that: the browser has to run layout on the spot, and doing it in a loop is layout thrashing. Read first, then write, as <a href=\"/javascript/trivia/js-repaint-reflow\">reflow and repaint</a> shows. For a plain <code>transform</code> or <code>opacity</code> change, a CSS transition or the Web Animations API is often better than a JavaScript loop, because browsers can run those on the compositor while the main thread is busy (see <a href=\"/css/trivia/css-hardware-acceleration\">compositing and hardware acceleration</a>)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>Running code after the paint</strong>\n\nSince the callback runs before the paint, long work inside it delays the frame that would show your latest change. To let a frame reach the screen first, queue a task from inside the callback. The work still blocks the page once it starts, so split it into chunks or move it to a worker if input must stay responsive."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "button.addEventListener('click', () => {\n  spinner.hidden = false;\n\n  requestAnimationFrame(() => {\n    // This frame paints the spinner; the build starts in a later task.\n    setTimeout(buildReport, 0);\n  });\n});"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common pitfalls</strong>\n\n- Using <code>requestAnimationFrame</code> as a faster <code>setTimeout(fn, 0)</code> for work that is not visual. It stops in hidden tabs and ties the work to frame timing for no benefit.\n- Expecting one call to repeat. Each call schedules one callback; a loop requests the next frame itself and keeps the returned id for <code>cancelAnimationFrame</code> when the component is removed.\n- Requesting a frame on every event, for example every <code>pointermove</code>, which queues several callbacks for the same frame. Keep one pending request and let it read the latest pointer position."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ: Is a <code>requestAnimationFrame</code> callback a macrotask?\nA: No. Tasks and microtasks run between frames; animation frame callbacks run inside the rendering steps, and microtasks they queue run right after each callback.\n\nQ: You append an element, then add a class in the next animation frame callback to start a CSS transition, and nothing animates. Why?\nA: The callback runs before that frame's style calculation, so the browser never computed the starting state and has nothing to transition from. Add the class in a second, nested callback, or read layout first (for example <code>offsetHeight</code>) to force a style calculation."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\n<code>requestAnimationFrame</code> runs your code at the point where a visual change is cheapest: after the current task and its microtasks, right before the browser computes styles, lays out and paints the next frame. Drive animations from its timestamp, cancel it when the component goes away, expect it to pause in background tabs, and keep long work out of it."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "requestAnimationFrame: when it runs and why it helps",
+      "description": "Interview answer: requestAnimationFrame runs before the next style, layout and paint, pauses in hidden tabs, and times animation better than setTimeout."
+    },
+    "incidentCard": {
+      "title": "Spinner Timing Check",
+      "scenario": "A report page shows a spinner and then builds a large table synchronously. To let the spinner appear first, a teammate wraps the build in `requestAnimationFrame(() => buildTable())`, yet the spinner only shows up after the table is finished. What explains it?",
+      "options": [
+        {
+          "id": "raf-runs-after-paint",
+          "label": "requestAnimationFrame runs right after the browser paints, so the spinner was already on screen when the build started. Something in the spinner's CSS must be hiding it, not the timing."
+        },
+        {
+          "id": "microtask-defers-past-paint",
+          "label": "The callback was queued as a slow macrotask. Starting the build with `Promise.resolve().then(buildTable)` instead defers it until after the next paint, so the spinner shows first."
+        },
+        {
+          "id": "raf-runs-before-the-paint",
+          "label": "The callback runs before the browser's next style, layout and paint, so the long build delays the very frame that would show the spinner. Start the work after that frame, for example from a `setTimeout` queued inside the callback, or split it into smaller chunks."
+        }
+      ],
+      "correctOptionId": "raf-runs-before-the-paint",
+      "rereadPrompt": "Not quite. requestAnimationFrame callbacks run before the next paint, and a microtask runs even earlier, before the browser gets a chance to render. Long work in either place delays the frame that would show the spinner. Let one frame paint first, then start the work in a new task or in smaller pieces."
+    }
+  },
+  {
+    "id": "js-load-css-dynamically",
+    "title": "How would you load a CSS file dynamically?",
+    "description": "Create a link element with rel=\"stylesheet\", insert it where its rules should sit in the cascade, and wrap its load and error events in a promise so the UI that needs the styles renders only after they apply. For styles shared by web components, a constructable CSSStyleSheet attached through adoptedStyleSheets avoids parsing the same CSS again, and bundlers already do this for code-split CSS.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "cascade",
+      "css",
+      "dom",
+      "external-stylesheet",
+      "lazy-loading",
+      "performance",
+      "promise",
+      "shadow-dom",
+      "stylesheets",
+      "web-components"
+    ],
+    "importance": 3,
+    "companies": [
+      "apple"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-file-code'></i> <strong>The short version</strong>\n\nCreate a <code>&lt;link rel=\"stylesheet\"&gt;</code>, set its <code>href</code>, and insert it; the download starts once the element is in the document. Wrap its <code>load</code> and <code>error</code> events in a promise and render what depends on those styles only after it resolves, because once the page is on screen, a stylesheet added from script does not pause rendering while it downloads. Choose where to insert it, since document order settles cascade ties, and cache the promise per URL so each file is requested once. For web components, a <code>CSSStyleSheet</code> shared through <code>adoptedStyleSheets</code> is the lighter tool, and in a bundled app the bundler already loads code-split CSS this way."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const sheets = new Map(); // absolute URL -> Promise<HTMLLinkElement>\n\nexport function loadStylesheet(href, { before = null } = {}) {\n  const url = new URL(href, document.baseURI).href;\n  if (sheets.has(url)) return sheets.get(url);\n\n  const promise = new Promise((resolve, reject) => {\n    const link = document.createElement('link');\n    link.rel = 'stylesheet';\n    link.href = url;\n    link.addEventListener('load', () => resolve(link), { once: true });\n    link.addEventListener('error', () => {\n      link.remove();\n      sheets.delete(url); // let a later call retry\n      reject(new Error(`Stylesheet failed to load: ${url}`));\n    }, { once: true });\n\n    // Position in the document breaks cascade ties, not the order of loading.\n    document.head.insertBefore(link, before);\n  });\n\n  sheets.set(url, promise);\n  return promise;\n}"
+        },
+        {
+          "type": "text",
+          "text": "For example, a chart editor that loads on demand can fetch its code and its styles in parallel and mount only when both are ready:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "async function openChartEditor(container) {\n  const [, { mountChartEditor }] = await Promise.all([\n    loadStylesheet('/assets/chart-editor.css'),\n    import('./chart-editor.js'),\n  ]);\n  mountChartEditor(container);\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>What load and error tell you</strong>\n\n<code>load</code> fires once the stylesheet, including any <code>@import</code> rules inside it, has been fetched and parsed, so content rendered after it gets the new rules. <code>error</code> fires on a network failure or an HTTP error status. A file served with the wrong <code>Content-Type</code> is not applied either, but Chromium still reports it as <code>load</code>, so make sure the server sends <code>text/css</code>. Decide what failure means for the feature: render it unstyled, show a retry button, or fall back to something simpler. A request that hangs keeps the promise pending, so add a timeout if a spinner waits on it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Where you insert it decides which rules win</strong>\n\nWhen two declarations tie on origin, cascade layer and specificity, the one later in document order wins. Order means the position of the <code>&lt;link&gt;</code> or <code>&lt;style&gt;</code> element, not the moment its file finished downloading. Appending a widget's stylesheet at the end of <code>&lt;head&gt;</code> therefore lets its <code>button</code> rule override the app's own button styles. Two fixes:\n\n- Insert it before a known element, such as the app's main stylesheet, so the app keeps priority.\n- Put the widget's rules in a cascade layer: wrap them in <code>@layer widgets { }</code>, or, for a file you cannot edit, load it with <code>@import url(widget.css) layer(widgets);</code> from a sheet you control. Rules in a layer lose to rules outside any layer, so the app's styles win wherever the file lands. If the app uses layers too, declare their order once up front, for example <code>@layer reset, widgets, app;</code>.\n\n<a href=\"/css/trivia/css-cascade-order\">Cascade order and specificity</a> covers the full tie-break sequence."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-eye-slash'></i> <strong>Avoiding a flash of unstyled content</strong>\n\n- Render after the promise resolves, as in the example. That is the main fix.\n- Start the download earlier when you can predict the need, for example on hover over the button that opens the feature. <code>&lt;link rel=\"preload\" as=\"style\"&gt;</code> fetches without applying, and a later stylesheet link with the same URL and <code>crossorigin</code> setting reuses the response.\n- For a theme switch, avoid a network request at switch time: keep every theme as custom properties in one file and switch a class or attribute."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-cubes'></i> <strong>Constructable stylesheets and adoptedStyleSheets</strong>\n\nA <code>CSSStyleSheet</code> can be created in script, filled with <code>replaceSync()</code> or the promise-based <code>replace()</code>, and attached to the document or to shadow roots through <code>adoptedStyleSheets</code>. It is parsed once and shared, so a hundred instances of a web component use one stylesheet instead of a hundred <code>&lt;style&gt;</code> copies, and changing the sheet updates every element that adopted it."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const badgeStyles = new CSSStyleSheet();\nbadgeStyles.replaceSync(`\n  :host { display: inline-block; }\n  .badge { border-radius: 999px; padding: 2px 8px; }\n`);\n\nclass UserBadge extends HTMLElement {\n  constructor() {\n    super();\n    const root = this.attachShadow({ mode: 'open' });\n    root.adoptedStyleSheets = [badgeStyles]; // one parsed sheet for every badge\n    root.innerHTML = '<span class=\"badge\"><slot></slot></span>';\n  }\n}\n\ncustomElements.define('user-badge', UserBadge);"
+        },
+        {
+          "type": "text",
+          "text": "At document level, add to the list instead of replacing it: <code>document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet]</code>. To fill a constructed sheet from a file, <code>fetch()</code> the text and pass it to <code>replace()</code>, with three differences from a <code>&lt;link&gt;</code>: relative <code>url()</code> paths resolve against the page instead of the file (the constructor's <code>baseURL</code> option is meant to fix that but is not supported everywhere, so prefer absolute URLs), <code>@import</code> rules are dropped, and a file on another origin needs CORS headers. The <a href=\"/html/trivia/html-shadow-dom\">Shadow DOM answer</a> covers how those styles stay scoped."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-boxes-stacked'></i> <strong>What bundlers do for code-split CSS</strong>\n\nWhen a lazily imported module imports CSS, the build extracts that CSS into its own file next to the JavaScript chunk. At runtime the bundler inserts a <code>&lt;link rel=\"stylesheet\"&gt;</code> for it and waits for <code>load</code> before the <code>import()</code> promise resolves: the same pattern as above, with deduplication built in. Vite does this by default, and webpack does it with <code>mini-css-extract-plugin</code>; <code>style-loader</code> instead injects <code>&lt;style&gt;</code> elements from JavaScript, which suits development but leaves content unstyled until that script runs. A hand-written loader is mostly for CSS outside the bundle: themes, third-party widgets, or skins a user picks at runtime."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- Appending the link and rendering in the same task. The content paints with the old styles first, and the restyle when the file arrives can shift the layout.\n- Loading the same file once per component instance. Without a cache keyed by absolute URL, two components that mount together insert two links.\n- Fetching the CSS text and injecting it into a <code>&lt;style&gt;</code> element. It works, but relative <code>url()</code> paths now resolve against the page, a file on another origin needs CORS, and a strict Content Security Policy blocks inline styles that carry no nonce.\n- Ignoring <code>error</code>, so a 404 quietly ships an unstyled feature."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Interview follow-ups</strong>\n\nQ: How do you unload it?\nA: Remove the <code>&lt;link&gt;</code> element, or remove the sheet from <code>adoptedStyleSheets</code>. Its rules stop applying at the next style calculation. If several features share the file, count its users before removing it.\n\nQ: What changes with server-side rendering?\nA: The server has no <code>document</code>, so the loader runs only in the browser. The server-rendered HTML should already link the CSS for the page it renders; otherwise the page shows unstyled until the client code loads it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nLoading CSS at runtime comes down to three decisions: when the UI may render (after <code>load</code>, with <code>error</code> handled), where the rules sit in the cascade (document position or a cascade layer), and how often the file is fetched (once per URL). Use a <code>&lt;link&gt;</code> for files, <code>adoptedStyleSheets</code> for styles shared across shadow roots, and let the bundler handle CSS that belongs to code-split chunks. For the first-load side of CSS performance, see <a href=\"/javascript/trivia/web-performance-optimize-load-time\">optimizing load time</a>."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-01",
+    "seo": {
+      "title": "Load CSS dynamically in JavaScript without a flash",
+      "description": "Interview answer: load a stylesheet with a link element and its load event, control cascade order, avoid unstyled flashes, and share CSSStyleSheet objects."
+    },
+    "incidentCard": {
+      "title": "Late Stylesheet Check",
+      "scenario": "A settings dialog loads on demand. Its opener appends `<link rel=\"stylesheet\" href=\"/dialog.css\">` to the head and mounts the dialog on the next line. Users see the dialog unstyled for a moment before it snaps into shape. What is the right fix?",
+      "options": [
+        {
+          "id": "wait-for-the-load-event",
+          "label": "Inserting the link only starts the download, and the page keeps rendering meanwhile, so the dialog paints before its rules arrive. Wrap the link's `load` and `error` events in a promise and mount the dialog after it resolves."
+        },
+        {
+          "id": "preload-applies-styles",
+          "label": "Switch the link to `rel=\"preload\" as=\"style\"`. A preload applies the rules the moment the file arrives, so nothing renders unstyled."
+        },
+        {
+          "id": "fetchpriority-blocks-rendering",
+          "label": "Add `fetchpriority=\"high\"` to the link. High-priority stylesheets are applied before the next paint, so the dialog can never show without its styles."
+        }
+      ],
+      "correctOptionId": "wait-for-the-load-event",
+      "rereadPrompt": "Not quite. Neither preload nor a higher fetch priority makes the browser wait for a stylesheet that script inserted: preload only fetches, and priority only reorders downloads. Wait for the link's load event, then render the content that depends on it."
+    }
   }
 ]

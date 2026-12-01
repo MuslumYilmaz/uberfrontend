@@ -3425,6 +3425,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'CSS preprocessors',
         question: 'What are CSS preprocessors such as Sass and Less used for?',
         sources: [AMAZON_PHONE_NO_LP_2020],
+        practice: { label: 'Sass, Less and custom properties', path: '/css/trivia/css-preprocessors-sass-less' },
       },
       {
         id: 'microtasks-and-macrotasks',
@@ -5227,6 +5228,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'What happens on a link click',
         question: 'Describe what happens in the browser when a user clicks a link.',
         sources: [GOOGLE_FE_THREAD],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'google-doc-outline-view',
@@ -5914,6 +5916,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Material UI theming',
         question: 'How does Material UI\'s design system use the theme to decide the colours of its components?',
         sources: [MICROSOFT_MS4],
+        practice: { label: 'Theming a component library', path: '/react/trivia/react-component-library-theming' },
       },
       {
         id: 'react-lifecycle-hooks-redux',
@@ -6530,6 +6533,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Loading CSS at runtime',
         question: 'How would you load a CSS file dynamically?',
         sources: [APPLE_AP2],
+        practice: { label: 'Loading CSS at runtime', path: '/javascript/trivia/js-load-css-dynamically' },
       },
       {
         id: 'tooltip-library',
@@ -7999,6 +8003,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'useImperativeHandle',
         question: 'What is useImperativeHandle in React?',
         sources: [BYTEDANCE_TT6],
+        practice: { label: 'useImperativeHandle and refs', path: '/react/trivia/react-useimperativehandle-forwardref' },
       },
       {
         id: 'css-text-overflow',
@@ -8006,6 +8011,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Text overflow handling',
         question: 'How do you handle text that overflows its container?',
         sources: [BYTEDANCE_TT6],
+        practice: { label: 'Text overflow: wrap, truncate or clamp', path: '/css/trivia/css-text-overflow-ellipsis' },
       },
       {
         id: 'ordering-app',
@@ -12156,6 +12162,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Sending cookies with XMLHttpRequest',
         question: 'Which XMLHttpRequest property makes a request carry cookies automatically?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Cookies with XHR and fetch', path: '/javascript/trivia/js-xhr-withcredentials-fetch-credentials' },
       },
       {
         id: 'url-to-page',
@@ -12165,6 +12172,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'What happens after you type a URL into the browser? A 2022 Singapore graduate round took it through the network: how DNS is organised and resolves a name, and how HTTP works.',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S37_MEDIUM_2022],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'browser-rendering',
@@ -12193,6 +12201,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'What does HTTP/2 add over HTTP/1.1? When one candidate named multiplexing, the interviewer asked how it differs from keep-alive, which also reuses a connection.',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'HTTP/2 multiplexing vs keep-alive', path: '/javascript/trivia/js-http2-vs-http1-keep-alive' },
       },
       {
         id: 'css-centring',
@@ -12283,6 +12292,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Vue $attrs and $props',
         question: 'What is the difference between $attrs and $props in Vue?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'Vue $attrs and $props', path: '/vue/trivia/vue-attrs-vs-props-fallthrough' },
       },
       {
         id: 'vue-list-keys',
@@ -12300,6 +12310,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How Vue implements array methods',
         question: 'Do you know how Vue implements its array methods?',
         sources: [SHOPEE_S3_JUEJIN_2020],
+        practice: { label: 'How Vue tracks array methods', path: '/vue/trivia/vue-array-methods-reactivity' },
       },
       {
         id: 'vue-component-communication',
@@ -12373,6 +12384,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Is each browser tab a process or a thread? One account followed up: why does opening a tab start a process, do processes affect each other, and does a crashing tab take the others down?',
         sources: [SHOPEE_S11_CAMPUS_2020, SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'Tabs, processes and threads', path: '/javascript/trivia/js-browser-tabs-processes-threads' },
       },
       {
         id: 'repaint-and-reflow',
@@ -12390,6 +12402,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Collapsing margins',
         question: 'When two vertical margins collapse into one, how do you stop it?',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Collapsing margins and how to stop them', path: '/css/trivia/css-collapsing-margins' },
       },
       {
         id: 'clearing-floats',
@@ -12442,6 +12455,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Messaging a same-origin iframe',
         question: 'A page holds a same-origin iframe: how can the two communicate? The candidate offered postMessage and cookies and was asked for more.',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Page and iframe communication', path: '/javascript/trivia/js-page-iframe-communication' },
       },
       {
         id: 'reverse-a-string',
@@ -12749,6 +12763,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'When requestAnimationFrame runs',
         question: 'Why does requestAnimationFrame help performance, and when does it run relative to the browser\'s repaint?',
         sources: [SHOPEE_S7_CAMPUS_2020],
+        practice: { label: 'When requestAnimationFrame runs', path: '/javascript/trivia/js-request-animation-frame' },
       },
       {
         id: 'position-fixed-failure',
@@ -12802,6 +12817,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Routing with React Router',
         question: 'How does routing work in React, and how does React Router handle it?',
         sources: [SHOPEE_S11_CAMPUS_2020],
+        practice: { label: 'Client-side routing with React Router', path: '/react/trivia/react-router-client-side-routing' },
       },
       {
         id: 'frontend-engineering',

@@ -1977,6 +1977,31 @@
     "assetRef": "questions/css/trivia.json#css-hardware-acceleration"
   },
   {
+    "id": "css-text-overflow-ellipsis",
+    "family": "question",
+    "title": "How do you handle text that overflows its container?",
+    "route": "/css/trivia/css-text-overflow-ellipsis",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "Decide per element whether text should wrap, truncate or scroll.",
+    "tags": [
+      "accessibility",
+      "css",
+      "flexbox",
+      "grid",
+      "layout",
+      "responsive",
+      "text",
+      "typography",
+      "ui"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-text-overflow-ellipsis"
+  },
+  {
     "id": "css-z-index",
     "family": "question",
     "title": "How does z-index work in CSS?",
@@ -2172,6 +2197,32 @@
     "assetRef": "questions/css/trivia.json#css-custom-properties"
   },
   {
+    "id": "css-preprocessors-sass-less",
+    "family": "question",
+    "title": "What are CSS preprocessors such as Sass and Less used for?",
+    "route": "/css/trivia/css-preprocessors-sass-less",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "Sass and Less are stylesheet languages that compile to plain CSS at build time, adding variables, nesting, mixins, functions, loops and partials to keep large stylesheets consistent.",
+    "tags": [
+      "build",
+      "cascade",
+      "compilation",
+      "css",
+      "custom-properties",
+      "maintainability",
+      "mixins",
+      "theming",
+      "tooling",
+      "variables"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-preprocessors-sass-less"
+  },
+  {
     "id": "css-pseudo-classes-elements",
     "family": "question",
     "title": "What are pseudo-classes and pseudo-elements? Give examples.",
@@ -2359,6 +2410,32 @@
     "updatedAt": "2026-04-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-float-clear"
+  },
+  {
+    "id": "css-collapsing-margins",
+    "family": "question",
+    "title": "When two vertical margins collapse into one, how do you stop it?",
+    "route": "/css/trivia/css-collapsing-margins",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "Vertical margins of block boxes in normal flow collapse when nothing separates them: between adjacent siblings, between a parent and its first or last child, and through empty blocks.",
+    "tags": [
+      "border",
+      "box-model",
+      "css",
+      "display",
+      "flexbox",
+      "grid",
+      "layout",
+      "margin",
+      "padding",
+      "spacing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-collapsing-margins"
   },
   {
     "id": "css-cascade-order",
@@ -3233,6 +3310,31 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-three-sum"
+  },
+  {
+    "id": "js-page-iframe-communication",
+    "family": "question",
+    "title": "A page holds a same-origin iframe: how can the two communicate?",
+    "route": "/javascript/trivia/js-page-iframe-communication",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "parent. Beyond postMessage, they can use a MessageChannel, a BroadcastChannel, or the storage event that fires when the other side writes localStorage.",
+    "tags": [
+      "iframe",
+      "embedding",
+      "web-apis",
+      "events",
+      "same-origin",
+      "security",
+      "local-storage",
+      "cookies",
+      "browser"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-page-iframe-communication"
   },
   {
     "id": "js-abortable-helpers",
@@ -5057,6 +5159,32 @@
     "assetRef": "questions/javascript/trivia.json#js-compare-two-objects"
   },
   {
+    "id": "js-load-css-dynamically",
+    "family": "question",
+    "title": "How would you load a CSS file dynamically?",
+    "route": "/javascript/trivia/js-load-css-dynamically",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Create a link element with rel=\"stylesheet\", insert it where its rules should sit in the cascade, and wrap its load and error events in a promise so the UI that needs the styles renders only after they apply.",
+    "tags": [
+      "cascade",
+      "css",
+      "dom",
+      "external-stylesheet",
+      "lazy-loading",
+      "performance",
+      "promise",
+      "shadow-dom",
+      "stylesheets",
+      "web-components"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-load-css-dynamically"
+  },
+  {
     "id": "chat-conversation-state-management",
     "family": "question",
     "title": "How would you maintain conversation state in a chat app like ChatGPT?",
@@ -5395,6 +5523,31 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-object-creation-methods"
+  },
+  {
+    "id": "js-browser-tabs-processes-threads",
+    "family": "question",
+    "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
+    "route": "/javascript/trivia/js-browser-tabs-processes-threads",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A tab's page runs in a sandboxed renderer process, separate from the browser process that owns the window, so a crash or hang stays with the tabs that process served.",
+    "tags": [
+      "browser",
+      "event-loop",
+      "security",
+      "performance",
+      "memory",
+      "web-workers",
+      "noopener",
+      "same-origin",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-browser-tabs-processes-threads"
   },
   {
     "id": "js-block-scoped-or-function-scoped",
@@ -6951,6 +7104,55 @@
     "assetRef": "questions/javascript/trivia.json#js-use-strict-describe"
   },
   {
+    "id": "js-http2-vs-http1-keep-alive",
+    "family": "question",
+    "title": "What does HTTP/2 add over HTTP/1.1, and how is multiplexing different from keep-alive?",
+    "route": "/javascript/trivia/js-http2-vs-http1-keep-alive",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "1 reuse a connection, but for one request at a time, so browsers open about six connections per host.",
+    "tags": [
+      "http",
+      "browser",
+      "performance",
+      "web-performance",
+      "headers",
+      "concurrency",
+      "streaming",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-http2-vs-http1-keep-alive"
+  },
+  {
+    "id": "js-what-happens-when-you-type-a-url",
+    "family": "question",
+    "title": "What happens after you type a URL into the browser and press Enter?",
+    "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The browser finds the server through DNS, opens a TCP connection and a TLS session, sends an HTTP request, and parses the response while it streams in: DOM and CSSOM, render tree, layout, paint.",
+    "tags": [
+      "browser",
+      "http",
+      "navigation",
+      "rendering",
+      "parsing",
+      "script-loading",
+      "performance",
+      "caching",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-what-happens-when-you-type-a-url"
+  },
+  {
     "id": "js-currying",
     "family": "question",
     "title": "What is currying in JavaScript?",
@@ -7265,6 +7467,32 @@
     "assetRef": "questions/javascript/trivia.json#js-async-await-example-when-promise-is-preferred"
   },
   {
+    "id": "js-xhr-withcredentials-fetch-credentials",
+    "family": "question",
+    "title": "Which XMLHttpRequest property makes a request carry cookies, and what is the fetch equivalent?",
+    "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "withCredentials = true; with fetch, pass credentials: 'include'.",
+    "tags": [
+      "cookies",
+      "cors",
+      "fetch",
+      "http",
+      "headers",
+      "authentication",
+      "security",
+      "same-origin",
+      "preflight",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-xhr-withcredentials-fetch-credentials"
+  },
+  {
     "id": "js-tree-shaking",
     "family": "question",
     "title": "Why didn't tree shaking remove my unused import? sideEffects and barrels",
@@ -7355,6 +7583,31 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-event-delegation"
+  },
+  {
+    "id": "js-request-animation-frame",
+    "family": "question",
+    "title": "Why does requestAnimationFrame help performance, and when does it run relative to the browser's repaint?",
+    "route": "/javascript/trivia/js-request-animation-frame",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "requestAnimationFrame runs a callback once, right before the browser's next style calculation, layout and paint, so visual changes land exactly once per frame instead of drifting like a timer.",
+    "tags": [
+      "animation",
+      "browser",
+      "event-loop",
+      "layout-thrashing",
+      "performance",
+      "rendering",
+      "repaint",
+      "timers",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-request-animation-frame"
   },
   {
     "id": "js-spread-vs-rest-parameters",
@@ -8134,6 +8387,29 @@
     "assetRef": "questions/react/trivia.json#react-jsx-transform-and-why-not-required"
   },
   {
+    "id": "react-component-library-theming",
+    "family": "question",
+    "title": "How does Material UI's design system use the theme to decide the colors of its components?",
+    "route": "/react/trivia/react-component-library-theming",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "secondary to colors, and a provider passes it down through React context. In Material UI each palette color carries main, light, dark and contrastText, and dark mode swaps the mapping, not the components.",
+    "tags": [
+      "react",
+      "theming",
+      "design-system",
+      "design-tokens",
+      "dark-mode",
+      "context",
+      "custom-properties"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-component-library-theming"
+  },
+  {
     "id": "react-concurrent-rendering",
     "family": "question",
     "title": "How does React’s concurrent rendering improve performance?",
@@ -8153,6 +8429,29 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-concurrent-rendering"
+  },
+  {
+    "id": "react-router-client-side-routing",
+    "family": "question",
+    "title": "How does routing work in React, and how does React Router handle it?",
+    "route": "/react/trivia/react-router-client-side-routing",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "React has no built-in router: a router library keeps the URL and the rendered tree in sync through the History API. html.",
+    "tags": [
+      "react",
+      "routing",
+      "router",
+      "spa",
+      "navigation",
+      "history",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-router-client-side-routing"
   },
   {
     "id": "react-image-slider",
@@ -9355,6 +9654,28 @@
     "updatedAt": "2026-10-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-keys-in-lists"
+  },
+  {
+    "id": "react-useimperativehandle-forwardref",
+    "family": "question",
+    "title": "What is useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node.",
+    "tags": [
+      "react",
+      "hooks",
+      "dom",
+      "focus",
+      "encapsulation",
+      "components"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-useimperativehandle-forwardref"
   },
   {
     "id": "react-function-treated-as-component-rules",
@@ -10897,6 +11218,28 @@
     "assetRef": "questions/vue/trivia.json#vue-conditional-list-rendering"
   },
   {
+    "id": "vue-array-methods-reactivity",
+    "family": "question",
+    "title": "How does Vue implement its array methods?",
+    "route": "/vue/trivia/vue-array-methods-reactivity",
+    "tech": "vue",
+    "difficulty": "hard",
+    "summary": "set existed. Vue 3 sees index and length writes through a Proxy, yet still wraps search methods for raw values and length-changing methods to keep dependency tracking correct.",
+    "tags": [
+      "vue",
+      "reactivity",
+      "arrays",
+      "array-methods",
+      "proxy",
+      "migration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/vue/trivia.json#vue-array-methods-reactivity"
+  },
+  {
     "id": "vue-reactive-interpolation-into-dom",
     "family": "question",
     "title": "How does Vue interpolate reactive state into the DOM?",
@@ -11720,6 +12063,29 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/vue/trivia.json#vue-methods-in-templates"
+  },
+  {
+    "id": "vue-attrs-vs-props-fallthrough",
+    "family": "question",
+    "title": "What is the difference between $attrs and $props in Vue?",
+    "route": "/vue/trivia/vue-attrs-vs-props-fallthrough",
+    "tech": "vue",
+    "difficulty": "intermediate",
+    "summary": "$props holds the props a component declares, after validation and name normalization; $attrs holds everything else the parent passed, including class, style and v-on listeners.",
+    "tags": [
+      "vue",
+      "props",
+      "attributes",
+      "components",
+      "v-bind",
+      "emits",
+      "composition-api"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/vue/trivia.json#vue-attrs-vs-props-fallthrough"
   },
   {
     "id": "vue-native-vs-component-events",
