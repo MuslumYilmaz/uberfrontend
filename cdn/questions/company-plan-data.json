@@ -7294,9 +7294,9 @@
         "TikTok"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 29,
+      "sourceCount": 40,
       "promptCount": 0,
-      "questionCount": 56,
+      "questionCount": 71,
       "variants": [
         {
           "id": "us",
@@ -11130,9 +11130,9 @@
       "signature": "Hiring committee",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 23,
+      "sourceCount": 38,
       "promptCount": 4,
-      "questionCount": 24,
+      "questionCount": 35,
       "variants": [
         {
           "id": "main",
@@ -14560,9 +14560,9 @@
       "signature": "CS-fundamentals round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 18,
+      "sourceCount": 24,
       "promptCount": 5,
-      "questionCount": 121,
+      "questionCount": 137,
       "variants": [
         {
           "id": "ho-chi-minh",

@@ -587,6 +587,70 @@ const GOOGLE_FE_THREAD: InterviewProcessSource = {
   ...report('Blind question thread', 'https://www.teamblind.com/post/google-frontend-interview-questions-thread-yqyqmvon', '2026-11'),
   reportForm: 'question-bank',
 };
+// Added 2026-12-01 from the frontend question search of 2026-11-30. FrontendLead dates are the posts' publication months.
+// Posts 239, 251, 490, 516, 522 and 548 read as translated re-posts, so their dates are the months they were posted.
+// Post 3584 dates its loop to 2020 without a month, so its date is approximate.
+const GOOGLE_FL_L4_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-l4-frontend-interview/2956', '2025-12'),
+  role: 'Frontend engineer (L4)',
+};
+const GOOGLE_FL_SENIOR_ROUND_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-frontend-developer-round/2860', '2025-11'),
+  role: 'Senior frontend developer',
+};
+const GOOGLE_FL_L5_SCREEN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-2024-frontend/2852', '2025-11'),
+  role: 'Software engineer, frontend (L5)',
+};
+const GOOGLE_FL_SENIOR_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-onsite-senior-engineer/2583', '2025-09'),
+  role: 'Senior engineer',
+};
+const GOOGLE_FL_X_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-x-the-moonshot-factory-front-end-engineer-virtual-onsite-experiences/2116', '2025-06'),
+  role: 'Front end engineer, Google X (L4)',
+};
+const GOOGLE_FL_FE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-frontend-interview/2148', '2025-06'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_UXE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/ux-engineer-google/2107', '2025-06'),
+  role: 'UX engineer',
+  outcome: 'no offer',
+};
+const GOOGLE_FL_L5_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-interview-frontend-virtual-onsite/490', '2024-04'),
+  role: 'Software engineer, frontend (L5)',
+};
+const GOOGLE_FL_PHONE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-front-end-interview-questions-revealed/548', '2024-04'),
+  role: 'Front-end engineer',
+};
+const GOOGLE_FL_ONSITE_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-frontend-virtual-onsite-at-google/516', '2024-02'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_UXE_EARLY_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-interview-frontend-experience/251', '2024-02'),
+  role: 'UX engineer, early career',
+};
+const GOOGLE_FL_REFERRAL_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/fe-google-interview-experience/239', '2024-02'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_FINAL_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/frontend-experience-at-google-frontend-interview/515', '2024-01'),
+  role: 'Frontend engineer',
+};
+const GOOGLE_FL_SENIOR_VIRTUAL_2023: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/google-frontend-virtual-onsite-experience/522', '2023-11'),
+  role: 'Senior frontend engineer',
+};
+const GOOGLE_FL_ONSITE_2020: InterviewProcessSource = {
+  ...report('FrontendLead (approx.)', 'https://frontendlead.com/discuss/t/google-software-engineer-onsite/3584', '2020-01'),
+  role: 'Software engineer',
+};
 
 const META_HIRING = official('Meta: Hiring process', 'https://www.metacareers.com/hiring-process/');
 const META_FEE_INITIAL = official('Meta: FEE initial interview prep', 'https://www.metacareers.com/FEE-prep-initial/');
@@ -989,6 +1053,53 @@ const BYTEDANCE_BD11: InterviewProcessSource = {
   role: 'Front-end software engineer intern',
 };
 const BYTEDANCE_TT13 = report('Taro', `${BYTEDANCE_TARO}/frontend-software-engineer-intern-san-jose-ca-march-15-2025-no-offer-neutral-b48dd88e/`, '2025-03');
+// Added 2026-12-01 from the frontend question search of 2026-11-30. FrontendLead dates are the posts' publication months;
+// the Juejin dates are the months the posts give for the interview. The 2024 FrontendLead new-graduate post reads as a
+// translated re-post, so its date is the month it was posted.
+const BYTEDANCE_FL_SENIOR_PHONE_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-senior-frontend-technical-phone-screen/3325', '2026-03'),
+  role: 'Senior frontend engineer',
+};
+const BYTEDANCE_FL_SENIOR_CODING_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tik-tok-technical-rounds-for-front-end/2827', '2025-11'),
+  role: 'Senior front end engineer',
+};
+const BYTEDANCE_FL_FE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-frontend-software-engineer/2825', '2025-10'),
+  role: 'Frontend software engineer',
+};
+const BYTEDANCE_FL_HM_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-senior-frontend-hm-screen/2756', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const BYTEDANCE_FL_OA_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/question-clarification-request/2578', '2025-09'),
+  role: 'Frontend engineer',
+};
+const BYTEDANCE_FL_ONSITE_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-fe-interview/2335', '2025-07'),
+  role: 'Software engineer, frontend',
+};
+const BYTEDANCE_FL_DESIGN_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-fe-systems-design-interview/2336', '2025-07'),
+  role: 'Software engineer, frontend',
+};
+const BYTEDANCE_FL_TRUST_SAFETY_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/tiktok-front-end-software-engineer-trust-and-safety-phone-screen/2195', '2025-06'),
+  role: 'Front end software engineer, Trust and Safety',
+};
+const BYTEDANCE_JJ_FE_2025: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7470742512538648576', '2025-02'),
+  role: 'Frontend engineer',
+};
+const BYTEDANCE_FL_NEW_GRAD_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bytedance-interview-new-grad/570', '2024-03'),
+  role: 'Frontend engineer, new graduate',
+};
+const BYTEDANCE_JJ_INTERN_2024: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7344908667039432719', '2024-03'),
+  role: 'Frontend intern',
+};
 
 const BOOKINGCOM_JOURNEY = official('Booking.com: Start your journey', 'https://careers.booking.com/start-your-journey/');
 const BOOKINGCOM_TARO = 'https://www.jointaro.com/interviews/companies/bookingcom/experiences';
@@ -1836,6 +1947,30 @@ const SHOPEE_S31_OA_2020: InterviewProcessSource = {
   ...report('LeetCode', 'https://leetcode.com/discuss/interview-question/889293/', '2020-10'),
   role: 'Backend engineer',
   location: 'Singapore',
+};
+// Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md). The
+// Juejin and 2021 Nowcoder bodies were saved on 2026-11-30; the 2025 Nowcoder post and the InterviewX page were re-read
+// on 2026-12-01. The 2024 written-test post names no role. S43 reports an offer without saying it was accepted.
+const SHOPEE_S42_WRITTEN_TEST_2024 = report('Juejin', 'https://juejin.cn/post/7385499574879715369', '2024-06');
+const SHOPEE_S43_SOCIAL_2022: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7142690757722243102', '2022-09'),
+  role: 'Frontend engineer (social hire)',
+};
+const SHOPEE_S44_JUEJIN_2022: InterviewProcessSource = {
+  ...report('Juejin', 'https://juejin.cn/post/7087566369188757540', '2022-04'),
+  role: 'Frontend engineer',
+};
+const SHOPEE_S45_CAMPUS_2021: InterviewProcessSource = {
+  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353158292002250752', '2021-08'),
+  role: 'Frontend engineer (campus hire)',
+};
+const SHOPEE_S46_CAMPUS_2025: InterviewProcessSource = {
+  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/815712626595414016', '2025-11'),
+  role: 'Frontend engineer (campus hire)',
+};
+const SHOPEE_S47_CAMPUS_2026: InterviewProcessSource = {
+  ...report('InterviewX', 'https://www.interviewx.cn/interview/2321', '2026-01'),
+  role: 'Frontend engineer (campus hire)',
 };
 
 // OpenAI's interview guide answers 403 to automated clients; its sentences were read on the Wayback Machine copy
@@ -5065,6 +5200,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
+        id: 'coloured-characters-and-worker',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Coloured characters, then a worker',
+        question:
+          'Colour every character of a string in an order taken from an array and add it to the page, with extra visual features added on the spot. Then a page freezes while it computes large data for charts: the expected answer moved that work to a Web Worker.',
+        sources: [GOOGLE_FL_UXE_2025],
+        practice: { label: 'Moving heavy work to a Web Worker', path: '/javascript/trivia/js-web-workers-basics' },
+      },
+      {
+        id: 'array-iterator-next',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'An iterator with next()',
+        question: 'Implement a next() method that walks an array one item per call, keeping the position in a closure.',
+        sources: [GOOGLE_FL_PHONE_2024],
+        practice: { label: 'Closures that keep state between calls', path: '/javascript/trivia/js-closures' },
+      },
+      {
         id: 'combine-callback-results',
         round: 'Interview loop',
         kind: 'JavaScript',
@@ -5139,6 +5293,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Critical rendering path',
         question: 'Later in the same frontend round, talk about the critical rendering path and ways to optimise it.',
         sources: [GOOGLE_GO7],
+        practice: { label: 'Parsing, render blocking and the first paint', path: '/html/trivia/html-parsing-rendering' },
         answerGuide: 'frontend-performance-network-security',
       },
       {
@@ -5192,12 +5347,90 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [GOOGLE_GO1],
       },
       {
+        id: 'file-explorer-tree',
+        round: 'Interview loop',
+        kind: 'React build',
+        topic: 'File explorer tree component',
+        question:
+          'Build a component that renders nested files and folders as an indented tree: folders expand and collapse on click, folders come before files, each group is sorted by name, and empty folders are allowed. Senior follow-ups: load children lazily with a loading state, make the tree accessible (tree role, aria-expanded, keyboard focus), add a search, and plan the tests.',
+        sources: [GOOGLE_FL_L4_2025, GOOGLE_FL_SENIOR_ROUND_2025, GOOGLE_FL_SENIOR_ONSITE_2025, GOOGLE_FL_X_ONSITE_2025, GOOGLE_FL_FE_2025, GOOGLE_FL_L5_ONSITE_2024],
+        practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
+      },
+      {
+        id: 'doodle-game',
+        round: 'Interview loop',
+        kind: 'UI build',
+        topic: 'Doodle-style browser game',
+        question:
+          'Build a Google Doodle, a small game on the search page, in HTML, CSS and JavaScript on a whiteboard, with follow-up questions. It was the only frontend round of an algorithm-heavy loop.',
+        sources: [GOOGLE_FL_ONSITE_2020],
+        practice: { label: 'Build a small grid game (Snake)', path: '/react/coding/react-snake-game' },
+      },
+      {
+        id: 'pub-sub-async-subscribers',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'Pub/sub with async subscribers',
+        question:
+          'Write a publish/subscribe (or observer) class, then make publishing run the subscribers one after another even when they are async, and test its public API.',
+        sources: [GOOGLE_FL_FINAL_2024, GOOGLE_FL_ONSITE_2024, GOOGLE_FL_L5_SCREEN_2025],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
+      },
+      {
+        id: 'first-success-by-priority',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'Parallel requests, first success by priority',
+        question:
+          'Given API URLs in priority order, call them all in parallel and return the result of the highest-priority request that succeeds; reject only when every request fails.',
+        sources: [GOOGLE_FL_L5_ONSITE_2024],
+        practice: { label: 'Promise.any: first success, reject when all fail', path: '/javascript/coding/js-promise-any' },
+      },
+      {
+        id: 'query-selector-without-built-ins',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'querySelector without the built-ins',
+        question:
+          'Without getElementById, getElementsByClassName or querySelector, find a node by id, then every node with a class, then support a descendant selector such as #myNode .myClass.',
+        sources: [GOOGLE_FL_ONSITE_2024, GOOGLE_FL_UXE_EARLY_2024],
+        practice: { label: 'querySelectorAll polyfill', path: '/javascript/coding/js-selector-polyfill-qsa-3' },
+      },
+      {
+        id: 'set-interval-by-hand',
+        round: 'Interview loop',
+        kind: 'JavaScript',
+        topic: 'setInterval and clearInterval by hand',
+        question: 'Implement setInterval and clearInterval in vanilla JavaScript without using the built-in versions.',
+        sources: [GOOGLE_FL_REFERRAL_2024],
+        practice: { label: 'Timer registry with your own ids', path: '/javascript/coding/js-timer-manager' },
+      },
+      {
         id: 'drone-shopping-app',
         round: 'System design',
         kind: 'Product design',
         topic: 'Drone shopping app',
         question: 'Design an app like Google Express in which drones shop for the items you order.',
         sources: [GOOGLE_ONSITE_2019],
+      },
+      {
+        id: 'news-feed-design',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'News feed front-end design',
+        question: 'Design the front end of a Facebook-style news feed.',
+        sources: [GOOGLE_FL_SENIOR_ONSITE_2025],
+        practice: { label: 'News feed design', path: '/system-design/news-feed-timeline' },
+      },
+      {
+        id: 'shared-storage-usage-ui',
+        round: 'System design',
+        kind: 'Frontend system design',
+        topic: 'Shared storage usage UI',
+        question:
+          'Drive, Photos and Gmail share one storage quota. Design a UI that shows the storage used and warns the user when space runs low.',
+        sources: [GOOGLE_FL_SENIOR_VIRTUAL_2023],
+        practice: { label: 'Designing a usage view for customers', path: '/system-design/electric-meter-usage-portal' },
       },
       {
         id: 'dom-number-table',
@@ -5222,6 +5455,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Write Minesweeper\'s reveal(): return how many tiles a click shows, where clicking a bomb ends the game and clicking a zero reveals its neighbours.',
         sources: [GOOGLE_FE_THREAD],
+        practice: { label: 'Minesweeper with flood opening', path: '/react/coding/react-minesweeper' },
       },
       {
         id: 'link-click-in-browser',
@@ -5238,6 +5472,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Implement the outline view of a Google Doc page.',
         sources: [GOOGLE_FE_THREAD],
         practice: { label: 'Document outline built from its headings', path: '/react/coding/react-doc-outline' },
+      },
+      {
+        id: 'colour-channel-buttons',
+        kind: 'UI build',
+        topic: 'Buttons that change colour channels',
+        question: 'In vanilla JavaScript, wire four buttons that each raise or lower one colour value of a div.',
+        sources: [GOOGLE_FL_FE_2025],
+        practice: { label: 'Buttons that step a value and recolour (React)', path: '/react/coding/react-progress-bar-thresholds' },
       },
     ],
     // Google's own example questions stay in the Googleyness decoder on the guide; these are the ones accounts report.
@@ -7826,6 +8068,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Endless short-video feed (TikTok-style)', path: '/system-design/endless-short-video-feed' },
       },
       {
+        id: 'frontend-monitoring',
+        round: 'Hiring manager round',
+        kind: 'Web fundamentals',
+        topic: 'Monitoring a frontend in production',
+        question: 'How do you monitor a frontend app in production?',
+        open: true,
+        sources: [BYTEDANCE_FL_HM_2025],
+        practice: { label: 'Catching and reporting errors (blank page case)', path: '/javascript/trivia/js-blank-page-on-load' },
+      },
+      {
         id: 'forum-cards-from-json',
         round: 'Online assessment',
         kind: 'UI build',
@@ -7833,6 +8085,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Build cards for a forum in HTML from information read out of a JSON file, one of four questions on CodeSignal.',
         sources: [BYTEDANCE_TT10],
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
+      },
+      {
+        id: 'toggle-button-text-and-colour',
+        round: 'Online assessment',
+        kind: 'React build',
+        topic: 'Button that toggles text and colour',
+        question:
+          'In React, make a button that toggles its label and its colour on each click, and decide what should happen on fast repeated clicks.',
+        sources: [BYTEDANCE_FL_OA_2025],
+        practice: { label: 'Toggle a button\'s state in React', path: '/react/coding/react-like-button' },
       },
       {
         id: 'graph-problem',
@@ -7943,6 +8205,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How HTTP works',
         question: 'How does HTTP work, and what does the S in HTTPS stand for?',
         sources: [BYTEDANCE_BD3],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'css-specificity',
@@ -7963,6 +8226,104 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [BYTEDANCE_BD2],
         practice: { label: 'How would you make a page accessible?', path: '/html/trivia/web-accessibility-make-page-accessible' },
+      },
+      {
+        id: 'debounce-leading-edge',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Debounce with a leading-edge option',
+        question:
+          'Write a debounce function, then add an immediate option: the first call runs at once, and later calls are ignored until the caller has been quiet for the delay.',
+        sources: [BYTEDANCE_FL_SENIOR_PHONE_2026, BYTEDANCE_JJ_FE_2025],
+        practice: { label: 'Debounce (trailing edge)', path: '/javascript/coding/js-debounce' },
+      },
+      {
+        id: 'deep-clone',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Deep clone',
+        question: 'Implement a deep clone in JavaScript, asking clarifying questions before you write code.',
+        sources: [BYTEDANCE_FL_SENIOR_CODING_2025],
+        practice: { label: 'Deep clone', path: '/javascript/coding/js-deep-clone' },
+      },
+      {
+        id: 'prop-drilling-and-conditional-hooks',
+        round: 'Technical rounds',
+        kind: 'React concepts',
+        topic: 'Prop drilling and conditional hooks',
+        question:
+          'How do you pass data to deeply nested components without prop drilling? Follow-ups: useMemo and useContext, and whether a useState call can sit inside an if statement.',
+        sources: [BYTEDANCE_FL_FE_2025],
+        practice: { label: 'Context against external stores', path: '/react/trivia/react-state-management-redux' },
+      },
+      {
+        id: 'card-deck-pagination-shuffle',
+        round: 'Technical rounds',
+        kind: 'React build',
+        topic: 'Paginated, shuffled card deck',
+        question:
+          'Build a React component that shows a deck of cards four per page, with pagination and a control that shuffles the order.',
+        sources: [BYTEDANCE_FL_ONSITE_2025],
+        practice: { label: 'Paginate a list in React', path: '/react/coding/react-pagination-table' },
+      },
+      {
+        id: 'multi-service-dashboard-design',
+        round: 'Technical rounds',
+        kind: 'Frontend system design',
+        topic: 'Dashboard fed by several services',
+        question:
+          'On a whiteboard, lay out the frontend architecture of a dashboard whose modules each get their data from a different service, then discuss performance, trade-offs and frontend security.',
+        sources: [BYTEDANCE_FL_DESIGN_2025],
+        practice: { label: 'Widgets with their own data sources (design)', path: '/system-design/config-driven-widget-builder' },
+      },
+      {
+        id: 'cors',
+        round: 'Technical rounds',
+        kind: 'Web fundamentals',
+        topic: 'CORS',
+        question: 'What is CORS?',
+        open: true,
+        sources: [BYTEDANCE_FL_TRUST_SAFETY_2025],
+        practice: { label: 'Handling CORS securely', path: '/javascript/trivia/js-secure-cors-handling' },
+      },
+      {
+        id: 'measuring-web-performance',
+        round: 'Technical rounds',
+        kind: 'Web fundamentals',
+        topic: 'Measuring and improving performance',
+        question: 'Which tools do you use to measure web performance, and how would you make a slow frontend faster?',
+        sources: [BYTEDANCE_FL_TRUST_SAFETY_2025],
+        practice: { label: 'Optimising load time', path: '/javascript/trivia/web-performance-optimize-load-time' },
+      },
+      {
+        id: 'responses-matching-requests',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Responses for the wrong request',
+        question:
+          'An input accidentally sends two requests. How do you make sure each response is matched with the parameters it was sent with?',
+        sources: [BYTEDANCE_JJ_FE_2025],
+        practice: { label: 'Async race conditions and stale UI', path: '/javascript/trivia/js-async-race-conditions' },
+      },
+      {
+        id: 'memo-usememo-usecallback',
+        round: 'Technical rounds',
+        kind: 'React concepts',
+        topic: 'memo, useMemo and useCallback',
+        question:
+          'What React performance work have you done? Once memo, useMemo and useCallback come up: when would you apply each, and why?',
+        sources: [BYTEDANCE_JJ_FE_2025],
+        practice: { label: 'useMemo against useCallback', path: '/react/trivia/react-usememo-vs-usecallback' },
+      },
+      {
+        id: 'event-emitter',
+        round: 'Technical rounds',
+        kind: 'JavaScript',
+        topic: 'Event emitter',
+        question:
+          'Implement a simple event emitter with subscribe, unsubscribe and publish, in JavaScript or TypeScript.',
+        sources: [BYTEDANCE_JJ_FE_2025, BYTEDANCE_FL_NEW_GRAD_2024],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
       },
       {
         id: 'performance-focused-design',
@@ -8060,7 +8421,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'From URL to rendered page',
         question: 'Walk through every step from entering a URL in the address bar to the finished page. It came up in two of the interviews of the same loop.',
         sources: [BYTEDANCE_BDT1],
-        practice: { label: 'How the browser parses and renders HTML', path: '/html/trivia/html-parsing-rendering' },
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'dom-to-html',
@@ -8095,6 +8456,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How the internet works',
         question: 'Describe the internet, in the first of the same two interviews.',
         sources: [BYTEDANCE_TT16],
+        practice: { label: 'From a typed URL to the first paint', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'data-types-and-declarations',
@@ -8260,6 +8622,36 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Daily Temperatures',
         question: 'Solve Daily Temperatures from LeetCode, the one coding question of the second intern round.',
         sources: [BYTEDANCE_BD11],
+      },
+      {
+        id: 'thousands-separator',
+        round: 'Technical interviews',
+        kind: 'JavaScript',
+        topic: 'Thousands separators',
+        question:
+          'Write formatNumber, which returns a number as a string with thousands separators and handles negative numbers and decimals. It opened the first round.',
+        sources: [BYTEDANCE_JJ_INTERN_2024],
+        practice: { label: 'Format a number with thousands separators', path: '/javascript/coding/js-thousands-separator' },
+      },
+      {
+        id: 'many-click-handlers',
+        round: 'Technical interviews',
+        kind: 'Web fundamentals',
+        topic: 'Many children with click handlers',
+        question:
+          'Many child nodes each have their own click listener and the page is slow. How do you fix it, and how do bubbling and capture come into it?',
+        sources: [BYTEDANCE_JJ_INTERN_2024],
+        practice: { label: 'Event delegation, bubbling and capturing', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
+        id: 'centring-and-split',
+        round: 'Technical interviews',
+        kind: 'Web fundamentals',
+        topic: 'Centring and a 1:2:1 split',
+        question:
+          'Centre an element horizontally and vertically, then split a container into three parts in a 1:2:1 ratio.',
+        sources: [BYTEDANCE_JJ_INTERN_2024],
+        practice: { label: 'Flexbox and Grid for centring and splits', path: '/css/trivia/css-grid-vs-flexbox' },
       },
     ],
     behaviouralQuestions: [
@@ -11834,7 +12226,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Write your own Promise without using the built-in Promise: the exercise in the JavaScript part of a two-hour frontend round, after questions on how asynchronous code runs.',
         sources: [SHOPEE_S1_HCMC_2025],
-        practice: { label: 'Create a deferred promise', path: '/javascript/coding/js-create-deferred-promise' },
+        practice: { label: 'Implement a Promise from scratch', path: '/javascript/coding/js-promise-polyfill' },
         answerGuide: 'promise-without-promise',
       },
       {
@@ -11887,6 +12279,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [SHOPEE_S1_HCMC_2025],
         practice: { label: 'SSE versus WebSocket', path: '/javascript/trivia/sse-vs-websocket-real-time' },
+      },
+      {
+        id: 'camel-case-conversion',
+        round: 'Application or referral, then a written test',
+        kind: 'JavaScript',
+        topic: 'camelCase conversion',
+        question:
+          'In a written test, convert a string whose words are separated by hyphens, underscores, spaces or dots into lower camelCase.',
+        sources: [SHOPEE_S42_WRITTEN_TEST_2024],
+        practice: { label: 'Capitalize each word in a string', path: '/javascript/coding/js-capitalize-words' },
       },
       {
         id: 'implement-new-operator',
@@ -12216,7 +12618,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Centring horizontally and vertically',
         question: 'How do you centre an element horizontally and vertically? The 2021 Taipei written test asked for three ways.',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S8_CAMPUS_2020, SHOPEE_S5_TAIPEI_2021],
-        practice: { label: 'Display and centring', path: '/css/coding/css-inline-centering' },
+        practice: { label: 'Centring with Flexbox and Grid', path: '/css/trivia/css-grid-vs-flexbox' },
         answerGuide: 'written-test-and-css-questions',
       },
       {
@@ -12581,6 +12983,85 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
       },
       {
+        id: 'prevent-default-and-stop-propagation',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'preventDefault and stopPropagation',
+        question:
+          'How do preventDefault and stopPropagation differ, when would you call preventDefault, and which elements have default actions?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'Bubbling, capturing and stopPropagation', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
+        id: 'es-modules-and-commonjs',
+        round: 'First technical interview',
+        kind: 'JavaScript',
+        topic: 'ES modules and CommonJS',
+        question: 'How do ES modules differ from CommonJS?',
+        open: true,
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'ESM against CommonJS', path: '/javascript/trivia/js-esm-vs-cjs' },
+      },
+      {
+        id: 'webpack-loaders-and-plugins',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'How webpack works, loaders and plugins',
+        question: 'Explain how webpack works, and say whether you have written a loader or a plugin yourself.',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'How webpack builds (webpack 5 and Vite)', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
+      },
+      {
+        id: 'semantic-html',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Semantic HTML',
+        question: 'What does semantic HTML mean to you?',
+        open: true,
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'Semantic HTML elements', path: '/html/trivia/html-semantic-elements' },
+      },
+      {
+        id: 'block-formatting-context',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Block formatting contexts',
+        question: 'Explain what a block formatting context (BFC) is.',
+        open: true,
+        sources: [SHOPEE_S46_CAMPUS_2025],
+        practice: { label: 'Block formatting contexts and margins', path: '/css/trivia/css-collapsing-margins' },
+      },
+      {
+        id: 'offline-text-over-5mb',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Offline text larger than 5 MB',
+        question:
+          'In an offline-capable notes app that caches text in the browser, how should text larger than 5 MB be stored or handled?',
+        sources: [SHOPEE_S47_CAMPUS_2026],
+        practice: { label: 'Offline storage in IndexedDB and quotas', path: '/system-design/offline-email-client' },
+      },
+      {
+        id: 'offline-edits-after-reconnect',
+        round: 'First technical interview',
+        kind: 'Frontend system design',
+        topic: 'Reconciling offline edits',
+        question:
+          'In the same notes app, how should the browser reconcile edits made offline once it reconnects, including concurrent edits in collaboration mode?',
+        sources: [SHOPEE_S47_CAMPUS_2026],
+        practice: { label: 'Offline sync and conflicts after reconnecting', path: '/system-design/offline-email-client' },
+      },
+      {
+        id: 'very-large-pdf-in-a-worker',
+        round: 'First technical interview',
+        kind: 'Web fundamentals',
+        topic: 'PDF too large for a worker',
+        question:
+          'A PDF of hundreds of megabytes is more than a Web Worker can process: what client-side approach would you take?',
+        sources: [SHOPEE_S47_CAMPUS_2026],
+        practice: { label: 'Where heavy work runs: workers, WebAssembly, server', path: '/javascript/trivia/js-compute-on-frontend-or-backend' },
+      },
+      {
         id: 'function-cache',
         round: 'Second technical interview',
         kind: 'JavaScript',
@@ -12858,6 +13339,65 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Why not inline every image as base64', path: '/javascript/trivia/js-base64-inline-images' },
       },
       {
+        id: 'error-capture-and-stability-monitoring',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Catching errors and monitoring stability',
+        question:
+          'How do you catch errors in a frontend app, and how do you monitor its stability in production? Asked in the last round of a two-round loop.',
+        sources: [SHOPEE_S43_SOCIAL_2022],
+        practice: { label: 'Catching and reporting errors (blank page case)', path: '/javascript/trivia/js-blank-page-on-load' },
+      },
+      {
+        id: 'frontend-memory-handling',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Handling memory in the frontend',
+        question: 'How do you handle memory in a frontend app: finding leaks and keeping memory use down?',
+        sources: [SHOPEE_S43_SOCIAL_2022],
+        practice: { label: 'Memory leaks and the DevTools workflow', path: '/javascript/trivia/js-memory-leaks-common-sources' },
+      },
+      {
+        id: 'ordered-output-of-parallel-requests',
+        round: 'Second technical interview',
+        kind: 'JavaScript',
+        topic: 'Parallel requests, results in order',
+        question:
+          'Many requests take different times. Write a function that prints their results in the original order as early as possible: each result as soon as every one before it has finished.',
+        sources: [SHOPEE_S43_SOCIAL_2022],
+        practice: { label: 'Order-preserving async map', path: '/javascript/coding/js-concurrency-map-limit' },
+      },
+      {
+        id: 'first-screen-ssr-per-user',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'First screen and per-user server rendering',
+        question:
+          'How do you speed up the first screen, and how would you render it on the server when every user gets different recommended content?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'SSR and hydration for the first screen', path: '/react/trivia/react-ssr-hydration' },
+      },
+      {
+        id: 'hooks-and-plain-functions',
+        round: 'Second technical interview',
+        kind: 'React concepts',
+        topic: 'Hooks against plain functions',
+        question:
+          'How does a hook differ from an ordinary function, and how did function components handle state before hooks?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'How hooks differ from plain functions', path: '/react/trivia/react-why-hooks-have-rules' },
+      },
+      {
+        id: 'lazy-images-fast-scrolling',
+        round: 'Second technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Lazy-loading images during fast scrolls',
+        question:
+          'How do you implement image lazy loading? Follow-ups: how do you tell that the user is scrolling past quickly, and how do you start the next image when the previous one has not finished loading?',
+        sources: [SHOPEE_S45_CAMPUS_2021],
+        practice: { label: 'Lazy loading images with IntersectionObserver', path: '/javascript/trivia/js-lazy-loading-intersection-observer' },
+      },
+      {
         id: 'sort-and-dedupe-descending',
         round: 'Onsite written test',
         kind: 'JavaScript',
@@ -12924,6 +13464,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Should computing load sit on the frontend or the backend?',
         sources: [SHOPEE_S5_TAIPEI_2021],
         practice: { label: 'Where computation should run', path: '/javascript/trivia/js-compute-on-frontend-or-backend' },
+      },
+      {
+        id: 'objects-as-object-keys',
+        kind: 'JavaScript',
+        topic: 'Objects used as object keys',
+        question:
+          'Predict the output when two different objects are used as keys of one plain object, and explain why the second write replaces the first.',
+        sources: [SHOPEE_S44_JUEJIN_2022],
+        practice: { label: 'Object keys against Map keys', path: '/javascript/trivia/js-map-vs-object' },
       },
       {
         id: 'word-abbreviation',
