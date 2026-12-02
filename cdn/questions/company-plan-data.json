@@ -7070,9 +7070,9 @@
       "signature": "Fit interview",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 18,
+      "sourceCount": 20,
       "promptCount": 0,
-      "questionCount": 7,
+      "questionCount": 9,
       "variants": [
         {
           "id": "main",
@@ -17585,9 +17585,9 @@
       "signature": "Virtual onsite",
       "framework": "angular",
       "checkedAt": "2026-11-13",
-      "sourceCount": 6,
+      "sourceCount": 9,
       "promptCount": 6,
-      "questionCount": 7,
+      "questionCount": 9,
       "variants": [
         {
           "id": "frontend",
@@ -17908,9 +17908,9 @@
         "x.ai"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 17,
+      "sourceCount": 20,
       "promptCount": 1,
-      "questionCount": 6,
+      "questionCount": 7,
       "variants": [
         {
           "id": "main",

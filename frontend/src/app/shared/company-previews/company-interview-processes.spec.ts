@@ -6,8 +6,10 @@ import { COMPANY_BRANDS } from '../company-branding';
 import { COMPANY_INTERVIEW_PROCESSES, type InterviewProcessSource } from './company-interview-processes';
 import { COMPANY_PLAN_ROUNDS } from './company-plan-rounds';
 
-// Snippet-only, templated or brief-hosting sites: never evidence for a public process table.
-const BANNED_HOSTS = [/(^|\.)glassdoor\./, /(^|\.)1point3acres\.com$/, /(^|\.)prepfully\.com$/, /(^|\.)dataford\.io$/, /(^|\.)github\.com$/];
+// Snippet-only, templated or brief-hosting sites: never evidence for a public process table. 1point3acres left the list
+// on 2026-12-02: a logged-out browser reads a thread's header line and its visible opening and closing lines, and rows
+// citing it say only what those lines say.
+const BANNED_HOSTS = [/(^|\.)glassdoor\./, /(^|\.)prepfully\.com$/, /(^|\.)dataford\.io$/, /(^|\.)github\.com$/];
 const ABSOLUTE_WORDS = /\b(always|never|guaranteed|every candidate)\b/i;
 
 function expectReadableSource(source: InterviewProcessSource, checkedMonth: string): void {

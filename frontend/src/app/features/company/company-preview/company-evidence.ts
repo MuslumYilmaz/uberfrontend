@@ -30,7 +30,7 @@ export type CompanyEvidence = {
 };
 
 /** Hosts a guide never cites (see company-interview-processes.ts): a catalog task tagged from one of them adds no source. */
-export const UNCITED_SOURCE = /github\.com|glassdoor|1point3acres|prepfully|dataford/i;
+export const UNCITED_SOURCE = /github\.com|glassdoor|prepfully|dataford/i;
 
 export const COUNT_KEYS = ['reports', 'official', 'sources', 'prompts', 'questions'] as const;
 export type CountKey = (typeof COUNT_KEYS)[number];

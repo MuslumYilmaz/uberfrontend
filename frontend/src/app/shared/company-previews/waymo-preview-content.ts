@@ -15,7 +15,7 @@ const WAYMO_SWE_REPORT_LABEL = 'Public report: Waymo software engineer loop on L
 export const WAYMO_PREVIEW_TITLE = 'Waymo Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const WAYMO_PREVIEW_H1 = 'Waymo Frontend Interview Questions';
 export const WAYMO_PREVIEW_DESCRIPTION =
-  'Prepare for a Waymo frontend interview with {#questions} reported questions from 2025 and 2026: the tree filter screen, Angular debugging and a four-round onsite.';
+  'Prepare for a Waymo frontend interview with {#questions} reported questions from 2023 to 2026: the tree filter screen, Angular debugging and a four-round onsite.';
 export const WAYMO_PREVIEW_CANONICAL_PATH = '/companies/waymo/preview';
 export const WAYMO_PREVIEW_TRUST_NOTE =
   'The reported questions on this page are our wording of what candidates posted publicly, not leaked, confirmed or official Waymo questions, and the answer guides are FrontendAtlas\'s own. {reports} public accounts from 2022 to 2026 show what some loops asked; the instructions Waymo sends you come first.';
