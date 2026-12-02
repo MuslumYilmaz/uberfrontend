@@ -867,9 +867,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Waymo',
     path: '/companies/waymo/preview',
-    title: 'Waymo Frontend Interview Questions: 7 Reported + Prep Guide',
+    title: 'Waymo Frontend Interview Questions: 9 Reported + Prep Guide',
     description:
-      'Prepare for a Waymo frontend interview with 7 reported questions from 2025 and 2026: the tree filter screen, Angular debugging and a four-round onsite.',
+      'Prepare for a Waymo frontend interview with 9 reported questions from 2023 to 2026: the tree filter screen, Angular debugging and a four-round onsite.',
     h1: 'Waymo Frontend Interview Questions',
     kicker: 'Public Waymo prep guide',
     headings: [
@@ -1121,7 +1121,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/xai/preview',
     title: 'xAI (now SpaceXSI) Frontend Interview Questions and Process Guide',
     description:
-      'Prepare for an xAI (SpaceXSI) frontend interview with 6 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
+      'Prepare for an xAI (SpaceXSI) frontend interview with 7 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
     h1: 'xAI (now SpaceXSI) Frontend Interview Questions',
     kicker: 'Public xAI prep guide',
     headings: [
@@ -4232,7 +4232,7 @@ test.describe('seo-ssr', () => {
       } else {
         expect(reportAnchors.length, `${slug} nofollow report links`).toBeGreaterThan(0);
       }
-      expect(section, `${slug} banned sources`).not.toMatch(/glassdoor|1point3acres|github\.com|prepfully|dataford/i);
+      expect(section, `${slug} banned sources`).not.toMatch(/glassdoor|github\.com|prepfully|dataford/i);
     }
   });
 
@@ -4268,7 +4268,7 @@ test.describe('seo-ssr', () => {
         }
       }
       expect(section, `${item.path} crawlable practice link`).toContain(`href="${item.practicePath}"`);
-      expect(section).not.toMatch(/glassdoor|1point3acres|github\.com/i);
+      expect(section).not.toMatch(/glassdoor|github\.com/i);
     }
   });
 

@@ -4008,7 +4008,7 @@
       ]
     },
     "booking-com": {
-      "total": 7,
+      "total": 9,
       "rounds": [
         {
           "stage": "HackerRank assessment",
@@ -4016,11 +4016,11 @@
         },
         {
           "stage": "Frontend coding",
-          "count": 5
+          "count": 6
         }
       ],
-      "roundNotStated": 1,
-      "newestAccount": "2023-07",
+      "roundNotStated": 2,
+      "newestAccount": "2025-03",
       "questions": [
         {
           "id": "autocomplete-search-box",
@@ -4103,6 +4103,22 @@
           "answerGuide": null
         },
         {
+          "id": "event-delegation-tooltip-position",
+          "round": "Frontend coding",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2018-03",
+          "newUntil": "2018-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-event-delegation",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "attractions-by-review-score",
           "round": "HackerRank assessment",
           "kind": "React build",
@@ -4132,6 +4148,19 @@
             "route": "/angular/trivia/angular-lifecycle-hooks",
             "access": "free"
           },
+          "answerGuide": null
+        },
+        {
+          "id": "form-and-table-plain-javascript",
+          "round": null,
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": false,
+          "unlockable": false,
+          "practice": null,
           "answerGuide": null
         }
       ]
@@ -18353,11 +18382,11 @@
       ]
     },
     "waymo": {
-      "total": 7,
+      "total": 9,
       "rounds": [
         {
           "stage": "Phone or video interviews",
-          "count": 2
+          "count": 4
         },
         {
           "stage": "Virtual onsite",
@@ -18401,6 +18430,35 @@
             "route": "/javascript/coding/js-promise-all",
             "access": "premium"
           },
+          "answerGuide": null
+        },
+        {
+          "id": "battleship-board-react",
+          "round": "Phone or video interviews",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-04",
+          "newUntil": "2026-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-minesweeper",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "design-doc-review-charging-app",
+          "round": "Phone or video interviews",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-02",
+          "newUntil": "2023-04-29",
+          "open": false,
+          "unlockable": false,
+          "practice": null,
           "answerGuide": null
         },
         {
@@ -18482,19 +18540,33 @@
             "access": "premium"
           },
           "answerGuide": "tree-filter-ui"
+        },
+        {
+          "id": "download-bar-from-time-points",
+          "round": "Phone or video interviews",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-10",
+          "newUntil": "2023-12-30",
+          "open": false,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": null,
+          "answerGuide": null
         }
       ]
     },
     "xai": {
-      "total": 6,
+      "total": 7,
       "rounds": [
         {
           "stage": "React coding interview",
           "count": 3
         }
       ],
-      "roundNotStated": 3,
-      "newestAccount": "2025-12",
+      "roundNotStated": 4,
+      "newestAccount": "2026-09",
       "questions": [
         {
           "id": "react-chat-interface-live-review",
@@ -18588,6 +18660,22 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/trivia/js-map-vs-object",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "debounced-typeahead",
+          "round": null,
+          "kind": "UI build",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-09",
+          "newUntil": "2026-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-autocomplete-search-starter",
             "access": "free"
           },
           "answerGuide": null

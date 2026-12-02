@@ -1495,6 +1495,22 @@ const BOOKINGCOM_BK19_FE_2025: InterviewProcessSource = {
   ...report('Taro', `${BOOKINGCOM_TARO}/frontend-developer-south-korea-september-6-2025-accepted-offer-negative-069b312f/`, '2025-09'),
   role: 'Frontend developer',
 };
+// Added 2026-12-02 from the second search round of 2026-12-01 (reports/sirket-sorulari-derin-tur-2026-12-01.md).
+// 1point3acres threads were read logged out: the header line, the visible opening and closing lines and the tag-page
+// excerpt. The middle sits behind a points threshold and was not opened, so the rows say only what is visible. Dates
+// are the post month when it falls in the interview quarter the header gives, else that quarter's first month. The 2018
+// blog post was read through its Web Archive copy, because the blog's domain no longer exists.
+const BOOKINGCOM_1P3A_SHANGHAI_OA_2025: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1117954-1-1.html', '2025-03'),
+  role: 'Frontend engineer',
+  location: 'Shanghai',
+};
+const BOOKINGCOM_BLOG_FULLSTACK_2018: InterviewProcessSource = {
+  ...report('Personal blog (archived)', 'https://web.archive.org/web/20211210113124/http://alexeymatveev.com/booking-com-interview/', '2018-03'),
+  role: 'Full stack developer',
+  location: 'Amsterdam',
+  outcome: 'no offer',
+};
 
 // The Datadog Taro pages and both official pages were read again on 2026-11-13; LeetCode was not (blocked), so DD7 rests
 // on the 2026-10-20 reading in docs/references/company-interview-processes-2026-10.md.
@@ -1947,6 +1963,25 @@ const XAI_FL_SENIOR_ROUND2_2025: InterviewProcessSource = {
 const XAI_FL_PHONE_2025: InterviewProcessSource = {
   ...report('FrontendLead', 'https://frontendlead.com/discuss/t/xai-frontend-engineer-technial-phone/2744', '2025-10'),
   role: 'Frontend engineer',
+};
+// Added 2026-12-02 from the second search round of 2026-12-01 (reports/sirket-sorulari-derin-tur-2026-12-01.md).
+// 1point3acres threads were read logged out: the header line, the visible opening and closing lines and the tag-page
+// excerpt. The middle sits behind a points threshold and was not opened, so the rows say only what is visible. Dates
+// are the post month when it falls in the interview quarter the header gives, else that quarter's first month. The
+// LeetCode post is titled "xAI frontend" but carries a Tesla company tag; the PracHub page is a question-bank entry;
+// the 1point3acres onsite is described by the site's public summary of the post.
+const XAI_LC_FE_2025: InterviewProcessSource = {
+  ...report('LeetCode', 'https://leetcode.com/discuss/post/7255293/', '2025-10'),
+  role: 'Frontend engineer',
+};
+const XAI_PRACHUB_TYPEAHEAD_2026: InterviewProcessSource = {
+  ...report('PracHub (curated)', 'https://prachub.com/interview-questions/implement-an-asynchronous-react-typeahead', '2026-09'),
+  role: 'Frontend engineer',
+};
+const XAI_1P3A_ONSITE_2025: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/interview/thread/1130884', '2025-05'),
+  role: 'Software engineer',
+  outcome: 'no offer',
 };
 const XAI_CAREERS: InterviewProcessSource = {
   label: 'xAI careers page',
@@ -2712,6 +2747,23 @@ const WAYMO_WM4_INTERN_2022 = report(
 const WAYMO_FL_FULLSTACK_PHONE_2025: InterviewProcessSource = {
   ...report('FrontendLead', 'https://frontendlead.com/discuss/t/waymo-full-stack-software-engineer-phone-screen/2196', '2025-06'),
   role: 'Full-stack software engineer (L4)',
+};
+// Added 2026-12-02 from the second search round of 2026-12-01 (reports/sirket-sorulari-derin-tur-2026-12-01.md).
+// 1point3acres threads were read logged out: the header line, the visible opening and closing lines and the tag-page
+// excerpt. The middle sits behind a points threshold and was not opened, so the rows say only what is visible. Dates
+// are the post month when it falls in the interview quarter the header gives, else that quarter's first month.
+const WAYMO_1P3A_FE_PHONE_2026: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1171455-1-1.html', '2026-04'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const WAYMO_1P3A_NEWGRAD_PHONE_2023: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1098360-1-1.html', '2023-10'),
+  role: 'Software engineer (new graduate)',
+};
+const WAYMO_1P3A_FE_PHONE_2023: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-971650-1-1.html', '2023-02'),
+  role: 'Frontend engineer',
 };
 
 // Anduril accounts are all US. Taro reports are Glassdoor re-hosts; the 2022 and 2025 ones carry placeholder dates.
@@ -9998,6 +10050,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React debounced search with a fake API', path: '/react/coding/react-debounced-search' },
       },
       {
+        id: 'event-delegation-tooltip-position',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'Event delegation and element position',
+        question:
+          'Alongside the tooltip task, explain event delegation, and how offsetHeight and getBoundingClientRect() give the position at which to place the tooltip.',
+        sources: [BOOKINGCOM_BLOG_FULLSTACK_2018],
+        practice: { label: 'Bubbling, capturing and event delegation', path: '/javascript/trivia/js-event-delegation' },
+      },
+      {
         id: 'attractions-by-review-score',
         round: 'HackerRank assessment',
         kind: 'React build',
@@ -10013,6 +10075,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Questions on RxJS, on how Angular components are structured and on the Angular component lifecycle, in an interview without coding.',
         sources: [BOOKINGCOM_BK16_ANGULAR],
         practice: { label: 'Angular lifecycle hooks', path: '/angular/trivia/angular-lifecycle-hooks' },
+      },
+      {
+        id: 'form-and-table-plain-javascript',
+        kind: 'UI build',
+        topic: 'Form and table in plain JavaScript',
+        question:
+          'A 150-minute online assessment with a single frontend task in plain JavaScript, mostly a form and a table, graded by test cases. The recruiter then sent a second assessment with React and algorithm questions.',
+        sources: [BOOKINGCOM_1P3A_SHANGHAI_OA_2025],
       },
     ],
   },
@@ -12428,6 +12498,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Predict what console.log(a) prints after a[b] = 123 and a[c] = 256, where b and c are two different object literals used as keys on a plain object. It came in the same round as the stopwatch.',
         sources: [XAI_FL_SENIOR_ROUND2_2025],
         practice: { label: 'Map or plain object: what a key can be', path: '/javascript/trivia/js-map-vs-object' },
+      },
+      {
+        id: 'debounced-typeahead',
+        kind: 'UI build',
+        topic: 'Debounced typeahead',
+        question:
+          'Build a typeahead that debounces input and highlights the matched text in each suggestion. One onsite account says it ran without a backend; a question bank adds stale responses, loading and error states, and keyboard selection.',
+        sources: [XAI_LC_FE_2025, XAI_PRACHUB_TYPEAHEAD_2026, XAI_1P3A_ONSITE_2025],
+        practice: { label: 'React autocomplete', path: '/react/coding/react-autocomplete-search-starter' },
       },
     ],
     behaviouralQuestions: [
@@ -15879,6 +15958,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Promise.all by hand', path: '/javascript/coding/js-promise-all' },
       },
       {
+        id: 'battleship-board-react',
+        round: 'Phone or video interviews',
+        kind: 'UI build',
+        topic: 'Battleship board in React',
+        question:
+          'In a 45-minute phone screen, build the board of a one-player Battleship game in React: a grid whose cells change state on each click, from empty to one of two coloured markers. The account stops at the grid rendering; the rest of the task is not shared.',
+        sources: [WAYMO_1P3A_FE_PHONE_2026],
+        practice: { label: 'Minesweeper: a grid of cells with click states', path: '/react/coding/react-minesweeper' },
+      },
+      {
+        id: 'design-doc-review-charging-app',
+        round: 'Phone or video interviews',
+        kind: 'Practical coding',
+        topic: 'Design doc review and data service',
+        question:
+          'Review a design document for an electric-vehicle charging app: raise questions, answer the questions others left and suggest changes, weighing factors such as distance, price and network. Then write a service that fetches the data.',
+        sources: [WAYMO_1P3A_FE_PHONE_2023],
+      },
+      {
         id: 'angular-debug-user-issues',
         round: 'Virtual onsite',
         kind: 'UI debugging',
@@ -15930,6 +16028,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [WAYMO_WM2_SWE_2026],
         practice: { label: 'File explorer tree with keyboard navigation', path: '/react/coding/react-file-explorer' },
         answerGuide: 'tree-filter-ui',
+      },
+      {
+        id: 'download-bar-from-time-points',
+        round: 'Phone or video interviews',
+        kind: 'UI build',
+        topic: 'Download bar from time points',
+        question:
+          'Given a point in time, implement a download bar; later time-point updates may follow. A reply in the thread calls it a UI task. Asked in a new-graduate software engineer phone screen.',
+        sources: [WAYMO_1P3A_NEWGRAD_PHONE_2023],
+        audience: 'early-career',
       },
     ],
     // From the 2026 software engineer loop's recruiter screen and hiring-manager round, which the account names by
