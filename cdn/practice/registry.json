@@ -3777,6 +3777,26 @@
     "assetRef": "questions/javascript/coding.json#js-arrays-equal"
   },
   {
+    "id": "js-circular-linked-list",
+    "family": "question",
+    "title": "Circular Linked List: Insert and Remove in a Ring",
+    "route": "/javascript/coding/js-circular-linked-list",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Implement insert and remove on a circular singly linked list in JavaScript: a ring of nodes that each hold a value and a next link, whose last node points back at the head, with the head and the only node as the cases that trip people up.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "objects",
+      "iteration"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-circular-linked-list"
+  },
+  {
     "id": "js-number-clamp",
     "family": "question",
     "title": "Clamp",

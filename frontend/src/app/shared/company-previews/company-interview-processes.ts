@@ -5461,6 +5461,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Delete from a circular linked list',
         question: 'Find a key in a circular linked list and delete it, leaving the list unchanged when the key is not there.',
         sources: [WALMART_W15_SDE2],
+        practice: { label: 'Circular linked list: insert and remove', path: '/javascript/coding/js-circular-linked-list' },
       },
       {
         id: 'implement-queue',
@@ -6475,6 +6476,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Insert into a circular linked list',
         question: 'Insert a value into a circular linked list: the first of two problems in a 2025 technical screen that the candidate could not finish in time.',
         sources: [META_ME10],
+        practice: { label: 'Circular linked list: insert and remove', path: '/javascript/coding/js-circular-linked-list' },
       },
       {
         id: 'children-sum-tree-check',

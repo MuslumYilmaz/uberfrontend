@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 65,
+      "javascript": 66,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1220,6 +1220,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-circular-linked-list": {
+      "id": "js-circular-linked-list",
+      "title": "Circular Linked List: Insert and Remove in a Ring",
+      "route": "/javascript/coding/js-circular-linked-list",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-classes": {
@@ -12379,6 +12392,17 @@
               ]
             },
             {
+              "id": "js-circular-linked-list",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-04",
+                "approx": true
+              },
+              "rounds": [
+                "initial-technical-screen"
+              ]
+            },
+            {
               "id": "js-stack-queue-implementation",
               "report": {
                 "publisher": "Taro",
@@ -12652,6 +12676,9 @@
             },
             {
               "id": "js-throttle"
+            },
+            {
+              "id": "js-circular-linked-list"
             },
             {
               "id": "js-dom-find-node"
@@ -17323,6 +17350,9 @@
               "id": "js-add-two-promises"
             },
             {
+              "id": "js-circular-linked-list"
+            },
+            {
               "id": "react-accordion-faq"
             },
             {
@@ -17440,6 +17470,16 @@
             {
               "id": "/guides/framework-prep/react-prep-path",
               "lead": true,
+              "rounds": [
+                "technical-rounds"
+              ]
+            },
+            {
+              "id": "js-circular-linked-list",
+              "report": {
+                "publisher": "Code360",
+                "date": "2021-03"
+              },
               "rounds": [
                 "technical-rounds"
               ]
@@ -17710,6 +17750,9 @@
             },
             {
               "id": "react-select-compound-api"
+            },
+            {
+              "id": "js-circular-linked-list"
             },
             {
               "id": "js-curry-function"

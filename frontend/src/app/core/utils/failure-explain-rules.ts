@@ -8737,6 +8737,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-circular-linked-list-tail',
+    questionId: 'js-circular-linked-list',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['last node', 'relinks the tail', 'same head', 'strict equality', 'never matches NaN', 'existing nodes', 'ring closed', 'first node', 'array model', 'built by hand']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-circular-linked-list-tail',
+      title: 'Find the tail, then edit in place',
+      why: buildProgressAwareWhy(snapshot, 'The tail is the node whose next is the head. Inserting means slipping the new node between the tail and the head; removing the head means pointing the tail past it and returning the next node.'),
+      actions: [
+        'Walk from the head until `node.next === head`; that node is the tail. Stop walks when you are back at the head, never on `null`.',
+        'In insert, set the new node\'s next to the head and the tail\'s next to the new node, and return the same head.',
+        'In remove, when the head matches: return `null` if the tail is the head, otherwise set `tail.next = head.next` and return `head.next`. Otherwise walk a previous pointer and unlink with one assignment.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-circular-linked-list-default',
+    questionId: 'js-circular-linked-list',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-circular-linked-list-default',
+      title: 'Build the ring first, then the walks',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds rings with fromArray and reads them with toArray, so the shape { value, next } with the last next pointing at the head has to be right before insert and remove can be checked.'),
+      actions: [
+        'Link the values in order and point the last node at the first; a single node points at itself; return `null` for an empty array.',
+        'Read a ring with a loop that starts at the head and stops when it is back at the head; recursion overflows on long rings.',
+        'Throw a `TypeError` for a head that is neither `null` nor an object with `next`, and for a chain that reaches `null` instead of the head.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

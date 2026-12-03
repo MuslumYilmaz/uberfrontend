@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T12:31:04.405Z",
+  "generatedAt": "2026-12-03T14:59:30.497Z",
   "entries": [
     {
       "tech": "angular",
@@ -948,6 +948,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-chainable-ride-queue",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-circular-linked-list",
       "file": "javascript/coding.json"
     },
     {

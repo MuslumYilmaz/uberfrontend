@@ -1,0 +1,56 @@
+{
+  "id": "js-circular-linked-list",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "cd5587508fb43c554d008d6d9550bec15c683412bd32bbc4b0088716df389ffc",
+  "pageHash": "34e771aea1abcfd16bb4dd5f8d729887ac873094139c61ebf8a805352aa27f60",
+  "checksHash": "d7c70eaf0eb46d09c5ab3a0c64d3212d9475a15301a5fabbd81925aa8f4dd64b",
+  "reviewedAt": "2026-12-03",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: the remaining variants are adversarial readings of the visible checks: a lone-node special case that compares with Object.is, and a walk that gives up at exactly 25,000 hops. The strict-equality, NaN and signed-zero rules are tested at the head, at later positions and through the seeded model, and rings of 20,000 nodes are tested with no cap in sight. B2: 'without recursion' and 'relinking the tail when the head goes' state requirements the checks enforce, not the algorithm, and the sibling list tasks use the same wording.",
+    "B2": "A4: the remaining variants are adversarial readings of the visible checks: a lone-node special case that compares with Object.is, and a walk that gives up at exactly 25,000 hops. The strict-equality, NaN and signed-zero rules are tested at the head, at later positions and through the seeded model, and rings of 20,000 nodes are tested with no cap in sight. B2: 'without recursion' and 'relinking the tail when the head goes' state requirements the checks enforce, not the algorithm, and the sibling list tasks use the same wording."
+  }
+}

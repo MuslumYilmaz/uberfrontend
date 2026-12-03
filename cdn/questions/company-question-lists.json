@@ -9852,8 +9852,11 @@
           "latest": "2025-04",
           "newUntil": "2025-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-circular-linked-list",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -17654,8 +17657,11 @@
           "latest": "2021-03",
           "newUntil": "2021-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-circular-linked-list",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

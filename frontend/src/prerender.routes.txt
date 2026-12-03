@@ -264,6 +264,7 @@
 /javascript/coding/js-build-tree-from-flat-list
 /javascript/coding/js-capitalize-words
 /javascript/coding/js-chainable-ride-queue
+/javascript/coding/js-circular-linked-list
 /javascript/coding/js-color-contrast-ratio
 /javascript/coding/js-compact
 /javascript/coding/js-compose
