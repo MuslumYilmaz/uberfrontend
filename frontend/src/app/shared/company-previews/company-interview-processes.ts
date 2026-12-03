@@ -4070,6 +4070,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'The coin change problem, with a fixed set of coins that a greedy approach can solve, so dynamic programming was not needed.',
         sources: [AMAZON_SEATTLE_2020],
+        practice: { label: 'Fewest coins for an amount', path: '/javascript/coding/js-fewest-coins' },
       },
       {
         id: 'modal-screen-to-requirements',
@@ -6103,6 +6104,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Drone shopping app',
         question: 'Design an app like Google Express in which drones shop for the items you order.',
         sources: [GOOGLE_ONSITE_2019],
+        answerGuide: 'drone-shopping-app-design',
       },
       {
         id: 'news-feed-design',
@@ -10553,6 +10555,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Coin Change',
         question: 'Solve the coin change problem in the shortlisting round.',
         sources: [INTUIT_IN11],
+        practice: { label: 'Fewest coins for an amount', path: '/javascript/coding/js-fewest-coins' },
       },
       {
         id: 'performance-security-output',
@@ -15769,6 +15772,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Review a design document for an electric-vehicle charging app: raise questions, answer the questions others left and suggest changes, weighing factors such as distance, price and network. Then write a service that fetches the data.',
         sources: [WAYMO_1P3A_FE_PHONE_2023],
+        answerGuide: 'design-doc-review-and-data-service',
       },
       {
         id: 'angular-debug-user-issues',
@@ -16398,6 +16402,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'A UI change to GitLab',
         question: 'Name something GitLab, or another piece of software you use, should change in its UI, and say how you would implement it.',
         sources: [GITLAB_GL20_FE_2019],
+        answerGuide: 'ui-change-you-would-make',
       },
     ],
     // Left out as screening logistics: compensation, the current tech stack, Agile experience, Rails or Vue experience,
@@ -17319,6 +17324,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Upcoming features you look forward to',
         question: 'Which upcoming features are you looking forward to?',
         sources: [CROWDSTRIKE_CS7_SENIOR_FE_2024],
+        answerGuide: 'upcoming-web-features',
       },
       {
         id: 'copying-objects',
@@ -18500,6 +18506,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Missing data in performance dashboards',
         question: 'How would you handle missing or inconsistent data when creating performance dashboards?',
         sources: [CLOUDFLARE_CF39_2025],
+        answerGuide: 'missing-data-in-performance-dashboards',
       },
     ],
     // The hiring manager, recruiter, Orange Cloud, PM, senior leadership and C-level questions.
@@ -18960,8 +18967,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Practical coding',
         topic: 'Your view of code review',
         question: 'What is your view of code review? Asked in the fourth round, after the list component and list recycling.',
-        open: true,
         sources: [BINANCE_B4_INTERVIEWTW_2022],
+        answerGuide: 'code-review-as-a-practice',
       },
       {
         id: 'redux-data-flow',
@@ -19384,9 +19391,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Fewest coins for an amount',
         question:
           'The fewest coins that make an amount, with dynamic programming. A question bank lists it beside the LRU cache for the same 2026 new-grad frontend onsite, and no account confirms it.',
-        open: true,
         audience: 'early-career',
         sources: [VERKADA_PH_DP],
+        practice: { label: 'Fewest coins for an amount', path: '/javascript/coding/js-fewest-coins' },
       },
     ],
     behaviouralQuestions: [
@@ -19763,9 +19770,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Take-home review',
         question:
           'Walk the interviewer through your take-home, then extend it with new features together with the team. A 2024 account says the project was reviewed with another engineer and then extended live in a technical interview; in 2026 the debugging slot sets aside 10 minutes for the review, after 5 minutes of introductions.',
-        open: true,
         audience: 'early-career',
         sources: [NOTION_TA_5912ACF0_2024, NOTION_INTERN_PREP, NOTION_NEW_GRAD_PREP],
+        answerGuide: 'take-home-one-direction',
       },
     ],
     behaviouralQuestions: [
@@ -20073,8 +20080,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Ambiguous real-world problems',
         question:
           'Ambiguous real-world problems scoped out loud and mapped to data structures, usually without code: Airwallex\'s own example is the fastest way to cross a city. A 2022 account was asked to explain how a CD player works, and a 2023 senior frontend final in Sydney ended with brain teasers; neither account says how the question was handled.',
-        open: true,
         sources: [AIRWALLEX_T5_2023, AIRWALLEX_S2_2022, AIRWALLEX_GETTING_HIRED],
+        answerGuide: 'ambiguous-problem-to-data-structure',
       },
       {
         id: 'tic-tac-toe-with-ai',

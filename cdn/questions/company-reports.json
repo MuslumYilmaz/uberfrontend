@@ -143,6 +143,22 @@
         ]
       },
       {
+        "id": "js-fewest-coins",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Fewest Coins for an Amount (Coin Change)",
+        "access": "premium",
+        "route": "/javascript/coding/js-fewest-coins",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon front end engineer II phone screen, April 2020",
+            "url": "https://leetcode.com/discuss/post/591141/",
+            "publisher": "LeetCode",
+            "date": "2020-04"
+          }
+        ]
+      },
+      {
         "id": "vue-image-slider",
         "kind": "coding",
         "tech": "vue",
@@ -2042,6 +2058,22 @@
             "url": "https://leetcode.com/discuss/post/4167001/",
             "publisher": "LeetCode Discuss",
             "date": "2023-10"
+          }
+        ]
+      },
+      {
+        "id": "js-fewest-coins",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Fewest Coins for an Amount (Coin Change)",
+        "access": "premium",
+        "route": "/javascript/coding/js-fewest-coins",
+        "sources": [
+          {
+            "label": "Taro: Intuit staff frontend engineer shortlisting round, January 2025",
+            "url": "https://www.jointaro.com/interviews/companies/intuit/experiences/staff-frontend-engineer-india-january-8-2025-no-offer-negative-8dde40c5/",
+            "publisher": "Taro",
+            "date": "2025-01"
           }
         ]
       },

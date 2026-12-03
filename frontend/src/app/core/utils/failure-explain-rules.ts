@@ -8666,6 +8666,41 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-fewest-coins-table',
+    questionId: 'js-fewest-coins',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['tricky coin sets', 'no combination', 'large amounts', 'simple amounts', 'exhaustive']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-coins-table',
+      title: 'Build the answer for every total from 0 up',
+      why: buildProgressAwareWhy(snapshot, 'Taking the largest coin first fails coin sets like [1, 3, 4] for 6, and recursion without memory recomputes the same totals until the test times out.'),
+      actions: [
+        'Keep an array where index t holds the fewest coins for the total t: 0 at index 0, an unreachable marker such as `Infinity` everywhere else.',
+        'For each total from 1 up, try every coin that fits and keep the smallest count from the total one coin below, plus one.',
+        'Return -1 when the entry for the amount is still unreachable at the end.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-coins-default',
+    questionId: 'js-fewest-coins',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-coins-default',
+      title: 'Validate, then settle the easy amounts',
+      why: buildProgressAwareWhy(snapshot, 'Every test calls fewestCoins with a coin array and an amount; the contract for 0, unreachable amounts and bad input is fixed before the search starts.'),
+      actions: [
+        'Throw a `TypeError` before any work when coins is not a non-empty array of positive integers or amount is not a non-negative integer.',
+        'An amount of 0 needs 0 coins, whatever the coins are.',
+        'Read the coins array; do not sort or change it.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

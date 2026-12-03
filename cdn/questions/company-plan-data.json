@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 64,
+      "javascript": 65,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1391,6 +1391,19 @@
         "algo"
       ]
     },
+    "js-current-trends": {
+      "id": "js-current-trends",
+      "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
+      "route": "/javascript/trivia/js-current-trends",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-curry-function": {
       "id": "js-curry-function",
       "title": "Curry Function",
@@ -1779,6 +1792,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-fewest-coins": {
+      "id": "js-fewest-coins",
+      "title": "Fewest Coins for an Amount (Coin Change)",
+      "route": "/javascript/coding/js-fewest-coins",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-filter-tree-render-indented": {
@@ -4915,7 +4941,7 @@
       "framework": "react",
       "checkedAt": "2026-11-25",
       "sourceCount": 20,
-      "promptCount": 6,
+      "promptCount": 7,
       "questionCount": 9,
       "variants": [
         {
@@ -5016,6 +5042,13 @@
             },
             {
               "id": "react-virtualized-list-recycling",
+              "prompt": true,
+              "rounds": [
+                "technical-round-1"
+              ]
+            },
+            {
+              "id": "js-maze-path",
               "prompt": true,
               "rounds": [
                 "technical-round-1"
@@ -5158,6 +5191,13 @@
               ]
             },
             {
+              "id": "js-maze-path",
+              "prompt": true,
+              "rounds": [
+                "coding-exercise"
+              ]
+            },
+            {
               "id": "js-build-tree-from-flat-list"
             },
             {
@@ -5274,6 +5314,13 @@
               ]
             },
             {
+              "id": "js-maze-path",
+              "prompt": true,
+              "rounds": [
+                "tech-screen"
+              ]
+            },
+            {
               "id": "react-fetch-list-states"
             },
             {
@@ -5372,6 +5419,13 @@
               ]
             },
             {
+              "id": "js-maze-path",
+              "prompt": true,
+              "rounds": [
+                "coding-interview"
+              ]
+            },
+            {
               "id": "react-fetch-list-states"
             },
             {
@@ -5447,6 +5501,13 @@
             },
             {
               "id": "react-virtualized-list-recycling",
+              "prompt": true,
+              "rounds": [
+                "working-sessions"
+              ]
+            },
+            {
+              "id": "js-maze-path",
               "prompt": true,
               "rounds": [
                 "working-sessions"
@@ -5748,6 +5809,17 @@
               "prompt": true
             },
             {
+              "id": "js-fewest-coins",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2020-04"
+              },
+              "rounds": [
+                "phone-screen",
+                "loop-coding-interviews"
+              ]
+            },
+            {
               "id": "react-countdown-timer",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -5913,6 +5985,9 @@
             },
             {
               "id": "react-pagination-table"
+            },
+            {
+              "id": "js-fewest-coins"
             },
             {
               "id": "react-accordion-faq"
@@ -6574,7 +6649,7 @@
       ],
       "checkedAt": "2026-11-18",
       "sourceCount": 24,
-      "promptCount": 21,
+      "promptCount": 22,
       "questionCount": 42,
       "variants": [
         {
@@ -8302,7 +8377,7 @@
       "framework": "react",
       "checkedAt": "2026-11-14",
       "sourceCount": 43,
-      "promptCount": 6,
+      "promptCount": 7,
       "questionCount": 18,
       "variants": [
         {
@@ -8566,13 +8641,17 @@
               ]
             },
             {
+              "id": "monitors-and-alerts-console",
+              "prompt": true,
+              "rounds": [
+                "architecture-or-system-design"
+              ]
+            },
+            {
               "id": "js-promises-async-await"
             },
             {
               "id": "html-parsing-rendering"
-            },
-            {
-              "id": "http-caching-basics"
             }
           ]
         },
@@ -8834,6 +8913,13 @@
               ]
             },
             {
+              "id": "monitors-and-alerts-console",
+              "prompt": true,
+              "rounds": [
+                "interview-loop"
+              ]
+            },
+            {
               "id": "react-debug-api-misuse"
             },
             {
@@ -8841,9 +8927,6 @@
             },
             {
               "id": "js-promises-async-await"
-            },
-            {
-              "id": "http-caching-basics"
             }
           ]
         },
@@ -8947,7 +9030,7 @@
       "mixed": true,
       "checkedAt": "2026-11-13",
       "sourceCount": 31,
-      "promptCount": 5,
+      "promptCount": 6,
       "questionCount": 38,
       "variants": [
         {
@@ -9341,6 +9424,13 @@
               ]
             },
             {
+              "id": "js-current-trends",
+              "prompt": true,
+              "rounds": [
+                "technical-questions-two-stages"
+              ]
+            },
+            {
               "id": "html-tables-accessibility"
             },
             {
@@ -9363,9 +9453,6 @@
             },
             {
               "id": "js-xss-dom-sinks"
-            },
-            {
-              "id": "react-take-home-table-review-questions"
             }
           ]
         },
@@ -10705,7 +10792,7 @@
       "framework": "vue",
       "checkedAt": "2026-11-13",
       "sourceCount": 39,
-      "promptCount": 5,
+      "promptCount": 6,
       "questionCount": 26,
       "variants": [
         {
@@ -10901,7 +10988,7 @@
               "id": "vue-issue-list-merge-request-review",
               "report": {
                 "publisher": "Taro",
-                "date": "2024-02",
+                "date": "2024-03",
                 "approx": true
               },
               "rounds": [
@@ -11131,7 +11218,7 @@
       "framework": "javascript",
       "checkedAt": "2026-11-13",
       "sourceCount": 38,
-      "promptCount": 4,
+      "promptCount": 5,
       "questionCount": 35,
       "variants": [
         {
@@ -11389,6 +11476,13 @@
               "prompt": true,
               "rounds": [
                 "assessment"
+              ]
+            },
+            {
+              "id": "resilient-checkout-payment-flow",
+              "prompt": true,
+              "rounds": [
+                "system-design"
               ]
             },
             {
@@ -11707,6 +11801,17 @@
                 "technical-phone-interview",
                 "craft-demonstration",
                 "assessor-or-technical-rounds"
+              ]
+            },
+            {
+              "id": "js-fewest-coins",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-01"
+              },
+              "rounds": [
+                "technical-phone-interview",
+                "craft-demonstration"
               ]
             },
             {
@@ -16775,6 +16880,9 @@
               ]
             },
             {
+              "id": "js-fewest-coins"
+            },
+            {
               "id": "js-closures"
             },
             {
@@ -16894,6 +17002,9 @@
               "id": "react-fetch-list-states"
             },
             {
+              "id": "js-fewest-coins"
+            },
+            {
               "id": "js-closures"
             },
             {
@@ -16978,6 +17089,9 @@
             },
             {
               "id": "react-fetch-list-states"
+            },
+            {
+              "id": "js-fewest-coins"
             },
             {
               "id": "js-closures"
@@ -17586,7 +17700,7 @@
       "framework": "angular",
       "checkedAt": "2026-11-13",
       "sourceCount": 9,
-      "promptCount": 6,
+      "promptCount": 7,
       "questionCount": 9,
       "variants": [
         {
@@ -17774,6 +17888,13 @@
                 "virtual-onsite"
               ],
               "prompt": true
+            },
+            {
+              "id": "car-rental-booking-frontend",
+              "prompt": true,
+              "rounds": [
+                "virtual-onsite"
+              ]
             }
           ]
         },

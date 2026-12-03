@@ -1090,10 +1090,10 @@
           "banks": 0,
           "latest": "2023-03",
           "newUntil": "2023-05-30",
-          "open": true,
-          "unlockable": false,
+          "open": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "ambiguous-problem-to-data-structure"
         },
         {
           "id": "tic-tac-toe-with-ai",
@@ -1188,8 +1188,11 @@
           "latest": "2020-04",
           "newUntil": "2020-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-fewest-coins",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -3694,10 +3697,10 @@
           "banks": 0,
           "latest": "2022-05",
           "newUntil": "2022-07-30",
-          "open": true,
-          "unlockable": false,
+          "open": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "code-review-as-a-practice"
         },
         {
           "id": "redux-data-flow",
@@ -5846,9 +5849,9 @@
           "latest": "2025-10",
           "newUntil": "2025-12-30",
           "open": false,
-          "unlockable": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "missing-data-in-performance-dashboards"
         }
       ]
     },
@@ -6368,9 +6371,9 @@
           "latest": "2024-06",
           "newUntil": "2024-08-29",
           "open": false,
-          "unlockable": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "upcoming-web-features"
         },
         {
           "id": "copying-objects",
@@ -7824,9 +7827,9 @@
           "latest": "2019-12",
           "newUntil": "2020-02-29",
           "open": false,
-          "unlockable": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "ui-change-you-would-make"
         }
       ]
     },
@@ -8265,9 +8268,9 @@
           "latest": "2019-07",
           "newUntil": "2019-09-29",
           "open": false,
-          "unlockable": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "drone-shopping-app-design"
         },
         {
           "id": "news-feed-design",
@@ -8780,8 +8783,11 @@
           "latest": "2025-01",
           "newUntil": "2025-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-fewest-coins",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -11607,11 +11613,11 @@
           "banks": 0,
           "latest": "2024-02",
           "newUntil": "2024-04-29",
-          "open": true,
-          "unlockable": false,
+          "open": false,
+          "unlockable": true,
           "audience": "early-career",
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "take-home-one-direction"
         }
       ]
     },
@@ -16983,10 +16989,13 @@
           "banks": 1,
           "latest": null,
           "newUntil": null,
-          "open": true,
-          "unlockable": false,
+          "open": false,
+          "unlockable": true,
           "audience": "early-career",
-          "practice": null,
+          "practice": {
+            "route": "/javascript/coding/js-fewest-coins",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
@@ -18109,9 +18118,9 @@
           "latest": "2023-02",
           "newUntil": "2023-04-29",
           "open": false,
-          "unlockable": false,
+          "unlockable": true,
           "practice": null,
-          "answerGuide": null
+          "answerGuide": "design-doc-review-and-data-service"
         },
         {
           "id": "angular-debug-user-issues",

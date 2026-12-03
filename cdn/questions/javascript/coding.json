@@ -11735,5 +11735,162 @@
       "title": "Dependency Task Runner in JavaScript: Topological Order",
       "description": "Run async tasks in dependency order: start each when its dependencies finish, run the rest side by side, refuse cycles and skip what a failed task blocks."
     }
+  },
+  {
+    "id": "js-fewest-coins",
+    "title": "Fewest Coins for an Amount (Coin Change)",
+    "type": "coding",
+    "technology": "javascript",
+    "companies": [
+      "amazon",
+      "intuit",
+      "verkada"
+    ],
+    "sources": [
+      {
+        "label": "LeetCode: Amazon front end engineer II phone screen, April 2020",
+        "url": "https://leetcode.com/discuss/post/591141/",
+        "company": "amazon",
+        "publisher": "LeetCode",
+        "date": "2020-04",
+        "note": "This self-reported phone screen lists the coin change problem with a coin set that a greedy choice happens to solve. This drill uses coin sets where greedy fails, so the minimum has to be computed."
+      },
+      {
+        "label": "Taro: Intuit staff frontend engineer shortlisting round, January 2025",
+        "url": "https://www.jointaro.com/interviews/companies/intuit/experiences/staff-frontend-engineer-india-january-8-2025-no-offer-negative-8dde40c5/",
+        "company": "intuit",
+        "publisher": "Taro",
+        "date": "2025-01",
+        "note": "This self-reported staff frontend engineer loop names the coin change problem in its shortlisting round. The drill is a practice version of that problem, not its wording."
+      }
+    ],
+    "importance": 3,
+    "difficulty": "intermediate",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "numbers",
+      "optimization"
+    ],
+    "description": {
+      "summary": "Implement fewestCoins(coins, amount): return the smallest number of coins from the given set that adds up to the amount, reusing each coin as often as needed, 0 for an amount of 0 and -1 when no combination reaches it. Coins arrive in any order, may repeat and must not be changed; invalid input throws a TypeError. Two public accounts, an Amazon front end engineer II phone screen (April 2020) and an Intuit staff frontend engineer shortlisting round (January 2025), name the coin change problem, and a 2026 question card lists it for a Verkada new-grad frontend onsite. The Amazon coin set happened to suit a greedy pick; this version uses sets where greedy fails. Concepts: algorithms, arrays, numbers, optimization.",
+      "specs": {
+        "practice": [
+          "Finding the true minimum for coin sets where the obvious coin-by-coin choice is wrong",
+          "Telling an unreachable amount apart from one that needs many coins",
+          "Stating the contract for an amount of 0, unreachable amounts and invalid input before coding"
+        ],
+        "expectedBehaviorIntro": "Your fewestCoins() implementation should:",
+        "expectedBehavior": [
+          "Return the smallest number of coins that adds up to the amount, reusing any coin as often as needed",
+          "Validate first, then return 0 for an amount of 0: fewestCoins([7, 3], 0) is 0, fewestCoins([], 0) throws",
+          "Return -1 when no combination of the coins reaches the amount",
+        "Treat a coin larger than the amount as unusable, not as a reason to return -1",
+          "Give the true minimum for coin sets where the obvious choice is wrong, such as [1, 3, 4] for 6",
+          "Accept coins in any order and with duplicates, and leave the coins array unchanged",
+          "Finish well within a second for amounts in the thousands",
+          "Throw a TypeError when coins is not a non-empty array of positive integers (strings, 0, negatives and fractions are rejected) or amount is not a non-negative integer"
+        ]
+      },
+      "arguments": [
+        {
+          "name": "coins",
+          "type": "number[]",
+          "desc": "The coin values available, each a positive integer. Any order, duplicates allowed; the array is not changed."
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "desc": "The total to reach, a non-negative integer."
+        }
+      ],
+      "returns": {
+        "type": "number",
+        "desc": "The fewest coins that add up to the amount, 0 for an amount of 0, or -1 when no combination reaches it."
+      },
+      "examples": [
+        "fewestCoins([1, 2, 5], 11); // => 3 (5 + 5 + 1)\nfewestCoins([1, 3, 4], 6); // => 2 (3 + 3, not 4 + 1 + 1)",
+        "fewestCoins([2], 3); // => -1 (no combination)\nfewestCoins([7, 3], 0); // => 0"
+      ]
+    },
+    "starterCode": "export default function fewestCoins(coins, amount) {\n  // TODO: find the smallest number of coins that adds up to `amount`, reusing coins freely.\n  // The obvious coin-by-coin choice is wrong for some coin sets; the answer must be the true minimum.\n  // Return 0 for an amount of 0 and -1 when no combination reaches the amount.\n  throw new Error('Not implemented');\n}\n",
+    "starterCodeTs": "export default function fewestCoins(coins: number[], amount: number): number {\n  // TODO: find the smallest number of coins that adds up to `amount`, reusing coins freely.\n  // The obvious coin-by-coin choice is wrong for some coin sets; the answer must be the true minimum.\n  // Return 0 for an amount of 0 and -1 when no combination reaches the amount.\n  throw new Error('Not implemented');\n}\n",
+    "solutionBlock": {
+      "overview": "Interview answer: build a table where entry t holds the fewest coins that make the total t. Entry 0 is 0; every other entry starts as unreachable (Infinity). For each total from 1 to the amount, try every coin that fits and keep the smallest count of the total one coin below, plus one. The answer is the last entry, or -1 when it is still Infinity. Time O(amount × coins), memory O(amount).\n\nMental model: a greedy pick of the largest coin is the common wrong answer. For [1, 3, 4] and 6 it takes 4 + 1 + 1, three coins, where 3 + 3 takes two. Recursion without memory is the other trap: it recomputes the same totals millions of times and times out on amounts in the thousands.",
+      "approaches": [
+        {
+          "title": "Approach 1: Table of the fewest coins per total",
+          "prose": "Validate the input first. Fill an array of length amount + 1 with Infinity and set index 0 to 0. Walk the totals upwards; for each coin no larger than the total, the candidate count is the entry one coin below plus one, and the smaller value wins. Infinity never wins a comparison, so unreachable totals stay unreachable without special cases. At the end, translate Infinity into -1. Two nested loops, no recursion, so an amount in the thousands is a few hundred thousand simple steps.",
+          "codeJs": "export default function fewestCoins(coins, amount) {\n  if (!Array.isArray(coins) || coins.length === 0 || !coins.every((coin) => Number.isInteger(coin) && coin > 0)) {\n    throw new TypeError('fewestCoins expects a non-empty array of positive integers');\n  }\n  if (!Number.isInteger(amount) || amount < 0) {\n    throw new TypeError('fewestCoins expects a non-negative integer amount');\n  }\n  const best = new Array(amount + 1).fill(Infinity);\n  best[0] = 0;\n  for (let total = 1; total <= amount; total++) {\n    for (const coin of coins) {\n      if (coin <= total && best[total - coin] + 1 < best[total]) {\n        best[total] = best[total - coin] + 1;\n      }\n    }\n  }\n  return best[amount] === Infinity ? -1 : best[amount];\n}\n",
+          "codeTs": "export default function fewestCoins(coins: number[], amount: number): number {\n  if (!Array.isArray(coins) || coins.length === 0 || !coins.every((coin) => Number.isInteger(coin) && coin > 0)) {\n    throw new TypeError('fewestCoins expects a non-empty array of positive integers');\n  }\n  if (!Number.isInteger(amount) || amount < 0) {\n    throw new TypeError('fewestCoins expects a non-negative integer amount');\n  }\n  const best: number[] = new Array(amount + 1).fill(Infinity);\n  best[0] = 0;\n  for (let total = 1; total <= amount; total++) {\n    for (const coin of coins) {\n      if (coin <= total && best[total - coin] + 1 < best[total]) {\n        best[total] = best[total - coin] + 1;\n      }\n    }\n  }\n  return best[amount] === Infinity ? -1 : best[amount];\n}\n",
+          "decisionGraphKey": "approach1"
+        },
+        {
+          "title": "Approach 2: Breadth-first search over totals",
+          "prose": "Treat each total as a node and each coin as an edge to total + coin. A breadth-first search from 0 visits totals in order of how many coins they need, so the first time the amount is reached, the current level is the answer. A seen array keeps every total out of the queue after its first visit, which bounds the work by the amount. It reads naturally as a shortest path, and it stops early when the amount is found, but it needs the queue and the seen array on top of the loop.",
+          "codeJs": "export default function fewestCoins(coins, amount) {\n  if (!Array.isArray(coins) || coins.length === 0 || !coins.every((coin) => Number.isInteger(coin) && coin > 0)) {\n    throw new TypeError('fewestCoins expects a non-empty array of positive integers');\n  }\n  if (!Number.isInteger(amount) || amount < 0) {\n    throw new TypeError('fewestCoins expects a non-negative integer amount');\n  }\n  if (amount === 0) {\n    return 0;\n  }\n  const seen = new Uint8Array(amount + 1);\n  seen[0] = 1;\n  let frontier = [0];\n  for (let used = 1; frontier.length > 0; used++) {\n    const next = [];\n    for (const total of frontier) {\n      for (const coin of coins) {\n        const reached = total + coin;\n        if (reached === amount) {\n          return used;\n        }\n        if (reached < amount && !seen[reached]) {\n          seen[reached] = 1;\n          next.push(reached);\n        }\n      }\n    }\n    frontier = next;\n  }\n  return -1;\n}\n",
+          "codeTs": "export default function fewestCoins(coins: number[], amount: number): number {\n  if (!Array.isArray(coins) || coins.length === 0 || !coins.every((coin) => Number.isInteger(coin) && coin > 0)) {\n    throw new TypeError('fewestCoins expects a non-empty array of positive integers');\n  }\n  if (!Number.isInteger(amount) || amount < 0) {\n    throw new TypeError('fewestCoins expects a non-negative integer amount');\n  }\n  if (amount === 0) {\n    return 0;\n  }\n  const seen = new Uint8Array(amount + 1);\n  seen[0] = 1;\n  let frontier: number[] = [0];\n  for (let used = 1; frontier.length > 0; used++) {\n    const next: number[] = [];\n    for (const total of frontier) {\n      for (const coin of coins) {\n        const reached = total + coin;\n        if (reached === amount) {\n          return used;\n        }\n        if (reached < amount && !seen[reached]) {\n          seen[reached] = 1;\n          next.push(reached);\n        }\n      }\n    }\n    frontier = next;\n  }\n  return -1;\n}\n",
+          "decisionGraphKey": "approach2"
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Taking the largest coin first: it fails [1, 3, 4] for 6 and [9, 6, 5, 1] for 11.",
+          "Recursion without a memo table: the same totals are recomputed exponentially often, so amounts in the thousands never finish.",
+          "Starting unreachable entries at 0 or -1, which then win the minimum comparison; Infinity (or amount + 1) cannot.",
+          "Sorting the coins in place to speed up the loop, which changes the caller's array."
+        ],
+        "edgeCases": [
+          "Amount 0 → 0 once the input is valid; fewestCoins([], 0) throws.",
+          "Every coin larger than the amount → -1.",
+          "Duplicate coins → the same answer as without them.",
+          "A coin set with 1 in it → never -1."
+        ],
+        "techniques": [
+          "Building a table bottom-up from the smallest sub-problem.",
+          "Using Infinity as a marker that loses every minimum comparison.",
+          "Breadth-first search as a shortest-path count."
+        ]
+      },
+      "followUp": [
+        "How would you return the coins used, not only their count?",
+        "How does the table change when each coin may be used at most once?",
+        "How would you count the number of distinct combinations that reach the amount instead of the minimum?",
+        "What is the memory cost of the table for an amount of ten million, and how would you cut it?"
+      ],
+      "resources": [
+        {
+          "title": "MDN – Array.prototype.fill()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill"
+        },
+        {
+          "title": "MDN – Number.isInteger()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger"
+        },
+        {
+          "title": "MDN – Uint8Array",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array"
+        }
+      ]
+    },
+    "tests": "import fewestCoins from './fewestCoins';\n\ndescribe('fewestCoins', () => {\n  test('uses the fewest coins for simple amounts', () => {\n    expect(fewestCoins([1, 2, 5], 11)).toBe(3);\n    expect(fewestCoins([1, 2, 5], 3)).toBe(2);\n    expect(fewestCoins([2, 5], 7)).toBe(2);\n  });\n\n  test('returns 0 for an amount of 0', () => {\n    expect(fewestCoins([1, 2, 5], 0)).toBe(0);\n    expect(fewestCoins([7], 0)).toBe(0);\n  });\n\n  test('returns -1 when no combination reaches the amount', () => {\n    expect(fewestCoins([2], 3)).toBe(-1);\n    expect(fewestCoins([5, 10], 12)).toBe(-1);\n    expect(fewestCoins([7, 3], 5)).toBe(-1);\n  });\n\n  test('finds the true minimum for tricky coin sets', () => {\n    expect(fewestCoins([1, 3, 4], 6)).toBe(2);\n    expect(fewestCoins([1, 15, 25], 30)).toBe(2);\n    expect(fewestCoins([9, 6, 5, 1], 11)).toBe(2);\n    expect(fewestCoins([1, 7, 10], 14)).toBe(2);\n  });\n\n  test('accepts coins in any order and with duplicates', () => {\n    expect(fewestCoins([5, 1, 2], 11)).toBe(3);\n    expect(fewestCoins([1, 1, 2, 5, 5], 11)).toBe(3);\n    expect(fewestCoins([25, 10, 5, 1], 30)).toBe(2);\n  });\n\n  test('ignores coins larger than the amount', () => {\n    expect(fewestCoins([100, 1, 2], 3)).toBe(2);\n    expect(fewestCoins([50, 7, 3], 6)).toBe(2);\n    expect(fewestCoins([1000, 1], 2)).toBe(2);\n  });\n\n  test('leaves the coins array unchanged', () => {\n    const coins = [5, 1, 2];\n    fewestCoins(coins, 11);\n    expect(coins).toEqual([5, 1, 2]);\n    const trap = [9, 6, 5, 1];\n    fewestCoins(trap, 11);\n    expect(trap).toEqual([9, 6, 5, 1]);\n    const odd = [100, 1, 2, 2];\n    fewestCoins(odd, 3);\n    expect(odd).toEqual([100, 1, 2, 2]);\n    fewestCoins(odd, 0);\n    expect(odd).toEqual([100, 1, 2, 2]);\n  });\n\n  test('gives correct results for large amounts', () => {\n    expect(fewestCoins([1, 5, 10, 25, 50], 1000)).toBe(20);\n    expect(fewestCoins([7], 7000)).toBe(1000);\n    expect(fewestCoins([186, 419, 83, 408], 6249)).toBe(20);\n    expect(fewestCoins([2, 3], 1999)).toBe(667);\n  });\n\n  test('agrees with an exhaustive search on small cases', () => {\n    // A deliberately naive search, far too slow for large amounts, used only as an oracle here.\n    const exhaustive = (coins, amount) => {\n      if (amount === 0) return 0;\n      let best = -1;\n      for (const coin of coins) {\n        if (coin > amount) continue;\n        const rest = exhaustive(coins, amount - coin);\n        if (rest !== -1 && (best === -1 || rest + 1 < best)) best = rest + 1;\n      }\n      return best;\n    };\n    const sets = [[2, 5, 7], [3, 8], [4, 6, 9], [1, 4, 6], [5, 9, 11]];\n    for (const coins of sets) {\n      for (let amount = 0; amount <= 24; amount++) {\n        expect(fewestCoins(coins, amount)).toBe(exhaustive(coins, amount));\n      }\n    }\n  });\n\n  test('throws a TypeError for invalid coins', () => {\n    expect(() => fewestCoins('1,2', 5)).toThrow(TypeError);\n    expect(() => fewestCoins('1,2', 0)).toThrow(TypeError);\n    expect(() => fewestCoins([], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([], 0)).toThrow(TypeError);\n    expect(() => fewestCoins(['1', 2], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([null, 2], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([NaN, 2], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2, 0], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([2, 1.5], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, -2], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([3, '4'], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 100.5], 3)).toThrow(TypeError);\n    expect(() => fewestCoins([1, '100'], 3)).toThrow(TypeError);\n    expect(() => fewestCoins([0, 1], 0)).toThrow(TypeError);\n    expect(() => fewestCoins([-3], 0)).toThrow(TypeError);\n    expect(() => fewestCoins([1.5], 0)).toThrow(TypeError);\n  });\n\n  test('throws a TypeError for an invalid amount', () => {\n    expect(() => fewestCoins([1, 2], null)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], true)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], [5])).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], '')).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], -1)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], 2.5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], '5')).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], Infinity)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], NaN)).toThrow(TypeError);\n  });\n});\n",
+    "testsTs": "import fewestCoins from './fewestCoins';\n\ndescribe('fewestCoins', () => {\n  test('uses the fewest coins for simple amounts', () => {\n    expect(fewestCoins([1, 2, 5], 11)).toBe(3);\n    expect(fewestCoins([1, 2, 5], 3)).toBe(2);\n    expect(fewestCoins([2, 5], 7)).toBe(2);\n  });\n\n  test('returns 0 for an amount of 0', () => {\n    expect(fewestCoins([1, 2, 5], 0)).toBe(0);\n    expect(fewestCoins([7], 0)).toBe(0);\n  });\n\n  test('returns -1 when no combination reaches the amount', () => {\n    expect(fewestCoins([2], 3)).toBe(-1);\n    expect(fewestCoins([5, 10], 12)).toBe(-1);\n    expect(fewestCoins([7, 3], 5)).toBe(-1);\n  });\n\n  test('finds the true minimum for tricky coin sets', () => {\n    expect(fewestCoins([1, 3, 4], 6)).toBe(2);\n    expect(fewestCoins([1, 15, 25], 30)).toBe(2);\n    expect(fewestCoins([9, 6, 5, 1], 11)).toBe(2);\n    expect(fewestCoins([1, 7, 10], 14)).toBe(2);\n  });\n\n  test('accepts coins in any order and with duplicates', () => {\n    expect(fewestCoins([5, 1, 2], 11)).toBe(3);\n    expect(fewestCoins([1, 1, 2, 5, 5], 11)).toBe(3);\n    expect(fewestCoins([25, 10, 5, 1], 30)).toBe(2);\n  });\n\n  test('ignores coins larger than the amount', () => {\n    expect(fewestCoins([100, 1, 2], 3)).toBe(2);\n    expect(fewestCoins([50, 7, 3], 6)).toBe(2);\n    expect(fewestCoins([1000, 1], 2)).toBe(2);\n  });\n\n  test('leaves the coins array unchanged', () => {\n    const coins = [5, 1, 2];\n    fewestCoins(coins, 11);\n    expect(coins).toEqual([5, 1, 2]);\n    const trap = [9, 6, 5, 1];\n    fewestCoins(trap, 11);\n    expect(trap).toEqual([9, 6, 5, 1]);\n    const odd = [100, 1, 2, 2];\n    fewestCoins(odd, 3);\n    expect(odd).toEqual([100, 1, 2, 2]);\n    fewestCoins(odd, 0);\n    expect(odd).toEqual([100, 1, 2, 2]);\n  });\n\n  test('gives correct results for large amounts', () => {\n    expect(fewestCoins([1, 5, 10, 25, 50], 1000)).toBe(20);\n    expect(fewestCoins([7], 7000)).toBe(1000);\n    expect(fewestCoins([186, 419, 83, 408], 6249)).toBe(20);\n    expect(fewestCoins([2, 3], 1999)).toBe(667);\n  });\n\n  test('agrees with an exhaustive search on small cases', () => {\n    // A deliberately naive search, far too slow for large amounts, used only as an oracle here.\n    const exhaustive = (coins: number[], amount: number): number => {\n      if (amount === 0) return 0;\n      let best = -1;\n      for (const coin of coins) {\n        if (coin > amount) continue;\n        const rest = exhaustive(coins, amount - coin);\n        if (rest !== -1 && (best === -1 || rest + 1 < best)) best = rest + 1;\n      }\n      return best;\n    };\n    const sets = [[2, 5, 7], [3, 8], [4, 6, 9], [1, 4, 6], [5, 9, 11]];\n    for (const coins of sets) {\n      for (let amount = 0; amount <= 24; amount++) {\n        expect(fewestCoins(coins, amount)).toBe(exhaustive(coins, amount));\n      }\n    }\n  });\n\n  test('throws a TypeError for invalid coins', () => {\n    expect(() => fewestCoins('1,2' as unknown as number[], 5)).toThrow(TypeError);\n    expect(() => fewestCoins('1,2' as unknown as number[], 0)).toThrow(TypeError);\n    expect(() => fewestCoins([], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([], 0)).toThrow(TypeError);\n    expect(() => fewestCoins(['1', 2] as unknown as number[], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([null, 2] as unknown as number[], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([NaN, 2], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2, 0], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([2, 1.5], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, -2], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([3, '4'] as unknown as number[], 5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 100.5], 3)).toThrow(TypeError);\n    expect(() => fewestCoins([1, '100'] as unknown as number[], 3)).toThrow(TypeError);\n    expect(() => fewestCoins([0, 1], 0)).toThrow(TypeError);\n    expect(() => fewestCoins([-3], 0)).toThrow(TypeError);\n    expect(() => fewestCoins([1.5], 0)).toThrow(TypeError);\n  });\n\n  test('throws a TypeError for an invalid amount', () => {\n    expect(() => fewestCoins([1, 2], null as unknown as number)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], true as unknown as number)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], [5] as unknown as number)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], '' as unknown as number)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], -1)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], 2.5)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], '5' as unknown as number)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], Infinity)).toThrow(TypeError);\n    expect(() => fewestCoins([1, 2], NaN)).toThrow(TypeError);\n  });\n});\n",
+    "access": "premium",
+    "premiumPreview": {
+      "summary": "Implement fewestCoins(coins, amount) in JavaScript: the smallest number of coins that adds up to an amount, with coin sets chosen so that taking the largest coin first gives the wrong answer.",
+      "learningOutcomes": [
+        "Find the true minimum for coin sets where the obvious coin-by-coin choice is wrong.",
+        "Mark unreachable amounts so they never win a comparison and come back as -1.",
+        "Handle an amount of 0, duplicate coins, coins larger than the amount and invalid input.",
+        "Keep the work proportional to amount × coins so amounts in the thousands finish at once."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "updatedAt": "2026-12-03",
+    "seo": {
+      "title": "Coin Change in JavaScript: Fewest Coins for an Amount",
+      "description": "Implement fewestCoins in JavaScript with a table of the fewest coins per total: coin sets where greedy fails, an amount of 0, unreachable amounts and invalid input."
+    },
+    "decisionGraphAsset": "assets/questions/javascript/decision-graphs/js-fewest-coins.v1.json"
   }
 ]

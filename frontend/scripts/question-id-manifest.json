@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T11:38:10.175Z",
+  "generatedAt": "2026-12-03T11:11:10.252Z",
   "entries": [
     {
       "tech": "angular",
@@ -1140,6 +1140,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-fetch-json-timeout",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-fewest-coins",
       "file": "javascript/coding.json"
     },
     {

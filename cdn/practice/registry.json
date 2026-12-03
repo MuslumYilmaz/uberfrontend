@@ -4619,6 +4619,26 @@
     "assetRef": "questions/javascript/coding.json#js-fetch-json-timeout"
   },
   {
+    "id": "js-fewest-coins",
+    "family": "question",
+    "title": "Fewest Coins for an Amount (Coin Change)",
+    "route": "/javascript/coding/js-fewest-coins",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Implement fewestCoins(coins, amount) in JavaScript: the smallest number of coins that adds up to an amount, with coin sets chosen so that taking the largest coin first gives the wrong answer.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "numbers",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-fewest-coins"
+  },
+  {
     "id": "js-filter-tree-render-indented",
     "family": "question",
     "title": "Filter a Tree by Substring and Render It Indented",

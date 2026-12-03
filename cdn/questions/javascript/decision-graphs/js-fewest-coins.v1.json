@@ -1,0 +1,115 @@
+{
+  "questionId": "js-fewest-coins",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function fewestCoins(coins, amount) {\n  if (!Array.isArray(coins) || coins.length === 0 || !coins.every((coin) => Number.isInteger(coin) && coin > 0)) {\n    throw new TypeError('fewestCoins expects a non-empty array of positive integers');\n  }\n  if (!Number.isInteger(amount) || amount < 0) {\n    throw new TypeError('fewestCoins expects a non-negative integer amount');\n  }\n  const best = new Array(amount + 1).fill(Infinity);\n  best[0] = 0;\n  for (let total = 1; total <= amount; total++) {\n    for (const coin of coins) {\n      if (coin <= total && best[total - coin] + 1 < best[total]) {\n        best[total] = best[total - coin] + 1;\n      }\n    }\n  }\n  return best[amount] === Infinity ? -1 : best[amount];\n}\n",
+      "nodes": [
+        {
+          "id": "d1-reject-bad-input-first",
+          "title": "Reject invalid coins and amounts first",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "if (!Number.isInteger(amount) || amount < 0) {"
+          },
+          "why": "The contract promises a TypeError, and a negative or fractional amount would size the table wrongly or loop forever.",
+          "alternative": "Coerce the inputs and clamp the amount to 0.",
+          "tradeoff": "Strict checks surface caller bugs; coercion hides them behind a plausible number."
+        },
+        {
+          "id": "d2-mark-unreached-with-infinity",
+          "title": "Start every total as unreachable",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "const best = new Array(amount + 1).fill(Infinity);"
+          },
+          "why": "Infinity loses every minimum comparison, so an unreachable total can never be chosen as a stepping stone.",
+          "alternative": "Use -1 as the marker and check for it inside the loop.",
+          "tradeoff": "Infinity keeps the inner loop to one comparison; -1 needs an extra branch on every step."
+        },
+        {
+          "id": "d3-build-each-total-from-one-coin-below",
+          "title": "Build each total from the totals one coin below it",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "if (coin <= total && best[total - coin] + 1 < best[total]) {"
+          },
+          "why": "The fewest coins for a total is one more than the fewest for the total minus some coin, so each entry only needs the entries before it.",
+          "alternative": "Take the largest coin that fits, as many times as possible.",
+          "tradeoff": "Greedy is one pass, but it gives 4 + 1 + 1 for [1, 3, 4] and 6 where 3 + 3 is the answer."
+        },
+        {
+          "id": "d4-translate-infinity-to-minus-one",
+          "title": "Translate the unreached marker into -1 at the end",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "return best[amount] === Infinity ? -1 : best[amount];"
+          },
+          "why": "The marker is an implementation detail; the contract promises -1 for an unreachable amount.",
+          "alternative": "Return Infinity and let the caller test for it.",
+          "tradeoff": "One comparison at the end keeps the public contract plain."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function fewestCoins(coins, amount) {\n  if (!Array.isArray(coins) || coins.length === 0 || !coins.every((coin) => Number.isInteger(coin) && coin > 0)) {\n    throw new TypeError('fewestCoins expects a non-empty array of positive integers');\n  }\n  if (!Number.isInteger(amount) || amount < 0) {\n    throw new TypeError('fewestCoins expects a non-negative integer amount');\n  }\n  if (amount === 0) {\n    return 0;\n  }\n  const seen = new Uint8Array(amount + 1);\n  seen[0] = 1;\n  let frontier = [0];\n  for (let used = 1; frontier.length > 0; used++) {\n    const next = [];\n    for (const total of frontier) {\n      for (const coin of coins) {\n        const reached = total + coin;\n        if (reached === amount) {\n          return used;\n        }\n        if (reached < amount && !seen[reached]) {\n          seen[reached] = 1;\n          next.push(reached);\n        }\n      }\n    }\n    frontier = next;\n  }\n  return -1;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-answer-zero-before-searching",
+          "title": "Answer an amount of 0 before searching",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "if (amount === 0) {"
+          },
+          "why": "The search counts coins from the first level, so 0 needs its own answer rather than a special case inside the loop.",
+          "alternative": "Seed the frontier and let the loop handle it.",
+          "tradeoff": "One early return keeps the loop's invariant simple: a level is the number of coins used."
+        },
+        {
+          "id": "d2-one-level-per-coin-used",
+          "title": "Advance one level per coin used",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "for (let used = 1; frontier.length > 0; used++) {"
+          },
+          "why": "Breadth-first order reaches every total with the fewest coins first, so the level of the first hit is the answer.",
+          "alternative": "Depth-first search with the best count so far.",
+          "tradeoff": "Depth-first explores long paths before short ones and needs pruning to finish on large amounts."
+        },
+        {
+          "id": "d3-visit-each-total-once",
+          "title": "Visit each total once",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "seen[reached] = 1;"
+          },
+          "why": "A total reached again later would need at least as many coins, so marking it keeps the queue bounded by the amount.",
+          "alternative": "Push every reached total and let duplicates through.",
+          "tradeoff": "Without the seen array the queue grows exponentially on amounts in the thousands."
+        },
+        {
+          "id": "d4-stop-at-the-first-hit",
+          "title": "Stop at the first hit of the amount",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "if (reached === amount) {"
+          },
+          "why": "The first level that reaches the amount is the minimum, so there is nothing left to search.",
+          "alternative": "Finish the level and read the answer from the seen array.",
+          "tradeoff": "Returning at the hit saves the rest of the level and keeps the function to one exit for success."
+        }
+      ]
+    }
+  }
+}
