@@ -1976,6 +1976,19 @@
         "algo"
       ]
     },
+    "js-linked-list-toolkit": {
+      "id": "js-linked-list-toolkit",
+      "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+      "route": "/javascript/coding/js-linked-list-toolkit",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-lodash-get": {
       "id": "js-lodash-get",
       "title": "Implement lodash.get",
@@ -11073,6 +11086,9 @@
               ]
             },
             {
+              "id": "js-linked-list-toolkit"
+            },
+            {
               "id": "vue-lifecycle-hooks"
             }
           ]
@@ -11201,6 +11217,9 @@
             },
             {
               "id": "vue-issue-list-merge-request-review"
+            },
+            {
+              "id": "js-linked-list-toolkit"
             },
             {
               "id": "vue-lifecycle-hooks"
@@ -12133,6 +12152,16 @@
               "prompt": true
             },
             {
+              "id": "js-linked-list-toolkit",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-02"
+              },
+              "rounds": [
+                "frontend-technical-conversation"
+              ]
+            },
+            {
               "id": "react-todo-list",
               "prompt": true,
               "rounds": [
@@ -12148,9 +12177,6 @@
             },
             {
               "id": "js-event-loop"
-            },
-            {
-              "id": "js-xss-dom-sinks"
             }
           ]
         }
@@ -12905,6 +12931,19 @@
               ]
             },
             {
+              "id": "js-linked-list-toolkit",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2024-07"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
               "id": "js-promise-polyfill",
               "report": {
                 "publisher": "Taro",
@@ -12938,9 +12977,6 @@
             },
             {
               "id": "js-arrow-vs-regular-functions"
-            },
-            {
-              "id": "js-async-await-example-when-promise-is-preferred"
             }
           ]
         },
@@ -12989,6 +13025,9 @@
               "id": "css-loading-spinner"
             },
             {
+              "id": "js-linked-list-toolkit"
+            },
+            {
               "id": "react-journey-date-calendar"
             },
             {
@@ -13014,9 +13053,6 @@
             },
             {
               "id": "js-passing-by-value-and-by-reference"
-            },
-            {
-              "id": "js-promises-async-await"
             }
           ]
         }

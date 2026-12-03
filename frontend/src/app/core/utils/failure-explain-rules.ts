@@ -8701,6 +8701,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-linked-list-toolkit-pointers',
+    questionId: 'js-linked-list-toolkit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['first node', 'correct head', 'same head', 'strict equality', 'existing node objects', 'first occurrence', 'array model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-toolkit-pointers',
+      title: 'Move pointers, not values',
+      why: buildProgressAwareWhy(snapshot, 'A node leaves the list when the node before it stops pointing at it, so the previous node is what to track, and the head needs its own answer because nothing points at it.'),
+      actions: [
+        'In deleteNode, return `head.next` when the head matches; otherwise walk a `previous` pointer until `previous.next` matches, then set `previous.next = previous.next.next` and stop.',
+        'In removeDuplicates, keep a `Set` of values seen so far; unlink a node whose value is in the set, and only advance `previous` when a node survives.',
+        'Return the same head object whenever it survives; do not rebuild the list from an array.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-linked-list-toolkit-default',
+    questionId: 'js-linked-list-toolkit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-toolkit-default',
+      title: 'Get the node shape and the loops right first',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds lists with fromArray and reads them with toArray, so those two have to agree on the shape { value, next } before the edits can be checked.'),
+      actions: [
+        'Build nodes as plain objects `{ value, next }` with the last `next` set to `null`, and return `null` for an empty array.',
+        'Walk lists with a loop that follows `next` until `null`; recursion overflows on long lists.',
+        'Throw a `TypeError` before any work when the head is neither `null` nor an object with a `next` property.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

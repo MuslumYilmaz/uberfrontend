@@ -7124,6 +7124,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Duplicate nodes in a linked list',
         question: 'Remove duplicate nodes from a linked list.',
         sources: [MICROSOFT_MS7],
+        practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
       },
       {
         id: 'array-manipulation-tasks',
@@ -12701,6 +12702,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Deleting a linked list node',
         question: 'Delete a node from a linked list.',
         sources: [JPMORGAN_JP14],
+        practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
       },
       {
         id: 'react-redux-typescript-experience',
@@ -16369,6 +16371,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Build a linked list in JavaScript while sharing your screen: a 10-minute pair-programming exercise in one account; in another, finished halfway with the interviewer\'s guidance.',
         sources: [GITLAB_GL34_FE_2019, GITLAB_GLA1_EM_FE_2018],
+        practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
       },
       {
         id: 'rem-and-em',

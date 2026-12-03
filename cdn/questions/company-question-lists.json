@@ -7766,8 +7766,11 @@
           "latest": "2019-03",
           "newUntil": "2019-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -9544,8 +9547,11 @@
           "latest": "2021-02",
           "newUntil": "2021-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10750,8 +10756,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

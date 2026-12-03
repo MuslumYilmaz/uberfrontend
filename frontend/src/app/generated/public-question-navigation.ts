@@ -892,6 +892,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+    "route": "/javascript/coding/js-linked-list-toolkit"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Measure Function Duration (Profiling Wrapper)",
     "route": "/javascript/coding/js-measure-duration"
   },

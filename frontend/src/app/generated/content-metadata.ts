@@ -1533,7 +1533,7 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 606,
+  "totalQuestions": 607,
   "premiumPracticeCount": 231,
   "companyCounts": {
     "agoda": {
@@ -1642,8 +1642,8 @@ export const SHOWCASE_STATS = {
       "debug": 2
     },
     "gitlab": {
-      "all": 7,
-      "coding": 4,
+      "all": 8,
+      "coding": 5,
       "trivia": 2,
       "system": 0,
       "debug": 1
@@ -1663,8 +1663,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "jpmorgan": {
-      "all": 10,
-      "coding": 3,
+      "all": 11,
+      "coding": 4,
       "trivia": 7,
       "system": 0,
       "debug": 0
@@ -1677,8 +1677,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "microsoft": {
-      "all": 20,
-      "coding": 7,
+      "all": 21,
+      "coding": 8,
       "trivia": 13,
       "system": 0,
       "debug": 0

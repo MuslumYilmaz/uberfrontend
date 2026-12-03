@@ -5790,6 +5790,26 @@
     "assetRef": "questions/javascript/trivia.json#js-memory-leaks-common-sources"
   },
   {
+    "id": "js-linked-list-toolkit",
+    "family": "question",
+    "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+    "route": "/javascript/coding/js-linked-list-toolkit",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Implement a small toolkit over singly linked lists made of plain nodes { value, next }: fromArray(values) builds a list, toArray(head) reads it back, deleteNode(head, value) unlinks the first node whose value matches and returns the head that results, and removeDuplicates(head) unlinks every later repeat of a value, keeping the first occurrence.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "objects",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-linked-list-toolkit"
+  },
+  {
     "id": "js-longest-substring-without-repeating",
     "family": "question",
     "title": "Longest Substring Without Repeating Characters",

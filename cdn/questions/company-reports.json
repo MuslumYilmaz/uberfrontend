@@ -2229,6 +2229,22 @@
         ]
       },
       {
+        "id": "js-linked-list-toolkit",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+        "access": "free",
+        "route": "/javascript/coding/js-linked-list-toolkit",
+        "sources": [
+          {
+            "label": "LeetCode: JPMorgan frontend technical conversation, February 2021",
+            "url": "https://leetcode.com/discuss/post/1076639/",
+            "publisher": "LeetCode",
+            "date": "2021-02"
+          }
+        ]
+      },
+      {
         "id": "js-memoize-function",
         "kind": "coding",
         "tech": "javascript",
@@ -2476,6 +2492,22 @@
             "url": "https://www.jointaro.com/interviews/companies/microsoft/experiences/frontend-developer-bengaluru-april-1-2020-no-offer-negative-4d89aa0e/",
             "publisher": "Taro",
             "date": "2020-04"
+          }
+        ]
+      },
+      {
+        "id": "js-linked-list-toolkit",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+        "access": "free",
+        "route": "/javascript/coding/js-linked-list-toolkit",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft SDE 2 frontend loop, July 2024",
+            "url": "https://leetcode.com/discuss/interview-experience/5456468/",
+            "publisher": "LeetCode",
+            "date": "2024-07"
           }
         ]
       },
