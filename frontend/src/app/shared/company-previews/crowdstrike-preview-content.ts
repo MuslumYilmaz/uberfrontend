@@ -2,8 +2,8 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 
 /**
  * CrowdStrike frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts); the five prompts here are the answer guides of the take-home, review, fundamentals,
- * security and dashboard rows. The questions come from anonymous reviews re-hosted on Taro (2020 to 2025) and from two
+ * (company-interview-processes.ts); the six prompts here are the answer guides of the take-home, review, fundamentals,
+ * security, dashboard and upcoming-features rows. The questions come from anonymous reviews re-hosted on Taro (2020 to 2025) and from two
  * Blind threads; CrowdStrike's interviewing and Emerging Talent pages give the official steps, and the two UK frontend
  * postings open in October 2026 give the stack. Every cited page was read again on 2026-11-13. The take-home brief is
  * not public: the guide describes the task only in the 2025 account's words and links no candidate solution. Nothing
@@ -253,6 +253,30 @@ export const CROWDSTRIKE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         resourceLabel: 'Work through the real-time model training dashboard case (Premium)',
         resourcePath: '/system-design/model-training-progress-dashboard',
         reportedRound: { label: CROWDSTRIKE_CANADA_2025_LABEL, url: CROWDSTRIKE_CANADA_2025_URL },
+      },
+      {
+        id: 'upcoming-web-features',
+        title: 'Say which upcoming web features you look forward to, and why',
+        statement:
+          'Asked among the technical questions: which upcoming features are you looking forward to? Name two or three, say what problem each one removes from work you do, and how you would adopt one in a product that must run in the browsers its customers use.',
+        whatThisMeasures:
+          'Whether you follow the platform for a reason, judge a feature by the problem it solves rather than its novelty, and know how to adopt one safely.',
+        clarifyFirst: [
+          'Ask whether they mean the web platform, JavaScript, CSS or the framework you work in.',
+          'Ask which browsers the product supports, since a feature counts only when you can ship it to those users.',
+        ],
+        strongAnswer: [
+          'Pick features you can tie to a pain you have met, for example a built-in date and time API against a date library, CSS anchor positioning against JavaScript that places tooltips, or a navigation API against history workarounds.',
+          'Give each one its status honestly, shipping in one engine, in most browsers, or still a proposal, and check that status the day before, because it moves.',
+          "Say how you would adopt one: progressive enhancement with a fallback, a polyfill with a size budget, or waiting until the product's browsers all have it.",
+          'Add one feature from your framework if asked, and say what it changes in the code you write today.',
+          'End with how you keep up: release notes and one or two sources you read, and a small project where you try things before proposing them at work.',
+        ],
+        commonMiss:
+          "Listing features from a conference talk without saying what each would change in your work, or wanting one you could not ship to the product's browsers.",
+        resourceLabel: 'Evaluate a JavaScript trend for production use (free)',
+        resourcePath: '/javascript/trivia/js-current-trends',
+        reportedRound: { label: CROWDSTRIKE_UK_2024_LABEL, url: CROWDSTRIKE_UK_2024_URL },
       },
     ],
   },

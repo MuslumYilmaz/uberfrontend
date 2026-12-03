@@ -2,8 +2,8 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 
 /**
  * GitLab frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts); the five prompts here are the answer guides of the merge request, layout, testing
- * and written page-load rows. Stages, durations and interviewers come from GitLab handbook pages read in October 2026;
+ * (company-interview-processes.ts); the six prompts here are the answer guides of the merge request, layout, testing,
+ * written page-load and UI-change rows. Stages, durations and interviewers come from GitLab handbook pages read in October 2026;
  * the questions come from public accounts (Taro re-posts of Glassdoor reviews from 2018 to 2025, re-read in November
  * 2026, and a 2025 Medium account). Nothing here is a leaked, confirmed or official GitLab question: GitLab draws its
  * merge requests from a curated bank.
@@ -23,6 +23,9 @@ const GITLAB_TARO_WRITTEN_2019_LABEL = 'Public report: Taro frontend engineer wr
 const GITLAB_TARO_HEAD_2022_URL =
   'https://www.jointaro.com/interviews/companies/gitlab/experiences/frontend-developer-paraguay-may-3-2022-no-offer-positive-0f872bc9/';
 const GITLAB_TARO_HEAD_2022_LABEL = 'Public report: Taro frontend developer interview, May 2022';
+const GITLAB_TARO_OFFER_2019_URL =
+  'https://www.jointaro.com/interviews/companies/gitlab/experiences/frontend-engineer-united-states-december-1-2019-accepted-offer-positive-8e8c9001/';
+const GITLAB_TARO_OFFER_2019_LABEL = 'Public report: Taro frontend engineer loop with an offer, December 2019';
 const GITLAB_MEDIUM_FULLSTACK_2025_URL = 'https://medium.com/@vedantj03/how-i-got-into-gitlab-an-open-source-journey-7ecdad137307';
 const GITLAB_MEDIUM_FULLSTACK_2025_LABEL = 'Public report: Medium full-stack engineer loop with an offer, 2025';
 const GITLAB_JOB_FAMILY_URL = 'https://handbook.gitlab.com/job-description-library/engineering/development/frontend/';
@@ -117,10 +120,10 @@ export const GITLAB_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   },
   prompts: {
     kicker: 'Representative practice prompts',
-    title: 'Five GitLab frontend interview practice questions',
+    title: 'Six GitLab frontend interview practice questions',
     intro:
       'For each prompt, read the requirement first, comment by impact, implement the most important change in small steps, and test the failure cases. Each prompt links to the public report it is modelled on and to a practice page.',
-    itemListName: 'Five GitLab frontend interview practice prompts',
+    itemListName: 'Six GitLab frontend interview practice prompts',
     items: [
       {
         id: 'review-vue-merge-request-live',
@@ -236,6 +239,31 @@ export const GITLAB_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         resourceLabel: 'Review how browsers parse and render HTML (free)',
         resourcePath: '/html/trivia/html-parsing-rendering',
         reportedRound: { label: GITLAB_TARO_WRITTEN_2019_LABEL, url: GITLAB_TARO_WRITTEN_2019_URL },
+      },
+      {
+        id: 'ui-change-you-would-make',
+        title: 'Name a UI change to GitLab and say how you would build it',
+        statement:
+          'Pick one thing GitLab, or another product you use daily, should change in its UI. Say who it helps and how you know, then how you would implement it: the component, the state it touches, the rollout and the tests.',
+        whatThisMeasures:
+          'Product sense that ends in a scoped change: an observation about real users, turned into a change small enough to review, the way a merge request is.',
+        clarifyFirst: [
+          'Ask whether they want a GitLab change or any product you know well, and whether to stay on the frontend side.',
+          'Ask how to split the time between why the change matters and how you would build it.',
+          'Ask whether you may sketch the before and after, which makes the change concrete in a minute.',
+        ],
+        strongAnswer: [
+          'Pick a screen you use weekly and describe the problem as one sentence a user would say, then say how often it happens and to whom.',
+          'Propose the smallest change that removes the problem, and name what it costs: a setting more, a click moved, a habit broken.',
+          'Place the change: the component that owns the screen, the state it reads and writes, and whether the data already comes back from the API or needs a field.',
+          'Ship it behind a feature flag as a staged rollout, and say what you would measure to know it helped.',
+          'Test the logic with unit tests and the screen with one visual check, and describe the merge request: a short description, screenshots, the issue it closes.',
+        ],
+        commonMiss:
+          'Proposing a redesign of a whole page, or a change you cannot justify beyond taste, so the implementation half has nothing concrete to scope.',
+        resourceLabel: 'Review and improve a small Vue merge request (Premium)',
+        resourcePath: '/vue/coding/vue-issue-list-merge-request-review',
+        reportedRound: { label: GITLAB_TARO_OFFER_2019_LABEL, url: GITLAB_TARO_OFFER_2019_URL },
       },
     ],
   },

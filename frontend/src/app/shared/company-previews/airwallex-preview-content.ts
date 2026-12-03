@@ -2,7 +2,7 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Airwallex frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its six locked rows. The guide names
+ * (company-interview-processes.ts), and the prompts here are the answer guides of its locked rows. The guide names
  * no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the method note says how
  * the questions were collected. The take-home known from candidates' published solutions and a 2021 candidate's notes
  * from mainland China are described in decoders, in our own words, with no brief, brand or repository. Open sections
@@ -325,6 +325,31 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         commonMiss: 'Wrapping everything in useMemo and memo without measuring, which adds overhead and misses the real cost of ten thousand DOM nodes.',
         resourceLabel: 'Build a virtualized list that keeps twenty nodes for 10,000 rows (free; checks and a reference solution)',
         resourcePath: '/react/coding/react-virtualized-list-recycling',
+      },
+      {
+        id: 'ambiguous-problem-to-data-structure',
+        title: 'Scope an ambiguous problem aloud and map it to a data structure',
+        statement:
+          'Take a real-world question with no code expected, the fastest way across a city, how a CD player works, a brain teaser, pin down what is being asked, then turn it into inputs, outputs and the structure that fits.',
+        whatThisMeasures:
+          'How you think when the prompt is not a coding problem: questions before answers, assumptions said aloud, and a model simple enough to reason about with the interviewer.',
+        clarifyFirst: [
+          'Ask what counts as an answer: a plan, an estimate, a structure, or steps you could code.',
+          'Ask what the words mean: fastest by time or by distance, one traveller or many, traffic known in advance or changing.',
+          'Ask about scale and repetition: a few hundred roads or a whole country, answered once or every second.',
+          'Say which assumptions you are making to move on, and check that they are acceptable.',
+        ],
+        strongAnswer: [
+          'Restate the problem in one sentence and get a nod before anything else.',
+          'Name the inputs and the output explicitly, then the model: a city is a graph of intersections and roads with travel times, and the fastest route is a shortest-path search over it.',
+          'Give the cost of the approach and what changes it: live traffic means re-running from the current position or keeping precomputed routes fresh.',
+          'For a how-does-it-work question, walk the chain in order at the level the interviewer wants, for a CD player from the pits a laser reads to error correction, digital audio and the amplifier, and check which level they want.',
+          'For a brain teaser, give an order-of-magnitude answer first with the assumptions behind it, then refine one assumption and say how you would check the result.',
+        ],
+        commonMiss:
+          'Jumping to an algorithm before saying what fastest means, or answering a brain teaser with a number and no path to it.',
+        resourceLabel: 'Find a path through a grid: a route problem written as a search (Premium)',
+        resourcePath: '/javascript/coding/js-maze-path',
       },
     ],
   },
