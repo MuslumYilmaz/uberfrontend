@@ -4921,21 +4921,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'React paginated data table', path: '/react/coding/react-pagination-table' },
       },
       {
-        id: 'linked-list-intersection',
-        kind: 'Algorithm',
-        topic: 'Intersection of two linked lists',
-        question: 'Find the node where two linked lists meet.',
-        sources: [TESLA_L1_FULLSTACK_2022],
-      },
-      {
-        id: 'bucket-sort-two-pointers',
-        kind: 'Algorithm',
-        topic: 'Bucket sort with two pointers',
-        question: 'An algorithm problem solved with bucket sort and two pointers; the account does not name the problem.',
-        promptNotShared: true,
-        sources: [TESLA_L1_FULLSTACK_2022],
-      },
-      {
         id: 'cookies-css-quiz',
         kind: 'Web fundamentals',
         topic: 'Cookies and CSS declarations',
@@ -5249,47 +5234,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [WALMART_W17_SDE3],
       },
       {
-        id: 'next-greater-element',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Next Greater Element I',
-        question: 'For each number of one array, find the next greater number in a second array (LeetCode Next Greater Element I).',
-        sources: [WALMART_W37_SDE3_CHENNAI],
-      },
-      {
-        id: 'add-one-to-number',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Add one to a digit array',
-        question: 'Add one to a number given as an array of its digits.',
-        sources: [WALMART_W37_SDE3_CHENNAI],
-        practice: { label: 'Add large integers as strings', path: '/javascript/coding/js-add-strings' },
-      },
-      {
-        id: 'median-of-data-stream',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Find Median from Data Stream',
-        question: 'Keep the median of a stream of numbers as they arrive (LeetCode Find Median from Data Stream).',
-        sources: [WALMART_W37_SDE3_CHENNAI],
-      },
-      {
-        id: 'minimum-taps',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Minimum taps to water a garden',
-        question: 'Find the fewest taps to open so that a whole garden is watered (LeetCode Minimum Number of Taps to Open to Water a Garden).',
-        sources: [WALMART_W37_SDE3_CHENNAI],
-      },
-      {
-        id: 'zigzag-diagonal-traversal',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Zigzag diagonal matrix traversal',
-        question: 'Traverse a matrix along its diagonals in zigzag order.',
-        sources: [WALMART_W37_SDE3_CHENNAI],
-      },
-      {
         id: 'number-of-islands',
         round: 'DSA round',
         kind: 'Algorithm',
@@ -5297,30 +5241,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Count the islands in a grid of land and water (LeetCode Number of Islands).',
         sources: [WALMART_W55_FE, WALMART_W16_ENGINEER3],
         practice: { label: 'Maze traversal in a grid', path: '/javascript/coding/js-maze-path' },
-      },
-      {
-        id: 'max-profit-day-modified',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Most profitable selling day variant',
-        question: 'A modified version of finding the most profitable day to sell, written on paper in a timed round.',
-        sources: [WALMART_W16_ENGINEER3],
-      },
-      {
-        id: 'noble-integer',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Noble integer',
-        question: 'Find a noble integer: a value in an array equal to the number of elements greater than it.',
-        sources: [WALMART_W16_ENGINEER3],
-      },
-      {
-        id: 'dam-walls',
-        round: 'DSA round',
-        kind: 'Algorithm',
-        topic: 'Dam wall placement to save water',
-        question: 'A real-world problem: place walls against water overflowing from a dam so that as much water as possible is saved, solvable with dynamic programming.',
-        sources: [WALMART_W16_ENGINEER3],
       },
       {
         id: 'optimise-heavy-recursion',
@@ -7587,14 +7507,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'What React solves and what it does not', path: '/react/trivia/react-core-problem-and-non-goals' },
       },
       {
-        id: 'valid-sudoku',
-        round: 'Technical screen',
-        kind: 'Algorithm',
-        topic: 'Valid Sudoku',
-        question: 'Check that a completed Sudoku board follows the rules, with no repeat in any row, column or 3x3 box, in the other 30-minute half of the same screen.',
-        sources: [APPLE_FULLSTACK_2026],
-      },
-      {
         id: 'mocha-unit-tests',
         round: 'Technical screen',
         kind: 'Practical coding',
@@ -7612,23 +7524,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'How would you secure a website? The discussion covered HTTPS, Content Security Policy, CORS and securing cookies.',
         sources: [APPLE_AP1],
         practice: { label: 'Cookie attributes', path: '/javascript/trivia/js-cookie-options' },
-      },
-      {
-        id: 'ranked-vote-counter',
-        round: 'Technical screen',
-        kind: 'Practical coding',
-        topic: 'Ranked vote counter',
-        question: 'From a deliberately vague prompt, pin down the problem and build a class that reads a long ballot list and counts the votes by rank.',
-        sources: [APPLE_ICT3_2025],
-      },
-      {
-        id: 'binary-tree-level-lookup',
-        round: 'Technical screen',
-        kind: 'Algorithm',
-        topic: 'Binary tree level lookup',
-        question:
-          'In a binary tree of 0s and 1s where a left child repeats its parent\'s value and a right child flips it, find the value of the nth node on level l.',
-        sources: [APPLE_ICT3_2025],
       },
       {
         id: 'react-angular-vue-tradeoffs',
@@ -7755,22 +7650,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
       },
       {
-        id: 'nuts-and-bolts',
-        round: 'Team loop',
-        kind: 'Algorithm',
-        topic: 'Nuts and bolts matching',
-        question: 'The nuts-and-bolts matching problem, which the account files as a quicksort problem, in the back-end coding round of a full-stack loop.',
-        sources: [APPLE_FULLSTACK_2026],
-      },
-      {
-        id: 'merge-overlapping-intervals',
-        round: 'Team loop',
-        kind: 'Algorithm',
-        topic: 'Merge overlapping intervals',
-        question: 'Merge a list of overlapping intervals, in the same back-end coding round as the nuts-and-bolts problem.',
-        sources: [APPLE_FULLSTACK_2026],
-      },
-      {
         id: 'react-and-javascript-internals',
         round: 'Team loop',
         kind: 'React concepts',
@@ -7790,23 +7669,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'A LeetCode-hard problem in the last 20 minutes of the final interview, to talk through rather than code; the candidate reached only the naive O(n) solution.',
         promptNotShared: true,
         sources: [APPLE_AP8],
-      },
-      {
-        id: 'words-from-characters',
-        round: 'Team loop',
-        kind: 'Algorithm',
-        topic: 'Words from a set of characters',
-        question: 'Given a set of characters, find all the English words they can make, after settling the inputs, the outputs and how the dictionary is stored.',
-        sources: [APPLE_ICT3_2025],
-        practice: { label: 'Valid anagram', path: '/javascript/coding/js-valid-anagram' },
-      },
-      {
-        id: 'sampling-with-distribution',
-        round: 'Team loop',
-        kind: 'Algorithm',
-        topic: 'Sampling that keeps a distribution',
-        question: 'Sample n items from a dataset while keeping its original probability distribution.',
-        sources: [APPLE_ICT3_2025],
       },
       {
         id: 'input-ui-from-sketch',
@@ -8534,25 +8396,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [UBER_UB5],
       },
       {
-        id: 'median-data-stream',
-        round: 'Algorithms and data structures',
-        kind: 'Algorithm',
-        topic: 'Median of a data stream',
-        question:
-          'LeetCode\'s Find Median from Data Stream, asked of a 2024 full-stack candidate who solved it, though the interviewer did not seem satisfied with how the heap was written.',
-        sources: [UBER_FULLSTACK_2024],
-      },
-      {
-        id: 'parked-cars-distances',
-        round: 'Algorithms and data structures',
-        kind: 'Algorithm',
-        topic: 'Grid distances from parked cars',
-        question:
-          'In a grid where 0 is an empty space and 1 a parked car, find the shortest distance from a car to every empty space; the candidate, in a 2024 full-stack loop, tried breadth-first search with dynamic programming.',
-        sources: [UBER_FULLSTACK_2024],
-        practice: { label: 'Maze traversal in a grid', path: '/javascript/coding/js-maze-path' },
-      },
-      {
         id: 'largest-plus-sign-variant',
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
@@ -8560,15 +8403,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A grid problem the candidate calls similar to, but not the same as, LeetCode\'s Largest Plus Sign, in the first of two one-hour coding rounds.',
         promptNotShared: true,
         sources: [UBER_L5A_BANGALORE_2025],
-      },
-      {
-        id: 'course-schedule-variant',
-        round: 'Algorithms and data structures',
-        kind: 'Algorithm',
-        topic: 'Course Schedule II variant',
-        question: 'A variation of LeetCode\'s Course Schedule II, in the algorithms round of a 2026 full-stack loop.',
-        promptNotShared: true,
-        sources: [UBER_FULLSTACK_2026],
       },
       {
         id: 'memory-game',
@@ -9243,6 +9077,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Implement a custom tooltip component in HackerRank, then run the code and show the interviewer the working UI. It opened the first technical round of a 2024 loop, run by a frontend engineer.',
         sources: [BYTEDANCE_BD2],
+        practice: { label: 'Tooltips placed through a portal (React)', path: '/react/coding/react-modal-tooltip-portal' },
       },
       {
         id: 'throttle-function',
@@ -11044,14 +10879,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [SERVICENOW_SN2],
       },
       {
-        id: 'topological-sort-problem',
-        kind: 'Algorithm',
-        topic: 'Topological sort',
-        question: 'A problem solved with a topological sort; the candidate began with a wrong approach and corrected it.',
-        promptNotShared: true,
-        sources: [SERVICENOW_SN11],
-      },
-      {
         id: 'drag-and-drop-events',
         kind: 'Web fundamentals',
         topic: 'Drag and drop events',
@@ -12026,14 +11853,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Sort, filter and reduce a set of data in JavaScript, then explain the Big O complexity.',
         sources: [SPOTIFY_ITALY_FS_2022],
         practice: { label: 'map, filter and reduce', path: '/javascript/trivia/js-map-filter-reduce' },
-      },
-      {
-        id: 'recursive-fibonacci',
-        kind: 'Algorithm',
-        topic: 'Recursive Fibonacci function',
-        question: 'Optimise a recursive function that prints the Fibonacci sequence.',
-        sources: [SPOTIFY_STOCKHOLM_FS_2018],
-        practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
       },
     ],
     // Left out as screening logistics: the typical week and current stack (2022 recruiter, given in the stage), and
@@ -13361,16 +13180,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Debounce', path: '/javascript/coding/js-debounce' },
       },
       {
-        id: 'array-and-hash-map-problems',
-        round: 'Coding round',
-        kind: 'Algorithm',
-        topic: 'Array and hash map problems',
-        question: 'A straightforward array question and a medium hash-map problem.',
-        promptNotShared: true,
-        sources: [AGODA_A13_SDE2_2024],
-        practice: { label: 'Valid anagram, a hash-map counting warm-up', path: '/javascript/coding/js-valid-anagram' },
-      },
-      {
         id: 'travel-booking-frontend-architecture',
         round: 'Platform or architecture round',
         kind: 'Frontend system design',
@@ -13843,6 +13652,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Simple and preflighted requests',
         question: 'What separates a simple cross-origin request from one that needs a preflight, and what is the OPTIONS method for?',
         sources: [SHOPEE_S3_JUEJIN_2020, SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'CORS and preflight requests', path: '/javascript/trivia/js-secure-cors-handling' },
         answerGuide: 'http-caching-cookie-security-hour',
       },
       {
@@ -13852,6 +13662,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Sensitive data in a cookie',
         question: 'If a user\'s identity card number has to be carried in a cookie, how do you keep it safe in transit?',
         sources: [SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'Cookie attributes that protect a value', path: '/javascript/trivia/js-cookie-options' },
         answerGuide: 'http-caching-cookie-security-hour',
       },
       {
@@ -15137,15 +14948,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Design an AI agent run inspector for developers', path: '/system-design/ai-agent-run-inspector' },
       },
       {
-        id: 'credit-pool-with-expirations',
-        round: 'Technical screen',
-        kind: 'Algorithm',
-        topic: 'Credit pool with expirations',
-        question:
-          'Given issued credits, used credits and rules such as expirations, write the algorithm that computes a user\'s ending credit pool, and get it to pass the test cases.',
-        sources: [OPENAI_OA10_FULLSTACK_2025],
-      },
-      {
         id: 'stream-responses-in-request-order',
         round: 'Technical screen',
         kind: 'JavaScript',
@@ -15478,16 +15280,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Build a collapsible list component in React. Follow-ups: how should it behave when a filter changes the data and some items disappear, how does React handle the rendering and updates here, and what would you do if the list got very large?',
         sources: [NETFLIX_NF12_FULLSTACK_2024],
+        practice: { label: 'Accordion: items that open and close (React)', path: '/react/coding/react-accordion-faq' },
         answerGuide: 'personalized-row-rendering',
-      },
-      {
-        id: 'event-logging-client-libraries',
-        round: 'Onsite',
-        kind: 'Product design',
-        topic: 'Client libraries for event logging',
-        question:
-          'You are building an event logging product: would you build and own the client libraries yourself, or have each team build its own from your documentation? The benefits of your choice, where it fails over time, how team bandwidth changes the answer, and the pain points across teams.',
-        sources: [NETFLIX_NF12_FULLSTACK_2024],
       },
       {
         id: 'styling-and-state-opinions',
@@ -16037,6 +15831,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Given a point in time, implement a download bar; later time-point updates may follow. A reply in the thread calls it a UI task. Asked in a new-graduate software engineer phone screen.',
         sources: [WAYMO_1P3A_NEWGRAD_PHONE_2023],
+        practice: { label: 'A progress bar driven by a value (React)', path: '/react/coding/react-progress-bar-thresholds' },
         audience: 'early-career',
       },
     ],
@@ -17576,6 +17371,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Minesweeper game',
         question: 'At the same on-site, build a Minesweeper game in plain JavaScript, without React or any third-party library.',
         sources: [CROWDSTRIKE_CSC1_SENIOR_2022],
+        practice: { label: 'Minesweeper with flood opening (React)', path: '/react/coding/react-minesweeper' },
       },
       {
         id: 'javascript-design-patterns',
@@ -18150,15 +17946,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Design components and state from a mock', path: '/system-design/ui-component-state-from-mock' },
       },
       {
-        id: 'pet-adoption-app-design',
-        round: 'Frontend system design',
-        kind: 'Frontend system design',
-        topic: 'Pet adoption app, front to back',
-        question: 'Walk through the design of a pet adoption mobile app from the front end to the back end, in the engineering team manager\'s session.',
-        sources: [DISNEY_D29_FULLSTACK_2019],
-        practice: { label: 'Pet adoption app design', path: '/system-design/pet-adoption-app-front-to-back' },
-      },
-      {
         id: 'react-dom-internals',
         round: 'PM, director and behavioral',
         kind: 'React concepts',
@@ -18264,14 +18051,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [DISNEY_D29_FULLSTACK_2019],
         practice: { label: 'Explain closures in JavaScript', path: '/javascript/trivia/js-closures' },
-      },
-      {
-        id: 'reverse-words-in-sentence',
-        kind: 'Algorithm',
-        topic: 'Reversing words in a sentence',
-        question: 'Reverse the words in a sentence.',
-        sources: [DISNEY_D29_FULLSTACK_2019],
-        practice: { label: 'Reverse a string', path: '/javascript/coding/js-reverse-string' },
       },
     ],
     behaviouralQuestions: [
@@ -19098,6 +18877,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'How do you optimise React performance? An open question the interviewer took deeper from each answer, in a second round announced as algorithms, garbage collection and bundlers.',
         open: true,
         sources: [BINANCE_B3_PTT_2021],
+        practice: { label: 'Finding what re-renders and when to memoize', path: '/react/trivia/react-rerender-decision-and-render' },
       },
       {
         id: 'slow-page-follow-up',
@@ -19897,6 +19677,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Design the frontend of a calendar. The account gives no more than that; views, event layout, editing and data loading are the parts to prepare. A 2025 loop set a frontend system design of a calendar UI, and a 2025 general design round asked for a calendar application, whose capacity estimates and database parts are left out here.',
         sources: [NOTION_TA_F31BE7AB_2025, NOTION_S1_2025],
+        practice: { label: 'Shared calendar with week and month views (design)', path: '/system-design/shared-calendar-frontend' },
         answerGuide: 'calendar-frontend-design',
       },
       {
@@ -20301,9 +20082,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Tic-Tac-Toe with AI tools',
         question:
           'Build Tic-Tac-Toe. In the AI-assisted version, use AI tools to grow it into an app with a frontend, and show that you understand what the AI produced. A 2026 account from an AI engineer has the live game; a curated 2026 backend account describes the AI-assisted version, whose backend half is left out here.',
-        open: true,
         audience: 'general',
         sources: [AIRWALLEX_TS8_2026, AIRWALLEX_R3_BANK],
+        practice: { label: 'Tic-Tac-Toe: board, turns and a winner (React)', path: '/react/coding/react-tictactoe' },
       },
       {
         id: 'document-comments-design',

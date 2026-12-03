@@ -4075,7 +4075,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 28,
       "promptCount": 5,
-      "questionCount": 40,
+      "questionCount": 39,
       "variants": [
         {
           "id": "bangkok",
@@ -6284,7 +6284,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 34,
       "promptCount": 0,
-      "questionCount": 78,
+      "questionCount": 71,
       "variants": [
         {
           "id": "main",
@@ -9875,7 +9875,7 @@
       "checkedAt": "2026-11-14",
       "sourceCount": 37,
       "promptCount": 6,
-      "questionCount": 25,
+      "questionCount": 23,
       "variants": [
         {
           "id": "frontend",
@@ -12925,7 +12925,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 21,
       "promptCount": 5,
-      "questionCount": 18,
+      "questionCount": 17,
       "variants": [
         {
           "id": "experienced",
@@ -13840,7 +13840,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 21,
       "promptCount": 0,
-      "questionCount": 15,
+      "questionCount": 14,
       "variants": [
         {
           "id": "main",
@@ -14294,7 +14294,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 19,
       "promptCount": 4,
-      "questionCount": 36,
+      "questionCount": 35,
       "variants": [
         {
           "id": "main",
@@ -15251,7 +15251,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 37,
       "promptCount": 5,
-      "questionCount": 28,
+      "questionCount": 27,
       "variants": [
         {
           "id": "main",
@@ -15818,7 +15818,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 22,
       "promptCount": 0,
-      "questionCount": 28,
+      "questionCount": 26,
       "variants": [
         {
           "id": "engineers",
@@ -16276,7 +16276,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 26,
       "promptCount": 0,
-      "questionCount": 38,
+      "questionCount": 35,
       "variants": [
         {
           "id": "main",
@@ -17000,7 +17000,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 35,
       "promptCount": 0,
-      "questionCount": 73,
+      "questionCount": 65,
       "variants": [
         {
           "id": "sde3-ui",

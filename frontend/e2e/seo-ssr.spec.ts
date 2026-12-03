@@ -637,9 +637,9 @@ const GOOGLE_PREVIEW_INBOUND_PAGES = [
 ] as const;
 
 const NETFLIX_PREVIEW_PATH = '/companies/netflix/preview';
-const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 18 Reported';
+const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 17 Reported';
 const NETFLIX_PREVIEW_DESCRIPTION =
-  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 18 questions candidates reported.';
+  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 17 questions candidates reported.';
 const NETFLIX_PREVIEW_H1 = 'Netflix Frontend Interview Questions';
 // The free practice list; the reported-question list replaced the prompt cards and their ItemList.
 const NETFLIX_PREVIEW_RESOURCES = [
@@ -985,9 +985,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'ServiceNow',
     path: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 36 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 35 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 36 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 35 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -1094,9 +1094,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Spotify',
     path: '/companies/spotify/preview',
-    title: 'Spotify Frontend Interview Questions: 28 Reported + Prep Guide',
+    title: 'Spotify Frontend Interview Questions: 27 Reported + Prep Guide',
     description:
-      'Spotify web engineer interview: the recruiter call, the JavaScript and CSS screen, a framework-free web hour in the final and 28 reported questions.',
+      'Spotify web engineer interview: the recruiter call, the JavaScript and CSS screen, a framework-free web hour in the final and 27 reported questions.',
     h1: 'Spotify Frontend Interview Questions',
     kicker: 'Public Spotify prep guide',
     headings: [
@@ -1181,7 +1181,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/agoda/preview',
     title: 'Agoda Frontend Interview Questions and Platform Interview Guide',
     description:
-      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 40 reported questions.',
+      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 39 reported questions.',
     h1: 'Agoda Frontend Interview Questions',
     kicker: 'Public Agoda prep guide',
     headings: [
@@ -1350,9 +1350,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Disney',
     path: '/companies/disney/preview',
-    title: 'Disney Frontend Interview Questions: 25 Reported + Prep Guide',
+    title: 'Disney Frontend Interview Questions: 23 Reported + Prep Guide',
     description:
-      'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and 25 reported questions.',
+      'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and 23 reported questions.',
     h1: 'Disney Frontend Interview Questions',
     kicker: 'Public Disney prep guide',
     headings: [
@@ -3655,9 +3655,9 @@ test.describe('seo-ssr', () => {
     const robots = normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '');
     const schemaTypes = extractRawJsonLdTypes(html);
 
-    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 15 Reported Questions + Prep Guide');
+    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 14 Reported Questions + Prep Guide');
     expect(extractRawMeta(html, 'description')).toBe(
-      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 15 reported questions.',
+      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 14 reported questions.',
     );
     expect(extractRawH1(html)).toBe('OpenAI Frontend Interview Questions');
     expect(extractRawCanonical(html)).toBe(expectedCanonical('/companies/openai/preview'));

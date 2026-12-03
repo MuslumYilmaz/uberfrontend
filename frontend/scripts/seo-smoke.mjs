@@ -44,9 +44,9 @@ const GOOGLE_PREVIEW_RESOURCE_ROUTES = [
 ];
 const NETFLIX_PREVIEW_ROUTE = '/companies/netflix/preview';
 const NETFLIX_PREVIEW_CANONICAL = `https://frontendatlas.com${NETFLIX_PREVIEW_ROUTE}`;
-const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 18 Reported';
+const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 17 Reported';
 const NETFLIX_PREVIEW_DESCRIPTION =
-  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 18 questions candidates reported.';
+  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 17 questions candidates reported.';
 const NETFLIX_PREVIEW_H1 = 'Netflix Frontend Interview Questions';
 const NETFLIX_PREVIEW_HEADINGS = [
   'questions candidates reported',
@@ -191,9 +191,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'ServiceNow',
     route: '/companies/servicenow/preview',
-    title: 'ServiceNow Frontend Interview Questions: 36 Reported + Prep Guide',
+    title: 'ServiceNow Frontend Interview Questions: 35 Reported + Prep Guide',
     description:
-      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 36 reported questions.',
+      'ServiceNow frontend interview: the screening call, JavaScript and algorithm rounds, a design or machine-coding round, the hiring manager and 35 reported questions.',
     h1: 'ServiceNow Frontend Interview Questions',
     kicker: 'Public ServiceNow prep guide',
     headings: [
@@ -300,9 +300,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Spotify',
     route: '/companies/spotify/preview',
-    title: 'Spotify Frontend Interview Questions: 28 Reported + Prep Guide',
+    title: 'Spotify Frontend Interview Questions: 27 Reported + Prep Guide',
     description:
-      'Spotify web engineer interview: the recruiter call, the JavaScript and CSS screen, a framework-free web hour in the final and 28 reported questions.',
+      'Spotify web engineer interview: the recruiter call, the JavaScript and CSS screen, a framework-free web hour in the final and 27 reported questions.',
     h1: 'Spotify Frontend Interview Questions',
     kicker: 'Public Spotify prep guide',
     headings: [
@@ -387,7 +387,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/agoda/preview',
     title: 'Agoda Frontend Interview Questions and Platform Interview Guide',
     description:
-      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 40 reported questions.',
+      'Agoda frontend interview: the Platform interview (60 min on HackerRank, three reported shapes), coding hour, architecture round and 39 reported questions.',
     h1: 'Agoda Frontend Interview Questions',
     kicker: 'Public Agoda prep guide',
     headings: [
@@ -556,9 +556,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Disney',
     route: '/companies/disney/preview',
-    title: 'Disney Frontend Interview Questions: 25 Reported + Prep Guide',
+    title: 'Disney Frontend Interview Questions: 23 Reported + Prep Guide',
     description:
-      'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and 25 reported questions.',
+      'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and 23 reported questions.',
     h1: 'Disney Frontend Interview Questions',
     kicker: 'Public Disney prep guide',
     headings: [

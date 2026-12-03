@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "companies": {
     "agoda": {
-      "total": 40,
+      "total": 39,
       "rounds": [
         {
           "stage": "HackerRank assessment",
@@ -26,7 +26,7 @@
         },
         {
           "stage": "Coding round",
-          "count": 3
+          "count": 2
         },
         {
           "stage": "Platform or architecture round",
@@ -462,22 +462,6 @@
           "practice": {
             "route": "/javascript/coding/js-debounce",
             "access": "free"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "array-and-hash-map-problems",
-          "round": "Coding round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2024-10",
-          "newUntil": "2024-12-30",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-valid-anagram",
-            "access": "premium"
           },
           "answerGuide": null
         },
@@ -1119,10 +1103,13 @@
           "banks": 1,
           "latest": "2026-03",
           "newUntil": "2026-05-30",
-          "open": true,
-          "unlockable": false,
+          "open": false,
+          "unlockable": true,
           "audience": "general",
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-tictactoe",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -2097,7 +2084,7 @@
       ]
     },
     "apple": {
-      "total": 78,
+      "total": 71,
       "rounds": [
         {
           "stage": "Hiring manager conversation",
@@ -2105,11 +2092,11 @@
         },
         {
           "stage": "Technical screen",
-          "count": 23
+          "count": 20
         },
         {
           "stage": "Team loop",
-          "count": 33
+          "count": 29
         }
       ],
       "roundNotStated": 21,
@@ -2276,19 +2263,6 @@
           "answerGuide": null
         },
         {
-          "id": "valid-sudoku",
-          "round": "Technical screen",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2026-06",
-          "newUntil": "2026-08-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
           "id": "mocha-unit-tests",
           "round": "Technical screen",
           "kind": "Practical coding",
@@ -2318,32 +2292,6 @@
             "route": "/javascript/trivia/js-cookie-options",
             "access": "free"
           },
-          "answerGuide": null
-        },
-        {
-          "id": "ranked-vote-counter",
-          "round": "Technical screen",
-          "kind": "Practical coding",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-03",
-          "newUntil": "2025-05-30",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "binary-tree-level-lookup",
-          "round": "Technical screen",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-03",
-          "newUntil": "2025-05-30",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
           "answerGuide": null
         },
         {
@@ -2549,32 +2497,6 @@
           "answerGuide": null
         },
         {
-          "id": "nuts-and-bolts",
-          "round": "Team loop",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2026-06",
-          "newUntil": "2026-08-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "merge-overlapping-intervals",
-          "round": "Team loop",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2026-06",
-          "newUntil": "2026-08-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
           "id": "react-and-javascript-internals",
           "round": "Team loop",
           "kind": "React concepts",
@@ -2592,35 +2514,6 @@
         },
         {
           "id": "leetcode-hard-problem",
-          "round": "Team loop",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-03",
-          "newUntil": "2025-05-30",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "words-from-characters",
-          "round": "Team loop",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-03",
-          "newUntil": "2025-05-30",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-valid-anagram",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "sampling-with-distribution",
           "round": "Team loop",
           "kind": "Algorithm",
           "accounts": 1,
@@ -3678,7 +3571,10 @@
           "newUntil": "2021-04-29",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/react/trivia/react-rerender-decision-and-render",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -4218,7 +4114,10 @@
           "newUntil": "2024-11-29",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-modal-tooltip-portal",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -6559,8 +6458,11 @@
           "latest": "2022-10",
           "newUntil": "2022-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-minesweeper",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6909,7 +6811,7 @@
       ]
     },
     "disney": {
-      "total": 25,
+      "total": 23,
       "rounds": [
         {
           "stage": "Hiring manager or tech lead",
@@ -6925,7 +6827,7 @@
         },
         {
           "stage": "Frontend system design",
-          "count": 2
+          "count": 1
         },
         {
           "stage": "PM, director and behavioral",
@@ -6944,7 +6846,7 @@
           "count": 1
         }
       ],
-      "roundNotStated": 8,
+      "roundNotStated": 7,
       "newestAccount": "2025-11",
       "questions": [
         {
@@ -7113,22 +7015,6 @@
           "unlockable": true,
           "practice": {
             "route": "/system-design/ui-component-state-from-mock",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "pet-adoption-app-design",
-          "round": "Frontend system design",
-          "kind": "Frontend system design",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2019-09",
-          "newUntil": "2019-11-29",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/system-design/pet-adoption-app-front-to-back",
             "access": "premium"
           },
           "answerGuide": null
@@ -7316,22 +7202,6 @@
           "practice": {
             "route": "/javascript/trivia/js-closures",
             "access": "free"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "reverse-words-in-sentence",
-          "round": null,
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2019-09",
-          "newUntil": "2019-11-29",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-reverse-string",
-            "access": "premium"
           },
           "answerGuide": null
         }
@@ -11183,7 +11053,7 @@
       ]
     },
     "netflix": {
-      "total": 18,
+      "total": 17,
       "rounds": [
         {
           "stage": "Technical screen",
@@ -11195,7 +11065,7 @@
         },
         {
           "stage": "Onsite",
-          "count": 3
+          "count": 2
         },
         {
           "stage": "Interview rounds",
@@ -11388,21 +11258,11 @@
           "newUntil": "2025-03-01",
           "open": false,
           "unlockable": true,
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-accordion-faq",
+            "access": "premium"
+          },
           "answerGuide": "personalized-row-rendering"
-        },
-        {
-          "id": "event-logging-client-libraries",
-          "round": "Onsite",
-          "kind": "Product design",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2024-12",
-          "newUntil": "2025-03-01",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
         },
         {
           "id": "styling-and-state-opinions",
@@ -11619,7 +11479,10 @@
           "newUntil": "2026-03-01",
           "open": false,
           "unlockable": true,
-          "practice": null,
+          "practice": {
+            "route": "/system-design/shared-calendar-frontend",
+            "access": "premium"
+          },
           "answerGuide": "calendar-frontend-design"
         },
         {
@@ -11753,7 +11616,7 @@
       ]
     },
     "openai": {
-      "total": 15,
+      "total": 14,
       "rounds": [
         {
           "stage": "Recruiter or hiring-manager call",
@@ -11761,7 +11624,7 @@
         },
         {
           "stage": "Technical screen",
-          "count": 7
+          "count": 6
         },
         {
           "stage": "Final interviews",
@@ -11817,19 +11680,6 @@
             "route": "/system-design/ai-agent-run-inspector",
             "access": "free"
           },
-          "answerGuide": null
-        },
-        {
-          "id": "credit-pool-with-expirations",
-          "round": "Technical screen",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-04",
-          "newUntil": "2025-06-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
           "answerGuide": null
         },
         {
@@ -12376,7 +12226,7 @@
       ]
     },
     "servicenow": {
-      "total": 36,
+      "total": 35,
       "rounds": [
         {
           "stage": "JavaScript fundamentals",
@@ -12395,7 +12245,7 @@
           "count": 8
         }
       ],
-      "roundNotStated": 9,
+      "roundNotStated": 8,
       "newestAccount": "2026-10",
       "questions": [
         {
@@ -12483,19 +12333,6 @@
           "banks": 0,
           "latest": "2025-03",
           "newUntil": "2025-05-30",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "topological-sort-problem",
-          "round": null,
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-12",
-          "newUntil": "2026-03-01",
           "open": false,
           "unlockable": false,
           "practice": null,
@@ -13196,7 +13033,10 @@
           "newUntil": "2022-06-29",
           "open": false,
           "unlockable": true,
-          "practice": null,
+          "practice": {
+            "route": "/javascript/trivia/js-secure-cors-handling",
+            "access": "free"
+          },
           "answerGuide": "http-caching-cookie-security-hour"
         },
         {
@@ -13209,7 +13049,10 @@
           "newUntil": "2022-06-29",
           "open": false,
           "unlockable": true,
-          "practice": null,
+          "practice": {
+            "route": "/javascript/trivia/js-cookie-options",
+            "access": "free"
+          },
           "answerGuide": "http-caching-cookie-security-hour"
         },
         {
@@ -15143,7 +14986,7 @@
       ]
     },
     "spotify": {
-      "total": 28,
+      "total": 27,
       "rounds": [
         {
           "stage": "Recruiter call",
@@ -15166,7 +15009,7 @@
           "count": 3
         }
       ],
-      "roundNotStated": 4,
+      "roundNotStated": 3,
       "newestAccount": "2025-06",
       "questions": [
         {
@@ -15594,22 +15437,6 @@
             "access": "free"
           },
           "answerGuide": null
-        },
-        {
-          "id": "recursive-fibonacci",
-          "round": null,
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2018-03",
-          "newUntil": "2018-05-30",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-memoize-function",
-            "access": "premium"
-          },
-          "answerGuide": null
         }
       ]
     },
@@ -15935,7 +15762,7 @@
       ]
     },
     "tesla": {
-      "total": 28,
+      "total": 26,
       "rounds": [
         {
           "stage": "Online assessment",
@@ -15962,7 +15789,7 @@
           "count": 2
         }
       ],
-      "roundNotStated": 12,
+      "roundNotStated": 10,
       "newestAccount": "2026-03",
       "questions": [
         {
@@ -16312,32 +16139,6 @@
           "answerGuide": null
         },
         {
-          "id": "linked-list-intersection",
-          "round": null,
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2022-10",
-          "newUntil": "2022-12-30",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "bucket-sort-two-pointers",
-          "round": null,
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2022-10",
-          "newUntil": "2022-12-30",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
           "id": "cookies-css-quiz",
           "round": null,
           "kind": "Web fundamentals",
@@ -16398,7 +16199,7 @@
       ]
     },
     "uber": {
-      "total": 38,
+      "total": 35,
       "rounds": [
         {
           "stage": "Recruiter call",
@@ -16414,7 +16215,7 @@
         },
         {
           "stage": "Algorithms and data structures",
-          "count": 8
+          "count": 5
         },
         {
           "stage": "Frontend specialization",
@@ -16750,35 +16551,6 @@
           "answerGuide": null
         },
         {
-          "id": "median-data-stream",
-          "round": "Algorithms and data structures",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2024-11",
-          "newUntil": "2025-01-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "parked-cars-distances",
-          "round": "Algorithms and data structures",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2024-11",
-          "newUntil": "2025-01-29",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-maze-path",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
           "id": "largest-plus-sign-variant",
           "round": "Algorithms and data structures",
           "kind": "Algorithm",
@@ -16786,19 +16558,6 @@
           "banks": 0,
           "latest": "2025-09",
           "newUntil": "2025-11-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "course-schedule-variant",
-          "round": "Algorithms and data structures",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2026-01",
-          "newUntil": "2026-04-01",
           "open": false,
           "unlockable": false,
           "practice": null,
@@ -17233,11 +16992,11 @@
       ]
     },
     "walmart": {
-      "total": 73,
+      "total": 65,
       "rounds": [
         {
           "stage": "DSA round",
-          "count": 21
+          "count": 13
         },
         {
           "stage": "JavaScript, React and web fundamentals",
@@ -17485,74 +17244,6 @@
           "answerGuide": null
         },
         {
-          "id": "next-greater-element",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2021-01",
-          "newUntil": "2021-04-01",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "add-one-to-number",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2021-01",
-          "newUntil": "2021-04-01",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-add-strings",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "median-of-data-stream",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2021-01",
-          "newUntil": "2021-04-01",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "minimum-taps",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2021-01",
-          "newUntil": "2021-04-01",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "zigzag-diagonal-traversal",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2021-01",
-          "newUntil": "2021-04-01",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
           "id": "number-of-islands",
           "round": "DSA round",
           "kind": "Algorithm",
@@ -17566,45 +17257,6 @@
             "route": "/javascript/coding/js-maze-path",
             "access": "premium"
           },
-          "answerGuide": null
-        },
-        {
-          "id": "max-profit-day-modified",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2018-09",
-          "newUntil": "2018-11-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "noble-integer",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2018-09",
-          "newUntil": "2018-11-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
-          "id": "dam-walls",
-          "round": "DSA round",
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2018-09",
-          "newUntil": "2018-11-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
           "answerGuide": null
         },
         {
@@ -18550,9 +18202,12 @@
           "latest": "2023-10",
           "newUntil": "2023-12-30",
           "open": false,
-          "unlockable": false,
+          "unlockable": true,
           "audience": "early-career",
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-progress-bar-thresholds",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]
