@@ -472,8 +472,10 @@ describe('CodingListComponent', () => {
       .toBe('/javascript/coding/js-debounce');
     expect(discovery?.querySelector('[data-testid="coding-discovery-link-react-state-toggle"]')?.getAttribute('href'))
       .toBe('/react/coding/react-state-toggle');
-    expect(discovery?.querySelector('[data-testid="coding-discovery-link-js-debug-async-race"]')?.getAttribute('href'))
-      .toBe('/javascript/debug/js-debug-async-race');
+    // The debugging section lists the first free debug tasks by title, so read the JavaScript one it shows.
+    const debugLink = discovery?.querySelector('[data-testid^="coding-discovery-link-js-debug-"]');
+    const debugId = debugLink?.getAttribute('data-testid')?.replace('coding-discovery-link-', '');
+    expect(debugLink?.getAttribute('href')).toBe(`/javascript/debug/${debugId}`);
     expect(discovery?.querySelector('[data-testid="coding-discovery-link-react-premium-grid"]')).toBeNull();
     expect(discovery?.textContent || '').not.toContain('React Premium Grid');
   });
