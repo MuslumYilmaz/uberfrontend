@@ -10056,6 +10056,76 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-dashboard-with-filters-filters',
+    questionId: 'react-dashboard-with-filters',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['contains the search', 'status select', 'site select', 'offline only keeps', 'apply together', 'the count reads']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-filters',
+      title: 'Join every filter with "and"',
+      why: buildProgressAwareWhy(snapshot, 'These checks set the controls one by one and together, and read the card names in order and the count.'),
+      actions: [
+        'Keep each control\'s value in state and filter `CAMERAS` itself, so the given order stays.',
+        'Compare names with the trimmed, lower-cased search; let `all` pass any status or site; let Offline only add one more condition.',
+        'Show `Showing N of 10 cameras`, where N is the number of cards shown.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-empty',
+    questionId: 'react-dashboard-with-filters',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['empty state', 'clear filters resets']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-empty',
+      title: 'Show the empty state, and let it reset every control',
+      why: buildProgressAwareWhy(snapshot, 'This check makes the filters match nothing, presses Clear filters, and reads the controls\' values afterwards.'),
+      actions: [
+        'Render `EmptyState` in place of the cards when no camera matches, and no `.empty` otherwise.',
+        'Clear filters sets the search, both selects and the checkbox back to their starting values.',
+        'The controls must be controlled (`value` and `checked` from state), or the box keeps the old text after a reset.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-layout',
+    questionId: 'react-dashboard-with-filters',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['720 px', '1400 px']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-layout',
+      title: 'Switch the grid at 720 px',
+      why: buildProgressAwareWhy(snapshot, 'These checks set the preview to 720 px and 719 px wide and count the columns the cards sit in.'),
+      actions: [
+        'Make `.camera-grid` a CSS grid with one column.',
+        'Add a media query for widths of 720 px and more that switches it to three equal columns.',
+        'Check the boundary: 720 px is three columns, 719 px is one.',
+      ],
+      confidence: 0.76,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-default',
+    questionId: 'react-dashboard-with-filters',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-default',
+      title: 'Render the cameras from filtered state',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the `.camera-card` elements, their `.camera-name` texts and `.result-count`.'),
+      actions: [
+        'Render a `CameraCard` for each camera that passes the filters, inside `.camera-grid`.',
+        'Make the search, the two selects and the checkbox controlled.',
+        'Derive the list on every render instead of storing it.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

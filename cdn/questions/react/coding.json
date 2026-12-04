@@ -43691,5 +43691,953 @@
       "title": "React Calculator Widget: Chained Operations and Display Limits",
       "description": "Practise a React calculator widget: digits and one decimal point, four operators worked out from left to right, clear, division by zero and a nine-digit display."
     }
+  },
+  {
+    "id": "react-dashboard-with-filters",
+    "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "easy",
+    "importance": 3,
+    "estimatedMinutes": 30,
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "filtering",
+      "derived-state",
+      "responsive-ui",
+      "css"
+    ],
+    "companies": [
+      "verkada"
+    ],
+    "description": {
+      "summary": "Build a camera dashboard in React whose four controlled filters combine: a name search, a status select, a site select and an Offline only checkbox. Show how many cameras match, an empty state with a Clear filters button, and a grid that drops from three columns to one on narrow screens. The checks set the filters and read the cards, the count and the grid's columns at two widths. A question bank lists a React dashboard with filters for a 2026 Verkada new-grad onsite; no candidate account confirms it. Concepts: react, forms, state, filtering, responsive layout.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx` and in `src/App.css`; the preview runs React 18 without StrictMode. `CAMERAS` (10 cameras in a fixed order), `SITES`, `STATUS_LABELS`, the `CameraCard` and `EmptyState` components and the toolbar markup are given: `input.search`, `select.status-filter` (values `all`, `online`, `degraded` and `offline`), `select.site-filter` (`all` and each site), the `input.offline-only` checkbox, `p.result-count` and `ul.camera-grid`.",
+          "Task 1, filters: make the four controls controlled, and keep, in the given order, only the cameras that pass all of them at once. The search keeps cameras whose name contains its text, ignoring case and spaces at either end, and an empty search keeps every camera; it reads names only. `all` in a select keeps every status or site. Offline only, while checked, keeps only offline cameras, on top of the other filters.",
+          "Task 2, results: render one `CameraCard` per matching camera inside `.camera-grid`, and set `.result-count` to `Showing N of 10 cameras`, where N is the number of cards shown.",
+          "Task 3, empty state: when no camera matches, render `EmptyState` in place of the cards: `.empty` with the text `No cameras match these filters.` and a `Clear filters` button. Clear filters puts every control back to its starting value (an empty search, `all`, `all` and unchecked) and shows every camera again. There is no `.empty` while any camera matches.",
+          "Task 4, layout: in `src/App.css`, lay out `.camera-grid` as a grid of three equal columns when the preview is 720 px wide or wider, and of one column below 720 px."
+        ],
+        "expectedBehavior": [
+          "`lobby`, or `  LOBBY  `, in the search shows Lobby Entrance, Lobby Elevator and Warehouse Lobby, and `Showing 3 of 10 cameras`.",
+          "Status `Online` shows 5 cameras; site `Store` shows Aisle 4, Back Office and Checkout Lane.",
+          "Search `lobby` with site `HQ` and status `Offline` shows only Lobby Elevator.",
+          "`store` in the search finds nothing, because the search reads names only; Clear filters then shows all 10 cameras.",
+          "Status `Online` with Offline only checked matches nothing, so the empty state shows.",
+          "At 720 px wide the cards sit three to a row; at 719 px, one to a row."
+        ],
+        "implementationNotes": [
+          "The checks set the controls' values, click the checkbox and the Clear filters button, and read the cards' `.camera-name` texts in order, `.result-count`, `.empty` and the controls' own values and checked state.",
+          "Two checks set the preview to 720 px and 719 px wide and count the columns the cards sit in."
+        ],
+        "techFocus": [
+          "Controlled inputs, selects and checkboxes",
+          "A list derived from combined filters",
+          "An empty state that resets the filters",
+          "A responsive CSS grid"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "dash-search",
+        "name": "Shows all 10 cameras, then those whose name contains the search, ignoring case and spaces at either end, and reads no other field",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 9,
+            "text": "Warehouse Lobby",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "lobby"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Warehouse Lobby",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "  LOBBY  "
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Warehouse Lobby",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "lobby e"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "server"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Server Room",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "ock"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Loading Dock",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "cam"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "online"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "min"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          }
+        ]
+      },
+      {
+        "id": "dash-status",
+        "name": "The status select keeps only cameras with that status, and All statuses shows every camera",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "online"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Server Room",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Aisle 4",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 3,
+            "text": "Front Gate",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 4,
+            "text": "Warehouse Lobby",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "degraded"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Parking North",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Checkout Lane",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "all"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          }
+        ]
+      },
+      {
+        "id": "dash-site",
+        "name": "The site select keeps only cameras at that site, and All sites shows every camera",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "Store"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Aisle 4",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Back Office",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Checkout Lane",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "HQ"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Parking North",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Server Room",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 3,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "all"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          }
+        ]
+      },
+      {
+        "id": "dash-offline-only",
+        "name": "Offline only keeps only offline cameras while it is checked",
+        "steps": [
+          {
+            "type": "expectChecked",
+            "selector": ".offline-only",
+            "expected": false
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectChecked",
+            "selector": ".offline-only",
+            "expected": true
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Loading Dock",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Back Office",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectChecked",
+            "selector": ".offline-only",
+            "expected": false
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          }
+        ]
+      },
+      {
+        "id": "dash-combine",
+        "name": "The search, both selects and Offline only apply together",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "lobby"
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "HQ"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "offline"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "all"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "online"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Entrance",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Warehouse Lobby",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "all"
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 0,
+            "text": "Loading Dock",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 1,
+            "text": "Back Office",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".camera-name",
+            "index": 2,
+            "text": "Lobby Elevator",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "dash-count",
+        "name": "The count reads Showing N of 10 cameras for the cameras shown",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 10 of 10 cameras",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "lobby"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 3 of 10 cameras",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "HQ"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 2 of 10 cameras",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 4 of 10 cameras",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 1 of 10 cameras",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "online"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 0 of 10 cameras",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "all"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "all"
+          },
+          {
+            "type": "expectText",
+            "selector": ".result-count",
+            "text": "Showing 3 of 10 cameras",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "dash-empty-state",
+        "name": "With no match, the empty state replaces the cards, and it goes again once a camera matches",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "store"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".empty",
+            "text": "No cameras match these filters.",
+            "match": "contains"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "lobby"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 3
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "online"
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "dash-clear-filters",
+        "name": "Clear filters resets every control to its starting value and shows all cameras",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "store"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Clear filters"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": ".site-filter",
+            "value": "Store"
+          },
+          {
+            "type": "setValue",
+            "selector": ".status-filter",
+            "value": "online"
+          },
+          {
+            "type": "click",
+            "selector": ".offline-only"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Clear filters"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": ".status-filter",
+            "value": "all"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".site-filter",
+            "value": "all"
+          },
+          {
+            "type": "expectChecked",
+            "selector": ".offline-only",
+            "expected": false
+          },
+          {
+            "type": "expectValue",
+            "selector": ".search",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "id": "dash-wide-layout",
+        "name": "At 720 px wide the cards sit in three columns",
+        "viewport": {
+          "width": 720,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          },
+          {
+            "type": "expectLayout",
+            "selector": ".camera-card",
+            "columns": 3,
+            "rows": 4
+          }
+        ]
+      },
+      {
+        "id": "dash-wide-layout-large",
+        "name": "At 1400 px wide the cards still sit in three columns",
+        "viewport": {
+          "width": 1400,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          },
+          {
+            "type": "expectLayout",
+            "selector": ".camera-card",
+            "columns": 3,
+            "rows": 4
+          }
+        ]
+      },
+      {
+        "id": "dash-narrow-layout",
+        "name": "Below 720 px the cards sit in one column",
+        "viewport": {
+          "width": 719,
+          "height": 1800
+        },
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".camera-card",
+            "count": 10
+          },
+          {
+            "type": "expectLayout",
+            "selector": ".camera-card",
+            "columns": 1,
+            "rows": 10
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-dashboard-with-filters.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-dashboard-with-filters"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-dashboard-with-filters-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-dashboard-with-filters.v1.json",
+    "solutionBlock": {
+      "overview": "Four pieces of state hold the four controls, and everything else is derived from them on each render: the matching cameras, the count and whether the empty state shows. Clear filters sets the four pieces back, and a media query switches the grid from one column to three.",
+      "approaches": [
+        {
+          "title": "Controls in state, the list derived, the grid in CSS",
+          "prose": "1. Keep the search text, the status, the site and the checkbox in four `useState` calls, and pass each control its `value` (or `checked`) with an `onChange`. A controlled control always shows the state, which is what lets Clear filters empty the search box.\n2. Derive the visible cameras on every render with one `filter` over `CAMERAS`: the name contains the trimmed, lower-cased search; `all` passes any status or site; and Offline only adds one more condition. Filtering the given array keeps the given order.\n3. Render a `CameraCard` per visible camera and the count from the same array, so they can never disagree.\n4. When the array is empty, render `EmptyState` instead of the list. Its button sets all four pieces of state back to their starting values.\n5. In `App.css`, make `.camera-grid` a one-column grid and switch it to `repeat(3, minmax(0, 1fr))` in `@media (min-width: 720px)`. `minmax(0, 1fr)` lets long names wrap instead of widening a column.\n\n**Follow-ups an interviewer asks**\n- Keep the filters in the URL query so a filtered view can be shared and survives a reload.\n- Thousands of cameras: memoize the filtered list with `useMemo`, defer the search with `useDeferredValue`, or virtualize the grid.\n- Announce the count to screen readers through a polite live region when it changes.\n- Sort by name, site or last seen, and keep the sort in the URL as well.\n- Load cameras from an API: show loading and error states, and keep the filters while new data arrives.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type Status = 'online' | 'degraded' | 'offline';\n\nexport type Camera = {\n  id: string;\n  name: string;\n  site: string;\n  status: Status;\n  lastSeen: string;\n};\n\n/** Every camera, in the order the dashboard lists them. */\nexport const CAMERAS: Camera[] = [\n  { id: 'cam-1', name: 'Lobby Entrance', site: 'HQ', status: 'online', lastSeen: '1 min ago' },\n  { id: 'cam-2', name: 'Loading Dock', site: 'Warehouse', status: 'offline', lastSeen: '3 h ago' },\n  { id: 'cam-3', name: 'Parking North', site: 'HQ', status: 'degraded', lastSeen: '4 min ago' },\n  { id: 'cam-4', name: 'Server Room', site: 'HQ', status: 'online', lastSeen: 'just now' },\n  { id: 'cam-5', name: 'Aisle 4', site: 'Store', status: 'online', lastSeen: '2 min ago' },\n  { id: 'cam-6', name: 'Back Office', site: 'Store', status: 'offline', lastSeen: '2 days ago' },\n  { id: 'cam-7', name: 'Lobby Elevator', site: 'HQ', status: 'offline', lastSeen: '25 min ago' },\n  { id: 'cam-8', name: 'Front Gate', site: 'Warehouse', status: 'online', lastSeen: '1 min ago' },\n  { id: 'cam-9', name: 'Checkout Lane', site: 'Store', status: 'degraded', lastSeen: '6 min ago' },\n  { id: 'cam-10', name: 'Warehouse Lobby', site: 'Warehouse', status: 'online', lastSeen: '3 min ago' },\n];\n\n/** The sites, in the order the site filter offers them. */\nexport const SITES = ['HQ', 'Warehouse', 'Store'];\n\nexport const STATUS_LABELS: Record<Status, string> = {\n  online: 'Online',\n  degraded: 'Degraded',\n  offline: 'Offline',\n};\n\n/** One camera, as the dashboard shows it. */\nexport function CameraCard({ camera }: { camera: Camera }) {\n  return (\n    <li className=\"camera-card\" data-status={camera.status}>\n      <span className=\"camera-name\">{camera.name}</span>\n      <span className=\"camera-site\">{camera.site}</span>\n      <span className={`camera-status status-${camera.status}`}>{STATUS_LABELS[camera.status]}</span>\n      <span className=\"camera-seen\">Last seen {camera.lastSeen}</span>\n    </li>\n  );\n}\n\n/** What the dashboard shows instead of cards when no camera matches the filters. */\nexport function EmptyState({ onClear }: { onClear: () => void }) {\n  return (\n    <div className=\"empty\" role=\"status\">\n      <p className=\"empty-text\">No cameras match these filters.</p>\n      <button type=\"button\" className=\"clear-filters\" onClick={onClear}>\n        Clear filters\n      </button>\n    </div>\n  );\n}\n\ntype StatusFilter = 'all' | Status;\n\nexport default function App() {\n  const [search, setSearch] = useState('');\n  const [status, setStatus] = useState<StatusFilter>('all');\n  const [site, setSite] = useState('all');\n  const [offlineOnly, setOfflineOnly] = useState(false);\n\n  // Derived on every render: the filters are the only state.\n  const query = search.trim().toLowerCase();\n  const visible = CAMERAS.filter(\n    (camera) =>\n      camera.name.toLowerCase().includes(query) &&\n      (status === 'all' || camera.status === status) &&\n      (site === 'all' || camera.site === site) &&\n      (!offlineOnly || camera.status === 'offline'),\n  );\n\n  const clearFilters = () => {\n    setSearch('');\n    setStatus('all');\n    setSite('all');\n    setOfflineOnly(false);\n  };\n\n  return (\n    <main className=\"dashboard\">\n      <h1 className=\"dashboard-title\">Cameras</h1>\n      <div className=\"toolbar\">\n        <label className=\"field\">\n          <span className=\"field-label\">Search</span>\n          <input\n            className=\"search\"\n            type=\"search\"\n            placeholder=\"Camera name\"\n            value={search}\n            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}\n          />\n        </label>\n        <label className=\"field\">\n          <span className=\"field-label\">Status</span>\n          <select\n            className=\"status-filter\"\n            value={status}\n            onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setStatus(event.target.value as StatusFilter)}\n          >\n            <option value=\"all\">All statuses</option>\n            <option value=\"online\">Online</option>\n            <option value=\"degraded\">Degraded</option>\n            <option value=\"offline\">Offline</option>\n          </select>\n        </label>\n        <label className=\"field\">\n          <span className=\"field-label\">Site</span>\n          <select\n            className=\"site-filter\"\n            value={site}\n            onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setSite(event.target.value)}\n          >\n            <option value=\"all\">All sites</option>\n            {SITES.map((name) => (\n              <option key={name} value={name}>\n                {name}\n              </option>\n            ))}\n          </select>\n        </label>\n        <label className=\"toggle\">\n          <input\n            className=\"offline-only\"\n            type=\"checkbox\"\n            checked={offlineOnly}\n            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setOfflineOnly(event.target.checked)}\n          />\n          Offline only\n        </label>\n      </div>\n      <p className=\"result-count\">\n        Showing {visible.length} of {CAMERAS.length} cameras\n      </p>\n      {visible.length > 0 ? (\n        <ul className=\"camera-grid\">\n          {visible.map((camera) => (\n            <CameraCard key={camera.id} camera={camera} />\n          ))}\n        </ul>\n      ) : (\n        <EmptyState onClear={clearFilters} />\n      )}\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "React Dashboard with Filters: Controlled Inputs and Empty State",
+      "description": "Practise a React dashboard with filters: a search, two selects and a checkbox that combine, a result count, an empty state that clears them, and a responsive grid."
+    }
   }
 ]

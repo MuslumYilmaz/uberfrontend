@@ -17132,7 +17132,10 @@
           "open": true,
           "unlockable": false,
           "audience": "early-career",
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-dashboard-with-filters",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

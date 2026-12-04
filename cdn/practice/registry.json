@@ -8925,6 +8925,29 @@
     "assetRef": "questions/react/coding.json#react-calculator"
   },
   {
+    "id": "react-dashboard-with-filters",
+    "family": "question",
+    "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
+    "route": "/react/coding/react-dashboard-with-filters",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build a camera dashboard in React whose four controlled filters combine: a name search, a status select, a site select and an Offline only checkbox.",
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "filtering",
+      "derived-state",
+      "responsive-ui",
+      "css"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-dashboard-with-filters"
+  },
+  {
     "id": "react-render-nothing-return-value",
     "family": "question",
     "title": "Can a React component return undefined?",

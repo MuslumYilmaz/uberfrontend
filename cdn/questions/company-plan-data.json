@@ -3246,6 +3246,18 @@
         "ui"
       ]
     },
+    "react-dashboard-with-filters": {
+      "id": "react-dashboard-with-filters",
+      "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
+      "route": "/react/coding/react-dashboard-with-filters",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-debounced-search": {
       "id": "react-debounced-search",
       "title": "React Debounced Search with Fake API",
@@ -17812,13 +17824,13 @@
               "id": "js-fewest-coins"
             },
             {
+              "id": "react-dashboard-with-filters"
+            },
+            {
               "id": "js-closures"
             },
             {
               "id": "react-stale-state-closures"
-            },
-            {
-              "id": "react-useeffect-purpose"
             }
           ]
         },
@@ -17934,6 +17946,9 @@
               "id": "js-fewest-coins"
             },
             {
+              "id": "react-dashboard-with-filters"
+            },
+            {
               "id": "js-closures"
             },
             {
@@ -18021,6 +18036,9 @@
             },
             {
               "id": "js-fewest-coins"
+            },
+            {
+              "id": "react-dashboard-with-filters"
             },
             {
               "id": "js-closures"

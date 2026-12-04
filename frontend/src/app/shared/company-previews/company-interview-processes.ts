@@ -19441,6 +19441,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         open: true,
         audience: 'early-career',
         sources: [VERKADA_T5_DASHBOARD],
+        practice: { label: 'Dashboard with filters', path: '/react/coding/react-dashboard-with-filters' },
       },
       {
         id: 'lru-cache',

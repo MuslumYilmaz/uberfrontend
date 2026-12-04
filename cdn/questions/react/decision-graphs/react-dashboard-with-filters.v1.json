@@ -1,0 +1,85 @@
+{
+  "questionId": "react-dashboard-with-filters",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type Status = 'online' | 'degraded' | 'offline';\n\nexport type Camera = {\n  id: string;\n  name: string;\n  site: string;\n  status: Status;\n  lastSeen: string;\n};\n\n/** Every camera, in the order the dashboard lists them. */\nexport const CAMERAS: Camera[] = [\n  { id: 'cam-1', name: 'Lobby Entrance', site: 'HQ', status: 'online', lastSeen: '1 min ago' },\n  { id: 'cam-2', name: 'Loading Dock', site: 'Warehouse', status: 'offline', lastSeen: '3 h ago' },\n  { id: 'cam-3', name: 'Parking North', site: 'HQ', status: 'degraded', lastSeen: '4 min ago' },\n  { id: 'cam-4', name: 'Server Room', site: 'HQ', status: 'online', lastSeen: 'just now' },\n  { id: 'cam-5', name: 'Aisle 4', site: 'Store', status: 'online', lastSeen: '2 min ago' },\n  { id: 'cam-6', name: 'Back Office', site: 'Store', status: 'offline', lastSeen: '2 days ago' },\n  { id: 'cam-7', name: 'Lobby Elevator', site: 'HQ', status: 'offline', lastSeen: '25 min ago' },\n  { id: 'cam-8', name: 'Front Gate', site: 'Warehouse', status: 'online', lastSeen: '1 min ago' },\n  { id: 'cam-9', name: 'Checkout Lane', site: 'Store', status: 'degraded', lastSeen: '6 min ago' },\n  { id: 'cam-10', name: 'Warehouse Lobby', site: 'Warehouse', status: 'online', lastSeen: '3 min ago' },\n];\n\n/** The sites, in the order the site filter offers them. */\nexport const SITES = ['HQ', 'Warehouse', 'Store'];\n\nexport const STATUS_LABELS: Record<Status, string> = {\n  online: 'Online',\n  degraded: 'Degraded',\n  offline: 'Offline',\n};\n\n/** One camera, as the dashboard shows it. */\nexport function CameraCard({ camera }: { camera: Camera }) {\n  return (\n    <li className=\"camera-card\" data-status={camera.status}>\n      <span className=\"camera-name\">{camera.name}</span>\n      <span className=\"camera-site\">{camera.site}</span>\n      <span className={`camera-status status-${camera.status}`}>{STATUS_LABELS[camera.status]}</span>\n      <span className=\"camera-seen\">Last seen {camera.lastSeen}</span>\n    </li>\n  );\n}\n\n/** What the dashboard shows instead of cards when no camera matches the filters. */\nexport function EmptyState({ onClear }: { onClear: () => void }) {\n  return (\n    <div className=\"empty\" role=\"status\">\n      <p className=\"empty-text\">No cameras match these filters.</p>\n      <button type=\"button\" className=\"clear-filters\" onClick={onClear}>\n        Clear filters\n      </button>\n    </div>\n  );\n}\n\ntype StatusFilter = 'all' | Status;\n\nexport default function App() {\n  const [search, setSearch] = useState('');\n  const [status, setStatus] = useState<StatusFilter>('all');\n  const [site, setSite] = useState('all');\n  const [offlineOnly, setOfflineOnly] = useState(false);\n\n  // Derived on every render: the filters are the only state.\n  const query = search.trim().toLowerCase();\n  const visible = CAMERAS.filter(\n    (camera) =>\n      camera.name.toLowerCase().includes(query) &&\n      (status === 'all' || camera.status === status) &&\n      (site === 'all' || camera.site === site) &&\n      (!offlineOnly || camera.status === 'offline'),\n  );\n\n  const clearFilters = () => {\n    setSearch('');\n    setStatus('all');\n    setSite('all');\n    setOfflineOnly(false);\n  };\n\n  return (\n    <main className=\"dashboard\">\n      <h1 className=\"dashboard-title\">Cameras</h1>\n      <div className=\"toolbar\">\n        <label className=\"field\">\n          <span className=\"field-label\">Search</span>\n          <input\n            className=\"search\"\n            type=\"search\"\n            placeholder=\"Camera name\"\n            value={search}\n            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setSearch(event.target.value)}\n          />\n        </label>\n        <label className=\"field\">\n          <span className=\"field-label\">Status</span>\n          <select\n            className=\"status-filter\"\n            value={status}\n            onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setStatus(event.target.value as StatusFilter)}\n          >\n            <option value=\"all\">All statuses</option>\n            <option value=\"online\">Online</option>\n            <option value=\"degraded\">Degraded</option>\n            <option value=\"offline\">Offline</option>\n          </select>\n        </label>\n        <label className=\"field\">\n          <span className=\"field-label\">Site</span>\n          <select\n            className=\"site-filter\"\n            value={site}\n            onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setSite(event.target.value)}\n          >\n            <option value=\"all\">All sites</option>\n            {SITES.map((name) => (\n              <option key={name} value={name}>\n                {name}\n              </option>\n            ))}\n          </select>\n        </label>\n        <label className=\"toggle\">\n          <input\n            className=\"offline-only\"\n            type=\"checkbox\"\n            checked={offlineOnly}\n            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setOfflineOnly(event.target.checked)}\n          />\n          Offline only\n        </label>\n      </div>\n      <p className=\"result-count\">\n        Showing {visible.length} of {CAMERAS.length} cameras\n      </p>\n      {visible.length > 0 ? (\n        <ul className=\"camera-grid\">\n          {visible.map((camera) => (\n            <CameraCard key={camera.id} camera={camera} />\n          ))}\n        </ul>\n      ) : (\n        <EmptyState onClear={clearFilters} />\n      )}\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-control-state",
+          "title": "One piece of state per control",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "const [search, setSearch] = useState('');"
+          },
+          "why": "Each control has a single value the user changes. Holding it in state and passing it back as `value` makes the control controlled, so code can reset it.",
+          "alternative": "Read the controls' DOM values with refs when filtering.",
+          "tradeoff": "Refs avoid re-renders while typing, but nothing re-renders the list either, and Clear filters has to write to the DOM by hand."
+        },
+        {
+          "id": "n2-normalized-query",
+          "title": "Normalize the search once",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "const query = search.trim().toLowerCase();"
+          },
+          "why": "Trimming and lower-casing once per render makes the match ignore case and surrounding spaces, and an empty query matches every name.",
+          "alternative": "Normalize inside the filter callback.",
+          "tradeoff": "Same result, but the work repeats for every camera."
+        },
+        {
+          "id": "n3-derived-list",
+          "title": "Derive the visible cameras",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "const visible = CAMERAS.filter("
+          },
+          "why": "The visible list follows from the filters and the data, so it is computed on each render instead of stored. The count and the empty state read the same array.",
+          "alternative": "Keep the filtered list in state and update it in every change handler.",
+          "tradeoff": "A second copy of the data that each handler must keep in step; forgetting one handler leaves a stale list."
+        },
+        {
+          "id": "n4-all-passes",
+          "title": "`all` passes every camera",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "(status === 'all' || camera.status === status) &&"
+          },
+          "why": "Each condition is written so that its neutral value passes everything; the conditions are then joined with `&&`, which makes the filters combine.",
+          "alternative": "Build a list of active filters and test only those.",
+          "tradeoff": "Useful when filters are configurable, but one more structure for four fixed controls."
+        },
+        {
+          "id": "n5-clear",
+          "title": "Clear filters resets the state",
+          "anchor": {
+            "lineStart": 79,
+            "lineEnd": 79,
+            "snippet": "const clearFilters = () => {"
+          },
+          "why": "Because the controls are controlled, setting the four pieces of state back is enough: the inputs, the list and the count all follow.",
+          "alternative": "Remount the toolbar with a new `key`.",
+          "tradeoff": "Resets uncontrolled inputs too, but hides the reset behind a remount and also loses focus."
+        },
+        {
+          "id": "n6-empty-state",
+          "title": "The empty state replaces the grid",
+          "anchor": {
+            "lineStart": 141,
+            "lineEnd": 141,
+            "snippet": "{visible.length > 0 ? ("
+          },
+          "why": "An empty grid gives no feedback; the empty state says why nothing shows and offers the way back.",
+          "alternative": "Render the grid and the message side by side, hiding the message with CSS.",
+          "tradeoff": "Two places to keep in step, and a hidden message can still be read out by assistive technology if hidden wrongly."
+        }
+      ]
+    }
+  }
+}

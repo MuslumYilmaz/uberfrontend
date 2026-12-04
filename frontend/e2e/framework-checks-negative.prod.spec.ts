@@ -117,6 +117,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['vue', 'vue-tictactoe', 'premium'],
   ['vue', 'vue-dialog-on-demand', 'premium'],
   ['react', 'react-calculator', 'premium'],
+  ['react', 'react-dashboard-with-filters'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1167,6 +1168,23 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-chain-shows-raw-result.tsx', fails: ['calc-result-rounding', 'calc-result-too-large-chained'] },
   { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-chained-error-keeps-first-operation.tsx', fails: ['calc-divide-by-zero', 'calc-result-too-large-chained'] },
   { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-point-checked-first.tsx', fails: ['calc-decimal-point', 'calc-equals-once'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-case-sensitive-search.tsx', fails: ['dash-search', 'dash-combine', 'dash-count', 'dash-empty-state'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-untrimmed-search.tsx', fails: ['dash-search'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-search-reads-site.tsx', fails: ['dash-empty-state', 'dash-clear-filters'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-all-not-handled.tsx', fails: ['dash-search', 'dash-status', 'dash-site', 'dash-offline-only', 'dash-combine', 'dash-count', 'dash-empty-state', 'dash-clear-filters', 'dash-wide-layout', 'dash-wide-layout-large', 'dash-narrow-layout'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-status-label-compared.tsx', fails: ['dash-status', 'dash-combine', 'dash-empty-state'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-any-filter-matches.tsx', fails: ['dash-combine', 'dash-count', 'dash-empty-state', 'dash-clear-filters'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-search-reads-every-field.tsx', fails: ['dash-search'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-prefix-search.tsx', fails: ['dash-search'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-search-reads-id.tsx', fails: ['dash-search'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-regex-search.tsx', fails: ['dash-search'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-offline-replaces-status.tsx', fails: ['dash-count', 'dash-empty-state', 'dash-clear-filters'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-sorted-by-name.tsx', fails: ['dash-search', 'dash-status', 'dash-site', 'dash-offline-only', 'dash-combine'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-count-of-shown.tsx', fails: ['dash-count'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-no-empty-state.tsx', fails: ['dash-empty-state', 'dash-clear-filters'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-uncontrolled-search.tsx', fails: ['dash-clear-filters'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-clear-keeps-checkbox.tsx', fails: ['dash-clear-filters'] },
+  { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-clear-keeps-selects.tsx', fails: ['dash-clear-filters'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

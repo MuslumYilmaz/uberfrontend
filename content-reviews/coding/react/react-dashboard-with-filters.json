@@ -1,0 +1,56 @@
+{
+  "id": "react-dashboard-with-filters",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "846f24f223b198f0e2a78757ead190099d23c5b40f59768c3283adee1a8a1068",
+  "pageHash": "d462c925ada2aa7a1473575594bae1158d0443deb38f47eb81708983817dd71a",
+  "checksHash": "4eaa07556352238207fd5ca55e31933d7a7f1d2d0f572db7efbdae4dd122ee4b",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 11,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps, not tested: the widths of the three columns (the checks count columns and rows, so unequal widths such as 2fr 1fr 1fr pass); a search that drops the spaces inside its text; a search box that stores its text trimmed, so no space can be typed between words; and uncontrolled controls reset by remounting the toolbar, which no check can tell from controlled ones. Every other wrong solution the reviews found fails a check, and the mistakes among them that live in App.tsx are kept as wrong-solution fixtures.",
+    "B4": "Task 1 says the search keeps cameras whose name contains its text, ignoring case and spaces at either end. A literal dot, which no name contains, and the space kept inside lobby e follow from that sentence."
+  }
+}

@@ -535,6 +535,7 @@
 /react/coding/react-contact-form-starter
 /react/coding/react-countdown-timer
 /react/coding/react-counter
+/react/coding/react-dashboard-with-filters
 /react/coding/react-debounced-search
 /react/coding/react-debug-api-misuse
 /react/coding/react-debug-double-render

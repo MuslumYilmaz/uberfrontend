@@ -1768,6 +1768,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
+    "route": "/react/coding/react-dashboard-with-filters"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Dice Roller That Counts Up to Its Roll",
     "route": "/react/coding/react-dice-roller"
   },
