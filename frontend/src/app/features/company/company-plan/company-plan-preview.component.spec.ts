@@ -239,8 +239,9 @@ describe('CompanyPlanPreviewComponent', () => {
     });
 
     it('leaves a badged warm-up outside the plan out of the Pressure Mode count', () => {
-      // Agoda for tomorrow: the plan holds no Pressure Mode task, and its free warm-up, the fetch-and-render task, does.
-      setup({ companies: 'agoda', when: 'tomorrow', level: 'mid' });
+      // Datadog for tomorrow: the plan holds no Pressure Mode task, and its free warm-up, the fetch-and-render task, does.
+      // (Agoda's tomorrow plan used to show this, until the free stairs task filled its open slots.)
+      setup({ companies: 'datadog', when: 'tomorrow', level: 'mid' });
       const component = fixture.componentInstance;
       const plan = component.plan()!;
       const warmup = component.openTasks().find((row) => row.why === 'Free warm-up, outside your plan' && row.task.pressure);
