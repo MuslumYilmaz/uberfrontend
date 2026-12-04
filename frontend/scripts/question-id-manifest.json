@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T11:48:50.148Z",
+  "generatedAt": "2026-12-04T12:21:21.577Z",
   "entries": [
     {
       "tech": "angular",
@@ -1380,6 +1380,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-poll-until",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-product-of-others-and-rotate",
       "file": "javascript/coding.json"
     },
     {

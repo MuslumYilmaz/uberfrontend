@@ -1,0 +1,127 @@
+{
+  "questionId": "js-product-of-others-and-rotate",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertNumbers(nums, name) {\n  if (!Array.isArray(nums)) {\n    throw new TypeError(`${name} expects an array of numbers`);\n  }\n  for (const value of nums) {\n    if (typeof value !== 'number' || !Number.isFinite(value)) {\n      throw new TypeError(`${name} expects every element to be a finite number`);\n    }\n  }\n}\n\nfunction assertShift(k, name) {\n  if (typeof k !== 'number' || !Number.isInteger(k)) {\n    throw new TypeError(`${name} expects k to be an integer`);\n  }\n}\n\nfunction normalizeShift(k, length) {\n  return length === 0 ? 0 : ((k % length) + length) % length;\n}\n\nfunction productOfOthers(nums) {\n  assertNumbers(nums, 'productOfOthers');\n  const result = new Array(nums.length).fill(1);\n  let before = 1;\n  for (let i = 0; i < nums.length; i++) {\n    result[i] = before;\n    before *= nums[i];\n  }\n  let after = 1;\n  for (let i = nums.length - 1; i >= 0; i--) {\n    result[i] *= after;\n    after *= nums[i];\n  }\n  return result;\n}\n\nfunction rotate(nums, k) {\n  assertNumbers(nums, 'rotate');\n  assertShift(k, 'rotate');\n  const shift = normalizeShift(k, nums.length);\n  return [...nums.slice(nums.length - shift), ...nums.slice(0, nums.length - shift)];\n}\n\nfunction reverseRange(nums, from, to) {\n  while (from < to) {\n    [nums[from], nums[to]] = [nums[to], nums[from]];\n    from++;\n    to--;\n  }\n}\n\nfunction rotateInPlace(nums, k) {\n  assertNumbers(nums, 'rotateInPlace');\n  assertShift(k, 'rotateInPlace');\n  const shift = normalizeShift(k, nums.length);\n  reverseRange(nums, 0, nums.length - 1);\n  reverseRange(nums, 0, shift - 1);\n  reverseRange(nums, shift, nums.length - 1);\n  return nums;\n}\n\nconst arrays = { productOfOthers, rotate, rotateInPlace };\nexport default arrays;\n",
+      "nodes": [
+        {
+          "id": "d1-prefix-products-first",
+          "title": "Write the product of everything before each position",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "    result[i] = before;"
+          },
+          "why": "After the forward pass, result[i] holds the product of nums[0..i-1]; the element itself is multiplied into the running product only after it has been written out, which is what excludes it.",
+          "alternative": "Compute the whole product and divide by each element.",
+          "tradeoff": "Divides by zero for any array holding a 0; the two-pass form never divides."
+        },
+        {
+          "id": "d2-multiply-in-the-suffix",
+          "title": "Multiply in the product of everything after it on the way back",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "    result[i] *= after;"
+          },
+          "why": "The backward pass carries the product of nums[i+1..] so each position ends up as prefix times suffix, with a single extra variable instead of a second array.",
+          "alternative": "Build a suffix array first, then combine.",
+          "tradeoff": "Same time, one more array of n numbers."
+        },
+        {
+          "id": "d3-normalise-the-shift",
+          "title": "Normalise k into 0..length-1 before anything else",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "  return length === 0 ? 0 : ((k % length) + length) % length;"
+          },
+          "why": "A k above the length wraps, a negative k becomes the equivalent right rotation, and the empty array gets a shift of 0 without a division by zero; every later line can then assume a small non-negative shift.",
+          "alternative": "Rotate one step at a time, k times.",
+          "tradeoff": "O(n * k) and still wrong for negative k without extra handling."
+        },
+        {
+          "id": "d4-last-shift-elements-first",
+          "title": "Put the last shift elements in front",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "  return [...nums.slice(nums.length - shift), ...nums.slice(0, nums.length - shift)];"
+          },
+          "why": "A right rotation by shift moves the tail of that length to the front; two slices and a spread say exactly that and leave the input untouched.",
+          "alternative": "Map each index to its source.",
+          "tradeoff": "Equivalent; the index form is what the in-place versions need."
+        },
+        {
+          "id": "d5-three-reversals",
+          "title": "Reverse the whole array, then each of the two blocks",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "  reverseRange(nums, 0, shift - 1);"
+          },
+          "why": "Reversing everything puts the tail block at the front but backwards; reversing each block separately restores their internal order, all with swaps and no extra array.",
+          "alternative": "Copy the array and write back.",
+          "tradeoff": "Linear too, but it needs O(n) extra memory, which an in-place rotation is meant to avoid."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertNumbers(nums, name) {\n  if (!Array.isArray(nums)) {\n    throw new TypeError(`${name} expects an array of numbers`);\n  }\n  for (const value of nums) {\n    if (typeof value !== 'number' || !Number.isFinite(value)) {\n      throw new TypeError(`${name} expects every element to be a finite number`);\n    }\n  }\n}\n\nfunction assertShift(k, name) {\n  if (typeof k !== 'number' || !Number.isInteger(k)) {\n    throw new TypeError(`${name} expects k to be an integer`);\n  }\n}\n\nfunction normalizeShift(k, length) {\n  return length === 0 ? 0 : ((k % length) + length) % length;\n}\n\nfunction productOfOthers(nums) {\n  assertNumbers(nums, 'productOfOthers');\n  let zeros = 0;\n  let productOfNonZeros = 1;\n  for (const value of nums) {\n    if (value === 0) {\n      zeros++;\n    } else {\n      productOfNonZeros *= value;\n    }\n  }\n  return nums.map((value) => {\n    if (zeros > 1) {\n      return 0;\n    }\n    if (zeros === 1) {\n      return value === 0 ? productOfNonZeros : 0;\n    }\n    return productOfNonZeros / value;\n  });\n}\n\nfunction rotate(nums, k) {\n  assertNumbers(nums, 'rotate');\n  assertShift(k, 'rotate');\n  const shift = normalizeShift(k, nums.length);\n  const result = new Array(nums.length);\n  for (let i = 0; i < nums.length; i++) {\n    result[(i + shift) % nums.length] = nums[i];\n  }\n  return result;\n}\n\nfunction rotateInPlace(nums, k) {\n  assertNumbers(nums, 'rotateInPlace');\n  assertShift(k, 'rotateInPlace');\n  const n = nums.length;\n  const shift = normalizeShift(k, n);\n  if (shift === 0) {\n    return nums;\n  }\n  let moved = 0;\n  for (let start = 0; moved < n; start++) {\n    let current = start;\n    let carried = nums[start];\n    do {\n      const next = (current + shift) % n;\n      const displaced = nums[next];\n      nums[next] = carried;\n      carried = displaced;\n      current = next;\n      moved++;\n    } while (current !== start);\n  }\n  return nums;\n}\n\nconst arrays = { productOfOthers, rotate, rotateInPlace };\nexport default arrays;\n",
+      "nodes": [
+        {
+          "id": "d1-count-the-zeros",
+          "title": "Count the zeros and multiply only the non-zeros",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "      zeros++;"
+          },
+          "why": "The number of zeros decides the whole answer: two or more make every product 0, one makes only its own position non-zero, none allows division.",
+          "alternative": "Prefix and suffix passes as in approach 1.",
+          "tradeoff": "Approach 1 is division-free and just as fast; this form is the one people reach for when they start from 'total divided by each'."
+        },
+        {
+          "id": "d2-divide-only-when-nothing-is-zero",
+          "title": "Divide only in the no-zero case",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "    return productOfNonZeros / value;"
+          },
+          "why": "Dividing is safe once every element is known to be non-zero; the earlier branches have already returned for every array that contains a 0.",
+          "alternative": "Divide unconditionally.",
+          "tradeoff": "Infinity and NaN for any input with a 0."
+        },
+        {
+          "id": "d3-write-to-the-destination-index",
+          "title": "Write each element straight to its destination",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "    result[(i + shift) % nums.length] = nums[i];"
+          },
+          "why": "Element i lands at (i + shift) mod n; one pass fills the new array without slicing.",
+          "alternative": "Two slices and a spread.",
+          "tradeoff": "Equivalent; the index form generalises to the in-place cycle walk."
+        },
+        {
+          "id": "d4-follow-each-cycle",
+          "title": "Follow each cycle until it returns to its start",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "    } while (current !== start);"
+          },
+          "why": "Carrying one value along a cycle of destinations moves every element of that cycle with one temporary; counting moved elements tells the outer loop when all n have been placed.",
+          "alternative": "Three reversals as in approach 1.",
+          "tradeoff": "Both are linear and constant-memory; the reversals are easier to get right, the cycles are the classic follow-up."
+        }
+      ]
+    }
+  }
+}

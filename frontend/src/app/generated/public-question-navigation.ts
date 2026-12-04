@@ -946,6 +946,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Product of the Other Elements and Array Rotation",
+    "route": "/javascript/coding/js-product-of-others-and-rotate"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Promise.any (First Fulfilled)",
     "route": "/javascript/coding/js-promise-any"
   },

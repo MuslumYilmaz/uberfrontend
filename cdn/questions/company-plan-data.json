@@ -2262,6 +2262,19 @@
         "algo"
       ]
     },
+    "js-product-of-others-and-rotate": {
+      "id": "js-product-of-others-and-rotate",
+      "title": "Product of the Other Elements and Array Rotation",
+      "route": "/javascript/coding/js-product-of-others-and-rotate",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-promise-all": {
       "id": "js-promise-all",
       "title": "Implement Promise.all",
@@ -6791,6 +6804,9 @@
             },
             {
               "id": "js-median-of-array"
+            },
+            {
+              "id": "js-product-of-others-and-rotate"
             },
             {
               "id": "js-selector-polyfill-qsa-3"
@@ -16644,6 +16660,9 @@
             },
             {
               "id": "js-ways-to-climb-stairs"
+            },
+            {
+              "id": "js-product-of-others-and-rotate"
             }
           ]
         },
@@ -16749,6 +16768,9 @@
             },
             {
               "id": "js-color-contrast-ratio"
+            },
+            {
+              "id": "js-product-of-others-and-rotate"
             },
             {
               "id": "react-like-button"

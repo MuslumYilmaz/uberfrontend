@@ -6396,6 +6396,26 @@
     "assetRef": "questions/javascript/trivia.json#js-var-hoisting-shadowing-output"
   },
   {
+    "id": "js-product-of-others-and-rotate",
+    "family": "question",
+    "title": "Product of the Other Elements and Array Rotation",
+    "route": "/javascript/coding/js-product-of-others-and-rotate",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Two array questions from front-end loops: productOfOthers(nums) returns a new array where each position holds the product of every other element, so [3, 4, 5] becomes [20, 15, 12], and it must work when the array holds zeros; rotate(nums, k) returns a new array rotated right by k, with a negative k rotating left and any k taken modulo the length; rotateInPlace(nums, k) does the same to the given array itself and returns that same array.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-product-of-others-and-rotate"
+  },
+  {
     "id": "js-promise-combinators-all-allsettled-race-any",
     "family": "question",
     "title": "Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)",

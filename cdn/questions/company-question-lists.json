@@ -3161,8 +3161,11 @@
           "latest": "2019-12",
           "newUntil": "2020-02-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-product-of-others-and-rotate",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -16247,8 +16250,11 @@
           "latest": "2020-11",
           "newUntil": "2021-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-product-of-others-and-rotate",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

@@ -9242,6 +9242,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-product-of-others-and-rotate-passes',
+    questionId: 'js-product-of-others-and-rotate',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['product of the other elements', 'zeros and negatives', 'decimals in the product', 'wrapping k', 'negative k', 'single-element', 'changes the given array', '1,200,000', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-product-of-others-and-rotate-passes',
+      title: 'Prefix times suffix; normalise k before rotating',
+      why: buildProgressAwareWhy(snapshot, 'The product of the others is the product of everything before a position times everything after it, which two passes give without dividing; a rotation only makes sense once k is reduced to 0..length-1, which also turns a negative k into a right rotation.'),
+      actions: [
+        'productOfOthers: write the running product of earlier elements in a forward pass, then multiply in the running product of later elements in a backward pass; dividing a total breaks as soon as the array holds a 0.',
+        'Compute shift = ((k % n) + n) % n (0 for an empty array); rotate returns the last shift elements followed by the rest.',
+        'rotateInPlace: reverse the whole array, then the first shift elements, then the remainder, and return the same array.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-product-of-others-and-rotate-default',
+    questionId: 'js-product-of-others-and-rotate',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-product-of-others-and-rotate-default',
+      title: 'Settle the shape of each answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects new arrays from productOfOthers and rotate, the same array object back from rotateInPlace, and a TypeError for a non-array, a non-finite element or a non-integer k.'),
+      actions: [
+        'Return [] for an empty array and [1] for the product of a single element; rotateInPlace must return the array it was given, mutated.',
+        'Never write to the input of productOfOthers or rotate, not even temporarily, and return a new array every time.',
+        'Throw a `TypeError` for a non-array, a non-finite number, or a k that is not an integer, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

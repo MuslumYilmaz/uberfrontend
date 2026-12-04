@@ -4936,6 +4936,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Rotate an array',
         question: 'Rotate the elements of an array.',
         sources: [TESLA_C1_SDE1_2020],
+        practice: { label: 'Product of the other elements and array rotation', path: '/javascript/coding/js-product-of-others-and-rotate' },
       },
       {
         id: 'ways-to-reach-nth-stair',
@@ -8042,6 +8043,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Product of the other elements',
         question: 'Turn [3, 4, 5] into [20, 15, 12], so that each position holds the product of the other elements.',
         sources: [APPLE_HYDERABAD_2019],
+        practice: { label: 'Product of the other elements and array rotation', path: '/javascript/coding/js-product-of-others-and-rotate' },
       },
       {
         id: 'promises-in-sequence',

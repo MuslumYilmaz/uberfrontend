@@ -336,6 +336,7 @@
 /javascript/coding/js-once
 /javascript/coding/js-palindrome-check
 /javascript/coding/js-poll-until
+/javascript/coding/js-product-of-others-and-rotate
 /javascript/coding/js-promise-all
 /javascript/coding/js-promise-any
 /javascript/coding/js-promise-polyfill
