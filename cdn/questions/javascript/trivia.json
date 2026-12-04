@@ -15413,5 +15413,156 @@
       "factCheckedAt": "2026-12-04",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "js-html2canvas-how-it-works",
+    "title": "How does html2canvas work, and why isn't its output a real screenshot?",
+    "description": "html2canvas does not capture pixels. It clones the document into a hidden iframe, reads each element's computed styles and layout boxes, and repaints them on a canvas with the 2D drawing API, in CSS painting order. Its limits follow from that: cross-origin images are skipped or taint the canvas, CSS it has no code for is missing, and fonts, scroll areas and canvas size need care.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "dom",
+      "rendering",
+      "css",
+      "images",
+      "cors",
+      "same-origin",
+      "security",
+      "fonts",
+      "stacking-context",
+      "web-apis"
+    ],
+    "importance": 3,
+    "companies": [
+      "shopee"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-camera'></i> <strong>It redraws the page instead of photographing it</strong>\n\n<code>html2canvas(element, options)</code> returns a promise for a <code>&lt;canvas&gt;</code>, but it never reads pixels from the screen: a page's JavaScript cannot do that without asking the user. It rebuilds the element from the DOM instead. It copies the document into a hidden iframe, lets the browser compute styles and layout for the copy, then paints its own picture of every box, image and line of text with the Canvas 2D API. Its documentation says the same thing in other words: the script builds a representation of the page from what it reads in the DOM, so it renders correctly only the CSS properties it understands.\n\nThat design explains each complaint about the library: cross-origin images that come out blank or break the export, CSS effects that are missing, text in an unexpected font, scroll areas that are cut off, and long pages that produce an empty canvas."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>The pipeline in version 1.4.1</strong>\n\nOne call runs six steps, and each limit further down comes from one of them:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Step",
+            "What it does",
+            "What follows"
+          ],
+          "rows": [
+            [
+              "Clone",
+              "Copies the whole document into a hidden iframe as large as the window, without <code>&lt;script&gt;</code> elements and without elements marked <code>data-html2canvas-ignore</code> or matched by <code>ignoreElements</code>. Pseudo-elements become real elements, canvases are copied pixel by pixel, a video becomes its current frame, and scroll positions are restored.",
+              "Your page is never modified, and <code>onclone</code> can change the copy before anything is drawn."
+            ],
+            [
+              "Wait",
+              "Waits for <code>document.fonts.ready</code> in the copy, then calls <code>onclone(clonedDocument, clonedElement)</code>.",
+              "Text is measured after the copy has finished loading fonts."
+            ],
+            [
+              "Parse",
+              "Walks the copy, reads <code>getComputedStyle</code> for every visible element into its own style object, measures boxes with <code>getBoundingClientRect</code> and each word with a DOM range, and starts loading images.",
+              "Layout comes from the browser, but any property without a parser is ignored."
+            ],
+            [
+              "Order",
+              "Sorts elements into stacking contexts by position, <code>z-index</code>, <code>opacity</code> and <code>transform</code>.",
+              "Overlapping elements follow the CSS painting order."
+            ],
+            [
+              "Paint",
+              "Draws backgrounds, borders, shadows, images and text (<code>fillText</code>) on a canvas of the element's size times <code>scale</code>, which defaults to <code>window.devicePixelRatio</code>.",
+              "Output is sharp on high-density screens, and the canvas is two or three times larger in each direction."
+            ],
+            [
+              "Clean up",
+              "Removes the iframe and resolves the promise with the canvas.",
+              "Call <code>toBlob</code> or <code>toDataURL</code> to turn the canvas into a file."
+            ]
+          ],
+          "caption": "What one html2canvas call does (version 1.4.1)",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The order step follows the CSS painting order: the stacking context's own background first, then layers with a negative <code>z-index</code>, block content, floats, inline content, and positioned layers last. It forms stacking contexts only from position with <code>z-index</code>, from <code>opacity</code> and from <code>transform</code>; it does not read <code>filter</code> or <code>isolation</code>, which also create stacking contexts in the browser, so layering that depends on them can differ in the output. The <a href=\"/css/trivia/css-z-index\">z-index answer</a> covers how stacking contexts form."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: capturing a share card</strong>\n\nThe options that matter in production are about images, scale and the copy:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import html2canvas from 'html2canvas';\n\nexport async function captureCard(card) {\n  const canvas = await html2canvas(card, {\n    useCORS: true, // request cross-origin images with CORS\n    backgroundColor: null, // keep transparent corners transparent (default: white)\n    scale: Math.min(window.devicePixelRatio, 2), // cap the pixel count\n    ignoreElements: (element) => element.classList.contains('share-button'),\n    onclone: (clonedDocument, clonedCard) => {\n      // Runs on the copy only: show every row of the scrolling list\n      const rows = clonedCard.querySelector('.order-rows');\n      if (rows) {\n        rows.style.maxHeight = 'none';\n        rows.style.overflow = 'visible';\n      }\n    },\n  });\n\n  // toBlob throws a SecurityError on a tainted canvas, which rejects this promise\n  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-image'></i> <strong>Cross-origin images: skipped, loaded with CORS, or tainting</strong>\n\nA canvas that has drawn image data from another origin without CORS approval is tainted: after that, <code>getImageData()</code>, <code>toDataURL()</code> and <code>toBlob()</code> throw a <code>SecurityError</code>. html2canvas cannot get around that rule, so each image from another origin takes one of four paths:\n\n- <strong>Default:</strong> with <code>allowTaint: false</code> and no <code>useCORS</code> or <code>proxy</code>, the image is not drawn at all. The capture succeeds and shows an empty box where the picture was.\n- <strong><code>useCORS: true</code>:</strong> html2canvas loads the image again with <code>crossOrigin = 'anonymous'</code>. That works only when the image server answers with an <code>Access-Control-Allow-Origin</code> header that allows your page; otherwise the load fails and the image is left out.\n- <strong><code>proxy</code>:</strong> html2canvas requests the image through your own endpoint, as <code>proxy?url=…</code>, and draws the result as same-origin data.\n- <strong><code>allowTaint: true</code>:</strong> the image is drawn without CORS. The canvas looks right on screen, and the first <code>toBlob</code> or <code>toDataURL</code> call throws; Chrome's message is <em>Tainted canvases may not be exported</em>.\n\nTwo related cases come from the same-origin rules. A canvas on the page that already holds cross-origin pixels cannot be copied, and an <code>&lt;iframe&gt;</code> from another origin cannot be read, so it comes out as an empty box. html2canvas loads data URLs and blob URLs directly. The <a href=\"/javascript/trivia/js-secure-cors-handling\">CORS answer</a> covers the server side of the header."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-paintbrush'></i> <strong>CSS that never reaches the canvas</strong>\n\nEach CSS feature has to be written into html2canvas by hand, and its FAQ says it will never have full CSS support. The features page lists <code>filter</code>, <code>mix-blend-mode</code>, <code>background-blend-mode</code>, <code>object-fit</code>, <code>writing-mode</code>, <code>border-image</code>, <code>zoom</code> and <code>repeating-linear-gradient()</code> as unsupported, <code>transform</code> as partly supported, and <code>background-clip: text</code> as not supported. The list is not fully current: it also names <code>box-shadow</code>, which the 1.4.1 renderer does draw. In practice:\n\n- A product photo with <code>object-fit: cover</code> is drawn stretched to fill its box, because the whole image is scaled into the content box.\n- A blur or a drop shadow made with <code>filter</code> is missing.\n- Gradient text made with <code>background-clip: text</code> turns into a gradient that fills the whole box.\n\nCheck the features list before you design a component that has to export well, or fix the copy in <code>onclone</code>: swap the stretched image for a pre-cropped one, or replace an effect with a property that html2canvas draws."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-font'></i> <strong>Fonts, scroll areas and size</strong>\n\n- <strong>Fonts.</strong> The browser lays out the text in the copy, and html2canvas measures each word there with a DOM range. It then paints the words with <code>fillText</code> and a font string built from the computed family, size, weight and style. It keeps <code>small-caps</code> but drops other <code>font-variant</code> values, and with <code>letter-spacing</code> it draws one character at a time. It waits for <code>document.fonts.ready</code> in its copy, and the usual canvas advice still applies: load web fonts before drawing with them, for example by awaiting <code>document.fonts.ready</code> in the page before the capture.\n- <strong>Scroll areas.</strong> The copy is laid out in an iframe as wide and tall as the window (<code>windowWidth</code> and <code>windowHeight</code>, which also decide which media queries match). Scroll positions are copied, so a scrolling panel is drawn as it is scrolled, clipped to its box, and the rows outside it are missing. To capture them, remove the height limit in <code>onclone</code>, as in the example. Capturing <code>document.body</code> covers the whole document, not only the viewport, and <code>scrollX</code> and <code>scrollY</code> set the scroll position used for elements with <code>position: fixed</code>.\n- <strong>Size.</strong> The canvas is the element's size times <code>scale</code>. Browsers cap canvas dimensions; the html2canvas FAQ lists 32,767 pixels per side for Chrome and Firefox, and a capture over the cap comes back empty or cut off. A page 20,000 pixels tall at a device pixel ratio of 2 needs a canvas 40,000 pixels tall, so lower <code>scale</code> or capture in parts."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- <strong>Turning on <code>allowTaint</code> to make a missing image appear.</strong> The preview looks fixed, and the export or upload then throws. Fix the image host's CORS header and use <code>useCORS</code>, or load the image through a proxy.\n- <strong>Trusting it for bug-report screenshots.</strong> A feedback widget that attaches an html2canvas capture shows the library's rendering, not the user's screen, so a missing image or effect in the report can come from html2canvas rather than the page.\n- <strong>Capturing a tall page on a high-density screen.</strong> At the default <code>scale</code>, the canvas can pass the browser's size cap and come back empty.\n- <strong>Capturing a WebGL canvas created without <code>preserveDrawingBuffer: true</code>.</strong> It can come out blank, and html2canvas logs a warning about it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>What the interviewer may ask next</strong>\n\n<em>Why not take a real screenshot from JavaScript?</em> The web platform has no silent screenshot API. <code>getDisplayMedia()</code> records what is actually on screen, but the user has to pick a screen, window or tab and grant permission, and the call needs a user gesture. On a server, a headless browser renders with a real engine, for example Playwright's <code>page.screenshot({ fullPage: true })</code> or <code>locator.screenshot()</code>. html2canvas trades accuracy for working without a prompt and without a server.\n\n<em>useCORS or allowTaint?</em> <code>useCORS</code>, when you can make the image host send <code>Access-Control-Allow-Origin</code>, or a proxy when you cannot. <code>allowTaint</code> only helps when nobody reads the canvas back, which rules out saving or uploading the image.\n\n<em>How do you debug an export with a blank picture?</em> Keep <code>logging</code> on (it is on by default) and read the console, then check the image request in the Network panel. A missing CORS header means a server change or a proxy, and a slow image can hit <code>imageTimeout</code>, 15 seconds by default.\n\n<em>toBlob or toDataURL?</em> <code>toBlob</code>: it gives you binary data for an upload or an object URL, while <code>toDataURL</code> builds a base64 string about a third larger. The <a href=\"/javascript/trivia/js-base64-inline-images\">base64 answer</a> covers why.\n\n<em>Is it a safe choice for production?</em> Its README still calls the script experimental and does not recommend it for production, and the latest release, 1.4.1, is from January 2022. It suits exports where an approximate picture is acceptable; test the exact components you export in the browsers you support. The FAQ also advises against it in browser extensions, which have native screenshot APIs, and the README says it is not suitable for Node.js."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nhtml2canvas clones the document, lets the browser lay out the copy, reads computed styles and boxes, and repaints everything on a canvas in CSS painting order. It is a second rendering, not a screenshot: images from other origins need CORS or a proxy, some CSS never appears, fonts have to be loaded, scroll areas need expanding in <code>onclone</code>, and the canvas size has a ceiling."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "How html2canvas Works and Why Images Come Out Blank",
+      "description": "Interview answer: html2canvas clones the DOM, reads computed styles, repaints them on a canvas. Why cross-origin images, CSS effects and tall pages fail."
+    },
+    "incidentCard": {
+      "title": "Blank Image Export Check",
+      "scenario": "A Share as image button runs html2canvas on a product card and uploads the result of canvas.toBlob(). Text and prices come out fine, but the product photo, served from a separate image CDN domain, is an empty box. Turning on allowTaint makes the photo appear in the preview, and then the upload fails with a SecurityError. What is the right fix?",
+      "options": [
+        {
+          "id": "wait-longer-for-image",
+          "label": "The photo has not loaded when html2canvas starts; set imageTimeout to 0 so html2canvas waits as long as the image needs, and keep allowTaint on."
+        },
+        {
+          "id": "export-in-a-worker",
+          "label": "toBlob runs on the main thread and the browser blocks it for large canvases; move the export to an OffscreenCanvas in a Web Worker so the SecurityError goes away."
+        },
+        {
+          "id": "serve-image-with-cors",
+          "label": "The photo is cross-origin, so html2canvas skips it by default, and allowTaint only lets it taint the canvas, which blocks toBlob. Serve the image with an Access-Control-Allow-Origin header and set useCORS: true, or load it through a same-origin proxy."
+        }
+      ],
+      "correctOptionId": "serve-image-with-cors",
+      "rereadPrompt": "Not quite. Re-read the cross-origin images section: without CORS approval the photo is either skipped or taints the canvas, and a tainted canvas cannot be exported, whatever the timeout."
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-html2canvas-how-it-works.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-html2canvas-how-it-works.json",
+      "primaryKeyword": "how html2canvas works",
+      "searchIntent": "A developer or candidate wants to know how html2canvas captures an element, and why images, some CSS, fonts or long pages come out wrong.",
+      "readerPromise": "You can describe the clone, parse and paint pipeline of html2canvas, and explain each common failure (blank cross-origin images, tainted exports, missing CSS, cut-off scroll areas, empty large canvases) with its fix.",
+      "uniqueAngle": "Walks through the html2canvas 1.4.1 source step by step and ties every project failure to one step of the pipeline, instead of listing options.",
+      "factCheckedAt": "2026-12-04",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

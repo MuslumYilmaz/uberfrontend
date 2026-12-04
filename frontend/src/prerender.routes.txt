@@ -458,6 +458,7 @@
 /javascript/trivia/js-garbage-collection-and-gc-pauses
 /javascript/trivia/js-higher-order-function
 /javascript/trivia/js-hoisting
+/javascript/trivia/js-html2canvas-how-it-works
 /javascript/trivia/js-http2-vs-http1-keep-alive
 /javascript/trivia/js-intl-datetime-timezone
 /javascript/trivia/js-iteration-vs-recursion

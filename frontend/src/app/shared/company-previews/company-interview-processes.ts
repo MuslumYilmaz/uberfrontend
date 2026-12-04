@@ -14487,6 +14487,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'How html2canvas works',
         question: 'You used html2canvas in a project: how does the library work?',
         sources: [SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'How html2canvas works', path: '/javascript/trivia/js-html2canvas-how-it-works' },
       },
       {
         id: 'component-render-optimisation',

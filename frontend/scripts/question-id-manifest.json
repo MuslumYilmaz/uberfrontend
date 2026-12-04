@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:09:33.079Z",
+  "generatedAt": "2026-12-04T21:10:47.399Z",
   "entries": [
     {
       "tech": "angular",
@@ -2106,6 +2106,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-hoisting",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-html2canvas-how-it-works",
       "file": "javascript/trivia.json"
     },
     {

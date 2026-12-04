@@ -14503,8 +14503,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-html2canvas-how-it-works",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

@@ -1288,6 +1288,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How does html2canvas work, and why isn't its output a real screenshot?",
+    "route": "/javascript/trivia/js-html2canvas-how-it-works"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How should a front-end handle streaming data from an AI model?",
     "route": "/javascript/trivia/ai-streaming-data-handling"
   },

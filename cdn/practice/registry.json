@@ -5355,6 +5355,32 @@
     "assetRef": "questions/javascript/trivia.json#web-performance-optimize-load-time"
   },
   {
+    "id": "js-html2canvas-how-it-works",
+    "family": "question",
+    "title": "How does html2canvas work, and why isn't its output a real screenshot?",
+    "route": "/javascript/trivia/js-html2canvas-how-it-works",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "html2canvas does not capture pixels. It clones the document into a hidden iframe, reads each element's computed styles and layout boxes, and repaints them on a canvas with the 2D drawing API, in CSS painting order.",
+    "tags": [
+      "dom",
+      "rendering",
+      "css",
+      "images",
+      "cors",
+      "same-origin",
+      "security",
+      "fonts",
+      "stacking-context",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-html2canvas-how-it-works"
+  },
+  {
     "id": "ai-streaming-data-handling",
     "family": "question",
     "title": "How should a front-end handle streaming data from an AI model?",
