@@ -345,6 +345,7 @@
 /javascript/coding/js-object-create
 /javascript/coding/js-once
 /javascript/coding/js-palindrome-check
+/javascript/coding/js-pattern-matching
 /javascript/coding/js-poll-until
 /javascript/coding/js-primes-and-multiplication
 /javascript/coding/js-product-of-others-and-rotate

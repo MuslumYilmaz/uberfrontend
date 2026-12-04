@@ -6738,8 +6738,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-pattern-matching",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

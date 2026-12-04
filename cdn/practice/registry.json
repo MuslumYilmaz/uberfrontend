@@ -6467,6 +6467,26 @@
     "assetRef": "questions/javascript/trivia.json#js-passing-by-value-and-by-reference"
   },
   {
+    "id": "js-pattern-matching",
+    "family": "question",
+    "title": "Pattern Matching Without Regular Expressions",
+    "route": "/javascript/coding/js-pattern-matching",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Two pattern matchers in JavaScript written without regular expressions: wildcardMatch handles a one-character wildcard and a wildcard for any run, and regexLikeMatch handles a dot and a repeating star, both matching the whole text and both fast on long texts with patterns full of stars.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-pattern-matching"
+  },
+  {
     "id": "js-performance-profiling-workflow",
     "family": "question",
     "title": "Performance Profiling Workflow (Browser DevTools)",

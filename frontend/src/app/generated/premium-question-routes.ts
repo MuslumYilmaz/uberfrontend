@@ -83,6 +83,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-min-stack-and-sort-a-stack",
   "/javascript/coding/js-named-task-scheduler",
   "/javascript/coding/js-palindrome-check",
+  "/javascript/coding/js-pattern-matching",
   "/javascript/coding/js-promise-all",
   "/javascript/coding/js-promise-polyfill",
   "/javascript/coding/js-querystring-parse-3",

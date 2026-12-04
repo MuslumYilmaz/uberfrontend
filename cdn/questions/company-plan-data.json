@@ -45,7 +45,7 @@
       "react": 56,
       "angular": 23,
       "vue": 23,
-      "javascript": 83,
+      "javascript": 84,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2335,6 +2335,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-pattern-matching": {
+      "id": "js-pattern-matching",
+      "title": "Pattern Matching Without Regular Expressions",
+      "route": "/javascript/coding/js-pattern-matching",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "algo",
         "js"
@@ -10530,6 +10543,20 @@
               "rounds": [
                 "technical-screen",
                 "react-live-coding",
+                "second-coding-round"
+              ]
+            },
+            {
+              "id": "js-pattern-matching",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-10",
+                "approx": true
+              },
+              "rounds": [
+                "technical-screen",
+                "react-live-coding",
+                "take-home-project",
                 "second-coding-round"
               ]
             },

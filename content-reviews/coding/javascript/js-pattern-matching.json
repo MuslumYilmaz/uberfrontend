@@ -1,0 +1,55 @@
+{
+  "id": "js-pattern-matching",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "50e5b524145efa3a0981ba7f8e6aac268f1961d4786972905d5771017ec6b220",
+  "pageHash": "ec0ca7d749a1f998defc0a5123569ed3db4950213d879c6b5028fba2e7faaae9",
+  "checksHash": "49869cf519b79e09b6f6f716709a40e75c750d078233e0cec5efbe0bdeef5cd7",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: the regular-expression check reads only each function's own source and swaps the global RegExp and the string methods match, matchAll and search during the calls. The runner freezes RegExp.prototype, so test, exec and its symbol-keyed methods cannot be replaced, and a regular expression literal inside a helper, or a RegExp captured when the module loads, is not caught; the page says helpers are not read. No check feeds a line terminator to ? or ., so a matcher that refuses one passes, and astral characters and combining marks are covered by neither the page nor the checks."
+  }
+}

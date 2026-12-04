@@ -10126,6 +10126,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-pattern-matching-prefixes',
+    questionId: 'js-pattern-matching',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['? and * wildcards', 'empty run', '. and starred', 'zero or more', 'wildcardMatch agrees', 'regexLikeMatch agrees', 'star-heavy']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-pattern-matching-prefixes',
+      title: 'Answer each pair of prefixes once',
+      why: buildProgressAwareWhy(snapshot, 'Whether the first i characters of the text match the first j of the pattern depends only on shorter prefixes: a plain character or a one-character wildcard steps back on both, and a star either matches nothing or one more character.'),
+      actions: [
+        'wildcardMatch: for a * use match[i][j - 1] or match[i - 1][j]; for ? or an equal character use match[i - 1][j - 1]; the empty text matches a prefix of stars.',
+        'regexLikeMatch: for x* use match[i][j - 2], or match[i - 1][j] when x is a dot or equals the current character; everything else steps back on both.',
+        'Keep a table or a memo keyed by both positions; plain recursion explodes on patterns full of stars.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-pattern-matching-default',
+    questionId: 'js-pattern-matching',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-pattern-matching-default',
+      title: 'Settle the contract before matching',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a boolean for a match of the whole text, and a TypeError for an argument that is not a string or for a regexLikeMatch star with nothing to repeat.'),
+      actions: [
+        'Match the whole text, not a prefix; treat ?, * and . in the text as plain characters and compare case-sensitively.',
+        'Throw a `TypeError` before any work for a non-string argument, and in regexLikeMatch for a leading star or two stars in a row.',
+        'Use no regular expressions: no literals, no RegExp, and none of match, matchAll or search.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

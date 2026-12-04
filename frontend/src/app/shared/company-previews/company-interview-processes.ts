@@ -10152,6 +10152,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Write a function that checks whether a string matches a pattern, without regular expressions. In the 2023 loop the interviewer brought new criteria mid-session, and approaches included two pointers, dynamic programming, depth-first search and recursion.',
         sources: [DATADOG_DD4, DATADOG_DD1, DATADOG_DD12, DATADOG_DD3],
+        practice: { label: 'Pattern matching without regular expressions', path: '/javascript/coding/js-pattern-matching' },
       },
       {
         id: 'multi-select-tag-matching',

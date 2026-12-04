@@ -1661,6 +1661,40 @@
         ]
       },
       {
+        "id": "js-pattern-matching",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Pattern Matching Without Regular Expressions",
+        "access": "premium",
+        "route": "/javascript/coding/js-pattern-matching",
+        "sources": [
+          {
+            "label": "Taro: Datadog senior software engineer (frontend) loop in France, July 2023",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-software-engineer-frontend-france-july-1-2023-accepted-offer-positive-b4edf2ad/",
+            "publisher": "Taro",
+            "date": "2023-07"
+          },
+          {
+            "label": "Taro: Datadog senior software engineer (frontend) loop in France, October 2024",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-software-engineer-frontend-france-october-1-2024-accepted-offer-positive-3bd8f875/",
+            "publisher": "Taro",
+            "date": "2024-10"
+          },
+          {
+            "label": "Taro: Datadog senior frontend developer loop in Valbonne, October 2024",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-frontend-developer-valbonne-october-1-2024-accepted-offer-positive-47d59048/",
+            "publisher": "Taro",
+            "date": "2024-10"
+          },
+          {
+            "label": "Taro: Datadog senior frontend engineer loop in Paris, April 2021",
+            "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-frontend-engineer-paris-april-1-2021-accepted-offer-positive-f33dca98/",
+            "publisher": "Taro",
+            "date": "2021-04"
+          }
+        ]
+      },
+      {
         "id": "react-dynamic-table",
         "kind": "coding",
         "tech": "react",

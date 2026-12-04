@@ -1,0 +1,139 @@
+{
+  "questionId": "js-pattern-matching",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertStrings(text, pattern, name) {\n  if (typeof text !== 'string' || typeof pattern !== 'string') {\n    throw new TypeError(`${name} expects the text and the pattern to be strings`);\n  }\n}\n\nfunction assertStars(pattern) {\n  for (let i = 0; i < pattern.length; i++) {\n    if (pattern[i] === '*' && (i === 0 || pattern[i - 1] === '*')) {\n      throw new TypeError('regexLikeMatch expects every * to follow a character or a dot');\n    }\n  }\n}\n\nfunction wildcardMatch(text, pattern) {\n  assertStrings(text, pattern, 'wildcardMatch');\n  let previous = new Array(pattern.length + 1).fill(false);\n  previous[0] = true;\n  for (let j = 1; j <= pattern.length; j++) {\n    previous[j] = previous[j - 1] && pattern[j - 1] === '*';\n  }\n  for (let i = 1; i <= text.length; i++) {\n    const current = new Array(pattern.length + 1).fill(false);\n    for (let j = 1; j <= pattern.length; j++) {\n      const symbol = pattern[j - 1];\n      if (symbol === '*') {\n        current[j] = current[j - 1] || previous[j];\n      } else if (symbol === '?' || symbol === text[i - 1]) {\n        current[j] = previous[j - 1];\n      }\n    }\n    previous = current;\n  }\n  return previous[pattern.length];\n}\n\nfunction regexLikeMatch(text, pattern) {\n  assertStrings(text, pattern, 'regexLikeMatch');\n  assertStars(pattern);\n  let previous = new Array(pattern.length + 1).fill(false);\n  previous[0] = true;\n  for (let j = 2; j <= pattern.length; j++) {\n    previous[j] = pattern[j - 1] === '*' && previous[j - 2];\n  }\n  for (let i = 1; i <= text.length; i++) {\n    const char = text[i - 1];\n    const current = new Array(pattern.length + 1).fill(false);\n    for (let j = 1; j <= pattern.length; j++) {\n      if (pattern[j - 1] === '*') {\n        const repeated = pattern[j - 2];\n        current[j] = current[j - 2] || ((repeated === '.' || repeated === char) && previous[j]);\n      } else {\n        current[j] = (pattern[j - 1] === '.' || pattern[j - 1] === char) && previous[j - 1];\n      }\n    }\n    previous = current;\n  }\n  return previous[pattern.length];\n}\n\nconst patterns = { wildcardMatch, regexLikeMatch };\nexport default patterns;\n",
+      "nodes": [
+        {
+          "id": "d1-leading-stars-match-nothing",
+          "title": "Let a run of leading stars match the empty text",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "    previous[j] = previous[j - 1] && pattern[j - 1] === '*';"
+          },
+          "why": "The first row is the empty text; only a pattern that is all stars so far can match it, which is what '' with '***' needs.",
+          "alternative": "Start the first row as all false except position 0.",
+          "tradeoff": "Then '' never matches '*', and every later row inherits the mistake."
+        },
+        {
+          "id": "d2-star-nothing-or-one-more",
+          "title": "A star matches nothing or one more character",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "        current[j] = current[j - 1] || previous[j];"
+          },
+          "why": "current[j - 1] drops the star, and previous[j] keeps the same star for one more character of the text, so every length of run is covered by repeated steps.",
+          "alternative": "Try every run length for each star.",
+          "tradeoff": "Correct but an extra loop per entry; the two-way choice covers the same runs in constant time."
+        },
+        {
+          "id": "d3-check-the-stars-first",
+          "title": "Reject a star with nothing to repeat before matching",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "  assertStars(pattern);"
+          },
+          "why": "In the new rules a star belongs to the element before it, so a leading star or a second star in a row is a malformed pattern; checking first keeps the table from reading pattern[-1].",
+          "alternative": "Treat a stray star as a literal character.",
+          "tradeoff": "That silently accepts malformed patterns the contract rejects."
+        },
+        {
+          "id": "d4-zero-uses-or-one-more",
+          "title": "A starred element is used zero times or once more",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "        current[j] = current[j - 2] || ((repeated === '.' || repeated === char) && previous[j]);"
+          },
+          "why": "current[j - 2] skips the element and its star; previous[j] uses the element for this character and stays on it, which only makes sense when the element matches the character.",
+          "alternative": "Require at least one use.",
+          "tradeoff": "That is +, not *, and c*a*b would stop matching aab."
+        },
+        {
+          "id": "d5-dot-matches-any-character",
+          "title": "A dot matches any one character of the text",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "        current[j] = (pattern[j - 1] === '.' || pattern[j - 1] === char) && previous[j - 1];"
+          },
+          "why": "Outside a star, a dot or an equal character consumes exactly one character of both strings, so the entry steps back on both.",
+          "alternative": "Compare characters directly and special-case the dot elsewhere.",
+          "tradeoff": "Equivalent; one condition keeps both cases on one line."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertStrings(text, pattern, name) {\n  if (typeof text !== 'string' || typeof pattern !== 'string') {\n    throw new TypeError(`${name} expects the text and the pattern to be strings`);\n  }\n}\n\nfunction assertStars(pattern) {\n  for (let i = 0; i < pattern.length; i++) {\n    if (pattern[i] === '*' && (i === 0 || pattern[i - 1] === '*')) {\n      throw new TypeError('regexLikeMatch expects every * to follow a character or a dot');\n    }\n  }\n}\n\nfunction wildcardMatch(text, pattern) {\n  assertStrings(text, pattern, 'wildcardMatch');\n  let t = 0;\n  let p = 0;\n  let star = -1;\n  let resume = 0;\n  while (t < text.length) {\n    if (p < pattern.length && pattern[p] === '*') {\n      star = p;\n      resume = t;\n      p++;\n    } else if (p < pattern.length && (pattern[p] === '?' || pattern[p] === text[t])) {\n      t++;\n      p++;\n    } else if (star !== -1) {\n      p = star + 1;\n      resume++;\n      t = resume;\n    } else {\n      return false;\n    }\n  }\n  while (p < pattern.length && pattern[p] === '*') {\n    p++;\n  }\n  return p === pattern.length;\n}\n\nfunction regexLikeMatch(text, pattern) {\n  assertStrings(text, pattern, 'regexLikeMatch');\n  assertStars(pattern);\n  const memo = new Map();\n  const matchFrom = (i, j) => {\n    const key = i * (pattern.length + 1) + j;\n    if (memo.has(key)) {\n      return memo.get(key);\n    }\n    let result;\n    if (j === pattern.length) {\n      result = i === text.length;\n    } else {\n      const first = i < text.length && (pattern[j] === '.' || pattern[j] === text[i]);\n      if (pattern[j + 1] === '*') {\n        result = matchFrom(i, j + 2) || (first && matchFrom(i + 1, j));\n      } else {\n        result = first && matchFrom(i + 1, j + 1);\n      }\n    }\n    memo.set(key, result);\n    return result;\n  };\n  return matchFrom(0, 0);\n}\n\nconst patterns = { wildcardMatch, regexLikeMatch };\nexport default patterns;\n",
+      "nodes": [
+        {
+          "id": "d1-remember-the-last-star",
+          "title": "Remember the last star and where the text was",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "      star = p;"
+          },
+          "why": "If a later comparison fails, the last star can swallow one more character and the walk can resume from there; earlier stars never need revisiting because the last one can absorb anything they could.",
+          "alternative": "Recurse on every star.",
+          "tradeoff": "Recursion without a memo is exponential on patterns full of stars."
+        },
+        {
+          "id": "d2-let-the-star-take-one-more",
+          "title": "On a mismatch, let the last star take one more character",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "      resume++;"
+          },
+          "why": "Moving the resume point forward by one and restarting just after the star tries the next longer run for that star, which is the only choice left.",
+          "alternative": "Give up on the first mismatch.",
+          "tradeoff": "That makes * match only the shortest possible run, which fails adceb against *a*b."
+        },
+        {
+          "id": "d3-trailing-stars-match-nothing",
+          "title": "Only stars may remain once the text is used up",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "  while (p < pattern.length && pattern[p] === '*') {"
+          },
+          "why": "After the last character of the text, the rest of the pattern must be able to match the empty string, which only stars can.",
+          "alternative": "Return true when the text runs out.",
+          "tradeoff": "That accepts a pattern with characters left over, such as abc against ab."
+        },
+        {
+          "id": "d4-memo-keyed-by-both-positions",
+          "title": "Store each answer under both positions",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "    const key = i * (pattern.length + 1) + j;"
+          },
+          "why": "Different ways of stretching the stars reach the same pair of positions again and again; one number per pair makes the Map lookup cheap and each pair is solved once.",
+          "alternative": "Plain recursion.",
+          "tradeoff": "Exponential on a*a*a*...b against a long run of a's."
+        },
+        {
+          "id": "d5-skip-or-use-the-starred-element",
+          "title": "Skip the starred element or use it once more",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "        result = matchFrom(i, j + 2) || (first && matchFrom(i + 1, j));"
+          },
+          "why": "Skipping covers zero repeats; using it consumes one character and stays on the same element, so any number of repeats is reached one step at a time.",
+          "alternative": "Loop over every repeat count.",
+          "tradeoff": "Same answers, but the loop repeats work that the memo already shares."
+        }
+      ]
+    }
+  }
+}
