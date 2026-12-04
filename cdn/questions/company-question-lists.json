@@ -6517,8 +6517,11 @@
           "latest": "2022-10",
           "newUntil": "2022-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-calculator",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

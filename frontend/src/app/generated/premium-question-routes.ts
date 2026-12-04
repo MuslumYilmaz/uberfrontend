@@ -116,6 +116,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/trivia/js-web-fundamentals-hour-hotel-booking",
   "/react/coding/react-accordion-faq",
   "/react/coding/react-battery-site-layout",
+  "/react/coding/react-calculator",
   "/react/coding/react-chat-streaming-ui",
   "/react/coding/react-chessboard-click-highlight",
   "/react/coding/react-chips-input-autocomplete",

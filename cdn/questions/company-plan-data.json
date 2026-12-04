@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 55,
+      "react": 56,
       "angular": 23,
       "vue": 23,
       "javascript": 83,
@@ -2535,19 +2535,6 @@
         "algo"
       ]
     },
-    "js-secure-cors-handling": {
-      "id": "js-secure-cors-handling",
-      "title": "How would you securely handle CORS issues in a frontend application?",
-      "route": "/javascript/trivia/js-secure-cors-handling",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "js-selector-polyfill-closest-2": {
       "id": "js-selector-polyfill-closest-2",
       "title": "Selector Polyfill 2: Implement `closestSimple`",
@@ -3140,6 +3127,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-calculator": {
+      "id": "react-calculator",
+      "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
+      "route": "/react/coding/react-calculator",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
       "focus": [
         "ui"
       ]
@@ -9916,13 +9915,13 @@
               ]
             },
             {
+              "id": "react-calculator"
+            },
+            {
               "id": "css-box-model"
             },
             {
               "id": "js-block-scoped-or-function-scoped"
-            },
-            {
-              "id": "js-promises-async-await"
             }
           ]
         },
@@ -10052,6 +10051,9 @@
               "id": "react-files-table-select-all"
             },
             {
+              "id": "react-calculator"
+            },
+            {
               "id": "ui-component-state-from-mock"
             },
             {
@@ -10065,9 +10067,6 @@
             },
             {
               "id": "js-promises-async-await"
-            },
-            {
-              "id": "js-xss-dom-sinks"
             }
           ]
         },
@@ -10170,6 +10169,9 @@
               "id": "react-files-table-select-all"
             },
             {
+              "id": "react-calculator"
+            },
+            {
               "id": "model-training-progress-dashboard"
             },
             {
@@ -10195,9 +10197,6 @@
             },
             {
               "id": "js-iteration-vs-recursion"
-            },
-            {
-              "id": "js-secure-cors-handling"
             }
           ]
         }

@@ -8903,6 +8903,28 @@
     "assetRef": "questions/react/coding.json#react-vanilla-dropdown-port"
   },
   {
+    "id": "react-calculator",
+    "family": "question",
+    "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
+    "route": "/react/coding/react-calculator",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a calculator widget in React: numbers with one decimal point, four operators worked out from left to right, a clear key, an error for division by zero, and results that fit a nine-digit display.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "numbers",
+      "math",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-calculator"
+  },
+  {
     "id": "react-render-nothing-return-value",
     "family": "question",
     "title": "Can a React component return undefined?",

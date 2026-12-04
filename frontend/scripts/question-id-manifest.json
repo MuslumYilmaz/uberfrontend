@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:00:39.702Z",
+  "generatedAt": "2026-12-04T21:01:47.648Z",
   "entries": [
     {
       "tech": "angular",
@@ -2448,6 +2448,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-battery-site-layout",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-calculator",
       "file": "react/coding.json"
     },
     {

@@ -9998,6 +9998,64 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'react-calculator-operations',
+    questionId: 'react-calculator',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['left to right', 'replaces the waiting', 'result once', 'forgets the waiting', 'dividing by zero', 'while error shows', '+, −, × and ÷']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-calculator-operations',
+      title: 'Let each operator wait for its second number',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks press operators, `=` and `C` one after another and read `.display` after each key.',
+      ),
+      actions: [
+        'Keep the waiting number and operator, and whether a second number has been typed since the operator.',
+        'An operator after a second number works out the waiting operation and shows the result; before one, it only replaces the waiting operator, and `=` does nothing.',
+        '`=`, `C` and `Error` end the calculation: a digit then starts a new one, and while `Error` shows, operators and `=` change nothing.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-calculator-display',
+    questionId: 'react-calculator',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['lone 0', 'decimal point', 'tenth digit', 'among the 9 digits', 'rounds a result', 'drops zeros', 'more than 9 digits', 'past 9 digits', 'exactly 9 digits']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-calculator-display',
+      title: 'Count digits, not characters',
+      why: buildProgressAwareWhy(snapshot, 'These checks read `.display` while long numbers are typed and after results that need rounding.'),
+      actions: [
+        'Count only the characters `0` to `9` against `MAX_DIGITS`: the point and a minus sign take none, and the `0` of `0.` takes one.',
+        'Start a number begun with `.` as `0.`, and ignore a second point in the same number.',
+        'Round a result to the decimal places left after its whole part, drop the zeros at the end, and show `ERROR` when the whole part needs more than 9 digits.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-calculator-default',
+    questionId: 'react-calculator',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-calculator-default',
+      title: 'Drive the display from state',
+      why: buildProgressAwareWhy(snapshot, 'Every check presses keys by their text and reads the text of `.display`.'),
+      actions: [
+        'Keep the display text in state and render it as the only text of `.display`.',
+        'Give every key button an `onClick` that updates that state.',
+        'A digit replaces a lone `0` and is added to the end of any other number being typed.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -17434,6 +17434,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Calculator widget',
         question: 'At an on-site, build a calculator widget in plain JavaScript, without React or any third-party library.',
         sources: [CROWDSTRIKE_CSC1_SENIOR_2022],
+        practice: { label: 'Calculator widget (React)', path: '/react/coding/react-calculator' },
       },
       {
         id: 'minesweeper-game',

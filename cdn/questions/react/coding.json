@@ -39928,5 +39928,3768 @@
       "title": "React Drag and Drop Board: Jira-Style Columns and Cards",
       "description": "Practise a React issue board with HTML drag and drop: move cards between and within columns, add move buttons as an alternative, and announce every move."
     }
+  },
+  {
+    "id": "react-calculator",
+    "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "numbers",
+      "math",
+      "typescript"
+    ],
+    "companies": [
+      "crowdstrike"
+    ],
+    "description": {
+      "summary": "Build a calculator widget in React on a given keypad: type numbers with one decimal point, work out +, −, × and ÷ from left to right as a pocket calculator does, clear with C, show Error after a division by zero, and fit every number on a nine-digit display. The checks press the keys and read the display after almost every press. A 2022 CrowdStrike on-site asked for a calculator widget in plain JavaScript, without React or any library; this practice version builds the same rules in React. Concepts: react, state, event handlers, numbers.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `MAX_DIGITS` (9), `ERROR` (`Error`), the key types, `KEYS` and the markup are given: a `.display` whose only text is the number, and a button for every key whose text is the key: the digits `0` to `9`, `.`, `+`, `−`, `×`, `÷`, `=` and `C`.",
+          "Task 1, typing: the display starts at `0`. A digit replaces a display of just `0` and is added to the end of any other number being typed, so `0`, `0`, `7`, `0` shows `70`. `.` adds a decimal point once per number, and a number that starts with `.` reads `0.`. A typed number holds at most 9 digits: the point does not count, so it can still follow nine digits, and the `0` before a point does, so `.12345678` already fills the display as `0.12345678`. A digit that would be the tenth is ignored.",
+          "Task 2, operators: `+`, `−`, `×` and `÷` remember the number on the display and the operator, and the display keeps that number until a digit or `.` starts the second number. An operator pressed after a second number first works out the waiting operation and shows its result, so a chain is worked out from left to right, without operator precedence. Before a second number is typed, another operator replaces the waiting one, and `=` does nothing.",
+          "Task 3, `=`: it works out the waiting operation, shows the result and forgets the operator, so pressing `=` again, or with no operator waiting, leaves the display as it is. After the result of `=`, a digit or `.` starts a new calculation, and an operator carries on from that result.",
+          "Task 4, `C` and `Error`: `C` always shows `0` and forgets the waiting number and operator. Dividing by zero, at `=` or at a chained operator, shows `Error`. While `Error` shows, operators and `=` do nothing, a digit or `.` starts a new calculation with nothing waiting, and `C` clears.",
+          "Task 5, results: a negative result starts with `-`, as in `-2`. A result is rounded to as many decimal places as still fit in 9 digits, counting every digit before the point, a lone `0` included, and a minus sign takes no digit. Zeros at the end of the decimal part are dropped, and so is a point with nothing after it. A result whose whole part needs more than 9 digits, positive or negative, shows `Error`, which behaves as in Task 4."
+        ],
+        "expectedBehavior": [
+          "`.`, `5`, `.`, `2` shows `0.52`: the second point is ignored.",
+          "`2 + 3 ×` shows `5`, and `2 + 3 × 4 − 6 =` shows `14`.",
+          "`6 + × 3 =` shows `18`, since `×` replaced `+`; `9 − = 4 =` shows `5`, since the first `=` came before a second number.",
+          "`2 + 3 = =` shows `5`; `× 4 =` then shows `20`, and `6` then starts a new calculation at `6`.",
+          "`8 ÷ 0 =` shows `Error`; `+` and `=` then change nothing, and `5 + 1 =` shows `6`.",
+          "`2 ÷ 3 =` shows `0.66666667`, `1000 ÷ 3 =` shows `333.333333`, `100 ÷ 8 =` shows `12.5`, `0.1 + 0.2 =` shows `0.3` and `0 − 100 ÷ 7 =` shows `-14.2857143`.",
+          "`999999999 + 1 =` shows `Error`; `0 − 999999999 −` shows `-999999999`, and `1 =` then shows `Error`."
+        ],
+        "implementationNotes": [
+          "The checks press the buttons by their text and read the text of `.display` after almost every press, also between the keys of one calculation. Each check starts from a fresh calculator, and none uses the keyboard.",
+          "No check uses a rounded result in a later step, and none types a digit straight after `=` is pressed on a typed number with no operator waiting, as in `4 =`. Whether a later step uses the number as shown or unrounded, and whether that digit joins the `4` or starts a new number, is up to you."
+        ],
+        "techFocus": [
+          "State for an operation that waits for its second number",
+          "Chains worked out from left to right",
+          "Numbers that fit a fixed display",
+          "An error state that blocks input"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "calc-types-digits",
+        "name": "Starts at 0 and types digits, a lone 0 giving way to the next digit",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "70",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "705",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "705",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "30",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "735",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-decimal-point",
+        "name": "Adds one decimal point to each number, and a number begun with the point reads 0.",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "12",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "12.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "12.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "12.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "13.02",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "13.02",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "13.52",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-four-operators",
+        "name": "Works out +, −, × and ÷, keeping the first number on the display until the second is typed",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "12",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "19",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "9",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "42",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "84",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "21",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "-2",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-chain-left-to-right",
+        "name": "Works out a chain from left to right, showing each result as the next operator is pressed",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "20",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "14",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "25",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "30",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "60",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-before-second-number",
+        "name": "Before a second number is typed, a new operator replaces the waiting one and = changes nothing",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "18",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "9",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "9",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "14",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-equals-once",
+        "name": "= works out the result once; a digit or the point then starts again and an operator carries on from it",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "20",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "20",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "1",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.4",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-clear",
+        "name": "C shows 0 and forgets the waiting number and operator",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "7",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "9",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "88",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.3",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-divide-by-zero",
+        "name": "Dividing by zero shows Error, at = and at a chained operator, and leaves nothing waiting",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-error-state",
+        "name": "While Error shows, operators and = do nothing, a digit or the point starts again, and C clears",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "6",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-typing-limit",
+        "name": "Ignores a tenth digit in a typed number; the point does not count and can follow nine digits",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "123456789",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "123456789",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "123456789.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "123456789.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "123.456789",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "123.456789",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-typing-limit-zero",
+        "name": "Counts the 0 before a point among the 9 digits, and limits the second number the same way",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.12345678",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.12345678",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.12345678",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "6"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "987654321",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "987654321",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-result-rounding",
+        "name": "Rounds a result, chained or not, to the decimal places that fit in 9 digits, a minus sign taking no digit",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.66666667",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "333.333333",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "-100",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "7"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "-14.2857143",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.66666667",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-result-zeros",
+        "name": "Drops zeros at the end of a result's decimal part, and a point left with nothing after it",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "÷"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "12.5",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.3",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "."
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0.0000002",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-result-too-large",
+        "name": "Shows Error for a result that needs more than 9 digits before the point, which then works as any Error",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "4",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-result-too-large-chained",
+        "name": "Shows Error at a chained operator and for a negative result past 9 digits",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "2"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "2",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "×"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "-50000",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "5"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "calc-result-nine-digits",
+        "name": "Shows a result of exactly 9 digits in full, a minus sign taking no digit",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "8"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "+"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "999999999",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "C"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "0",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "0"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "9"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "−"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "-999999999",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "1"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "="
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".display",
+            "text": "Error",
+            "match": "equals"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-calculator.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-calculator"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-calculator-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-calculator.v1.json",
+    "premiumPreview": {
+      "summary": "Build a calculator widget in React: numbers with one decimal point, four operators worked out from left to right, a clear key, an error for division by zero, and results that fit a nine-digit display.",
+      "learningOutcomes": [
+        "Model a pocket calculator as one piece of state that every key updates.",
+        "Work out a chain of operations from left to right as each operator is pressed.",
+        "Round results to fit a fixed number of digits without floating point noise.",
+        "Keep an error state that ignores operators until a new number or a clear."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "One reducer takes every key. The state holds the display text, the number and operator that wait for a second number, and whether a number is being typed. Typing, operators, `=`, `C` and `Error` are a few lines each in that reducer, and one function fits every result on the display.",
+      "approaches": [
+        {
+          "title": "One reducer for every key, and one function that fits a result",
+          "prose": "1. Keep four values in one state object: `display` (the text on the display), `stored` and `operator` (the operation waiting for its second number) and `typing` (whether a number is being typed). With `useReducer` every key goes through one pure function, so any sequence of keys is easy to follow.\n2. A digit or the point joins the number being typed or starts a new one, and a new number starts after an operator, a result, `C` and `Error`. A digit replaces a lone `0`, the point is added once, and a digit that would be the tenth is ignored. The count reads only the characters `0` to `9`, so neither the point nor a minus sign takes a digit.\n3. An operator after a second number works out the waiting operation first and shows the result, which is what makes a chain run from left to right. Without a second number it only replaces the waiting operator.\n4. `=` works out the waiting operation once and clears the operator, so a second `=` finds nothing to do. It also does nothing while no second number has been typed.\n5. Every result goes through `fit`: a result that is not finite, which is how a division by zero arrives, or a whole part over nine digits becomes `Error`. Otherwise `toFixed` rounds the result to the decimal places left after its whole part, and the zeros at the end are trimmed, which also removes floating point noise such as the tail of `0.1 + 0.2`.\n6. `Error` is a display value, not a separate flag: operators and `=` return the state unchanged while it shows, and a digit or the point starts again from the initial state.\n\n**Follow-ups an interviewer asks**\n- Keyboard input: listen for `keydown` on the calculator and send `Enter` to `=`, `Escape` to `C`, and `*` and `/` to `×` and `÷`.\n- A `CE` key that clears only the number being typed, next to `C` for everything.\n- Repeating the last operation on `=`, as many phone calculators do: keep the second number with the operator.\n- Operator precedence: keep the numbers and operators until `=` and work them out with two stacks.\n- Money: binary floating point cannot hold 0.1 exactly, so work in whole cents or with a decimal library when every digit matters.\n- In plain JavaScript, as the interview asked: the same reducer works unchanged; one click listener on the keypad reads the pressed button's text, and the display's text is set after each key.",
+          "codeJs": "import React, { useReducer } from 'react';\nimport './App.css';\n\nexport type Digit = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';\nexport type Operator = '+' | '−' | '×' | '÷';\nexport type Key = Digit | Operator | '.' | '=' | 'C';\n\n/** The most digits the display holds. The point and a minus sign take none; the 0 before a point takes one. */\nexport const MAX_DIGITS = 9;\n\n/** What the display shows after a division by zero or a result too large for it. */\nexport const ERROR = 'Error';\n\n/** The keypad in reading order, four keys to a row; C spans three columns and 0 two. */\nexport const KEYS: Key[] = ['C', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '='];\n\n/** What a screen reader announces for the keys whose symbol it might read differently. */\nconst KEY_NAMES: Partial<Record<Key, string>> = {\n  C: 'Clear',\n  '÷': 'Divide',\n  '×': 'Multiply',\n  '−': 'Subtract',\n  '+': 'Add',\n  '.': 'Decimal point',\n  '=': 'Equals',\n};\n\nfunction keyClass(key: Key): string {\n  if (key === 'C') return 'key key-clear';\n  if (key === '0') return 'key key-zero';\n  if (key === '+' || key === '−' || key === '×' || key === '÷' || key === '=') return 'key key-operator';\n  return 'key';\n}\n\ntype State = {\n  /** The text on the display: the number being typed, a result, or ERROR. */\n  display: string;\n  /** The first number of the operation that waits for its second number. */\n  stored: number;\n  /** The operator that waits for its second number, if one does. */\n  operator: Operator | null;\n  /** True while a number is being typed, so the next digit or point joins it. */\n  typing: boolean;\n};\n\nconst START: State = { display: '0', stored: 0, operator: null, typing: false };\n\nfunction isDigit(key: Key): key is Digit {\n  return /^[0-9]$/.test(key);\n}\n\n/** How many of the digits 0 to 9 a text holds: the point and a minus sign take none. */\nfunction digitCount(text: string): number {\n  return text.replace(/[^0-9]/g, '').length;\n}\n\nfunction calculate(first: number, operator: Operator, second: number): number {\n  if (operator === '+') return first + second;\n  if (operator === '−') return first - second;\n  if (operator === '×') return first * second;\n  return second === 0 ? NaN : first / second;\n}\n\n/** A result as the display shows it: rounded to the decimal places that fit, zeros at the end dropped, or ERROR. */\nfunction fit(value: number): string {\n  if (!Number.isFinite(value) || Math.abs(value) >= 10 ** MAX_DIGITS) return ERROR;\n  const wholeDigits = String(Math.trunc(Math.abs(value))).length;\n  let text = value.toFixed(MAX_DIGITS - wholeDigits);\n  if (text.includes('.')) text = text.replace(/\\.?0+$/, '');\n  // Rounding can carry into a tenth digit, as 999999999.6 does.\n  if (digitCount(text) > MAX_DIGITS) return ERROR;\n  return text === '-0' ? '0' : text;\n}\n\nfunction press(state: State, key: Key): State {\n  if (key === 'C') return START;\n  const failed = state.display === ERROR;\n  if (key === '.' || isDigit(key)) {\n    // A new number starts after an operator, a result, C and ERROR; after ERROR nothing waits any more.\n    const from = failed ? START : state;\n    if (!from.typing) return { ...from, display: key === '.' ? '0.' : key, typing: true };\n    if (key === '.') return from.display.includes('.') ? from : { ...from, display: `${from.display}.` };\n    if (digitCount(from.display) >= MAX_DIGITS) return from;\n    return { ...from, display: from.display === '0' ? key : from.display + key };\n  }\n  // Operators and = do nothing while ERROR shows.\n  if (failed) return state;\n  if (key === '=') {\n    // = waits for a second number and works the operation out once.\n    if (state.operator === null || !state.typing) return state;\n    return { ...START, display: fit(calculate(state.stored, state.operator, Number(state.display))) };\n  }\n  if (state.operator !== null && state.typing) {\n    // A chain: work out the waiting operation first, so the keys run from left to right.\n    const display = fit(calculate(state.stored, state.operator, Number(state.display)));\n    if (display === ERROR) return { ...START, display };\n    return { display, stored: Number(display), operator: key, typing: false };\n  }\n  // No second number yet: this operator replaces any waiting one.\n  return { ...state, stored: Number(state.display), operator: key, typing: false };\n}\n\nexport default function App() {\n  const [state, dispatch] = useReducer(press, START);\n\n  return (\n    <main className=\"calculator\">\n      <h1 className=\"calculator-title\">Calculator</h1>\n      <output className=\"display\" aria-live=\"polite\">\n        {state.display}\n      </output>\n      <div className=\"keypad\">\n        {KEYS.map((key) => (\n          <button\n            key={key}\n            type=\"button\"\n            className={keyClass(key)}\n            aria-label={KEY_NAMES[key]}\n            onClick={() => dispatch(key)}\n          >\n            {key}\n          </button>\n        ))}\n      </div>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "React Calculator Widget: Chained Operations and Display Limits",
+      "description": "Practise a React calculator widget: digits and one decimal point, four operators worked out from left to right, clear, division by zero and a nine-digit display."
+    }
   }
 ]

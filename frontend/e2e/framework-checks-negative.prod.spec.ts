@@ -116,6 +116,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['vue', 'vue-dynamic-table', 'premium'],
   ['vue', 'vue-tictactoe', 'premium'],
   ['vue', 'vue-dialog-on-demand', 'premium'],
+  ['react', 'react-calculator', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1142,6 +1143,30 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-never-resolves.ts', file: 'src/createDialog.ts', fails: ['dialog-confirm', 'dialog-dismiss'] },
   { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-focus-stays.ts', file: 'src/createDialog.ts', fails: ['dialog-focus'] },
   { framework: 'vue', id: 'vue-dialog-on-demand', premium: true, fixture: 'vue-dialog-focus-lost.ts', file: 'src/createDialog.ts', fails: ['dialog-focus'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-lone-zero-kept.tsx', fails: ['calc-types-digits'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-second-point.tsx', fails: ['calc-decimal-point'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-bare-point.tsx', fails: ['calc-decimal-point', 'calc-equals-once', 'calc-clear', 'calc-error-state', 'calc-typing-limit-zero'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-limit-counts-point.tsx', fails: ['calc-typing-limit', 'calc-typing-limit-zero'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-limit-ignores-leading-zero.tsx', fails: ['calc-typing-limit-zero'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-subtracts-the-other-way.tsx', fails: ['calc-four-operators', 'calc-chain-left-to-right', 'calc-before-second-number', 'calc-result-rounding', 'calc-result-too-large-chained', 'calc-result-nine-digits'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-precedence.tsx', fails: ['calc-chain-left-to-right', 'calc-before-second-number', 'calc-divide-by-zero', 'calc-result-rounding', 'calc-result-too-large-chained', 'calc-result-nine-digits'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-operator-works-twice.tsx', fails: ['calc-before-second-number'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-equals-uses-shown-number.tsx', fails: ['calc-before-second-number'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-equals-repeats.tsx', fails: ['calc-equals-once'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-result-keeps-typing.tsx', fails: ['calc-equals-once'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-clear-keeps-operator.tsx', fails: ['calc-clear'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-zero-by-zero-nan.tsx', fails: ['calc-divide-by-zero'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-error-keeps-operator.tsx', fails: ['calc-divide-by-zero', 'calc-result-too-large-chained'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-operators-after-error.tsx', fails: ['calc-error-state', 'calc-result-too-large'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-nine-significant-digits.tsx', fails: ['calc-result-rounding', 'calc-result-zeros'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-eight-decimals.tsx', fails: ['calc-result-rounding'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-minus-takes-a-digit.tsx', fails: ['calc-result-rounding', 'calc-result-nine-digits'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-no-overflow-error.tsx', fails: ['calc-result-too-large', 'calc-result-too-large-chained', 'calc-result-nine-digits'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-overflow-positive-only.tsx', fails: ['calc-result-too-large-chained', 'calc-result-nine-digits'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-number-round-trip.tsx', fails: ['calc-result-zeros'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-chain-shows-raw-result.tsx', fails: ['calc-result-rounding', 'calc-result-too-large-chained'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-chained-error-keeps-first-operation.tsx', fails: ['calc-divide-by-zero', 'calc-result-too-large-chained'] },
+  { framework: 'react', id: 'react-calculator', premium: true, fixture: 'react-calc-point-checked-first.tsx', fails: ['calc-decimal-point', 'calc-equals-once'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();
