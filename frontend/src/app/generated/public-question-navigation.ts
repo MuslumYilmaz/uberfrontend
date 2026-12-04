@@ -1024,6 +1024,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Subsets of an Array and Permutations of a Number",
+    "route": "/javascript/coding/js-subsets-and-permutations"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Sum of Numbers in an Array",
     "route": "/javascript/coding/js-sum-numbers"
   },

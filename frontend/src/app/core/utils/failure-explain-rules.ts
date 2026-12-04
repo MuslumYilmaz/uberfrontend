@@ -9278,6 +9278,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-subsets-and-permutations-listing',
+    questionId: 'js-subsets-and-permutations',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['every subset', 'order in the input', 'repeated values', 'any kind', '65,536', 'subset rules', 'distinct number once', 'starts a number with 0', '362,880', 'exhaustive search']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-subsets-and-permutations-listing',
+      title: 'Build each answer from a smaller one',
+      why: buildProgressAwareWhy(snapshot, 'The subsets of n items are the subsets of the first n - 1 items, each taken without and with the last item; the numbers made from some digits are found by choosing which digit comes first, then arranging the digits left over.'),
+      actions: [
+        'Start from one empty subset and, for each item in order, add a copy of every subset so far with that item appended at the end.',
+        'For numberPermutations, choose each distinct digit value once per place, from 0 up to 9, and never choose 0 for the first place unless n is 0.',
+        'Record a copy of any working array; keep the values themselves, without converting or copying them.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-subsets-and-permutations-default',
+    questionId: 'js-subsets-and-permutations',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-subsets-and-permutations-default',
+      title: 'Settle the shape of each answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects new arrays: an array of subsets that always includes the empty one, and an ascending array of numbers, with a TypeError for bad input before any work.'),
+      actions: [
+        'Return [[]] for an empty array and [0] for n = 0; numbers are numbers, not digit strings.',
+        'Never change items, and never hand back an array from an earlier call.',
+        'Throw a `TypeError` when items is not a real array or has an empty slot, and when n is not an integer from 0 to 999,999,999.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

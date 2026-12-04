@@ -2535,6 +2535,19 @@
         "algo"
       ]
     },
+    "js-subsets-and-permutations": {
+      "id": "js-subsets-and-permutations",
+      "title": "Subsets of an Array and Permutations of a Number",
+      "route": "/javascript/coding/js-subsets-and-permutations",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-take-latest": {
       "id": "js-take-latest",
       "title": "Take Latest (Abort Previous Requests)",
@@ -8424,6 +8437,9 @@
               "rounds": [
                 "online-assessment"
               ]
+            },
+            {
+              "id": "js-subsets-and-permutations"
             }
           ]
         },
@@ -8545,6 +8561,9 @@
             },
             {
               "id": "js-debug-intern-budget-summary"
+            },
+            {
+              "id": "js-subsets-and-permutations"
             },
             {
               "id": "react-minesweeper"
@@ -17738,6 +17757,9 @@
               "id": "js-interval-toolkit"
             },
             {
+              "id": "js-subsets-and-permutations"
+            },
+            {
               "id": "react-accordion-faq"
             },
             {
@@ -17911,6 +17933,9 @@
             },
             {
               "id": "js-min-stack-and-sort-a-stack"
+            },
+            {
+              "id": "js-subsets-and-permutations"
             },
             {
               "id": "js-valid-parentheses"
@@ -18171,6 +18196,9 @@
             },
             {
               "id": "js-min-stack-and-sort-a-stack"
+            },
+            {
+              "id": "js-subsets-and-permutations"
             },
             {
               "id": "js-valid-parentheses"

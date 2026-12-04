@@ -5240,6 +5240,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'All subsets of an array',
         question: 'Print every possible subset of an array.',
         sources: [WALMART_W17_SDE3],
+        practice: { label: 'Subsets and permutations', path: '/javascript/coding/js-subsets-and-permutations' },
       },
       {
         id: 'number-of-islands',
@@ -16733,6 +16734,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Permutations of a number',
         question: 'Write an algorithm that finds all the permutations of a number.',
         sources: [CAPITALONE_CO12_SENIOR_2020],
+        practice: { label: 'Subsets and permutations', path: '/javascript/coding/js-subsets-and-permutations' },
       },
       {
         id: 'intern-budgeting-bug',

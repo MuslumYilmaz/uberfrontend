@@ -7092,6 +7092,26 @@
     "assetRef": "questions/javascript/trivia.json#content-delivery-caching-strategies-streaming"
   },
   {
+    "id": "js-subsets-and-permutations",
+    "family": "question",
+    "title": "Subsets of an Array and Permutations of a Number",
+    "route": "/javascript/coding/js-subsets-and-permutations",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "subsets(items) returns every subset of an array, and numberPermutations(n) returns every distinct number whose digits are a reordering of the digits of n, in ascending order.",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "arrays",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-subsets-and-permutations"
+  },
+  {
     "id": "js-sum-numbers",
     "family": "question",
     "title": "Sum of Numbers in an Array",

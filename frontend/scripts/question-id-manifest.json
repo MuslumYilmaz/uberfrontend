@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T12:21:21.577Z",
+  "generatedAt": "2026-12-04T14:43:11.797Z",
   "entries": [
     {
       "tech": "angular",
@@ -1536,6 +1536,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-streaming-ndjson-parser",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-subsets-and-permutations",
       "file": "javascript/coding.json"
     },
     {
