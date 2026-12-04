@@ -9530,6 +9530,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-graph-reachability-and-odd-cycle-search',
+    questionId: 'js-graph-reachability-and-odd-cycle',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['chained dependency', 'referral to source only', 'self-dependency', 'exact strings', 'detects an odd cycle', 'every cycle is even', 'connected part', '40,000 logs', 'at most 30 times', 'exhaustive model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-graph-reachability-and-odd-cycle-search',
+      title: 'Search with memory; give every node a side',
+      why: buildProgressAwareWhy(snapshot, 'dependsOn is reachability along logs from referral to source, which needs a record of reached URLs to survive cycles; an undirected graph has an odd cycle exactly when its nodes cannot be split into two sides with every edge crossing between them.'),
+      actions: [
+        'Build a Map from each referral to its sources, start from the sources of `from`, and stop when a followed link reaches `to`; a URL depends on itself only through such a link.',
+        'Never follow logs backwards and never key URLs in a plain object.',
+        'For hasOddCycle, add each edge in both directions, start from every node that has no side yet, and report an edge whose ends share a side, including [u, u].',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-graph-reachability-and-odd-cycle-default',
+    questionId: 'js-graph-reachability-and-odd-cycle',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-graph-reachability-and-odd-cycle-default',
+      title: 'Settle the input contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check passes plain arrays: logs of { referral, source } objects with non-empty string URLs, and edges as pairs of integers from 0 to nodeCount - 1; both functions return a boolean.'),
+      actions: [
+        'Throw a `TypeError` for logs or edges that are not arrays, for empty slots, for a log without string URLs, for a bad URL argument, for a bad nodeCount and for an edge that is not two in-range integers.',
+        'Check every log and every edge before answering, even when the answer is already known.',
+        'Never sort, mark or otherwise change the arrays and objects you are given, and keep nothing from an earlier call: the checks freeze some inputs and add to others between calls.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

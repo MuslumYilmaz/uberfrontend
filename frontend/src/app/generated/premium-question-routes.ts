@@ -63,6 +63,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-flatten-depth",
   "/javascript/coding/js-folder-access-over-time",
   "/javascript/coding/js-frame-player-controller",
+  "/javascript/coding/js-graph-reachability-and-odd-cycle",
   "/javascript/coding/js-group-by",
   "/javascript/coding/js-hash-map-class",
   "/javascript/coding/js-interval-toolkit",

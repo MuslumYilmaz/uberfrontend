@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 76,
+      "javascript": 77,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1922,6 +1922,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-graph-reachability-and-odd-cycle": {
+      "id": "js-graph-reachability-and-odd-cycle",
+      "title": "Transitive Dependency and Odd Cycle Detection",
+      "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-group-by": {
@@ -6059,6 +6072,17 @@
               ]
             },
             {
+              "id": "js-graph-reachability-and-odd-cycle",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2020-04"
+              },
+              "rounds": [
+                "phone-screen",
+                "loop-coding-interviews"
+              ]
+            },
+            {
               "id": "react-countdown-timer",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -6227,6 +6251,9 @@
             },
             {
               "id": "js-fewest-coins"
+            },
+            {
+              "id": "js-graph-reachability-and-odd-cycle"
             },
             {
               "id": "js-thesaurus-class"
@@ -7864,6 +7891,9 @@
               "id": "js-flatten-depth"
             },
             {
+              "id": "js-graph-reachability-and-odd-cycle"
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
@@ -8034,6 +8064,9 @@
               "id": "js-flatten-depth"
             },
             {
+              "id": "js-graph-reachability-and-odd-cycle"
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
@@ -8170,6 +8203,18 @@
               "rounds": [
                 "online-assessment",
                 "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-graph-reachability-and-odd-cycle",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-10"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews",
+                "manager-or-behavioural-round"
               ]
             },
             {

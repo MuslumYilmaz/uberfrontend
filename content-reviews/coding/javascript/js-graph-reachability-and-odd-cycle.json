@@ -1,0 +1,58 @@
+{
+  "id": "js-graph-reachability-and-odd-cycle",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "16f8fbd4abfc19d92c9fe64e760d5456f3ca85bce8f0d6b5484984bbc711d948",
+  "pageHash": "9b604cff9165e651b4a27d07752eb02469984bd81c1d96e89b5bf54bff0e8e9f",
+  "checksHash": "ff7e2858f89000f29bfc89269e2f1764deafb16f79b93275c198acf2356a7936",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: known gaps stay. The bad-log list holds an empty referral, a String object referral, missing fields and a numeric source, but no empty source and no String object source, so a check that tests those only on the referral passes; bad edge endpoints such as decimals, NaN, strings, negatives and Infinity are sampled only in the second position, so a check that skips them in the first position passes. The read budget is enforced on logs listed in an order that suits repeated passes over the whole list, so a solution that repeats passes until nothing changes is not caught there. Slow answers, such as a search that only remembers its current path on the 24-layer ladder, are only stopped by the site's time limit of about a second per check, which the Node fixture runner cannot apply to synchronous code. B2: the comment of the generated check says the model tries every split of a tiny graph into two groups, and the ladder comment says chains share URLs; both describe how a check knows its answers, and the hash-map concept tag is catalog metadata. B4: as in A4, the source-side and first-endpoint cases and a long chain in an unfavourable order are not sampled, and 'well under a second' rests on the site limit. C4: the scale check asserts answers on large inputs and relies on the site limit for time; the throw checks loop over their inputs, so a failure names the check but not the input; the specific failure-explain rule has ten needles, each checked locally as a substring of a current check name, and the default rule states the TypeError rules.",
+    "B2": "A4: known gaps stay. The bad-log list holds an empty referral, a String object referral, missing fields and a numeric source, but no empty source and no String object source, so a check that tests those only on the referral passes; bad edge endpoints such as decimals, NaN, strings, negatives and Infinity are sampled only in the second position, so a check that skips them in the first position passes. The read budget is enforced on logs listed in an order that suits repeated passes over the whole list, so a solution that repeats passes until nothing changes is not caught there. Slow answers, such as a search that only remembers its current path on the 24-layer ladder, are only stopped by the site's time limit of about a second per check, which the Node fixture runner cannot apply to synchronous code. B2: the comment of the generated check says the model tries every split of a tiny graph into two groups, and the ladder comment says chains share URLs; both describe how a check knows its answers, and the hash-map concept tag is catalog metadata. B4: as in A4, the source-side and first-endpoint cases and a long chain in an unfavourable order are not sampled, and 'well under a second' rests on the site limit. C4: the scale check asserts answers on large inputs and relies on the site limit for time; the throw checks loop over their inputs, so a failure names the check but not the input; the specific failure-explain rule has ten needles, each checked locally as a substring of a current check name, and the default rule states the TypeError rules.",
+    "B4": "A4: known gaps stay. The bad-log list holds an empty referral, a String object referral, missing fields and a numeric source, but no empty source and no String object source, so a check that tests those only on the referral passes; bad edge endpoints such as decimals, NaN, strings, negatives and Infinity are sampled only in the second position, so a check that skips them in the first position passes. The read budget is enforced on logs listed in an order that suits repeated passes over the whole list, so a solution that repeats passes until nothing changes is not caught there. Slow answers, such as a search that only remembers its current path on the 24-layer ladder, are only stopped by the site's time limit of about a second per check, which the Node fixture runner cannot apply to synchronous code. B2: the comment of the generated check says the model tries every split of a tiny graph into two groups, and the ladder comment says chains share URLs; both describe how a check knows its answers, and the hash-map concept tag is catalog metadata. B4: as in A4, the source-side and first-endpoint cases and a long chain in an unfavourable order are not sampled, and 'well under a second' rests on the site limit. C4: the scale check asserts answers on large inputs and relies on the site limit for time; the throw checks loop over their inputs, so a failure names the check but not the input; the specific failure-explain rule has ten needles, each checked locally as a substring of a current check name, and the default rule states the TypeError rules.",
+    "C4": "A4: known gaps stay. The bad-log list holds an empty referral, a String object referral, missing fields and a numeric source, but no empty source and no String object source, so a check that tests those only on the referral passes; bad edge endpoints such as decimals, NaN, strings, negatives and Infinity are sampled only in the second position, so a check that skips them in the first position passes. The read budget is enforced on logs listed in an order that suits repeated passes over the whole list, so a solution that repeats passes until nothing changes is not caught there. Slow answers, such as a search that only remembers its current path on the 24-layer ladder, are only stopped by the site's time limit of about a second per check, which the Node fixture runner cannot apply to synchronous code. B2: the comment of the generated check says the model tries every split of a tiny graph into two groups, and the ladder comment says chains share URLs; both describe how a check knows its answers, and the hash-map concept tag is catalog metadata. B4: as in A4, the source-side and first-endpoint cases and a long chain in an unfavourable order are not sampled, and 'well under a second' rests on the site limit. C4: the scale check asserts answers on large inputs and relies on the site limit for time; the throw checks loop over their inputs, so a failure names the check but not the input; the specific failure-explain rule has ten needles, each checked locally as a substring of a current check name, and the default rule states the TypeError rules."
+  }
+}

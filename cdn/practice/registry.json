@@ -7360,6 +7360,26 @@
     "assetRef": "questions/javascript/coding.json#js-throttle"
   },
   {
+    "id": "js-graph-reachability-and-odd-cycle",
+    "family": "question",
+    "title": "Transitive Dependency and Odd Cycle Detection",
+    "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two graph questions in JavaScript: decide whether one URL depends on another through a chain of referral logs that may loop, and whether an undirected graph has a cycle of odd length, both in linear time and without changing the input.",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "traversal",
+      "hash-map"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-graph-reachability-and-odd-cycle"
+  },
+  {
     "id": "js-trim-by-hand",
     "family": "question",
     "title": "Trim Whitespace from a String Without trim()",

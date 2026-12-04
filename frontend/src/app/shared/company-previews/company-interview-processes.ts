@@ -4269,6 +4269,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Given logs that each hold a referral URL and a source URL, find whether two given URLs have a transitive dependency. The round opened with this problem before the Leadership Principles questions.',
         sources: [AMAZON_SEATTLE_2020],
+        practice: { label: 'Transitive dependency and odd cycle detection', path: '/javascript/coding/js-graph-reachability-and-odd-cycle' },
       },
       {
         id: 'binary-tree-problem',
@@ -9677,6 +9678,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Odd cycle in a graph',
         question: 'Detect an odd cycle in a graph, the problem of the first of two back-to-back 45-minute interviews.',
         sources: [BYTEDANCE_BD10],
+        practice: { label: 'Transitive dependency and odd cycle detection', path: '/javascript/coding/js-graph-reachability-and-odd-cycle' },
       },
       {
         id: 'tree-section-between-nodes',

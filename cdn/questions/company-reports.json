@@ -389,6 +389,22 @@
         ]
       },
       {
+        "id": "js-graph-reachability-and-odd-cycle",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Transitive Dependency and Odd Cycle Detection",
+        "access": "premium",
+        "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon front end engineer II loop, April 2020",
+            "url": "https://leetcode.com/discuss/post/591141/",
+            "publisher": "LeetCode",
+            "date": "2020-04"
+          }
+        ]
+      },
+      {
         "id": "vue-star-rating",
         "kind": "coding",
         "tech": "vue",
@@ -1173,6 +1189,22 @@
             "url": "https://www.jointaro.com/interviews/companies/tiktok/experiences/frontend-engineer-singapore-september-16-2025-no-offer-neutral-cc1b7edd/",
             "publisher": "Taro",
             "date": "2025-09"
+          }
+        ]
+      },
+      {
+        "id": "js-graph-reachability-and-odd-cycle",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Transitive Dependency and Odd Cycle Detection",
+        "access": "premium",
+        "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+        "sources": [
+          {
+            "label": "LeetCode: ByteDance frontend new graduate loop, October 2021",
+            "url": "https://leetcode.com/discuss/post/1540236/",
+            "publisher": "LeetCode",
+            "date": "2021-10"
           }
         ]
       }
