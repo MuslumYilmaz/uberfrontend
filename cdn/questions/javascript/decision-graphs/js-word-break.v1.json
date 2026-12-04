@@ -1,0 +1,127 @@
+{
+  "questionId": "js-word-break",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertInput(text, words, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects the text to be a string`);\n  }\n  if (!Array.isArray(words)) {\n    throw new TypeError(`${name} expects an array of dictionary words`);\n  }\n  for (const word of words) {\n    if (typeof word !== 'string' || word.length === 0) {\n      throw new TypeError(`${name} expects every dictionary word to be a non-empty string`);\n    }\n  }\n}\n\nfunction segment(text, words) {\n  const dictionary = new Set(words);\n  let longest = 0;\n  for (const word of dictionary) {\n    longest = Math.max(longest, word.length);\n  }\n  const reachable = new Array(text.length + 1).fill(false);\n  const wordEndingAt = new Array(text.length + 1).fill(null);\n  reachable[0] = true;\n  for (let end = 1; end <= text.length; end++) {\n    for (let start = Math.max(0, end - longest); start < end; start++) {\n      if (reachable[start] && dictionary.has(text.slice(start, end))) {\n        reachable[end] = true;\n        wordEndingAt[end] = text.slice(start, end);\n        break;\n      }\n    }\n  }\n  if (!reachable[text.length]) {\n    return null;\n  }\n  const pieces = [];\n  for (let end = text.length; end > 0; end -= wordEndingAt[end].length) {\n    pieces.push(wordEndingAt[end]);\n  }\n  return pieces.reverse();\n}\n\nfunction canBreak(text, words) {\n  assertInput(text, words, 'canBreak');\n  return segment(text, words) !== null;\n}\n\nfunction insertSpaces(text, words) {\n  assertInput(text, words, 'insertSpaces');\n  const pieces = segment(text, words);\n  return pieces === null ? '' : pieces.join(' ');\n}\n\nconst wordBreak = { canBreak, insertSpaces };\nexport default wordBreak;\n",
+      "nodes": [
+        {
+          "id": "d1-position-zero-is-reachable",
+          "title": "Start with position 0 reachable",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "reachable[0] = true;"
+          },
+          "why": "Every split begins at the start of the text, and the empty text is reachable with no words at all, so the table needs this seed or nothing is ever reached.",
+          "alternative": "Seed the table by marking every dictionary word that is a prefix of the text.",
+          "tradeoff": "Equivalent for non-empty texts, but it needs a special case for the empty text and repeats the inner loop's work."
+        },
+        {
+          "id": "d2-look-back-one-longest-word",
+          "title": "Look back at most one longest word",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "for (let start = Math.max(0, end - longest); start < end; start++) {"
+          },
+          "why": "No dictionary word can span more characters than the longest one, so earlier starts cannot match and checking them only costs time.",
+          "alternative": "Try every earlier start.",
+          "tradeoff": "Correct but quadratic in the text length; the bound makes a long text with a small dictionary cheap."
+        },
+        {
+          "id": "d3-reachable-start-and-dictionary-word",
+          "title": "Require a reachable start and a dictionary word",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (reachable[start] && dictionary.has(text.slice(start, end))) {"
+          },
+          "why": "A word that ends here only helps when the text before it can itself be split; the Set makes the word check constant time after the slice.",
+          "alternative": "Check the word first and the start second.",
+          "tradeoff": "Same result; checking the boolean first skips the slice for starts that cannot help."
+        },
+        {
+          "id": "d4-record-the-word-and-stop",
+          "title": "Record the word that reached this position and stop",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "wordEndingAt[end] = text.slice(start, end);"
+          },
+          "why": "One word per position is enough to rebuild one split later, and breaking after the first match keeps the pass at one write per position.",
+          "alternative": "Keep every word that reaches each position.",
+          "tradeoff": "Needed to list every split, but it costs memory and the question asks for one."
+        },
+        {
+          "id": "d5-walk-back-to-rebuild",
+          "title": "Walk back from the end to rebuild the split",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "for (let end = text.length; end > 0; end -= wordEndingAt[end].length) {"
+          },
+          "why": "Each recorded word points at the position before it, so following them from the end reaches position 0 and yields the words in reverse order.",
+          "alternative": "Record the split as a string during the pass.",
+          "tradeoff": "Building strings for every position is quadratic; the back-walk is linear and only runs when a split exists."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertInput(text, words, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects the text to be a string`);\n  }\n  if (!Array.isArray(words)) {\n    throw new TypeError(`${name} expects an array of dictionary words`);\n  }\n  for (const word of words) {\n    if (typeof word !== 'string' || word.length === 0) {\n      throw new TypeError(`${name} expects every dictionary word to be a non-empty string`);\n    }\n  }\n}\n\nfunction segment(text, words) {\n  const dictionary = new Set(words);\n  let longest = 0;\n  for (const word of dictionary) {\n    longest = Math.max(longest, word.length);\n  }\n  const memo = new Map();\n  const splitFrom = (start) => {\n    if (start === text.length) {\n      return [];\n    }\n    if (memo.has(start)) {\n      return memo.get(start);\n    }\n    let result = null;\n    const limit = Math.min(text.length, start + longest);\n    for (let end = start + 1; end <= limit; end++) {\n      const word = text.slice(start, end);\n      if (dictionary.has(word)) {\n        const rest = splitFrom(end);\n        if (rest !== null) {\n          result = [word, ...rest];\n          break;\n        }\n      }\n    }\n    memo.set(start, result);\n    return result;\n  };\n  return splitFrom(0);\n}\n\nfunction canBreak(text, words) {\n  assertInput(text, words, 'canBreak');\n  return segment(text, words) !== null;\n}\n\nfunction insertSpaces(text, words) {\n  assertInput(text, words, 'insertSpaces');\n  const pieces = segment(text, words);\n  return pieces === null ? '' : pieces.join(' ');\n}\n\nconst wordBreak = { canBreak, insertSpaces };\nexport default wordBreak;\n",
+      "nodes": [
+        {
+          "id": "d1-end-of-text-is-the-base-case",
+          "title": "Treat the end of the text as a split with no words",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "if (start === text.length) {"
+          },
+          "why": "Reaching the end means every character before it was covered, so the remaining split is empty rather than impossible.",
+          "alternative": "Return null at the end and treat the last word specially.",
+          "tradeoff": "That forces the caller to detect the last word; the empty array composes cleanly with the spread."
+        },
+        {
+          "id": "d2-answer-from-the-memo",
+          "title": "Answer from the memo before recursing",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (memo.has(start)) {"
+          },
+          "why": "Different word choices reach the same position again and again; the memo turns an exponential tree into one visit per position.",
+          "alternative": "Recurse without a memo.",
+          "tradeoff": "Exponential on a text that cannot be split, such as a long run of a's followed by a b."
+        },
+        {
+          "id": "d3-try-each-word-up-to-the-longest",
+          "title": "Try each word that starts here, up to the longest length",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "const limit = Math.min(text.length, start + longest);"
+          },
+          "why": "Only prefixes of the remaining text that are dictionary words can begin the split, and none is longer than the longest word.",
+          "alternative": "Loop over the dictionary and test startsWith for each word.",
+          "tradeoff": "Fine for a small dictionary; slicing by length keeps the work bounded by L when the dictionary is large."
+        },
+        {
+          "id": "d4-store-dead-ends-too",
+          "title": "Store null for dead ends as well",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "memo.set(start, result);"
+          },
+          "why": "A position with no split is the expensive case; without storing the null it is re-explored from every path that reaches it.",
+          "alternative": "Memoise only successful results.",
+          "tradeoff": "That keeps the exponential blow-up exactly where it hurts, on texts that cannot be split."
+        }
+      ]
+    }
+  }
+}

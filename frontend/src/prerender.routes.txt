@@ -377,6 +377,7 @@
 /javascript/coding/js-validate-username
 /javascript/coding/js-ways-to-climb-stairs
 /javascript/coding/js-word-abbreviation
+/javascript/coding/js-word-break
 /javascript/debug/js-debug-async-race
 /javascript/debug/js-debug-bug-squash-invoices
 /javascript/debug/js-debug-intern-budget-summary

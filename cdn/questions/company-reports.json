@@ -2644,6 +2644,28 @@
             "date": "2020-10"
           }
         ]
+      },
+      {
+        "id": "js-word-break",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Word Break: Check and Insert Spaces",
+        "access": "premium",
+        "route": "/javascript/coding/js-word-break",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft software engineer (FEE) loop in India, June 2021",
+            "url": "https://leetcode.com/discuss/interview-experience/1254448/",
+            "publisher": "LeetCode",
+            "date": "2021-06"
+          },
+          {
+            "label": "dev.to: Microsoft Software Engineer II (UI) interview, October 2020",
+            "url": "https://dev.to/dhilipkmr/software-engineer-2-ui-interview-at-microsoft-1i0b",
+            "publisher": "dev.to",
+            "date": "2020-10"
+          }
+        ]
       }
     ],
     "netflix": [

@@ -9206,6 +9206,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-word-break-reachability',
+    questionId: 'js-word-break',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['can be split', 'inserts spaces', 'cannot be split', 'often as needed', 'several exist', 'long texts', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-break-reachability',
+      title: 'Ask which positions a dictionary word can reach',
+      why: buildProgressAwareWhy(snapshot, 'A position is reachable when some dictionary word ends there and starts at an earlier reachable position, with position 0 reachable by definition; the last position answers the question, and remembering the word that reached each position rebuilds one split.'),
+      actions: [
+        'Fill a reachable table from position 0, looking back at most the longest word; mark a position when a reachable start plus a dictionary word covers the gap.',
+        'Do not take the longest matching word greedily and do not remove a word once used; `aaab` with `aa`, `aaa`, `ab` and `aaaaaa` with `aa` show why.',
+        'For a long text that cannot be split, a table or a memo keyed by position keeps the work linear in the text; plain recursion explodes.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-word-break-default',
+    questionId: 'js-word-break',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-break-default',
+      title: 'Settle the contract before splitting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a boolean from canBreak and a string from insertSpaces: the empty text is already split, no split gives an empty string, and the dictionary array stays as it was.'),
+      actions: [
+        'Return true and \'\' for the empty text; return \'\' (not null) when no split exists.',
+        'Match case-sensitively; put the words in a Set so duplicates vanish and lookups are constant time.',
+        'Throw a `TypeError` for a non-string text or a dictionary that is not an array of non-empty strings, before any work; never sort or change the dictionary.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

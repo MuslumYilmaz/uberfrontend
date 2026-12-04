@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:48:57.022Z",
+  "generatedAt": "2026-12-04T11:48:50.148Z",
   "entries": [
     {
       "tech": "angular",
@@ -1626,6 +1626,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-word-abbreviation",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-word-break",
       "file": "javascript/coding.json"
     },
     {

@@ -10822,8 +10822,11 @@
           "latest": "2021-06",
           "newUntil": "2021-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-word-break",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -11011,8 +11014,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-word-break",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

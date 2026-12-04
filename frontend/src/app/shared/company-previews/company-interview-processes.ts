@@ -7162,6 +7162,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Word break check',
         question: 'Given a dictionary and a string, return whether the string can be split with spaces into dictionary words.',
         sources: [MICROSOFT_MS2],
+        practice: { label: 'Word break: check and insert spaces', path: '/javascript/coding/js-word-break' },
       },
       {
         id: 'repeated-character-runs',
@@ -7274,6 +7275,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Insert spaces so that a string splits into dictionary words, as "helloworld" becomes "hello world", returning an empty string when it cannot.',
         sources: [MICROSOFT_MS1],
+        practice: { label: 'Word break: check and insert spaces', path: '/javascript/coding/js-word-break' },
       },
       {
         id: 'stories-in-sequence',

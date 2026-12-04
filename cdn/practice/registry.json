@@ -8357,6 +8357,26 @@
     "assetRef": "questions/javascript/coding.json#js-word-abbreviation"
   },
   {
+    "id": "js-word-break",
+    "family": "question",
+    "title": "Word Break: Check and Insert Spaces",
+    "route": "/javascript/coding/js-word-break",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two word-break questions in JavaScript: canBreak tells whether a text can be cut into dictionary words, and insertSpaces returns the text with the spaces put back or an empty string when no split exists, both in one pass over the positions instead of trying every cut.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "memoization",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-word-break"
+  },
+  {
     "id": "js-axios-vs-ajax-fetch-xhr",
     "family": "question",
     "title": "You used Axios: how does it differ from Ajax?",

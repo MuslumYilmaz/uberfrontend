@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 71,
+      "javascript": 72,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2738,6 +2738,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-word-break": {
+      "id": "js-word-break",
+      "title": "Word Break: Check and Insert Spaces",
+      "route": "/javascript/coding/js-word-break",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
       "focus": [
         "algo",
         "js"
@@ -13148,6 +13161,20 @@
               ]
             },
             {
+              "id": "js-word-break",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-06"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager",
+                "as-appropriate"
+              ]
+            },
+            {
               "id": "js-repeated-character-runs",
               "report": {
                 "publisher": "dev.to",
@@ -13237,6 +13264,9 @@
               "id": "js-repeated-character-runs"
             },
             {
+              "id": "js-word-break"
+            },
+            {
               "id": "react-journey-date-calendar"
             },
             {
@@ -13250,9 +13280,6 @@
             },
             {
               "id": "js-async-await-example-when-promise-is-preferred"
-            },
-            {
-              "id": "js-block-scoped-or-function-scoped"
             }
           ]
         }
