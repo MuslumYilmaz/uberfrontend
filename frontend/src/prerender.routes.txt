@@ -327,6 +327,7 @@
 /javascript/coding/js-merge-sorted-arrays
 /javascript/coding/js-min-stack-and-sort-a-stack
 /javascript/coding/js-named-task-scheduler
+/javascript/coding/js-next-greater-and-daily-temperatures
 /javascript/coding/js-number-clamp
 /javascript/coding/js-object-create
 /javascript/coding/js-once

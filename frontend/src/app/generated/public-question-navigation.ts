@@ -916,6 +916,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Next Greater Element and Daily Temperatures",
+    "route": "/javascript/coding/js-next-greater-and-daily-temperatures"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Once (Function Wrapper)",
     "route": "/javascript/coding/js-once"
   },

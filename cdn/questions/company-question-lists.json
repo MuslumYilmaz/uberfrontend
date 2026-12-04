@@ -5167,8 +5167,11 @@
           "latest": "2022-02",
           "newUntil": "2022-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12351,8 +12354,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

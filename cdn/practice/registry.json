@@ -6121,6 +6121,26 @@
     "assetRef": "questions/javascript/coding.json#js-named-task-scheduler"
   },
   {
+    "id": "js-next-greater-and-daily-temperatures",
+    "family": "question",
+    "title": "Next Greater Element and Daily Temperatures",
+    "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two related questions about what comes later in an array: nextGreater(values) returns, for each index, the first value to its right that is strictly greater, or null when none follows, and daysUntilWarmer(temperatures) returns, for each day, how many days pass until a strictly warmer one, or 0 when no later day is warmer.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "data-structures",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-next-greater-and-daily-temperatures"
+  },
+  {
     "id": "js-object-create-vs-new",
     "family": "question",
     "title": "Object.create vs new in JavaScript (Prototypes, Constructors, and Inheritance)",

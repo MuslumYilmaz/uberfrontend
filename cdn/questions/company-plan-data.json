@@ -2197,6 +2197,19 @@
         "algo"
       ]
     },
+    "js-next-greater-and-daily-temperatures": {
+      "id": "js-next-greater-and-daily-temperatures",
+      "title": "Next Greater Element and Daily Temperatures",
+      "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-once": {
       "id": "js-once",
       "title": "Once (Function Wrapper)",
@@ -7661,6 +7674,9 @@
               "id": "js-flatten-depth"
             },
             {
+              "id": "js-next-greater-and-daily-temperatures"
+            },
+            {
               "id": "js-three-sum"
             }
           ]
@@ -7809,6 +7825,9 @@
               "id": "js-flatten-depth"
             },
             {
+              "id": "js-next-greater-and-daily-temperatures"
+            },
+            {
               "id": "js-three-sum"
             },
             {
@@ -7816,9 +7835,6 @@
             },
             {
               "id": "js-cookie-options"
-            },
-            {
-              "id": "js-event-delegation"
             }
           ]
         },
@@ -7926,6 +7942,17 @@
               ]
             },
             {
+              "id": "js-next-greater-and-daily-temperatures",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2022-02"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews"
+              ]
+            },
+            {
               "id": "js-array-prototype-map"
             },
             {
@@ -7954,9 +7981,6 @@
             },
             {
               "id": "js-cookie-options"
-            },
-            {
-              "id": "js-event-delegation"
             }
           ]
         }
@@ -14720,6 +14744,17 @@
                 "second-technical-round"
               ],
               "prompt": true
+            },
+            {
+              "id": "js-next-greater-and-daily-temperatures",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-03"
+              },
+              "rounds": [
+                "javascript-fundamentals",
+                "second-technical-round"
+              ]
             },
             {
               "id": "react-poll-percentages",

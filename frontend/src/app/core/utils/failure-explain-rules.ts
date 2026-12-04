@@ -8918,6 +8918,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-next-greater-and-daily-temperatures-stack',
+    questionId: 'js-next-greater-and-daily-temperatures',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['next greater', 'nothing greater', 'equal values', 'warmer temperature', 'five thousand', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-greater-and-daily-temperatures-stack',
+      title: 'Keep a stack of indices that are still waiting',
+      why: buildProgressAwareWhy(snapshot, 'One pass is enough when the stack holds the indices whose answer is unknown, in decreasing order of value: the current value resolves every waiting index it strictly beats and none of the others.'),
+      actions: [
+        'Pre-fill the result with null (or 0), then for each index pop waiting indices whose value is strictly less than the current one and write the answer for each; then push the current index.',
+        'Use a strict comparison: an equal value is not greater.',
+        'For daysUntilWarmer, write the index difference (current index minus the popped index) instead of the value.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-next-greater-and-daily-temperatures-default',
+    questionId: 'js-next-greater-and-daily-temperatures',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-greater-and-daily-temperatures-default',
+      title: 'Settle the shape of the answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a new array of the same length, null or 0 for the last element, and the input untouched.'),
+      actions: [
+        'Return a new array of the same length; the last entry is always null for nextGreater and 0 for daysUntilWarmer.',
+        'Throw a `TypeError` for anything but a real array (typed arrays and array-like objects included) and for any element that is missing or not a number, NaN included, before any work.',
+        'Do not change the input array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

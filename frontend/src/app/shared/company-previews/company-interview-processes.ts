@@ -9702,6 +9702,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Daily Temperatures',
         question: 'Solve Daily Temperatures from LeetCode, the one coding question of the second intern round.',
         sources: [BYTEDANCE_BD11],
+        practice: { label: 'Next greater element and daily temperatures', path: '/javascript/coding/js-next-greater-and-daily-temperatures' },
       },
       {
         id: 'thousands-separator',
@@ -10883,6 +10884,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Next greater element',
         question: 'For every index of an array, find the next greater element to its right.',
         sources: [SERVICENOW_SN2],
+        practice: { label: 'Next greater element and daily temperatures', path: '/javascript/coding/js-next-greater-and-daily-temperatures' },
       },
       {
         id: 'first-missing-positive',

@@ -1,0 +1,55 @@
+{
+  "id": "js-next-greater-and-daily-temperatures",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "3821025d83961f077dc41798c59c526495c22a847ec9006db55a4f37cef0758d",
+  "pageHash": "2cfc8d8fefdc5d8430a61e74952e442f322fb8d5f0cc328034a2ce35336102ba",
+  "checksHash": "009913a7918f965168afb7f848833ff427ec8088a3e84532dd41feb542535d44",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: every invalid element in the TypeError check sits at index 0 or 1, so a validator that inspects only the first two elements would pass; no check places a bad element deeper in the array. The page states that any element that is missing or not a number throws, both reference solutions validate the whole array before any work, and the validator mistakes the check does catch each fail it: skipping empty slots, letting NaN, booleans, bigints or functions through, accepting typed arrays and array-like objects, and a separate NaN-blind check in daysUntilWarmer."
+  }
+}

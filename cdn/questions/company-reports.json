@@ -1049,6 +1049,22 @@
         ]
       },
       {
+        "id": "js-next-greater-and-daily-temperatures",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Next Greater Element and Daily Temperatures",
+        "access": "free",
+        "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+        "sources": [
+          {
+            "label": "LeetCode: ByteDance front-end intern loop, February 2022",
+            "url": "https://leetcode.com/discuss/post/1735332/",
+            "publisher": "LeetCode",
+            "date": "2022-02"
+          }
+        ]
+      },
+      {
         "id": "js-dom-to-html-string",
         "kind": "coding",
         "tech": "javascript",
@@ -2869,6 +2885,22 @@
             "url": "https://www.jointaro.com/interviews/companies/servicenow/experiences/senior-front-end-engineer-santa-clara-ca-january-1-2024-no-offer-neutral-902ecc84/",
             "publisher": "Taro",
             "date": "2024-01"
+          }
+        ]
+      },
+      {
+        "id": "js-next-greater-and-daily-temperatures",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Next Greater Element and Daily Temperatures",
+        "access": "free",
+        "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+        "sources": [
+          {
+            "label": "LeetCode: ServiceNow software engineer (UI) loop, March 2025",
+            "url": "https://leetcode.com/discuss/post/6508672/",
+            "publisher": "LeetCode",
+            "date": "2025-03"
           }
         ]
       },
