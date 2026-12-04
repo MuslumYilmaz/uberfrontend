@@ -7273,6 +7273,26 @@
     "assetRef": "questions/javascript/coding.json#js-validate-username"
   },
   {
+    "id": "js-ways-to-climb-stairs",
+    "family": "question",
+    "title": "Ways to Climb a Staircase",
+    "route": "/javascript/coding/js-ways-to-climb-stairs",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "waysToClimb(n) returns the number of ways to climb a staircase of n stairs taking 1 or 2 stairs per move, and waysToClimbWith(n, steps) answers the same question for any list of allowed step sizes, such as [1, 2, 3].",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "memoization",
+      "math"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-ways-to-climb-stairs"
+  },
+  {
     "id": "js-web-workers-basics",
     "family": "question",
     "title": "Web Workers: Off-Main-Thread JavaScript",

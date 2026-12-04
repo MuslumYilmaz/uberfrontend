@@ -1,0 +1,115 @@
+{
+  "questionId": "js-ways-to-climb-stairs",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertStairs(n, name) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {\n    throw new TypeError(`${name} expects n to be a non-negative integer`);\n  }\n}\n\nfunction assertSteps(steps) {\n  if (!Array.isArray(steps) || steps.length === 0) {\n    throw new TypeError('waysToClimbWith expects a non-empty array of step sizes');\n  }\n  const seen = new Set();\n  for (const step of steps) {\n    if (typeof step !== 'number' || !Number.isInteger(step) || step < 1 || seen.has(step)) {\n      throw new TypeError('waysToClimbWith expects distinct positive integer step sizes');\n    }\n    seen.add(step);\n  }\n}\n\nfunction waysToClimbWith(n, steps) {\n  assertStairs(n, 'waysToClimbWith');\n  assertSteps(steps);\n  const ways = new Array(n + 1).fill(0);\n  ways[0] = 1;\n  for (let stair = 1; stair <= n; stair++) {\n    for (const step of steps) {\n      if (step <= stair) {\n        ways[stair] += ways[stair - step];\n      }\n    }\n  }\n  return ways[n];\n}\n\nfunction waysToClimb(n) {\n  assertStairs(n, 'waysToClimb');\n  let twoBack = 1;\n  let oneBack = 1;\n  for (let stair = 2; stair <= n; stair++) {\n    const current = oneBack + twoBack;\n    twoBack = oneBack;\n    oneBack = current;\n  }\n  return oneBack;\n}\n\nconst stairs = { waysToClimb, waysToClimbWith };\nexport default stairs;\n",
+      "nodes": [
+        {
+          "id": "d1-one-way-to-stand-at-the-bottom",
+          "title": "Start from one way to stand at the bottom",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "ways[0] = 1;"
+          },
+          "why": "Every climb is built from the empty climb at stair 0; without that single way the whole table stays at zero.",
+          "alternative": "Start from ways[1] = 1 and ways[2] = 2 as the classic problem states them.",
+          "tradeoff": "Those values are only right when 1 and 2 are allowed steps; ways[0] = 1 is right for any step list."
+        },
+        {
+          "id": "d2-skip-steps-below-the-bottom",
+          "title": "Skip steps that would start below the bottom",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "if (step <= stair) {"
+          },
+          "why": "A step longer than the current stair has no lower stair to come from; reading ways[negative] would sum undefined into NaN.",
+          "alternative": "Pad the table with zeros below index 0.",
+          "tradeoff": "JavaScript arrays have no negative indices, so the pad would need an offset on every read."
+        },
+        {
+          "id": "d3-add-every-reachable-lower-stair",
+          "title": "Add the count of every stair one move below",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "ways[stair] += ways[stair - step];"
+          },
+          "why": "The climbs that end with a given step are exactly the climbs to the stair that step came from, and different steps come from different stairs, so adding counts each climb once.",
+          "alternative": "Multiply or take a maximum.",
+          "tradeoff": "Those answer different questions; counting ordered climbs is a sum over the last move."
+        },
+        {
+          "id": "d4-roll-two-variables-for-the-classic-case",
+          "title": "Roll two variables when only 1 and 2 are allowed",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "const current = oneBack + twoBack;"
+          },
+          "why": "With fixed steps of 1 and 2 each entry depends on the previous two only, so the table collapses to two variables and O(1) space.",
+          "alternative": "Reuse the table from waysToClimbWith with [1, 2].",
+          "tradeoff": "Correct and shorter, but the two-variable form is the answer interviewers expect you to recognise as Fibonacci."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertStairs(n, name) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0) {\n    throw new TypeError(`${name} expects n to be a non-negative integer`);\n  }\n}\n\nfunction assertSteps(steps) {\n  if (!Array.isArray(steps) || steps.length === 0) {\n    throw new TypeError('waysToClimbWith expects a non-empty array of step sizes');\n  }\n  const seen = new Set();\n  for (const step of steps) {\n    if (typeof step !== 'number' || !Number.isInteger(step) || step < 1 || seen.has(step)) {\n      throw new TypeError('waysToClimbWith expects distinct positive integer step sizes');\n    }\n    seen.add(step);\n  }\n}\n\nfunction waysToClimbWith(n, steps) {\n  assertStairs(n, 'waysToClimbWith');\n  assertSteps(steps);\n  const memo = new Map([[0, 1]]);\n  const count = (stair) => {\n    if (stair < 0) {\n      return 0;\n    }\n    if (memo.has(stair)) {\n      return memo.get(stair);\n    }\n    let total = 0;\n    for (const step of steps) {\n      total += count(stair - step);\n    }\n    memo.set(stair, total);\n    return total;\n  };\n  return count(n);\n}\n\nfunction waysToClimb(n) {\n  assertStairs(n, 'waysToClimb');\n  return waysToClimbWith(n, [1, 2]);\n}\n\nconst stairs = { waysToClimb, waysToClimbWith };\nexport default stairs;\n",
+      "nodes": [
+        {
+          "id": "d1-seed-the-memo-with-the-bottom",
+          "title": "Seed the memo with one way for stair 0",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "const memo = new Map([[0, 1]]);"
+          },
+          "why": "The recursion bottoms out at stair 0, and storing it in the memo keeps the base case in the same place as every other answer.",
+          "alternative": "Special-case stair === 0 inside the function.",
+          "tradeoff": "Equivalent; the memo entry keeps one less branch in the hot path."
+        },
+        {
+          "id": "d2-negative-stairs-contribute-nothing",
+          "title": "Treat a negative stair as zero ways",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "if (stair < 0) {"
+          },
+          "why": "A step that overshoots the bottom is not a climb, so it must add nothing rather than throw or recurse forever.",
+          "alternative": "Check step <= stair before each call.",
+          "tradeoff": "Same effect; the guard inside keeps the loop body to one line."
+        },
+        {
+          "id": "d3-return-the-memo-before-recursing",
+          "title": "Return the stored answer before recursing",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "if (memo.has(stair)) {"
+          },
+          "why": "Each stair is reached from many paths; answering from the memo turns an exponential tree into one computation per stair.",
+          "alternative": "Recurse without a memo.",
+          "tradeoff": "Exponential: waysToClimb(70) would make hundreds of trillions of calls."
+        },
+        {
+          "id": "d4-one-call-per-step-size",
+          "title": "Sum one recursive call per step size",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "total += count(stair - step);"
+          },
+          "why": "The recurrence is the same sentence as the table: the ways to a stair are the ways to each stair one move below, added together.",
+          "alternative": "Hard-code count(stair - 1) + count(stair - 2).",
+          "tradeoff": "Only right for the 1-or-2 case; the loop handles any step list."
+        }
+      ]
+    }
+  }
+}

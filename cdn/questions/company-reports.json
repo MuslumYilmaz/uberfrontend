@@ -19,6 +19,22 @@
         ]
       },
       {
+        "id": "js-ways-to-climb-stairs",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Ways to Climb a Staircase",
+        "access": "free",
+        "route": "/javascript/coding/js-ways-to-climb-stairs",
+        "sources": [
+          {
+            "label": "LeetCode: Agoda senior frontend engineer loop in Bangkok, July 2026",
+            "url": "https://leetcode.com/discuss/post/8459009/",
+            "publisher": "LeetCode",
+            "date": "2026-07"
+          }
+        ]
+      },
+      {
         "id": "car-rental-booking-frontend",
         "kind": "system-design",
         "title": "Design a Car Rental Booking Frontend",

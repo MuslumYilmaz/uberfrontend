@@ -1035,6 +1035,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   },
   {
     "tech": "javascript",
+    "kind": "coding",
+    "title": "Ways to Climb a Staircase",
+    "route": "/javascript/coding/js-ways-to-climb-stairs"
+  },
+  {
+    "tech": "javascript",
     "kind": "debug",
     "title": "Fix async race in `fetchWithCache`",
     "route": "/javascript/debug/js-debug-async-race"

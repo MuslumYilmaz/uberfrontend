@@ -2652,6 +2652,19 @@
         "js"
       ]
     },
+    "js-ways-to-climb-stairs": {
+      "id": "js-ways-to-climb-stairs",
+      "title": "Ways to Climb a Staircase",
+      "route": "/javascript/coding/js-ways-to-climb-stairs",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-web-fundamentals-hour-hotel-booking": {
       "id": "js-web-fundamentals-hour-hotel-booking",
       "title": "How would you answer a one-hour web-fundamentals round about a hotel booking page?",
@@ -4415,6 +4428,17 @@
               "prompt": true
             },
             {
+              "id": "js-ways-to-climb-stairs",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2026-07"
+              },
+              "rounds": [
+                "coding-interview",
+                "frontend-platform-interview"
+              ]
+            },
+            {
               "id": "realtime-search-debounce-cache",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -4446,9 +4470,6 @@
             },
             {
               "id": "js-closures"
-            },
-            {
-              "id": "js-xss-dom-sinks"
             },
             {
               "id": "rehearsal-agoda-coding-interview",
@@ -4655,6 +4676,9 @@
               "prompt": true
             },
             {
+              "id": "js-ways-to-climb-stairs"
+            },
+            {
               "id": "realtime-search-debounce-cache"
             },
             {
@@ -4665,9 +4689,6 @@
             },
             {
               "id": "http-caching-basics"
-            },
-            {
-              "id": "js-cookie-sessionstorage-localstorage"
             }
           ]
         }
@@ -16456,6 +16477,9 @@
             },
             {
               "id": "js-json-stringify"
+            },
+            {
+              "id": "js-ways-to-climb-stairs"
             }
           ]
         },
@@ -16555,6 +16579,9 @@
             },
             {
               "id": "js-json-stringify"
+            },
+            {
+              "id": "js-ways-to-climb-stairs"
             },
             {
               "id": "js-color-contrast-ratio"

@@ -8954,6 +8954,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-ways-to-climb-stairs-recurrence',
+    questionId: 'js-ways-to-climb-stairs',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one or two steps', 'one, two or three', 'different orders', 'no combination', 'larger than the staircase', 'tall staircase', 'brute-force', 'whatever order']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-ways-to-climb-stairs-recurrence',
+      title: 'Count where the last move came from',
+      why: buildProgressAwareWhy(snapshot, 'The ways to reach a stair are the sum of the ways to reach each stair exactly one move below it, with one way to stand at the bottom; order counts on its own because different last steps come from different stairs.'),
+      actions: [
+        'Fill a table from ways[0] = 1 upwards, adding ways[stair - step] for every step size that is not larger than the stair.',
+        'Do not hard-code ways[1] = 1 and do not count unordered combinations; test waysToClimbWith(5, [2, 3]) which must be 2.',
+        'For a tall staircase, reuse each stair\'s count instead of recomputing it: a table or a memo, never plain recursion.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-ways-to-climb-stairs-default',
+    questionId: 'js-ways-to-climb-stairs',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-ways-to-climb-stairs-default',
+      title: 'Settle the contract before counting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a number: 1 for no stairs, 0 for a top no mix of steps can reach, and an untouched step list.'),
+      actions: [
+        'Return 1 for n = 0 and 0 when no combination of steps lands exactly on the top.',
+        'Throw a `TypeError` for an n that is not a non-negative integer, or steps that are not a non-empty array of distinct positive integers, before any work.',
+        'Do not sort or change the steps array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

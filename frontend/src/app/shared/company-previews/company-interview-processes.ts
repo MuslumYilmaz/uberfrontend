@@ -4943,6 +4943,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Ways to reach the n-th stair',
         question: 'Count the ways to reach the n-th stair of a staircase.',
         sources: [TESLA_C1_SDE1_2020],
+        practice: { label: 'Ways to climb a staircase', path: '/javascript/coding/js-ways-to-climb-stairs' },
       },
       {
         id: 'json-stringify',
@@ -13088,6 +13089,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Climbing Stairs variant',
         question: 'Count the ways to climb n stairs taking 1, 2 or 3 steps at a time, a variant of LeetCode 70, Climbing Stairs.',
         sources: [AGODA_A1_BANGKOK_2026],
+        practice: { label: 'Ways to climb a staircase with 1, 2 or 3 steps', path: '/javascript/coding/js-ways-to-climb-stairs' },
       },
       {
         id: 'coding-hour-tests-and-pr-checklist',

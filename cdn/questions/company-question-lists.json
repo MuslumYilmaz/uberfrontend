@@ -285,8 +285,11 @@
           "latest": "2026-07",
           "newUntil": "2026-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-ways-to-climb-stairs",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -16221,8 +16224,11 @@
           "latest": "2020-11",
           "newUntil": "2021-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-ways-to-climb-stairs",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
