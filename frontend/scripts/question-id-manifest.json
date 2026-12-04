@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:04:06.544Z",
+  "generatedAt": "2026-12-04T21:05:24.611Z",
   "entries": [
     {
       "tech": "angular",
@@ -1494,6 +1494,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-querystring-stringify-2",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-quicksort-ranks-and-k-smallest",
       "file": "javascript/coding.json"
     },
     {

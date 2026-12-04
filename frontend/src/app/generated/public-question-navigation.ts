@@ -988,6 +988,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Quicksort, Smaller Counts and the K Smallest Values",
+    "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Resolve package.json Exports (Import vs Require)",
     "route": "/javascript/coding/js-resolve-package-exports"
   },

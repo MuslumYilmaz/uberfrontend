@@ -8304,6 +8304,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Kth lowest elements of an array',
         question: 'Find the kth lowest elements of an array, which the candidate calls simple and solved with a heap kept to a fixed size.',
         sources: [UBER_UB5],
+        practice: { label: 'Quicksort, smaller counts and the k smallest values', path: '/javascript/coding/js-quicksort-ranks-and-k-smallest' },
       },
       {
         id: 'promise-memoization',
@@ -14291,6 +14292,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Counting smaller elements',
         question: 'For each element of an array, count how many elements are smaller than it: [8, 1, 2, 2, 3] gives [4, 0, 1, 1, 3].',
         sources: [SHOPEE_S8_CAMPUS_2020],
+        practice: { label: 'Quicksort, smaller counts and the k smallest values', path: '/javascript/coding/js-quicksort-ranks-and-k-smallest' },
       },
       {
         id: 'promise-chain-throw-catch',
@@ -14326,6 +14328,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Quicksort',
         question: 'Write quicksort, the third coding task of the same round.',
         sources: [SHOPEE_S9_CAMPUS_2021],
+        practice: { label: 'Quicksort, smaller counts and the k smallest values', path: '/javascript/coding/js-quicksort-ranks-and-k-smallest' },
       },
       {
         id: 'flat-records-to-tree',

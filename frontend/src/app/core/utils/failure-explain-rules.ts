@@ -10162,6 +10162,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-quicksort-ranks-and-k-smallest-order',
+    questionId: 'js-quicksort-ranks-and-k-smallest',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['ascending order', 'built-in sort', '50,000', 'sorted lists', 'smaller than each', 'brute-force count']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quicksort-ranks-and-k-smallest-order',
+      title: 'Ask where each value lands in sorted order',
+      why: buildProgressAwareWhy(snapshot, 'Sorting puts every value at its place, the first place of a value is the number of smaller elements, and the k smallest values are the first k places.'),
+      actions: [
+        'Partition a copy into smaller, equal and larger values around a middle pivot, and sort only the smaller and larger parts again.',
+        'Never call sort or toSorted inside quickSort; countSmaller and kSmallest may sort any way they like.',
+        'Count smaller elements from the first place of each value in sorted order, and keep repeats in kSmallest.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-quicksort-ranks-and-k-smallest-default',
+    questionId: 'js-quicksort-ranks-and-k-smallest',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quicksort-ranks-and-k-smallest-default',
+      title: 'Settle the contract before sorting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a new array, an unchanged input and a TypeError for bad input before any work.'),
+      actions: [
+        'Copy the input before rearranging anything, and return a new array even for an empty or one-element input.',
+        'Accept only real arrays of finite numbers, with no empty slots.',
+        'Throw a `TypeError` when k is not an integer from 0 to the length, after checking values too.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

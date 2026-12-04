@@ -1,0 +1,151 @@
+{
+  "questionId": "js-quicksort-ranks-and-k-smallest",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertValues(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of finite numbers`);\n  }\n  for (let i = 0; i < values.length; i++) {\n    if (!(i in values) || typeof values[i] !== 'number' || !Number.isFinite(values[i])) {\n      throw new TypeError(`${name} expects every element to be a finite number`);\n    }\n  }\n}\n\nfunction assertCount(k, length) {\n  if (typeof k !== 'number' || !Number.isInteger(k) || k < 0 || k > length) {\n    throw new TypeError('kSmallest expects k to be an integer from 0 to the length of values');\n  }\n}\n\nfunction sortRange(list, low, high) {\n  while (low < high) {\n    const pivot = list[low + ((high - low) >> 1)];\n    let lt = low;\n    let gt = high;\n    let i = low;\n    while (i <= gt) {\n      const value = list[i];\n      if (value < pivot) {\n        list[i] = list[lt];\n        list[lt] = value;\n        lt++;\n        i++;\n      } else if (value > pivot) {\n        list[i] = list[gt];\n        list[gt] = value;\n        gt--;\n      } else {\n        i++;\n      }\n    }\n    if (lt - low < high - gt) {\n      sortRange(list, low, lt - 1);\n      low = gt + 1;\n    } else {\n      sortRange(list, gt + 1, high);\n      high = lt - 1;\n    }\n  }\n}\n\nfunction quickSort(values) {\n  assertValues(values, 'quickSort');\n  const result = values.slice();\n  sortRange(result, 0, result.length - 1);\n  return result;\n}\n\nfunction countSmaller(values) {\n  assertValues(values, 'countSmaller');\n  const sorted = quickSort(values);\n  const firstIndex = new Map();\n  sorted.forEach((value, i) => {\n    if (!firstIndex.has(value)) {\n      firstIndex.set(value, i);\n    }\n  });\n  return values.map((value) => firstIndex.get(value));\n}\n\nfunction kSmallest(values, k) {\n  assertValues(values, 'kSmallest');\n  assertCount(k, values.length);\n  return quickSort(values).slice(0, k);\n}\n\nconst ordering = { quickSort, countSmaller, kSmallest };\nexport default ordering;\n",
+      "nodes": [
+        {
+          "id": "d1-middle-pivot",
+          "title": "Take the middle element as the pivot",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "    const pivot = list[low + ((high - low) >> 1)];"
+          },
+          "why": "Sorted and reversed input are common, and the middle element splits both evenly; the first or last element would make them quadratic.",
+          "alternative": "A random pivot.",
+          "tradeoff": "Equally good on average and harder to defeat on purpose, at the cost of results that vary in timing from run to run."
+        },
+        {
+          "id": "d2-three-way-split",
+          "title": "Split into smaller, equal and larger values",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "      } else if (value > pivot) {"
+          },
+          "why": "Values equal to the pivot end up together in the middle and are never touched again, so an array full of repeats stays linear instead of quadratic.",
+          "alternative": "A two-way split that puts equal values on one side.",
+          "tradeoff": "Simpler, but an array of equal values then splits into n - 1 and 1 at every level."
+        },
+        {
+          "id": "d3-recurse-on-the-smaller-part",
+          "title": "Recurse into the smaller part and loop on the larger",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "    if (lt - low < high - gt) {"
+          },
+          "why": "The recursive call always gets at most half of the range, so the depth of the call stack stays near log n even when the splits are uneven.",
+          "alternative": "Recurse into both parts.",
+          "tradeoff": "Shorter, but an unlucky run of pivots can make the recursion as deep as the array."
+        },
+        {
+          "id": "d4-copy-before-sorting",
+          "title": "Sort a copy, never the caller's array",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "  const result = values.slice();"
+          },
+          "why": "The partitioning swaps values in place, so it must work on a copy to keep the input unchanged and to return a new array.",
+          "alternative": "Sort values itself and return it.",
+          "tradeoff": "Saves one copy, breaks on frozen input and hands the caller's own array back."
+        },
+        {
+          "id": "d5-first-position-is-the-count",
+          "title": "Use each value's first position in the sorted copy",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "    if (!firstIndex.has(value)) {"
+          },
+          "why": "Everything before the first copy of a value in sorted order is smaller than it, so that position is the count; later copies must not overwrite it.",
+          "alternative": "Compare every pair of elements.",
+          "tradeoff": "Quadratic: 50,000 values mean more than a billion comparisons."
+        },
+        {
+          "id": "d6-front-of-the-sorted-copy",
+          "title": "Return the first k values of the sorted copy",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "  return quickSort(values).slice(0, k);"
+          },
+          "why": "The k smallest values in ascending order are exactly the front of the sorted array, repeats included.",
+          "alternative": "A heap of k values, as in approach 2.",
+          "tradeoff": "The heap avoids sorting everything when k is small; sorting is simpler and fine at these sizes."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertValues(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of finite numbers`);\n  }\n  for (let i = 0; i < values.length; i++) {\n    if (!(i in values) || typeof values[i] !== 'number' || !Number.isFinite(values[i])) {\n      throw new TypeError(`${name} expects every element to be a finite number`);\n    }\n  }\n}\n\nfunction assertCount(k, length) {\n  if (typeof k !== 'number' || !Number.isInteger(k) || k < 0 || k > length) {\n    throw new TypeError('kSmallest expects k to be an integer from 0 to the length of values');\n  }\n}\n\nfunction sortCopy(list) {\n  if (list.length <= 1) {\n    return list.slice();\n  }\n  const pivot = list[list.length >> 1];\n  const less = [];\n  const same = [];\n  const more = [];\n  for (const value of list) {\n    if (value < pivot) {\n      less.push(value);\n    } else if (value > pivot) {\n      more.push(value);\n    } else {\n      same.push(value);\n    }\n  }\n  const sorted = sortCopy(less);\n  for (const value of same) {\n    sorted.push(value);\n  }\n  for (const value of sortCopy(more)) {\n    sorted.push(value);\n  }\n  return sorted;\n}\n\nfunction quickSort(values) {\n  assertValues(values, 'quickSort');\n  return sortCopy(values);\n}\n\nfunction countSmaller(values) {\n  assertValues(values, 'countSmaller');\n  const counts = new Map();\n  for (const value of values) {\n    counts.set(value, (counts.get(value) ?? 0) + 1);\n  }\n  const smaller = new Map();\n  let seen = 0;\n  for (const value of sortCopy([...counts.keys()])) {\n    smaller.set(value, seen);\n    seen += counts.get(value);\n  }\n  return values.map((value) => smaller.get(value));\n}\n\nfunction kSmallest(values, k) {\n  assertValues(values, 'kSmallest');\n  assertCount(k, values.length);\n  const heap = [];\n  const swap = (i, j) => {\n    const held = heap[i];\n    heap[i] = heap[j];\n    heap[j] = held;\n  };\n  const siftUp = (i) => {\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (heap[parent] >= heap[i]) {\n        return;\n      }\n      swap(parent, i);\n      i = parent;\n    }\n  };\n  const siftDown = (i) => {\n    for (;;) {\n      const left = 2 * i + 1;\n      const right = left + 1;\n      let largest = i;\n      if (left < heap.length && heap[left] > heap[largest]) {\n        largest = left;\n      }\n      if (right < heap.length && heap[right] > heap[largest]) {\n        largest = right;\n      }\n      if (largest === i) {\n        return;\n      }\n      swap(i, largest);\n      i = largest;\n    }\n  };\n  for (const value of values) {\n    if (heap.length < k) {\n      heap.push(value);\n      siftUp(heap.length - 1);\n    } else if (k > 0 && value < heap[0]) {\n      heap[0] = value;\n      siftDown(0);\n    }\n  }\n  const result = new Array(heap.length);\n  for (let i = heap.length - 1; i >= 0; i--) {\n    result[i] = heap[0];\n    const last = heap.pop();\n    if (heap.length > 0) {\n      heap[0] = last;\n      siftDown(0);\n    }\n  }\n  return result;\n}\n\nconst ordering = { quickSort, countSmaller, kSmallest };\nexport default ordering;\n",
+      "nodes": [
+        {
+          "id": "d1-split-into-new-arrays",
+          "title": "Split the values into three new arrays",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "  const same = [];"
+          },
+          "why": "Building new arrays for the smaller, equal and larger values never writes to the input, and keeping the equal values apart makes repeats cheap.",
+          "alternative": "Partition in place, as in approach 1.",
+          "tradeoff": "In place uses less memory; new arrays are easier to read and to get right."
+        },
+        {
+          "id": "d2-join-in-order",
+          "title": "Join the sorted smaller part, the equal part and the sorted larger part",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "  const sorted = sortCopy(less);"
+          },
+          "why": "Every smaller value comes before every equal value, which comes before every larger value, so joining the three in that order is sorted.",
+          "alternative": "Spread the three arrays into a new one.",
+          "tradeoff": "Same result; pushing onto the sorted smaller part avoids building one more large array per level."
+        },
+        {
+          "id": "d3-running-total-of-counts",
+          "title": "Keep a running total of the counts of smaller values",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "    seen += counts.get(value);"
+          },
+          "why": "Walking the distinct values in ascending order, the total so far is exactly how many elements are smaller than the next value, and only the distinct values need sorting.",
+          "alternative": "Sort all values and read first positions.",
+          "tradeoff": "Same answer; the counts help when many values repeat."
+        },
+        {
+          "id": "d4-replace-the-largest-kept-value",
+          "title": "Replace the largest kept value when a smaller one arrives",
+          "anchor": {
+            "lineStart": 106,
+            "lineEnd": 106,
+            "snippet": "    } else if (k > 0 && value < heap[0]) {"
+          },
+          "why": "The max-heap keeps the k smallest values seen so far with the largest of them on top, so one comparison decides whether a new value belongs among them.",
+          "alternative": "Sort everything and slice.",
+          "tradeoff": "O(n log n) instead of O(n log k), which only matters when k is much smaller than n."
+        },
+        {
+          "id": "d5-empty-the-heap-from-the-back",
+          "title": "Empty the heap into the result from the back",
+          "anchor": {
+            "lineStart": 113,
+            "lineEnd": 113,
+            "snippet": "    result[i] = heap[0];"
+          },
+          "why": "Each removal takes the largest kept value, so filling the result from its last position forwards puts the values in ascending order without a sort.",
+          "alternative": "Return the heap array as it is.",
+          "tradeoff": "A heap is only ordered from parent to child, so its array is not sorted."
+        }
+      ]
+    }
+  }
+}

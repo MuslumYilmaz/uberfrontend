@@ -1,0 +1,56 @@
+{
+  "id": "js-quicksort-ranks-and-k-smallest",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "9b2afca580ab19303a1cc1d676ddc266dec2a0e11c9f72f29806078138da88a1",
+  "pageHash": "ccc72d1e93a08dd4223591b17a8da113795bc3ffcc55151993d55f87fb23aee3",
+  "checksHash": "f5b57d5ff4b5c05cf29329cb28b6c9785991f63c29052442534f9c8bd02f91c3",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 6
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: three gaps stay open. The sort counter is installed while the check runs, after the solution module has loaded, so a built-in sort saved to a variable at module load is not counted; the page still rules it out. The 50,000-value checks use already sorted, reversed and repeat-heavy input with at most 500 copies of a value; 50,000 copies of a single value are not tested, so a two-way partition that degrades on that input passes. No check changes an input array between two calls, so results cached per array object that go stale after the caller changes the array are not caught; changing a returned array between calls is checked. C4: the name 'quickSort sorts 50,000 values in any starting order' covers the starting orders the page names (already sorted, reversed and full of repeats), not an array of one repeated value; see A4. The hint needles were checked locally: each is a substring of a current check name, and the default hint covers the contract checks.",
+    "C4": "A4: three gaps stay open. The sort counter is installed while the check runs, after the solution module has loaded, so a built-in sort saved to a variable at module load is not counted; the page still rules it out. The 50,000-value checks use already sorted, reversed and repeat-heavy input with at most 500 copies of a value; 50,000 copies of a single value are not tested, so a two-way partition that degrades on that input passes. No check changes an input array between two calls, so results cached per array object that go stale after the caller changes the array are not caught; changing a returned array between calls is checked. C4: the name 'quickSort sorts 50,000 values in any starting order' covers the starting orders the page names (already sorted, reversed and full of repeats), not an array of one repeated value; see A4. The hint needles were checked locally: each is a substring of a current check name, and the default hint covers the contract checks."
+  }
+}

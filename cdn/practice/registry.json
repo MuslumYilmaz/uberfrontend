@@ -6799,6 +6799,26 @@
     "assetRef": "questions/javascript/coding.json#js-querystring-parse-3"
   },
   {
+    "id": "js-quicksort-ranks-and-k-smallest",
+    "family": "question",
+    "title": "Quicksort, Smaller Counts and the K Smallest Values",
+    "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Three questions about the order of numbers: quickSort(values) returns a new array with the values in ascending order without calling a built-in sort; countSmaller(values) returns, for each element, how many elements of the array are strictly smaller than it, so [8, 1, 2, 2, 3] gives [4, 0, 1, 1, 3]; kSmallest(values, k) returns the k smallest values in ascending order, repeats included.",
+    "tags": [
+      "algorithms",
+      "sorting",
+      "arrays",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-quicksort-ranks-and-k-smallest"
+  },
+  {
     "id": "js-recover-bst-swapped-nodes",
     "family": "question",
     "title": "Recover a BST with Two Swapped Nodes",

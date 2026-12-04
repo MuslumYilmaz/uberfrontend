@@ -355,6 +355,7 @@
 /javascript/coding/js-querystring-parse-1
 /javascript/coding/js-querystring-parse-3
 /javascript/coding/js-querystring-stringify-2
+/javascript/coding/js-quicksort-ranks-and-k-smallest
 /javascript/coding/js-recover-bst-swapped-nodes
 /javascript/coding/js-repeated-character-runs
 /javascript/coding/js-resolve-package-exports

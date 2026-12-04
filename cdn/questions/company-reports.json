@@ -3566,6 +3566,28 @@
         ]
       },
       {
+        "id": "js-quicksort-ranks-and-k-smallest",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Quicksort, Smaller Counts and the K Smallest Values",
+        "access": "free",
+        "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend campus-hire interview, March 2021",
+            "url": "https://www.nowcoder.com/discuss/353157728422010880",
+            "publisher": "Nowcoder",
+            "date": "2021-03"
+          },
+          {
+            "label": "Nowcoder: Shopee frontend campus-hire interview, March 2020",
+            "url": "https://www.nowcoder.com/discuss/353156107927494656",
+            "publisher": "Nowcoder",
+            "date": "2020-03"
+          }
+        ]
+      },
+      {
         "id": "js-shallow-clone",
         "kind": "coding",
         "tech": "javascript",
@@ -4114,6 +4136,22 @@
         "title": "Number of Islands as Land Is Added",
         "access": "premium",
         "route": "/javascript/coding/js-islands-as-land-is-added",
+        "sources": [
+          {
+            "label": "LeetCode: Uber front end software engineer II loop, November 2025",
+            "url": "https://leetcode.com/discuss/post/7322609/",
+            "publisher": "LeetCode",
+            "date": "2025-11"
+          }
+        ]
+      },
+      {
+        "id": "js-quicksort-ranks-and-k-smallest",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Quicksort, Smaller Counts and the K Smallest Values",
+        "access": "free",
+        "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
         "sources": [
           {
             "label": "LeetCode: Uber front end software engineer II loop, November 2025",

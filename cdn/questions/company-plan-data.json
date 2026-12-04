@@ -2457,6 +2457,19 @@
         "algo"
       ]
     },
+    "js-quicksort-ranks-and-k-smallest": {
+      "id": "js-quicksort-ranks-and-k-smallest",
+      "title": "Quicksort, Smaller Counts and the K Smallest Values",
+      "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-recover-bst-swapped-nodes": {
       "id": "js-recover-bst-swapped-nodes",
       "title": "Recover a BST with Two Swapped Nodes",
@@ -15663,6 +15676,9 @@
               "id": "js-linked-list-merge-and-reverse"
             },
             {
+              "id": "js-quicksort-ranks-and-k-smallest"
+            },
+            {
               "id": "js-thousands-separator"
             },
             {
@@ -15812,6 +15828,9 @@
             },
             {
               "id": "js-linked-list-merge-and-reverse"
+            },
+            {
+              "id": "js-quicksort-ranks-and-k-smallest"
             },
             {
               "id": "js-thousands-separator"
@@ -15974,6 +15993,16 @@
             },
             {
               "id": "js-binary-search-toolkit",
+              "report": {
+                "publisher": "Nowcoder",
+                "date": "2021-03"
+              },
+              "rounds": [
+                "first-technical-interview"
+              ]
+            },
+            {
+              "id": "js-quicksort-ranks-and-k-smallest",
               "report": {
                 "publisher": "Nowcoder",
                 "date": "2021-03"
@@ -16217,6 +16246,9 @@
             },
             {
               "id": "js-linked-list-merge-and-reverse"
+            },
+            {
+              "id": "js-quicksort-ranks-and-k-smallest"
             },
             {
               "id": "js-thousands-separator"
@@ -17592,6 +17624,18 @@
             },
             {
               "id": "js-islands-as-land-is-added",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-11"
+              },
+              "rounds": [
+                "phone-screen",
+                "algorithms-and-data-structures",
+                "frontend-specialization"
+              ]
+            },
+            {
+              "id": "js-quicksort-ranks-and-k-smallest",
               "report": {
                 "publisher": "LeetCode",
                 "date": "2025-11"
