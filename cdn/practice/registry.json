@@ -7212,6 +7212,26 @@
     "assetRef": "questions/javascript/coding.json#js-sum-numbers"
   },
   {
+    "id": "js-sum-tree-values",
+    "family": "question",
+    "title": "Sum Tree with Node Changes",
+    "route": "/javascript/coding/js-sum-tree-values",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A SumTree class in JavaScript whose inner nodes are worth the sum of their children, with reads, leaf changes and new subtrees that stay correct and fast without recomputing the whole tree after every change.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "classes",
+      "data-structures"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-sum-tree-values"
+  },
+  {
     "id": "js-take-latest",
     "family": "question",
     "title": "Take Latest (Abort Previous Requests)",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:44:27.957Z",
+  "generatedAt": "2026-12-04T20:45:34.305Z",
   "entries": [
     {
       "tech": "angular",
@@ -1560,6 +1560,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-sum-numbers",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-sum-tree-values",
       "file": "javascript/coding.json"
     },
     {

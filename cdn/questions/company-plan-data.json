@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 75,
+      "javascript": 76,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2542,6 +2542,19 @@
       "kind": "coding",
       "tech": "javascript",
       "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-sum-tree-values": {
+      "id": "js-sum-tree-values",
+      "title": "Sum Tree with Node Changes",
+      "route": "/javascript/coding/js-sum-tree-values",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
       "minutes": 30,
       "focus": [
         "algo",
@@ -5142,10 +5155,10 @@
               "id": "react-chips-input-autocomplete"
             },
             {
-              "id": "js-closures"
+              "id": "js-sum-tree-values"
             },
             {
-              "id": "js-event-loop"
+              "id": "js-closures"
             }
           ]
         }

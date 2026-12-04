@@ -17679,6 +17679,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'In a tree whose leaves hold numbers and whose other nodes equal the sum of their children, return the value of any node; then change the tree, making a node a leaf or giving a leaf a subtree, and return values again.',
         sources: [AIRBNB_AB18_SWE_2025],
+        practice: { label: 'Sum tree with node changes', path: '/javascript/coding/js-sum-tree-values' },
       },
       {
         id: 'tabs-component',

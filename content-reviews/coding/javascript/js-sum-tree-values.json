@@ -1,0 +1,56 @@
+{
+  "id": "js-sum-tree-values",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4eefb49a69e62ca40318de06cd9aa5855382c492ffc7e1f79001019be59060eb",
+  "pageHash": "70affd1a759443b69181da50a32763f2e1db08f08a867346eef53a139e3993de",
+  "checksHash": "88862a1ef84e150df94fd04743d4e0dfe9a4cf9fa5ed7e63d804dab0a8389513",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two gaps stay known. Leaf values on the accept side are only small integers, so a validator that accepts only 32-bit integers is not caught; the reject side is sampled with 2 ** 53, -(2 ** 53), 1e300, NaN and Infinity. A value() that sums the subtree it is asked about on every read answers correctly and is stopped only by the site's time limit of about a second per check on the 50,000-leaf tree, which the Node fixture runner cannot apply to synchronous code; the class copies the specs, so there is no outside data a check could count reads on. B4: the edges of the safe-integer range are sampled only on the reject side, as above; the other edge cases on the page are tested.",
+    "B4": "A4: two gaps stay known. Leaf values on the accept side are only small integers, so a validator that accepts only 32-bit integers is not caught; the reject side is sampled with 2 ** 53, -(2 ** 53), 1e300, NaN and Infinity. A value() that sums the subtree it is asked about on every read answers correctly and is stopped only by the site's time limit of about a second per check on the 50,000-leaf tree, which the Node fixture runner cannot apply to synchronous code; the class copies the specs, so there is no outside data a check could count reads on. B4: the edges of the safe-integer range are sampled only on the reject side, as above; the other edge cases on the page are tested."
+  }
+}

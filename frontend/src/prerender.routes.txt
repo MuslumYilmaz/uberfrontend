@@ -366,6 +366,7 @@
 /javascript/coding/js-streaming-ndjson-parser
 /javascript/coding/js-subsets-and-permutations
 /javascript/coding/js-sum-numbers
+/javascript/coding/js-sum-tree-values
 /javascript/coding/js-take-latest
 /javascript/coding/js-text-editor-undo-redo
 /javascript/coding/js-thesaurus-class

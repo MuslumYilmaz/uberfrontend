@@ -9494,6 +9494,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-sum-tree-values-path-to-root',
+    questionId: 'js-sum-tree-values',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['leaf value and the sum', 'into a leaf', 'frees their ids', 'gives a leaf children', 'non-empty string as an id', 'independent', '10,000', '800 levels deep', 'generated changes']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-sum-tree-values-path-to-root',
+      title: 'A change moves only the sums on its path to the root',
+      why: buildProgressAwareWhy(snapshot, 'Every inner node is worth the sum of its children, so a change at one node shifts that node and each of its ancestors by the same amount and leaves the rest of the tree alone.'),
+      actions: [
+        'Keep a Map from id to a node that knows its parent, its children and its sum; never key ids in a plain object.',
+        'In setLeaf and addChildren, work out the difference between the new and the old value and add it to the node and every ancestor; addChildren drops the old leaf value.',
+        'When a node becomes a leaf, delete every id below it from the Map so the ids can be used again.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-sum-tree-values-default',
+    questionId: 'js-sum-tree-values',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-sum-tree-values-default',
+      title: 'Settle the spec and error contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check builds trees from specs: a leaf { id, value } with an integer value, or an inner node { id, children } with a non-empty array of specs; a call that throws must change nothing.'),
+      actions: [
+        'Throw a `TypeError` for a malformed spec, id or value, and a `RangeError` for an unknown id, a repeated id or addChildren on a node that has children.',
+        'Check a whole new subtree before adding any of its ids, and check the value before setLeaf removes anything.',
+        'Copy what you need from the specs; never write to them or keep them.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

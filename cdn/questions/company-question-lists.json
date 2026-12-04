@@ -900,8 +900,11 @@
           "latest": "2025-09",
           "newUntil": "2025-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-sum-tree-values",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
