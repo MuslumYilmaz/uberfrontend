@@ -7220,6 +7220,28 @@
     "assetRef": "questions/javascript/coding.json#js-text-editor-undo-redo"
   },
   {
+    "id": "js-thesaurus-class",
+    "family": "question",
+    "title": "Thesaurus Class: Related Words and Prefix Search",
+    "route": "/javascript/coding/js-thesaurus-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A Thesaurus class in JavaScript that stores each word once, keeps groups of related words that join through shared words, and answers whether two words are related, which words share a group and which words start with a prefix.",
+    "tags": [
+      "algorithms",
+      "classes",
+      "oop",
+      "data-structures",
+      "hash-map",
+      "strings"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-thesaurus-class"
+  },
+  {
     "id": "js-throttle",
     "family": "question",
     "title": "Throttle Function",

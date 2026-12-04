@@ -1614,8 +1614,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-thesaurus-class",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

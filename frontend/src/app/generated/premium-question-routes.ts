@@ -90,6 +90,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-stack-queue-implementation",
   "/javascript/coding/js-streaming-ndjson-parser",
   "/javascript/coding/js-text-editor-undo-redo",
+  "/javascript/coding/js-thesaurus-class",
   "/javascript/coding/js-three-sum",
   "/javascript/coding/js-throttle",
   "/javascript/coding/js-timer-manager",

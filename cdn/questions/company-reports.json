@@ -373,6 +373,22 @@
         ]
       },
       {
+        "id": "js-thesaurus-class",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Thesaurus Class: Related Words and Prefix Search",
+        "access": "premium",
+        "route": "/javascript/coding/js-thesaurus-class",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon Front End Engineer II loop, April 2022",
+            "url": "https://leetcode.com/discuss/post/1984996/",
+            "publisher": "LeetCode",
+            "date": "2022-04"
+          }
+        ]
+      },
+      {
         "id": "vue-star-rating",
         "kind": "coding",
         "tech": "vue",

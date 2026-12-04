@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T14:43:11.797Z",
+  "generatedAt": "2026-12-04T14:44:52.233Z",
   "entries": [
     {
       "tech": "angular",
@@ -1560,6 +1560,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-text-editor-undo-redo",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-thesaurus-class",
       "file": "javascript/coding.json"
     },
     {

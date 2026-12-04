@@ -9314,6 +9314,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-thesaurus-class-groups',
+    questionId: 'js-thesaurus-class',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['merges groups', 'alphabetical order', 'by prefix', 'stores each word once', 'group of one', 'relation model', '20,000 words']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thesaurus-class-groups',
+      title: 'One record per group, and join the smaller group into the larger',
+      why: buildProgressAwareWhy(snapshot, 'Every word belongs to exactly one group, and adding a list only ever joins groups. Point each word at its group, and when a list touches two groups, move the words of the smaller one so long chains of joins stay fast.'),
+      actions: [
+        'Map each word to its group (a shared Set works); a list that touches several stored groups joins all of them.',
+        'relatedTo copies the group without the word and sorts it; search collects every stored word that starts with the prefix and sorts the result.',
+        'Store each word once: a repeated word, in one list or across calls, changes nothing.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-thesaurus-class-default',
+    questionId: 'js-thesaurus-class',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thesaurus-class-default',
+      title: 'Settle the contract of each method first',
+      why: buildProgressAwareWhy(snapshot, 'The checks create new Thesaurus objects and call the four methods with lowercase words; unknown words give false or [], and anything that is not a word throws a TypeError.'),
+      actions: [
+        'areRelated returns true for a stored word and itself, and false whenever either word is unknown.',
+        'Return a new array from relatedTo and search on every call, and never keep or change the array passed to addRelated.',
+        'Throw a `TypeError` for anything that is not a string of the letters a to z, and check a whole list before storing any of it.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

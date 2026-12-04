@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 72,
+      "javascript": 73,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2578,6 +2578,19 @@
       "id": "js-text-editor-undo-redo",
       "title": "Text Editor with Undo and Redo: Edits, a Cursor and a History",
       "route": "/javascript/coding/js-text-editor-undo-redo",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-thesaurus-class": {
+      "id": "js-thesaurus-class",
+      "title": "Thesaurus Class: Related Words and Prefix Search",
+      "route": "/javascript/coding/js-thesaurus-class",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -5908,6 +5921,16 @@
               ]
             },
             {
+              "id": "js-thesaurus-class",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2022-04"
+              },
+              "rounds": [
+                "loop-coding-interviews"
+              ]
+            },
+            {
               "id": "react-pagination-table",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -6165,6 +6188,9 @@
             },
             {
               "id": "js-fewest-coins"
+            },
+            {
+              "id": "js-thesaurus-class"
             },
             {
               "id": "react-accordion-faq"

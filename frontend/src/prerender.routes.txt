@@ -366,6 +366,7 @@
 /javascript/coding/js-sum-numbers
 /javascript/coding/js-take-latest
 /javascript/coding/js-text-editor-undo-redo
+/javascript/coding/js-thesaurus-class
 /javascript/coding/js-thousands-separator
 /javascript/coding/js-three-sum
 /javascript/coding/js-throttle

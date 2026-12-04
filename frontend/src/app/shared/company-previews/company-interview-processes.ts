@@ -4328,6 +4328,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'An object-oriented design round: implement a Thesaurus class with easy access, insertion and search, storing related words without duplication or too much memory. The interviewer cared more about scalable, maintainable code than a clever algorithm.',
         sources: [AMAZON_VANCOUVER_2022],
+        practice: { label: 'Thesaurus class', path: '/javascript/coding/js-thesaurus-class' },
       },
       {
         id: 'frontend-library-api',
