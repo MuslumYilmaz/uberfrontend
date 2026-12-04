@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 67,
+      "javascript": 68,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2171,6 +2171,19 @@
         "js"
       ]
     },
+    "js-min-stack-and-sort-a-stack": {
+      "id": "js-min-stack-and-sort-a-stack",
+      "title": "Min Stack and Sort a Stack",
+      "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-named-task-scheduler": {
       "id": "js-named-task-scheduler",
       "title": "Name-Keyed Task Scheduler: One Lane per Name, with Cancel and Clear",
@@ -2182,19 +2195,6 @@
       "focus": [
         "js",
         "algo"
-      ]
-    },
-    "js-null-coalescing-operator": {
-      "id": "js-null-coalescing-operator",
-      "title": "What is the nullish coalescing operator (??) in JavaScript?",
-      "route": "/javascript/trivia/js-null-coalescing-operator",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
       ]
     },
     "js-once": {
@@ -13000,6 +13000,19 @@
               ]
             },
             {
+              "id": "js-min-stack-and-sort-a-stack",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2024-07"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
               "id": "js-promise-polyfill",
               "report": {
                 "publisher": "Taro",
@@ -13097,6 +13110,9 @@
               "id": "js-linked-list-toolkit"
             },
             {
+              "id": "js-min-stack-and-sort-a-stack"
+            },
+            {
               "id": "react-journey-date-calendar"
             },
             {
@@ -13116,9 +13132,6 @@
             },
             {
               "id": "js-compare-two-objects"
-            },
-            {
-              "id": "js-null-coalescing-operator"
             }
           ]
         }
@@ -17419,6 +17432,17 @@
               ]
             },
             {
+              "id": "js-min-stack-and-sort-a-stack",
+              "report": {
+                "publisher": "Hashnode",
+                "date": "2024-01"
+              },
+              "rounds": [
+                "dsa-round",
+                "javascript-react-and-web-fundamentals"
+              ]
+            },
+            {
               "id": "react-select-compound-api",
               "report": {
                 "publisher": "Hashnode",
@@ -17616,6 +17640,9 @@
             },
             {
               "id": "js-interval-toolkit"
+            },
+            {
+              "id": "js-min-stack-and-sort-a-stack"
             },
             {
               "id": "js-valid-parentheses"
@@ -17867,6 +17894,9 @@
             },
             {
               "id": "js-interval-toolkit"
+            },
+            {
+              "id": "js-min-stack-and-sort-a-stack"
             },
             {
               "id": "js-valid-parentheses"

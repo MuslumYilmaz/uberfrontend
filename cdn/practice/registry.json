@@ -6057,6 +6057,26 @@
     "assetRef": "questions/javascript/trivia.json#js-microtasks-vs-macrotasks"
   },
   {
+    "id": "js-min-stack-and-sort-a-stack",
+    "family": "question",
+    "title": "Min Stack and Sort a Stack",
+    "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two stack questions in JavaScript: a MinStack class whose min() answers in constant time and stays right through pushes, pops and repeated values, and a sortStack function that sorts with nothing but push, pop and one extra stack.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "classes",
+      "sorting"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-min-stack-and-sort-a-stack"
+  },
+  {
     "id": "js-mock-vs-stub-vs-spy",
     "family": "question",
     "title": "Mocks vs Stubs vs Spies (Test Doubles) in JavaScript",

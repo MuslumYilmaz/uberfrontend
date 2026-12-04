@@ -8882,6 +8882,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-min-stack-and-sort-a-stack-invariant',
+    questionId: 'js-min-stack-and-sort-a-stack',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['every moment', 'repeated smallest', 'smallest value is at the bottom', 'repeated, negative', 'thousands', 'array model', 'array sort', 'fifty thousand', 'three thousand', 'infinities']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-min-stack-and-sort-a-stack-invariant',
+      title: 'Pay for min() on the way in; sort by sinking each value',
+      why: buildProgressAwareWhy(snapshot, 'The minimum can be answered in one read if every push records the minimum of everything below it; the sort works when each value sinks past the larger values of a second stack kept in order.'),
+      actions: [
+        'Keep a second stack of minimums: push onto it when the value is <= its top (so repeats get their own entry), and pop it when the popped value equals its top.',
+        'In sortStack, pop from a copy of the input; while the sorted stack\'s top is larger than the value, move that top back onto the input, then push the value.',
+        'Return undefined from pop, peek and min on an empty stack, and a new array from sortStack.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-min-stack-and-sort-a-stack-default',
+    questionId: 'js-min-stack-and-sort-a-stack',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-min-stack-and-sort-a-stack-default',
+      title: 'Get the plain stack right first',
+      why: buildProgressAwareWhy(snapshot, 'Every test starts with new MinStack() and plain arrays of numbers; push, pop, peek and size on an array are the base that min() and the sort build on.'),
+      actions: [
+        'Back MinStack with an array: push appends, pop removes the last element, peek reads it, size is the length.',
+        'Throw a `TypeError` in push and sortStack for anything that is not a number, NaN included, before changing anything.',
+        'Copy the input array in sortStack so the caller\'s array stays as it was.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -1,0 +1,127 @@
+{
+  "questionId": "js-min-stack-and-sort-a-stack",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertNumber(value, name) {\n  if (typeof value !== 'number' || Number.isNaN(value)) {\n    throw new TypeError(`${name} expects a number`);\n  }\n}\n\nfunction assertNumbers(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of numbers`);\n  }\n  for (const value of values) {\n    assertNumber(value, name);\n  }\n}\n\nclass MinStack {\n  #values = [];\n  #minimums = [];\n\n  push(value) {\n    assertNumber(value, 'MinStack.push');\n    this.#values.push(value);\n    if (this.#minimums.length === 0 || value <= this.#minimums[this.#minimums.length - 1]) {\n      this.#minimums.push(value);\n    }\n  }\n\n  pop() {\n    if (this.#values.length === 0) {\n      return undefined;\n    }\n    const value = this.#values.pop();\n    if (value === this.#minimums[this.#minimums.length - 1]) {\n      this.#minimums.pop();\n    }\n    return value;\n  }\n\n  peek() {\n    return this.#values.length === 0 ? undefined : this.#values[this.#values.length - 1];\n  }\n\n  min() {\n    return this.#minimums.length === 0 ? undefined : this.#minimums[this.#minimums.length - 1];\n  }\n\n  size() {\n    return this.#values.length;\n  }\n}\n\nfunction sortStack(stack) {\n  assertNumbers(stack, 'sortStack');\n  const input = [...stack];\n  const sorted = [];\n  while (input.length > 0) {\n    const value = input.pop();\n    while (sorted.length > 0 && sorted[sorted.length - 1] > value) {\n      input.push(sorted.pop());\n    }\n    sorted.push(value);\n  }\n  return sorted;\n}\n\nconst stacks = { MinStack, sortStack };\nexport default stacks;\n",
+      "nodes": [
+        {
+          "id": "d1-validate-before-pushing",
+          "title": "Validate before touching the stack",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "    assertNumber(value, 'MinStack.push');"
+          },
+          "why": "A rejected push must leave the stack as it was, so the check runs before either array changes.",
+          "alternative": "Push first and roll back on a bad value.",
+          "tradeoff": "Rolling back is more code for the same outcome and risks a half-updated minimum stack."
+        },
+        {
+          "id": "d2-push-minimums-with-less-or-equal",
+          "title": "Record a new minimum when the value is at or below the current one",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "if (this.#minimums.length === 0 || value <= this.#minimums[this.#minimums.length - 1]) {"
+          },
+          "why": "With <=, every copy of the smallest value gets its own entry on the minimum stack, so popping one copy leaves the other in charge.",
+          "alternative": "Record only strictly smaller values.",
+          "tradeoff": "Strictly smaller saves entries but loses the minimum as soon as a repeated minimum is popped once."
+        },
+        {
+          "id": "d3-pop-the-minimum-in-step",
+          "title": "Pop the minimum stack when the popped value is its top",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "if (value === this.#minimums[this.#minimums.length - 1]) {"
+          },
+          "why": "The minimum stack mirrors the moments the minimum changed, so it must shrink exactly when the value that set a minimum leaves.",
+          "alternative": "Recompute the minimum by scanning after each pop.",
+          "tradeoff": "Scanning is O(n) per pop; the mirrored stack keeps pop constant."
+        },
+        {
+          "id": "d4-copy-the-input-before-sorting",
+          "title": "Copy the input so the caller's stack stays as it was",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "  const input = [...stack];"
+          },
+          "why": "The sort pops everything off the input stack; working on a copy keeps the promise that the input is unchanged.",
+          "alternative": "Pop from the caller's array and push the values back afterwards.",
+          "tradeoff": "Restoring the input is possible but easy to get wrong; the copy is one line."
+        },
+        {
+          "id": "d5-sink-each-value-into-place",
+          "title": "Move larger values back until the new value fits",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "while (sorted.length > 0 && sorted[sorted.length - 1] > value) {"
+          },
+          "why": "The sorted stack keeps its order only if a value is pushed when everything below it is smaller or equal; larger values go back to the input and return later.",
+          "alternative": "Pour everything out each round and settle the smallest next.",
+          "tradeoff": "Insertion does fewer moves on nearly sorted input; the rounds approach is simpler to reason about and slower."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertNumber(value, name) {\n  if (typeof value !== 'number' || Number.isNaN(value)) {\n    throw new TypeError(`${name} expects a number`);\n  }\n}\n\nfunction assertNumbers(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of numbers`);\n  }\n  for (const value of values) {\n    assertNumber(value, name);\n  }\n}\n\nclass MinStack {\n  #entries = [];\n\n  push(value) {\n    assertNumber(value, 'MinStack.push');\n    const currentMin = this.#entries.length === 0 ? value : this.#entries[this.#entries.length - 1].min;\n    this.#entries.push({ value, min: value < currentMin ? value : currentMin });\n  }\n\n  pop() {\n    const entry = this.#entries.pop();\n    return entry === undefined ? undefined : entry.value;\n  }\n\n  peek() {\n    return this.#entries.length === 0 ? undefined : this.#entries[this.#entries.length - 1].value;\n  }\n\n  min() {\n    return this.#entries.length === 0 ? undefined : this.#entries[this.#entries.length - 1].min;\n  }\n\n  size() {\n    return this.#entries.length;\n  }\n}\n\nfunction sortStack(stack) {\n  assertNumbers(stack, 'sortStack');\n  const input = [...stack];\n  const scratch = [];\n  const sorted = [];\n  while (input.length > 0) {\n    let smallest = Infinity;\n    while (input.length > 0) {\n      const value = input.pop();\n      if (value < smallest) {\n        smallest = value;\n      }\n      scratch.push(value);\n    }\n    let placed = false;\n    while (scratch.length > 0) {\n      const value = scratch.pop();\n      if (!placed && value === smallest) {\n        placed = true;\n      } else {\n        input.push(value);\n      }\n    }\n    sorted.push(smallest);\n  }\n  return sorted;\n}\n\nconst stacks = { MinStack, sortStack };\nexport default stacks;\n",
+      "nodes": [
+        {
+          "id": "d1-store-the-minimum-on-each-entry",
+          "title": "Store the running minimum on each entry",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "this.#entries.push({ value, min: value < currentMin ? value : currentMin });"
+          },
+          "why": "Each entry knows the minimum of everything below it, so min() reads the top entry and pop needs no extra bookkeeping.",
+          "alternative": "A separate minimum stack that only grows at new minimums.",
+          "tradeoff": "One object per push against fewer entries and a matching pop rule."
+        },
+        {
+          "id": "d2-pop-without-bookkeeping",
+          "title": "Pop with no extra bookkeeping",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "const entry = this.#entries.pop();"
+          },
+          "why": "Because the minimum travels with each entry, removing the top entry removes exactly the right minimum.",
+          "alternative": "Pop two stacks in step.",
+          "tradeoff": "Simpler pop, slightly heavier push."
+        },
+        {
+          "id": "d3-find-the-smallest-each-round",
+          "title": "Find the smallest value in one pour",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "if (value < smallest) {"
+          },
+          "why": "Pouring the input into the scratch stack visits every value once, which is enough to know the smallest; pushed onto the result in that order, the smallest values end up at the bottom.",
+          "alternative": "Insert each value in order as approach 1 does.",
+          "tradeoff": "Rounds settle one value per pass, so they cost more moves than insertion."
+        },
+        {
+          "id": "d4-settle-one-copy-per-round",
+          "title": "Settle one copy of the smallest each round",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "if (!placed && value === smallest) {"
+          },
+          "why": "Only one copy may be settled per round, so repeats are placed one at a time and all stay in the result.",
+          "alternative": "Settle every copy of the smallest at once.",
+          "tradeoff": "Settling all copies needs a count; one copy per round keeps the loop uniform."
+        }
+      ]
+    }
+  }
+}

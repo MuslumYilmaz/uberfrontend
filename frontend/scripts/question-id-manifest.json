@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T07:52:20.008Z",
+  "generatedAt": "2026-12-04T08:42:35.454Z",
   "entries": [
     {
       "tech": "angular",
@@ -1314,6 +1314,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-merge-sorted-arrays",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-min-stack-and-sort-a-stack",
       "file": "javascript/coding.json"
     },
     {

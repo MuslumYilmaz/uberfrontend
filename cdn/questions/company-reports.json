@@ -2564,6 +2564,22 @@
             "date": "2024-07"
           }
         ]
+      },
+      {
+        "id": "js-min-stack-and-sort-a-stack",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Min Stack and Sort a Stack",
+        "access": "premium",
+        "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft SDE 2 frontend loop, July 2024",
+            "url": "https://leetcode.com/discuss/interview-experience/5456468/",
+            "publisher": "LeetCode",
+            "date": "2024-07"
+          }
+        ]
       }
     ],
     "netflix": [
@@ -3696,6 +3712,22 @@
             "url": "https://medium.com/@phalgun99/my-interview-experience-at-walmart-global-tech-for-the-software-engineer-3-ui-position-9751c81988ee",
             "publisher": "Medium",
             "date": "2024-11"
+          }
+        ]
+      },
+      {
+        "id": "js-min-stack-and-sort-a-stack",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Min Stack and Sort a Stack",
+        "access": "premium",
+        "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+        "sources": [
+          {
+            "label": "Hashnode: Walmart SDE 3 UI interview, January 2024",
+            "url": "https://jaynil-gaglani.hashnode.dev/frontend-interview-experience-at-walmart",
+            "publisher": "Hashnode",
+            "date": "2024-01"
           }
         ]
       },

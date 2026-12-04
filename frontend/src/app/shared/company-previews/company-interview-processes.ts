@@ -5194,6 +5194,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Variant of sorting a stack',
         question: 'A stack problem close to sorting a stack, optimised with small hints from the interviewer.',
         sources: [WALMART_W10_SDE3_UI],
+        practice: { label: 'Min stack and sort a stack', path: '/javascript/coding/js-min-stack-and-sort-a-stack' },
       },
       {
         id: 'dp-and-sliding-window',
@@ -7104,6 +7105,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Min stack',
         question: 'Implement a min stack: a stack that can also return its smallest element.',
         sources: [MICROSOFT_MS7],
+        practice: { label: 'Min stack and sort a stack', path: '/javascript/coding/js-min-stack-and-sort-a-stack' },
       },
       {
         id: 'matrix-zeroes',

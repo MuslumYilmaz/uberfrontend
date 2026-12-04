@@ -325,6 +325,7 @@
 /javascript/coding/js-median-of-array
 /javascript/coding/js-memoize-function
 /javascript/coding/js-merge-sorted-arrays
+/javascript/coding/js-min-stack-and-sort-a-stack
 /javascript/coding/js-named-task-scheduler
 /javascript/coding/js-number-clamp
 /javascript/coding/js-object-create

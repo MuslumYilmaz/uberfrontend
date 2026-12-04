@@ -10723,8 +10723,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -17219,8 +17222,11 @@
           "latest": "2024-01",
           "newUntil": "2024-03-31",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
