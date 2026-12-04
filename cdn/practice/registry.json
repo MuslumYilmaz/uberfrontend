@@ -6401,7 +6401,7 @@
     "title": "Product of the Other Elements and Array Rotation",
     "route": "/javascript/coding/js-product-of-others-and-rotate",
     "tech": "javascript",
-    "difficulty": "easy",
+    "difficulty": "intermediate",
     "summary": "Two array questions from front-end loops: productOfOthers(nums) returns a new array where each position holds the product of every other element, so [3, 4, 5] becomes [20, 15, 12], and it must work when the array holds zeros; rotate(nums, k) returns a new array rotated right by k, with a negative k rotating left and any k taken modulo the length; rotateInPlace(nums, k) does the same to the given array itself and returns that same array.",
     "tags": [
       "algorithms",
