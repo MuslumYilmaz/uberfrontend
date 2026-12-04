@@ -14985,8 +14985,11 @@
           "latest": "2020-09",
           "newUntil": "2020-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-word-abbreviation",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -15700,8 +15703,11 @@
           "latest": "2024-04",
           "newUntil": "2024-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-word-abbreviation",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

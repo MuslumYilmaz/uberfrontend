@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:35:11.729Z",
+  "generatedAt": "2026-12-04T10:36:03.990Z",
   "entries": [
     {
       "tech": "angular",
@@ -1602,6 +1602,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-ways-to-climb-stairs",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-word-abbreviation",
       "file": "javascript/coding.json"
     },
     {

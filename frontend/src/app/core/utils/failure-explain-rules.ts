@@ -9062,6 +9062,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-word-abbreviation-walk',
+    questionId: 'js-word-abbreviation',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['four or more letters', 'three letters', 'every word', 'preserves case', 'code point', 'stands for a word', 'leading zero', 'round-trips', 'hundred thousand', 'generated']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-abbreviation-walk',
+      title: 'Group letters into words and read numbers whole',
+      why: buildProgressAwareWhy(snapshot, 'A word is a maximal run of letters from any script, counted by code point; it becomes first letter, letters in between, last letter once it has four or more. The matcher reads a run of digits as one number and must end exactly at the end of the word.'),
+      actions: [
+        'Iterate Array.from(text) and test each code point with /^\\p{L}$/u; abbreviate a group of letters when it closes and copy every other character through.',
+        'Write letters.length - 2 between the first and last letter, and leave words of up to three letters alone.',
+        'In matchesAbbreviation, treat a maximal digit run as one count, reject a count that starts with 0 or runs past the word, and return true only when both indices end together.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-word-abbreviation-default',
+    questionId: 'js-word-abbreviation',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-abbreviation-default',
+      title: 'Settle the contract before abbreviating',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a string from the two abbreviate functions, a boolean from matchesAbbreviation, and a TypeError for a non-string or a word that is not letters only.'),
+      actions: [
+        'Return \'\' for an empty text and true for matchesAbbreviation(\'\', \'\').',
+        'Throw a `TypeError` when an argument is not a string, and when abbreviateWord gets an empty string or anything that is not letters only.',
+        'Do not split on spaces: hyphens, punctuation and digits separate words and must stay where they are.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

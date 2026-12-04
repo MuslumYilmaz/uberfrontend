@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 69,
+      "javascript": 70,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1180,19 +1180,6 @@
       "minutes": 15,
       "focus": [
         "algo",
-        "js"
-      ]
-    },
-    "js-bigint-data-type": {
-      "id": "js-bigint-data-type",
-      "title": "What is the BigInt data type in JavaScript?",
-      "route": "/javascript/trivia/js-bigint-data-type",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
         "js"
       ]
     },
@@ -2714,6 +2701,19 @@
       "minutes": 10,
       "focus": [
         "concepts",
+        "js"
+      ]
+    },
+    "js-word-abbreviation": {
+      "id": "js-word-abbreviation",
+      "title": "Word Abbreviation",
+      "route": "/javascript/coding/js-word-abbreviation",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 15,
+      "focus": [
+        "algo",
         "js"
       ]
     },
@@ -15066,6 +15066,9 @@
               "id": "js-valid-parentheses"
             },
             {
+              "id": "js-word-abbreviation"
+            },
+            {
               "id": "schema-driven-admin-forms"
             }
           ]
@@ -15157,6 +15160,16 @@
             {
               "id": "/guides/interview-blueprint/dsa-for-fe",
               "lead": true,
+              "rounds": [
+                "technical-video-rounds"
+              ]
+            },
+            {
+              "id": "js-word-abbreviation",
+              "report": {
+                "publisher": "Nowcoder",
+                "date": "2020-09"
+              },
               "rounds": [
                 "technical-video-rounds"
               ]
@@ -15451,6 +15464,9 @@
             },
             {
               "id": "css-inline-centering"
+            },
+            {
+              "id": "js-word-abbreviation"
             }
           ]
         },
@@ -15604,6 +15620,9 @@
             },
             {
               "id": "js-valid-parentheses"
+            },
+            {
+              "id": "js-word-abbreviation"
             },
             {
               "id": "schema-driven-admin-forms"
@@ -16147,6 +16166,18 @@
               ]
             },
             {
+              "id": "js-word-abbreviation",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-04",
+                "approx": true
+              },
+              "rounds": [
+                "onsite-bug-squash",
+                "onsite-programming-exercise"
+              ]
+            },
+            {
               "id": "js-debug-async-race",
               "report": {
                 "publisher": "Taro",
@@ -16171,9 +16202,6 @@
                 "onsite-integration",
                 "onsite-programming-exercise"
               ]
-            },
-            {
-              "id": "js-bigint-data-type"
             }
           ]
         }

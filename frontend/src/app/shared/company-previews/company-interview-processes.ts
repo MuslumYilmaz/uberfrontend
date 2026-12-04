@@ -8816,6 +8816,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'A multi-part exercise that opens with shortening a string to its first letter, the number of letters in between and its last letter, so the ten letters a to j become a8j.',
         sources: [STRIPE_ST12_FE_CANADA_2024],
+        practice: { label: 'Word abbreviation', path: '/javascript/coding/js-word-abbreviation' },
       },
       {
         id: 'encode-decode-forms',
@@ -14799,6 +14800,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Shorten each word of four or more letters to its first letter, the number of letters in between and its last letter, so elephant-walk becomes e6t-w2k.',
         sources: [SHOPEE_S6_SG_CAMPUS_2020],
+        practice: { label: 'Word abbreviation', path: '/javascript/coding/js-word-abbreviation' },
       },
       {
         id: 'js-animation-and-css-transform',

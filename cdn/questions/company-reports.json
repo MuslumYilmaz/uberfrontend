@@ -3238,6 +3238,22 @@
         ]
       },
       {
+        "id": "js-word-abbreviation",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Word Abbreviation",
+        "access": "premium",
+        "route": "/javascript/coding/js-word-abbreviation",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend engineer campus loop in Singapore, September 2020",
+            "url": "https://www.nowcoder.com/discuss/495162",
+            "publisher": "Nowcoder",
+            "date": "2020-09"
+          }
+        ]
+      },
+      {
         "id": "schema-driven-admin-forms",
         "kind": "system-design",
         "title": "Design Schema-Driven Forms for a Back-Office Console",
@@ -3299,6 +3315,22 @@
             "url": "https://leetcode.com/discuss/post/5883632/",
             "publisher": "LeetCode Discuss",
             "date": "2024-10"
+          }
+        ]
+      },
+      {
+        "id": "js-word-abbreviation",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Word Abbreviation",
+        "access": "premium",
+        "route": "/javascript/coding/js-word-abbreviation",
+        "sources": [
+          {
+            "label": "Taro: Stripe frontend software engineer loop in Canada, April 2024",
+            "url": "https://www.jointaro.com/interviews/companies/stripe/experiences/frontend-software-engineer-canada-april-1-2024-no-offer-positive-1dec0d98/",
+            "publisher": "Taro",
+            "date": "2024-04"
           }
         ]
       },

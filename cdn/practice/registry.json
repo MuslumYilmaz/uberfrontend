@@ -8278,6 +8278,25 @@
     "assetRef": "questions/javascript/trivia.json#js-base64-inline-images"
   },
   {
+    "id": "js-word-abbreviation",
+    "family": "question",
+    "title": "Word Abbreviation",
+    "route": "/javascript/coding/js-word-abbreviation",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Abbreviate words to their first letter, the count of letters in between and the last letter, do it across a whole text without disturbing spaces or punctuation, and check whether an abbreviation such as i12iz4n stands for a word, with letters from any script counted correctly.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-word-abbreviation"
+  },
+  {
     "id": "js-axios-vs-ajax-fetch-xhr",
     "family": "question",
     "title": "You used Axios: how does it differ from Ajax?",
