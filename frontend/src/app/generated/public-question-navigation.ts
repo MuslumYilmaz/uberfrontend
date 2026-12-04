@@ -976,6 +976,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Runs of Repeated Characters and Words by Dropping Repeats",
+    "route": "/javascript/coding/js-repeated-character-runs"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Safe JSON Parse (Fallback on Error)",
     "route": "/javascript/coding/js-safe-json-parse"
   },

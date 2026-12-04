@@ -1300,19 +1300,6 @@
         "algo"
       ]
     },
-    "js-compare-two-objects": {
-      "id": "js-compare-two-objects",
-      "title": "How would you compare two objects in JavaScript?",
-      "route": "/javascript/trivia/js-compare-two-objects",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "js-compose": {
       "id": "js-compose",
       "title": "Compose Function",
@@ -2347,6 +2334,19 @@
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-repeated-character-runs": {
+      "id": "js-repeated-character-runs",
+      "title": "Runs of Repeated Characters and Words by Dropping Repeats",
+      "route": "/javascript/coding/js-repeated-character-runs",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
       "minutes": 30,
       "focus": [
         "algo",
@@ -13148,6 +13148,20 @@
               ]
             },
             {
+              "id": "js-repeated-character-runs",
+              "report": {
+                "publisher": "dev.to",
+                "date": "2020-10"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager",
+                "as-appropriate"
+              ]
+            },
+            {
               "id": "react-journey-date-calendar",
               "report": {
                 "publisher": "Taro",
@@ -13220,6 +13234,9 @@
               "id": "js-min-stack-and-sort-a-stack"
             },
             {
+              "id": "js-repeated-character-runs"
+            },
+            {
               "id": "react-journey-date-calendar"
             },
             {
@@ -13236,9 +13253,6 @@
             },
             {
               "id": "js-block-scoped-or-function-scoped"
-            },
-            {
-              "id": "js-compare-two-objects"
             }
           ]
         }

@@ -6691,6 +6691,26 @@
     "assetRef": "questions/javascript/coding.json#js-run-length-compression"
   },
   {
+    "id": "js-repeated-character-runs",
+    "family": "question",
+    "title": "Runs of Repeated Characters and Words by Dropping Repeats",
+    "route": "/javascript/coding/js-repeated-character-runs",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two parts of one Microsoft question about repeated characters.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration",
+      "arrays"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-repeated-character-runs"
+  },
+  {
     "id": "js-safe-json-parse",
     "family": "question",
     "title": "Safe JSON Parse (Fallback on Error)",

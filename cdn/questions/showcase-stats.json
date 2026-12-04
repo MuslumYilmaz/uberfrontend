@@ -1,5 +1,5 @@
 {
-  "totalQuestions": 619,
+  "totalQuestions": 620,
   "premiumPracticeCount": 237,
   "companyCounts": {
     "agoda": {
@@ -143,8 +143,8 @@
       "debug": 0
     },
     "microsoft": {
-      "all": 23,
-      "coding": 10,
+      "all": 24,
+      "coding": 11,
       "trivia": 13,
       "system": 0,
       "debug": 0

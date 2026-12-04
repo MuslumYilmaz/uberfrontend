@@ -9170,6 +9170,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-repeated-character-runs-shape',
+    questionId: 'js-repeated-character-runs',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['every run', 'at the edges', 'reachable by dropping', 'never empties', 'no dictionary word', 'dictionary order', 'hundred thousand', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repeated-character-runs-shape',
+      title: 'Compare run shapes instead of searching deletions',
+      why: buildProgressAwareWhy(snapshot, 'Deleting repeated letters can only shorten a run, so a word is reachable exactly when it has the same run characters as the text, each run no longer than the text\'s, and it is shorter than the text.'),
+      actions: [
+        'Scan with the start of the current run and the first index that differs; report [start, end] only when the run is at least two long, and close the last run at the end of the string.',
+        'Compress the text and each word into (character, length) runs and compare position by position; reject a word whose length is not smaller than the text\'s.',
+        'Iterate a Set of the dictionary so the result keeps dictionary order without duplicates.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-repeated-character-runs-default',
+    questionId: 'js-repeated-character-runs',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repeated-character-runs-default',
+      title: 'Settle the contract before scanning',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects inclusive [start, end] string indices from findRuns and an array of words from wordsByDroppingRepeats, empty when nothing matches.'),
+      actions: [
+        'Return [] for an empty text, a single character or a text without repeats; indices are positions in the string and the end index is inclusive.',
+        'Never include the text itself and never let a run vanish: \'aab\' can become \'ab\' but not \'b\'.',
+        'Throw a `TypeError` for a non-string text or a dictionary that is not an array of non-empty strings, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

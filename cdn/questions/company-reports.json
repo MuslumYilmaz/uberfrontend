@@ -2628,6 +2628,22 @@
             "date": "2024-07"
           }
         ]
+      },
+      {
+        "id": "js-repeated-character-runs",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Runs of Repeated Characters and Words by Dropping Repeats",
+        "access": "free",
+        "route": "/javascript/coding/js-repeated-character-runs",
+        "sources": [
+          {
+            "label": "dev.to: Microsoft Software Engineer II (UI) interview, October 2020",
+            "url": "https://dev.to/dhilipkmr/software-engineer-2-ui-interview-at-microsoft-1i0b",
+            "publisher": "dev.to",
+            "date": "2020-10"
+          }
+        ]
       }
     ],
     "netflix": [

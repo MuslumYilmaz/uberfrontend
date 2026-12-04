@@ -1,0 +1,127 @@
+{
+  "questionId": "js-repeated-character-runs",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertText(text, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects a string`);\n  }\n}\n\nfunction assertWords(words) {\n  if (!Array.isArray(words)) {\n    throw new TypeError('wordsByDroppingRepeats expects an array of dictionary words');\n  }\n  for (const word of words) {\n    if (typeof word !== 'string' || word.length === 0) {\n      throw new TypeError('wordsByDroppingRepeats expects every dictionary word to be a non-empty string');\n    }\n  }\n}\n\nfunction runLengths(text) {\n  const runs = [];\n  let start = 0;\n  for (let i = 1; i <= text.length; i++) {\n    if (i === text.length || text[i] !== text[start]) {\n      runs.push([text[start], i - start]);\n      start = i;\n    }\n  }\n  return runs;\n}\n\nfunction findRuns(text) {\n  assertText(text, 'findRuns');\n  const result = [];\n  let start = 0;\n  for (let i = 1; i <= text.length; i++) {\n    if (i === text.length || text[i] !== text[start]) {\n      if (i - start >= 2) {\n        result.push([start, i - 1]);\n      }\n      start = i;\n    }\n  }\n  return result;\n}\n\nfunction wordsByDroppingRepeats(text, words) {\n  assertText(text, 'wordsByDroppingRepeats');\n  assertWords(words);\n  const textRuns = runLengths(text);\n  const matches = [];\n  for (const word of new Set(words)) {\n    if (word.length >= text.length) {\n      continue;\n    }\n    const wordRuns = runLengths(word);\n    if (wordRuns.length !== textRuns.length) {\n      continue;\n    }\n    let fits = true;\n    for (let i = 0; i < textRuns.length && fits; i++) {\n      fits = wordRuns[i][0] === textRuns[i][0] && wordRuns[i][1] <= textRuns[i][1];\n    }\n    if (fits) {\n      matches.push(word);\n    }\n  }\n  return matches;\n}\n\nconst repeats = { findRuns, wordsByDroppingRepeats };\nexport default repeats;\n",
+      "nodes": [
+        {
+          "id": "d1-close-the-run-at-a-change-or-the-end",
+          "title": "Close a run when the character changes or the string ends",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "    if (i === text.length || text[i] !== text[start]) {"
+          },
+          "why": "Running the loop to text.length and treating the end like a change closes the final run without a second block after the loop.",
+          "alternative": "Loop to text.length - 1 and flush the last run afterwards.",
+          "tradeoff": "Equivalent, but the flush is the line people forget."
+        },
+        {
+          "id": "d2-only-runs-of-two-or-more",
+          "title": "Report only runs of two or more",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "      if (i - start >= 2) {"
+          },
+          "why": "A single character is not a repeat; the question's example lists only the stretches where a letter repeats.",
+          "alternative": "Report every maximal stretch, singles included.",
+          "tradeoff": "That is the shape the second part needs, which is why runLengths keeps singles and findRuns filters them."
+        },
+        {
+          "id": "d3-shorter-than-the-text",
+          "title": "Require the word to be shorter than the text",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "    if (word.length >= text.length) {"
+          },
+          "why": "At least one letter must be deleted, so the text itself and anything longer is out before any comparison.",
+          "alternative": "Compare shapes first and check the length last.",
+          "tradeoff": "Same answer; the length test is the cheapest filter, so it goes first."
+        },
+        {
+          "id": "d4-same-runs-with-lengths-that-fit",
+          "title": "Match run characters and bound run lengths",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "      fits = wordRuns[i][0] === textRuns[i][0] && wordRuns[i][1] <= textRuns[i][1];"
+          },
+          "why": "Deleting repeats can only shorten a run, never remove it or reorder characters, so equal run characters with word lengths at most the text's is the whole rule.",
+          "alternative": "Enumerate every subset of letters to delete and compare the results.",
+          "tradeoff": "Exponential in the text length; the shape comparison is linear."
+        },
+        {
+          "id": "d5-set-for-order-and-duplicates",
+          "title": "Iterate a Set of the dictionary",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "  for (const word of new Set(words)) {"
+          },
+          "why": "A Set keeps first-appearance order and drops repeated entries, which is exactly the result order the contract asks for.",
+          "alternative": "Push matches into an array and dedupe with includes.",
+          "tradeoff": "Quadratic in the dictionary size and more code."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertText(text, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects a string`);\n  }\n}\n\nfunction assertWords(words) {\n  if (!Array.isArray(words)) {\n    throw new TypeError('wordsByDroppingRepeats expects an array of dictionary words');\n  }\n  for (const word of words) {\n    if (typeof word !== 'string' || word.length === 0) {\n      throw new TypeError('wordsByDroppingRepeats expects every dictionary word to be a non-empty string');\n    }\n  }\n}\n\nfunction findRuns(text) {\n  assertText(text, 'findRuns');\n  const result = [];\n  for (const match of text.matchAll(/(.)\\1+/gs)) {\n    result.push([match.index, match.index + match[0].length - 1]);\n  }\n  return result;\n}\n\nfunction wordsByDroppingRepeats(text, words) {\n  assertText(text, 'wordsByDroppingRepeats');\n  assertWords(words);\n  const escape = (char) => char.replace(/[\\\\^$.*+?()[\\]{}|]/g, (c) => '\\\\' + c);\n  let pattern = '^';\n  for (const match of text.matchAll(/(.)\\1*/gs)) {\n    pattern += match[0].length === 1 ? escape(match[1]) : `${escape(match[1])}{1,${match[0].length}}`;\n  }\n  const shape = new RegExp(pattern + '$', 's');\n  const matches = [];\n  for (const word of new Set(words)) {\n    if (word.length < text.length && shape.test(word)) {\n      matches.push(word);\n    }\n  }\n  return matches;\n}\n\nconst repeats = { findRuns, wordsByDroppingRepeats };\nexport default repeats;\n",
+      "nodes": [
+        {
+          "id": "d1-backreference-finds-runs",
+          "title": "Let a backreference find runs of two or more",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "  for (const match of text.matchAll(/(.)\\1+/gs)) {"
+          },
+          "why": "(.) captures a character and \\\\1+ requires at least one repeat, so each match is exactly one run of two or more, and match.index is its start.",
+          "alternative": "Scan with indices as in approach 1.",
+          "tradeoff": "Shorter; the s flag is needed so a run of newlines also counts."
+        },
+        {
+          "id": "d2-compile-the-text-into-a-pattern",
+          "title": "Compile the text into a pattern of bounded runs",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "    pattern += match[0].length === 1 ? escape(match[1]) : `${escape(match[1])}{1,${match[0].length}}`;"
+          },
+          "why": "A run of n becomes the character with {1,n}, a single stays a single: the pattern accepts exactly the words whose run shape fits the text.",
+          "alternative": "Compare run lists by hand.",
+          "tradeoff": "Both linear per word; the regex delegates the comparison to the engine."
+        },
+        {
+          "id": "d3-escape-special-characters",
+          "title": "Escape characters that mean something in a regex",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "  const escape = (char) => char.replace("
+          },
+          "why": "A text containing a dot, a bracket or a backslash must match itself, not act as a pattern operator.",
+          "alternative": "Assume letters only.",
+          "tradeoff": "Breaks the moment the text holds punctuation, which the contract allows."
+        },
+        {
+          "id": "d4-anchor-and-check-the-length",
+          "title": "Anchor the pattern and still check the length",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "  const shape = new RegExp(pattern + '$', 's');"
+          },
+          "why": "The anchors make the match cover the whole word; the length test then rules out the text itself, which the pattern also accepts.",
+          "alternative": "Add a lookahead that forbids the exact text.",
+          "tradeoff": "A length comparison is simpler and says what it means."
+        }
+      ]
+    }
+  }
+}

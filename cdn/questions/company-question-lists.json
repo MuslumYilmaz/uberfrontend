@@ -10835,8 +10835,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-repeated-character-runs",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -10848,8 +10851,11 @@
           "latest": "2020-10",
           "newUntil": "2020-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-repeated-character-runs",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

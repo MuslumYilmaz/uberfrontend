@@ -7171,6 +7171,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Return the start and end indices of every run of a repeated character in a string: for "hellooooloo", (2,3), (4,7) and (9,10).',
         sources: [MICROSOFT_MS1],
+        practice: { label: 'Runs of repeated characters and words by dropping repeats', path: '/javascript/coding/js-repeated-character-runs' },
       },
       {
         id: 'dictionary-word-from-repeats',
@@ -7180,6 +7181,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Building on those runs: can the string become a dictionary word by deleting one or more of its repeated letters, as "hellooooloo" becomes "hellolo"?',
         sources: [MICROSOFT_MS1],
+        practice: { label: 'Runs of repeated characters and words by dropping repeats', path: '/javascript/coding/js-repeated-character-runs' },
       },
       {
         id: 'non-overlapping-intervals',

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:37:35.263Z",
+  "generatedAt": "2026-12-04T10:48:57.022Z",
   "entries": [
     {
       "tech": "angular",
@@ -1422,6 +1422,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-recover-bst-swapped-nodes",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-repeated-character-runs",
       "file": "javascript/coding.json"
     },
     {
