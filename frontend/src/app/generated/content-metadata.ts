@@ -1533,7 +1533,7 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 610,
+  "totalQuestions": 611,
   "premiumPracticeCount": 233,
   "companyCounts": {
     "agoda": {
@@ -1572,8 +1572,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "apple": {
-      "all": 43,
-      "coding": 25,
+      "all": 44,
+      "coding": 26,
       "trivia": 18,
       "system": 0,
       "debug": 0
@@ -1719,8 +1719,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "shopee": {
-      "all": 43,
-      "coding": 13,
+      "all": 44,
+      "coding": 14,
       "trivia": 29,
       "system": 1,
       "debug": 0
@@ -1761,8 +1761,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "walmart": {
-      "all": 44,
-      "coding": 12,
+      "all": 45,
+      "coding": 13,
       "trivia": 31,
       "system": 1,
       "debug": 0

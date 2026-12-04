@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T05:20:02.981Z",
+  "generatedAt": "2026-12-04T07:52:20.008Z",
   "entries": [
     {
       "tech": "angular",
@@ -930,6 +930,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-autocomplete-engine",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-binary-search-toolkit",
       "file": "javascript/coding.json"
     },
     {

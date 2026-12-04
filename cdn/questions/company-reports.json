@@ -2918,6 +2918,22 @@
     ],
     "shopee": [
       {
+        "id": "js-binary-search-toolkit",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
+        "access": "free",
+        "route": "/javascript/coding/js-binary-search-toolkit",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend campus-hire interview, March 2021",
+            "url": "https://www.nowcoder.com/discuss/353157728422010880",
+            "publisher": "Nowcoder",
+            "date": "2021-03"
+          }
+        ]
+      },
+      {
         "id": "js-create-deferred-promise",
         "kind": "coding",
         "tech": "javascript",
@@ -3578,6 +3594,22 @@
             "url": "https://leetcode.com/discuss/post/2774667/",
             "publisher": "LeetCode Discuss",
             "date": "2022-11"
+          }
+        ]
+      },
+      {
+        "id": "js-binary-search-toolkit",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
+        "access": "free",
+        "route": "/javascript/coding/js-binary-search-toolkit",
+        "sources": [
+          {
+            "label": "Hashnode: Walmart SDE 3 UI interview, January 2024",
+            "url": "https://jaynil-gaglani.hashnode.dev/frontend-interview-experience-at-walmart",
+            "publisher": "Hashnode",
+            "date": "2024-01"
           }
         ]
       },

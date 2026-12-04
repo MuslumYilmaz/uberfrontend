@@ -1183,6 +1183,19 @@
         "js"
       ]
     },
+    "js-binary-search-toolkit": {
+      "id": "js-binary-search-toolkit",
+      "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
+      "route": "/javascript/coding/js-binary-search-toolkit",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-block-scoped-or-function-scoped": {
       "id": "js-block-scoped-or-function-scoped",
       "title": "Is JavaScript block-scoped or function-scoped?",
@@ -6639,6 +6652,9 @@
             },
             {
               "id": "js-delegated-events-2"
+            },
+            {
+              "id": "js-binary-search-toolkit"
             },
             {
               "id": "js-delegated-events-3"
@@ -14916,6 +14932,9 @@
               "id": "css-inline-centering"
             },
             {
+              "id": "js-binary-search-toolkit"
+            },
+            {
               "id": "js-flatten-once"
             },
             {
@@ -15049,6 +15068,9 @@
             },
             {
               "id": "css-inline-centering"
+            },
+            {
+              "id": "js-binary-search-toolkit"
             },
             {
               "id": "js-flatten-once"
@@ -15213,6 +15235,16 @@
               "rounds": [
                 "first-technical-interview",
                 "second-technical-interview"
+              ]
+            },
+            {
+              "id": "js-binary-search-toolkit",
+              "report": {
+                "publisher": "Nowcoder",
+                "date": "2021-03"
+              },
+              "rounds": [
+                "first-technical-interview"
               ]
             },
             {
@@ -15438,6 +15470,9 @@
             },
             {
               "id": "js-memoize-function"
+            },
+            {
+              "id": "js-binary-search-toolkit"
             },
             {
               "id": "js-flatten-once"
@@ -17373,6 +17408,17 @@
               ]
             },
             {
+              "id": "js-binary-search-toolkit",
+              "report": {
+                "publisher": "Hashnode",
+                "date": "2024-01"
+              },
+              "rounds": [
+                "dsa-round",
+                "javascript-react-and-web-fundamentals"
+              ]
+            },
+            {
               "id": "react-select-compound-api",
               "report": {
                 "publisher": "Hashnode",
@@ -17561,6 +17607,9 @@
             },
             {
               "id": "js-add-two-promises"
+            },
+            {
+              "id": "js-binary-search-toolkit"
             },
             {
               "id": "js-curry-function"
@@ -17806,6 +17855,9 @@
             },
             {
               "id": "react-select-compound-api"
+            },
+            {
+              "id": "js-binary-search-toolkit"
             },
             {
               "id": "js-circular-linked-list"

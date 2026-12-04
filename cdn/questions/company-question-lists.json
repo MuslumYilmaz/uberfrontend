@@ -2383,8 +2383,11 @@
           "latest": "2021-08",
           "newUntil": "2021-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-binary-search-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -14080,8 +14083,11 @@
           "latest": "2021-03",
           "newUntil": "2021-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-binary-search-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -17181,8 +17187,11 @@
           "latest": "2024-01",
           "newUntil": "2024-03-31",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-binary-search-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -17194,8 +17203,11 @@
           "latest": "2021-09",
           "newUntil": "2021-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-binary-search-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

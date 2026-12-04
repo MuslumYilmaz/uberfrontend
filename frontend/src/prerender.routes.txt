@@ -261,6 +261,7 @@
 /javascript/coding/js-array-sort
 /javascript/coding/js-arrays-equal
 /javascript/coding/js-autocomplete-engine
+/javascript/coding/js-binary-search-toolkit
 /javascript/coding/js-build-tree-from-flat-list
 /javascript/coding/js-capitalize-words
 /javascript/coding/js-chainable-ride-queue

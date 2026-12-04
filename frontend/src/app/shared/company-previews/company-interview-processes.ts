@@ -5176,6 +5176,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Variation on rotated sorted array search',
         question: 'A variation of searching a rotated sorted array, where the interviewer cared more about the approach than about complete code.',
         sources: [WALMART_W10_SDE3_UI],
+        practice: { label: 'Binary search: sorted, rotated and integer square root', path: '/javascript/coding/js-binary-search-toolkit' },
       },
       {
         id: 'rotated-array-search',
@@ -5184,6 +5185,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Search in a rotated sorted array',
         question: 'Search for a value in a rotated sorted array.',
         sources: [WALMART_W17_SDE3],
+        practice: { label: 'Binary search: sorted, rotated and integer square root', path: '/javascript/coding/js-binary-search-toolkit' },
       },
       {
         id: 'sort-a-stack',
@@ -7588,6 +7590,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Square root function',
         question: 'Compute a square root without the Math functions, using binary search.',
         sources: [APPLE_AP9],
+        practice: { label: 'Binary search: sorted, rotated and integer square root', path: '/javascript/coding/js-binary-search-toolkit' },
       },
       {
         id: 'tic-tac-toe-game',
@@ -14258,6 +14261,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Binary search',
         question: 'Write a binary search.',
         sources: [SHOPEE_S9_CAMPUS_2021],
+        practice: { label: 'Binary search: sorted, rotated and integer square root', path: '/javascript/coding/js-binary-search-toolkit' },
       },
       {
         id: 'two-set-intersection',

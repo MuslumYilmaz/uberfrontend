@@ -1,0 +1,56 @@
+{
+  "id": "js-binary-search-toolkit",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2030a89b2b04ae5a3e04fddd9bb9861b3393716ef6d063fa943ba92946998e03",
+  "pageHash": "fceb869ec0fb63afcabb79727e16e0a3e91b5bdb470b8e5f92893344290f7873",
+  "checksHash": "b3140ea400bcafbb30525c5ee00254422da4651c4c8330b87f8f0ef4c331880c",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: the Math.sqrt ban is enforced on integerSqrt's own source and by call-time spies on Math.sqrt and Math.pow; a module-level alias captured before the spies load is an adversarial reading, and the page says helpers are not inspected. Both references validate targets with typeof === 'number' plus a NaN check, which rejects booleans, objects, arrays, bigints and symbols, and -0 equals 0 under the strict equality the page states. C4: the 2,000-root check names its workload; on the site a linear root loop fails by the hard timeout, which is the only speed signal available, and the default hint rule covers that case.",
+    "C4": "A4: the Math.sqrt ban is enforced on integerSqrt's own source and by call-time spies on Math.sqrt and Math.pow; a module-level alias captured before the spies load is an adversarial reading, and the page says helpers are not inspected. Both references validate targets with typeof === 'number' plus a NaN check, which rejects booleans, objects, arrays, bigints and symbols, and -0 equals 0 under the strict equality the page states. C4: the 2,000-root check names its workload; on the site a linear root loop fails by the hard timeout, which is the only speed signal available, and the default hint rule covers that case."
+  }
+}

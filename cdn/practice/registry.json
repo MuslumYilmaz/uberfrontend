@@ -3531,6 +3531,26 @@
     "assetRef": "questions/javascript/trivia.json#js-big-o-notation"
   },
   {
+    "id": "js-binary-search-toolkit",
+    "family": "question",
+    "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
+    "route": "/javascript/coding/js-binary-search-toolkit",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "sqrt or exponent operators. The arrays hold numbers, may hold a million elements and are not changed; a non-array, a target that is not a number, or an n that is not a non-negative safe integer throws a TypeError.",
+    "tags": [
+      "algorithms",
+      "search",
+      "arrays",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-binary-search-toolkit"
+  },
+  {
     "id": "js-debug-notes-app-repo",
     "family": "question",
     "title": "Bug Squash: Failing Tests, a Slow Path and Messy Code in a Notes App",

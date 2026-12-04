@@ -8846,6 +8846,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-binary-search-toolkit-bounds',
+    questionId: 'js-binary-search-toolkit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['first occurrence', 'rotated', 'square root', 'million', 'brute-force', 'decimals', 'halves the search', 'without Math.sqrt', 'repeated values', 'two thousand large integer square roots', 'infinite targets']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-binary-search-toolkit-bounds',
+      title: 'State the invariant, then move one bound',
+      why: buildProgressAwareWhy(snapshot, 'Each search keeps a range that must still hold the answer; a step that moves the wrong bound, or that compares with the wrong inequality, either skips the first occurrence or loops forever.'),
+      actions: [
+        'For the first occurrence, narrow a half-open range to the first index whose value is at least the target: a middle value below the target moves `low` past it, anything else moves `high` onto it; then compare once.',
+        'In a rotated array, compare the first element of the range with the middle (using <=) to find the sorted half, and keep that half only when the target lies inside its range.',
+        'For the square root, search the integers from 0 to 94,906,266 and keep the largest candidate whose square is at most n.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-binary-search-toolkit-default',
+    questionId: 'js-binary-search-toolkit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-binary-search-toolkit-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain arrays and numbers and expects -1 for a miss; the empty array and the validation rules decide several tests on their own.'),
+      actions: [
+        'Return -1 for an empty array or a target outside the values; never read past the ends.',
+        'Throw a `TypeError` before any work for a non-array, a target that is not a number (NaN included), or an n that is not a non-negative safe integer.',
+        'Do not change the input arrays.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
