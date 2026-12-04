@@ -4899,6 +4899,25 @@
     "assetRef": "questions/javascript/coding.json#js-first-missing-positive"
   },
   {
+    "id": "js-debug-storage-read-returns-nothing",
+    "family": "question",
+    "title": "Fix a storage read that always returns `null`",
+    "route": "/javascript/debug/js-debug-storage-read-returns-nothing",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A profile page keeps the display name a user picked through this small helper around localStorage.",
+    "tags": [
+      "local-storage",
+      "debugging",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 12,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/debug.json#js-debug-storage-read-returns-nothing"
+  },
+  {
     "id": "js-debug-async-race",
     "family": "question",
     "title": "Fix async race in `fetchWithCache`",

@@ -29,6 +29,15 @@ export const CODING_HUB_DEBUG_DISCOVERY = [
     "access": "free"
   },
   {
+    "id": "js-debug-storage-read-returns-nothing",
+    "title": "Fix a storage read that always returns `null`",
+    "route": "/javascript/debug/js-debug-storage-read-returns-nothing",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A profile page keeps the display name a user picked through this small helper around localStorage.",
+    "access": "free"
+  },
+  {
     "id": "js-debug-async-race",
     "title": "Fix async race in `fetchWithCache`",
     "route": "/javascript/debug/js-debug-async-race",

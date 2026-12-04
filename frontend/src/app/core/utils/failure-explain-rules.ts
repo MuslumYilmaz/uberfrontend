@@ -9962,6 +9962,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-debug-storage-read-returns-nothing-read',
+    questionId: 'js-debug-storage-read-returns-nothing',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['earlier visit', 'until a name is saved', 'empty name', 'reach the caller']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-debug-storage-read-returns-nothing-read',
+      title: 'Compare the read with the write, line by line',
+      why: buildProgressAwareWhy(snapshot, 'saveName and readName must agree on the method family and on the exact key, and readName must not hide what goes wrong.'),
+      actions: [
+        'Compare the key readName uses with NAME_KEY character by character; keys are case-sensitive.',
+        'Return what the storage gives back as it is, so an empty string stays an empty string.',
+        'Ask what the catch block turns into null, and whether the caller should see that error instead.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-debug-storage-read-returns-nothing-default',
+    questionId: 'js-debug-storage-read-returns-nothing',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-debug-storage-read-returns-nothing-default',
+      title: 'Find out why the read never sees the value',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads through readName, so while it returns null nothing can pass; the catch block hides the reason.'),
+      actions: [
+        'Remove the catch for a moment and run the checks to see the error it was hiding.',
+        'Check every storage call against the Web Storage methods: getItem, setItem, removeItem, clear and key.',
+        'Keep the name under the userName key that saveName writes.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

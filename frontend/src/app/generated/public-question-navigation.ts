@@ -1114,6 +1114,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "debug",
+    "title": "Fix a storage read that always returns `null`",
+    "route": "/javascript/debug/js-debug-storage-read-returns-nothing"
+  },
+  {
+    "tech": "javascript",
+    "kind": "debug",
     "title": "Fix async race in `fetchWithCache`",
     "route": "/javascript/debug/js-debug-async-race"
   },

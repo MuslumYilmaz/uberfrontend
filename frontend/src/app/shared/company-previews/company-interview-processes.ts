@@ -18930,6 +18930,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: "Have you met localStorage giving back nothing for a key you expected to be there? The candidate wrote the call as localstorage.get('name').",
         open: true,
         sources: [BINANCE_B4_INTERVIEWTW_2022],
+        practice: { label: 'Fix a storage read that always returns null', path: '/javascript/debug/js-debug-storage-read-returns-nothing' },
       },
       {
         id: 'react-key',

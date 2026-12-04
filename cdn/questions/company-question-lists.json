@@ -3578,7 +3578,10 @@
           "newUntil": "2022-07-30",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/javascript/debug/js-debug-storage-read-returns-nothing",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

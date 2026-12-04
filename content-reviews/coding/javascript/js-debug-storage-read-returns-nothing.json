@@ -1,0 +1,55 @@
+{
+  "id": "js-debug-storage-read-returns-nothing",
+  "tech": "javascript",
+  "kind": "debug",
+  "hashVersion": 1,
+  "hash": "b437f819be5afb7a88e739e3b6d6b05e087214e7f8f283fb6396449487fc2c6f",
+  "pageHash": "4959b68c47b3321a2b5cf887f7edf533445eb4b4bf14dcbfaa9b6846947f1579",
+  "checksHash": "428fcf3239abb245b1620ff76ab08374782e22a68fb4761e8079bbf9d62e9a78",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The checks read names back through readName and through keys set on the stand-in storage, so the exact value saveName writes and whether other keys survive a save are not inspected; a saveName that stores a different format or clears the storage first passes. The bug to fix is in readName, and the starter's saveName already writes the raw name under userName. The mistakes found in round 1 (trimming the name, caching the last name, swallowing a thrown non-Error) now fail their own checks."
+  }
+}

@@ -410,6 +410,7 @@
 /javascript/debug/js-debug-off-by-one
 /javascript/debug/js-debug-spoken-prefix-review
 /javascript/debug/js-debug-stale-closure-autosave
+/javascript/debug/js-debug-storage-read-returns-nothing
 /javascript/interview-questions
 /javascript/trivia/ai-streaming-data-handling
 /javascript/trivia/ai-ux-integration-challenges
