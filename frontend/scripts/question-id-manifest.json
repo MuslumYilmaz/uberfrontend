@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T14:59:30.497Z",
+  "generatedAt": "2026-12-03T16:05:13.516Z",
   "entries": [
     {
       "tech": "angular",
@@ -1242,6 +1242,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-json-stringify",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-linked-list-merge-and-reverse",
       "file": "javascript/coding.json"
     },
     {

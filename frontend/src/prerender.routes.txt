@@ -313,6 +313,7 @@
 /javascript/coding/js-implement-new
 /javascript/coding/js-is-object-empty
 /javascript/coding/js-json-stringify
+/javascript/coding/js-linked-list-merge-and-reverse
 /javascript/coding/js-linked-list-toolkit
 /javascript/coding/js-lodash-get
 /javascript/coding/js-longest-substring-without-repeating

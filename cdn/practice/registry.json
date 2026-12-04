@@ -5830,6 +5830,26 @@
     "assetRef": "questions/javascript/coding.json#js-linked-list-toolkit"
   },
   {
+    "id": "js-linked-list-merge-and-reverse",
+    "family": "question",
+    "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+    "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two classic edits on a singly linked list of plain nodes { value, next }, with fromArray and toArray given: mergeSorted(a, b) joins two lists that are already in ascending order into one ascending list that reuses their nodes, keeping the node from a first when values tie, and reverseInGroups(head, k) reverses every group of k consecutive nodes in place, leaving a final group shorter than k in its order.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "sorting",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-linked-list-merge-and-reverse"
+  },
+  {
     "id": "js-longest-substring-without-repeating",
     "family": "question",
     "title": "Longest Substring Without Repeating Characters",

@@ -11141,6 +11141,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Merging linked lists in order',
         question: 'Merge two linked lists into one list in ascending order.',
         sources: [SERVICENOW_SN7],
+        practice: { label: 'Merge two sorted lists and reverse in groups of k', path: '/javascript/coding/js-linked-list-merge-and-reverse' },
       },
     ],
     // Left out as screening talk: background, projects and what you want next (the 2025 screening call), and the 2025
@@ -14200,6 +14201,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Reversing a linked list in k-groups',
         question: 'Reverse a linked list in groups of k nodes. The HR feedback afterwards said the candidate\'s algorithms needed strengthening.',
         sources: [SHOPEE_S4_NOWCODER_2022],
+        practice: { label: 'Merge two sorted lists and reverse in groups of k', path: '/javascript/coding/js-linked-list-merge-and-reverse' },
       },
       {
         id: 'thousands-separator',

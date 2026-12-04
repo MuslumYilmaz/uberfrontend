@@ -8773,6 +8773,43 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-linked-list-merge-and-reverse-pointers',
+    questionId: 'js-linked-list-merge-and-reverse',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['ascending', 'values tie', 'Infinity', 'reuses', 'full group', 'shorter than k', 'relinks', 'equal to the length', 'array model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-merge-and-reverse-pointers',
+      title: 'Move the nodes you have; check a group before you reverse it',
+      why: buildProgressAwareWhy(snapshot, 'A merge attaches the smaller head each step and the leftover list at the end, taking the first list\'s node on a tie; a group reversal must first confirm k nodes exist, then reconnect both ends.'),
+      actions: [
+        'In mergeSorted, keep a tail pointer, attach `b` only when `b.value < a.value` (strictly), advance the list you took from, and attach whatever is left of the other list when one runs out.',
+        'In reverseInGroups, walk k nodes ahead first; if fewer remain, stop. Reverse the k nodes with a prev pointer seeded as the node after the group, then point the node before the group at the new group head.',
+        'Return the same node objects; never build new ones.',
+        'End every list: the merged tail and the last node of the final group must point at the rest of the list or at null, never back into the group, or a walk over the result never finishes.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-linked-list-merge-and-reverse-default',
+    questionId: 'js-linked-list-merge-and-reverse',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-merge-and-reverse-default',
+      title: 'Settle the empty cases and the k rule first',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds lists with the given fromArray and reads them with toArray; the empty cases and the k check decide several tests on their own.'),
+      actions: [
+        'mergeSorted(null, b) returns b itself and mergeSorted(a, null) returns a itself; both null gives null.',
+        'reverseInGroups throws a `TypeError` unless k is an integer of at least 1; k of 1 leaves the list as it is.',
+        'Walk lists with loops; recursion overflows on 20,000 nodes.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

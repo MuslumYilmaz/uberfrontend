@@ -2819,6 +2819,22 @@
         ]
       },
       {
+        "id": "js-linked-list-merge-and-reverse",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+        "access": "free",
+        "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+        "sources": [
+          {
+            "label": "Taro: ServiceNow senior front-end engineer loop, January 2024",
+            "url": "https://www.jointaro.com/interviews/companies/servicenow/experiences/senior-front-end-engineer-santa-clara-ca-january-1-2024-no-offer-neutral-902ecc84/",
+            "publisher": "Taro",
+            "date": "2024-01"
+          }
+        ]
+      },
+      {
         "id": "react-nested-comments",
         "kind": "coding",
         "tech": "react",
@@ -2988,6 +3004,22 @@
             "url": "https://juejin.cn/post/6880722165982429197",
             "publisher": "Juejin",
             "date": "2020-10"
+          }
+        ]
+      },
+      {
+        "id": "js-linked-list-merge-and-reverse",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+        "access": "free",
+        "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+        "sources": [
+          {
+            "label": "Nowcoder: Shopee frontend social-hire interview, April 2022",
+            "url": "https://www.nowcoder.com/discuss/353159545788768256",
+            "publisher": "Nowcoder",
+            "date": "2022-04"
           }
         ]
       },

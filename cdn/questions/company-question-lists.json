@@ -12798,8 +12798,11 @@
           "latest": "2024-01",
           "newUntil": "2024-03-31",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+            "access": "free"
+          },
           "answerGuide": null
         }
       ]
@@ -13978,8 +13981,11 @@
           "latest": "2022-04",
           "newUntil": "2022-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

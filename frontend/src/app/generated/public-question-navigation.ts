@@ -898,6 +898,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+    "route": "/javascript/coding/js-linked-list-merge-and-reverse"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Measure Function Duration (Profiling Wrapper)",
     "route": "/javascript/coding/js-measure-duration"
   },

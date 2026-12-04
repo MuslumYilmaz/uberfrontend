@@ -1989,6 +1989,19 @@
         "algo"
       ]
     },
+    "js-linked-list-merge-and-reverse": {
+      "id": "js-linked-list-merge-and-reverse",
+      "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+      "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-linked-list-toolkit": {
       "id": "js-linked-list-toolkit",
       "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
@@ -14681,6 +14694,13 @@
               ]
             },
             {
+              "id": "js-linked-list-merge-and-reverse",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-01"
+              }
+            },
+            {
               "id": "js-dom-renderer",
               "report": {
                 "publisher": "Blind",
@@ -14889,6 +14909,9 @@
               "id": "js-flatten-once"
             },
             {
+              "id": "js-linked-list-merge-and-reverse"
+            },
+            {
               "id": "js-thousands-separator"
             },
             {
@@ -15021,6 +15044,9 @@
               "id": "js-flatten-once"
             },
             {
+              "id": "js-linked-list-merge-and-reverse"
+            },
+            {
               "id": "js-thousands-separator"
             },
             {
@@ -15143,6 +15169,17 @@
               "lead": true,
               "rounds": [
                 "first-technical-interview"
+              ]
+            },
+            {
+              "id": "js-linked-list-merge-and-reverse",
+              "report": {
+                "publisher": "Nowcoder",
+                "date": "2022-04"
+              },
+              "rounds": [
+                "first-technical-interview",
+                "second-technical-interview"
               ]
             },
             {
@@ -15394,6 +15431,9 @@
             },
             {
               "id": "js-flatten-once"
+            },
+            {
+              "id": "js-linked-list-merge-and-reverse"
             },
             {
               "id": "js-thousands-separator"
