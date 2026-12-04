@@ -3312,6 +3312,26 @@
     "assetRef": "questions/javascript/coding.json#js-three-sum"
   },
   {
+    "id": "js-deque-and-end-picking-game",
+    "family": "question",
+    "title": "A Deque and the End-Picking Game",
+    "route": "/javascript/coding/js-deque-and-end-picking-game",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two questions about taking from both ends in JavaScript: a Deque class that adds and removes values at its front and its back in constant time, and canFirstPlayerWin, which decides a game where two players take numbers from either end of a row and both play their best.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "classes",
+      "arrays"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-deque-and-end-picking-game"
+  },
+  {
     "id": "js-page-iframe-communication",
     "family": "question",
     "title": "A page holds a same-origin iframe: how can the two communicate?",

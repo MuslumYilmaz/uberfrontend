@@ -3763,6 +3763,22 @@
     ],
     "tesla": [
       {
+        "id": "js-deque-and-end-picking-game",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "A Deque and the End-Picking Game",
+        "access": "premium",
+        "route": "/javascript/coding/js-deque-and-end-picking-game",
+        "sources": [
+          {
+            "label": "Taro: Tesla front-end developer loop, November 2025",
+            "url": "https://www.jointaro.com/interviews/companies/tesla/experiences/front-end-developer-united-states-november-17-2025-no-offer-positive-868af7da/",
+            "publisher": "Taro",
+            "date": "2025-11"
+          }
+        ]
+      },
+      {
         "id": "react-battery-site-layout",
         "kind": "coding",
         "tech": "react",

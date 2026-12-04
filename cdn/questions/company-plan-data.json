@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 80,
+      "javascript": 81,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1616,6 +1616,19 @@
       "id": "js-dependency-task-runner",
       "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
       "route": "/javascript/coding/js-dependency-task-runner",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-deque-and-end-picking-game": {
+      "id": "js-deque-and-end-picking-game",
+      "title": "A Deque and the End-Picking Game",
+      "route": "/javascript/coding/js-deque-and-end-picking-game",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -16964,6 +16977,17 @@
               }
             },
             {
+              "id": "js-deque-and-end-picking-game",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-11"
+              },
+              "rounds": [
+                "final-loop-frontend-coding",
+                "final-loop-data-structures-and-algorithms"
+              ]
+            },
+            {
               "id": "js-deep-clone",
               "report": {
                 "publisher": "GitHub",
@@ -17170,6 +17194,9 @@
             },
             {
               "id": "react-battery-site-layout"
+            },
+            {
+              "id": "js-deque-and-end-picking-game"
             },
             {
               "id": "js-json-stringify"
@@ -18158,6 +18185,9 @@
               "id": "js-circular-linked-list"
             },
             {
+              "id": "js-deque-and-end-picking-game"
+            },
+            {
               "id": "js-interval-toolkit"
             },
             {
@@ -18334,6 +18364,9 @@
             },
             {
               "id": "js-curry-function"
+            },
+            {
+              "id": "js-deque-and-end-picking-game"
             },
             {
               "id": "js-first-missing-positive"
@@ -18603,6 +18636,9 @@
             },
             {
               "id": "js-curry-function"
+            },
+            {
+              "id": "js-deque-and-end-picking-game"
             },
             {
               "id": "js-first-missing-positive"

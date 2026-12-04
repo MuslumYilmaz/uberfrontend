@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:53:54.614Z",
+  "generatedAt": "2026-12-04T20:54:57.335Z",
   "entries": [
     {
       "tech": "angular",
@@ -1104,6 +1104,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-dependency-task-runner",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-deque-and-end-picking-game",
       "file": "javascript/coding.json"
     },
     {

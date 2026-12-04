@@ -4828,6 +4828,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Card game with a deque',
         question: 'Design a card game built on a deque, in a round of LeetCode-style questions that the candidate found straightforward.',
         sources: [TESLA_T3_FE_2025],
+        practice: { label: 'A deque and the end-picking game', path: '/javascript/coding/js-deque-and-end-picking-game' },
       },
       {
         id: 'shared-component-design',
@@ -5219,6 +5220,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Predict the Winner',
         question: 'Two players take numbers from either end of an array in turn: can the first player win? (LeetCode Predict the Winner)',
         sources: [WALMART_W8_SDE3],
+        practice: { label: 'A deque and the end-picking game', path: '/javascript/coding/js-deque-and-end-picking-game' },
       },
       {
         id: 'meeting-rooms-variant',

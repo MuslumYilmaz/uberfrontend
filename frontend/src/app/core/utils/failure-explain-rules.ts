@@ -9818,6 +9818,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-deque-and-end-picking-game-ends',
+    questionId: 'js-deque-and-end-picking-game',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['both ends, in order', 'empty deque', 'any value', 'thousands of adds and removes', 'never shares storage', 'million operations', 'array model', 'play their best', 'tie to the first player', '799 and 800', 'exhaustive game search', 'row unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deque-and-end-picking-game-ends',
+      title: 'Make both ends cheap, then score each slice of the row',
+      why: buildProgressAwareWhy(snapshot, 'A deque needs constant-time access to both ends without moving the values in between; the game is decided by the best margin the player to move can reach on each slice of the row.'),
+      actions: [
+        'Store the deque in a circular buffer with a head index and a count (or a doubly linked list); decide emptiness from the count, and copy in order when you grow.',
+        'For the game, margin(i, j) is the larger of values[i] - margin(i + 1, j) and values[j] - margin(i, j - 1), with 0 for an empty slice; compute each slice once.',
+        'Return margin(0, n - 1) >= 0, so a tie counts for the first player.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-deque-and-end-picking-game-default',
+    questionId: 'js-deque-and-end-picking-game',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deque-and-end-picking-game-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds a new Deque or calls canFirstPlayerWin with a plain array, and expects undefined from an empty deque and a TypeError for bad input.'),
+      actions: [
+        'Return the new size from pushFront and pushBack, and undefined from pops and peeks on an empty deque.',
+        'Throw a `TypeError` when the starting values or the row is not an array, or a number in the row is not an integer from -1,000,000,000 to 1,000,000,000.',
+        'Copy the starting values, return a new array from toArray, and never change the row.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

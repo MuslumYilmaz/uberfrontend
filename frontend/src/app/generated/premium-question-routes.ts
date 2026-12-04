@@ -50,6 +50,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-delegated-events-2",
   "/javascript/coding/js-delegated-events-3",
   "/javascript/coding/js-dependency-task-runner",
+  "/javascript/coding/js-deque-and-end-picking-game",
   "/javascript/coding/js-dom-find-node",
   "/javascript/coding/js-dom-renderer",
   "/javascript/coding/js-dom-to-html-string",

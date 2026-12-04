@@ -16111,8 +16111,11 @@
           "latest": "2025-11",
           "newUntil": "2026-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-deque-and-end-picking-game",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -17374,8 +17377,11 @@
           "latest": "2023-11",
           "newUntil": "2024-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-deque-and-end-picking-game",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
