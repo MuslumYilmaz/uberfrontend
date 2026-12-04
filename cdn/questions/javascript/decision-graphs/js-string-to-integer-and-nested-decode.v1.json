@@ -1,0 +1,151 @@
+{
+  "questionId": "js-string-to-integer-and-nested-decode",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const INT_MAX = 2147483647;\nconst INT_MIN = -2147483648;\n\nfunction assertString(text, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects the text to be a string`);\n  }\n}\n\nfunction parseInteger(text) {\n  assertString(text, 'parseInteger');\n  let i = 0;\n  while (i < text.length && text[i] === ' ') {\n    i++;\n  }\n  let sign = 1;\n  if (text[i] === '+' || text[i] === '-') {\n    sign = text[i] === '-' ? -1 : 1;\n    i++;\n  }\n  let value = 0;\n  while (i < text.length && text[i] >= '0' && text[i] <= '9') {\n    value = value * 10 + (text.charCodeAt(i) - 48);\n    if (value > INT_MAX) {\n      return sign === 1 ? INT_MAX : INT_MIN;\n    }\n    i++;\n  }\n  return sign * value;\n}\n\nfunction decodeNested(text) {\n  assertString(text, 'decodeNested');\n  const stack = [];\n  let current = '';\n  let count = '';\n  for (const char of text) {\n    if (char >= '0' && char <= '9') {\n      count += char;\n    } else if (char === '[') {\n      if (count === '') {\n        throw new TypeError('decodeNested expects a count before every [');\n      }\n      stack.push([current, Number(count)]);\n      current = '';\n      count = '';\n    } else if (count !== '') {\n      throw new TypeError('decodeNested expects a [ right after every count');\n    } else if (char === ']') {\n      if (stack.length === 0) {\n        throw new TypeError('decodeNested found a ] without an open group');\n      }\n      const [before, times] = stack.pop();\n      current = before + current.repeat(times);\n    } else {\n      current += char;\n    }\n  }\n  if (count !== '' || stack.length > 0) {\n    throw new TypeError('decodeNested expects every count to open a group and every group to be closed');\n  }\n  return current;\n}\n\nconst parsing = { parseInteger, decodeNested };\nexport default parsing;\n",
+      "nodes": [
+        {
+          "id": "d1-skip-only-spaces",
+          "title": "Skip the space character and nothing else",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "  while (i < text.length && text[i] === ' ') {"
+          },
+          "why": "The rules skip only ' '; a tab or a line break is an ordinary character that ends the number before it starts, so the result is 0.",
+          "alternative": "Call trimStart() first.",
+          "tradeoff": "trimStart also removes tabs, line breaks and no-break spaces, which changes the answer for those texts."
+        },
+        {
+          "id": "d2-at-most-one-sign",
+          "title": "Take at most one sign",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "  if (text[i] === '+' || text[i] === '-') {"
+          },
+          "why": "One if, not a loop, so '+-12' stops at the second sign and gives 0, as the rules require.",
+          "alternative": "Loop over signs and multiply them together.",
+          "tradeoff": "That accepts '--5' as 5, which the rules treat as no number."
+        },
+        {
+          "id": "d3-clamp-early",
+          "title": "Return the bound as soon as the value leaves the range",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "    if (value > INT_MAX) {"
+          },
+          "why": "Once the value passes 2,147,483,647 the answer is the bound for its sign, so stopping there keeps every intermediate value small and exact, however many digits follow.",
+          "alternative": "Accumulate everything and clamp at the end.",
+          "tradeoff": "Works with floating point because huge values only grow, but the value becomes inexact and can reach Infinity on its way."
+        },
+        {
+          "id": "d4-save-the-prefix-and-count",
+          "title": "Save the text so far and the count at every opening bracket",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "      stack.push([current, Number(count)]);"
+          },
+          "why": "An opening bracket starts a new inner text; the outer text and the count are needed again only when the matching closing bracket arrives, and nested groups need one saved pair each.",
+          "alternative": "Keep a single saved prefix and count.",
+          "tradeoff": "That works for flat groups and breaks as soon as one group sits inside another."
+        },
+        {
+          "id": "d5-append-the-repeated-inside",
+          "title": "Repeat only the inner text and append it to the saved text",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "      current = before + current.repeat(times);"
+          },
+          "why": "The count applies to the group's contents alone; the text before the group is kept once.",
+          "alternative": "Repeat the saved text together with the inner text.",
+          "tradeoff": "That repeats everything before the group as well, which is wrong for '3[a]2[bc]'."
+        },
+        {
+          "id": "d6-nothing-left-open",
+          "title": "Reject a count or a group still open at the end",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "  if (count !== '' || stack.length > 0) {"
+          },
+          "why": "A trailing count such as 'a3' never opened a group and a missing closing bracket leaves a frame on the stack; both are malformed text.",
+          "alternative": "Close any open groups silently.",
+          "tradeoff": "Guessing hides mistakes in the input; the contract asks for a TypeError."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const INT_MAX = 2147483647;\nconst INT_MIN = -2147483648;\n\nfunction assertString(text, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects the text to be a string`);\n  }\n}\nconst DIGITS = '0123456789';\n\nfunction parseInteger(text) {\n  assertString(text, 'parseInteger');\n  let start = 0;\n  while (start < text.length && text[start] === ' ') {\n    start++;\n  }\n  let end = start;\n  if (text[end] === '+' || text[end] === '-') {\n    end++;\n  }\n  const firstDigit = end;\n  while (end < text.length && DIGITS.includes(text[end])) {\n    end++;\n  }\n  if (end === firstDigit) {\n    return 0;\n  }\n  const value = BigInt(text.slice(start, end));\n  if (value > BigInt(INT_MAX)) {\n    return INT_MAX;\n  }\n  if (value < BigInt(INT_MIN)) {\n    return INT_MIN;\n  }\n  return Number(value);\n}\n\nfunction decodeNested(text) {\n  assertString(text, 'decodeNested');\n  let at = 0;\n  const readSequence = () => {\n    let out = '';\n    while (at < text.length && text[at] !== ']') {\n      const char = text[at];\n      if (DIGITS.includes(char)) {\n        let count = 0;\n        while (at < text.length && DIGITS.includes(text[at])) {\n          count = count * 10 + Number(text[at]);\n          at++;\n        }\n        if (text[at] !== '[') {\n          throw new TypeError('decodeNested expects a [ right after every count');\n        }\n        at++;\n        const inner = readSequence();\n        if (text[at] !== ']') {\n          throw new TypeError('decodeNested expects every group to be closed');\n        }\n        at++;\n        out += inner.repeat(count);\n      } else if (char === '[') {\n        throw new TypeError('decodeNested expects a count before every [');\n      } else {\n        out += char;\n        at++;\n      }\n    }\n    return out;\n  };\n  const result = readSequence();\n  if (at !== text.length) {\n    throw new TypeError('decodeNested found a ] without an open group');\n  }\n  return result;\n}\n\nconst parsing = { parseInteger, decodeNested };\nexport default parsing;\n",
+      "nodes": [
+        {
+          "id": "d1-no-digits-means-zero",
+          "title": "Return 0 when no digit follows the sign",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "  if (end === firstDigit) {"
+          },
+          "why": "Without this check BigInt would be asked to convert '-' or '', which throws or gives the wrong answer; the rules say no digits means 0.",
+          "alternative": "Convert and replace a failure with 0.",
+          "tradeoff": "Catching a SyntaxError works but hides real bugs in the scan."
+        },
+        {
+          "id": "d2-convert-once-exactly",
+          "title": "Convert the sign and digits once, exactly",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "  const value = BigInt(text.slice(start, end));"
+          },
+          "why": "BigInt is exact for any number of digits, so the clamp compares the true value with the bounds, leading zeros and the minus sign included.",
+          "alternative": "Accumulate a Number digit by digit.",
+          "tradeoff": "Fine when clamping early; BigInt trades a little speed for code that is obviously exact."
+        },
+        {
+          "id": "d3-read-until-a-closing-bracket",
+          "title": "Read a sequence until a closing bracket or the end",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "    while (at < text.length && text[at] !== ']') {"
+          },
+          "why": "A closing bracket ends the current sequence; whether it belongs there is decided by the caller, which knows whether a group is open.",
+          "alternative": "Find the matching bracket by counting depth first.",
+          "tradeoff": "Matching first scans the same characters twice; the reader finds the end as it goes."
+        },
+        {
+          "id": "d4-recurse-for-each-group",
+          "title": "Read each group's contents with a recursive call",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "        const inner = readSequence();"
+          },
+          "why": "A group's contents have the same grammar as the whole text, so the same reader decodes them and returns at their closing bracket.",
+          "alternative": "An explicit stack, as in approach 1.",
+          "tradeoff": "Same work; recursion keeps one frame per open group on the call stack, which is fine for the 500 levels in the checks."
+        },
+        {
+          "id": "d5-leftover-bracket-is-unmatched",
+          "title": "A closing bracket left at the top level has no group",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "  if (at !== text.length) {"
+          },
+          "why": "The top-level reader stops at a closing bracket only when no group is open, so stopping before the end means the bracket is unmatched.",
+          "alternative": "Skip stray closing brackets.",
+          "tradeoff": "Skipping them accepts malformed text that the contract rejects."
+        }
+      ]
+    }
+  }
+}

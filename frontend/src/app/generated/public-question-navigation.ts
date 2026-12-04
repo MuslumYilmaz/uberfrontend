@@ -1042,6 +1042,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "String to Integer and Nested String Decoding",
+    "route": "/javascript/coding/js-string-to-integer-and-nested-decode"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Subsets of an Array and Permutations of a Number",
     "route": "/javascript/coding/js-subsets-and-permutations"
   },

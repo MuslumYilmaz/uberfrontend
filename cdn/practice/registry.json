@@ -7231,6 +7231,26 @@
     "assetRef": "questions/javascript/trivia.json#content-delivery-caching-strategies-streaming"
   },
   {
+    "id": "js-string-to-integer-and-nested-decode",
+    "family": "question",
+    "title": "String to Integer and Nested String Decoding",
+    "route": "/javascript/coding/js-string-to-integer-and-nested-decode",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two parsing questions: parseInteger(text) reads the integer at the start of a text by LeetCode's string-to-integer rules, skipping leading spaces, taking one optional sign and the digits that follow, returning 0 when no digit comes next and clamping the result to the 32-bit signed range; decodeNested(text) expands groups written as a count followed by brackets, so 3[a2[c]] becomes accaccacc, and throws a TypeError for malformed text.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "recursion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-string-to-integer-and-nested-decode"
+  },
+  {
     "id": "js-subsets-and-permutations",
     "family": "question",
     "title": "Subsets of an Array and Permutations of a Number",

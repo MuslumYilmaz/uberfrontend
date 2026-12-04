@@ -368,6 +368,7 @@
 /javascript/coding/js-storage-ttl-cache
 /javascript/coding/js-stream-to-text
 /javascript/coding/js-streaming-ndjson-parser
+/javascript/coding/js-string-to-integer-and-nested-decode
 /javascript/coding/js-subsets-and-permutations
 /javascript/coding/js-sum-numbers
 /javascript/coding/js-sum-tree-values

@@ -9674,6 +9674,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-string-to-integer-and-nested-decode-scan',
+    questionId: 'js-string-to-integer-and-nested-decode',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['integer at the start', 'no digit', 'space characters', '32-bit', 'generated texts', 'repeated groups', 'nested groups', 'zero counts', 'generated nested', 'large texts', 'malformed']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-string-to-integer-and-nested-decode-scan',
+      title: 'Read in order; keep one frame per open group',
+      why: buildProgressAwareWhy(snapshot, 'parseInteger is a fixed sequence of spaces, one sign and digits; decodeNested needs, for every group still open, the text before it and its count, so a closing bracket can repeat the inner text and append it.'),
+      actions: [
+        'parseInteger: skip only the space character, take at most one sign, stop at the first non-digit and clamp as soon as the value passes 2147483647.',
+        'decodeNested: on an opening bracket save the text so far and the count; on a closing bracket repeat the inner text count times and append it to the saved text.',
+        'Throw a `TypeError` for a count without an opening bracket, an opening bracket without a count, a closing bracket without an open group, or a group still open at the end.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-string-to-integer-and-nested-decode-default',
+    questionId: 'js-string-to-integer-and-nested-decode',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-string-to-integer-and-nested-decode-default',
+      title: 'Settle the contract before parsing',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes a string and expects a number from parseInteger and a string from decodeNested; a value that is not a string throws a TypeError.'),
+      actions: [
+        'Return 0 when no digit follows the spaces and the sign; never return NaN.',
+        'Clamp parseInteger to the range from -2147483648 to 2147483647.',
+        'Throw a `TypeError` for a non-string, String objects included, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

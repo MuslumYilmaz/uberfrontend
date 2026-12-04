@@ -8754,6 +8754,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'A three-part CoderPad exercise, framed as a real-life frontend scenario, on parsing a nested string; solving it called for a two-pointer approach.',
         sources: [STRIPE_ST8],
+        practice: { label: 'String to integer and nested string decoding', path: '/javascript/coding/js-string-to-integer-and-nested-decode' },
       },
       {
         id: 'employee-records-top-salaries',
@@ -9540,6 +9541,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'String to integer parsing',
         question: 'Parse a string into an integer, in the first of the same two interviews.',
         sources: [BYTEDANCE_TT16],
+        practice: { label: 'String to integer and nested string decoding', path: '/javascript/coding/js-string-to-integer-and-nested-decode' },
       },
       {
         id: 'dynamic-routing',

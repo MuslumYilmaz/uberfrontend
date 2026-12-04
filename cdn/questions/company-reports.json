@@ -1209,6 +1209,22 @@
         ]
       },
       {
+        "id": "js-string-to-integer-and-nested-decode",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "String to Integer and Nested String Decoding",
+        "access": "free",
+        "route": "/javascript/coding/js-string-to-integer-and-nested-decode",
+        "sources": [
+          {
+            "label": "Taro: TikTok frontend engineer loop in Singapore, September 2025",
+            "url": "https://www.jointaro.com/interviews/companies/tiktok/experiences/frontend-engineer-singapore-september-16-2025-no-offer-neutral-cc1b7edd/",
+            "publisher": "Taro",
+            "date": "2025-09"
+          }
+        ]
+      },
+      {
         "id": "js-graph-reachability-and-odd-cycle",
         "kind": "coding",
         "tech": "javascript",
@@ -3547,6 +3563,22 @@
             "url": "https://leetcode.com/discuss/post/5883632/",
             "publisher": "LeetCode Discuss",
             "date": "2024-10"
+          }
+        ]
+      },
+      {
+        "id": "js-string-to-integer-and-nested-decode",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "String to Integer and Nested String Decoding",
+        "access": "free",
+        "route": "/javascript/coding/js-string-to-integer-and-nested-decode",
+        "sources": [
+          {
+            "label": "Taro: Stripe frontend developer loop in Canada, September 2025",
+            "url": "https://www.jointaro.com/interviews/companies/stripe/experiences/frontend-developer-canada-september-19-2025-no-offer-positive-caea53c0/",
+            "publisher": "Taro",
+            "date": "2025-09"
           }
         ]
       },

@@ -2574,6 +2574,19 @@
         "algo"
       ]
     },
+    "js-string-to-integer-and-nested-decode": {
+      "id": "js-string-to-integer-and-nested-decode",
+      "title": "String to Integer and Nested String Decoding",
+      "route": "/javascript/coding/js-string-to-integer-and-nested-decode",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-subsets-and-permutations": {
       "id": "js-subsets-and-permutations",
       "title": "Subsets of an Array and Permutations of a Number",
@@ -7937,6 +7950,9 @@
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
+              "id": "js-string-to-integer-and-nested-decode"
+            },
+            {
               "id": "js-three-sum"
             },
             {
@@ -8063,6 +8079,17 @@
           "tasks": [
             {
               "id": "js-dom-to-html-string",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-09"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-rounds"
+              ]
+            },
+            {
+              "id": "js-string-to-integer-and-nested-decode",
               "report": {
                 "publisher": "Taro",
                 "date": "2025-09"
@@ -8289,6 +8316,9 @@
             },
             {
               "id": "js-flatten-depth"
+            },
+            {
+              "id": "js-string-to-integer-and-nested-decode"
             },
             {
               "id": "js-three-sum"
@@ -16486,6 +16516,16 @@
               "lead": true,
               "rounds": [
                 "onsite-manager-conversation"
+              ]
+            },
+            {
+              "id": "js-string-to-integer-and-nested-decode",
+              "report": {
+                "publisher": "Taro",
+                "date": "2025-09"
+              },
+              "rounds": [
+                "technical-screen"
               ]
             },
             {
