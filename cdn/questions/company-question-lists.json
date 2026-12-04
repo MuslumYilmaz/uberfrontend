@@ -1732,8 +1732,11 @@
           "latest": "2025-01",
           "newUntil": "2025-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -5547,8 +5550,11 @@
           "latest": "2022-08",
           "newUntil": "2022-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

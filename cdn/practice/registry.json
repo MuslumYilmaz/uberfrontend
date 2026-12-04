@@ -4487,6 +4487,26 @@
     "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
   },
   {
+    "id": "js-matrix-diagonals-and-most-ones",
+    "family": "question",
+    "title": "Diagonal Order and the Row with the Most 1s",
+    "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two matrix questions from front-end loops.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "optimization"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-matrix-diagonals-and-most-ones"
+  },
+  {
     "id": "js-dom-walk-text-content-1",
     "family": "question",
     "title": "DOM Tree Walk 1: Collect Text Nodes",

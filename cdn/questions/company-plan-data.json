@@ -2184,6 +2184,19 @@
         "js"
       ]
     },
+    "js-matrix-diagonals-and-most-ones": {
+      "id": "js-matrix-diagonals-and-most-ones",
+      "title": "Diagonal Order and the Row with the Most 1s",
+      "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-max-char": {
       "id": "js-max-char",
       "title": "Find Maximum Occurring Character",
@@ -6130,6 +6143,17 @@
               ]
             },
             {
+              "id": "js-matrix-diagonals-and-most-ones",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-01"
+              },
+              "rounds": [
+                "online-assessment",
+                "loop-coding-interviews"
+              ]
+            },
+            {
               "id": "web-file-browser",
               "report": {
                 "publisher": "LeetCode",
@@ -6442,6 +6466,9 @@
             },
             {
               "id": "js-graph-reachability-and-odd-cycle"
+            },
+            {
+              "id": "js-matrix-diagonals-and-most-ones"
             },
             {
               "id": "js-primes-and-multiplication"
@@ -8828,6 +8855,19 @@
               ]
             },
             {
+              "id": "js-matrix-diagonals-and-most-ones",
+              "report": {
+                "publisher": "Taro",
+                "date": "2022-08",
+                "approx": true
+              },
+              "rounds": [
+                "online-assessment",
+                "power-day-frontend-technical",
+                "power-day-case"
+              ]
+            },
+            {
               "id": "ui-component-state-from-mock",
               "report": {
                 "publisher": "Taro",
@@ -9003,6 +9043,9 @@
             },
             {
               "id": "js-k-diff-pairs-and-longest-run"
+            },
+            {
+              "id": "js-matrix-diagonals-and-most-ones"
             },
             {
               "id": "js-subsets-and-permutations"

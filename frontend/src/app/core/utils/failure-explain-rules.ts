@@ -10198,6 +10198,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-matrix-diagonals-and-most-ones-walks',
+    questionId: 'js-matrix-diagonals-and-most-ones',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['alternating directions', 'single rows', '100,000 cells', 'most 1s', 'tied rows', 'full rows', '100,000 by 100,000', 'generated matrices']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-diagonals-and-most-ones-walks',
+      title: 'Walk diagonals by row + column; walk the 1s as a staircase',
+      why: buildProgressAwareWhy(snapshot, 'Cells on one diagonal share row + column, and the direction alternates starting upwards; in a matrix whose rows are 0s then 1s, one pointer that only moves left or down finds the row with the most 1s without reading every cell.'),
+      actions: [
+        'For d from 0 to rows + cols - 2, take the rows from max(0, d - cols + 1) to min(d, rows - 1), bottom-up when d is even and top-down when d is odd.',
+        'Start at the top-right cell: step left over 1s and record the row each time; on a 0 move down. A tied row never steps left, so the first one stays.',
+        'Return -1 when no step left ever happens, and never read every cell: the largest matrix has 10,000,000,000.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-matrix-diagonals-and-most-ones-default',
+    questionId: 'js-matrix-diagonals-and-most-ones',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-diagonals-and-most-ones-default',
+      title: 'Settle the shapes and the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a new array from diagonalOrder, a row index or -1 from rowWithMostOnes, an untouched matrix, and a TypeError for a matrix that is not an array of equal-length rows.'),
+      actions: [
+        'Return [] from diagonalOrder for an empty matrix, and build a new array even for a single row.',
+        'Never write to the matrix or its rows; they may be frozen.',
+        'Throw a `TypeError` when matrix or any row is not an array or the rows differ in length, checking every row first; diagonalOrder also rejects cells that are not finite numbers.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

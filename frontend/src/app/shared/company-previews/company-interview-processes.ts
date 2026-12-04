@@ -4397,6 +4397,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Row with the most 1s',
         question: 'In a row-wise sorted matrix of 0s and 1s, up to 100,000 by 100,000, find the row with the most 1s, from brute force to a two-pointer approach.',
         sources: [AMAZON_INDIA_2025],
+        practice: { label: 'Diagonal order and the row with the most ones', path: '/javascript/coding/js-matrix-diagonals-and-most-ones' },
       },
       {
         id: 'recreate-ui-in-html-css',
@@ -16833,6 +16834,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Diagonal Traverse',
         question: 'A variation of LeetCode\'s Diagonal Traverse (498): walk a 2D matrix diagonal by diagonal. The account rates it the set\'s medium problem.',
         sources: [CAPITALONE_CO6_FRONTEND_2022],
+        practice: { label: 'Diagonal order and the row with the most ones', path: '/javascript/coding/js-matrix-diagonals-and-most-ones' },
       },
       {
         id: 'k-diff-pairs',

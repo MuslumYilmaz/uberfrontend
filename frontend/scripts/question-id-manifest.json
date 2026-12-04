@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:05:24.611Z",
+  "generatedAt": "2026-12-04T21:06:54.892Z",
   "entries": [
     {
       "tech": "angular",
@@ -1356,6 +1356,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-longest-substring-without-repeating",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-matrix-diagonals-and-most-ones",
       "file": "javascript/coding.json"
     },
     {

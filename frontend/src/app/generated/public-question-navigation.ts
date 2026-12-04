@@ -838,6 +838,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Diagonal Order and the Row with the Most 1s",
+    "route": "/javascript/coding/js-matrix-diagonals-and-most-ones"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Escape HTML for Safe Text",
     "route": "/javascript/coding/js-escape-html"
   },

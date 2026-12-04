@@ -1,0 +1,127 @@
+{
+  "questionId": "js-matrix-diagonals-and-most-ones",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertMatrix(matrix, name) {\n  if (!Array.isArray(matrix)) {\n    throw new TypeError(`${name} expects an array of rows`);\n  }\n  for (const row of matrix) {\n    if (!Array.isArray(row) || row.length !== matrix[0].length) {\n      throw new TypeError(`${name} expects every row to be an array of the same length`);\n    }\n  }\n}\n\nfunction assertNumberCells(matrix) {\n  for (const row of matrix) {\n    for (const value of row) {\n      if (typeof value !== 'number' || !Number.isFinite(value)) {\n        throw new TypeError('diagonalOrder expects every cell to be a finite number');\n      }\n    }\n  }\n}\n\nfunction diagonalOrder(matrix) {\n  assertMatrix(matrix, 'diagonalOrder');\n  assertNumberCells(matrix);\n  const rows = matrix.length;\n  const cols = rows === 0 ? 0 : matrix[0].length;\n  const result = [];\n  for (let d = 0; d <= rows + cols - 2; d++) {\n    const low = Math.max(0, d - cols + 1);\n    const high = Math.min(d, rows - 1);\n    if (d % 2 === 0) {\n      for (let r = high; r >= low; r--) {\n        result.push(matrix[r][d - r]);\n      }\n    } else {\n      for (let r = low; r <= high; r++) {\n        result.push(matrix[r][d - r]);\n      }\n    }\n  }\n  return result;\n}\n\nfunction rowWithMostOnes(matrix) {\n  assertMatrix(matrix, 'rowWithMostOnes');\n  const cols = matrix.length === 0 ? 0 : matrix[0].length;\n  let col = cols - 1;\n  let best = -1;\n  for (let r = 0; r < matrix.length; r++) {\n    while (col >= 0 && matrix[r][col] === 1) {\n      col--;\n      best = r;\n    }\n  }\n  return best;\n}\n\nconst matrices = { diagonalOrder, rowWithMostOnes };\nexport default matrices;\n",
+      "nodes": [
+        {
+          "id": "d1-number-the-diagonals",
+          "title": "Number the diagonals by row plus column",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "  for (let d = 0; d <= rows + cols - 2; d++) {"
+          },
+          "why": "Every cell on one diagonal has the same row + column, from 0 at the top-left to rows + cols - 2 at the bottom-right, so a single loop over d visits the diagonals in order.",
+          "alternative": "Simulate the walk cell by cell with a direction flag.",
+          "tradeoff": "Also linear, but every edge and corner needs its own rule, and the order of those checks is where bugs hide."
+        },
+        {
+          "id": "d2-compute-the-row-bounds",
+          "title": "Compute the first and last row on the diagonal",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "    const low = Math.max(0, d - cols + 1);"
+          },
+          "why": "A diagonal starts at row 0 until it reaches the right edge and ends at the last row once it passes the bottom edge; clamping d with both sizes gives exactly the rows whose column d - row is inside the matrix.",
+          "alternative": "Walk the whole range and skip cells outside the matrix.",
+          "tradeoff": "Correct, but it wastes work on long thin matrices."
+        },
+        {
+          "id": "d3-even-diagonals-go-up",
+          "title": "Read even diagonals from the bottom up",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "    if (d % 2 === 0) {"
+          },
+          "why": "The walk starts upwards on diagonal 0 and alternates, so even diagonals run from the bottom-left cell to the top-right one and odd diagonals the other way.",
+          "alternative": "Keep a boolean that flips after each diagonal.",
+          "tradeoff": "Equivalent; the parity of d needs no extra state."
+        },
+        {
+          "id": "d4-start-top-right",
+          "title": "Start the staircase at the last column",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "  let col = cols - 1;"
+          },
+          "why": "From the right end, a 1 means the row has at least one more 1 than the best so far, and a 0 means it has no more; either way one pointer move settles one question.",
+          "alternative": "Start at the top-left corner.",
+          "tradeoff": "From the left, a 0 says nothing about the rows below, so the walk cannot discard anything."
+        },
+        {
+          "id": "d5-step-left-over-ones",
+          "title": "Step left over 1s and record the row",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "    while (col >= 0 && matrix[r][col] === 1) {"
+          },
+          "why": "Each step left means this row beats every earlier row, and the column never moves right again, so the walk takes at most rows + cols steps. A tied row meets a 0 at once and keeps the earlier answer.",
+          "alternative": "Count the 1s in every row.",
+          "tradeoff": "Reads every cell: 10,000,000,000 reads for the largest matrix."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertMatrix(matrix, name) {\n  if (!Array.isArray(matrix)) {\n    throw new TypeError(`${name} expects an array of rows`);\n  }\n  for (const row of matrix) {\n    if (!Array.isArray(row) || row.length !== matrix[0].length) {\n      throw new TypeError(`${name} expects every row to be an array of the same length`);\n    }\n  }\n}\n\nfunction assertNumberCells(matrix) {\n  for (const row of matrix) {\n    for (const value of row) {\n      if (typeof value !== 'number' || !Number.isFinite(value)) {\n        throw new TypeError('diagonalOrder expects every cell to be a finite number');\n      }\n    }\n  }\n}\n\nfunction diagonalOrder(matrix) {\n  assertMatrix(matrix, 'diagonalOrder');\n  assertNumberCells(matrix);\n  const buckets = [];\n  matrix.forEach((row, r) => {\n    row.forEach((value, c) => {\n      if (buckets[r + c] === undefined) {\n        buckets[r + c] = [];\n      }\n      buckets[r + c].push(value);\n    });\n  });\n  const result = [];\n  buckets.forEach((bucket, d) => {\n    if (d % 2 === 0) {\n      bucket.reverse();\n    }\n    for (const value of bucket) {\n      result.push(value);\n    }\n  });\n  return result;\n}\n\nfunction firstOne(row) {\n  let low = 0;\n  let high = row.length;\n  while (low < high) {\n    const mid = (low + high) >> 1;\n    if (row[mid] === 1) {\n      high = mid;\n    } else {\n      low = mid + 1;\n    }\n  }\n  return low;\n}\n\nfunction rowWithMostOnes(matrix) {\n  assertMatrix(matrix, 'rowWithMostOnes');\n  let best = -1;\n  let bestOnes = 0;\n  for (let r = 0; r < matrix.length; r++) {\n    const ones = matrix[r].length - firstOne(matrix[r]);\n    if (ones > bestOnes) {\n      bestOnes = ones;\n      best = r;\n    }\n  }\n  return best;\n}\n\nconst matrices = { diagonalOrder, rowWithMostOnes };\nexport default matrices;\n",
+      "nodes": [
+        {
+          "id": "d1-bucket-by-diagonal",
+          "title": "Put each value in the bucket for its diagonal",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "      buckets[r + c].push(value);"
+          },
+          "why": "Reading row by row fills every bucket from its top cell downwards, which is already the right order for the odd diagonals.",
+          "alternative": "Collect cells with their coordinates and sort them.",
+          "tradeoff": "Sorting costs O(n log n) and needs a comparator that encodes the direction."
+        },
+        {
+          "id": "d2-reverse-the-even-buckets",
+          "title": "Reverse the even buckets",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "      bucket.reverse();"
+          },
+          "why": "Even diagonals are read upwards, so their top-down bucket is reversed; each bucket is new, so reversing it changes nothing the caller owns.",
+          "alternative": "Fill even buckets with unshift.",
+          "tradeoff": "unshift moves every element on each call, which is quadratic for a long diagonal."
+        },
+        {
+          "id": "d3-binary-search-the-boundary",
+          "title": "Binary search each row for its first 1",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "    if (row[mid] === 1) {"
+          },
+          "why": "A row of 0s then 1s is sorted, so the first 1 can be found in O(log cols) reads, and the row's count of 1s is the length minus that index.",
+          "alternative": "row.indexOf(1).",
+          "tradeoff": "Linear in the run of 0s, which is the full row in the worst case."
+        },
+        {
+          "id": "d4-strictly-more-wins",
+          "title": "Replace the best row only on strictly more 1s",
+          "anchor": {
+            "lineStart": 66,
+            "lineEnd": 66,
+            "snippet": "    if (ones > bestOnes) {"
+          },
+          "why": "Starting from 0 with a strict comparison returns -1 when no row has a 1 and keeps the first of tied rows.",
+          "alternative": "Compare with >=.",
+          "tradeoff": "Returns the last of tied rows."
+        }
+      ]
+    }
+  }
+}

@@ -159,6 +159,22 @@
         ]
       },
       {
+        "id": "js-matrix-diagonals-and-most-ones",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Diagonal Order and the Row with the Most 1s",
+        "access": "free",
+        "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon front end engineer I loop in India, January 2025",
+            "url": "https://leetcode.com/discuss/post/6329840/",
+            "publisher": "LeetCode",
+            "date": "2025-01"
+          }
+        ]
+      },
+      {
         "id": "js-fewest-coins",
         "kind": "coding",
         "tech": "javascript",
@@ -1322,6 +1338,22 @@
       }
     ],
     "capital-one": [
+      {
+        "id": "js-matrix-diagonals-and-most-ones",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Diagonal Order and the Row with the Most 1s",
+        "access": "free",
+        "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+        "sources": [
+          {
+            "label": "Taro: Capital One senior software engineer interview, United States, 2022",
+            "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-software-engineer-united-states-august-1-2022-accepted-offer-neutral-9d67e812/",
+            "publisher": "Taro",
+            "date": "2022-08"
+          }
+        ]
+      },
       {
         "id": "html-forms-validation-required",
         "kind": "coding",

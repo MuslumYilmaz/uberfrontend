@@ -1,5 +1,5 @@
 {
-  "totalQuestions": 646,
+  "totalQuestions": 647,
   "premiumPracticeCount": 251,
   "companyCounts": {
     "agoda": {
@@ -24,8 +24,8 @@
       "debug": 0
     },
     "amazon": {
-      "all": 51,
-      "coding": 23,
+      "all": 52,
+      "coding": 24,
       "trivia": 25,
       "system": 3,
       "debug": 0
@@ -66,8 +66,8 @@
       "debug": 0
     },
     "capital-one": {
-      "all": 15,
-      "coding": 5,
+      "all": 16,
+      "coding": 6,
       "trivia": 3,
       "system": 4,
       "debug": 3
