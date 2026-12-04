@@ -9386,6 +9386,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-combination-targets-search',
+    questionId: 'js-combination-targets',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['adds up to the target', 'at most once', 'same combination twice', 'ascending order', '3,658', 'exhaustive search', 'closest cost', 'equally close', '10 toppings', 'costs built']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-combination-targets-search',
+      title: 'Choose copies of values, and settle ties by cost',
+      why: buildProgressAwareWhy(snapshot, 'A combination is defined by how many copies of each value it takes, not by which positions; a dessert is one base plus zero, one or two of each topping, compared by distance to the target and then by cost.'),
+      actions: [
+        'Sort a copy of the candidates, move past the chosen position for the next step, and at one step never try the same value twice.',
+        'Stop trying values as soon as one is larger than the amount still needed.',
+        'For desserts, try every base with every mix of zero, one or two of each topping, and on equal distance keep the lower cost.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-combination-targets-default',
+    questionId: 'js-combination-targets',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-combination-targets-default',
+      title: 'Settle the contract before searching',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects [[]] for a target of 0, [] when nothing adds up, untouched input arrays and a TypeError for bad input before any work.'),
+      actions: [
+        'Return new arrays from combinationSumUnique and keep the caller arrays unchanged, even when they are frozen.',
+        'Require exactly one base: baseCosts must not be empty, toppingCosts may be.',
+        'Throw a `TypeError` for an array that is not made of positive integers, or a target that is not a non-negative integer.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

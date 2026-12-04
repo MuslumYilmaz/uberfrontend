@@ -1065,6 +1065,22 @@
         ]
       },
       {
+        "id": "js-combination-targets",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Combination Sum Without Reuse and the Closest Dessert Cost",
+        "access": "premium",
+        "route": "/javascript/coding/js-combination-targets",
+        "sources": [
+          {
+            "label": "LeetCode: ByteDance front-end intern loop, February 2022",
+            "url": "https://leetcode.com/discuss/post/1735332/",
+            "publisher": "LeetCode",
+            "date": "2022-02"
+          }
+        ]
+      },
+      {
         "id": "js-array-prototype-map",
         "kind": "coding",
         "tech": "javascript",

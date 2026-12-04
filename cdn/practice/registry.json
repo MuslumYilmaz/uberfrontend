@@ -3959,6 +3959,26 @@
     "assetRef": "questions/javascript/coding.json#js-color-contrast-ratio"
   },
   {
+    "id": "js-combination-targets",
+    "family": "question",
+    "title": "Combination Sum Without Reuse and the Closest Dessert Cost",
+    "route": "/javascript/coding/js-combination-targets",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two target questions in JavaScript: combinationSumUnique lists every combination of candidates that adds up to a target, each candidate used at most once and no combination repeated, and closestDessertCost finds the dessert price nearest a target from one base and up to two of each topping.",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "arrays",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-combination-targets"
+  },
+  {
     "id": "js-compose",
     "family": "question",
     "title": "Compose Function",

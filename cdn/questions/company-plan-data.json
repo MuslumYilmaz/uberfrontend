@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 73,
+      "javascript": 74,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1287,6 +1287,19 @@
         "algo"
       ]
     },
+    "js-combination-targets": {
+      "id": "js-combination-targets",
+      "title": "Combination Sum Without Reuse and the Closest Dessert Cost",
+      "route": "/javascript/coding/js-combination-targets",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-compose": {
       "id": "js-compose",
       "title": "Compose Function",
@@ -1311,19 +1324,6 @@
       "focus": [
         "js",
         "algo"
-      ]
-    },
-    "js-cookie-options": {
-      "id": "js-cookie-options",
-      "title": "What are the options (attributes) in a cookie?",
-      "route": "/javascript/trivia/js-cookie-options",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
       ]
     },
     "js-cookie-sessionstorage-localstorage": {
@@ -7829,6 +7829,9 @@
             },
             {
               "id": "js-three-sum"
+            },
+            {
+              "id": "js-combination-targets"
             }
           ]
         },
@@ -7982,10 +7985,10 @@
               "id": "js-three-sum"
             },
             {
-              "id": "css-cascade-order"
+              "id": "js-combination-targets"
             },
             {
-              "id": "js-cookie-options"
+              "id": "css-cascade-order"
             }
           ]
         },
@@ -8093,6 +8096,17 @@
               ]
             },
             {
+              "id": "js-combination-targets",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2022-02"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews"
+              ]
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures",
               "report": {
                 "publisher": "LeetCode",
@@ -8129,9 +8143,6 @@
             },
             {
               "id": "css-cascade-order"
-            },
-            {
-              "id": "js-cookie-options"
             }
           ]
         }
@@ -17805,6 +17816,9 @@
               "id": "react-accordion-faq"
             },
             {
+              "id": "js-combination-targets"
+            },
+            {
               "id": "js-stack-queue-implementation"
             },
             {
@@ -17984,6 +17998,9 @@
             },
             {
               "id": "react-accordion-faq"
+            },
+            {
+              "id": "js-combination-targets"
             },
             {
               "id": "js-valid-anagram"
@@ -18244,6 +18261,9 @@
             },
             {
               "id": "js-valid-parentheses"
+            },
+            {
+              "id": "js-combination-targets"
             },
             {
               "id": "js-stack-queue-implementation"

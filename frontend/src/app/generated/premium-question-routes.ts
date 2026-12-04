@@ -37,6 +37,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-autocomplete-engine",
   "/javascript/coding/js-chainable-ride-queue",
   "/javascript/coding/js-circular-linked-list",
+  "/javascript/coding/js-combination-targets",
   "/javascript/coding/js-compose",
   "/javascript/coding/js-concurrency-map-limit",
   "/javascript/coding/js-currency-to-cents",

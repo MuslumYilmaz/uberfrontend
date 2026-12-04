@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T15:13:33.958Z",
+  "generatedAt": "2026-12-04T20:42:12.628Z",
   "entries": [
     {
       "tech": "angular",
@@ -978,6 +978,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-color-contrast-ratio",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-combination-targets",
       "file": "javascript/coding.json"
     },
     {

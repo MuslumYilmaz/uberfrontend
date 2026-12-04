@@ -5166,8 +5166,11 @@
           "latest": "2022-02",
           "newUntil": "2022-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-combination-targets",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -17349,8 +17352,11 @@
           "latest": "2021-09",
           "newUntil": "2021-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-combination-targets",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

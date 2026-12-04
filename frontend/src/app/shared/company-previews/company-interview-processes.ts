@@ -5233,6 +5233,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Combination Sum variant',
         question: 'A Combination Sum variant: find the combinations that add up to a target without counting duplicate elements.',
         sources: [WALMART_W17_SDE3],
+        practice: { label: 'Combination sums and the closest dessert cost', path: '/javascript/coding/js-combination-targets' },
       },
       {
         id: 'all-subsets',
@@ -9708,6 +9709,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Closest Dessert Cost',
         question: 'Solve Closest Dessert Cost from LeetCode, the second problem of the same intern round.',
         sources: [BYTEDANCE_BD11],
+        practice: { label: 'Combination sums and the closest dessert cost', path: '/javascript/coding/js-combination-targets' },
       },
       {
         id: 'daily-temperatures',

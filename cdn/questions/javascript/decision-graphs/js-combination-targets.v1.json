@@ -1,0 +1,139 @@
+{
+  "questionId": "js-combination-targets",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertPositiveIntegers(values, name, label) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects ${label} to be an array`);\n  }\n  for (let i = 0; i < values.length; i++) {\n    const value = values[i];\n    if (!(i in values) || typeof value !== 'number' || !Number.isInteger(value) || value < 1) {\n      throw new TypeError(`${name} expects ${label} to hold positive integers`);\n    }\n  }\n}\n\nfunction assertTarget(target, name) {\n  if (typeof target !== 'number' || !Number.isInteger(target) || target < 0) {\n    throw new TypeError(`${name} expects target to be a non-negative integer`);\n  }\n}\n\nfunction assertDessert(baseCosts, toppingCosts, target) {\n  assertPositiveIntegers(baseCosts, 'closestDessertCost', 'baseCosts');\n  if (baseCosts.length === 0) {\n    throw new TypeError('closestDessertCost expects at least one base');\n  }\n  assertPositiveIntegers(toppingCosts, 'closestDessertCost', 'toppingCosts');\n  assertTarget(target, 'closestDessertCost');\n}\n\nfunction combinationSumUnique(candidates, target) {\n  assertPositiveIntegers(candidates, 'combinationSumUnique', 'candidates');\n  assertTarget(target, 'combinationSumUnique');\n  const sorted = [...candidates].sort((a, b) => a - b);\n  const result = [];\n  const chosen = [];\n  const search = (start, remaining) => {\n    if (remaining === 0) {\n      result.push([...chosen]);\n      return;\n    }\n    for (let i = start; i < sorted.length; i++) {\n      if (sorted[i] > remaining) {\n        break;\n      }\n      if (i > start && sorted[i] === sorted[i - 1]) {\n        continue;\n      }\n      chosen.push(sorted[i]);\n      search(i + 1, remaining - sorted[i]);\n      chosen.pop();\n    }\n  };\n  search(0, target);\n  return result;\n}\n\nfunction closestDessertCost(baseCosts, toppingCosts, target) {\n  assertDessert(baseCosts, toppingCosts, target);\n  let best = Infinity;\n  const consider = (cost) => {\n    const gap = Math.abs(cost - target);\n    const bestGap = Math.abs(best - target);\n    if (gap < bestGap || (gap === bestGap && cost < best)) {\n      best = cost;\n    }\n  };\n  const addToppings = (index, cost) => {\n    if (cost > target && cost - target >= Math.abs(best - target)) {\n      return;\n    }\n    if (index === toppingCosts.length) {\n      consider(cost);\n      return;\n    }\n    for (let amount = 0; amount <= 2; amount++) {\n      addToppings(index + 1, cost + amount * toppingCosts[index]);\n    }\n  };\n  for (const base of baseCosts) {\n    addToppings(0, base);\n  }\n  return best;\n}\n\nconst combinationTargets = { combinationSumUnique, closestDessertCost };\nexport default combinationTargets;\n",
+      "nodes": [
+        {
+          "id": "d1-sort-a-copy",
+          "title": "Sort a copy of the candidates",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "  const sorted = [...candidates].sort((a, b) => a - b);"
+          },
+          "why": "Sorting puts equal values next to each other, lets the loop stop at the first value that is too large and makes every combination come out ascending; copying first leaves the caller's array alone.",
+          "alternative": "Sort candidates in place.",
+          "tradeoff": "Saves one copy but changes the caller's array and throws on a frozen one."
+        },
+        {
+          "id": "d2-stop-at-the-first-value-too-large",
+          "title": "Stop the loop at the first value larger than what remains",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "      if (sorted[i] > remaining) {"
+          },
+          "why": "In a sorted list every later value is at least as large, so none of them can fit either; breaking here keeps the search small.",
+          "alternative": "Skip the value with continue.",
+          "tradeoff": "Still correct, but it walks the rest of the list at every step for nothing."
+        },
+        {
+          "id": "d3-skip-equal-neighbours-at-one-step",
+          "title": "Skip a value equal to the one tried just before it at the same step",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "      if (i > start && sorted[i] === sorted[i - 1]) {"
+          },
+          "why": "Trying the second of two equal values at the same step would rebuild exactly the combinations the first one already found; the check is limited to i > start so that [1, 1, 6] can still take both 1s at different steps.",
+          "alternative": "Collect everything and remove duplicates with a Set of keys.",
+          "tradeoff": "Correct on small inputs, but 100 equal candidates make the number of searched choices explode."
+        },
+        {
+          "id": "d4-move-past-the-chosen-candidate",
+          "title": "Recurse from the position after the chosen candidate",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "      search(i + 1, remaining - sorted[i]);"
+          },
+          "why": "Starting the next step at i + 1 means each position is used at most once and every combination is built in ascending order.",
+          "alternative": "Recurse from i.",
+          "tradeoff": "That reuses the same candidate, which is the other Combination Sum question."
+        },
+        {
+          "id": "d5-cut-a-branch-that-cannot-win",
+          "title": "Cut a dessert branch that is already too far above the target",
+          "anchor": {
+            "lineStart": 66,
+            "lineEnd": 66,
+            "snippet": "    if (cost > target && cost - target >= Math.abs(best - target)) {"
+          },
+          "why": "Toppings only add to the cost, so once a branch is above the target by at least the best distance, nothing below it can be closer, and on a tie it could only be higher.",
+          "alternative": "Try every choice without cutting.",
+          "tradeoff": "Also correct and fast enough for ten toppings; the cut matters as toppings grow."
+        },
+        {
+          "id": "d6-lower-cost-wins-a-tie",
+          "title": "Compare by distance, then by cost",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "    if (gap < bestGap || (gap === bestGap && cost < best)) {"
+          },
+          "why": "The tie rule makes the answer independent of the order of bases and toppings: of two equally close costs, the lower one wins.",
+          "alternative": "Keep the first cost found with the smallest distance.",
+          "tradeoff": "The answer then changes when the bases are listed in another order."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertPositiveIntegers(values, name, label) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects ${label} to be an array`);\n  }\n  for (let i = 0; i < values.length; i++) {\n    const value = values[i];\n    if (!(i in values) || typeof value !== 'number' || !Number.isInteger(value) || value < 1) {\n      throw new TypeError(`${name} expects ${label} to hold positive integers`);\n    }\n  }\n}\n\nfunction assertTarget(target, name) {\n  if (typeof target !== 'number' || !Number.isInteger(target) || target < 0) {\n    throw new TypeError(`${name} expects target to be a non-negative integer`);\n  }\n}\n\nfunction assertDessert(baseCosts, toppingCosts, target) {\n  assertPositiveIntegers(baseCosts, 'closestDessertCost', 'baseCosts');\n  if (baseCosts.length === 0) {\n    throw new TypeError('closestDessertCost expects at least one base');\n  }\n  assertPositiveIntegers(toppingCosts, 'closestDessertCost', 'toppingCosts');\n  assertTarget(target, 'closestDessertCost');\n}\n\nfunction combinationSumUnique(candidates, target) {\n  assertPositiveIntegers(candidates, 'combinationSumUnique', 'candidates');\n  assertTarget(target, 'combinationSumUnique');\n  const counts = new Map();\n  for (const value of candidates) {\n    counts.set(value, (counts.get(value) ?? 0) + 1);\n  }\n  const values = [...counts.keys()].sort((a, b) => a - b);\n  const result = [];\n  const chosen = [];\n  const search = (index, remaining) => {\n    if (remaining === 0) {\n      result.push([...chosen]);\n      return;\n    }\n    if (index === values.length || values[index] > remaining) {\n      return;\n    }\n    const value = values[index];\n    search(index + 1, remaining);\n    let copies = 0;\n    while (copies < counts.get(value) && value * (copies + 1) <= remaining) {\n      chosen.push(value);\n      copies++;\n      search(index + 1, remaining - value * copies);\n    }\n    chosen.length -= copies;\n  };\n  search(0, target);\n  return result;\n}\n\nfunction closestDessertCost(baseCosts, toppingCosts, target) {\n  assertDessert(baseCosts, toppingCosts, target);\n  let totals = new Set([0]);\n  for (const topping of toppingCosts) {\n    const next = new Set();\n    for (const total of totals) {\n      next.add(total);\n      next.add(total + topping);\n      next.add(total + 2 * topping);\n    }\n    totals = next;\n  }\n  let best = baseCosts[0];\n  for (const base of baseCosts) {\n    for (const total of totals) {\n      const cost = base + total;\n      const gap = Math.abs(cost - target);\n      const bestGap = Math.abs(best - target);\n      if (gap < bestGap || (gap === bestGap && cost < best)) {\n        best = cost;\n      }\n    }\n  }\n  return best;\n}\n\nconst combinationTargets = { combinationSumUnique, closestDessertCost };\nexport default combinationTargets;\n",
+      "nodes": [
+        {
+          "id": "d1-count-each-value",
+          "title": "Count how often each value occurs",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "    counts.set(value, (counts.get(value) ?? 0) + 1);"
+          },
+          "why": "A combination is fixed by how many copies of each value it takes, so counting values turns positions into choices of copies, and equal positions can no longer produce the same combination twice.",
+          "alternative": "Sort and skip equal neighbours, as in approach 1.",
+          "tradeoff": "Same output; the counts make the duplicate rule structural instead of a condition in the loop."
+        },
+        {
+          "id": "d2-try-each-number-of-copies",
+          "title": "Take one more copy while it fits and is available",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "    while (copies < counts.get(value) && value * (copies + 1) <= remaining) {"
+          },
+          "why": "Each pass adds one more copy of the value and searches the larger values with what is left, stopping when the copies run out or the next copy would pass the target.",
+          "alternative": "Recurse once per position.",
+          "tradeoff": "That brings back the duplicate combinations that the counts remove."
+        },
+        {
+          "id": "d3-every-topping-total-once",
+          "title": "Build the set of every topping total",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "      next.add(total + 2 * topping);"
+          },
+          "why": "Each topping turns every total so far into three totals, for zero, one or two of it; keeping them in a Set stores each total once.",
+          "alternative": "Search the toppings again for every base.",
+          "tradeoff": "Repeats the same topping work once per base; the set is built once and shared."
+        },
+        {
+          "id": "d4-pair-every-base-with-every-total",
+          "title": "Pair every base with every total and keep the best",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "      const cost = base + total;"
+          },
+          "why": "A dessert is one base plus one topping total, so the closest cost is the best of these pairs under the distance-then-cost rule.",
+          "alternative": "Sort the totals and look up the best partner for each base by binary search.",
+          "tradeoff": "Faster for many bases, at the price of a sort and more code."
+        }
+      ]
+    }
+  }
+}
