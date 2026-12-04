@@ -4152,6 +4152,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Primes up to n',
         question: 'Find all the prime numbers up to n, then optimise the solution. It was the last of eight questions in a screen with no behavioural part.',
         sources: [AMAZON_PHONE_NO_LP_2020],
+        practice: { label: 'Primes up to n and multiplication without *', path: '/javascript/coding/js-primes-and-multiplication' },
       },
       {
         id: 'array-function-polyfills',
@@ -7818,6 +7819,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Multiplication algorithm',
         question: 'Multiply two numbers without using the * operator, in the same round as the min stack.',
         sources: [APPLE_AP2],
+        practice: { label: 'Primes up to n and multiplication without *', path: '/javascript/coding/js-primes-and-multiplication' },
       },
       {
         id: 'what-is-cors',

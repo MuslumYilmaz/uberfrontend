@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:52:50.980Z",
+  "generatedAt": "2026-12-04T20:53:54.614Z",
   "entries": [
     {
       "tech": "angular",
@@ -1416,6 +1416,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-poll-until",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-primes-and-multiplication",
       "file": "javascript/coding.json"
     },
     {

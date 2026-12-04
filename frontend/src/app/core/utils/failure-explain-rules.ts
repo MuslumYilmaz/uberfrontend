@@ -9782,6 +9782,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-primes-and-multiplication-steps',
+    questionId: 'js-primes-and-multiplication',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['primes up to n in ascending order', 'n itself', 'new array on every call', '148,933 primes', 'trial division', 'any sign', 'either number is zero', 'large integers exactly', 'RangeError', 'without the * operator', 'eight-digit', 'built-in product']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-primes-and-multiplication-steps',
+      title: 'Do the work per multiple and per bit, not per number',
+      why: buildProgressAwareWhy(snapshot, 'Primes come out fastest when each prime marks its multiples in a table; an exact product without * comes from adding doubled copies of a for the 1 bits of b, with the overflow checked before each addition.'),
+      actions: [
+        'primesUpTo: keep a Uint8Array of marks; each unmarked number from 2 to n is prime, so record it and mark its multiples from its square up to n.',
+        'multiply: work on absolute values, halve b with Math.floor(b / 2) and double a with a + a, adding a when b is odd; never use >> or & on numbers above 32 bits.',
+        'Before each addition, throw a RangeError if the sum would pass Number.MAX_SAFE_INTEGER, and put the sign back at the end.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-primes-and-multiplication-default',
+    questionId: 'js-primes-and-multiplication',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-primes-and-multiplication-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain numbers and expects a new array of primes or an exact product, with a TypeError for bad arguments.'),
+      actions: [
+        'Return [] from primesUpTo for n below 2, and a new array on every call.',
+        'Throw a `TypeError` when n is not an integer from 0 to 2,000,000, or when a or b is not a safe integer, before any other work.',
+        'Keep the * operator and Math.imul out of multiply, comments and strings aside.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

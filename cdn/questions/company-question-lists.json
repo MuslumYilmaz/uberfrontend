@@ -1338,8 +1338,11 @@
           "latest": "2020-06",
           "newUntil": "2020-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-primes-and-multiplication",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2747,8 +2750,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-primes-and-multiplication",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

@@ -1,0 +1,139 @@
+{
+  "questionId": "js-primes-and-multiplication",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const LIMIT = Number.MAX_SAFE_INTEGER;\n\nfunction assertLimit(n) {\n  if (!Number.isInteger(n) || n < 0 || n > 2000000) {\n    throw new TypeError('primesUpTo expects an integer from 0 to 2,000,000');\n  }\n}\n\nfunction assertFactor(value) {\n  if (!Number.isSafeInteger(value)) {\n    throw new TypeError('multiply expects two safe integers');\n  }\n}\n\nfunction tooLarge() {\n  return new RangeError('multiply: the product is not a safe integer');\n}\n\nfunction primesUpTo(n) {\n  assertLimit(n);\n  const composite = new Uint8Array(n + 1);\n  const primes = [];\n  for (let candidate = 2; candidate <= n; candidate++) {\n    if (composite[candidate] === 1) {\n      continue;\n    }\n    primes.push(candidate);\n    for (let multiple = candidate * candidate; multiple <= n; multiple += candidate) {\n      composite[multiple] = 1;\n    }\n  }\n  return primes;\n}\n\nfunction multiply(a, b) {\n  assertFactor(a);\n  assertFactor(b);\n  const negative = (a < 0) !== (b < 0);\n  let addend = Math.abs(a);\n  let remaining = Math.abs(b);\n  let product = 0;\n  while (remaining > 0) {\n    if (remaining % 2 === 1) {\n      if (product > LIMIT - addend) {\n        throw tooLarge();\n      }\n      product += addend;\n    }\n    remaining = Math.floor(remaining / 2);\n    if (remaining > 0) {\n      if (addend > LIMIT - addend) {\n        throw tooLarge();\n      }\n      addend += addend;\n    }\n  }\n  return negative ? -product : product;\n}\n\nconst arithmetic = { primesUpTo, multiply };\nexport default arithmetic;\n",
+      "nodes": [
+        {
+          "id": "d1-one-byte-per-number",
+          "title": "Keep one composite mark per number in a byte array",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "  const composite = new Uint8Array(n + 1);"
+          },
+          "why": "Ten million marks fit in ten megabytes and start at 0, so every number begins as a candidate prime without a fill pass.",
+          "alternative": "A plain array filled with true.",
+          "tradeoff": "Works too, but it costs several times the memory and the fill takes longer than the sieve itself."
+        },
+        {
+          "id": "d2-unmarked-means-prime",
+          "title": "Record a number as prime when nothing has marked it",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "    primes.push(candidate);"
+          },
+          "why": "By the time the scan reaches a number, every prime below it has marked its multiples, so an unmarked number has no smaller prime factor.",
+          "alternative": "Test each number by trial division.",
+          "tradeoff": "Trial division needs no table but repeats divisor tests for every number, which is the slow answer the question asks you to improve."
+        },
+        {
+          "id": "d3-start-at-the-square",
+          "title": "Start marking multiples at the prime's square",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "    for (let multiple = candidate * candidate; multiple <= n; multiple += candidate) {"
+          },
+          "why": "A smaller multiple k times p with k < p has a prime factor below p and is already marked; starting at p times p skips that repeated work.",
+          "alternative": "Start at 2p.",
+          "tradeoff": "Still correct, just more writes per prime."
+        },
+        {
+          "id": "d4-one-addition-per-one-bit",
+          "title": "Add the current a when b is odd",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "    if (remaining % 2 === 1) {"
+          },
+          "why": "a times b is the sum of a times each power of two present in b; the lowest bit of the remaining b says whether the current doubled a belongs in the sum.",
+          "alternative": "Test the bit with remaining & 1.",
+          "tradeoff": "& converts to a 32-bit integer, so it misreads any b of 2 ** 31 or more."
+        },
+        {
+          "id": "d5-halve-without-shifts",
+          "title": "Halve with Math.floor instead of a shift",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "    remaining = Math.floor(remaining / 2);"
+          },
+          "why": "Division by 2 is exact on safe integers, so this halves any b up to 2 ** 53 correctly, where >> 1 would wrap at 32 bits.",
+          "alternative": "remaining >>= 1.",
+          "tradeoff": "Shorter and familiar from other languages, but wrong for large b in JavaScript."
+        },
+        {
+          "id": "d6-check-before-adding",
+          "title": "Check the sum against the limit before each addition",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "      if (product > LIMIT - addend) {"
+          },
+          "why": "Every partial sum is at most the final product, so the first addition that would pass Number.MAX_SAFE_INTEGER proves the product is unsafe; checking before adding keeps every value exact.",
+          "alternative": "Compute everything and test the result with Number.isSafeInteger.",
+          "tradeoff": "Values above the limit have already been rounded by then, and a rounded result can even look safe."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const LIMIT = Number.MAX_SAFE_INTEGER;\n\nfunction assertLimit(n) {\n  if (!Number.isInteger(n) || n < 0 || n > 2000000) {\n    throw new TypeError('primesUpTo expects an integer from 0 to 2,000,000');\n  }\n}\n\nfunction assertFactor(value) {\n  if (!Number.isSafeInteger(value)) {\n    throw new TypeError('multiply expects two safe integers');\n  }\n}\n\nfunction tooLarge() {\n  return new RangeError('multiply: the product is not a safe integer');\n}\n\nfunction primesUpTo(n) {\n  assertLimit(n);\n  const smallestFactor = new Int32Array(n + 1);\n  const primes = [];\n  for (let value = 2; value <= n; value++) {\n    if (smallestFactor[value] === 0) {\n      smallestFactor[value] = value;\n      primes.push(value);\n    }\n    for (const prime of primes) {\n      const multiple = prime * value;\n      if (prime > smallestFactor[value] || multiple > n) {\n        break;\n      }\n      smallestFactor[multiple] = prime;\n    }\n  }\n  return primes;\n}\n\nfunction addChecked(x, y) {\n  if (x > LIMIT - y) {\n    throw tooLarge();\n  }\n  return x + y;\n}\n\nfunction multiply(a, b) {\n  assertFactor(a);\n  assertFactor(b);\n  const negative = (a < 0) !== (b < 0);\n  const addend = Math.abs(a);\n  let product = 0;\n  for (const digit of String(Math.abs(b))) {\n    const twice = addChecked(product, product);\n    const fourTimes = addChecked(twice, twice);\n    const eightTimes = addChecked(fourTimes, fourTimes);\n    product = addChecked(eightTimes, twice);\n    for (let added = 0; added < Number(digit); added++) {\n      product = addChecked(product, addend);\n    }\n  }\n  return negative ? -product : product;\n}\n\nconst arithmetic = { primesUpTo, multiply };\nexport default arithmetic;\n",
+      "nodes": [
+        {
+          "id": "d1-record-the-smallest-factor",
+          "title": "Record each number's smallest prime factor",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "      smallestFactor[value] = value;"
+          },
+          "why": "A number that no smaller prime has claimed is prime and is its own smallest factor; the table doubles as a factoring aid afterwards.",
+          "alternative": "A plain composite flag per number.",
+          "tradeoff": "Flags take a quarter of the memory, but they cannot tell you how to factor a number later."
+        },
+        {
+          "id": "d2-cross-off-each-composite-once",
+          "title": "Cross off value times each prime up to value's smallest factor",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "      if (prime > smallestFactor[value] || multiple > n) {"
+          },
+          "why": "Every composite is reached exactly once, as its smallest prime factor times the rest, which makes the sieve linear in n.",
+          "alternative": "Mark all multiples of each prime as the classic sieve does.",
+          "tradeoff": "The classic sieve marks some numbers several times but uses a byte per number and is just as fast in practice."
+        },
+        {
+          "id": "d3-shift-a-decimal-digit-with-additions",
+          "title": "Multiply the running product by ten with additions",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "    product = addChecked(eightTimes, twice);"
+          },
+          "why": "Twice, four times and eight times come from adding a value to itself; eight times plus twice is ten times, which shifts the product one decimal digit left without the * operator.",
+          "alternative": "Work in binary instead of decimal.",
+          "tradeoff": "Binary needs one step per bit; decimal needs up to ten additions per digit but follows schoolbook long multiplication."
+        },
+        {
+          "id": "d4-add-a-once-per-unit-of-the-digit",
+          "title": "Add a once for each unit of the current digit",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "    for (let added = 0; added < Number(digit); added++) {"
+          },
+          "why": "At most nine additions per digit, so a sixteen-digit b costs about two hundred additions in total, far fewer than b itself.",
+          "alternative": "Add a b times in one loop.",
+          "tradeoff": "Correct, but ninety million additions for an eight-digit b."
+        }
+      ]
+    }
+  }
+}

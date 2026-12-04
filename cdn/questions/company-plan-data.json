@@ -2301,6 +2301,19 @@
         "algo"
       ]
     },
+    "js-primes-and-multiplication": {
+      "id": "js-primes-and-multiplication",
+      "title": "Primes up to n and Multiplication Without the * Operator",
+      "route": "/javascript/coding/js-primes-and-multiplication",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-product-of-others-and-rotate": {
       "id": "js-product-of-others-and-rotate",
       "title": "Product of the Other Elements and Array Rotation",
@@ -6115,6 +6128,16 @@
               "prompt": true
             },
             {
+              "id": "js-primes-and-multiplication",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2020-06"
+              },
+              "rounds": [
+                "phone-screen"
+              ]
+            },
+            {
               "id": "image-upload-preview",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -6330,6 +6353,9 @@
             },
             {
               "id": "js-graph-reachability-and-odd-cycle"
+            },
+            {
+              "id": "js-primes-and-multiplication"
             },
             {
               "id": "js-roman-numerals-and-number-words"
@@ -6891,6 +6917,16 @@
             },
             {
               "id": "css-theme-variables-dark-mode",
+              "report": {
+                "publisher": "Medium",
+                "date": "2022-07"
+              },
+              "rounds": [
+                "team-loop"
+              ]
+            },
+            {
+              "id": "js-primes-and-multiplication",
               "report": {
                 "publisher": "Medium",
                 "date": "2022-07"

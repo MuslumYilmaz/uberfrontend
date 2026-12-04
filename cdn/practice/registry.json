@@ -6555,6 +6555,26 @@
     "assetRef": "questions/javascript/trivia.json#js-var-hoisting-shadowing-output"
   },
   {
+    "id": "js-primes-and-multiplication",
+    "family": "question",
+    "title": "Primes up to n and Multiplication Without the * Operator",
+    "route": "/javascript/coding/js-primes-and-multiplication",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two number questions from front-end loops.",
+    "tags": [
+      "algorithms",
+      "math",
+      "numbers",
+      "optimization"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-primes-and-multiplication"
+  },
+  {
     "id": "js-product-of-others-and-rotate",
     "family": "question",
     "title": "Product of the Other Elements and Array Rotation",

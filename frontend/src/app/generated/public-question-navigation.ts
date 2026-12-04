@@ -964,6 +964,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Primes up to n and Multiplication Without the * Operator",
+    "route": "/javascript/coding/js-primes-and-multiplication"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Product of the Other Elements and Array Rotation",
     "route": "/javascript/coding/js-product-of-others-and-rotate"
   },

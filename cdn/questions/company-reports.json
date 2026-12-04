@@ -271,6 +271,22 @@
         ]
       },
       {
+        "id": "js-primes-and-multiplication",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Primes up to n and Multiplication Without the * Operator",
+        "access": "free",
+        "route": "/javascript/coding/js-primes-and-multiplication",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon front end engineer phone screen, June 2020",
+            "url": "https://leetcode.com/discuss/post/678045/",
+            "publisher": "LeetCode",
+            "date": "2020-06"
+          }
+        ]
+      },
+      {
         "id": "react-accordion-faq",
         "kind": "coding",
         "tech": "react",
@@ -716,6 +732,22 @@
         "sources": [
           {
             "label": "Medium: Apple senior frontend developer interview experience, July 2022",
+            "url": "https://srijansinghgulati.medium.com/my-apple-interview-experience-and-why-i-declined-the-offer-5ff442962bd8",
+            "publisher": "Medium",
+            "date": "2022-07"
+          }
+        ]
+      },
+      {
+        "id": "js-primes-and-multiplication",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Primes up to n and Multiplication Without the * Operator",
+        "access": "free",
+        "route": "/javascript/coding/js-primes-and-multiplication",
+        "sources": [
+          {
+            "label": "Medium: Apple senior frontend developer loop in India, July 2022",
             "url": "https://srijansinghgulati.medium.com/my-apple-interview-experience-and-why-i-declined-the-offer-5ff442962bd8",
             "publisher": "Medium",
             "date": "2022-07"
