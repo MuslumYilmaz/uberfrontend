@@ -1,0 +1,56 @@
+{
+  "id": "js-keypad-steps-and-square-points",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "ac1287309a75852b55437ce1135832bf0a25880dae6da2c62c9220eac5ea0dc7",
+  "pageHash": "e1278684b75202552f2fe7b12fb1a58424d9155efa1c7c202d1dcab41dae96ea",
+  "checksHash": "2fcfa7622312b659264fe2e6da59615a1d04bb52ed451d938bd75390a87e5dbf",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 8,
+      "passedAllChecks": 8
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "No check measures time. The reviewer's cubic hasSquare variants took about 0.7 to 1 second on the 1,000-point check in the Node runner used for this review and passed every check, because that runner cannot stop synchronous code. On the site, a check that keeps the runner busy for about 1.5 seconds is stopped, so a cubic solution can still pass there on a fast machine. A wall-clock limit or a timing ratio inside a check would make results depend on the machine, and a list large enough to stop a cubic search on every machine would multiply the time of correct solutions as well. The range and key-collision mistakes found in earlier rounds now fail the no-square check: a numeric key one column too narrow, and a wider key without a range check on the computed corners.",
+    "B4": "The page states that -0 counts as 0 so readers know it needs no special handling. The checks stopped feeding -0 after the previous review found that those assertions could not fail for any common approach: ===, Set, Map, string keys and numeric keys all treat -0 as 0. Every other edge case the page lists has a check, including each listed bad code and bad point, empty slots, frozen arrays, repeated points and fewer than four distinct points, and a bad point is caught even when other points already form a square."
+  }
+}

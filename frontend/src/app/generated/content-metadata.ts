@@ -1533,8 +1533,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 650,
-  "premiumPracticeCount": 252,
+  "totalQuestions": 651,
+  "premiumPracticeCount": 253,
   "companyCounts": {
     "agoda": {
       "all": 14,
@@ -1593,8 +1593,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "bytedance": {
-      "all": 33,
-      "coding": 17,
+      "all": 34,
+      "coding": 18,
       "trivia": 16,
       "system": 0,
       "debug": 0
@@ -1705,8 +1705,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "revolut": {
-      "all": 7,
-      "coding": 3,
+      "all": 8,
+      "coding": 4,
       "trivia": 4,
       "system": 0,
       "debug": 0

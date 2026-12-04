@@ -6075,6 +6075,26 @@
     "assetRef": "questions/javascript/coding.json#js-k-diff-pairs-and-longest-run"
   },
   {
+    "id": "js-keypad-steps-and-square-points",
+    "family": "question",
+    "title": "Keypad Steps and Square Detection",
+    "route": "/javascript/coding/js-keypad-steps-and-square-points",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two grid questions in JavaScript: keypadSteps counts the steps a finger needs to type a code on a keypad of the digits 1 to 9 when diagonal moves are allowed, and hasSquare says whether any four of a list of points are the corners of a square at any angle.",
+    "tags": [
+      "algorithms",
+      "math",
+      "strings",
+      "hash-map"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-keypad-steps-and-square-points"
+  },
+  {
     "id": "js-linked-list-toolkit",
     "family": "question",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",

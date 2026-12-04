@@ -45,7 +45,7 @@
       "react": 56,
       "angular": 23,
       "vue": 23,
-      "javascript": 85,
+      "javascript": 86,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2106,6 +2106,19 @@
         "js"
       ]
     },
+    "js-keypad-steps-and-square-points": {
+      "id": "js-keypad-steps-and-square-points",
+      "title": "Keypad Steps and Square Detection",
+      "route": "/javascript/coding/js-keypad-steps-and-square-points",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-keypad-words-and-letter-case": {
       "id": "js-keypad-words-and-letter-case",
       "title": "Phone Keypad Words and Letter Case Permutations",
@@ -3375,19 +3388,6 @@
       "minutes": 25,
       "focus": [
         "ui"
-      ]
-    },
-    "react-diffing-algorithm": {
-      "id": "react-diffing-algorithm",
-      "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
-      "route": "/react/trivia/react-diffing-algorithm",
-      "kind": "trivia",
-      "tech": "react",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
       ]
     },
     "react-doc-outline": {
@@ -8160,6 +8160,9 @@
               "id": "js-k-diff-pairs-and-longest-run"
             },
             {
+              "id": "js-keypad-steps-and-square-points"
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
@@ -8353,6 +8356,9 @@
               "id": "js-k-diff-pairs-and-longest-run"
             },
             {
+              "id": "js-keypad-steps-and-square-points"
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
@@ -8493,6 +8499,17 @@
             },
             {
               "id": "js-combination-targets",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2022-02"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-keypad-steps-and-square-points",
               "report": {
                 "publisher": "LeetCode",
                 "date": "2022-02"
@@ -15205,6 +15222,17 @@
               ]
             },
             {
+              "id": "js-keypad-steps-and-square-points",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-05",
+                "approx": true
+              },
+              "rounds": [
+                "hackerrank-assessment"
+              ]
+            },
+            {
               "id": "js-fetch-json-timeout",
               "prompt": true,
               "rounds": [
@@ -15223,9 +15251,6 @@
             },
             {
               "id": "html-dom-tree-structure"
-            },
-            {
-              "id": "react-diffing-algorithm"
             },
             {
               "id": "rehearsal-revolut-hackerrank-assessment",

@@ -5201,8 +5201,11 @@
           "latest": "2022-02",
           "newUntil": "2022-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-keypad-steps-and-square-points",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12232,8 +12235,11 @@
           "latest": "2024-05",
           "newUntil": "2024-07-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-keypad-steps-and-square-points",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

@@ -10270,6 +10270,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-keypad-steps-and-square-points-grid',
+    questionId: 'js-keypad-steps-and-square-points',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['not diagonal neighbours', 'diagonal move', 'same key again', '200,000 digits', 'moves of known length', 'axis-aligned square', 'square at any angle', 'no four points', 'four distinct points', '1,000 points', 'every four points', 'points unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-steps-and-square-points-grid',
+      title: 'Measure moves on the grid; find corners from two points',
+      why: buildProgressAwareWhy(snapshot, 'With diagonal moves, one step can close a row and a column difference together; a square is fixed by any diagonal, so two points imply the other two corners.'),
+      actions: [
+        'Give digit d the row Math.floor((d - 1) / 3) and the column (d - 1) % 3, and add the larger of the two differences for each pair of neighbouring digits.',
+        'Remove repeated points, then for each pair taken as opposite corners compute the midpoint plus or minus half the diagonal turned a quarter turn.',
+        'Look the two corners up in a Set of the points, skipping corners that are not whole numbers or fall outside the range.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-keypad-steps-and-square-points-default',
+    questionId: 'js-keypad-steps-and-square-points',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-steps-and-square-points-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes a code string or a list of [x, y] pairs and expects a number or a boolean, with a TypeError for bad input.'),
+      actions: [
+        'Return 0 steps for an empty or one-digit code, and false for fewer than four distinct points.',
+        'Throw a `TypeError` for a code that is not a string of the digits 1 to 9, or points that are not [x, y] pairs of integers from -1,000,000 to 1,000,000, before any work.',
+        'Never write to the points or to the pairs inside them.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

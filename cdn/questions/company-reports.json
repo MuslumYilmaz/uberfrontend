@@ -1225,6 +1225,22 @@
         ]
       },
       {
+        "id": "js-keypad-steps-and-square-points",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Keypad Steps and Square Detection",
+        "access": "premium",
+        "route": "/javascript/coding/js-keypad-steps-and-square-points",
+        "sources": [
+          {
+            "label": "LeetCode: ByteDance front-end intern loop, February 2022",
+            "url": "https://leetcode.com/discuss/post/1735332/",
+            "publisher": "LeetCode",
+            "date": "2022-02"
+          }
+        ]
+      },
+      {
         "id": "js-common-substring-and-minimum-window",
         "kind": "coding",
         "tech": "javascript",
@@ -3138,6 +3154,28 @@
       }
     ],
     "revolut": [
+      {
+        "id": "js-keypad-steps-and-square-points",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Keypad Steps and Square Detection",
+        "access": "premium",
+        "route": "/javascript/coding/js-keypad-steps-and-square-points",
+        "sources": [
+          {
+            "label": "Taro: Revolut senior frontend engineer HackerRank assessment, May 2024",
+            "url": "https://www.jointaro.com/interviews/companies/revolut/experiences/senior-frontend-software-engineer-porto-oporto-may-1-2024-no-offer-neutral-90611f7c/",
+            "publisher": "Taro",
+            "date": "2024-05"
+          },
+          {
+            "label": "Taro: Revolut frontend developer HackerRank assessment, November 2022",
+            "url": "https://www.jointaro.com/interviews/companies/revolut/experiences/frontend-developer-lisbon-lisbon-district-november-1-2022-no-offer-negative-34908269/",
+            "publisher": "Taro",
+            "date": "2022-11"
+          }
+        ]
+      },
       {
         "id": "js-longest-substring-without-repeating",
         "kind": "coding",

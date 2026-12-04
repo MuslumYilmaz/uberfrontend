@@ -9722,6 +9722,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Four points forming a square',
         question: 'Given a list of points, return whether any four of them form a square.',
         sources: [BYTEDANCE_BD11],
+        practice: { label: 'Keypad steps and square detection', path: '/javascript/coding/js-keypad-steps-and-square-points' },
       },
       {
         id: 'closest-dessert-cost',
@@ -11412,6 +11413,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Distance on a number keypad',
         question: 'On a 3x3 keypad of the digits 1 to 9, count the steps needed to enter a code from the distances between the keys.',
         sources: [REVOLUT_RV12, REVOLUT_RV13],
+        practice: { label: 'Keypad steps and square detection', path: '/javascript/coding/js-keypad-steps-and-square-points' },
       },
       {
         id: 'matrix-bucket-fills',

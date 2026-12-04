@@ -1,0 +1,115 @@
+{
+  "questionId": "js-keypad-steps-and-square-points",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const LIMIT = 1000000;\n\nfunction assertCode(code) {\n  if (typeof code !== 'string' || !/^[1-9]*$/.test(code)) {\n    throw new TypeError('keypadSteps expects a string of the digits 1 to 9');\n  }\n}\n\nfunction isCoordinate(value) {\n  return Number.isInteger(value) && value >= -LIMIT && value <= LIMIT;\n}\n\nfunction assertPoints(points) {\n  if (!Array.isArray(points)) {\n    throw new TypeError('hasSquare expects an array of [x, y] points');\n  }\n  for (const point of points) {\n    if (!Array.isArray(point) || point.length !== 2 || !isCoordinate(point[0]) || !isCoordinate(point[1])) {\n      throw new TypeError('hasSquare expects every point to be [x, y] with integers from -1,000,000 to 1,000,000');\n    }\n  }\n}\n\nfunction keypadSteps(code) {\n  assertCode(code);\n  let steps = 0;\n  for (let i = 1; i < code.length; i++) {\n    const from = Number(code[i - 1]) - 1;\n    const to = Number(code[i]) - 1;\n    const rows = Math.abs(Math.floor(from / 3) - Math.floor(to / 3));\n    const columns = Math.abs((from % 3) - (to % 3));\n    steps += Math.max(rows, columns);\n  }\n  return steps;\n}\n\nconst WIDTH = 2 * LIMIT + 1;\nconst keyOf = (x, y) => (x + LIMIT) * WIDTH + (y + LIMIT);\n\nfunction hasSquare(points) {\n  assertPoints(points);\n  const present = new Set();\n  const xs = [];\n  const ys = [];\n  for (const [x, y] of points) {\n    if (!present.has(keyOf(x, y))) {\n      present.add(keyOf(x, y));\n      xs.push(x);\n      ys.push(y);\n    }\n  }\n  for (let a = 0; a < xs.length; a++) {\n    for (let c = a + 1; c < xs.length; c++) {\n      const sumX = xs[a] + xs[c];\n      const sumY = ys[a] + ys[c];\n      const dx = xs[c] - xs[a];\n      const dy = ys[c] - ys[a];\n      if ((sumX - dy) % 2 !== 0) {\n        continue;\n      }\n      const bx = (sumX - dy) / 2;\n      const by = (sumY + dx) / 2;\n      const dX = (sumX + dy) / 2;\n      const dY = (sumY - dx) / 2;\n      if (!isCoordinate(bx) || !isCoordinate(by) || !isCoordinate(dX) || !isCoordinate(dY)) {\n        continue;\n      }\n      if (present.has(keyOf(bx, by)) && present.has(keyOf(dX, dY))) {\n        return true;\n      }\n    }\n  }\n  return false;\n}\n\nconst keypadSquares = { keypadSteps, hasSquare };\nexport default keypadSquares;\n",
+      "nodes": [
+        {
+          "id": "d1-check-the-whole-code-first",
+          "title": "Check the whole code with one pattern before counting",
+          "anchor": {
+            "lineStart": 4,
+            "lineEnd": 4,
+            "snippet": "  if (typeof code !== 'string' || !/^[1-9]*$/.test(code)) {"
+          },
+          "why": "Only the digits 1 to 9 are keys; the anchored pattern rejects 0, letters, spaces, signs and digits from other scripts in one pass, even in an empty or one-digit code.",
+          "alternative": "Check each character while counting.",
+          "tradeoff": "Works too, but a one-digit code never enters the counting loop, so its only character would go unchecked."
+        },
+        {
+          "id": "d2-larger-difference-is-the-distance",
+          "title": "Take the larger of the row and column differences",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "    steps += Math.max(rows, columns);"
+          },
+          "why": "A diagonal step closes one row and one column at once, so the moves needed are the larger difference; adding the two would forbid diagonals.",
+          "alternative": "Add the row and column differences.",
+          "tradeoff": "That is the rule for moves along rows and columns only, and it counts '159' as 4."
+        },
+        {
+          "id": "d3-drop-repeated-points",
+          "title": "Keep each point once",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "    if (!present.has(keyOf(x, y))) {"
+          },
+          "why": "A point listed twice would pair with itself, and the corners implied by a zero-length diagonal are the point again, which looks like a square of side 0.",
+          "alternative": "Skip pairs whose two points are equal.",
+          "tradeoff": "Equivalent, but deduplicating first also shrinks the number of pairs."
+        },
+        {
+          "id": "d4-corners-from-a-diagonal",
+          "title": "Compute the other two corners from a diagonal",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "      const bx = (sumX - dy) / 2;"
+          },
+          "why": "The other diagonal has the same midpoint and is the first one turned a quarter turn, so its ends are the midpoint plus or minus half of the turned vector.",
+          "alternative": "Take the pair as a side and turn it.",
+          "tradeoff": "Both find every square; a diagonal gives one candidate pair of corners, a side gives two."
+        },
+        {
+          "id": "d5-skip-corners-outside-the-range",
+          "title": "Skip corners that are not whole numbers or fall outside the range",
+          "anchor": {
+            "lineStart": 65,
+            "lineEnd": 65,
+            "snippet": "      if (!isCoordinate(bx) || !isCoordinate(by) || !isCoordinate(dX) || !isCoordinate(dY)) {"
+          },
+          "why": "No point of the list can sit at a half-integer or outside the range, and a key built from an out-of-range corner could equal the key of a real point.",
+          "alternative": "Build keys as strings such as '3,-2'.",
+          "tradeoff": "String keys never collide, but building one per lookup is several times slower on half a million pairs."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const LIMIT = 1000000;\n\nfunction assertCode(code) {\n  if (typeof code !== 'string' || !/^[1-9]*$/.test(code)) {\n    throw new TypeError('keypadSteps expects a string of the digits 1 to 9');\n  }\n}\n\nfunction isCoordinate(value) {\n  return Number.isInteger(value) && value >= -LIMIT && value <= LIMIT;\n}\n\nfunction assertPoints(points) {\n  if (!Array.isArray(points)) {\n    throw new TypeError('hasSquare expects an array of [x, y] points');\n  }\n  for (const point of points) {\n    if (!Array.isArray(point) || point.length !== 2 || !isCoordinate(point[0]) || !isCoordinate(point[1])) {\n      throw new TypeError('hasSquare expects every point to be [x, y] with integers from -1,000,000 to 1,000,000');\n    }\n  }\n}\n\n// Fewest moves between every two keys, found once by walking the keypad one neighbouring key at a time.\nconst KEYS = [1, 2, 3, 4, 5, 6, 7, 8, 9];\nconst areNeighbours = (a, b) =>\n  a !== b && Math.abs(Math.floor((a - 1) / 3) - Math.floor((b - 1) / 3)) <= 1 && Math.abs(((a - 1) % 3) - ((b - 1) % 3)) <= 1;\nconst MOVES = KEYS.map((start) => {\n  const moves = new Array(10).fill(-1);\n  moves[start] = 0;\n  let frontier = [start];\n  while (frontier.length > 0) {\n    const next = [];\n    for (const key of frontier) {\n      for (const other of KEYS) {\n        if (moves[other] === -1 && areNeighbours(key, other)) {\n          moves[other] = moves[key] + 1;\n          next.push(other);\n        }\n      }\n    }\n    frontier = next;\n  }\n  return moves;\n});\n\nfunction keypadSteps(code) {\n  assertCode(code);\n  let steps = 0;\n  for (let i = 1; i < code.length; i++) {\n    steps += MOVES[Number(code[i - 1]) - 1][Number(code[i])];\n  }\n  return steps;\n}\n\nfunction hasSquare(points) {\n  assertPoints(points);\n  // The distinct points, grouped by x into sets of y.\n  const columns = new Map();\n  const xs = [];\n  const ys = [];\n  for (const [x, y] of points) {\n    let column = columns.get(x);\n    if (column === undefined) {\n      column = new Set();\n      columns.set(x, column);\n    }\n    if (!column.has(y)) {\n      column.add(y);\n      xs.push(x);\n      ys.push(y);\n    }\n  }\n  const isPoint = (x, y) => {\n    const column = columns.get(x);\n    return column !== undefined && column.has(y);\n  };\n  for (let p = 0; p < xs.length; p++) {\n    for (let q = p + 1; q < xs.length; q++) {\n      const dx = xs[q] - xs[p];\n      const dy = ys[q] - ys[p];\n      // The side from p to q, turned a quarter turn either way, gives the other two corners.\n      if (isPoint(xs[p] - dy, ys[p] + dx) && isPoint(xs[q] - dy, ys[q] + dx)) {\n        return true;\n      }\n      if (isPoint(xs[p] + dy, ys[p] - dx) && isPoint(xs[q] + dy, ys[q] - dx)) {\n        return true;\n      }\n    }\n  }\n  return false;\n}\n\nconst keypadSquares = { keypadSteps, hasSquare };\nexport default keypadSquares;\n",
+      "nodes": [
+        {
+          "id": "d1-walk-out-from-each-key",
+          "title": "Walk out from each key one ring of neighbours at a time",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "        if (moves[other] === -1 && areNeighbours(key, other)) {"
+          },
+          "why": "Each ring is one move further than the last, so the first time a key is reached is the fewest moves to it; nine walks fill the whole table once.",
+          "alternative": "Use the larger of the row and column differences.",
+          "tradeoff": "The formula is shorter; the walk works unchanged for any layout or move rule."
+        },
+        {
+          "id": "d2-group-points-by-x",
+          "title": "Group the distinct points by x into Sets of y",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "    let column = columns.get(x);"
+          },
+          "why": "Looking up a point becomes one Map read and one Set check, with no key arithmetic that could overflow or collide.",
+          "alternative": "Encode each point as one number.",
+          "tradeoff": "One Set is faster, but the encoding needs care at the edges of the range."
+        },
+        {
+          "id": "d3-turn-the-side-both-ways",
+          "title": "Turn the side a quarter turn both ways",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "      if (isPoint(xs[p] - dy, ys[p] + dx) && isPoint(xs[q] - dy, ys[q] + dx)) {"
+          },
+          "why": "A side has a square on each of its two sides; turning the vector from p to q left and right gives the two possible pairs of remaining corners.",
+          "alternative": "Check only one turn.",
+          "tradeoff": "Every square still has some side listed in the right order, so one turn would also work, but checking both makes the reasoning local."
+        }
+      ]
+    }
+  }
+}

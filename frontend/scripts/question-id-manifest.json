@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:10:47.399Z",
+  "generatedAt": "2026-12-04T21:12:02.296Z",
   "entries": [
     {
       "tech": "angular",
@@ -1326,6 +1326,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-k-diff-pairs-and-longest-run",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-keypad-steps-and-square-points",
       "file": "javascript/coding.json"
     },
     {
