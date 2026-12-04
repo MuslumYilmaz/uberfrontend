@@ -67,6 +67,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-group-by",
   "/javascript/coding/js-hash-map-class",
   "/javascript/coding/js-interval-toolkit",
+  "/javascript/coding/js-islands-as-land-is-added",
   "/javascript/coding/js-json-stringify",
   "/javascript/coding/js-lodash-get",
   "/javascript/coding/js-longest-substring-without-repeating",

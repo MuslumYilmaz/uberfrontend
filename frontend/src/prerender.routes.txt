@@ -319,6 +319,7 @@
 /javascript/coding/js-implement-new
 /javascript/coding/js-interval-toolkit
 /javascript/coding/js-is-object-empty
+/javascript/coding/js-islands-as-land-is-added
 /javascript/coding/js-json-stringify
 /javascript/coding/js-keypad-words-and-letter-case
 /javascript/coding/js-linked-list-merge-and-reverse

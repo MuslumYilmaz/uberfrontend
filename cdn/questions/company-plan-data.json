@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 77,
+      "javascript": 78,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1997,6 +1997,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-islands-as-land-is-added": {
+      "id": "js-islands-as-land-is-added",
+      "title": "Number of Islands as Land Is Added",
+      "route": "/javascript/coding/js-islands-as-land-is-added",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "algo",
         "js"
@@ -17226,6 +17239,18 @@
                 "publisher": "LeetCode",
                 "date": "2026-01"
               }
+            },
+            {
+              "id": "js-islands-as-land-is-added",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-11"
+              },
+              "rounds": [
+                "phone-screen",
+                "algorithms-and-data-structures",
+                "frontend-specialization"
+              ]
             },
             {
               "id": "shared-calendar-frontend",

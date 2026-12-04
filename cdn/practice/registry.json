@@ -6261,6 +6261,26 @@
     "assetRef": "questions/javascript/coding.json#js-next-greater-and-daily-temperatures"
   },
   {
+    "id": "js-islands-as-land-is-added",
+    "family": "question",
+    "title": "Number of Islands as Land Is Added",
+    "route": "/javascript/coding/js-islands-as-land-is-added",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Implement islandCounts in JavaScript: land is added to a grid of water one cell at a time, and after every addition the function reports how many islands the grid holds, fast enough for 100,000 additions.",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "arrays",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-islands-as-land-is-added"
+  },
+  {
     "id": "js-object-create-vs-new",
     "family": "question",
     "title": "Object.create vs new in JavaScript (Prototypes, Constructors, and Inheritance)",

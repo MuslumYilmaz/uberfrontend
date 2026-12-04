@@ -8423,6 +8423,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Keep a count of islands as land is added to a grid one cell at a time, answering after each addition (LeetCode\'s Number of Islands II); the candidate first took it for the static version and finished with union-find just in time.',
         sources: [UBER_UB5],
+        practice: { label: 'Number of islands as land is added', path: '/javascript/coding/js-islands-as-land-is-added' },
       },
       {
         id: 'largest-plus-sign-variant',

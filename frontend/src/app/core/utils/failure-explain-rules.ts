@@ -9566,6 +9566,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-islands-as-land-is-added-merges',
+    questionId: 'js-islands-as-land-is-added',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['after each added cell', 'merges every island', 'several sides', 'shared sides', 'non-square', 'already land', '100,000 additions', 'cell-by-cell model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-islands-as-land-is-added-merges',
+      title: 'Count new islands and merges, not cells',
+      why: buildProgressAwareWhy(snapshot, 'The count changes in two ways only: a new land cell adds one island, and each merge of two different islands removes one. A repeated cell changes nothing, and two sides of the same island are one merge, not two.'),
+      actions: [
+        'Number each cell row * cols + col and keep, for every land cell, a pointer towards the cell that represents its island.',
+        'For each neighbour that shares a side, lies inside the grid and is land, find both representatives; merge and subtract one only when they differ.',
+        'Skip a position that is already land, and never rescan the grid: 100,000 additions must stay fast.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-islands-as-land-is-added-default',
+    questionId: 'js-islands-as-land-is-added',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-islands-as-land-is-added-default',
+      title: 'Settle the contract before counting',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a new array with one count per position, computed from an all-water grid on every call, and a TypeError for bad dimensions or positions.'),
+      actions: [
+        'Return [] for an empty positions list, but only after checking rows and cols.',
+        'Never write to positions or its pairs; they may be frozen.',
+        'Throw a `TypeError` when rows or cols is not a positive integer, positions is not an array, or any position is not two integers inside the grid.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

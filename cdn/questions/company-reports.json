@@ -3848,6 +3848,22 @@
         ]
       },
       {
+        "id": "js-islands-as-land-is-added",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Number of Islands as Land Is Added",
+        "access": "premium",
+        "route": "/javascript/coding/js-islands-as-land-is-added",
+        "sources": [
+          {
+            "label": "LeetCode: Uber front end software engineer II loop, November 2025",
+            "url": "https://leetcode.com/discuss/post/7322609/",
+            "publisher": "LeetCode",
+            "date": "2025-11"
+          }
+        ]
+      },
+      {
         "id": "config-driven-widget-builder",
         "kind": "system-design",
         "title": "Design a Config-Driven Builder for UI Widgets",

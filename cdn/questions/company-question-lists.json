@@ -16669,8 +16669,11 @@
           "latest": "2025-11",
           "newUntil": "2026-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-islands-as-land-is-added",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
