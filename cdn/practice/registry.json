@@ -6548,6 +6548,26 @@
     "assetRef": "questions/javascript/coding.json#js-keypad-words-and-letter-case"
   },
   {
+    "id": "js-landing-and-meeting-times",
+    "family": "question",
+    "title": "Planes Stopped Before Landing and the Earliest Meeting Time",
+    "route": "/javascript/coding/js-landing-and-meeting-times",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two timing questions in JavaScript: planesStopped counts how many descending planes can be shot down, one per second, before the first one lands, and earliestMeetingTime finds the least time at which objects on a line, each with its own top speed, can all stand at one point.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "sorting",
+      "math"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-landing-and-meeting-times"
+  },
+  {
     "id": "js-poll-until",
     "family": "question",
     "title": "Poll Until (with Timeout + Abort)",

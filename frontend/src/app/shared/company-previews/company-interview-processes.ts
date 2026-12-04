@@ -8414,6 +8414,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Given the positions and maximum speeds of several objects, find the minimum time at which they can meet; the candidate, who gives the gist rather than the wording, solved it with maths, binary search and overlapping intervals.',
         sources: [UBER_UB2],
+        practice: { label: 'Planes stopped before landing and the earliest meeting time', path: '/javascript/coding/js-landing-and-meeting-times' },
       },
       {
         id: 'task-order-dependencies',
@@ -13320,6 +13321,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Stopping planes before landing',
         question: 'Planes descend at given speeds and you can shoot down one per second: find the most planes you can stop from landing.',
         sources: [AGODA_A6_FULL_STACK_2024],
+        practice: { label: 'Planes stopped before landing and the earliest meeting time', path: '/javascript/coding/js-landing-and-meeting-times' },
       },
       {
         id: 'grid-paths-with-obstacles',

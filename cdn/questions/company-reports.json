@@ -4178,6 +4178,22 @@
         ]
       },
       {
+        "id": "js-landing-and-meeting-times",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Planes Stopped Before Landing and the Earliest Meeting Time",
+        "access": "premium",
+        "route": "/javascript/coding/js-landing-and-meeting-times",
+        "sources": [
+          {
+            "label": "Medium: Uber SDE 2 frontend loop, November 2022",
+            "url": "https://medium.com/@iamjaasi/uber-sde-2-frontend-interview-experience-40c1a7437cc0",
+            "publisher": "Medium",
+            "date": "2022-11"
+          }
+        ]
+      },
+      {
         "id": "js-quicksort-ranks-and-k-smallest",
         "kind": "coding",
         "tech": "javascript",

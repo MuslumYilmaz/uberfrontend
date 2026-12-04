@@ -10234,6 +10234,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-landing-and-meeting-times-order',
+    questionId: 'js-landing-and-meeting-times',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['stopped before the first one lands', 'moment a shot is ready', 'between two shots', 'lone plane', '100,000 planes', 'every shooting order', 'all objects can meet', 'one object', 'own maximum speed', '100,000 objects', 'built by a generator', 'arrays unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-landing-and-meeting-times-order',
+      title: 'Rank by time, then test a time',
+      why: buildProgressAwareWhy(snapshot, 'Planes are best shot in the order they land, so the answer is the first plane that lands at or before its turn; objects can meet by a time exactly when their reach intervals at that time overlap, which gets easier as the time grows.'),
+      actions: [
+        'Sort a new array of landing times; the plane in position i is shot at second i, and the first one with landing time <= i ends the count.',
+        'For the meeting, test a time t by checking that the largest positions[i] - maxSpeeds[i] * t is at most the smallest positions[i] + maxSpeeds[i] * t.',
+        'Binary search t between 0 and half the spread of the positions until the range is far below 0.000001.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-landing-and-meeting-times-default',
+    questionId: 'js-landing-and-meeting-times',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-landing-and-meeting-times-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes two arrays of the same length and expects a count or a time within 0.000001, with a TypeError for bad input.'),
+      actions: [
+        'Return 0 for empty arrays from both functions.',
+        'Throw a `TypeError` unless both arguments are arrays of the same length holding integers in the stated ranges, before any work.',
+        'Never sort or write to the caller\'s arrays.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

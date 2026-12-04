@@ -45,7 +45,7 @@
       "react": 56,
       "angular": 23,
       "vue": 23,
-      "javascript": 84,
+      "javascript": 85,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2113,6 +2113,19 @@
       "kind": "coding",
       "tech": "javascript",
       "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-landing-and-meeting-times": {
+      "id": "js-landing-and-meeting-times",
+      "title": "Planes Stopped Before Landing and the Earliest Meeting Time",
+      "route": "/javascript/coding/js-landing-and-meeting-times",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
       "minutes": 30,
       "focus": [
         "algo",
@@ -4802,10 +4815,10 @@
               "id": "react-fetch-list-states"
             },
             {
-              "id": "car-rental-booking-frontend"
+              "id": "js-landing-and-meeting-times"
             },
             {
-              "id": "js-closures"
+              "id": "car-rental-booking-frontend"
             },
             {
               "id": "rehearsal-agoda-coding-interview",
@@ -5012,6 +5025,9 @@
               "prompt": true
             },
             {
+              "id": "js-landing-and-meeting-times"
+            },
+            {
               "id": "js-ways-to-climb-stairs"
             },
             {
@@ -5022,9 +5038,6 @@
             },
             {
               "id": "js-xss-dom-sinks"
-            },
-            {
-              "id": "http-caching-basics"
             }
           ]
         }
@@ -17738,6 +17751,18 @@
                 "date": "2025-06"
               },
               "rounds": [
+                "frontend-specialization"
+              ]
+            },
+            {
+              "id": "js-landing-and-meeting-times",
+              "report": {
+                "publisher": "Medium",
+                "date": "2022-11"
+              },
+              "rounds": [
+                "online-assessment",
+                "algorithms-and-data-structures",
                 "frontend-specialization"
               ]
             },

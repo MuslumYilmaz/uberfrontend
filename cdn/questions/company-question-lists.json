@@ -605,8 +605,11 @@
           "latest": "2024-09",
           "newUntil": "2024-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-landing-and-meeting-times",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -16709,8 +16712,11 @@
           "latest": "2022-11",
           "newUntil": "2023-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-landing-and-meeting-times",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

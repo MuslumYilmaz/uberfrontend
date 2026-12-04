@@ -1533,12 +1533,12 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 647,
-  "premiumPracticeCount": 251,
+  "totalQuestions": 648,
+  "premiumPracticeCount": 252,
   "companyCounts": {
     "agoda": {
-      "all": 13,
-      "coding": 2,
+      "all": 14,
+      "coding": 3,
       "trivia": 8,
       "system": 3,
       "debug": 0
@@ -1747,8 +1747,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "uber": {
-      "all": 14,
-      "coding": 8,
+      "all": 15,
+      "coding": 9,
       "trivia": 4,
       "system": 2,
       "debug": 0

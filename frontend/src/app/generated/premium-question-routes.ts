@@ -73,6 +73,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-interval-toolkit",
   "/javascript/coding/js-islands-as-land-is-added",
   "/javascript/coding/js-json-stringify",
+  "/javascript/coding/js-landing-and-meeting-times",
   "/javascript/coding/js-lodash-get",
   "/javascript/coding/js-longest-substring-without-repeating",
   "/javascript/coding/js-max-char",
