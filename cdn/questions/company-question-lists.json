@@ -15860,8 +15860,11 @@
           "latest": "2025-10",
           "newUntil": "2025-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-file-records-api-sync",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:56:01.348Z",
+  "generatedAt": "2026-12-04T20:57:11.121Z",
   "entries": [
     {
       "tech": "angular",
@@ -1194,6 +1194,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-fewest-coins",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-file-records-api-sync",
       "file": "javascript/coding.json"
     },
     {

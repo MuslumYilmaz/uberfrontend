@@ -9890,6 +9890,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-file-records-api-sync-flow',
+    questionId: 'js-file-records-api-sync',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['quoted fields', 'CRLF', 'SyntaxError', 'CSV writer', '20,000 records', 'retries 429', 'gives up', 'at most three', 'skips records', '2,000 records']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-file-records-api-sync-flow',
+      title: 'Read quotes before line breaks; give each record its own retry loop',
+      why: buildProgressAwareWhy(snapshot, 'A comma or a line break only ends a field when no quote is open, so the parser must track quotes as it reads. The sync is one retry loop per record, run for at most three records at a time.'),
+      actions: [
+        'Read the text one character at a time: inside quotes, a doubled quote is one quote and a single quote closes the field; outside, a comma ends the field and \\n or \\r\\n ends the record.',
+        'For each record, send and on 429, 5xx or a rejected send wait 100, 200, then 400 ms with setTimeout before the next attempt, up to four attempts; any other status fails at once.',
+        'Run three workers that each take the next record in input order, write each result at the record\'s own index, and add an id to synced as soon as it succeeds.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-file-records-api-sync-default',
+    questionId: 'js-file-records-api-sync',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-file-records-api-sync-default',
+      title: 'Get the plain cases and the result shape first',
+      why: buildProgressAwareWhy(snapshot, 'The checks parse simple CSV before quoted fields, and they read every sync result as exactly { id, outcome, attempts, status } in input order, on a fake clock they move themselves.'),
+      actions: [
+        'Turn the header line into column names and every later line into an object of strings.',
+        'Make syncRecords async so bad arguments reject with a `TypeError` before any send.',
+        'Use setTimeout for the waits; the checks advance the fake clock and read the send log at each step.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

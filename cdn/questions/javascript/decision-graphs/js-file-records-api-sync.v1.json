@@ -1,0 +1,127 @@
+{
+  "questionId": "js-file-records-api-sync",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const MAX_ATTEMPTS = 4;\nconst IN_PROGRESS = 3;\nconst FIRST_WAIT_MS = 100;\n\n// Reads the text one character at a time into rows of field strings.\nfunction readRows(text) {\n  const rows = [];\n  let row = [];\n  let field = '';\n  let inQuotes = false;\n  let afterQuote = false;\n  let lineHasText = false;\n  for (let i = 0; i < text.length; i++) {\n    const char = text[i];\n    if (inQuotes) {\n      if (char !== '\"') {\n        field += char;\n      } else if (text[i + 1] === '\"') {\n        field += '\"';\n        i++;\n      } else {\n        inQuotes = false;\n        afterQuote = true;\n      }\n      continue;\n    }\n    if (char === ',' || char === '\\n' || (char === '\\r' && text[i + 1] === '\\n')) {\n      row.push(field);\n      field = '';\n      afterQuote = false;\n      if (char === ',') {\n        lineHasText = true;\n        continue;\n      }\n      if (char === '\\r') {\n        i++;\n      }\n      rows.push(row);\n      row = [];\n      lineHasText = false;\n      continue;\n    }\n    if (afterQuote) {\n      throw new SyntaxError(`parseCsv: unexpected ${JSON.stringify(char)} after a closing quote`);\n    }\n    if (char === '\"') {\n      if (field !== '') {\n        throw new SyntaxError('parseCsv: a double quote inside a field that does not start with one');\n      }\n      inQuotes = true;\n    } else {\n      field += char;\n    }\n    lineHasText = true;\n  }\n  if (inQuotes) {\n    throw new SyntaxError('parseCsv: a quoted field is never closed');\n  }\n  if (lineHasText) {\n    row.push(field);\n    rows.push(row);\n  }\n  return rows;\n}\n\nfunction toRecords(rows) {\n  if (rows.length === 0) {\n    return [];\n  }\n  const [header, ...lines] = rows;\n  if (new Set(header).size !== header.length) {\n    throw new SyntaxError('parseCsv: two columns share a name');\n  }\n  return lines.map((fields, index) => {\n    if (fields.length !== header.length) {\n      throw new SyntaxError(`parseCsv: record ${index + 1} has ${fields.length} fields, the header has ${header.length}`);\n    }\n    return Object.fromEntries(header.map((name, column) => [name, fields[column]]));\n  });\n}\n\nfunction parseCsv(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('parseCsv expects a string');\n  }\n  return toRecords(readRows(text));\n}\n\nfunction assertArguments(records, client, synced) {\n  if (!Array.isArray(records)) {\n    throw new TypeError('syncRecords expects an array of records');\n  }\n  const seen = new Set();\n  for (const record of records) {\n    if (typeof record !== 'object' || record === null || typeof record.id !== 'string' || record.id === '') {\n      throw new TypeError('syncRecords expects every record to have a non-empty string id');\n    }\n    if (seen.has(record.id)) {\n      throw new TypeError(`syncRecords found the id ${record.id} twice`);\n    }\n    seen.add(record.id);\n  }\n  if (typeof client !== 'object' || client === null || typeof client.send !== 'function') {\n    throw new TypeError('syncRecords expects a client with a send method');\n  }\n  if (!(synced instanceof Set)) {\n    throw new TypeError('syncRecords expects a Set of synced ids');\n  }\n}\n\nconst wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nconst isSuccess = (status) => status >= 200 && status <= 299;\nconst isRetryable = (status) => status === 429 || (status >= 500 && status <= 599);\n\nasync function syncOne(record, client, synced) {\n  let status = null;\n  for (let attempt = 1; ; attempt++) {\n    let retryable = true;\n    try {\n      const response = await client.send(record);\n      status = response.status;\n      if (isSuccess(status)) {\n        synced.add(record.id);\n        return { id: record.id, outcome: 'synced', attempts: attempt, status };\n      }\n      retryable = isRetryable(status);\n    } catch {\n      status = null;\n    }\n    if (!retryable || attempt === MAX_ATTEMPTS) {\n      return { id: record.id, outcome: 'failed', attempts: attempt, status };\n    }\n    await wait(FIRST_WAIT_MS * 2 ** (attempt - 1));\n  }\n}\n\nasync function syncRecords(records, client, synced) {\n  assertArguments(records, client, synced);\n  const results = new Array(records.length);\n  const alreadySynced = records.map((record) => synced.has(record.id));\n  let next = 0;\n  // Three workers each take the next record in input order and see it through, waits included.\n  const worker = async () => {\n    while (next < records.length) {\n      const index = next++;\n      const record = records[index];\n      results[index] = alreadySynced[index]\n        ? { id: record.id, outcome: 'skipped', attempts: 0, status: null }\n        : await syncOne(record, client, synced);\n    }\n  };\n  await Promise.all(Array.from({ length: IN_PROGRESS }, worker));\n  return results;\n}\n\nconst recordSync = { parseCsv, syncRecords };\nexport default recordSync;\n",
+      "nodes": [
+        {
+          "id": "d1-read-quotes-before-line-breaks",
+          "title": "Read the text one character at a time",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "  for (let i = 0; i < text.length; i++) {"
+          },
+          "why": "Whether a comma or a line break ends a field depends on whether a quote is open, so the reader must see the quotes first; splitting on line breaks would cut quoted fields apart.",
+          "alternative": "Split into lines, then into fields.",
+          "tradeoff": "Splitting is shorter but wrong for any quoted field with a line break in it."
+        },
+        {
+          "id": "d2-doubled-quote-or-close",
+          "title": "Tell a doubled quote from a closing quote",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "      } else if (text[i + 1] === '\"') {"
+          },
+          "why": "Inside quotes, two quotes in a row stand for one quote character; a single quote closes the field, and only a comma or a line break may follow it.",
+          "alternative": "Treat a backslash before the quote as the escape.",
+          "tradeoff": "CSV has no backslash escapes, so that reads ordinary data wrongly."
+        },
+        {
+          "id": "d3-final-line-break",
+          "title": "Let a final line break end the last record without starting a new one",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "  if (lineHasText) {"
+          },
+          "why": "lineHasText is false right after a line break, so a text that ends with one adds no empty record, while an empty line in the middle still counts as a record.",
+          "alternative": "Drop every empty line.",
+          "tradeoff": "Dropping empty lines hides malformed input that the field count check should report."
+        },
+        {
+          "id": "d4-retry-with-doubling-waits",
+          "title": "Wait 100 ms, then 200, then 400 before the next attempt",
+          "anchor": {
+            "lineStart": 133,
+            "lineEnd": 133,
+            "snippet": "    await wait(FIRST_WAIT_MS * 2 ** (attempt - 1));"
+          },
+          "why": "A busy or failing API needs room to recover, so each retry waits twice as long as the one before, counted from the failed attempt's result.",
+          "alternative": "Retry at once, or after a fixed wait.",
+          "tradeoff": "Immediate retries pile load on a struggling API; a fixed wait recovers slower from long outages."
+        },
+        {
+          "id": "d5-three-workers",
+          "title": "Run three workers over one shared index",
+          "anchor": {
+            "lineStart": 152,
+            "lineEnd": 152,
+            "snippet": "  await Promise.all(Array.from({ length: IN_PROGRESS }, worker));"
+          },
+          "why": "Each worker sees one record through, waits included, then takes the next index, so exactly three records are in progress while any are left and results land at their own index.",
+          "alternative": "Promise.all over every record at once.",
+          "tradeoff": "Sending everything at once ignores the limit and floods the API."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Finds the end of each field by jumping over it, then cuts it out with slice.\nfunction readRows(text) {\n  const rows = [];\n  if (text === '') {\n    return rows;\n  }\n  const isLineBreak = (at) => text[at] === '\\n' || (text[at] === '\\r' && text[at + 1] === '\\n');\n  let row = [];\n  let i = 0;\n  for (;;) {\n    let value = '';\n    if (text[i] === '\"') {\n      let from = i + 1;\n      for (;;) {\n        const close = text.indexOf('\"', from);\n        if (close === -1) {\n          throw new SyntaxError('parseCsv: a quoted field is never closed');\n        }\n        value += text.slice(from, close);\n        if (text[close + 1] === '\"') {\n          value += '\"';\n          from = close + 2;\n        } else {\n          i = close + 1;\n          break;\n        }\n      }\n      if (i < text.length && text[i] !== ',' && !isLineBreak(i)) {\n        throw new SyntaxError('parseCsv: unexpected text after a closing quote');\n      }\n    } else {\n      let end = i;\n      while (end < text.length && text[end] !== ',' && !isLineBreak(end)) {\n        if (text[end] === '\"') {\n          throw new SyntaxError('parseCsv: a double quote inside a field that does not start with one');\n        }\n        end++;\n      }\n      value = text.slice(i, end);\n      i = end;\n    }\n    row.push(value);\n    if (i >= text.length) {\n      rows.push(row);\n      return rows;\n    }\n    if (text[i] === ',') {\n      i++;\n      continue;\n    }\n    i += text[i] === '\\r' ? 2 : 1;\n    rows.push(row);\n    row = [];\n    if (i >= text.length) {\n      return rows;\n    }\n  }\n}\n\nfunction parseCsv(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('parseCsv expects a string');\n  }\n  const rows = readRows(text);\n  if (rows.length === 0) {\n    return [];\n  }\n  const header = rows[0];\n  const names = new Set();\n  for (const name of header) {\n    if (names.has(name)) {\n      throw new SyntaxError(`parseCsv: the column ${name} appears twice`);\n    }\n    names.add(name);\n  }\n  const records = [];\n  for (let r = 1; r < rows.length; r++) {\n    if (rows[r].length !== header.length) {\n      throw new SyntaxError(`parseCsv: line ${r + 1} does not have ${header.length} fields`);\n    }\n    const record = {};\n    for (let c = 0; c < header.length; c++) {\n      Object.defineProperty(record, header[c], { value: rows[r][c], enumerable: true, writable: true, configurable: true });\n    }\n    records.push(record);\n  }\n  return records;\n}\n\nfunction assertArguments(records, client, synced) {\n  if (!Array.isArray(records)) {\n    throw new TypeError('syncRecords expects an array of records');\n  }\n  const seen = new Set();\n  for (const record of records) {\n    if (typeof record !== 'object' || record === null || typeof record.id !== 'string' || record.id === '') {\n      throw new TypeError('syncRecords expects every record to have a non-empty string id');\n    }\n    if (seen.has(record.id)) {\n      throw new TypeError(`syncRecords found the id ${record.id} twice`);\n    }\n    seen.add(record.id);\n  }\n  if (typeof client !== 'object' || client === null || typeof client.send !== 'function') {\n    throw new TypeError('syncRecords expects a client with a send method');\n  }\n  if (!(synced instanceof Set)) {\n    throw new TypeError('syncRecords expects a Set of synced ids');\n  }\n}\n\n// A small scheduler: start records while fewer than three are in progress, and start more as each one settles.\nfunction syncRecords(records, client, synced) {\n  return new Promise((resolve) => {\n    assertArguments(records, client, synced);\n    const results = records.map((record) => (synced.has(record.id) ? { id: record.id, outcome: 'skipped', attempts: 0, status: null } : null));\n    const queue = [];\n    results.forEach((result, index) => {\n      if (result === null) {\n        queue.push(index);\n      }\n    });\n    let started = 0;\n    let running = 0;\n    let finished = 0;\n    const startMore = () => {\n      while (running < 3 && started < queue.length) {\n        running++;\n        attempt(queue[started++], 1);\n      }\n    };\n    const finish = (index, outcome, attempts, status) => {\n      results[index] = { id: records[index].id, outcome, attempts, status };\n      running--;\n      finished++;\n      if (finished === queue.length) {\n        resolve(results);\n      } else {\n        startMore();\n      }\n    };\n    const retryOrFail = (index, attempts, status) => {\n      if (attempts === 4) {\n        finish(index, 'failed', attempts, status);\n      } else {\n        setTimeout(() => attempt(index, attempts + 1), 100 * 2 ** (attempts - 1));\n      }\n    };\n    function attempt(index, attempts) {\n      const record = records[index];\n      let sent;\n      try {\n        sent = Promise.resolve(client.send(record));\n      } catch (error) {\n        sent = Promise.reject(error);\n      }\n      sent.then(\n        ({ status }) => {\n          if (status >= 200 && status <= 299) {\n            synced.add(record.id);\n            finish(index, 'synced', attempts, status);\n          } else if (status === 429 || (status >= 500 && status <= 599)) {\n            retryOrFail(index, attempts, status);\n          } else {\n            finish(index, 'failed', attempts, status);\n          }\n        },\n        () => retryOrFail(index, attempts, null),\n      );\n    }\n    if (queue.length === 0) {\n      resolve(results);\n    } else {\n      startMore();\n    }\n  });\n}\n\nconst recordSync = { parseCsv, syncRecords };\nexport default recordSync;\n",
+      "nodes": [
+        {
+          "id": "d1-cut-quoted-fields-with-index-of",
+          "title": "Find the closing quote with indexOf",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "        const close = text.indexOf('\"', from);"
+          },
+          "why": "Jumping to the next quote skips the field's ordinary characters in one call, and a quote right after it marks a doubled quote to keep.",
+          "alternative": "Append one character at a time.",
+          "tradeoff": "Character appends are simpler to follow; the jumps do less work on long quoted fields."
+        },
+        {
+          "id": "d2-own-properties-for-columns",
+          "title": "Define each column as an own property",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "      Object.defineProperty(record, header[c], { value: rows[r][c], enumerable: true, writable: true, configurable: true });"
+          },
+          "why": "defineProperty creates an own data property for any name, so a column called __proto__ is data rather than a change of prototype.",
+          "alternative": "Assign with record[name] = value.",
+          "tradeoff": "Assignment is shorter but treats __proto__ as the prototype setter."
+        },
+        {
+          "id": "d3-start-more-on-finish",
+          "title": "Start the next record when one finishes",
+          "anchor": {
+            "lineStart": 127,
+            "lineEnd": 127,
+            "snippet": "      while (running < 3 && started < queue.length) {"
+          },
+          "why": "The running count is the number of records in progress; finishing one lowers it and the loop starts records until three are running again.",
+          "alternative": "Start records in fixed batches of three.",
+          "tradeoff": "Batches wait for the slowest record of each batch before starting the next three."
+        },
+        {
+          "id": "d4-schedule-the-retry",
+          "title": "Schedule the next attempt with setTimeout",
+          "anchor": {
+            "lineStart": 146,
+            "lineEnd": 146,
+            "snippet": "        setTimeout(() => attempt(index, attempts + 1), 100 * 2 ** (attempts - 1));"
+          },
+          "why": "The record keeps its place while the timer runs, because running only drops when finish is called.",
+          "alternative": "Free the place during the wait.",
+          "tradeoff": "Freeing it sends more records sooner but breaks the stated limit on records in progress."
+        }
+      ]
+    }
+  }
+}

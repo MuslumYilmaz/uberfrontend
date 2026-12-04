@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 82,
+      "javascript": 83,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1837,6 +1837,19 @@
       "id": "js-fewest-coins",
       "title": "Fewest Coins for an Amount (Coin Change)",
       "route": "/javascript/coding/js-fewest-coins",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-file-records-api-sync": {
+      "id": "js-file-records-api-sync",
+      "title": "Parse CSV Records and Sync Them Through an API",
+      "route": "/javascript/coding/js-file-records-api-sync",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -16670,6 +16683,16 @@
               "lead": true,
               "rounds": [
                 "onsite-manager-conversation"
+              ]
+            },
+            {
+              "id": "js-file-records-api-sync",
+              "report": {
+                "publisher": "Medium",
+                "date": "2025-10"
+              },
+              "rounds": [
+                "onsite-integration"
               ]
             },
             {

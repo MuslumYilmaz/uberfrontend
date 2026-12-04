@@ -1,0 +1,57 @@
+{
+  "id": "js-file-records-api-sync",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4f92fbd1c9c762a4684f9908ffb6db288fc4929e043b48b86ff496cd1d808aae",
+  "pageHash": "ebbdb52f3db46510f943ad73ee22bb2713020cfb9355a4db6fcb6eecea0124dd",
+  "checksHash": "28a27c82e6af7eea539fe1b49884cd7b3f8563cda1e2bbbdbc686b06f2febb48",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "review",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps after three rounds: no input holds a lone carriage return, so a parser that also ends lines there passes; no column is named __proto__, so building records by plain assignment passes; no check changes the synced set during a run, so reading it when each record starts passes; and records are frozen only in the all-success check, so writing to a record while it is retried passes. The status boundaries found earlier (299, 408, 499, 600) are now checked, each with a fixture.",
+    "B4": "The arguments line says synced is read at the start; no check changes the set during a run, so that sentence is not tested (see A4). Every other rule on the page has a check.",
+    "B5": "Intermediate is the difficulty this item was planned with, and no coding item in the catalog sets estimatedMinutes, so the default for the difficulty applies as for the others. All three round-2 blind solutions pass every check in round 3, haiku included."
+  }
+}

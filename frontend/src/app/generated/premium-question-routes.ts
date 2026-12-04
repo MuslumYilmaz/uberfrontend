@@ -63,6 +63,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-event-emitter-mini",
   "/javascript/coding/js-expect-matchers",
   "/javascript/coding/js-fewest-coins",
+  "/javascript/coding/js-file-records-api-sync",
   "/javascript/coding/js-flatten-depth",
   "/javascript/coding/js-folder-access-over-time",
   "/javascript/coding/js-frame-player-controller",

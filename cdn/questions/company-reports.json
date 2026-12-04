@@ -3663,6 +3663,22 @@
         ]
       },
       {
+        "id": "js-file-records-api-sync",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Parse CSV Records and Sync Them Through an API",
+        "access": "premium",
+        "route": "/javascript/coding/js-file-records-api-sync",
+        "sources": [
+          {
+            "label": "Medium: Stripe software engineering intern loop, October 2025",
+            "url": "https://medium.com/@diyaag2020/my-stripe-interview-experience-2025-2026-a-journey-to-the-final-round-19990fa6876a",
+            "publisher": "Medium",
+            "date": "2025-10"
+          }
+        ]
+      },
+      {
         "id": "js-string-to-integer-and-nested-decode",
         "kind": "coding",
         "tech": "javascript",

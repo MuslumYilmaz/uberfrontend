@@ -8875,6 +8875,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Extract data from files with a library you learn from its docs, then call an external API, process its responses and keep the output updated, debugging as you go.',
         sources: [STRIPE_ST22_INTERN_2025],
+        practice: { label: 'Parse records and sync them through an API', path: '/javascript/coding/js-file-records-api-sync' },
       },
       {
         id: 'react-tooltip-architecture',

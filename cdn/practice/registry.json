@@ -6403,6 +6403,29 @@
     "assetRef": "questions/javascript/coding.json#js-once"
   },
   {
+    "id": "js-file-records-api-sync",
+    "family": "question",
+    "title": "Parse CSV Records and Sync Them Through an API",
+    "route": "/javascript/coding/js-file-records-api-sync",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A small import job in JavaScript: parse CSV text with quoted fields and both line endings into records, then send each record through an API client with three requests in progress at most, retries with growing waits, and a second run that skips what already went through.",
+    "tags": [
+      "algorithms",
+      "parsing",
+      "strings",
+      "async",
+      "promises",
+      "concurrency",
+      "timers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-file-records-api-sync"
+  },
+  {
     "id": "js-passing-by-value-and-by-reference",
     "family": "question",
     "title": "Passing by value vs passing by reference in JavaScript",
