@@ -3591,6 +3591,26 @@
     "assetRef": "questions/javascript/coding.json#js-binary-search-toolkit"
   },
   {
+    "id": "js-tree-right-view-and-deepest-leaves",
+    "family": "question",
+    "title": "Binary Tree Right View and Deepest Leaves Sum",
+    "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two binary tree questions on plain nodes { value, left, right }: rightView(root) returns the values you see when you look at the tree from the right, one per depth from the root down, and deepestLeavesSum(root) returns the sum of the values of the leaves at the greatest depth.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "traversal",
+      "recursion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-tree-right-view-and-deepest-leaves"
+  },
+  {
     "id": "js-debug-notes-app-repo",
     "family": "question",
     "title": "Bug Squash: Failing Tests, a Slow Path and Messy Code in a Notes App",

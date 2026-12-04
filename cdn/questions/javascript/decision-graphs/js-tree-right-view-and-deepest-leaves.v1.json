@@ -1,0 +1,127 @@
+{
+  "questionId": "js-tree-right-view-and-deepest-leaves",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertTree(root, name) {\n  const pending = [root];\n  while (pending.length > 0) {\n    const node = pending.pop();\n    if (node === null) {\n      continue;\n    }\n    if (typeof node !== 'object' || !Number.isInteger(node.value)) {\n      throw new TypeError(`${name} expects null or nodes { value, left, right } with an integer value and null or node children`);\n    }\n    pending.push(node.left, node.right);\n  }\n}\n\nfunction rightView(root) {\n  assertTree(root, 'rightView');\n  const view = [];\n  let level = root === null ? [] : [root];\n  while (level.length > 0) {\n    view.push(level[level.length - 1].value);\n    const below = [];\n    for (const node of level) {\n      if (node.left !== null) {\n        below.push(node.left);\n      }\n      if (node.right !== null) {\n        below.push(node.right);\n      }\n    }\n    level = below;\n  }\n  return view;\n}\n\nfunction deepestLeavesSum(root) {\n  assertTree(root, 'deepestLeavesSum');\n  let level = root === null ? [] : [root];\n  let lastSum = 0;\n  while (level.length > 0) {\n    let levelSum = 0;\n    const next = [];\n    for (const node of level) {\n      levelSum += node.value;\n      if (node.left !== null) {\n        next.push(node.left);\n      }\n      if (node.right !== null) {\n        next.push(node.right);\n      }\n    }\n    lastSum = levelSum;\n    level = next;\n  }\n  return lastSum;\n}\n\nconst binaryTree = { rightView, deepestLeavesSum };\nexport default binaryTree;\n",
+      "nodes": [
+        {
+          "id": "d1-check-the-whole-tree-first",
+          "title": "Check every node before answering",
+          "anchor": {
+            "lineStart": 8,
+            "lineEnd": 8,
+            "snippet": "if (typeof node !== 'object' || !Number.isInteger(node.value)) {"
+          },
+          "why": "A bad value or child can sit anywhere, also in a part of the tree the answer never reads, so the walk over every node runs before either answer is built.",
+          "alternative": "Check only the nodes that end up in the answer.",
+          "tradeoff": "Cheaper by a constant, but a bad value on a hidden leaf or an inner node slips through."
+        },
+        {
+          "id": "d2-last-node-of-the-depth",
+          "title": "Take the last node of each depth",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "view.push(level[level.length - 1].value);"
+          },
+          "why": "The nodes of a depth are kept from left to right, so the last one is the node you see from the right, wherever it hangs in the tree.",
+          "alternative": "Follow right pointers from the root.",
+          "tradeoff": "Shorter, but wrong as soon as a left subtree reaches deeper than the right side."
+        },
+        {
+          "id": "d3-children-left-before-right",
+          "title": "Collect the next depth from left to right",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "below.push(node.left);"
+          },
+          "why": "Pushing left children before right children keeps every depth in left-to-right order, which the last-node rule relies on.",
+          "alternative": "Push right before left and take the first node.",
+          "tradeoff": "Equivalent; the order just has to match the end you read."
+        },
+        {
+          "id": "d4-restart-the-sum-per-depth",
+          "title": "Restart the sum at every depth",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "let levelSum = 0;"
+          },
+          "why": "Only the deepest depth counts, and it is only known to be the deepest once its children turn out to be empty, so every depth computes its own sum.",
+          "alternative": "Measure the height first, then sum the nodes at that depth.",
+          "tradeoff": "Two passes instead of one, with the same O(n) total."
+        },
+        {
+          "id": "d5-keep-the-last-depth-sum",
+          "title": "Remember the sum of the last depth that had nodes",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "lastSum = levelSum;"
+          },
+          "why": "When the loop ends, the depth summed last had no children below it, so its nodes are exactly the deepest leaves.",
+          "alternative": "Sum every leaf as it is found.",
+          "tradeoff": "Counts leaves at every depth, which is a different and wrong answer."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertTree(root, name) {\n  const pending = [root];\n  while (pending.length > 0) {\n    const node = pending.pop();\n    if (node === null) {\n      continue;\n    }\n    if (typeof node !== 'object' || !Number.isInteger(node.value)) {\n      throw new TypeError(`${name} expects null or nodes { value, left, right } with an integer value and null or node children`);\n    }\n    pending.push(node.left, node.right);\n  }\n}\n\nfunction rightView(root) {\n  assertTree(root, 'rightView');\n  const view = [];\n  const look = (node, depth) => {\n    if (node === null) {\n      return;\n    }\n    if (depth === view.length) {\n      view.push(node.value);\n    }\n    look(node.right, depth + 1);\n    look(node.left, depth + 1);\n  };\n  look(root, 0);\n  return view;\n}\n\nfunction deepestLeavesSum(root) {\n  assertTree(root, 'deepestLeavesSum');\n  let deepest = -1;\n  let sum = 0;\n  const descend = (node, depth) => {\n    if (node === null) {\n      return;\n    }\n    if (node.left === null && node.right === null) {\n      if (depth > deepest) {\n        deepest = depth;\n        sum = node.value;\n      } else if (depth === deepest) {\n        sum += node.value;\n      }\n      return;\n    }\n    descend(node.left, depth + 1);\n    descend(node.right, depth + 1);\n  };\n  descend(root, 0);\n  return sum;\n}\n\nconst binaryTree = { rightView, deepestLeavesSum };\nexport default binaryTree;\n",
+      "nodes": [
+        {
+          "id": "d1-record-a-depth-once",
+          "title": "Record a depth the first time it is reached",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "if (depth === view.length) {"
+          },
+          "why": "The view has one entry per depth reached so far, so a depth equal to its length is new, and the first node to reach it is the one recorded.",
+          "alternative": "Check whether view[depth] is truthy.",
+          "tradeoff": "Breaks on a value of 0, which looks unset and gets overwritten."
+        },
+        {
+          "id": "d2-right-child-first",
+          "title": "Visit the right child before the left",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "look(node.right, depth + 1);"
+          },
+          "why": "With the right subtree first, the first node to reach any depth is the rightmost one at that depth.",
+          "alternative": "Visit left first and overwrite the entry for each depth.",
+          "tradeoff": "Also correct, because the last write per depth is then the rightmost node; it writes more often."
+        },
+        {
+          "id": "d3-a-deeper-leaf-restarts-the-sum",
+          "title": "Start a new sum at a deeper leaf",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "if (depth > deepest) {"
+          },
+          "why": "A leaf deeper than every leaf so far makes all earlier leaves irrelevant, so the sum restarts from its value.",
+          "alternative": "Collect every leaf with its depth and filter at the end.",
+          "tradeoff": "Same answer with a list of all leaves held in memory."
+        },
+        {
+          "id": "d4-equal-depth-adds",
+          "title": "Add leaves at the deepest depth so far",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "} else if (depth === deepest) {"
+          },
+          "why": "Several leaves can share the greatest depth, and each of them belongs in the sum.",
+          "alternative": "Keep only the first deepest leaf.",
+          "tradeoff": "Returns one leaf instead of the sum."
+        }
+      ]
+    }
+  }
+}

@@ -2538,6 +2538,22 @@
     ],
     "microsoft": [
       {
+        "id": "js-tree-right-view-and-deepest-leaves",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Binary Tree Right View and Deepest Leaves Sum",
+        "access": "free",
+        "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft SDE 2 frontend loop, July 2024",
+            "url": "https://leetcode.com/discuss/interview-experience/5456468/",
+            "publisher": "LeetCode",
+            "date": "2024-07"
+          }
+        ]
+      },
+      {
         "id": "js-promise-polyfill",
         "kind": "coding",
         "tech": "javascript",

@@ -9350,6 +9350,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-tree-right-view-and-deepest-leaves-depths',
+    questionId: 'js-tree-right-view-and-deepest-leaves',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['seen from the right', 'left subtree', 'greatest depth', 'zero and negative', 'known by construction', '200,000', 'at most 30 times']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-right-view-and-deepest-leaves-depths',
+      title: 'Think in depths, not in right pointers',
+      why: buildProgressAwareWhy(snapshot, 'The right view holds the rightmost node of every depth, which sits in a left subtree when the right side is shorter; the deepest leaves are the nodes of the last depth, not every leaf.'),
+      actions: [
+        'Go through the tree depth by depth, keeping each depth in left-to-right order: the last node of each depth goes into rightView, and the nodes of the last depth make up the sum.',
+        'Do not follow right pointers only: a root whose right child is a leaf can still show a node of its left subtree one depth lower.',
+        'Decide whether a depth is already recorded by its index or the array length, not by whether the stored value is truthy, so a value of 0 counts.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-tree-right-view-and-deepest-leaves-default',
+    questionId: 'js-tree-right-view-and-deepest-leaves',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-right-view-and-deepest-leaves-default',
+      title: 'Settle the tree contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check builds plain { value, left, right } nodes: an empty tree is null, and a node with a value that is not an integer, or with a child that is not null or a node, is bad input.'),
+      actions: [
+        'Return [] and 0 for null, and a new array from rightView on every call.',
+        'Throw a `TypeError` for a root that is not null or a node, and for any node in the tree with a non-integer value or a missing, undefined or non-node child, before answering.',
+        'Never write to the nodes; the checks freeze them.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

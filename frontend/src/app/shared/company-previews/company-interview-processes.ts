@@ -7129,6 +7129,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Right view of a binary tree',
         question: 'Return the right view of a binary tree: the nodes you see when you look at it from the right.',
         sources: [MICROSOFT_MS7],
+        practice: { label: 'Right view and deepest leaves of a binary tree', path: '/javascript/coding/js-tree-right-view-and-deepest-leaves' },
       },
       {
         id: 'linked-list-duplicates',
@@ -11138,6 +11139,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Sum of the deepest leaves',
         question: 'Return the sum of the deepest leaf nodes of a tree.',
         sources: [SERVICENOW_SN6],
+        practice: { label: 'Right view and deepest leaves of a binary tree', path: '/javascript/coding/js-tree-right-view-and-deepest-leaves' },
       },
       {
         id: 'merge-two-sorted-arrays',

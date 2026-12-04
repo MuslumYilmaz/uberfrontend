@@ -1144,19 +1144,6 @@
         "js"
       ]
     },
-    "js-async-await-example-when-promise-is-preferred": {
-      "id": "js-async-await-example-when-promise-is-preferred",
-      "title": "When is Promise preferred over async/await in JavaScript?",
-      "route": "/javascript/trivia/js-async-await-example-when-promise-is-preferred",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
     "js-async-race-conditions": {
       "id": "js-async-race-conditions",
       "title": "Async Race Conditions and Stale UI Updates",
@@ -2663,6 +2650,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-tree-right-view-and-deepest-leaves": {
+      "id": "js-tree-right-view-and-deepest-leaves",
+      "title": "Binary Tree Right View and Deepest Leaves Sum",
+      "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-trim-by-hand": {
@@ -13194,6 +13194,19 @@
               ]
             },
             {
+              "id": "js-tree-right-view-and-deepest-leaves",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2024-07"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
               "id": "js-promise-polyfill",
               "report": {
                 "publisher": "Taro",
@@ -13325,6 +13338,9 @@
               "id": "js-repeated-character-runs"
             },
             {
+              "id": "js-tree-right-view-and-deepest-leaves"
+            },
+            {
               "id": "js-word-break"
             },
             {
@@ -13338,9 +13354,6 @@
             },
             {
               "id": "js-arrow-vs-regular-functions"
-            },
-            {
-              "id": "js-async-await-example-when-promise-is-preferred"
             }
           ]
         }
@@ -15030,6 +15043,9 @@
               "rounds": [
                 "javascript-fundamentals"
               ]
+            },
+            {
+              "id": "js-tree-right-view-and-deepest-leaves"
             }
           ]
         }

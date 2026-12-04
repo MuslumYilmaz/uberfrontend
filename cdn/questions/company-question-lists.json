@@ -10770,8 +10770,11 @@
           "latest": "2024-07",
           "newUntil": "2024-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -12797,8 +12800,11 @@
           "latest": "2023-01",
           "newUntil": "2023-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
