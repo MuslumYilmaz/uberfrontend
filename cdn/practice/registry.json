@@ -3511,6 +3511,26 @@
     "assetRef": "questions/javascript/coding.json#js-autocomplete-engine"
   },
   {
+    "id": "js-best-time-to-buy-and-sell-stock",
+    "family": "question",
+    "title": "Best Time to Buy and Sell Stock",
+    "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "prices[i] is a stock's price on day i.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-best-time-to-buy-and-sell-stock"
+  },
+  {
     "id": "js-big-o-notation",
     "family": "question",
     "title": "Big-O Notation (Time and Space Complexity)",

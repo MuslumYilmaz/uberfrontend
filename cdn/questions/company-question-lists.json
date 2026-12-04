@@ -17971,8 +17971,11 @@
           "latest": "2022-11",
           "newUntil": "2023-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

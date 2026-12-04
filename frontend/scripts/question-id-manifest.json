@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:33:21.933Z",
+  "generatedAt": "2026-12-04T10:34:25.379Z",
   "entries": [
     {
       "tech": "angular",
@@ -930,6 +930,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-autocomplete-engine",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-best-time-to-buy-and-sell-stock",
       "file": "javascript/coding.json"
     },
     {

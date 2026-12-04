@@ -1170,6 +1170,19 @@
         "algo"
       ]
     },
+    "js-best-time-to-buy-and-sell-stock": {
+      "id": "js-best-time-to-buy-and-sell-stock",
+      "title": "Best Time to Buy and Sell Stock",
+      "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-bigint-data-type": {
       "id": "js-bigint-data-type",
       "title": "What is the BigInt data type in JavaScript?",
@@ -17532,6 +17545,9 @@
               "id": "js-add-two-promises"
             },
             {
+              "id": "js-best-time-to-buy-and-sell-stock"
+            },
+            {
               "id": "js-circular-linked-list"
             },
             {
@@ -17693,6 +17709,9 @@
             },
             {
               "id": "js-add-two-promises"
+            },
+            {
+              "id": "js-best-time-to-buy-and-sell-stock"
             },
             {
               "id": "js-binary-search-toolkit"
@@ -17944,6 +17963,9 @@
             },
             {
               "id": "react-select-compound-api"
+            },
+            {
+              "id": "js-best-time-to-buy-and-sell-stock"
             },
             {
               "id": "js-binary-search-toolkit"

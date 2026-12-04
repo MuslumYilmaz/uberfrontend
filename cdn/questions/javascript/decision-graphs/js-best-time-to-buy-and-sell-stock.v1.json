@@ -1,0 +1,127 @@
+{
+  "questionId": "js-best-time-to-buy-and-sell-stock",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertPrices(prices, name) {\n  if (!Array.isArray(prices)) {\n    throw new TypeError(`${name} expects an array of prices`);\n  }\n  for (const price of prices) {\n    if (typeof price !== 'number' || !Number.isFinite(price)) {\n      throw new TypeError(`${name} expects every price to be a finite number`);\n    }\n  }\n}\n\nfunction maxProfit(prices) {\n  assertPrices(prices, 'maxProfit');\n  let lowest = Infinity;\n  let best = 0;\n  for (const price of prices) {\n    if (price < lowest) {\n      lowest = price;\n    } else if (price - lowest > best) {\n      best = price - lowest;\n    }\n  }\n  return best;\n}\n\nfunction bestTrade(prices) {\n  assertPrices(prices, 'bestTrade');\n  let lowest = Infinity;\n  let lowestDay = -1;\n  const best = { buy: 0, sell: 0, profit: 0 };\n  for (let day = 0; day < prices.length; day++) {\n    const price = prices[day];\n    if (price < lowest) {\n      lowest = price;\n      lowestDay = day;\n      continue;\n    }\n    const profit = price - lowest;\n    if (profit > best.profit) {\n      best.buy = lowestDay;\n      best.sell = day;\n      best.profit = profit;\n    }\n  }\n  return best.profit > 0 ? best : null;\n}\n\nconst stock = { maxProfit, bestTrade };\nexport default stock;\n",
+      "nodes": [
+        {
+          "id": "d1-start-the-minimum-at-infinity",
+          "title": "Start the lowest price at Infinity",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "  let lowest = Infinity;"
+          },
+          "why": "The first price is then a strict new low, so day 0 becomes the first candidate buy day without a special case, an empty array falls straight through to 0, and no finite price, however large, sits above the starting value.",
+          "alternative": "Start with prices[0] and loop from day 1.",
+          "tradeoff": "Equivalent, but it needs a guard for the empty array and repeats the first price in two places."
+        },
+        {
+          "id": "d2-new-low-is-not-a-sell-day",
+          "title": "A strictly lower price becomes the buy candidate and nothing else",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "      lowestDay = day;"
+          },
+          "why": "Selling on a day that is the lowest so far cannot make a profit, and the strict comparison keeps the earliest of equal lows, which the tie rule asks for.",
+          "alternative": "Update the minimum with <= so the latest equal low wins.",
+          "tradeoff": "That moves the buy day later on ties and breaks the stated rule."
+        },
+        {
+          "id": "d3-profit-against-the-lowest-earlier-price",
+          "title": "Measure each later day against the lowest earlier price only",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "    const profit = price - lowest;"
+          },
+          "why": "For a fixed sell day the cheapest earlier day is the only buy day that can matter, so one subtraction replaces a scan over every earlier day.",
+          "alternative": "Compare each sell day with every earlier day.",
+          "tradeoff": "Correct but quadratic; one hundred thousand prices take billions of steps."
+        },
+        {
+          "id": "d4-replace-only-on-a-strictly-larger-profit",
+          "title": "Replace the best trade only on a strictly larger profit",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "    if (profit > best.profit) {"
+          },
+          "why": "An equal profit found later would move the days later; the strict comparison keeps the first pair that reached the best profit.",
+          "alternative": "Use >= to prefer the most recent trade.",
+          "tradeoff": "Also deterministic, but the opposite of the stated tie rule."
+        },
+        {
+          "id": "d5-null-when-no-profit",
+          "title": "Return null when the best profit stayed at 0",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "  return best.profit > 0 ? best : null;"
+          },
+          "why": "Empty, single, flat and falling inputs all leave the record untouched, so one check at the end covers every no-profit case.",
+          "alternative": "Return the record with profit 0 and let the caller decide.",
+          "tradeoff": "That invents a buy and sell day for a trade that should not happen."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertPrices(prices, name) {\n  if (!Array.isArray(prices)) {\n    throw new TypeError(`${name} expects an array of prices`);\n  }\n  for (const price of prices) {\n    if (typeof price !== 'number' || !Number.isFinite(price)) {\n      throw new TypeError(`${name} expects every price to be a finite number`);\n    }\n  }\n}\n\nfunction bestTrade(prices) {\n  assertPrices(prices, 'bestTrade');\n  let start = 0;\n  let running = 0;\n  const best = { buy: 0, sell: 0, profit: 0 };\n  for (let day = 1; day < prices.length; day++) {\n    running += prices[day] - prices[day - 1];\n    if (running < 0) {\n      running = 0;\n      start = day;\n    } else if (running > best.profit) {\n      best.buy = start;\n      best.sell = day;\n      best.profit = running;\n    }\n  }\n  return best.profit > 0 ? best : null;\n}\n\nfunction maxProfit(prices) {\n  assertPrices(prices, 'maxProfit');\n  const trade = bestTrade(prices);\n  return trade === null ? 0 : trade.profit;\n}\n\nconst stock = { maxProfit, bestTrade };\nexport default stock;\n",
+      "nodes": [
+        {
+          "id": "d1-sum-the-daily-changes",
+          "title": "Accumulate the daily changes from the start day",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "    running += prices[day] - prices[day - 1];"
+          },
+          "why": "The changes between two days add up to the price difference, so a running sum from the start day is the profit of buying then and selling today.",
+          "alternative": "Subtract today's price from the start day's price directly.",
+          "tradeoff": "Equivalent here; the running sum is the form that generalises to other maximum-run questions."
+        },
+        {
+          "id": "d2-restart-when-the-run-goes-negative",
+          "title": "Restart the run when it drops below zero",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "    if (running < 0) {"
+          },
+          "why": "A negative run means today is cheaper than the start day, so every later trade does better starting today; the strict test keeps the start where it was on an equal price, which is the earliest-days rule.",
+          "alternative": "Restart on <= 0.",
+          "tradeoff": "That moves the buy day to a later equal low and breaks the tie rule."
+        },
+        {
+          "id": "d3-record-start-and-today",
+          "title": "Record the start day and today when the run is a new best",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "      best.buy = start;"
+          },
+          "why": "The run's start is the buy day and today is the sell day; recording them only on a strictly larger run keeps the earliest pair.",
+          "alternative": "Track only the best sum and recover the days afterwards.",
+          "tradeoff": "Recovering the days needs a second pass or extra bookkeeping."
+        },
+        {
+          "id": "d4-read-profit-from-the-trade",
+          "title": "Let maxProfit read the profit off the trade",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "  return trade === null ? 0 : trade.profit;"
+          },
+          "why": "The two questions share one pass; keeping a single loop avoids two copies of the same invariant.",
+          "alternative": "Keep a separate two-variable loop for maxProfit.",
+          "tradeoff": "Slightly faster, but two loops to keep in step."
+        }
+      ]
+    }
+  }
+}

@@ -8990,6 +8990,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-best-time-to-buy-and-sell-stock-running-minimum',
+    questionId: 'js-best-time-to-buy-and-sell-stock',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['single trade', 'buy and sell days', 'no later day', 'after buying', 'profits tie', 'decimal prices', 'very large prices', 'hundred thousand', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-best-time-to-buy-and-sell-stock-running-minimum',
+      title: 'Carry the lowest price so far through one pass',
+      why: buildProgressAwareWhy(snapshot, 'For each sell day the only buy day that matters is the cheapest earlier one, so a running minimum replaces the search over every pair; the days come from remembering the index of that minimum.'),
+      actions: [
+        'Walk the prices once: a strictly lower price becomes the new buy candidate (remember its day); otherwise compare price minus the lowest with the best profit.',
+        'Replace the best trade only when the profit is strictly larger, so ties keep the earliest buy day and then the earliest sell day.',
+        'Return 0 and null when the best profit never rose above 0; never sell before buying and never compare only adjacent days.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-best-time-to-buy-and-sell-stock-default',
+    questionId: 'js-best-time-to-buy-and-sell-stock',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-best-time-to-buy-and-sell-stock-default',
+      title: 'Settle the shape of the answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a number from maxProfit and either null or { buy, sell, profit } with day indices from bestTrade.'),
+      actions: [
+        'bestTrade returns day indices, not prices, and null (not an object with profit 0) when no later day is higher.',
+        'Throw a `TypeError` for a non-array or any price that is not a finite number, before any work.',
+        'Do not change the prices array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

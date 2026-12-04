@@ -730,6 +730,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Best Time to Buy and Sell Stock",
+    "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
     "route": "/javascript/coding/js-binary-search-toolkit"
   },

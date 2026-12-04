@@ -5626,6 +5626,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Best stock buy and sell days',
         question: 'Find the best day to buy and the best later day to sell a stock (LeetCode Best Time to Buy and Sell Stock).',
         sources: [WALMART_W55_FE],
+        practice: { label: 'Best time to buy and sell stock', path: '/javascript/coding/js-best-time-to-buy-and-sell-stock' },
       },
       {
         id: 'hoisting-callback-hell-es6',

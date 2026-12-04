@@ -1,0 +1,56 @@
+{
+  "id": "js-best-time-to-buy-and-sell-stock",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e517aacdbbb2343e4ac786c07b8f6c934a55ace9ee7e393dd274e3e7bb6335e0",
+  "pageHash": "104783ccd73be70d0e8da93f012e1ae70766a5ae084fc3bc8d0a84a48008acbe",
+  "checksHash": "327c4a323e1f10343a72d1f7677cd7ba51a83a5c4dfae2873c201796cc1248ec",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision: a best-trade update that needs a later profit to be larger by a relative margin (so 1.0000000001 loses to 1) is not caught, while absolute tolerances of 1e-9 and Number.EPSILON are, by the 1e-12 and 1e-20 profits in 'handles decimal prices'. The unchanged-array check, frozen array included, uses arrays of 3 to 6 prices, so a change made only to long arrays is not caught, and every invalid value in the checks sits within the first three positions, so a validator that reads only the start of a long array is not caught either.",
+    "C4": "The TypeError check runs every invalid input, the empty slot of a sparse array included, through both functions under a name that says what it measures, and the decimal check holds every decimal-price case; splitting them would add check names without catching a new mistake. Hint needles checked by hand: each needle of the specific rule is a substring of a current check name, and the default rule, which matches every failure, covers the TypeError and unchanged-array checks."
+  }
+}
