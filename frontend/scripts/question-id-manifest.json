@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:54:57.335Z",
+  "generatedAt": "2026-12-04T20:56:01.348Z",
   "entries": [
     {
       "tech": "angular",
@@ -960,6 +960,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-capitalize-words",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-card-transaction-validation",
       "file": "javascript/coding.json"
     },
     {

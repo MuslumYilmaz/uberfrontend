@@ -266,6 +266,7 @@
 /javascript/coding/js-binary-search-toolkit
 /javascript/coding/js-build-tree-from-flat-list
 /javascript/coding/js-capitalize-words
+/javascript/coding/js-card-transaction-validation
 /javascript/coding/js-chainable-ride-queue
 /javascript/coding/js-circular-linked-list
 /javascript/coding/js-color-contrast-ratio

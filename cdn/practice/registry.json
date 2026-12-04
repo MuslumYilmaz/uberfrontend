@@ -7714,6 +7714,28 @@
     "assetRef": "questions/javascript/coding.json#js-validate-username"
   },
   {
+    "id": "js-card-transaction-validation",
+    "family": "question",
+    "title": "Virtual Card and Transaction Validation",
+    "route": "/javascript/coding/js-card-transaction-validation",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two JavaScript validators for a virtual card network that return every reason a card or a transaction fails, in a fixed order: the card number's length, prefix and Luhn checksum, the expiry and the status, then the amount, the currency, a merchant lock and the per-transaction and daily limits.",
+    "tags": [
+      "algorithms",
+      "validation",
+      "strings",
+      "numbers",
+      "date-time",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-card-transaction-validation"
+  },
+  {
     "id": "js-ways-to-climb-stairs",
     "family": "question",
     "title": "Ways to Climb a Staircase",

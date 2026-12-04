@@ -1,0 +1,57 @@
+{
+  "id": "js-card-transaction-validation",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "c2f3a929386c6a30ac0ffdd3e50030d2495c40058202d502ebcc3451a93f6d14",
+  "pageHash": "28c8f26ef7d0f4267a19616654d3bda39aa1d539f331ed6d01158198733444fc",
+  "checksHash": "91df3e51a69036689ecd41b9ffcc5d19f55d0d683fd1917815fd38ff99131cfd",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three gaps stay open after two rounds: amounts written in exponent notation, such as 1e-7, are not sampled, so counting decimals on the amount's string form passes; the daily limit is never checked against an amount with more than two decimals, so skipping only the per-transaction limit for such an amount passes; and the 2221 to 2720 range is never sampled, so accepting it as a prefix passes. The mistakes found in round 1 (a lock to the empty string, prefix 50, a bad date next to an unreadable expiry) are now fixtures.",
+    "B4": "The rule that both limits are skipped after amount-precision is tested for the per-transaction limit only (500.005 against 500), not for the daily limit, and exponent-notation amounts are neither stated nor sampled; every other stated rule has a check.",
+    "B2": "The page states the money rules precisely: it names the unit (whole cents) and the floating-point trap so that values such as 19.99 and ten payments of 4.10 have one reading, and it gives no code for either. All three blind solvers passed every check in both rounds."
+  }
+}

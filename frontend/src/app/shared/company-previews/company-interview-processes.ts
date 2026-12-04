@@ -16800,6 +16800,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Virtual card transaction validation',
         question: 'A code-based case on a virtual credit card network: check whether its cards and transactions are valid.',
         sources: [CAPITALONE_CO16_FULLSTACK_2025, CAPITALONE_CO34_COMMENTS_2026],
+        practice: { label: 'Virtual card and transaction validation', path: '/javascript/coding/js-card-transaction-validation' },
       },
       {
         id: 'ec2-cost-table-debug',

@@ -9854,6 +9854,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-card-transaction-validation-rules',
+    questionId: 'js-card-transaction-validation',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['length, prefix and checksum', 'only the format', 'expiry month', 'stated order', 'two decimals', 'merchant lock', 'daily limits', 'whole cents', 'known by construction', '200,000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-card-transaction-validation-rules',
+      title: 'Collect every reason in order, and count money in cents',
+      why: buildProgressAwareWhy(snapshot, 'Each failing check compares a whole list of reasons: every rule runs in the stated order, a rule is skipped only when an earlier failure makes it meaningless, and money is compared in whole cents.'),
+      actions: [
+        'Push each failed code onto one array in the stated order instead of returning at the first failure.',
+        'Skip length, prefix and checksum for a number that is not all digits, the expiry comparison for an unreadable expiry, and both limits for an invalid or over-precise amount.',
+        'Convert amounts and limits with Math.round(value * 100) before comparing, and only count history entries dated the same day as the transaction.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-card-transaction-validation-default',
+    questionId: 'js-card-transaction-validation',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-card-transaction-validation-default',
+      title: 'Start with the shape of the result',
+      why: buildProgressAwareWhy(snapshot, 'Both functions return a new array of reason codes, [] for a valid card or transaction, and throw a TypeError only for arguments they cannot read.'),
+      actions: [
+        'Return [] for the valid card and transaction at the top of the tests before adding any rule.',
+        'Throw a `TypeError` when a card or transaction is not an object, history is not an array, or a date is not a real YYYY-MM-DD day.',
+        'Report a wrong field value, such as a number with spaces, as a reason code rather than an exception.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

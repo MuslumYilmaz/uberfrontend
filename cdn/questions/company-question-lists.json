@@ -5493,8 +5493,11 @@
           "latest": "2026-02",
           "newUntil": "2026-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-card-transaction-validation",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
