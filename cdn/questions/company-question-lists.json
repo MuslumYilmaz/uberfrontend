@@ -3427,7 +3427,10 @@
           "newUntil": "2022-07-30",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/react/trivia/react-redux-connect-how-it-works",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

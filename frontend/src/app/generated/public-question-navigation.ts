@@ -1900,6 +1900,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
+    "title": "How does react-redux's connect() pass store data into a component?",
+    "route": "/react/trivia/react-redux-connect-how-it-works"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
     "title": "How does React’s concurrent rendering improve performance?",
     "route": "/react/trivia/react-concurrent-rendering"
   },

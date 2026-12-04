@@ -9667,6 +9667,31 @@
     "assetRef": "questions/react/trivia.json#react-component-library-theming"
   },
   {
+    "id": "react-redux-connect-how-it-works",
+    "family": "question",
+    "title": "How does react-redux's connect() pass store data into a component?",
+    "route": "/react/trivia/react-redux-connect-how-it-works",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "connect() is a higher-order component.",
+    "tags": [
+      "react",
+      "state-management",
+      "store",
+      "hoc",
+      "context",
+      "subscriptions",
+      "selectors",
+      "hooks",
+      "performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-redux-connect-how-it-works"
+  },
+  {
     "id": "react-concurrent-rendering",
     "family": "question",
     "title": "How does React’s concurrent rendering improve performance?",

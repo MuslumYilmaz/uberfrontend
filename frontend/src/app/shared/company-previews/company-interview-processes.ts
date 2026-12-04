@@ -18838,6 +18838,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: "Why can react-redux's connect pass data into a component? Asked in the first round, beside hooks and higher-order components.",
         open: true,
         sources: [BINANCE_B4_INTERVIEWTW_2022],
+        practice: { label: 'How connect passes store data', path: '/react/trivia/react-redux-connect-how-it-works' },
       },
       {
         id: 'react-memo-and-usememo',

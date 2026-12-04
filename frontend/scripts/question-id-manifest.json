@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T21:08:19.826Z",
+  "generatedAt": "2026-12-04T21:09:33.079Z",
   "entries": [
     {
       "tech": "angular",
@@ -3006,6 +3006,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-pure-function-of-props-and-state",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-redux-connect-how-it-works",
       "file": "react/trivia.json"
     },
     {

@@ -619,6 +619,7 @@
 /react/trivia/react-phone-screen-search-bar-rehearsal
 /react/trivia/react-portals
 /react/trivia/react-pure-function-of-props-and-state
+/react/trivia/react-redux-connect-how-it-works
 /react/trivia/react-render-nothing-return-value
 /react/trivia/react-render-props-vs-hocs
 /react/trivia/react-render-vs-commit-phase
