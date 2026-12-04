@@ -362,6 +362,7 @@
 /javascript/coding/js-set-by-path-2
 /javascript/coding/js-shallow-clone
 /javascript/coding/js-sleep
+/javascript/coding/js-spreadsheet-evaluation
 /javascript/coding/js-stack-queue-implementation
 /javascript/coding/js-storage-ttl-cache
 /javascript/coding/js-stream-to-text

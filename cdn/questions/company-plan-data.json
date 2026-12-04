@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 78,
+      "javascript": 79,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1128,19 +1128,6 @@
       "minutes": 15,
       "focus": [
         "algo",
-        "js"
-      ]
-    },
-    "js-arrow-vs-regular-functions": {
-      "id": "js-arrow-vs-regular-functions",
-      "title": "Arrow functions vs regular functions in JavaScript",
-      "route": "/javascript/trivia/js-arrow-vs-regular-functions",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
         "js"
       ]
     },
@@ -2520,6 +2507,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-spreadsheet-evaluation": {
+      "id": "js-spreadsheet-evaluation",
+      "title": "Evaluate a Spreadsheet of Cell References",
+      "route": "/javascript/coding/js-spreadsheet-evaluation",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-stack-queue-implementation": {
@@ -13371,6 +13371,19 @@
               ]
             },
             {
+              "id": "js-spreadsheet-evaluation",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-06"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
               "id": "js-word-break",
               "report": {
                 "publisher": "LeetCode",
@@ -13474,6 +13487,9 @@
               "id": "js-repeated-character-runs"
             },
             {
+              "id": "js-spreadsheet-evaluation"
+            },
+            {
               "id": "js-tree-right-view-and-deepest-leaves"
             },
             {
@@ -13487,9 +13503,6 @@
             },
             {
               "id": "react-chessboard-click-highlight"
-            },
-            {
-              "id": "js-arrow-vs-regular-functions"
             }
           ]
         }

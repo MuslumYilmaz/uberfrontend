@@ -50,9 +50,9 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 0
     },
     "javascript": {
-      "total": 137,
+      "total": 138,
       "free": 59,
-      "premium": 78,
+      "premium": 79,
       "premiumHard": 14
     },
     "debug": {

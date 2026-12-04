@@ -90,6 +90,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-selector-polyfill-matches-1",
   "/javascript/coding/js-selector-polyfill-qsa-3",
   "/javascript/coding/js-set-by-path-2",
+  "/javascript/coding/js-spreadsheet-evaluation",
   "/javascript/coding/js-stack-queue-implementation",
   "/javascript/coding/js-streaming-ndjson-parser",
   "/javascript/coding/js-sum-tree-values",

@@ -4637,6 +4637,26 @@
     "assetRef": "questions/javascript/trivia.json#js-esm-vs-cjs"
   },
   {
+    "id": "js-spreadsheet-evaluation",
+    "family": "question",
+    "title": "Evaluate a Spreadsheet of Cell References",
+    "route": "/javascript/coding/js-spreadsheet-evaluation",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Implement evaluateSheet in JavaScript: each cell of a small spreadsheet holds a number or an expression that adds and subtracts other cells, and the function returns a new sheet of plain numbers, with cycles, bad references and malformed expressions reported as errors.",
+    "tags": [
+      "algorithms",
+      "parsing",
+      "recursion",
+      "strings"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-spreadsheet-evaluation"
+  },
+  {
     "id": "js-event-emitter-mini",
     "family": "question",
     "title": "Event Emitter (Mini Implementation)",

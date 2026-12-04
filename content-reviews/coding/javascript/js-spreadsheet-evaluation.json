@@ -1,0 +1,56 @@
+{
+  "id": "js-spreadsheet-evaluation",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "ee87dac14143482f55ddf3c162797d1550765d49d9335c9aceddd0436efc69ed",
+  "pageHash": "d6c2d0ecc7a61ae00cabb48f84281df7729beb171d5630694fac2563b5ee77e3",
+  "checksHash": "c76b9b30cc75dfb6ae1c6ec39313ce7857301a61fa58ed37560489686f38f764",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: three gaps stay open. The size check has no time bound, because the Node runner cannot interrupt synchronous code and checks do not time themselves: a solution that re-evaluates each top-level cell's references from scratch took about 2.2 seconds on it in Node, which the site's time limit of about a second stops, but the Node runner passes it. Chains of references are at most 300 cells deep, so a cycle check that gives up past a fixed depth above 300 is not caught; a deeper chain would push a correct recursive evaluator, the reference included, past 1,000 nested calls, which the checks avoid. Tabs, line breaks and other whitespace fall under 'any other character' on the page, but no check uses them, so a parser that trims all whitespace passes. C4: the SyntaxError check loops over its inputs, so a failure names the expected error but not the input that caused it. All nine hint needles were checked locally against the current check names, and the default hint covers the error checks.",
+    "C4": "A4: three gaps stay open. The size check has no time bound, because the Node runner cannot interrupt synchronous code and checks do not time themselves: a solution that re-evaluates each top-level cell's references from scratch took about 2.2 seconds on it in Node, which the site's time limit of about a second stops, but the Node runner passes it. Chains of references are at most 300 cells deep, so a cycle check that gives up past a fixed depth above 300 is not caught; a deeper chain would push a correct recursive evaluator, the reference included, past 1,000 nested calls, which the checks avoid. Tabs, line breaks and other whitespace fall under 'any other character' on the page, but no check uses them, so a parser that trims all whitespace passes. C4: the SyntaxError check loops over its inputs, so a failure names the expected error but not the input that caused it. All nine hint needles were checked locally against the current check names, and the default hint covers the error checks."
+  }
+}

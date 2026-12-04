@@ -7077,6 +7077,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Given a 3 by 3 sheet whose cells hold numbers or expressions such as a1+b1, copy it into another sheet in which every expression is replaced by the number it evaluates to.',
         sources: [MICROSOFT_MS2],
+        practice: { label: 'Evaluate a small spreadsheet', path: '/javascript/coding/js-spreadsheet-evaluation' },
       },
       {
         id: 'promise-memoization-lru',

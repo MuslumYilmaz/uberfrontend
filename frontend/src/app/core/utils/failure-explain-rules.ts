@@ -9602,6 +9602,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-spreadsheet-evaluation-order',
+    questionId: 'js-spreadsheet-evaluation',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['evaluates to', 'later cells', 'left to right', 'letter case', 'several expressions share', 'outside the sheet', 'cycle of references', '300-row', 'step-by-step model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-spreadsheet-evaluation-order',
+      title: 'Evaluate references first, remember results, mark the path',
+      why: buildProgressAwareWhy(snapshot, 'An expression can only be added up once the cells it names have values, so evaluate those first and store each finished value; a cell met again while it is still being worked out means the references loop back.'),
+      actions: [
+        'Split each expression into signed terms and add them from left to right; a term is a reference or a number.',
+        'Keep three states per cell: not started, in progress and done. Return a done value at once and throw a `ReferenceError` on a cell in progress.',
+        'A reference to row 0 or past the last row or column is a `ReferenceError` too; the column letter may be either case.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-spreadsheet-evaluation-default',
+    questionId: 'js-spreadsheet-evaluation',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-spreadsheet-evaluation-default',
+      title: 'Settle the contract before evaluating',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a new grid of numbers with the sheet left as it was, and a specific error type for each kind of problem.'),
+      actions: [
+        'Check that sheet is an array of equal-length row arrays holding finite numbers or strings before evaluating anything; throw a `TypeError` otherwise.',
+        'Throw a `SyntaxError` for an expression that is not terms joined by + or -, such as `a1+`, `-3`, `2.` or `1e3`.',
+        'Build new row arrays for the result; never write to the sheet or its rows.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
