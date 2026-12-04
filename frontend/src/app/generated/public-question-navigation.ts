@@ -1630,6 +1630,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Where should a single-page app keep its OAuth tokens?",
+    "route": "/javascript/trivia/js-spa-oauth-token-storage"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Which current web technologies do you know, such as service workers?",
     "route": "/javascript/trivia/js-service-workers-modern-web-apis"
   },

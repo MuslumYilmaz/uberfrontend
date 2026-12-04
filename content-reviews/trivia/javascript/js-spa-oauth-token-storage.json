@@ -1,0 +1,147 @@
+{
+  "contentId": "js-spa-oauth-token-storage",
+  "tech": "javascript",
+  "query": "where to store oauth tokens spa localstorage vs cookie",
+  "reviewedAt": "2026-12-04",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "manual",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A web search on 2026-12-04 returned no greatfrontend.com page about OAuth token architecture for SPAs; their nearest quiz question compares cookies, sessionStorage and localStorage, which our separate storage comparison page already targets, so it would be a weaker comparator than the three chosen. The site also refuses automated fetches from this machine, so its text could not be read."
+  },
+  "competitors": [
+    {
+      "label": "Auth0 Docs: Token Storage",
+      "url": "https://auth0.com/docs/secure/security-guidance/data-security/token-storage",
+      "category": "canonical_docs",
+      "selectionReason": "The vendor page most results and forum answers point to for the SPA token-storage question; it states Auth0's in-memory default and the no-tokens case.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Auth0's page is broader across app types, but for this interview question ours is stronger because it maps each choice to an RFC 10017 section, gives a working fetch wrapper and a Set-Cookie line, and explains the attack that no storage choice can fix.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Section 6.1.3.3.2 says the BFF SHOULD require a custom request header so that every cross-origin call has to pass a CORS preflight, and that the BFF MUST check the header on every incoming request."
+        ],
+        "followUpConfusion": [
+          "The confidential client is what defeats the fresh-token attack in the first two patterns. Even if the script steals an authorization code, it has no client credentials to exchange it (6.1.4.2, 6.2.4.2)."
+        ]
+      },
+      "theirStrengths": [
+        "Covers Next.js static sites, traditional web apps, native apps and SPAs on one page, and states the in-memory plus Web Worker default plainly."
+      ],
+      "theirGaps": [
+        "Never mentions the fresh-token attack or the CSRF and SameSite rules a cookie session needs; the SDK is the answer to most questions, with no code or header-level detail."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Says a SPA that calls only an API able to share cookies with it needs no tokens, because OAuth adds attack vectors without value there, and splits the remaining SPA cases by whether a backend can handle the API calls; this matches our section 7.1 and BFF framing, so the criterion stays close."
+        ],
+        "actionableExamples": [
+          "Points to the Auth0 SPA SDK, in-memory storage through Web Workers and closures, and a dashboard setting for token expiration; it shows no request, cookie or header example."
+        ],
+        "followUpConfusion": [
+          "Explains why localStorage persists across tabs yet is readable by any XSS, including third-party scripts, and recommends SRI and fewer third-party scripts; it does not cover a script requesting its own tokens or the subdomain limit of SameSite."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one paragraph on the static-hosting plus serverless deployment split that Auth0 and RFC 10017 section 6.1.2.5 both describe and we only imply."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Curity: The Token Handler Pattern for SPAs",
+      "url": "https://curity.io/resources/learn/the-token-handler-pattern/",
+      "category": "tutorial_reference",
+      "selectionReason": "The most detailed public write-up of the BFF idea for SPAs, with the OAuth agent and OAuth proxy split, diagrams and deployment advice.",
+      "verdicts": {
+        "realWorldUseCases": "theirs",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "ourEvidence": {
+        "followUpConfusion": [
+          "HttpOnly stops the script from reading the cookie, which prevents the escalation from client hijacking to session hijacking (6.1). It does not stop the script from calling your API with the cookie attached (5.1.4).",
+          "The confidential client is what defeats the fresh-token attack in the first two patterns. Even if the script steals an authorization code, it has no client credentials to exchange it (6.1.4.2, 6.2.4.2)."
+        ],
+        "actionableExamples": [
+          "what you write by hand is the session check, the header check, the allowlist and the cookie-to-token swap"
+        ]
+      },
+      "theirStrengths": [
+        "Deepest treatment of the BFF idea as a production pattern: CDN-hosted SPA, separate OAuth agent and proxy, SSO and the loss of third-party cookies, with diagrams and linked code examples."
+      ],
+      "theirGaps": [
+        "Vendor framing around its own token handler; it does not quote RFC keyword levels, does not name the token-mediating backend as a middle option and does not list the RFC's discouraged patterns."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Explains the move from monoliths and cookie sessions to CDN-hosted SPAs calling APIs, why access and refresh tokens in the browser are exposed to XSS, how third-party cookie removal breaks silent refresh, and how the token handler splits into an OAuth agent and an OAuth proxy deployed next to the SPA; this is more concrete about production deployment than our page."
+        ],
+        "actionableExamples": [
+          "Architecture diagrams plus links to runnable code examples and demos in separate repositories; the article itself has no inline snippet, while ours carries the frontend fetch wrapper, a server-side BFF sketch with the allowlist and header checks, the Set-Cookie line and the checklist on the page."
+        ],
+        "followUpConfusion": [
+          "Covers cookie-session security limits and XSS consequences as part of the architecture story, but it does not walk through the wrong answers one by one: nothing on a script requesting fresh tokens as its own client, on the subdomain limit of SameSite, on JavaScript-written cookies or on the service-worker vault idea, which our page answers with the RFC section for each."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Describe one concrete deployment: SPA on a CDN, BFF as serverless functions on the same site, and what changes for CORS and cookies."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      },
+      "winReason": "Curity is deeper on the production deployment of its token handler, which keeps realWorldUseCases theirs. Our page now carries the client wrapper, a server-side BFF sketch with the RFC's allowlist and header rules inline, the Set-Cookie line and a wrong-answer walk-through with the correcting section for each, so the examples and follow-up criteria are ours."
+    },
+    {
+      "label": "Stack Overflow: Single page application with HttpOnly cookie-based authentication and session management",
+      "url": "https://stackoverflow.com/questions/42824415/single-page-application-with-httponly-cookie-based-authentication-and-session-management",
+      "category": "community_qna",
+      "selectionReason": "The highest-voted Stack Overflow thread the natural query returns; it frames the SPA cookie-session question the way candidates meet it.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Against a single community thread the win is fair: the thread has one working cross-origin cookie snippet, while ours covers the three RFC patterns, the attack model and a BFF checklist.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Section 6 presents the patterns in decreasing order of security. The confidential client is the detail that separates the first two from the third."
+        ],
+        "followUpConfusion": [
+          "The row that matters is the third one. Every \"where do I store the token\" debate assumes the attacker wants your token. The attacker can simply get their own."
+        ]
+      },
+      "theirStrengths": [
+        "A concrete cross-origin cookie setup that works, with the wildcard-origin mistake called out."
+      ],
+      "theirGaps": [
+        "A 2017 thread with two answers; no threat model, no architecture comparison and no current best practice."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The question lists one developer's requirements (revocable logins, Ajax-only authentication, cross-domain) and the top answer shows a Vue and PHP cookie login; it never classifies architectures or says when tokens are needed at all."
+        ],
+        "actionableExamples": [
+          "The top answer shows the exact server headers (a specific Access-Control-Allow-Origin plus Access-Control-Allow-Credentials: true) and the client credentials flag, which our page only names."
+        ],
+        "followUpConfusion": [
+          "Neither the question nor the answers cover a script requesting fresh tokens, the subdomain limit of SameSite, or what to do without a BFF."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Show the server-side CORS response headers for a cross-origin BFF next to the fetch wrapper, as the Stack Overflow answer does."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

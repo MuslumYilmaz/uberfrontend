@@ -8113,6 +8113,28 @@
     "assetRef": "questions/javascript/trivia.json#js-variables-stack-heap-memory"
   },
   {
+    "id": "js-spa-oauth-token-storage",
+    "family": "question",
+    "title": "Where should a single-page app keep its OAuth tokens?",
+    "route": "/javascript/trivia/js-spa-oauth-token-storage",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The storage debate (localStorage, cookie or memory) is downstream of the architecture.",
+    "tags": [
+      "authentication",
+      "security",
+      "cookies",
+      "spa",
+      "browser",
+      "http"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-spa-oauth-token-storage"
+  },
+  {
     "id": "js-service-workers-modern-web-apis",
     "family": "question",
     "title": "Which current web technologies do you know, such as service workers?",

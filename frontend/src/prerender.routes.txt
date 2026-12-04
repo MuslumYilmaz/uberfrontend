@@ -470,6 +470,7 @@
 /javascript/trivia/js-separation-of-concerns-single-file-components
 /javascript/trivia/js-service-workers-modern-web-apis
 /javascript/trivia/js-shallow-vs-deep-copy
+/javascript/trivia/js-spa-oauth-token-storage
 /javascript/trivia/js-spread-vs-rest-parameters
 /javascript/trivia/js-static-vs-dynamic-typing
 /javascript/trivia/js-structure-new-repository

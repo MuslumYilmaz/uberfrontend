@@ -15108,5 +15108,310 @@
       "correctOptionId": "check-what-the-click-hits",
       "rereadPrompt": "Not quite. A test that calls `click()` proves the handler, not the path a real click takes. Real clicks are hit-tested first, so check what sits at the button's position and its `pointer-events`, `disabled` and `inert` state, then cover it with a test that clicks like a user. A huge z-index cannot lift the button out of a lower stacking context."
     }
+  },
+  {
+    "id": "js-spa-oauth-token-storage",
+    "title": "Where should a single-page app keep its OAuth tokens?",
+    "description": "The storage debate (localStorage, cookie or memory) is downstream of the architecture. RFC 10017 ranks BFF, token-mediating backend and browser-based client in that order, and explains why malicious script can obtain fresh tokens whatever you store. Strong answers pick the pattern first and know the BFF's cookie, CSRF and proxy rules.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "authentication",
+      "security",
+      "cookies",
+      "spa",
+      "browser",
+      "http"
+    ],
+    "importance": 4,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\nInterviewers ask where to store OAuth tokens in a single-page app because the usual answers (localStorage, a cookie, memory) are all wrong starting points. Start one level up. RFC 10017, the IETF best current practice for OAuth 2.0 in browser-based applications (published August 2026), describes three architectures in decreasing order of security:\n\n1. **Backend for Frontend (BFF).** A small server component is the OAuth client. It holds the access and refresh tokens, the browser holds only an HttpOnly session cookie, and every API call goes through the BFF, which swaps the cookie for the access token.\n2. **Token-mediating backend.** The server is still the OAuth client and keeps the refresh token, but it hands the access token to the browser, which calls the APIs directly.\n3. **Browser-based OAuth client.** The JavaScript app is the OAuth client. It runs Authorization Code with PKCE and holds both tokens itself.\n\nThe storage question only exists in the second and third patterns, and no storage choice closes the biggest hole: script running in your origin can start a silent authorization flow and obtain fresh tokens, exactly as your app does (RFC 10017, section 5.1.3). That is why the RFC calls the BFF \"strongly recommended\" for business applications, sensitive applications and applications that handle personal data, and calls the browser-only client \"not recommended\" for the same set."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>The 60-second version</strong>\n\n\"For anything sensitive I would not keep tokens in the browser at all. I would put a BFF in front of the APIs and hold a cookie session. If a BFF is not possible, I would keep the refresh token on a token-mediating backend and only short-lived access tokens in memory. localStorage is the last choice, and it fixes nothing against malicious script.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>The threat the RFC designs around</strong>\n\nSection 5 starts from one assumption: at some point malicious JavaScript will run in your page, through XSS, a compromised dependency or a hijacked third-party script. That code has the same privileges as yours. The RFC lists four things it can do to an OAuth client:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Attack (RFC 10017)",
+            "What the script does",
+            "Why the usual defenses fail"
+          ],
+          "rows": [
+            [
+              "Single-execution token theft (5.1.1)",
+              "Reads the current tokens from wherever the app stores them and sends them out.",
+              "Short lifetimes and refresh token rotation reduce the damage but do not prevent it."
+            ],
+            [
+              "Persistent token theft (5.1.2)",
+              "Installs a timer and exfiltrates every new token for as long as the tab is open.",
+              "Rotation does not help: the attacker can make sure the app never uses the newest refresh token, so no reuse is ever detected."
+            ],
+            [
+              "Acquisition of new tokens (5.1.3)",
+              "Opens a hidden iframe, runs a silent Authorization Code flow inside the user's session, reads the code from the same-origin frame and exchanges it.",
+              "Storage isolation, short lifetimes, rotation and even DPoP are irrelevant: these are brand-new tokens. The RFC says there is no practical frontend defense."
+            ],
+            [
+              "Proxying requests via the browser (5.1.4)",
+              "Calls the API from inside your app, so the browser attaches the cookies or tokens itself.",
+              "Cannot be stopped at the application level, HttpOnly cookies included."
+            ]
+          ],
+          "stackOnMobile": true,
+          "caption": "The four attack scenarios of section 5.1."
+        },
+        {
+          "type": "text",
+          "text": "Consequences, in the RFC's order of severity: a stolen refresh token means long-term impersonation until it expires or is revoked (5.2.1); a stolen access token means short-term impersonation (5.2.2); client hijacking means the attacker drives your app from inside the page (5.2.3).\n\nThe row that matters is the third one. Every \"where do I store the token\" debate assumes the attacker wants your token. The attacker can simply get their own."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Three architectures, three different exposures</strong>\n\nSection 6 presents the patterns in decreasing order of security. The confidential client is the detail that separates the first two from the third."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Pattern (RFC section)",
+            "What the browser holds",
+            "Still open with malicious script",
+            "RFC's verdict"
+          ],
+          "rows": [
+            [
+              "BFF (6.1): confidential client on the server",
+              "An HttpOnly session cookie, no tokens",
+              "Proxying via the browser, so client hijacking (6.1.4.1)",
+              "\"Strongly recommended\" for business, sensitive and personal-data apps (6.1.4.3)"
+            ],
+            [
+              "Token-mediating backend (6.2): confidential client on the server",
+              "The access token only; the refresh token never leaves the server",
+              "Access token theft, both kinds, and proxying (6.2.4.1)",
+              "Consider it only when a proxying BFF is not viable (6.2.4.4)"
+            ],
+            [
+              "Browser-based OAuth client (6.3): public client in the browser",
+              "Access and refresh tokens",
+              "All four attacks (6.3.4.1)",
+              "\"Not recommended\" for business, sensitive and personal-data apps (6.3.4.3)"
+            ]
+          ],
+          "caption": "The three patterns of section 6."
+        },
+        {
+          "type": "text",
+          "text": "Two details candidates usually miss:\n\n- The confidential client is what defeats the fresh-token attack in the first two patterns. Even if the script steals an authorization code, it has no client credentials to exchange it (6.1.4.2, 6.2.4.2).\n- If you do run a browser-based client, PKCE is a MUST, and refresh tokens are allowed only when the authorization server rotates them or sender-constrains them, either caps their lifetime or expires them when idle, and never extends the original lifetime on rotation (6.3.2.1, 6.3.2.3). The RFC's own example: a refresh token issued for 8 hours keeps shrinking on each rotation and dies at the 8-hour mark however active the user is."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>What the RFC rules out</strong>\n\n- **Implicit grant.** Browser clients MUST NOT use it, and authorization servers MUST NOT issue access tokens from the authorization endpoint. A token in the URL fragment leaks through browser history, synced history and third-party scripts (7.2).\n- **Resource owner password grant.** MUST NOT (7.3).\n- **Running the whole OAuth flow inside a service worker.** Not recommended. The worker can hide the tokens it holds, but the attacker can unregister it, open a frame that has no worker, and run a new flow there (7.4.1.1).\n- **Section 7.1** is the one to quote when the app and its API live on one domain: OAuth between your own frontend and your own backend is often unnecessary. A cookie session plus OpenID Connect for login is simpler, and the only remaining attack is client hijacking."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>If a token must live in the browser (section 8)</strong>\n\nThe RFC's own framing for this section: isolation changes what the attacker can read from storage, not what the attacker can request from the provider."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Storage",
+            "What it buys",
+            "What it does not"
+          ],
+          "rows": [
+            [
+              "A cookie written by JavaScript",
+              "Nothing.",
+              "NOT RECOMMENDED (8.1): the browser also sends that cookie to your own host on every request, including the next page load. The BFF's HttpOnly cookie is a different thing: JavaScript never reads it, and it is meant to reach the backend."
+            ],
+            [
+              "Service worker",
+              "Isolates tokens from page script.",
+              "No isolated persistent storage exists: IndexedDB is shared with the window, so the worker MUST NOT persist tokens there (8.2). Does not stop the fresh-token attack."
+            ],
+            [
+              "Web worker",
+              "The common pattern: the worker keeps the refresh token in memory and hands the page short-lived access tokens (8.3).",
+              "Protects the refresh token only. The access token and the fresh-token attack remain."
+            ],
+            [
+              "Memory, ideally a closure",
+              "Limits exposure to the current execution context (8.4).",
+              "Lost on reload. Prototype poisoning of toString or the networking functions the closure calls can leak its arguments."
+            ],
+            [
+              "localStorage, sessionStorage, IndexedDB",
+              "Survives reloads. sessionStorage is per tab, which slightly reduces exposure; IndexedDB is asynchronous (8.5).",
+              "None of them resists same-origin script."
+            ]
+          ],
+          "stackOnMobile": true,
+          "caption": "Section 8, condensed."
+        },
+        {
+          "type": "text",
+          "text": "Section 8.6 adds the disk: browser storage is not guaranteed to be encrypted at rest, and a WebCrypto non-exportable key protects the key from your JavaScript, not from malware reading the profile folder.\n\nFor the mechanics behind these rows see <a href=\"/javascript/trivia/js-cookie-sessionstorage-localstorage\">cookies vs sessionStorage vs localStorage</a> and <a href=\"/javascript/trivia/js-cookie-options\">cookie options</a>."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a BFF seen from the frontend</strong>\n\nThe flow of section 6.1.1 in frontend terms:\n\n1. The app loads from static hosting and calls the BFF's check-session endpoint.\n2. No session: the app navigates (a full navigation, not a fetch) to the BFF's login endpoint. The BFF redirects to the authorization server with PKCE.\n3. The authorization server redirects back to the BFF, which exchanges the code using its client credentials, stores the tokens against a session and sets the cookie.\n4. The BFF redirects the browser to the app, which loads again (usually from cache) and now finds an active session.\n5. Every API call goes to the BFF. The BFF strips the cookie, attaches the access token, forwards the request and returns the response. When the access token has expired, the BFF refreshes it inline (6.1.2.2).\n\nThe frontend code becomes plain on purpose. Nothing in it ever sees a token:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// api.js: every request goes to the BFF, which lives on the same origin.\n// Same-origin requests carry cookies by default. A BFF on another origin\n// would need credentials: 'include' and a matching CORS policy.\nconst STATIC_HEADER = { 'X-Requested-By': 'spa' };\n\nexport async function api(path, init = {}) {\n  const response = await fetch(`/bff${path}`, {\n    ...init,\n    headers: { ...STATIC_HEADER, ...(init.headers ?? {}) },\n  });\n\n  if (response.status === 401) {\n    // The session is gone. A full navigation starts a new flow;\n    // callers treat this 401 as \"we are leaving the page\".\n    const back = encodeURIComponent(location.pathname + location.search);\n    location.assign(`/bff/login?return_to=${back}`);\n  }\n\n  return response;\n}"
+        },
+        {
+          "type": "text",
+          "text": "The static header is not decoration. Section 6.1.3.3.2 says the BFF SHOULD require a custom request header so that every cross-origin call has to pass a CORS preflight, and that the BFF MUST check the header on every incoming request. Without it a bodiless POST is a CORS-safelisted request and reaches the BFF with the cookie attached, preflight or not. For the credentials flag itself see <a href=\"/javascript/trivia/js-xhr-withcredentials-fetch-credentials\">withCredentials and fetch credentials</a>; for CORS as a mechanism see <a href=\"/javascript/trivia/js-secure-cors-handling\">secure CORS handling</a>."
+        },
+        {
+          "type": "text",
+          "text": "And the server side, as a sketch. Libraries supply the login and callback endpoints, as the RFC notes in 6.1.2.1; what you write by hand is the session check, the header check, the allowlist and the cookie-to-token swap:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// bff.js (sketch). The BFF is the OAuth client and the only place that sees a token.\n// It is a confidential client: it holds a client secret or a private key on the server.\nconst UPSTREAMS = {           // 6.1.3.6: an explicit allowlist, never a URL taken from the request\n  orders: 'https://orders-api.example.com',\n  profile: 'https://profile-api.example.com',\n};\n\nfunction requireStaticHeader(req, res, next) {   // 6.1.3.3.2: every request must carry it\n  if (req.get('X-Requested-By') !== 'spa') return res.sendStatus(403);\n  next();\n}\n\napp.get('/bff/session', requireStaticHeader, (req, res) => {\n  const session = sessions.get(req.cookies['__Host-Http-session']);\n  res.json({ active: Boolean(session), user: session?.user ?? null });\n});\n\n// /bff/login and /bff/callback come from the OAuth library: Authorization Code with PKCE,\n// code exchange with client authentication, tokens stored against the session, and the\n// cookie set as Secure; HttpOnly; SameSite=Strict; Path=/ (6.1.2.1, 6.1.3.2).\n\napp.use('/bff/api/:upstream', requireStaticHeader, async (req, res) => {\n  const session = sessions.get(req.cookies['__Host-Http-session']);\n  const base = UPSTREAMS[req.params.upstream];\n  if (!session) return res.sendStatus(401);\n  if (!base) return res.sendStatus(404);\n  const accessToken = await freshAccessToken(session); // refreshes inline when expired (6.1.2.2)\n  // forward() is your proxy helper: same method, path, query and body, the cookie dropped,\n  // Authorization: Bearer <accessToken> added.\n  const upstream = await forward(req, base, accessToken);\n  res.status(upstream.status).send(upstream.body);\n});"
+        },
+        {
+          "type": "text",
+          "text": "Each hand-written piece maps to a row in the checklist below."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-screwdriver-wrench'></i> <strong>What to ask of the BFF (section 6.1.3)</strong>\n\nThis half of the answer shows you understand the whole system even when you only own the frontend:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Requirement",
+            "RFC wording",
+            "Section"
+          ],
+          "rows": [
+            [
+              "Cookie flags Secure and HttpOnly",
+              "MUST",
+              "6.1.3.2"
+            ],
+            [
+              "SameSite=Strict, Path=/, no Domain attribute",
+              "SHOULD",
+              "6.1.3.2"
+            ],
+            [
+              "A cookie name that starts with __Host-Http-",
+              "SHOULD",
+              "6.1.3.2"
+            ],
+            [
+              "Encrypted cookie contents when the tokens live in the cookie itself (client-side session)",
+              "SHOULD",
+              "6.1.3.2"
+            ],
+            [
+              "A CSRF defense: SameSite alone is not enough when sibling subdomains exist; use CORS plus the custom header, or a double-submit token",
+              "MUST",
+              "6.1.3.3"
+            ],
+            [
+              "An allowlist of destination hosts and paths for the proxy, so nobody can steer the BFF into sending the access token elsewhere",
+              "MUST",
+              "6.1.3.6"
+            ],
+            [
+              "A session lifetime equal to the refresh token's lifetime, and session invalidation when the refresh token dies",
+              "Advice without a keyword",
+              "6.1.2.2"
+            ],
+            [
+              "A logout endpoint",
+              "Optional",
+              "6.1.2.1"
+            ]
+          ],
+          "stackOnMobile": true,
+          "caption": "The BFF checklist, with the RFC's own keyword levels."
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "Set-Cookie: __Host-Http-session=<opaque id>; Path=/; Secure; HttpOnly; SameSite=Strict"
+        },
+        {
+          "type": "text",
+          "text": "The __Host-Http- prefix comes from the newer cookies draft the RFC cites, which rejects such a cookie unless it is HttpOnly. Because the name also starts with __Host-, every current browser already enforces Secure, Path=/ and no Domain on it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Wrong answers and the section that corrects each</strong>\n\n- \"HttpOnly cookie, so XSS cannot steal it. Done.\" HttpOnly stops the script from reading the cookie, which prevents the escalation from client hijacking to session hijacking (6.1). It does not stop the script from calling your API with the cookie attached (5.1.4). The RFC accepts that limit; say it out loud.\n- \"We keep the token in memory, so there is nothing to steal.\" The script can request its own tokens (5.1.3), and a closure is only as private as the built-ins it calls (8.4).\n- \"SameSite=Strict solves CSRF.\" Not when a.example.com and b.example.com share a site: a subdomain takeover gives you a same-site, cross-origin attacker (6.1.3.3.1).\n- \"We put the JWT in a cookie, read it from JavaScript and send it as a Bearer header.\" The browser also sends that cookie to your host on every page load; the RFC marks the practice NOT RECOMMENDED (8.1).\n- \"No backend, so implicit flow.\" Implicit is a MUST NOT for browser clients; Authorization Code with PKCE works without a backend (7.2, 6.3.2.1).\n- \"A service worker will guard the tokens.\" It guards the ones it holds; it cannot stop a new flow in a frame that has no worker (7.4.1.1)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n- \"We cannot run a BFF. What then?\" A token-mediating backend: the server stays the confidential client and keeps the refresh token, the browser gets short-lived access tokens, ideally down-scoped per resource (6.2.2.3, 9.1). Keep the access token in memory or a web worker; nothing needs persistent storage, because the cookie session can always fetch a new one (6.2.4.3.1).\n- \"Does DPoP fix the browser-only client?\" It binds tokens to a non-exportable key, so exfiltrated tokens are useless on their own (6.3.4.2.2). It does not stop the fresh-token attack, because the attacker binds the new tokens to a key they control. The RFC says the same about every extra defense in 6.3.4.2.\n- \"Our SPA and API are on one domain. Do we need OAuth between them at all?\" Often not (7.1). Use OpenID Connect to log in and a cookie session for your own API; the only attack left is client hijacking.\n- \"What else limits the damage?\" Short access token lifetimes, minimal scopes, resource indicators (RFC 8707) and one application per origin (9.1, 9.4)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Summary</strong>\n\n- Choose the architecture before the storage API: BFF, then token-mediating backend, then browser-based client (RFC 10017, section 6).\n- No storage choice stops malicious script from obtaining fresh tokens (5.1.3); only a confidential client on a server does.\n- A BFF needs Secure and HttpOnly cookies, a real CSRF defense and an outbound allowlist (6.1.3).\n- The implicit grant and the password grant are out, and a service worker is not a vault (7).\n- On one domain, a cookie session may beat OAuth altogether (7.1)."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-04",
+    "publishedAt": "2026-12-04",
+    "seo": {
+      "title": "Where a SPA should keep OAuth tokens: interview answer",
+      "description": "Interview answer from RFC 10017: pick BFF, token-mediating backend or browser client first, then the storage, and name the attack no storage choice fixes."
+    },
+    "incidentCard": {
+      "title": "SPA Token Storage Check",
+      "scenario": "A teammate proposes keeping the access and refresh tokens in localStorage \"so the user stays logged in across tabs\", with a 15-minute access token and refresh token rotation as the safety net. The app handles customer payment data. What is the strongest objection?",
+      "options": [
+        {
+          "id": "encrypt-tokens-with-webcrypto-first",
+          "label": "localStorage is fine as long as the tokens are encrypted with WebCrypto before they are stored. A non-exportable key means the script cannot read them back, so the main risk is gone."
+        },
+        {
+          "id": "use-sessionstorage-per-tab",
+          "label": "Use sessionStorage instead. It is per tab and cleared when the tab closes, so a stolen token affects one tab only and rotation handles the rest."
+        },
+        {
+          "id": "architecture-not-storage-use-a-bff",
+          "label": "Rotation and short lifetimes stop mattering once malicious script runs in the page: it can exfiltrate every new token, or run a silent flow for tokens of its own. For payment data the RFC's answer is a BFF, with no tokens in the browser at all."
+        }
+      ],
+      "correctOptionId": "architecture-not-storage-use-a-bff",
+      "rereadPrompt": "Not quite. Encryption moves the problem to the key, and sessionStorage only narrows exposure; neither stops same-origin script from requesting fresh tokens. Reread the threat table and the three patterns."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you pick the architecture before the storage API: BFF, token-mediating backend or browser-based client, with the RFC 10017 reason for each, and whether you can name the attack that no storage choice fixes.",
+      "tests": [
+        "Why a confidential client on the server, not HttpOnly or memory, is what stops fresh-token theft",
+        "What a BFF must do: Secure and HttpOnly cookies, a real CSRF defense, an outbound allowlist",
+        "When OAuth between your own SPA and API is unnecessary, and what to use instead"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-spa-oauth-token-storage.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-spa-oauth-token-storage.json",
+      "primaryKeyword": "where to store OAuth tokens in a single-page app",
+      "searchIntent": "A developer or candidate asks where a SPA should keep access and refresh tokens (localStorage, a cookie or memory) and wants the current best practice with the reasons.",
+      "readerPromise": "You can name the three RFC 10017 architectures, say which attacks each one leaves open, and give a BFF checklist from the frontend side.",
+      "uniqueAngle": "Built on RFC 10017 (August 2026) section by section instead of the usual localStorage-versus-cookie comparison, including the attack that no storage choice can fix.",
+      "factCheckedAt": "2026-12-04",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

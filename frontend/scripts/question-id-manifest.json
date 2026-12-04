@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T14:46:06.537Z",
+  "generatedAt": "2026-12-04T15:13:33.958Z",
   "entries": [
     {
       "tech": "angular",
@@ -2178,6 +2178,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-shallow-vs-deep-copy",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-spa-oauth-token-storage",
       "file": "javascript/trivia.json"
     },
     {
