@@ -1,0 +1,127 @@
+{
+  "questionId": "js-run-length-compression",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertText(text, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects a string`);\n  }\n  if (/[0-9]/.test(text)) {\n    throw new TypeError(`${name} expects a text without digits, which would make the encoding ambiguous`);\n  }\n}\n\nfunction compressRuns(text) {\n  assertText(text, 'compressRuns');\n  const chars = Array.from(text);\n  let out = '';\n  let i = 0;\n  while (i < chars.length) {\n    let j = i;\n    while (j < chars.length && chars[j] === chars[i]) {\n      j++;\n    }\n    out += (j - i) + chars[i];\n    i = j;\n  }\n  return out;\n}\n\nfunction compressTotals(text) {\n  assertText(text, 'compressTotals');\n  const counts = new Map();\n  for (const char of text) {\n    counts.set(char, (counts.get(char) ?? 0) + 1);\n  }\n  let out = '';\n  for (const [char, count] of counts) {\n    out += count + char;\n  }\n  return out;\n}\n\nfunction decompress(encoded) {\n  if (typeof encoded !== 'string') {\n    throw new TypeError('decompress expects a string');\n  }\n  const chars = Array.from(encoded);\n  let out = '';\n  let i = 0;\n  while (i < chars.length) {\n    let digits = '';\n    while (i < chars.length && chars[i] >= '0' && chars[i] <= '9') {\n      digits += chars[i];\n      i++;\n    }\n    if (digits.length === 0 || digits[0] === '0' || i === chars.length) {\n      throw new TypeError('decompress expects a count of at least 1 followed by one character');\n    }\n    out += chars[i].repeat(Number(digits));\n    i++;\n  }\n  return out;\n}\n\nconst runLength = { compressRuns, compressTotals, decompress };\nexport default runLength;\n",
+      "nodes": [
+        {
+          "id": "d1-iterate-by-code-point",
+          "title": "Split the text into code points first",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "  const chars = Array.from(text);"
+          },
+          "why": "String indexing works in UTF-16 units, so an emoji would be two characters; Array.from yields one entry per code point.",
+          "alternative": "Index the string directly with text[i].",
+          "tradeoff": "Faster for ASCII, but any astral character is split in two and encoded wrongly."
+        },
+        {
+          "id": "d2-advance-to-the-end-of-the-run",
+          "title": "Advance a second index to the end of the run",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "    while (j < chars.length && chars[j] === chars[i]) {"
+          },
+          "why": "The run's length is the distance between the two indices, and jumping the outer index to j means every character is visited once.",
+          "alternative": "Keep one index and a running count, flushing when the character changes.",
+          "tradeoff": "Equivalent, but the final run must be flushed after the loop, which is the step people forget."
+        },
+        {
+          "id": "d3-count-first-then-character",
+          "title": "Write the count first, then the character",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "    out += (j - i) + chars[i];"
+          },
+          "why": "With digits forbidden in the text, a decoder can read digits as the count and the next code point as the character, so every pair boundary is unambiguous.",
+          "alternative": "Write the character first, as A3B2.",
+          "tradeoff": "Also decodable, but a digit character would then be read as part of the previous count; count-first keeps the rule one sentence long."
+        },
+        {
+          "id": "d4-totals-from-an-insertion-ordered-map",
+          "title": "Total characters in an insertion-ordered Map",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "    counts.set(char, (counts.get(char) ?? 0) + 1);"
+          },
+          "why": "A Map iterates in insertion order, which is exactly first appearance, so no extra list of seen characters is needed.",
+          "alternative": "Sort the characters and count runs of the sorted string.",
+          "tradeoff": "Sorting loses the first-appearance order the example requires."
+        },
+        {
+          "id": "d5-reject-bad-counts",
+          "title": "Reject a missing count, a leading zero or a trailing count",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "    if (digits.length === 0 || digits[0] === '0' || i === chars.length) {"
+          },
+          "why": "Each of those means the string is not something compressRuns could have produced; throwing is better than guessing at what was meant.",
+          "alternative": "Skip over anything that does not parse.",
+          "tradeoff": "Silent skipping turns corrupted data into a shorter string with no signal that anything was lost."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertText(text, name) {\n  if (typeof text !== 'string') {\n    throw new TypeError(`${name} expects a string`);\n  }\n  if (/[0-9]/.test(text)) {\n    throw new TypeError(`${name} expects a text without digits, which would make the encoding ambiguous`);\n  }\n}\n\nfunction compressRuns(text) {\n  assertText(text, 'compressRuns');\n  const runs = text.match(/(.)\\1*/gsu) ?? [];\n  return runs.map((run) => [...run].length + [...run][0]).join('');\n}\n\nfunction compressTotals(text) {\n  assertText(text, 'compressTotals');\n  const counts = new Map();\n  for (const char of text) {\n    counts.set(char, (counts.get(char) ?? 0) + 1);\n  }\n  return [...counts].map(([char, count]) => count + char).join('');\n}\n\nfunction decompress(encoded) {\n  if (typeof encoded !== 'string') {\n    throw new TypeError('decompress expects a string');\n  }\n  let out = '';\n  let consumed = 0;\n  for (const match of encoded.matchAll(/([1-9][0-9]*)([^0-9])/gsu)) {\n    if (match.index !== consumed) {\n      throw new TypeError('decompress expects a count of at least 1 followed by one character');\n    }\n    out += match[2].repeat(Number(match[1]));\n    consumed += match[0].length;\n  }\n  if (consumed !== encoded.length) {\n    throw new TypeError('decompress expects a count of at least 1 followed by one character');\n  }\n  return out;\n}\n\nconst runLength = { compressRuns, compressTotals, decompress };\nexport default runLength;\n",
+      "nodes": [
+        {
+          "id": "d1-backreference-for-runs",
+          "title": "Match each run with a backreference",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "  const runs = text.match(/(.)\\1*/gsu) ?? [];"
+          },
+          "why": "(.) captures one character and \\1* extends the match while the same character repeats, so every match is exactly one run; u makes the dot a code point and s lets it match newlines.",
+          "alternative": "Scan with indices as in approach 1.",
+          "tradeoff": "The loop is clearer to step through; the regex is shorter and the flags carry the Unicode rule."
+        },
+        {
+          "id": "d2-spread-the-run-to-count",
+          "title": "Spread each run to count code points",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "  return runs.map((run) => [...run].length + [...run][0]).join('');"
+          },
+          "why": "run.length would count UTF-16 units, so two emoji would report 4; spreading counts code points.",
+          "alternative": "Use run.length.",
+          "tradeoff": "Wrong for astral characters, right for everything in the Basic Multilingual Plane."
+        },
+        {
+          "id": "d3-each-pair-starts-where-the-last-ended",
+          "title": "Demand that each pair starts where the last one ended",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "    if (match.index !== consumed) {"
+          },
+          "why": "matchAll skips text that does not match; checking the index catches a stray character or a leading zero between pairs instead of ignoring it.",
+          "alternative": "Trust matchAll and concatenate the matches.",
+          "tradeoff": "Malformed input would decode to something plausible-looking with no error."
+        },
+        {
+          "id": "d4-the-pairs-must-cover-the-string",
+          "title": "Check that the pairs cover the whole string",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "  if (consumed !== encoded.length) {"
+          },
+          "why": "A trailing count with no character, such as 3A2, matches nothing at the end; comparing the consumed length to the string length catches it.",
+          "alternative": "Anchor the regex with ^ and $ and test the whole string first.",
+          "tradeoff": "Also valid; one extra pass over the string for the test."
+        }
+      ]
+    }
+  }
+}

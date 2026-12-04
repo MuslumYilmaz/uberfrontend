@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 68,
+      "javascript": 69,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2364,6 +2364,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-run-length-compression": {
+      "id": "js-run-length-compression",
+      "title": "Run-Length String Compression",
+      "route": "/javascript/coding/js-run-length-compression",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-safe-json-parse": {
@@ -6642,6 +6655,16 @@
             },
             {
               "id": "css-theme-variables-dark-mode",
+              "report": {
+                "publisher": "Medium",
+                "date": "2022-07"
+              },
+              "rounds": [
+                "team-loop"
+              ]
+            },
+            {
+              "id": "js-run-length-compression",
               "report": {
                 "publisher": "Medium",
                 "date": "2022-07"
@@ -14781,6 +14804,17 @@
             },
             {
               "id": "js-next-greater-and-daily-temperatures",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-03"
+              },
+              "rounds": [
+                "javascript-fundamentals",
+                "second-technical-round"
+              ]
+            },
+            {
+              "id": "js-run-length-compression",
               "report": {
                 "publisher": "LeetCode",
                 "date": "2025-03"

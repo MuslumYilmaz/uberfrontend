@@ -691,6 +691,22 @@
         ]
       },
       {
+        "id": "js-run-length-compression",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Run-Length String Compression",
+        "access": "premium",
+        "route": "/javascript/coding/js-run-length-compression",
+        "sources": [
+          {
+            "label": "Medium: Apple senior frontend developer loop in India, July 2022",
+            "url": "https://srijansinghgulati.medium.com/my-apple-interview-experience-and-why-i-declined-the-offer-5ff442962bd8",
+            "publisher": "Medium",
+            "date": "2022-07"
+          }
+        ]
+      },
+      {
         "id": "css-theme-variables-dark-mode",
         "kind": "coding",
         "tech": "css",
@@ -2939,6 +2955,22 @@
             "url": "https://www.teamblind.com/post/servicenow-phone-screen-staff-engineer-interview-8msftqw8",
             "publisher": "Blind",
             "date": "2021-09"
+          }
+        ]
+      },
+      {
+        "id": "js-run-length-compression",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Run-Length String Compression",
+        "access": "premium",
+        "route": "/javascript/coding/js-run-length-compression",
+        "sources": [
+          {
+            "label": "LeetCode: ServiceNow software engineer (UI) loop, March 2025",
+            "url": "https://leetcode.com/discuss/post/6508672/",
+            "publisher": "LeetCode",
+            "date": "2025-03"
           }
         ]
       },

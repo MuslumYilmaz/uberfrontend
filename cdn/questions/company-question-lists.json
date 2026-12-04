@@ -2655,8 +2655,11 @@
           "latest": "2022-07",
           "newUntil": "2022-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-run-length-compression",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12482,8 +12485,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-run-length-compression",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

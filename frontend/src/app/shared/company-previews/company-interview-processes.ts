@@ -7758,6 +7758,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Run-length string compression',
         question: 'Compress a string such as AAABB into 3A2B, then variations: AAABBAA as 3A2B2A, and the same string as 5A2B.',
         sources: [APPLE_AP2],
+        practice: { label: 'Run-length string compression', path: '/javascript/coding/js-run-length-compression' },
       },
       {
         id: 'preventdefault-and-stoppropagation',
@@ -10962,6 +10963,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'String compression',
         question: 'Solve a string compression problem and design its implementation.',
         sources: [SERVICENOW_SN2],
+        practice: { label: 'Run-length string compression', path: '/javascript/coding/js-run-length-compression' },
       },
       {
         id: 'three-value-sort',

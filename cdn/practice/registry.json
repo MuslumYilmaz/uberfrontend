@@ -6631,6 +6631,26 @@
     "assetRef": "questions/javascript/coding.json#js-run-with-perf-budget"
   },
   {
+    "id": "js-run-length-compression",
+    "family": "question",
+    "title": "Run-Length String Compression",
+    "route": "/javascript/coding/js-run-length-compression",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Run-length encoding in JavaScript three ways: compress the runs of a string, total its characters in order of first appearance, and decode the result again, with the empty string, emoji, case and malformed input handled.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration",
+      "parsing"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-run-length-compression"
+  },
+  {
     "id": "js-safe-json-parse",
     "family": "question",
     "title": "Safe JSON Parse (Fallback on Error)",

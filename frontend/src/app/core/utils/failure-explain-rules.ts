@@ -9026,6 +9026,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-run-length-compression-runs',
+    questionId: 'js-run-length-compression',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['each run', 'first appearance', 'decompresses', 'round-trips', 'single characters', 'case-sensitive', 'hundred thousand', 'brute-force', 'malformed encoding']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-run-length-compression-runs',
+      title: 'Walk the text run by run, count first',
+      why: buildProgressAwareWhy(snapshot, 'Each run becomes its length followed by its character, totals come from counting into a Map in first-appearance order, and the decoder reads digits as the count and the next code point as the character.'),
+      actions: [
+        'Use Array.from(text) so an emoji is one character, then scan with two indices: the start of the run and the first position that differs.',
+        'Always write the count, even 1, and write it before the character; for compressTotals count into a Map and write the entries in insertion order.',
+        'In decompress, read a maximal run of digits as the count and the next character as the symbol; the count must not start with 0 and must be followed by a character.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-run-length-compression-default',
+    questionId: 'js-run-length-compression',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-run-length-compression-default',
+      title: 'Settle the contract before encoding',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a string back, the empty string for the empty string, and a TypeError for a non-string, a digit in a text to compress or a malformed encoding.'),
+      actions: [
+        'Return \'\' for \'\' in all three functions.',
+        'Throw a `TypeError` for a non-string argument and for a digit inside a text passed to compressRuns or compressTotals.',
+        'In decompress, throw a `TypeError` for a missing count, a count starting with 0, or a count with no non-digit character after it.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

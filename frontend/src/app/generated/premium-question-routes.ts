@@ -81,6 +81,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-querystring-stringify-2",
   "/javascript/coding/js-recover-bst-swapped-nodes",
   "/javascript/coding/js-reverse-string",
+  "/javascript/coding/js-run-length-compression",
   "/javascript/coding/js-selector-polyfill-closest-2",
   "/javascript/coding/js-selector-polyfill-matches-1",
   "/javascript/coding/js-selector-polyfill-qsa-3",
