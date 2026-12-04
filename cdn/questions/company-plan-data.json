@@ -2405,6 +2405,19 @@
         "algo"
       ]
     },
+    "js-roman-numerals-and-number-words": {
+      "id": "js-roman-numerals-and-number-words",
+      "title": "Roman Numerals and Numbers in Words",
+      "route": "/javascript/coding/js-roman-numerals-and-number-words",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-run-length-compression": {
       "id": "js-run-length-compression",
       "title": "Run-Length String Compression",
@@ -6096,6 +6109,17 @@
               ]
             },
             {
+              "id": "js-roman-numerals-and-number-words",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2020-04"
+              },
+              "rounds": [
+                "phone-screen",
+                "loop-coding-interviews"
+              ]
+            },
+            {
               "id": "react-countdown-timer",
               "report": {
                 "publisher": "LeetCode Discuss",
@@ -6267,6 +6291,9 @@
             },
             {
               "id": "js-graph-reachability-and-odd-cycle"
+            },
+            {
+              "id": "js-roman-numerals-and-number-words"
             },
             {
               "id": "js-thesaurus-class"
@@ -16154,6 +16181,18 @@
               "lead": true,
               "rounds": [
                 "final-values"
+              ]
+            },
+            {
+              "id": "js-roman-numerals-and-number-words",
+              "report": {
+                "publisher": "Taro",
+                "date": "2018-03",
+                "approx": true
+              },
+              "rounds": [
+                "technical-screen",
+                "final-algorithms"
               ]
             },
             {

@@ -988,6 +988,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Roman Numerals and Numbers in Words",
+    "route": "/javascript/coding/js-roman-numerals-and-number-words"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Run With a Performance Budget (Sync or Async)",
     "route": "/javascript/coding/js-run-with-perf-budget"
   },

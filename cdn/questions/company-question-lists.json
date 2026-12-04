@@ -1495,8 +1495,11 @@
           "latest": "2020-04",
           "newUntil": "2020-06-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-roman-numerals-and-number-words",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -15439,8 +15442,11 @@
           "latest": "2018-03",
           "newUntil": "2018-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-roman-numerals-and-number-words",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

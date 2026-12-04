@@ -352,6 +352,7 @@
 /javascript/coding/js-resolve-package-exports
 /javascript/coding/js-retry-with-delay
 /javascript/coding/js-reverse-string
+/javascript/coding/js-roman-numerals-and-number-words
 /javascript/coding/js-run-length-compression
 /javascript/coding/js-run-with-perf-budget
 /javascript/coding/js-safe-json-parse

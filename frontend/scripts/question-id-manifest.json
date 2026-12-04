@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:48:29.762Z",
+  "generatedAt": "2026-12-04T20:49:29.574Z",
   "entries": [
     {
       "tech": "angular",
@@ -1476,6 +1476,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-reverse-string",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-roman-numerals-and-number-words",
       "file": "javascript/coding.json"
     },
     {

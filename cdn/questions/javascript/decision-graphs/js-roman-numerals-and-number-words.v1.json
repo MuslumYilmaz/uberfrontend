@@ -1,0 +1,139 @@
+{
+  "questionId": "js-roman-numerals-and-number-words",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertRomanNumber(n) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > 3999) {\n    throw new TypeError('toRoman expects an integer from 1 to 3999');\n  }\n}\n\nfunction assertWordsNumber(n) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0 || n > 999999999999) {\n    throw new TypeError('toEnglishWords expects an integer from 0 to 999,999,999,999');\n  }\n}\n\nfunction assertText(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('fromRoman expects a string');\n  }\n}\n\nconst SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',\n  'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];\nconst TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];\nconst PAIRS = [\n  [1000, 'M'],\n  [900, 'CM'],\n  [500, 'D'],\n  [400, 'CD'],\n  [100, 'C'],\n  [90, 'XC'],\n  [50, 'L'],\n  [40, 'XL'],\n  [10, 'X'],\n  [9, 'IX'],\n  [5, 'V'],\n  [4, 'IV'],\n  [1, 'I'],\n];\nconst VALUES = new Map([['I', 1], ['V', 5], ['X', 10], ['L', 50], ['C', 100], ['D', 500], ['M', 1000]]);\nconst SCALES = ['', ' thousand', ' million', ' billion'];\n\nfunction toRoman(n) {\n  assertRomanNumber(n);\n  let rest = n;\n  let numeral = '';\n  for (const [value, symbol] of PAIRS) {\n    while (rest >= value) {\n      numeral += symbol;\n      rest -= value;\n    }\n  }\n  return numeral;\n}\n\nfunction fromRoman(text) {\n  assertText(text);\n  let total = 0;\n  for (let i = 0; i < text.length; i++) {\n    const value = VALUES.get(text[i]);\n    if (value === undefined) {\n      throw new TypeError('fromRoman expects only the letters I, V, X, L, C, D and M');\n    }\n    const next = VALUES.get(text[i + 1]) ?? 0;\n    total += value < next ? -value : value;\n  }\n  if (total < 1 || total > 3999 || toRoman(total) !== text) {\n    throw new TypeError('fromRoman expects a numeral in standard form');\n  }\n  return total;\n}\n\nfunction underHundred(n) {\n  if (n < 20) {\n    return SMALL[n];\n  }\n  const ones = n % 10;\n  return ones === 0 ? TENS[Math.floor(n / 10)] : `${TENS[Math.floor(n / 10)]}-${SMALL[ones]}`;\n}\n\nfunction underThousand(n) {\n  const hundreds = Math.floor(n / 100);\n  const rest = n % 100;\n  if (hundreds === 0) {\n    return underHundred(rest);\n  }\n  const head = `${SMALL[hundreds]} hundred`;\n  return rest === 0 ? head : `${head} and ${underHundred(rest)}`;\n}\n\nfunction toEnglishWords(n) {\n  assertWordsNumber(n);\n  if (n === 0) {\n    return 'zero';\n  }\n  const parts = [];\n  let rest = n;\n  for (let scale = 0; rest > 0; scale++) {\n    const group = rest % 1000;\n    if (group > 0) {\n      parts.unshift(underThousand(group) + SCALES[scale]);\n    }\n    rest = Math.floor(rest / 1000);\n  }\n  const last = n % 1000;\n  if (n >= 1000 && last > 0 && last < 100) {\n    parts[parts.length - 1] = `and ${parts[parts.length - 1]}`;\n  }\n  return parts.join(' ');\n}\n\nconst numerals = { toRoman, fromRoman, toEnglishWords };\nexport default numerals;\n",
+      "nodes": [
+        {
+          "id": "d1-list-the-subtractive-pairs",
+          "title": "List the subtractive pairs with the letters",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "  [900, 'CM'],"
+          },
+          "why": "A standard numeral is built from thirteen values, not seven: with 900, 400, 90, 40, 9 and 4 in the table, the greedy walk writes CM, CD, XC, XL, IX and IV exactly where they belong.",
+          "alternative": "Use the seven letters only and patch 4 and 9 afterwards.",
+          "tradeoff": "Patching needs a rule per place; the six extra rows say the same thing once."
+        },
+        {
+          "id": "d2-take-the-largest-value-that-fits",
+          "title": "Take the largest value that still fits, as often as it fits",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "    while (rest >= value) {"
+          },
+          "why": "Walking the table from 1000 down and repeating a symbol while it fits gives at most three M, C, X or I in a row, because the next row down takes over at 4 and 9.",
+          "alternative": "Divide by each value and repeat the symbol by the quotient.",
+          "tradeoff": "Same result; the while loop is shorter and never repeats more than three times."
+        },
+        {
+          "id": "d3-subtract-a-smaller-symbol",
+          "title": "Subtract a symbol that is smaller than the next one",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "    total += value < next ? -value : value;"
+          },
+          "why": "In a standard numeral a smaller symbol before a larger one is the first half of a subtractive pair, so comparing each symbol with the one after it reads IV as 4 and CM as 900 in one pass.",
+          "alternative": "Look up two-character pairs first, then single letters.",
+          "tradeoff": "Also correct for standard numerals; neither form rejects IIII or IC on its own."
+        },
+        {
+          "id": "d4-accept-only-the-round-trip",
+          "title": "Accept the text only when writing the total back gives it again",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "  if (total < 1 || total > 3999 || toRoman(total) !== text) {"
+          },
+          "why": "The subtraction rule also reads non-standard texts such as IIII, IC or VX; a standard numeral is exactly the one toRoman writes, so one comparison with the round trip rejects every other form, the empty text included.",
+          "alternative": "Check the repetition and pair rules by hand.",
+          "tradeoff": "Hand-written rules are easy to get almost right; IXI and XCX pass most of them."
+        },
+        {
+          "id": "d5-and-before-a-small-last-group",
+          "title": "Add and before a last group below one hundred",
+          "anchor": {
+            "lineStart": 103,
+            "lineEnd": 103,
+            "snippet": "  if (n >= 1000 && last > 0 && last < 100) {"
+          },
+          "why": "British English says 'one thousand and one' but 'one thousand one hundred'; the extra 'and' belongs only to a last group from 1 to 99 that follows a larger group.",
+          "alternative": "Put 'and' before every group below one hundred.",
+          "tradeoff": "That writes 'five million and forty-two thousand', which the contract rules out."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertRomanNumber(n) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > 3999) {\n    throw new TypeError('toRoman expects an integer from 1 to 3999');\n  }\n}\n\nfunction assertWordsNumber(n) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0 || n > 999999999999) {\n    throw new TypeError('toEnglishWords expects an integer from 0 to 999,999,999,999');\n  }\n}\n\nfunction assertText(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('fromRoman expects a string');\n  }\n}\n\nconst SMALL = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',\n  'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];\nconst TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];\nconst THOUSANDS = ['', 'M', 'MM', 'MMM'];\nconst HUNDREDS = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM'];\nconst TEN_DIGITS = ['', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC'];\nconst ONE_DIGITS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];\nconst PLACES = [\n  [THOUSANDS, 1000],\n  [HUNDREDS, 100],\n  [TEN_DIGITS, 10],\n  [ONE_DIGITS, 1],\n];\nconst SCALES = [\n  [1000000000, 'billion'],\n  [1000000, 'million'],\n  [1000, 'thousand'],\n  [100, 'hundred'],\n];\n\nfunction toRoman(n) {\n  assertRomanNumber(n);\n  return PLACES.map(([forms, size]) => forms[Math.floor(n / size) % 10]).join('');\n}\n\nfunction fromRoman(text) {\n  assertText(text);\n  let at = 0;\n  let total = 0;\n  for (const [forms, size] of PLACES) {\n    let digit = 0;\n    for (let candidate = 1; candidate < forms.length; candidate++) {\n      if (forms[candidate].length > forms[digit].length && text.startsWith(forms[candidate], at)) {\n        digit = candidate;\n      }\n    }\n    at += forms[digit].length;\n    total += digit * size;\n  }\n  if (total === 0 || at !== text.length) {\n    throw new TypeError('fromRoman expects a numeral in standard form');\n  }\n  return total;\n}\n\nfunction spell(n) {\n  for (const [size, word] of SCALES) {\n    if (n >= size) {\n      const head = `${spell(Math.floor(n / size))} ${word}`;\n      const rest = n % size;\n      if (rest === 0) {\n        return head;\n      }\n      return rest < 100 ? `${head} and ${spell(rest)}` : `${head} ${spell(rest)}`;\n    }\n  }\n  if (n < 20) {\n    return SMALL[n];\n  }\n  const ones = n % 10;\n  return ones === 0 ? TENS[Math.floor(n / 10)] : `${TENS[Math.floor(n / 10)]}-${SMALL[ones]}`;\n}\n\nfunction toEnglishWords(n) {\n  assertWordsNumber(n);\n  return spell(n);\n}\n\nconst numerals = { toRoman, fromRoman, toEnglishWords };\nexport default numerals;\n",
+      "nodes": [
+        {
+          "id": "d1-one-table-per-place",
+          "title": "Pick one form per place from a table",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "  return PLACES.map(([forms, size]) => forms[Math.floor(n / size) % 10]).join('');"
+          },
+          "why": "Each place is written on its own, so the digit of each place indexes a table of its ten forms and the numeral is the four forms side by side.",
+          "alternative": "A greedy walk over a value table.",
+          "tradeoff": "The tables are longer to write, but the same tables drive the reader."
+        },
+        {
+          "id": "d2-longest-form-at-each-place",
+          "title": "Take the longest form that matches at each place",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "      if (forms[candidate].length > forms[digit].length && text.startsWith(forms[candidate], at)) {"
+          },
+          "why": "The next place always starts with a different letter, so at most one form of each length can match and the longest one is the only reading of a standard numeral.",
+          "alternative": "Try the forms in table order and take the first match.",
+          "tradeoff": "The first match would read the C of CC as one hundred and stop too early."
+        },
+        {
+          "id": "d3-reject-leftovers",
+          "title": "Reject leftover characters and the empty text",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "  if (total === 0 || at !== text.length) {"
+          },
+          "why": "A text that is not standard leaves characters the four places cannot take, such as the last I of IIII, and the empty text reads as zero; both throw.",
+          "alternative": "Check each character against a set of letters first.",
+          "tradeoff": "That catches bad letters only; the leftover check catches every non-standard form."
+        },
+        {
+          "id": "d4-recurse-on-the-part-above",
+          "title": "Spell the part above the largest scale word recursively",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 67,
+            "snippet": "      const head = `${spell(Math.floor(n / size))} ${word}`;"
+          },
+          "why": "The part above a scale word is itself a number below a thousand, or below a thousand of the next scale, so the same function spells it.",
+          "alternative": "Loop over groups of three digits.",
+          "tradeoff": "Equivalent; recursion puts the hundred rule and the scale rule in one place."
+        },
+        {
+          "id": "d5-and-when-the-rest-is-small",
+          "title": "Join the rest with and when it is below one hundred",
+          "anchor": {
+            "lineStart": 72,
+            "lineEnd": 72,
+            "snippet": "      return rest < 100 ? `${head} and ${spell(rest)}` : `${head} ${spell(rest)}`;"
+          },
+          "why": "Below a hundred the rest is said after 'and' whether the head is a hundred or a thousand: 'one hundred and five', 'one thousand and five'; a rest of a hundred or more starts its own group without 'and'.",
+          "alternative": "Handle the hundreds and the final group separately.",
+          "tradeoff": "Two rules where one line covers both."
+        }
+      ]
+    }
+  }
+}

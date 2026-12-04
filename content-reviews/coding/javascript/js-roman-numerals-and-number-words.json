@@ -1,0 +1,55 @@
+{
+  "id": "js-roman-numerals-and-number-words",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0dbda2a301e8514cfd44a5d09de5e24faa15f66d02911782927eab69ba7d8db2",
+  "pageHash": "c8cb86803c0e4d0d95c5e7edd1f8b9554a3e96b2fff353c02160c6680c98480a",
+  "checksHash": "403bfcb8860233b0028501b847777b97d72e44ab9d1c72ae625c1284423c6da1",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: fromRoman is checked to throw for null, undefined, a number, an array and a String object, but no check passes a plain object whose toString returns a numeral, so a type check that blocks only those kinds and converts other objects to strings is not caught; the page states that any non-string throws. A fromRoman mistake can fail the explicit, round-trip and generated checks together because all three read its results; the explicit check stays as the first readable failure."
+  }
+}

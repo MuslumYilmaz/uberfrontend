@@ -4249,6 +4249,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Integer and Roman numeral conversion',
         question: 'Convert an integer to Roman numerals (LeetCode 12), then the reverse, Roman numerals to an integer (LeetCode 13).',
         sources: [AMAZON_SEATTLE_2020],
+        practice: { label: 'Roman numerals and numbers in words', path: '/javascript/coding/js-roman-numerals-and-number-words' },
       },
       {
         id: 'countdown-timer',
@@ -11835,6 +11836,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Number to English words',
         question: 'Turn a number into English words, so that 123 becomes one hundred and twenty-three, building on code the interviewers supplied.',
         sources: [SPOTIFY_STOCKHOLM_JS_2018],
+        practice: { label: 'Roman numerals and numbers in words', path: '/javascript/coding/js-roman-numerals-and-number-words' },
       },
       {
         id: 'text-nodes-from-nested-html',

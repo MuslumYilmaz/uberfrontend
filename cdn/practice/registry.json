@@ -6786,6 +6786,26 @@
     "assetRef": "questions/javascript/coding.json#js-reverse-string"
   },
   {
+    "id": "js-roman-numerals-and-number-words",
+    "family": "question",
+    "title": "Roman Numerals and Numbers in Words",
+    "route": "/javascript/coding/js-roman-numerals-and-number-words",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Three number conversions from interview loops: toRoman(n) writes an integer from 1 to 3999 as a Roman numeral in standard form, so 1994 is MCMXCIV; fromRoman(text) reads a numeral in standard form back and throws a TypeError for any other text, such as IIII or IC; toEnglishWords(n) spells an integer from 0 to 999,999,999,999 in British English words, so 123 is one hundred and twenty-three and 1001 is one thousand and one.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-roman-numerals-and-number-words"
+  },
+  {
     "id": "js-run-with-perf-budget",
     "family": "question",
     "title": "Run With a Performance Budget (Sync or Async)",

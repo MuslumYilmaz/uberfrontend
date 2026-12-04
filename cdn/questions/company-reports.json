@@ -357,6 +357,22 @@
         ]
       },
       {
+        "id": "js-roman-numerals-and-number-words",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Roman Numerals and Numbers in Words",
+        "access": "free",
+        "route": "/javascript/coding/js-roman-numerals-and-number-words",
+        "sources": [
+          {
+            "label": "LeetCode: Amazon Front End Engineer II loop in the United States, April 2020",
+            "url": "https://leetcode.com/discuss/post/591141/",
+            "publisher": "LeetCode",
+            "date": "2020-04"
+          }
+        ]
+      },
+      {
         "id": "js-array-sort",
         "kind": "coding",
         "tech": "javascript",
@@ -3463,6 +3479,24 @@
             "url": "https://juejin.cn/post/6880722165982429197",
             "publisher": "Juejin",
             "date": "2020-03"
+          }
+        ]
+      }
+    ],
+    "spotify": [
+      {
+        "id": "js-roman-numerals-and-number-words",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Roman Numerals and Numbers in Words",
+        "access": "free",
+        "route": "/javascript/coding/js-roman-numerals-and-number-words",
+        "sources": [
+          {
+            "label": "Taro: Spotify JavaScript engineer loop in Stockholm, March 2018",
+            "url": "https://www.jointaro.com/interviews/companies/spotify/experiences/javascript-engineer-stockholm-stockholm-march-1-2018-no-offer-positive-f2f80c88/",
+            "publisher": "Taro",
+            "date": "2018-03"
           }
         ]
       }

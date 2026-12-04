@@ -9638,6 +9638,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-roman-numerals-and-number-words-places',
+    questionId: 'js-roman-numerals-and-number-words',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['as Roman numerals', 'back as numbers', 'every number from 1 to 3999', 'standard form', 'below one hundred in words', 'hundreds to the rest', 'thousands, millions', 'last group', 'up to the billions']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-roman-numerals-and-number-words-places',
+      title: 'Write each place on its own; spell each group of three',
+      why: buildProgressAwareWhy(snapshot, 'A standard Roman numeral is its thousands, hundreds, tens and ones written side by side, and an English number is its groups of three digits, each spelled and followed by its scale word.'),
+      actions: [
+        'toRoman: walk the values 1000, 900, 500, 400 down to 1 and take each one while it fits; fromRoman: subtract a symbol smaller than the next, then accept the text only when toRoman of the total gives the same text.',
+        'toEnglishWords: spell each group from 1 to 999 as hundreds, then and, then the rest; follow each non-zero group with thousand, million or billion, and add and before a last group below one hundred.',
+        'Hyphenate tens and ones, keep the words lowercase and separate them with single spaces.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-roman-numerals-and-number-words-default',
+    questionId: 'js-roman-numerals-and-number-words',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-roman-numerals-and-number-words-default',
+      title: 'Settle the ranges and the TypeError rules first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain numbers or strings: toRoman takes 1 to 3999, toEnglishWords takes 0 to 999,999,999,999, and fromRoman takes only standard uppercase numerals.'),
+      actions: [
+        'Throw a `TypeError` for a number that is not an integer in its range: decimals, NaN, Infinity, numeric strings, null and booleans included.',
+        'Throw a `TypeError` from fromRoman for the empty string, lowercase letters, spaces, other characters and forms such as IIII or IC.',
+        'Return zero for 0 and write lowercase words with no commas.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
