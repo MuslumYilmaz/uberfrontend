@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:36:49.294Z",
+  "generatedAt": "2026-12-04T10:37:35.263Z",
   "entries": [
     {
       "tech": "angular",
@@ -918,6 +918,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-array-sort",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-array-warm-ups",
       "file": "javascript/coding.json"
     },
     {

@@ -12504,8 +12504,11 @@
           "latest": "2023-09",
           "newUntil": "2023-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-array-warm-ups",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12645,8 +12648,11 @@
           "latest": "2023-09",
           "newUntil": "2023-11-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-array-warm-ups",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -12815,8 +12821,11 @@
           "latest": "2024-01",
           "newUntil": "2024-03-31",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-array-warm-ups",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

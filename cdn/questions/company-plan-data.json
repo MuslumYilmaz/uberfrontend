@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 70,
+      "javascript": 71,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1109,6 +1109,19 @@
       "id": "js-array-sort",
       "title": "Sort Numbers with Array.prototype.sort",
       "route": "/javascript/coding/js-array-sort",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-array-warm-ups": {
+      "id": "js-array-warm-ups",
+      "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",
+      "route": "/javascript/coding/js-array-warm-ups",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -14865,6 +14878,17 @@
                 "publisher": "Taro",
                 "date": "2024-01"
               }
+            },
+            {
+              "id": "js-array-warm-ups",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2023-09"
+              },
+              "rounds": [
+                "javascript-fundamentals",
+                "second-technical-round"
+              ]
             },
             {
               "id": "js-dom-renderer",

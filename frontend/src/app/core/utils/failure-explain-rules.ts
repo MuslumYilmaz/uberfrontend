@@ -9134,6 +9134,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-array-warm-ups-contract',
+    questionId: 'js-array-warm-ups',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['second largest', 'no second distinct', 'smallest split', 'no split', 'sorts an array', 'decimals and negative', 'one million', 'brute-force', 'built-in sort', 'sums exactly']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-array-warm-ups-contract',
+      title: 'Each question is one pass once its rule is exact',
+      why: buildProgressAwareWhy(snapshot, 'Second largest means the second largest distinct value; a split needs two non-empty parts and reports the first balancing index; sorting three values needs no general sort.'),
+      actions: [
+        'secondLargest: keep largest and second starting at -Infinity; a value above largest demotes it, a value strictly between them becomes second, equal values change nothing; return null when second never moved.',
+        'equalSumSplitIndex: take the total once, then for i from 1 to length - 1 add nums[i - 1] to a left sum and return the first i where left equals total minus left; otherwise -1.',
+        'sortThreeValues: count the 0s, 1s and 2s and write them back in order, or partition a copy with low, mid and high pointers.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-array-warm-ups-default',
+    questionId: 'js-array-warm-ups',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-array-warm-ups-default',
+      title: 'Settle the shape of each answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects null, -1 or [] for the empty cases, untouched inputs, and a TypeError for anything that is not an array of the allowed values.'),
+      actions: [
+        'Return null, -1 and [] for an empty array; never change the array you were given, and return a new array from sortThreeValues.',
+        'Throw a `TypeError` for a non-array, for a non-finite number in secondLargest or equalSumSplitIndex, and for anything other than 0, 1 and 2 in sortThreeValues.',
+        'Work with negative numbers and decimals in the first two functions.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

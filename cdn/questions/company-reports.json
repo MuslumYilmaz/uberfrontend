@@ -2825,6 +2825,22 @@
     ],
     "servicenow": [
       {
+        "id": "js-array-warm-ups",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",
+        "access": "premium",
+        "route": "/javascript/coding/js-array-warm-ups",
+        "sources": [
+          {
+            "label": "LeetCode: ServiceNow frontend engineer (IC2) loop, September 2023",
+            "url": "https://leetcode.com/discuss/post/4096867/",
+            "publisher": "LeetCode",
+            "date": "2023-09"
+          }
+        ]
+      },
+      {
         "id": "js-dom-renderer",
         "kind": "coding",
         "tech": "javascript",

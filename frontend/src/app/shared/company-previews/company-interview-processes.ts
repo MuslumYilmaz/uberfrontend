@@ -10975,6 +10975,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Sorting an array of three values',
         question: 'Sort an array that holds only 0s, 1s and 2s.',
         sources: [SERVICENOW_SN3],
+        practice: { label: 'Array warm-ups (second largest, equal-sum split, 0-1-2 sort)', path: '/javascript/coding/js-array-warm-ups' },
       },
       {
         id: 'binary-matrix-path',
@@ -11056,6 +11057,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Splitting an array into equal sums',
         question: 'Divide an array so that its left and right parts have equal sums.',
         sources: [SERVICENOW_SN3],
+        practice: { label: 'Array warm-ups (second largest, equal-sum split, 0-1-2 sort)', path: '/javascript/coding/js-array-warm-ups' },
       },
       {
         id: 'voting-poll',
@@ -11151,6 +11153,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Second largest value',
         question: 'Find the second largest value in an array of integers.',
         sources: [SERVICENOW_SN7],
+        practice: { label: 'Array warm-ups (second largest, equal-sum split, 0-1-2 sort)', path: '/javascript/coding/js-array-warm-ups' },
       },
       {
         id: 'merge-two-linked-lists',

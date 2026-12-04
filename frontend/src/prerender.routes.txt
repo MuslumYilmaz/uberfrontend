@@ -259,6 +259,7 @@
 /javascript/coding/js-array-prototype-map
 /javascript/coding/js-array-prototype-reduce
 /javascript/coding/js-array-sort
+/javascript/coding/js-array-warm-ups
 /javascript/coding/js-arrays-equal
 /javascript/coding/js-autocomplete-engine
 /javascript/coding/js-best-time-to-buy-and-sell-stock

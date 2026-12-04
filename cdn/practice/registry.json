@@ -3424,6 +3424,26 @@
     "assetRef": "questions/javascript/trivia.json#ai-ux-integration-challenges"
   },
   {
+    "id": "js-array-warm-ups",
+    "family": "question",
+    "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",
+    "route": "/javascript/coding/js-array-warm-ups",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Three short array questions from ServiceNow front-end loops, each solved in one pass once the contract is clear: the second largest distinct value, the first index that splits an array into equal sums, and sorting an array of 0s, 1s and 2s without a general sort.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-array-warm-ups"
+  },
+  {
     "id": "js-array-sort-pitfalls",
     "family": "question",
     "title": "Array.sort Pitfalls in JavaScript (Lexicographic Sorting, Mutation, Comparator)",
