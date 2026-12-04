@@ -9458,6 +9458,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-tree-path-between-nodes-meeting-point',
+    questionId: 'js-tree-path-between-nodes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['lowest common ancestor of two nodes', 'own ancestor', 'path from a to b', 'straight path', 'identity', 'not in the tree', '200,000', 'at most 30 times', 'known by construction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-path-between-nodes-meeting-point',
+      title: 'Find where the two routes from the root part ways',
+      why: buildProgressAwareWhy(snapshot, 'The routes from the root to a and to b agree down to the lowest common ancestor and split after it; the path between a and b goes up from a to that node and down to b, and a node that is not in the tree has no route at all.'),
+      actions: [
+        'Know for certain whether a and b are in the tree before answering; return null and [] when either is missing, even if the other one was found.',
+        'Compare nodes with ===, never by value; the checks repeat values on purpose.',
+        'Join the half from a up to the ancestor with the half from the ancestor down to b so the ancestor appears exactly once.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-tree-path-between-nodes-default',
+    questionId: 'js-tree-path-between-nodes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-path-between-nodes-default',
+      title: 'Settle the tree contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check builds plain { value, left, right } nodes and passes a and b as node objects; the answers are nodes of the tree, never copies or values.'),
+      actions: [
+        'Return a node or null from lowestCommonAncestor, and a new array of nodes from pathBetween.',
+        'Throw a `TypeError` for a root that is not null or a node, for a node with a missing, undefined or non-node child anywhere in the tree, and for an a or b that is not an object, before answering.',
+        'Never write to the nodes and keep nothing from an earlier call: the checks freeze some trees and change others between calls.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

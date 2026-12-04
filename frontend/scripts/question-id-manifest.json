@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:43:23.352Z",
+  "generatedAt": "2026-12-04T20:44:27.957Z",
   "entries": [
     {
       "tech": "angular",
@@ -1608,6 +1608,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-timer-manager-and-dom-renderer",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-tree-path-between-nodes",
       "file": "javascript/coding.json"
     },
     {

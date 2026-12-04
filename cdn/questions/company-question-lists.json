@@ -5127,8 +5127,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-tree-path-between-nodes",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

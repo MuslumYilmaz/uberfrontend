@@ -374,6 +374,7 @@
 /javascript/coding/js-throttle
 /javascript/coding/js-timer-manager
 /javascript/coding/js-timer-manager-and-dom-renderer
+/javascript/coding/js-tree-path-between-nodes
 /javascript/coding/js-tree-right-view-and-deepest-leaves
 /javascript/coding/js-trim-by-hand
 /javascript/coding/js-unique-array

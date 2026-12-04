@@ -96,6 +96,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-throttle",
   "/javascript/coding/js-timer-manager",
   "/javascript/coding/js-timer-manager-and-dom-renderer",
+  "/javascript/coding/js-tree-path-between-nodes",
   "/javascript/coding/js-unique-array",
   "/javascript/coding/js-valid-anagram",
   "/javascript/coding/js-word-abbreviation",

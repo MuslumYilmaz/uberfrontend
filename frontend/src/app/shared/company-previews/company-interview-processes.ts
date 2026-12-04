@@ -9685,6 +9685,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Tree section between two nodes',
         question: 'Given two nodes of a tree, return the section of the tree that lies between them, in the second 45-minute interview.',
         sources: [BYTEDANCE_BD10],
+        practice: { label: 'Path between two tree nodes', path: '/javascript/coding/js-tree-path-between-nodes' },
       },
       {
         id: 'timeout-promise-question',

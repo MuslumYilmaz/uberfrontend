@@ -6010,6 +6010,26 @@
     "assetRef": "questions/javascript/coding.json#js-longest-substring-without-repeating"
   },
   {
+    "id": "js-tree-path-between-nodes",
+    "family": "question",
+    "title": "Lowest Common Ancestor and the Path Between Two Tree Nodes",
+    "route": "/javascript/coding/js-tree-path-between-nodes",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two questions about two nodes of a binary tree in JavaScript: find their lowest common ancestor and return every node on the path between them, matching nodes by identity and answering null or an empty path when a node is missing from the tree.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "traversal",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-tree-path-between-nodes"
+  },
+  {
     "id": "js-map-filter-reduce",
     "family": "question",
     "title": "map vs filter vs reduce in JavaScript (Array Transformations)",

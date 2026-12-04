@@ -1,0 +1,127 @@
+{
+  "questionId": "js-tree-path-between-nodes",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function checkArguments(root, a, b, name) {\n  const pending = [root];\n  while (pending.length > 0) {\n    const node = pending.pop();\n    if (node === null) {\n      continue;\n    }\n    if (typeof node !== 'object') {\n      throw new TypeError(`${name} expects null or nodes { value, left, right } whose children are null or nodes`);\n    }\n    pending.push(node.left, node.right);\n  }\n  for (const target of [a, b]) {\n    if (typeof target !== 'object' || target === null) {\n      throw new TypeError(`${name} expects a and b to be node objects`);\n    }\n  }\n}\n\nfunction parentsOf(root) {\n  const parents = new Map();\n  if (root === null) {\n    return parents;\n  }\n  parents.set(root, null);\n  const pending = [root];\n  while (pending.length > 0) {\n    const node = pending.pop();\n    for (const child of [node.left, node.right]) {\n      if (child !== null) {\n        parents.set(child, node);\n        pending.push(child);\n      }\n    }\n  }\n  return parents;\n}\n\nfunction upToRoot(start, parents) {\n  const chain = [];\n  for (let node = start; node !== null; node = parents.get(node)) {\n    chain.push(node);\n  }\n  return chain;\n}\n\nfunction lowestCommonAncestor(root, a, b) {\n  checkArguments(root, a, b, 'lowestCommonAncestor');\n  const parents = parentsOf(root);\n  if (!parents.has(a) || !parents.has(b)) {\n    return null;\n  }\n  const aboveA = new Set(upToRoot(a, parents));\n  for (let node = b; node !== null; node = parents.get(node)) {\n    if (aboveA.has(node)) {\n      return node;\n    }\n  }\n  return null;\n}\n\nfunction pathBetween(root, a, b) {\n  checkArguments(root, a, b, 'pathBetween');\n  const parents = parentsOf(root);\n  if (!parents.has(a) || !parents.has(b)) {\n    return [];\n  }\n  const fromB = upToRoot(b, parents);\n  const onB = new Set(fromB);\n  const up = [];\n  for (const node of upToRoot(a, parents)) {\n    up.push(node);\n    if (onB.has(node)) {\n      break;\n    }\n  }\n  const meeting = up[up.length - 1];\n  const down = fromB.slice(0, fromB.indexOf(meeting)).reverse();\n  return [...up, ...down];\n}\n\nconst treePaths = { lowestCommonAncestor, pathBetween };\nexport default treePaths;\n",
+      "nodes": [
+        {
+          "id": "d1-check-everything-first",
+          "title": "Check the whole tree and both nodes first",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "if (typeof target !== 'object' || target === null) {"
+          },
+          "why": "A bad child can sit far from a and b, and a bad a or b must throw even for an empty tree, so every check runs before any answer is built.",
+          "alternative": "Check nodes only while searching.",
+          "tradeoff": "A search that stops early never sees the rest of the tree, so bad input there would pass."
+        },
+        {
+          "id": "d2-record-each-parent",
+          "title": "Record every node's parent in one walk",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "parents.set(child, node);"
+          },
+          "why": "With parents known, any node can walk up to the root, and the map doubles as the membership test for a and b.",
+          "alternative": "Write a parent property onto each node.",
+          "tradeoff": "Faster to read, but it changes the caller's tree and fails on frozen nodes."
+        },
+        {
+          "id": "d3-missing-node-means-no-answer",
+          "title": "Answer null when a or b is not in the tree",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "if (!parents.has(a) || !parents.has(b)) {"
+          },
+          "why": "Without this test, walking up from a node outside the tree would end at null and the answer would depend on luck.",
+          "alternative": "Assume both nodes are present.",
+          "tradeoff": "That is what the textbook recursion does, and it returns the node it found instead of null."
+        },
+        {
+          "id": "d4-first-shared-ancestor",
+          "title": "Walk up from b to the first ancestor of a",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "if (aboveA.has(node)) {"
+          },
+          "why": "Every ancestor of both nodes lies on b's walk to the root, and the first one in a's set is the deepest shared one.",
+          "alternative": "Compute both depths and lift the deeper node first.",
+          "tradeoff": "Same O(h) walk without a set, at the cost of a depth for each node."
+        },
+        {
+          "id": "d5-join-up-and-down",
+          "title": "Join the walk up from a with b's chain reversed",
+          "anchor": {
+            "lineStart": 78,
+            "lineEnd": 78,
+            "snippet": "const down = fromB.slice(0, fromB.indexOf(meeting)).reverse();"
+          },
+          "why": "The walk from a stops at the meeting node, and b's ancestors below it, reversed, lead back down to b, so the ancestor appears exactly once.",
+          "alternative": "Concatenate both chains up to the root and remove the overlap.",
+          "tradeoff": "Easy to get the shared node twice or not at all."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function checkArguments(root, a, b, name) {\n  const pending = [root];\n  while (pending.length > 0) {\n    const node = pending.pop();\n    if (node === null) {\n      continue;\n    }\n    if (typeof node !== 'object') {\n      throw new TypeError(`${name} expects null or nodes { value, left, right } whose children are null or nodes`);\n    }\n    pending.push(node.left, node.right);\n  }\n  for (const target of [a, b]) {\n    if (typeof target !== 'object' || target === null) {\n      throw new TypeError(`${name} expects a and b to be node objects`);\n    }\n  }\n}\n\nfunction pathFromRoot(root, target) {\n  const path = [];\n  const search = (node) => {\n    if (node === null) {\n      return false;\n    }\n    path.push(node);\n    if (node === target || search(node.left) || search(node.right)) {\n      return true;\n    }\n    path.pop();\n    return false;\n  };\n  return search(root) ? path : null;\n}\n\nfunction sharedLength(first, second) {\n  let shared = 0;\n  while (shared < first.length && shared < second.length && first[shared] === second[shared]) {\n    shared++;\n  }\n  return shared;\n}\n\nfunction lowestCommonAncestor(root, a, b) {\n  checkArguments(root, a, b, 'lowestCommonAncestor');\n  const toA = pathFromRoot(root, a);\n  const toB = pathFromRoot(root, b);\n  if (toA === null || toB === null) {\n    return null;\n  }\n  return toA[sharedLength(toA, toB) - 1];\n}\n\nfunction pathBetween(root, a, b) {\n  checkArguments(root, a, b, 'pathBetween');\n  const toA = pathFromRoot(root, a);\n  const toB = pathFromRoot(root, b);\n  if (toA === null || toB === null) {\n    return [];\n  }\n  const shared = sharedLength(toA, toB);\n  return [...toA.slice(shared - 1).reverse(), ...toB.slice(shared)];\n}\n\nconst treePaths = { lowestCommonAncestor, pathBetween };\nexport default treePaths;\n",
+      "nodes": [
+        {
+          "id": "d1-push-then-pop",
+          "title": "Push a node on the way down and pop it on a dead end",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "path.pop();"
+          },
+          "why": "The array always holds the route from the root to the node being looked at, so when the target is reached it is exactly the root path.",
+          "alternative": "Copy the path at every step.",
+          "tradeoff": "Copies cost O(h) per node and make the search quadratic on deep trees."
+        },
+        {
+          "id": "d2-match-by-identity",
+          "title": "Compare nodes with ===",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "if (node === target || search(node.left) || search(node.right)) {"
+          },
+          "why": "a and b are node objects, so identity finds the right one even when values repeat.",
+          "alternative": "Compare node.value with target.value.",
+          "tradeoff": "Finds the first node with that value, which may be a different node."
+        },
+        {
+          "id": "d3-shared-prefix",
+          "title": "Measure how long the two root paths agree",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "while (shared < first.length && shared < second.length && first[shared] === second[shared]) {"
+          },
+          "why": "Both paths start at the root and agree until they part ways, so the last shared node is the lowest common ancestor.",
+          "alternative": "Put one path in a set and scan the other from the end.",
+          "tradeoff": "Same result; the prefix scan needs no extra set."
+        },
+        {
+          "id": "d4-reverse-one-half",
+          "title": "Reverse a's half and append b's half",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "return [...toA.slice(shared - 1).reverse(), ...toB.slice(shared)];"
+          },
+          "why": "a's root path from the ancestor on, reversed, runs from a up to the ancestor; b's path after the ancestor runs down to b.",
+          "alternative": "Return both root paths and let the caller join them.",
+          "tradeoff": "Pushes the shared-node bookkeeping onto every caller."
+        }
+      ]
+    }
+  }
+}

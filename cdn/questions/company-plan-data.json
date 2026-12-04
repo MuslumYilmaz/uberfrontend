@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 74,
+      "javascript": 75,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2663,6 +2663,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-tree-path-between-nodes": {
+      "id": "js-tree-path-between-nodes",
+      "title": "Lowest Common Ancestor and the Path Between Two Tree Nodes",
+      "route": "/javascript/coding/js-tree-path-between-nodes",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-tree-right-view-and-deepest-leaves": {
@@ -7844,6 +7857,9 @@
               "id": "js-three-sum"
             },
             {
+              "id": "js-tree-path-between-nodes"
+            },
+            {
               "id": "js-combination-targets"
             },
             {
@@ -8011,6 +8027,9 @@
               "id": "js-three-sum"
             },
             {
+              "id": "js-tree-path-between-nodes"
+            },
+            {
               "id": "js-combination-targets"
             }
           ]
@@ -8138,6 +8157,18 @@
               "rounds": [
                 "online-assessment",
                 "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-tree-path-between-nodes",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-10"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews",
+                "manager-or-behavioural-round"
               ]
             },
             {

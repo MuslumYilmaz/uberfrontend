@@ -1113,6 +1113,22 @@
         ]
       },
       {
+        "id": "js-tree-path-between-nodes",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Lowest Common Ancestor and the Path Between Two Tree Nodes",
+        "access": "premium",
+        "route": "/javascript/coding/js-tree-path-between-nodes",
+        "sources": [
+          {
+            "label": "LeetCode: ByteDance frontend new graduate loop, October 2021",
+            "url": "https://leetcode.com/discuss/post/1540236/",
+            "publisher": "LeetCode",
+            "date": "2021-10"
+          }
+        ]
+      },
+      {
         "id": "js-next-greater-and-daily-temperatures",
         "kind": "coding",
         "tech": "javascript",
