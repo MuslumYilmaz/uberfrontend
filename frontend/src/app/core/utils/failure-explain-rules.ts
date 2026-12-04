@@ -9422,6 +9422,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-keypad-words-and-letter-case-listing',
+    questionId: 'js-keypad-words-and-letter-case',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['digits can spell', 'four letters', 'eight digits', 'generated digit strings', 'lower or upper case', 'digits as they are', 'case the letters start', 'sixteen letters', 'case rules', 'empty digit string']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-words-and-letter-case-listing',
+      title: 'Extend every string by one character at a time',
+      why: buildProgressAwareWhy(snapshot, 'The words for some digits are the words for all but the last digit, each followed by every letter of the last key; the case variants of a text grow the same way, with two forms for a letter and one for a digit.'),
+      actions: [
+        'Write the keypad out as a table: 7 is pqrs, 8 is tuv and 9 is wxyz.',
+        'For a letter, add both its lower-case and its upper-case form to every string so far; a digit adds one form only.',
+        'Handle the empty input on its own: keypadWords returns [] and letterCasePermutations returns [\'\'].',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-keypad-words-and-letter-case-default',
+    questionId: 'js-keypad-words-and-letter-case',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-words-and-letter-case-default',
+      title: 'Settle the contract before listing',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a new array of strings in any order, each string once, and a TypeError for input that is not a string of the allowed characters.'),
+      actions: [
+        'Return a new array on every call, never one kept from an earlier call.',
+        'Accept only the digits 2 to 9 in keypadWords, and only ASCII letters and digits in letterCasePermutations.',
+        'Throw a `TypeError` for anything that is not a string, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

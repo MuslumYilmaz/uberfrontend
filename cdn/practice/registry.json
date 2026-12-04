@@ -6327,6 +6327,25 @@
     "assetRef": "questions/javascript/trivia.json#js-performance-profiling-workflow"
   },
   {
+    "id": "js-keypad-words-and-letter-case",
+    "family": "question",
+    "title": "Phone Keypad Words and Letter Case Permutations",
+    "route": "/javascript/coding/js-keypad-words-and-letter-case",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "keypadWords(digits) returns every word that a string of phone keypad digits can spell, with abc on 2, def on 3, ghi on 4, jkl on 5, mno on 6, pqrs on 7, tuv on 8 and wxyz on 9, and letterCasePermutations(text) returns every string made by writing each letter of text in lower or upper case, with digits left as they are.",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "strings"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-keypad-words-and-letter-case"
+  },
+  {
     "id": "js-poll-until",
     "family": "question",
     "title": "Poll Until (with Timeout + Abort)",

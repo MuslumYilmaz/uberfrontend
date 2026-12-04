@@ -5695,6 +5695,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Words from phone keypad digits',
         question: 'Print every word that a string of phone keypad digits can spell.',
         sources: [WALMART_W5_SDE3_UI_2019],
+        practice: { label: 'Phone keypad words and letter case permutations', path: '/javascript/coding/js-keypad-words-and-letter-case' },
       },
       {
         id: 'type-conversion',
@@ -9508,6 +9509,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Solve LeetCode 784, Letter Case Permutation: list every string you can make by switching the case of each letter. It was one of two problems in a first round whose other problem was React coding.',
         sources: [BYTEDANCE_BD6],
+        practice: { label: 'Phone keypad words and letter case permutations', path: '/javascript/coding/js-keypad-words-and-letter-case' },
       },
       {
         id: 'url-to-rendered-page',

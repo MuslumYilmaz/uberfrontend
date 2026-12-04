@@ -946,6 +946,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Phone Keypad Words and Letter Case Permutations",
+    "route": "/javascript/coding/js-keypad-words-and-letter-case"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Poll Until (with Timeout + Abort)",
     "route": "/javascript/coding/js-poll-until"
   },

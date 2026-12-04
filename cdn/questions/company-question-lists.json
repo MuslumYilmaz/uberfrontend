@@ -4819,8 +4819,11 @@
           "latest": "2025-02",
           "newUntil": "2025-04-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-keypad-words-and-letter-case",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -18149,8 +18152,11 @@
           "latest": "2019-10",
           "newUntil": "2019-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-keypad-words-and-letter-case",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

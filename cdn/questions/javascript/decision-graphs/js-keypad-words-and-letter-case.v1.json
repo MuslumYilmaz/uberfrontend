@@ -1,0 +1,127 @@
+{
+  "questionId": "js-keypad-words-and-letter-case",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const KEYS = { 2: 'abc', 3: 'def', 4: 'ghi', 5: 'jkl', 6: 'mno', 7: 'pqrs', 8: 'tuv', 9: 'wxyz' };\n\nfunction assertDigits(digits) {\n  if (typeof digits !== 'string') {\n    throw new TypeError('keypadWords expects a string of digits');\n  }\n  for (const char of digits) {\n    if (char < '2' || char > '9') {\n      throw new TypeError('keypadWords expects only the digits 2 to 9');\n    }\n  }\n}\n\nfunction isAsciiLetter(char) {\n  return (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z');\n}\n\nfunction assertText(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('letterCasePermutations expects a string');\n  }\n  for (const char of text) {\n    if (!isAsciiLetter(char) && !(char >= '0' && char <= '9')) {\n      throw new TypeError('letterCasePermutations expects only ASCII letters and digits');\n    }\n  }\n}\n\nfunction keypadWords(digits) {\n  assertDigits(digits);\n  if (digits.length === 0) {\n    return [];\n  }\n  let words = [''];\n  for (const digit of digits) {\n    const next = [];\n    for (const word of words) {\n      for (const letter of KEYS[digit]) {\n        next.push(word + letter);\n      }\n    }\n    words = next;\n  }\n  return words;\n}\n\nfunction letterCasePermutations(text) {\n  assertText(text);\n  let variants = [''];\n  for (const char of text) {\n    const next = [];\n    for (const variant of variants) {\n      if (isAsciiLetter(char)) {\n        next.push(variant + char.toLowerCase(), variant + char.toUpperCase());\n      } else {\n        next.push(variant + char);\n      }\n    }\n    variants = next;\n  }\n  return variants;\n}\n\nconst stringVariants = { keypadWords, letterCasePermutations };\nexport default stringVariants;\n",
+      "nodes": [
+        {
+          "id": "d1-write-the-keys-out",
+          "title": "Write every key's letters out in a table",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "const KEYS = { 2: 'abc', 3: 'def', 4: 'ghi', 5: 'jkl', 6: 'mno', 7: 'pqrs', 8: 'tuv', 9: 'wxyz' };"
+          },
+          "why": "The keypad is not regular: 7 and 9 carry four letters, so a table is both shorter and safer than computing the letters from the digit.",
+          "alternative": "Compute three letters per key from the digit's position.",
+          "tradeoff": "Shorter, but wrong from 7 onwards."
+        },
+        {
+          "id": "d2-no-digits-no-words",
+          "title": "Return [] when there are no digits",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "  if (digits.length === 0) {"
+          },
+          "why": "Starting from [''] would otherwise hand back one empty word for an empty input; the contract says an empty digit string spells nothing.",
+          "alternative": "Let the loop return [''].",
+          "tradeoff": "Mathematically tidy, but it is not what the contract or LeetCode's version asks for."
+        },
+        {
+          "id": "d3-extend-every-word-with-every-letter",
+          "title": "Extend every word with every letter of the next key",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "        next.push(word + letter);"
+          },
+          "why": "Each round builds a fresh list from the previous one, so every word gets exactly one letter for the new digit and no word is extended twice.",
+          "alternative": "Recurse with a prefix, as in approach 2.",
+          "tradeoff": "Same output and cost; the loop avoids recursion and keeps each round's list visible."
+        },
+        {
+          "id": "d4-both-cases-of-a-letter",
+          "title": "Add both the lower and the upper case of each letter",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "        next.push(variant + char.toLowerCase(), variant + char.toUpperCase());"
+          },
+          "why": "Writing out both forms, instead of toggling the case the letter has, gives the same strings whether the input letter was upper or lower case.",
+          "alternative": "Toggle the current case.",
+          "tradeoff": "Equivalent when done carefully, but easy to get wrong for letters that are already upper case."
+        },
+        {
+          "id": "d5-one-form-for-a-digit",
+          "title": "Give a digit a single form",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "        next.push(variant + char);"
+          },
+          "why": "A digit has no case, so doubling the list for it would list every string twice.",
+          "alternative": "Double for every character and remove duplicates with a Set.",
+          "tradeoff": "Correct output, but the work doubles once per digit before the Set throws the copies away."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const KEYS = { 2: 'abc', 3: 'def', 4: 'ghi', 5: 'jkl', 6: 'mno', 7: 'pqrs', 8: 'tuv', 9: 'wxyz' };\n\nfunction assertDigits(digits) {\n  if (typeof digits !== 'string') {\n    throw new TypeError('keypadWords expects a string of digits');\n  }\n  for (const char of digits) {\n    if (char < '2' || char > '9') {\n      throw new TypeError('keypadWords expects only the digits 2 to 9');\n    }\n  }\n}\n\nfunction isAsciiLetter(char) {\n  return (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z');\n}\n\nfunction assertText(text) {\n  if (typeof text !== 'string') {\n    throw new TypeError('letterCasePermutations expects a string');\n  }\n  for (const char of text) {\n    if (!isAsciiLetter(char) && !(char >= '0' && char <= '9')) {\n      throw new TypeError('letterCasePermutations expects only ASCII letters and digits');\n    }\n  }\n}\n\nfunction keypadWords(digits) {\n  assertDigits(digits);\n  const words = [];\n  if (digits.length === 0) {\n    return words;\n  }\n  const build = (index, prefix) => {\n    if (index === digits.length) {\n      words.push(prefix);\n      return;\n    }\n    for (const letter of KEYS[digits[index]]) {\n      build(index + 1, prefix + letter);\n    }\n  };\n  build(0, '');\n  return words;\n}\n\nfunction letterCasePermutations(text) {\n  assertText(text);\n  const chars = [...text.toLowerCase()];\n  const letterAt = [];\n  chars.forEach((char, i) => {\n    if (isAsciiLetter(char)) {\n      letterAt.push(i);\n    }\n  });\n  const variants = [];\n  for (let mask = 0; mask < 2 ** letterAt.length; mask++) {\n    const variant = chars.slice();\n    letterAt.forEach((position, bit) => {\n      if ((mask >> bit) & 1) {\n        variant[position] = variant[position].toUpperCase();\n      }\n    });\n    variants.push(variant.join(''));\n  }\n  return variants;\n}\n\nconst stringVariants = { keypadWords, letterCasePermutations };\nexport default stringVariants;\n",
+      "nodes": [
+        {
+          "id": "d1-recurse-with-a-prefix",
+          "title": "Recurse with the next digit and the prefix so far",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "      build(index + 1, prefix + letter);"
+          },
+          "why": "Each call fixes one more letter, and a full-length prefix is a finished word; the depth is the number of digits.",
+          "alternative": "Build the list round by round, as in approach 1.",
+          "tradeoff": "Same result; the recursion keeps one prefix at a time instead of a whole list per round."
+        },
+        {
+          "id": "d2-record-where-the-letters-are",
+          "title": "Record the positions of the letters",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "      letterAt.push(i);"
+          },
+          "why": "Only letters have two forms, so only their positions need a bit; digits stay as they are.",
+          "alternative": "Give every character a bit.",
+          "tradeoff": "Digits then double the count with copies of the same strings."
+        },
+        {
+          "id": "d3-one-mask-per-variant",
+          "title": "Count a mask from 0 to 2^k - 1",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "  for (let mask = 0; mask < 2 ** letterAt.length; mask++) {"
+          },
+          "why": "Every k-bit number is one choice of case for the k letters, so counting through them lists every variant exactly once.",
+          "alternative": "Recurse with a lower and an upper branch per letter.",
+          "tradeoff": "Same count; the mask avoids recursion and makes the 2^k size explicit."
+        },
+        {
+          "id": "d4-upper-case-where-the-bit-is-set",
+          "title": "Upper-case a letter whose bit is set",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "        variant[position] = variant[position].toUpperCase();"
+          },
+          "why": "Starting from the lower-cased text and upper-casing by bit gives each variant directly, whatever case the input had.",
+          "alternative": "Toggle the input's own case by bit.",
+          "tradeoff": "Same set of strings, built from a different starting point."
+        }
+      ]
+    }
+  }
+}

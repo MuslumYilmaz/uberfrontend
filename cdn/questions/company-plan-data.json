@@ -2015,6 +2015,19 @@
         "algo"
       ]
     },
+    "js-keypad-words-and-letter-case": {
+      "id": "js-keypad-words-and-letter-case",
+      "title": "Phone Keypad Words and Letter Case Permutations",
+      "route": "/javascript/coding/js-keypad-words-and-letter-case",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-linked-list-merge-and-reverse": {
       "id": "js-linked-list-merge-and-reverse",
       "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
@@ -7832,6 +7845,9 @@
             },
             {
               "id": "js-combination-targets"
+            },
+            {
+              "id": "js-keypad-words-and-letter-case"
             }
           ]
         },
@@ -7958,6 +7974,16 @@
               ]
             },
             {
+              "id": "js-keypad-words-and-letter-case",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-02"
+              },
+              "rounds": [
+                "technical-rounds"
+              ]
+            },
+            {
               "id": "js-array-prototype-map"
             },
             {
@@ -7986,9 +8012,6 @@
             },
             {
               "id": "js-combination-targets"
-            },
-            {
-              "id": "css-cascade-order"
             }
           ]
         },
@@ -8142,7 +8165,7 @@
               "id": "js-three-sum"
             },
             {
-              "id": "css-cascade-order"
+              "id": "js-keypad-words-and-letter-case"
             }
           ]
         }
@@ -17819,6 +17842,9 @@
               "id": "js-combination-targets"
             },
             {
+              "id": "js-keypad-words-and-letter-case"
+            },
+            {
               "id": "js-stack-queue-implementation"
             },
             {
@@ -18001,6 +18027,9 @@
             },
             {
               "id": "js-combination-targets"
+            },
+            {
+              "id": "js-keypad-words-and-letter-case"
             },
             {
               "id": "js-valid-anagram"
@@ -18264,6 +18293,9 @@
             },
             {
               "id": "js-combination-targets"
+            },
+            {
+              "id": "js-keypad-words-and-letter-case"
             },
             {
               "id": "js-stack-queue-implementation"
