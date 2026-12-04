@@ -1108,6 +1108,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Valid Sudoku and Conflicting Cells",
+    "route": "/javascript/coding/js-valid-sudoku"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Validate Username (Rules + Edge Cases)",
     "route": "/javascript/coding/js-validate-username"
   },

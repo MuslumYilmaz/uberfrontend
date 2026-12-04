@@ -15685,6 +15685,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Check whether a partly filled Sudoku board is valid (LeetCode\'s Valid Sudoku).',
         open: true,
         sources: [ELEVENLABS_EL3_2024],
+        practice: { label: 'Valid Sudoku', path: '/javascript/coding/js-valid-sudoku' },
       },
     ],
     // A growth-role question about inventing AI showcases is left out as specific to that role.

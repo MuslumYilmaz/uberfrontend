@@ -2977,6 +2977,19 @@
         "js"
       ]
     },
+    "js-valid-sudoku": {
+      "id": "js-valid-sudoku",
+      "title": "Valid Sudoku and Conflicting Cells",
+      "route": "/javascript/coding/js-valid-sudoku",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-ways-to-climb-stairs": {
       "id": "js-ways-to-climb-stairs",
       "title": "Ways to Climb a Staircase",
@@ -11488,6 +11501,18 @@
                 "live-technical-round"
               ],
               "prompt": true
+            },
+            {
+              "id": "js-valid-sudoku",
+              "report": {
+                "publisher": "Taro",
+                "date": "2024-08",
+                "approx": true
+              },
+              "rounds": [
+                "coding-assessment",
+                "live-technical-round"
+              ]
             },
             {
               "id": "react-debug-api-misuse",

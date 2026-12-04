@@ -7881,6 +7881,26 @@
     "assetRef": "questions/javascript/coding.json#js-valid-parentheses"
   },
   {
+    "id": "js-valid-sudoku",
+    "family": "question",
+    "title": "Valid Sudoku and Conflicting Cells",
+    "route": "/javascript/coding/js-valid-sudoku",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "' for an empty cell, and returns true when no row, column or 3 × 3 box holds the same digit twice; empty cells are ignored and the board does not have to be solvable.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "hash-map",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-valid-sudoku"
+  },
+  {
     "id": "js-validate-username",
     "family": "question",
     "title": "Validate Username (Rules + Edge Cases)",

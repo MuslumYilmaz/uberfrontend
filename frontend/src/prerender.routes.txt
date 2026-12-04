@@ -400,6 +400,7 @@
 /javascript/coding/js-update-at-index
 /javascript/coding/js-valid-anagram
 /javascript/coding/js-valid-parentheses
+/javascript/coding/js-valid-sudoku
 /javascript/coding/js-validate-username
 /javascript/coding/js-ways-to-climb-stairs
 /javascript/coding/js-word-abbreviation

@@ -10342,6 +10342,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-valid-sudoku-units',
+    questionId: 'js-valid-sudoku',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['without a repeated digit', 'row repeats', 'column repeats', 'box repeats', 'empty cells', 'shares its digit', 'empty list', 'generated boards']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-valid-sudoku-units',
+      title: 'Treat the board as 27 lists of nine cells',
+      why: buildProgressAwareWhy(snapshot, 'Every row, every column and every 3 × 3 box must hold each digit at most once; empty cells do not count, and a valid board does not have to be solvable.'),
+      actions: [
+        'The box of a cell is Math.floor(row / 3) * 3 + Math.floor(col / 3); adding the two block numbers, or using row % 3, gives the wrong box.',
+        'For conflictingCells, flag every cell of a repeated digit in a row, column or box, then read the flags row by row so each cell appears once and in order.',
+        'Skip \'.\' everywhere, and build a new array of new pairs on every call.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-valid-sudoku-default',
+    questionId: 'js-valid-sudoku',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-valid-sudoku-default',
+      title: 'Settle the board contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a board of 9 rows of 9 one-character strings, a boolean or a new sorted list back, an untouched board, and a TypeError for anything else.'),
+      actions: [
+        'Accept only the strings \'1\' to \'9\' and \'.\'; numbers, \'0\', blanks and empty slots throw a `TypeError`.',
+        'Check every row and cell before answering, even when an earlier row already repeats a digit.',
+        'Never write to the board or its rows; they may be frozen.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

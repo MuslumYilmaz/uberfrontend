@@ -1533,7 +1533,7 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 652,
+  "totalQuestions": 653,
   "premiumPracticeCount": 254,
   "companyCounts": {
     "agoda": {
@@ -1635,8 +1635,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "elevenlabs": {
-      "all": 13,
-      "coding": 9,
+      "all": 14,
+      "coding": 10,
       "trivia": 0,
       "system": 2,
       "debug": 2
