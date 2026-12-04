@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:50:37.138Z",
+  "generatedAt": "2026-12-04T20:51:47.071Z",
   "entries": [
     {
       "tech": "angular",
@@ -984,6 +984,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-combination-targets",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-common-substring-and-minimum-window",
       "file": "javascript/coding.json"
     },
     {

@@ -1,0 +1,56 @@
+{
+  "id": "js-common-substring-and-minimum-window",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "3a0b62b184d3393c0c5e15519a0a4bedb039982860cead86449cd82a386720e2",
+  "pageHash": "382b9308d87dfc2a94abdea07933fbc991e573280c955448290c35ccccdce46d",
+  "checksHash": "8e99da25b743d696ce19a126d4803c0e4b0fd9041551baf98d1382bb5998811c",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: every answer in the two speed checks is short or found early, so a minimum-window search that tries window lengths upward from the length of required, or a common-substring search that extends each matching pair one character at a time, passes them; on inputs whose answer is long, such as a 100,000-character window, those take far longer than the page allows. The narrow character-table mistakes found in earlier rounds now fail the character check.",
+    "C4": "C4: the character check groups the rules that make a character match only itself (case, spaces, digits, symbols and non-ASCII letters) for both functions, so a failure names the rule group but not the exact rule; its message shows the returned value. All twelve hint needles were checked locally against the 14 current check names; each matches its intended checks, and the two TypeError checks fall back to the default hint."
+  }
+}

@@ -1145,6 +1145,22 @@
         ]
       },
       {
+        "id": "js-common-substring-and-minimum-window",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Longest Common Substring and Minimum Window",
+        "access": "premium",
+        "route": "/javascript/coding/js-common-substring-and-minimum-window",
+        "sources": [
+          {
+            "label": "Blind: ByteDance new graduate frontend engineer loop, December 2022",
+            "url": "https://www.teamblind.com/post/bytedance-new-grad-frontend-engineer-interview-breakdown-vqyvjs1l",
+            "publisher": "Blind",
+            "date": "2022-12"
+          }
+        ]
+      },
+      {
         "id": "js-tree-path-between-nodes",
         "kind": "coding",
         "tech": "javascript",
@@ -2129,6 +2145,22 @@
             "label": "LeetCode Discuss: Google front end engineer onsite, Sunnyvale, spring 2019",
             "url": "https://leetcode.com/discuss/post/342364/",
             "publisher": "LeetCode Discuss",
+            "date": "2019-07"
+          }
+        ]
+      },
+      {
+        "id": "js-common-substring-and-minimum-window",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Longest Common Substring and Minimum Window",
+        "access": "premium",
+        "route": "/javascript/coding/js-common-substring-and-minimum-window",
+        "sources": [
+          {
+            "label": "LeetCode: Google front end engineer onsite in the United States, July 2019",
+            "url": "https://leetcode.com/discuss/post/342364/",
+            "publisher": "LeetCode",
             "date": "2019-07"
           }
         ]

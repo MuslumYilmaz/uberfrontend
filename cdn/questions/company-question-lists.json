@@ -5097,8 +5097,11 @@
           "latest": "2022-12",
           "newUntil": "2023-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-common-substring-and-minimum-window",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -8066,8 +8069,11 @@
           "latest": "2019-07",
           "newUntil": "2019-09-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-common-substring-and-minimum-window",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

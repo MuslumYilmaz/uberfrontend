@@ -9710,6 +9710,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-common-substring-and-minimum-window-reuse',
+    questionId: 'js-common-substring-and-minimum-window',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['longest common substring', 'nothing is shared', 'starts first in a', 'generated pairs', '2,000-character', 'smallest window', 'repeated required', 'no window exists', 'leftmost', 'generated texts', '100,000-character', 'case-sensitive']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-common-substring-and-minimum-window-reuse',
+      title: 'Extend matches; slide the window without going back',
+      why: buildProgressAwareWhy(snapshot, 'A common substring ending at a[i - 1] and b[j - 1] extends the one ending one character earlier in both, and the shortest window for each right edge is found by moving the left edge forward only.'),
+      actions: [
+        'longestCommonSubstring: run[j] = previous[j - 1] + 1 on a match and 0 otherwise; record a run only when it is strictly longer, so ties keep the earliest start in a.',
+        'minimumWindow: count each required character with its repeats, track how many are still missing, and while none is missing shrink from the left, recording strictly shorter windows.',
+        'Return an empty string when nothing is shared, no window exists or required is empty.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-common-substring-and-minimum-window-default',
+    questionId: 'js-common-substring-and-minimum-window',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-common-substring-and-minimum-window-default',
+      title: 'Settle the contract before searching',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes strings and expects a string back: a substring of the first argument, or an empty string when there is none.'),
+      actions: [
+        'Return an empty string, never null or undefined, when there is no answer.',
+        'Compare characters exactly: case matters and spaces count.',
+        'Throw a `TypeError` when either argument is not a string, before any shortcut for empty input.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

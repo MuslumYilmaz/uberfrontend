@@ -6010,6 +6010,26 @@
     "assetRef": "questions/javascript/coding.json#js-linked-list-merge-and-reverse"
   },
   {
+    "id": "js-common-substring-and-minimum-window",
+    "family": "question",
+    "title": "Longest Common Substring and Minimum Window",
+    "route": "/javascript/coding/js-common-substring-and-minimum-window",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Two substring questions in JavaScript: longestCommonSubstring returns the longest run of characters two texts share, and minimumWindow returns the shortest part of a text that holds every required character with repeats counted, both fast enough for texts of thousands of characters.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "search",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-common-substring-and-minimum-window"
+  },
+  {
     "id": "js-longest-substring-without-repeating",
     "family": "question",
     "title": "Longest Substring Without Repeating Characters",

@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 79,
+      "javascript": 80,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1282,6 +1282,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-common-substring-and-minimum-window": {
+      "id": "js-common-substring-and-minimum-window",
+      "title": "Longest Common Substring and Minimum Window",
+      "route": "/javascript/coding/js-common-substring-and-minimum-window",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "algo",
         "js"
@@ -7938,6 +7951,9 @@
               "id": "js-build-tree-from-flat-list"
             },
             {
+              "id": "js-common-substring-and-minimum-window"
+            },
+            {
               "id": "js-dom-to-html-string"
             },
             {
@@ -8128,6 +8144,9 @@
               "id": "js-build-tree-from-flat-list"
             },
             {
+              "id": "js-common-substring-and-minimum-window"
+            },
+            {
               "id": "js-flatten-depth"
             },
             {
@@ -8241,6 +8260,17 @@
           "tasks": [
             {
               "id": "js-build-tree-from-flat-list",
+              "report": {
+                "publisher": "Blind",
+                "date": "2022-12"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-common-substring-and-minimum-window",
               "report": {
                 "publisher": "Blind",
                 "date": "2022-12"
@@ -11883,6 +11913,16 @@
               },
               "rounds": [
                 "technical-screen"
+              ]
+            },
+            {
+              "id": "js-common-substring-and-minimum-window",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2019-07"
+              },
+              "rounds": [
+                "interview-loop"
               ]
             },
             {

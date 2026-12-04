@@ -5963,6 +5963,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Minimum window substring',
         question: 'A problem told as a story that reduced to LeetCode\'s Minimum Window Substring (76).',
         sources: [GOOGLE_ONSITE_2019],
+        practice: { label: 'Longest common substring and minimum window', path: '/javascript/coding/js-common-substring-and-minimum-window' },
       },
       {
         id: 'async-and-closures',
@@ -9666,6 +9667,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Longest common substring',
         question: 'Find the longest common substring, the string problem of the same test.',
         sources: [BYTEDANCE_BD1],
+        practice: { label: 'Longest common substring and minimum window', path: '/javascript/coding/js-common-substring-and-minimum-window' },
       },
       {
         id: 'number-of-islands-variant',
