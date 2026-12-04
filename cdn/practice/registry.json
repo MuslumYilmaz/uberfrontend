@@ -5669,6 +5669,26 @@
     "assetRef": "questions/javascript/trivia.json#js-object-creation-methods"
   },
   {
+    "id": "js-interval-toolkit",
+    "family": "question",
+    "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
+    "route": "/javascript/coding/js-interval-toolkit",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Three interval questions in JavaScript: does a new meeting overlap an existing one, how many intervals must go so that none overlap, and how many rooms does a set of meetings need.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "sorting",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-interval-toolkit"
+  },
+  {
     "id": "js-browser-tabs-processes-threads",
     "family": "question",
     "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",

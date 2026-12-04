@@ -45,7 +45,7 @@
       "react": 55,
       "angular": 23,
       "vue": 23,
-      "javascript": 66,
+      "javascript": 67,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -1963,6 +1963,19 @@
         "algo"
       ]
     },
+    "js-interval-toolkit": {
+      "id": "js-interval-toolkit",
+      "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
+      "route": "/javascript/coding/js-interval-toolkit",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-iteration-vs-recursion": {
       "id": "js-iteration-vs-recursion",
       "title": "What is the difference between iteration and recursion?",
@@ -2194,19 +2207,6 @@
       "minutes": 15,
       "focus": [
         "algo",
-        "js"
-      ]
-    },
-    "js-passing-by-value-and-by-reference": {
-      "id": "js-passing-by-value-and-by-reference",
-      "title": "Passing by value vs passing by reference in JavaScript",
-      "route": "/javascript/trivia/js-passing-by-value-and-by-reference",
-      "kind": "trivia",
-      "tech": "javascript",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
         "js"
       ]
     },
@@ -12999,6 +12999,19 @@
               ]
             },
             {
+              "id": "js-interval-toolkit",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2021-06"
+              },
+              "rounds": [
+                "machine-coding",
+                "javascript-and-react-concepts",
+                "algorithms-and-problem-solving",
+                "behavioural-and-hiring-manager"
+              ]
+            },
+            {
               "id": "react-journey-date-calendar",
               "report": {
                 "publisher": "Taro",
@@ -13014,9 +13027,6 @@
             },
             {
               "id": "react-chessboard-click-highlight"
-            },
-            {
-              "id": "js-arrow-vs-regular-functions"
             }
           ]
         },
@@ -13065,6 +13075,9 @@
               "id": "css-loading-spinner"
             },
             {
+              "id": "js-interval-toolkit"
+            },
+            {
               "id": "js-linked-list-toolkit"
             },
             {
@@ -13090,9 +13103,6 @@
             },
             {
               "id": "js-null-coalescing-operator"
-            },
-            {
-              "id": "js-passing-by-value-and-by-reference"
             }
           ]
         }
@@ -17393,6 +17403,9 @@
               "id": "js-circular-linked-list"
             },
             {
+              "id": "js-interval-toolkit"
+            },
+            {
               "id": "react-accordion-faq"
             },
             {
@@ -17551,6 +17564,9 @@
             },
             {
               "id": "js-curry-function"
+            },
+            {
+              "id": "js-interval-toolkit"
             },
             {
               "id": "js-valid-parentheses"
@@ -17796,6 +17812,9 @@
             },
             {
               "id": "js-curry-function"
+            },
+            {
+              "id": "js-interval-toolkit"
             },
             {
               "id": "js-valid-parentheses"

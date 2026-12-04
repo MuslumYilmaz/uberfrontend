@@ -5217,6 +5217,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Variant of Meeting Rooms II',
         question: 'A problem close to Meeting Rooms II, the fewest rooms a set of meetings needs, discussed but not coded for lack of time.',
         sources: [WALMART_W8_SDE3],
+        practice: { label: 'Interval overlap, fewest removals and rooms needed', path: '/javascript/coding/js-interval-toolkit' },
       },
       {
         id: 'combination-sum-no-duplicates',
@@ -7145,6 +7146,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Meeting overlap check',
         question: 'Given existing meetings as start and end times, decide whether a new meeting overlaps any of them.',
         sources: [MICROSOFT_MS2],
+        practice: { label: 'Interval overlap, fewest removals and rooms needed', path: '/javascript/coding/js-interval-toolkit' },
       },
       {
         id: 'word-break-check',
@@ -7180,6 +7182,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'LeetCode\'s Non-overlapping Intervals, in the round after machine coding: the fewest intervals to remove so that the rest do not overlap.',
         sources: [MICROSOFT_MS3],
+        practice: { label: 'Interval overlap, fewest removals and rooms needed', path: '/javascript/coding/js-interval-toolkit' },
       },
       {
         id: 'react-grid-component',

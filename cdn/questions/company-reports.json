@@ -2496,6 +2496,28 @@
         ]
       },
       {
+        "id": "js-interval-toolkit",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
+        "access": "premium",
+        "route": "/javascript/coding/js-interval-toolkit",
+        "sources": [
+          {
+            "label": "LeetCode: Microsoft front end engineer loop in India, June 2021",
+            "url": "https://leetcode.com/discuss/interview-experience/1254448/",
+            "publisher": "LeetCode",
+            "date": "2021-06"
+          },
+          {
+            "label": "LeetCode: Microsoft front end engineer loop in India, January 2020",
+            "url": "https://leetcode.com/discuss/interview-question/489795/",
+            "publisher": "LeetCode",
+            "date": "2020-01"
+          }
+        ]
+      },
+      {
         "id": "react-journey-date-calendar",
         "kind": "coding",
         "tech": "react",

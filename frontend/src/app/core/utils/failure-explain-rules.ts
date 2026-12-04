@@ -8810,6 +8810,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-interval-toolkit-order',
+    questionId: 'js-interval-toolkit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['only touch', 'fewest intervals', 'rooms a set', 'any order', 'two hundred thousand', 'brute-force', 'negative and decimal']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-interval-toolkit-order',
+      title: 'One overlap rule, then sort before you decide',
+      why: buildProgressAwareWhy(snapshot, 'Two intervals overlap only when each starts strictly before the other ends; the removals question is safe to answer greedily once the intervals are sorted by end, and the rooms question once starts and ends are sorted apart.'),
+      actions: [
+        'Write the overlap test as `start < otherEnd && otherStart < end`, with strict comparisons, and use it everywhere.',
+        'For the fewest removals, sort a copy by end time and keep an interval when its start is at or after the last kept end; the answer is the length minus the kept count.',
+        'For rooms, sort the starts and the ends separately; walking the starts, a start at or after the earliest unfinished end frees a room, any other start opens one.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-interval-toolkit-default',
+    questionId: 'js-interval-toolkit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-interval-toolkit-default',
+      title: 'Settle the input contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain [start, end] arrays in any order and expects them back unchanged; the empty list and the touching rule decide several tests on their own.'),
+      actions: [
+        'Throw a `TypeError` for anything that is not an array of two finite numbers with start < end, before any other work.',
+        'Never sort the caller\'s array in place; sort a copy.',
+        'An empty list gives false, 0 and 0; intervals that only touch do not overlap.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
