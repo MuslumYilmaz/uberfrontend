@@ -1,0 +1,57 @@
+{
+  "id": "js-k-diff-pairs-and-longest-run",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "f8eb85c248c9ed543129b2cf18a81a52719d19376cd19a7a60b271cbeb199d23",
+  "pageHash": "0c5f96d211839fce9ff06b2ec9fe5e0a6434fb9c9d2a50e0208a043f359a5935",
+  "checksHash": "0e6232a56ccc31b43a7a44ea04bbe247d27aae56a4165d2666b5c3db11944f8e",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps after four rounds: both 100,000-value inputs for longestConsecutive are iterated from the first value of their longest run, so a walk from every value that stops once a run passes half the values gets through; the common walk without that stop is quadratic on them and is stopped by the site's limit of about a second per check, which the Node runner used here cannot apply to synchronous code. A shuffled input with two equal runs is left for a later revision. Some counting mistakes also fail the generated and 100,000-value checks, because those recompute the same rules on more inputs.",
+    "B4": "The page promises well under a second for 100,000 values; the checks run 100,000-value inputs and the site stops each check after about a second, while no check measures time, because a wall-clock assertion would make results depend on the machine. Every other edge case on the page is tested, and every tested case is on the page.",
+    "C4": "The two 100,000-value checks are named for the size they handle; on the site a slow solution fails them by the time limit. Hint needles were checked by hand against the current names: every needle of the specific rule matches a check, it covers 11 of the 14 checks including both size checks, and the default rule covers the three TypeError checks."
+  }
+}

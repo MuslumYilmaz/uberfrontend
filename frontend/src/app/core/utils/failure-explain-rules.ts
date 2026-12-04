@@ -9746,6 +9746,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-k-diff-pairs-and-longest-run-values',
+    questionId: 'js-k-diff-pairs-and-longest-run',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['differ by k', 'pair of values once', 'k of 0', 'longest run', 'repeated value once', 'safe integer range', 'unchanged', '100,000 values', 'exhaustive count', 'built by a generator']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-k-diff-pairs-and-longest-run-values',
+      title: 'Ask which values exist, not where they are',
+      why: buildProgressAwareWhy(snapshot, 'Both answers depend only on the set of distinct values: a pair is found from its smaller value, and a run is measured from its first value, so neither repeats nor positions should change the count.'),
+      actions: [
+        'Put the distinct values in a Set; for k > 0, count each value whose partner value + k is also present, and for k = 0 count the values that appear at least twice.',
+        'Measure a run only from a value whose predecessor is missing, then walk upwards while the next value is present.',
+        'If you sort, sort a copy with (a, b) => a - b, never the input itself.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-k-diff-pairs-and-longest-run-default',
+    questionId: 'js-k-diff-pairs-and-longest-run',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-k-diff-pairs-and-longest-run-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain arrays of safe integers and expects a number back, 0 for an empty array, and a TypeError for anything else.'),
+      actions: [
+        'Return 0 from both functions for an empty array, once the arguments are checked.',
+        'Throw a `TypeError` for a non-array, an element that is not a safe integer (empty slots included) or a k that is not a non-negative safe integer, before any work.',
+        'Never write to the input array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

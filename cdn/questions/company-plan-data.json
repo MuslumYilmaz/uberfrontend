@@ -2041,6 +2041,19 @@
         "algo"
       ]
     },
+    "js-k-diff-pairs-and-longest-run": {
+      "id": "js-k-diff-pairs-and-longest-run",
+      "title": "K-diff Pairs and the Longest Consecutive Run",
+      "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-keypad-words-and-letter-case": {
       "id": "js-keypad-words-and-letter-case",
       "title": "Phone Keypad Words and Letter Case Permutations",
@@ -7963,6 +7976,9 @@
               "id": "js-graph-reachability-and-odd-cycle"
             },
             {
+              "id": "js-k-diff-pairs-and-longest-run"
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
@@ -8153,6 +8169,9 @@
               "id": "js-graph-reachability-and-odd-cycle"
             },
             {
+              "id": "js-k-diff-pairs-and-longest-run"
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures"
             },
             {
@@ -8271,6 +8290,17 @@
             },
             {
               "id": "js-common-substring-and-minimum-window",
+              "report": {
+                "publisher": "Blind",
+                "date": "2022-12"
+              },
+              "rounds": [
+                "online-assessment",
+                "technical-interviews"
+              ]
+            },
+            {
+              "id": "js-k-diff-pairs-and-longest-run",
               "report": {
                 "publisher": "Blind",
                 "date": "2022-12"
@@ -8644,6 +8674,19 @@
               "prompt": true
             },
             {
+              "id": "js-k-diff-pairs-and-longest-run",
+              "report": {
+                "publisher": "Taro",
+                "date": "2022-08",
+                "approx": true
+              },
+              "rounds": [
+                "online-assessment",
+                "power-day-frontend-technical",
+                "power-day-case"
+              ]
+            },
+            {
               "id": "ui-component-state-from-mock",
               "report": {
                 "publisher": "Taro",
@@ -8810,6 +8853,9 @@
             },
             {
               "id": "js-debug-intern-budget-summary"
+            },
+            {
+              "id": "js-k-diff-pairs-and-longest-run"
             },
             {
               "id": "js-subsets-and-permutations"

@@ -1145,6 +1145,22 @@
         ]
       },
       {
+        "id": "js-k-diff-pairs-and-longest-run",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "K-diff Pairs and the Longest Consecutive Run",
+        "access": "free",
+        "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+        "sources": [
+          {
+            "label": "Blind: ByteDance new grad frontend engineer online assessment, December 2022",
+            "url": "https://www.teamblind.com/post/bytedance-new-grad-frontend-engineer-interview-breakdown-vqyvjs1l",
+            "publisher": "Blind",
+            "date": "2022-12"
+          }
+        ]
+      },
+      {
         "id": "js-common-substring-and-minimum-window",
         "kind": "coding",
         "tech": "javascript",
@@ -1271,6 +1287,22 @@
             "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-web-front-end-engineer-mclean-va-february-1-2023-no-offer-negative-b9f0a15e/",
             "publisher": "Taro",
             "date": "2023-02"
+          }
+        ]
+      },
+      {
+        "id": "js-k-diff-pairs-and-longest-run",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "K-diff Pairs and the Longest Consecutive Run",
+        "access": "free",
+        "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+        "sources": [
+          {
+            "label": "Taro: Capital One senior software engineer online assessment, August 2022",
+            "url": "https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-software-engineer-united-states-august-1-2022-accepted-offer-neutral-9d67e812/",
+            "publisher": "Taro",
+            "date": "2022-08"
           }
         ]
       },

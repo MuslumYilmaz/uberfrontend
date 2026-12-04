@@ -9659,6 +9659,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Longest Consecutive Sequence variant',
         question: 'An array problem similar to Longest Consecutive Sequence, one of three LeetCode-style problems in the HackerRank test.',
         sources: [BYTEDANCE_BD1],
+        practice: { label: 'K-diff pairs and the longest consecutive run', path: '/javascript/coding/js-k-diff-pairs-and-longest-run' },
       },
       {
         id: 'longest-common-substring',
@@ -16830,6 +16831,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'K-diff Pairs in an Array',
         question: 'A variation of LeetCode\'s K-diff Pairs in an Array (532): count the distinct pairs whose difference is k. The account rates it the set\'s hard problem.',
         sources: [CAPITALONE_CO6_FRONTEND_2022],
+        practice: { label: 'K-diff pairs and the longest consecutive run', path: '/javascript/coding/js-k-diff-pairs-and-longest-run' },
       },
       {
         id: 'array-and-weighted-graph-problems',

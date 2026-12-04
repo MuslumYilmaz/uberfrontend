@@ -5084,8 +5084,11 @@
           "latest": "2022-12",
           "newUntil": "2023-03-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -5542,8 +5545,11 @@
           "latest": "2022-08",
           "newUntil": "2022-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

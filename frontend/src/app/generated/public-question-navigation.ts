@@ -916,6 +916,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "K-diff Pairs and the Longest Consecutive Run",
+    "route": "/javascript/coding/js-k-diff-pairs-and-longest-run"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
     "route": "/javascript/coding/js-linked-list-toolkit"
   },

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:51:47.071Z",
+  "generatedAt": "2026-12-04T20:52:50.980Z",
   "entries": [
     {
       "tech": "angular",
@@ -1296,6 +1296,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-json-stringify",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-k-diff-pairs-and-longest-run",
       "file": "javascript/coding.json"
     },
     {

@@ -5970,6 +5970,26 @@
     "assetRef": "questions/javascript/trivia.json#js-memory-leaks-common-sources"
   },
   {
+    "id": "js-k-diff-pairs-and-longest-run",
+    "family": "question",
+    "title": "K-diff Pairs and the Longest Consecutive Run",
+    "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two array questions from front-end online assessments.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "hash-map",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-k-diff-pairs-and-longest-run"
+  },
+  {
     "id": "js-linked-list-toolkit",
     "family": "question",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
