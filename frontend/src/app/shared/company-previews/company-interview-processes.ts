@@ -6701,6 +6701,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Implement a class with several functions for matrix operations, such as rotating a matrix; one function was easy and another harder. It was the first of two coding questions in a 2021 interview.',
         sources: [META_ME13],
+        practice: { label: 'Matrix operations class', path: '/javascript/coding/js-matrix-class' },
       },
       {
         id: 'friends-sidebar',

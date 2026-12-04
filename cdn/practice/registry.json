@@ -6218,6 +6218,26 @@
     "assetRef": "questions/javascript/trivia.json#js-map-filter-reduce"
   },
   {
+    "id": "js-matrix-class",
+    "family": "question",
+    "title": "Matrix Operations Class",
+    "route": "/javascript/coding/js-matrix-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a Matrix class in JavaScript that reads cells, turns a matrix a quarter turn clockwise, transposes, adds and multiplies, always returning new matrices and never changing the rows a caller passed in.",
+    "tags": [
+      "algorithms",
+      "classes",
+      "arrays",
+      "math"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-matrix-class"
+  },
+  {
     "id": "js-maze-path",
     "family": "question",
     "title": "Maze Traversal (Find a Path in a Grid)",

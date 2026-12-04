@@ -334,6 +334,7 @@
 /javascript/coding/js-linked-list-toolkit
 /javascript/coding/js-lodash-get
 /javascript/coding/js-longest-substring-without-repeating
+/javascript/coding/js-matrix-class
 /javascript/coding/js-matrix-diagonals-and-most-ones
 /javascript/coding/js-max-char
 /javascript/coding/js-maze-path

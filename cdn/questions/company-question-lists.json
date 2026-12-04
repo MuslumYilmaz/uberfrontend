@@ -10281,8 +10281,11 @@
           "latest": "2021-10",
           "newUntil": "2021-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-matrix-class",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

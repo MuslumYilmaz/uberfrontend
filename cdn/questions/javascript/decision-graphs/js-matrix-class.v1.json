@@ -1,0 +1,139 @@
+{
+  "questionId": "js-matrix-class",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertGrid(rows) {\n  if (!Array.isArray(rows) || rows.length === 0) {\n    throw new TypeError('Matrix expects a non-empty array of rows');\n  }\n  for (const row of rows) {\n    if (!Array.isArray(row) || row.length === 0 || row.length !== rows[0].length) {\n      throw new TypeError('Matrix expects every row to be a non-empty array of the same length');\n    }\n    for (const value of row) {\n      if (typeof value !== 'number' || !Number.isFinite(value)) {\n        throw new TypeError('Matrix expects every cell to be a finite number');\n      }\n    }\n  }\n}\n\nfunction assertIndex(value, size, name) {\n  if (typeof value !== 'number' || !Number.isInteger(value)) {\n    throw new TypeError(`Matrix.get expects ${name} to be an integer`);\n  }\n  if (value < 0 || value >= size) {\n    throw new RangeError(`Matrix.get expects ${name} to be at least 0 and below ${size}`);\n  }\n}\n\nfunction assertOperand(other, name) {\n  if (!(other instanceof Matrix)) {\n    throw new TypeError(`Matrix.${name} expects another Matrix`);\n  }\n}\n\nclass Matrix {\n  #rows;\n\n  constructor(rows) {\n    assertGrid(rows);\n    this.#rows = rows.map((row) => [...row]);\n  }\n\n  get rowCount() {\n    return this.#rows.length;\n  }\n\n  get columnCount() {\n    return this.#rows[0].length;\n  }\n\n  get(row, col) {\n    assertIndex(row, this.rowCount, 'row');\n    assertIndex(col, this.columnCount, 'col');\n    return this.#rows[row][col];\n  }\n\n  rotate() {\n    const height = this.rowCount;\n    const turned = [];\n    for (let c = 0; c < this.columnCount; c++) {\n      const row = [];\n      for (let r = height - 1; r >= 0; r--) {\n        row.push(this.#rows[r][c]);\n      }\n      turned.push(row);\n    }\n    return new Matrix(turned);\n  }\n\n  transpose() {\n    const flipped = [];\n    for (let c = 0; c < this.columnCount; c++) {\n      flipped.push(this.#rows.map((row) => row[c]));\n    }\n    return new Matrix(flipped);\n  }\n\n  add(other) {\n    assertOperand(other, 'add');\n    if (other.rowCount !== this.rowCount || other.columnCount !== this.columnCount) {\n      throw new RangeError('Matrix.add expects a matrix of the same size');\n    }\n    return new Matrix(this.#rows.map((row, r) => row.map((value, c) => value + other.#rows[r][c])));\n  }\n\n  multiply(other) {\n    assertOperand(other, 'multiply');\n    if (this.columnCount !== other.rowCount) {\n      throw new RangeError('Matrix.multiply expects the other matrix to have one row for each column of this one');\n    }\n    const product = this.#rows.map((row) => {\n      const out = [];\n      for (let c = 0; c < other.columnCount; c++) {\n        let sum = 0;\n        for (let k = 0; k < row.length; k++) {\n          sum += row[k] * other.#rows[k][c];\n        }\n        out.push(sum);\n      }\n      return out;\n    });\n    return new Matrix(product);\n  }\n\n  toArray() {\n    return this.#rows.map((row) => [...row]);\n  }\n}\n\nexport default Matrix;\n",
+      "nodes": [
+        {
+          "id": "d1-copy-on-the-way-in",
+          "title": "Keep a private copy of every row",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "    this.#rows = rows.map((row) => [...row]);"
+          },
+          "why": "Copying each row, not just the outer array, means a caller who later changes a cell of the arrays they passed cannot change the matrix, and a frozen input is only read.",
+          "alternative": "Keep the caller's array as it is.",
+          "tradeoff": "Saves one copy, but the matrix then changes whenever the caller's arrays do."
+        },
+        {
+          "id": "d2-sizes-as-getters",
+          "title": "Expose the sizes as getters",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "  get rowCount() {"
+          },
+          "why": "rowCount reads like a property and cannot drift from the data, because it is computed from the private rows on every read.",
+          "alternative": "Store the sizes in public fields.",
+          "tradeoff": "Fields are just as fast but writable, so a caller could make them disagree with the cells."
+        },
+        {
+          "id": "d3-two-kinds-of-bad-position",
+          "title": "Tell a non-integer apart from a position outside the matrix",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "    assertIndex(row, this.rowCount, 'row');"
+          },
+          "why": "A value that is not an integer is the wrong type of argument, a TypeError; an integer past the edge is a value outside the allowed range, a RangeError.",
+          "alternative": "Return undefined like an array does.",
+          "tradeoff": "Hides bugs in the caller's arithmetic until much later."
+        },
+        {
+          "id": "d4-columns-bottom-up",
+          "title": "Read each column from the bottom row up",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "      for (let r = height - 1; r >= 0; r--) {"
+          },
+          "why": "In a quarter turn clockwise the bottom-left cell moves to the top-left, so column c read from the bottom up becomes row c, and the result has the column count as its row count.",
+          "alternative": "Read the columns from the top down.",
+          "tradeoff": "That is a transpose; reading the columns from the last one backwards gives a counter-clockwise turn."
+        },
+        {
+          "id": "d5-check-the-inner-sizes",
+          "title": "Check that the inner sizes of a product agree",
+          "anchor": {
+            "lineStart": 85,
+            "lineEnd": 85,
+            "snippet": "    if (this.columnCount !== other.rowCount) {"
+          },
+          "why": "Each result cell pairs a row of this matrix with a column of the other, which only works when both have the same length; the outer sizes may differ freely.",
+          "alternative": "Require two matrices of the same size.",
+          "tradeoff": "Rejects valid products such as a column times a row."
+        },
+        {
+          "id": "d6-copy-on-the-way-out",
+          "title": "Copy every row in toArray",
+          "anchor": {
+            "lineStart": 103,
+            "lineEnd": 103,
+            "snippet": "    return this.#rows.map((row) => [...row]);"
+          },
+          "why": "Returning the private rows, or only a new outer array, would let a caller reach inside the matrix through the arrays it got back.",
+          "alternative": "Return a frozen view of the private rows.",
+          "tradeoff": "Avoids the copy, but callers who expect to edit their own arrays get a TypeError."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertGrid(rows) {\n  if (!Array.isArray(rows) || rows.length === 0) {\n    throw new TypeError('Matrix expects a non-empty array of rows');\n  }\n  for (const row of rows) {\n    if (!Array.isArray(row) || row.length === 0 || row.length !== rows[0].length) {\n      throw new TypeError('Matrix expects every row to be a non-empty array of the same length');\n    }\n    for (const value of row) {\n      if (typeof value !== 'number' || !Number.isFinite(value)) {\n        throw new TypeError('Matrix expects every cell to be a finite number');\n      }\n    }\n  }\n}\n\nfunction assertIndex(value, size, name) {\n  if (typeof value !== 'number' || !Number.isInteger(value)) {\n    throw new TypeError(`Matrix.get expects ${name} to be an integer`);\n  }\n  if (value < 0 || value >= size) {\n    throw new RangeError(`Matrix.get expects ${name} to be at least 0 and below ${size}`);\n  }\n}\n\nfunction assertOperand(other, name) {\n  if (!(other instanceof Matrix)) {\n    throw new TypeError(`Matrix.${name} expects another Matrix`);\n  }\n}\n\nclass Matrix {\n  #height;\n  #width;\n  #cells;\n\n  constructor(rows) {\n    assertGrid(rows);\n    this.#height = rows.length;\n    this.#width = rows[0].length;\n    this.#cells = rows.flat();\n  }\n\n  get rowCount() {\n    return this.#height;\n  }\n\n  get columnCount() {\n    return this.#width;\n  }\n\n  #at(row, col) {\n    return this.#cells[row * this.#width + col];\n  }\n\n  get(row, col) {\n    assertIndex(row, this.#height, 'row');\n    assertIndex(col, this.#width, 'col');\n    return this.#at(row, col);\n  }\n\n  transpose() {\n    const rows = [];\n    for (let c = 0; c < this.#width; c++) {\n      const row = [];\n      for (let r = 0; r < this.#height; r++) {\n        row.push(this.#at(r, c));\n      }\n      rows.push(row);\n    }\n    return new Matrix(rows);\n  }\n\n  rotate() {\n    return new Matrix(this.transpose().toArray().map((row) => row.reverse()));\n  }\n\n  add(other) {\n    assertOperand(other, 'add');\n    if (other.#height !== this.#height || other.#width !== this.#width) {\n      throw new RangeError('Matrix.add expects a matrix of the same size');\n    }\n    const rows = [];\n    for (let r = 0; r < this.#height; r++) {\n      const row = [];\n      for (let c = 0; c < this.#width; c++) {\n        row.push(this.#at(r, c) + other.#at(r, c));\n      }\n      rows.push(row);\n    }\n    return new Matrix(rows);\n  }\n\n  multiply(other) {\n    assertOperand(other, 'multiply');\n    if (this.#width !== other.#height) {\n      throw new RangeError('Matrix.multiply expects the other matrix to have one row for each column of this one');\n    }\n    const rows = [];\n    for (let i = 0; i < this.#height; i++) {\n      const row = new Array(other.#width).fill(0);\n      for (let k = 0; k < this.#width; k++) {\n        const factor = this.#at(i, k);\n        for (let j = 0; j < other.#width; j++) {\n          row[j] += factor * other.#at(k, j);\n        }\n      }\n      rows.push(row);\n    }\n    return new Matrix(rows);\n  }\n\n  toArray() {\n    const rows = [];\n    for (let r = 0; r < this.#height; r++) {\n      rows.push(this.#cells.slice(r * this.#width, (r + 1) * this.#width));\n    }\n    return rows;\n  }\n}\n\nexport default Matrix;\n",
+      "nodes": [
+        {
+          "id": "d1-flatten-once",
+          "title": "Store the cells in one flat array",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "    this.#cells = rows.flat();"
+          },
+          "why": "rows.flat() is a new array, so it doubles as the defensive copy, and one array of cells is compact and reads in order.",
+          "alternative": "Keep nested rows.",
+          "tradeoff": "Nested rows are easier to read and slice; the flat array needs row * width + col arithmetic everywhere."
+        },
+        {
+          "id": "d2-row-major-index",
+          "title": "Find a cell at row * width + col",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "    return this.#cells[row * this.#width + col];"
+          },
+          "why": "Row-major order puts each row's cells next to each other, so the offset of a cell is the number of full rows before it times the width plus its column.",
+          "alternative": "Column-major order with col * height + row.",
+          "tradeoff": "Just as valid, but toArray then has to gather each row from scattered positions."
+        },
+        {
+          "id": "d3-turn-is-transpose-then-reverse",
+          "title": "Turn clockwise by transposing and reversing each row",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "    return new Matrix(this.transpose().toArray().map((row) => row.reverse()));"
+          },
+          "why": "After a transpose, row c holds column c from the top down; reversing it reads that column from the bottom up, which is exactly a clockwise quarter turn. The arrays from toArray are new, so reversing them in place is safe.",
+          "alternative": "Map each cell to its new position directly.",
+          "tradeoff": "One pass instead of two, but the index arithmetic is easier to get backwards."
+        },
+        {
+          "id": "d4-i-k-j-order",
+          "title": "Multiply in i, k, j order",
+          "anchor": {
+            "lineStart": 105,
+            "lineEnd": 105,
+            "snippet": "          row[j] += factor * other.#at(k, j);"
+          },
+          "why": "Fixing one factor from this matrix and sweeping a whole row of the other reads both flat arrays in order, which is friendlier to the cache than walking down a column.",
+          "alternative": "The textbook i, j, k order with a dot product per cell.",
+          "tradeoff": "Same result and the same number of operations, with column reads on the other matrix."
+        }
+      ]
+    }
+  }
+}

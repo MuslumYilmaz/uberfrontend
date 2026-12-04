@@ -10306,6 +10306,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-matrix-class-operations',
+    questionId: 'js-matrix-class',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['reads its cells', 'quarter turn clockwise', 'transposes', 'same size', 'inner sizes', '100 by 100', 'known results']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-class-operations',
+      title: 'Work out where each cell goes, then build new rows',
+      why: buildProgressAwareWhy(snapshot, 'A clockwise quarter turn makes each column, read from the bottom up, into a row; a transpose reads the columns top down; a product pairs rows of this matrix with columns of the other, so the inner sizes must agree.'),
+      actions: [
+        'For rotate, row c of the result is column c of this matrix from the last row to the first; the result has columnCount rows.',
+        'For multiply, check columnCount against the other matrix\'s rowCount, then sum row[k] * other[k][c] over k for every result cell.',
+        'Return new Matrix(...) from every operation instead of changing the current one.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-matrix-class-default',
+    questionId: 'js-matrix-class',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-class-default',
+      title: 'Copy on the way in and on the way out',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a matrix that no caller can change: the constructor copies each row, toArray copies each row again, and each operation returns a new Matrix.'),
+      actions: [
+        'Keep rows.map((row) => [...row]) in a private field, and make rowCount and columnCount getters.',
+        'Throw a `TypeError` for bad rows, a non-integer position or an operand that is not a Matrix, and a `RangeError` for a position outside the matrix or sizes that do not fit.',
+        'Never write to the arrays passed in; they may be frozen.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

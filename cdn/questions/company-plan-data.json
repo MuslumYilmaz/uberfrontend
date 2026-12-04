@@ -45,7 +45,7 @@
       "react": 56,
       "angular": 23,
       "vue": 23,
-      "javascript": 86,
+      "javascript": 87,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -2207,6 +2207,19 @@
       "minutes": 10,
       "focus": [
         "concepts",
+        "js"
+      ]
+    },
+    "js-matrix-class": {
+      "id": "js-matrix-class",
+      "title": "Matrix Operations Class",
+      "route": "/javascript/coding/js-matrix-class",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
         "js"
       ]
     },
@@ -13246,6 +13259,9 @@
               "id": "js-dom-renderer"
             },
             {
+              "id": "js-matrix-class"
+            },
+            {
               "id": "js-merge-sorted-arrays"
             },
             {
@@ -13411,6 +13427,9 @@
             },
             {
               "id": "js-flatten-once"
+            },
+            {
+              "id": "js-matrix-class"
             },
             {
               "id": "js-merge-sorted-arrays"
