@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:57:11.121Z",
+  "generatedAt": "2026-12-04T20:58:24.397Z",
   "entries": [
     {
       "tech": "angular",
@@ -1290,6 +1290,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-implement-new",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-includes-and-array-callbacks",
       "file": "javascript/coding.json"
     },
     {

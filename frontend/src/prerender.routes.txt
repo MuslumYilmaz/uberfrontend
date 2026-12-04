@@ -321,6 +321,7 @@
 /javascript/coding/js-implement-bind
 /javascript/coding/js-implement-instanceof
 /javascript/coding/js-implement-new
+/javascript/coding/js-includes-and-array-callbacks
 /javascript/coding/js-interval-toolkit
 /javascript/coding/js-is-object-empty
 /javascript/coding/js-islands-as-land-is-added

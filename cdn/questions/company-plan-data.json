@@ -2028,6 +2028,19 @@
         "algo"
       ]
     },
+    "js-includes-and-array-callbacks": {
+      "id": "js-includes-and-array-callbacks",
+      "title": "Write includes, forEach, map and reduce by Hand",
+      "route": "/javascript/coding/js-includes-and-array-callbacks",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-interval-toolkit": {
       "id": "js-interval-toolkit",
       "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
@@ -7291,6 +7304,19 @@
               "prompt": true
             },
             {
+              "id": "js-includes-and-array-callbacks",
+              "report": {
+                "publisher": "interview.tw",
+                "date": "2022-05"
+              },
+              "rounds": [
+                "technical-round-1",
+                "technical-round-2",
+                "technical-round-3",
+                "team-or-fourth-technical-round"
+              ]
+            },
+            {
               "id": "js-throttle",
               "report": {
                 "publisher": "interview.tw",
@@ -7571,6 +7597,9 @@
             },
             {
               "id": "js-flatten-once"
+            },
+            {
+              "id": "js-includes-and-array-callbacks"
             },
             {
               "id": "infinite-scroll-list"

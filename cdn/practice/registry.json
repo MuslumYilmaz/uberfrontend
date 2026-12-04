@@ -8785,6 +8785,28 @@
     "assetRef": "questions/javascript/coding.json#js-word-break"
   },
   {
+    "id": "js-includes-and-array-callbacks",
+    "family": "question",
+    "title": "Write includes, forEach, map and reduce by Hand",
+    "route": "/javascript/coding/js-includes-and-array-callbacks",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Four built-ins written as plain functions that follow the built-ins' rules.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "array-methods",
+      "callbacks",
+      "higher-order-functions",
+      "polyfills"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-includes-and-array-callbacks"
+  },
+  {
     "id": "js-axios-vs-ajax-fetch-xhr",
     "family": "question",
     "title": "You used Axios: how does it differ from Ajax?",

@@ -1,0 +1,55 @@
+{
+  "id": "js-includes-and-array-callbacks",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2055977e5a02fd6a0ec1c4fe456ac19df623faca54c49f9fe1ae83b1056792b6",
+  "pageHash": "c5611d5538621711f5542a89917d20eea1f77208b0d5de36d6cc09d87e9b18e1",
+  "checksHash": "5ddf7657e10383ae461728ef1e232f87bb0b376bbe266ea46033a6eec29132ea",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps after two rounds: references to the built-ins saved when the module loads are not seen by the call-time stand-ins; startsWith, slice and charAt are allowed on purpose, since they compare at a single position and the loop over positions stays with the solver, and the page lists the banned methods exactly; no check puts an element on Array.prototype, so testing holes with an own-property check instead of the in operator passes; and no check passes a function as the search, so a regular-expression test that only looks at typeof 'object' passes. The present-undefined and change-before-turn cases found in round 1 are now checked, with fixtures."
+  }
+}

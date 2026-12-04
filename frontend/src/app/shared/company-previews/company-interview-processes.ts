@@ -18910,6 +18910,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'What does String.prototype.includes do, and how would you write it yourself? Then: what do forEach, map and reduce on an array each do?',
         open: true,
         sources: [BINANCE_B4_INTERVIEWTW_2022],
+        practice: { label: 'Write includes, forEach, map and reduce', path: '/javascript/coding/js-includes-and-array-callbacks' },
       },
       {
         id: 'usememo-and-usecallback',

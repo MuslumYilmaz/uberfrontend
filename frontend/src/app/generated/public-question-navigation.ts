@@ -1107,6 +1107,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   },
   {
     "tech": "javascript",
+    "kind": "coding",
+    "title": "Write includes, forEach, map and reduce by Hand",
+    "route": "/javascript/coding/js-includes-and-array-callbacks"
+  },
+  {
+    "tech": "javascript",
     "kind": "debug",
     "title": "Fix async race in `fetchWithCache`",
     "route": "/javascript/debug/js-debug-async-race"

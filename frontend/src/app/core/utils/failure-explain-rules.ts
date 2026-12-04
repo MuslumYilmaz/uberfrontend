@@ -9926,6 +9926,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-includes-and-array-callbacks-rules',
+    questionId: 'js-includes-and-array-callbacks',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['at or after a position', 'whole index', 'into strings', 'regular expression search', 'thisArg', 'holes kept', 'initial value', 'read the length once', 'no elements', 'built-in methods']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-includes-and-array-callbacks-rules',
+      title: 'Write down the built-in contract, then loop over it',
+      why: buildProgressAwareWhy(snapshot, 'Each failing check compares your function with a rule of the built-in: how includes converts its arguments and decides on a regular expression, and how forEach, map and reduce treat holes, the length and an omitted initial value.'),
+      actions: [
+        'includes: Symbol.match decides whether search is a regular expression; convert position with Number, use 0 for NaN, drop the fraction toward zero and clamp it to the text.',
+        'Read the length once before the loop and call the callback only for indexes that pass i in array; map writes into new Array(length).',
+        'reduce: an initial value is given when a third argument was passed at all, which arguments.length or a rest parameter shows.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-includes-and-array-callbacks-default',
+    questionId: 'js-includes-and-array-callbacks',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-includes-and-array-callbacks-default',
+      title: 'Start with the plain cases of each function',
+      why: buildProgressAwareWhy(snapshot, 'The first checks call includes with two strings and the array functions with small arrays and simple callbacks, before conversions, holes and errors come in.'),
+      actions: [
+        'includes: compare the search with the text at each start, one character at a time.',
+        'forEach, map and reduce: loop over the indexes and call callback(value, index, array); reduce calls callback(accumulator, value, index, array).',
+        'Throw a `TypeError` for a non-array or a callback that is not a function, and do not call the built-in methods these functions replace.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

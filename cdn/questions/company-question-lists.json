@@ -3546,7 +3546,10 @@
           "newUntil": "2022-07-30",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/javascript/coding/js-includes-and-array-callbacks",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

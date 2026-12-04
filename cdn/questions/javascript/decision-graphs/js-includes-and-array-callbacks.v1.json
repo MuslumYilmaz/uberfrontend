@@ -1,0 +1,115 @@
+{
+  "questionId": "js-includes-and-array-callbacks",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function isRegExpLike(value) {\n  if ((typeof value !== 'object' && typeof value !== 'function') || value === null) {\n    return false;\n  }\n  const matcher = value[Symbol.match];\n  return matcher !== undefined ? Boolean(matcher) : value instanceof RegExp;\n}\n\nfunction toText(value, name) {\n  if (typeof value === 'symbol') {\n    throw new TypeError(`includes cannot turn a symbol ${name} into a string`);\n  }\n  return String(value);\n}\n\nfunction toStart(position, length) {\n  if (typeof position === 'symbol' || typeof position === 'bigint') {\n    throw new TypeError('includes expects a position that converts to a number');\n  }\n  const number = Number(position);\n  const whole = Number.isNaN(number) ? 0 : Math.trunc(number);\n  return Math.min(Math.max(whole, 0), length);\n}\n\nfunction assertArrayAndCallback(array, callback, name) {\n  if (!Array.isArray(array)) {\n    throw new TypeError(`${name} expects an array`);\n  }\n  if (typeof callback !== 'function') {\n    throw new TypeError(`${name} expects a callback function`);\n  }\n}\n\nfunction includes(text, search, position) {\n  if (text === null || text === undefined) {\n    throw new TypeError('includes expects text that is not null or undefined');\n  }\n  const haystack = toText(text, 'text');\n  if (isRegExpLike(search)) {\n    throw new TypeError('includes does not accept a regular expression');\n  }\n  const needle = toText(search, 'search');\n  const start = toStart(position, haystack.length);\n  // Try every start from position on, comparing character by character.\n  for (let i = start; i <= haystack.length - needle.length; i++) {\n    let matched = 0;\n    while (matched < needle.length && haystack[i + matched] === needle[matched]) {\n      matched++;\n    }\n    if (matched === needle.length) {\n      return true;\n    }\n  }\n  return false;\n}\n\nfunction forEach(array, callback, thisArg) {\n  assertArrayAndCallback(array, callback, 'forEach');\n  const length = array.length;\n  for (let i = 0; i < length; i++) {\n    if (i in array) {\n      callback.call(thisArg, array[i], i, array);\n    }\n  }\n}\n\nfunction map(array, callback, thisArg) {\n  assertArrayAndCallback(array, callback, 'map');\n  const length = array.length;\n  const result = new Array(length);\n  for (let i = 0; i < length; i++) {\n    if (i in array) {\n      result[i] = callback.call(thisArg, array[i], i, array);\n    }\n  }\n  return result;\n}\n\nfunction reduce(array, callback, ...initial) {\n  assertArrayAndCallback(array, callback, 'reduce');\n  const length = array.length;\n  let i = 0;\n  let accumulator = initial[0];\n  if (initial.length === 0) {\n    while (i < length && !(i in array)) {\n      i++;\n    }\n    if (i === length) {\n      throw new TypeError('reduce of an array with no elements needs an initial value');\n    }\n    accumulator = array[i];\n    i++;\n  }\n  for (; i < length; i++) {\n    if (i in array) {\n      accumulator = callback(accumulator, array[i], i, array);\n    }\n  }\n  return accumulator;\n}\n\nconst methods = { includes, forEach, map, reduce };\nexport default methods;\n",
+      "nodes": [
+        {
+          "id": "d1-symbol-match-decides",
+          "title": "Let Symbol.match decide what counts as a regular expression",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "  return matcher !== undefined ? Boolean(matcher) : value instanceof RegExp;"
+          },
+          "why": "The built-in asks for Symbol.match first, so any object can claim to be a regular expression and a RegExp can opt out; only when the property is undefined does being a RegExp decide.",
+          "alternative": "Check search instanceof RegExp.",
+          "tradeoff": "instanceof misses objects that set Symbol.match and wrongly rejects a RegExp that switched it off."
+        },
+        {
+          "id": "d2-truncate-and-clamp",
+          "title": "Drop the fraction toward zero, then clamp to the text",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "  const whole = Number.isNaN(number) ? 0 : Math.trunc(number);"
+          },
+          "why": "The built-in turns position into an integer with NaN as 0 and cuts fractions toward zero before clamping, so 1.9 starts at 1 and -0.5 at 0.",
+          "alternative": "Math.floor or Math.round.",
+          "tradeoff": "Both give a different start for some positions, such as 1.9 with rounding."
+        },
+        {
+          "id": "d3-restart-at-the-next-start",
+          "title": "Restart the comparison at the next start after a mismatch",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "  for (let i = start; i <= haystack.length - needle.length; i++) {"
+          },
+          "why": "Each start is tried with a fresh comparison, so a partial match that fails, as with 'aab' in 'aaab', does not skip the start where the real match begins.",
+          "alternative": "Keep scanning from the mismatch.",
+          "tradeoff": "Faster on paper but wrong whenever the search overlaps itself."
+        },
+        {
+          "id": "d4-read-the-length-once",
+          "title": "Read the length once and test each index with in",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "    if (i in array) {"
+          },
+          "why": "The built-ins fix the length before the first call and check each index when they reach it, so appended elements are not visited and deleted ones are skipped.",
+          "alternative": "Loop while i < array.length, or loop over a copy.",
+          "tradeoff": "Re-reading the length visits appended elements; a copy visits deleted ones."
+        },
+        {
+          "id": "d5-detect-an-omitted-initial-value",
+          "title": "Tell an omitted initial value from an undefined one",
+          "anchor": {
+            "lineStart": 84,
+            "lineEnd": 84,
+            "snippet": "  if (initial.length === 0) {"
+          },
+          "why": "The rest parameter is empty only when no third argument was passed, so reduce(array, fn, undefined) starts from undefined as the built-in does.",
+          "alternative": "Compare initialValue with undefined.",
+          "tradeoff": "That comparison cannot see the difference between undefined and no argument at all."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function isRegExpLike(value) {\n  if ((typeof value !== 'object' && typeof value !== 'function') || value === null) {\n    return false;\n  }\n  const matcher = value[Symbol.match];\n  return matcher !== undefined ? Boolean(matcher) : value instanceof RegExp;\n}\n\nfunction toText(value, name) {\n  if (typeof value === 'symbol') {\n    throw new TypeError(`includes cannot turn a symbol ${name} into a string`);\n  }\n  return String(value);\n}\n\nfunction toStart(position, length) {\n  if (typeof position === 'symbol' || typeof position === 'bigint') {\n    throw new TypeError('includes expects a position that converts to a number');\n  }\n  const number = Number(position);\n  const whole = Number.isNaN(number) ? 0 : Math.trunc(number);\n  return Math.min(Math.max(whole, 0), length);\n}\n\nfunction assertArrayAndCallback(array, callback, name) {\n  if (!Array.isArray(array)) {\n    throw new TypeError(`${name} expects an array`);\n  }\n  if (typeof callback !== 'function') {\n    throw new TypeError(`${name} expects a callback function`);\n  }\n}\n\nfunction includes(text, search, position) {\n  if (text === null || text === undefined) {\n    throw new TypeError('includes expects text that is not null or undefined');\n  }\n  const haystack = toText(text, 'text');\n  if (isRegExpLike(search)) {\n    throw new TypeError('includes does not accept a regular expression');\n  }\n  const needle = toText(search, 'search');\n  const start = toStart(position, haystack.length);\n  if (needle === '') {\n    return true;\n  }\n  // overlap[k] is the length of the longest proper prefix of needle that is also a suffix of its first k + 1 characters.\n  const overlap = new Array(needle.length).fill(0);\n  for (let i = 1, k = 0; i < needle.length; i++) {\n    while (k > 0 && needle[i] !== needle[k]) {\n      k = overlap[k - 1];\n    }\n    if (needle[i] === needle[k]) {\n      k++;\n    }\n    overlap[i] = k;\n  }\n  for (let i = start, k = 0; i < haystack.length; i++) {\n    while (k > 0 && haystack[i] !== needle[k]) {\n      k = overlap[k - 1];\n    }\n    if (haystack[i] === needle[k]) {\n      k++;\n    }\n    if (k === needle.length) {\n      return true;\n    }\n  }\n  return false;\n}\n\n// forEach is the one loop; map and reduce are built on it.\nfunction forEach(array, callback, thisArg) {\n  assertArrayAndCallback(array, callback, 'forEach');\n  for (let i = 0, length = array.length; i < length; i++) {\n    if (i in array) {\n      Reflect.apply(callback, thisArg, [array[i], i, array]);\n    }\n  }\n}\n\nfunction map(array, callback, thisArg) {\n  assertArrayAndCallback(array, callback, 'map');\n  const result = [];\n  result.length = array.length;\n  forEach(array, (value, index, source) => {\n    result[index] = Reflect.apply(callback, thisArg, [value, index, source]);\n  });\n  return result;\n}\n\nfunction reduce(array, callback) {\n  assertArrayAndCallback(array, callback, 'reduce');\n  let started = arguments.length > 2;\n  let accumulator = arguments[2];\n  forEach(array, (value, index, source) => {\n    if (started) {\n      accumulator = callback(accumulator, value, index, source);\n    } else {\n      accumulator = value;\n      started = true;\n    }\n  });\n  if (!started) {\n    throw new TypeError('reduce of an array with no elements needs an initial value');\n  }\n  return accumulator;\n}\n\nconst methods = { includes, forEach, map, reduce };\nexport default methods;\n",
+      "nodes": [
+        {
+          "id": "d1-build-the-prefix-table",
+          "title": "Record how much of the search survives a mismatch",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "      k = overlap[k - 1];"
+          },
+          "why": "After a mismatch the longest prefix that is also a suffix of the part matched so far can be kept, so the scan never moves backwards in the text.",
+          "alternative": "Try every start and compare from scratch.",
+          "tradeoff": "The simple search is shorter and fast enough for typical inputs; the table pays off on long texts with many near matches."
+        },
+        {
+          "id": "d2-one-loop-for-all-three",
+          "title": "Build map and reduce on forEach",
+          "anchor": {
+            "lineStart": 86,
+            "lineEnd": 86,
+            "snippet": "  forEach(array, (value, index, source) => {"
+          },
+          "why": "Holes, the length read once and the order of visits live in one loop, so map and reduce cannot drift from forEach's behavior.",
+          "alternative": "Three separate loops.",
+          "tradeoff": "Separate loops are easier to read alone but repeat the same rules three times."
+        },
+        {
+          "id": "d3-arguments-length",
+          "title": "Read arguments.length to see whether an initial value was passed",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "  let started = arguments.length > 2;"
+          },
+          "why": "arguments.length counts the arguments actually passed, which is exactly the built-in's test for an initial value.",
+          "alternative": "A rest parameter as in approach 1.",
+          "tradeoff": "Both work; arguments is unavailable in arrow functions."
+        }
+      ]
+    }
+  }
+}
