@@ -1,0 +1,56 @@
+{
+  "id": "js-first-missing-positive",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "f468c3c8e6eb9bfb4b75f995cd265d2de920fa63d07c34928a3bf2ddd0e46163",
+  "pageHash": "4c8ab3ace623e7c08093d09e169e808c756f1531576710c6a85219f676e220c7",
+  "checksHash": "fc236f563d327089dba22e2281c20a2c0d5590b8f887febb7c4158d8ea81d41d",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Remaining untested deviations from the constant-memory rule: an in-place version that sorts the array passes, because the sort's scratch memory lives inside the engine and the checks see only the array and the watched built-ins; earlier review rounds counted sorting in place as a fair answer, so sort is not watched. A table built from an array or object literal, or a spread copy, also passes when the function writes to the array as well, since no deterministic check can measure heap use. Copies made through Set, Map, typed arrays, structuredClone, Array.from, Array.of or the copying array methods are rejected, and so is an in-place version that never writes to a shuffled array.",
+    "B4": "The no-write rule for the plain version is stated in the comment of the check that enforces it, which the page shows next to the test, and the expected behavior already says to leave the array exactly as it was. Undefined elements, -Infinity and an array-like object with a length fall under the stated TypeError rule: anything that is not an array, or an element that is not an integer."
+  }
+}

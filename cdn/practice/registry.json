@@ -4779,6 +4779,26 @@
     "assetRef": "questions/javascript/coding.json#js-dom-twin-node"
   },
   {
+    "id": "js-first-missing-positive",
+    "family": "question",
+    "title": "First Missing Positive",
+    "route": "/javascript/coding/js-first-missing-positive",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "firstMissingPositive(nums) returns the smallest positive integer that is not in an unsorted array of integers and leaves the array as it was; firstMissingPositiveInPlace(nums) returns the same answer with only constant extra memory, which means it may reorder the array but builds no Set, Map, typed array, table or copy of it and must leave the same numbers in it.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "hash-map",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-first-missing-positive"
+  },
+  {
     "id": "js-debug-async-race",
     "family": "question",
     "title": "Fix async race in `fetchWithCache`",

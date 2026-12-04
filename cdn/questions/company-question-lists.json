@@ -12376,8 +12376,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-first-missing-positive",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -17185,8 +17188,11 @@
           "latest": "2024-11",
           "newUntil": "2025-01-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-first-missing-positive",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {

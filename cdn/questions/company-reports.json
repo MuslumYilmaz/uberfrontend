@@ -2857,6 +2857,22 @@
         ]
       },
       {
+        "id": "js-first-missing-positive",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "First Missing Positive",
+        "access": "free",
+        "route": "/javascript/coding/js-first-missing-positive",
+        "sources": [
+          {
+            "label": "LeetCode: ServiceNow software engineer (UI) loop, March 2025",
+            "url": "https://leetcode.com/discuss/post/6508672/",
+            "publisher": "LeetCode",
+            "date": "2025-03"
+          }
+        ]
+      },
+      {
         "id": "js-array-prototype-map",
         "kind": "coding",
         "tech": "javascript",
@@ -3792,6 +3808,22 @@
             "url": "https://www.teamblind.com/post/Have-an-interview-with-walmart-SWE3-2-4-YOEneed-advice-0JOeTkW6",
             "publisher": "Blind",
             "date": "2023-10"
+          }
+        ]
+      },
+      {
+        "id": "js-first-missing-positive",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "First Missing Positive",
+        "access": "free",
+        "route": "/javascript/coding/js-first-missing-positive",
+        "sources": [
+          {
+            "label": "Medium: Walmart software engineer 3 (UI) loop, November 2024",
+            "url": "https://medium.com/@phalgun99/my-interview-experience-at-walmart-global-tech-for-the-software-engineer-3-ui-position-9751c81988ee",
+            "publisher": "Medium",
+            "date": "2024-11"
           }
         ]
       },

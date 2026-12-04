@@ -301,6 +301,7 @@
 /javascript/coding/js-fetch-json-timeout
 /javascript/coding/js-fewest-coins
 /javascript/coding/js-filter-tree-render-indented
+/javascript/coding/js-first-missing-positive
 /javascript/coding/js-flatten-depth
 /javascript/coding/js-flatten-object-keys
 /javascript/coding/js-flatten-once

@@ -9098,6 +9098,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-first-missing-positive-slots',
+    questionId: 'js-first-missing-positive',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['smallest missing', 'without positives', 'duplicates', 'unsorted', 'same answer in place', 'inside the array', 'copying built-in', 'huge values', 'hundred thousand', 'generated']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-first-missing-positive-slots',
+      title: 'Only values from 1 to n can matter',
+      why: buildProgressAwareWhy(snapshot, 'n numbers cover at most n positives, so the answer is between 1 and n + 1 and every negative, zero, duplicate or large value can be ignored; record which small values appear and count up from 1.'),
+      actions: [
+        'firstMissingPositive: put the numbers in a Set (or mark a table of n + 2 booleans for values in 1..n) and count up from 1 until a value is missing; never size anything by the largest value.',
+        'firstMissingPositiveInPlace: swap each value v in 1..n into index v - 1 while that slot does not already hold v, then return the first index whose value is not index + 1, or n + 1.',
+        'Do not return max + 1 and do not start counting at the smallest positive present; [7, 8, 9] gives 1.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-first-missing-positive-default',
+    questionId: 'js-first-missing-positive',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-first-missing-positive-default',
+      title: 'Settle the contract before counting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a positive integer, 1 for an empty array, an unchanged array from firstMissingPositive and the same numbers (in any order) after firstMissingPositiveInPlace.'),
+      actions: [
+        'Return 1 for an empty array or one without positives.',
+        'firstMissingPositive must not change the array; firstMissingPositiveInPlace may reorder it but must not overwrite values or build a Set, Map, typed array, table or copy.',
+        'Throw a `TypeError` for a non-array or any element that is not an integer, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

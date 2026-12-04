@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T10:36:03.990Z",
+  "generatedAt": "2026-12-04T10:36:49.294Z",
   "entries": [
     {
       "tech": "angular",
@@ -1170,6 +1170,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-filter-tree-render-indented",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-first-missing-positive",
       "file": "javascript/coding.json"
     },
     {

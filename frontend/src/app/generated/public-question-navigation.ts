@@ -856,6 +856,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "First Missing Positive",
+    "route": "/javascript/coding/js-first-missing-positive"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Flatten a Nested Object into Dot-Separated Keys",
     "route": "/javascript/coding/js-flatten-object-keys"
   },

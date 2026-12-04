@@ -1846,6 +1846,19 @@
         "js"
       ]
     },
+    "js-first-missing-positive": {
+      "id": "js-first-missing-positive",
+      "title": "First Missing Positive",
+      "route": "/javascript/coding/js-first-missing-positive",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-flatten-depth": {
       "id": "js-flatten-depth",
       "title": "Flatten with Depth",
@@ -14803,6 +14816,17 @@
               "prompt": true
             },
             {
+              "id": "js-first-missing-positive",
+              "report": {
+                "publisher": "LeetCode",
+                "date": "2025-03"
+              },
+              "rounds": [
+                "javascript-fundamentals",
+                "second-technical-round"
+              ]
+            },
+            {
               "id": "js-next-greater-and-daily-temperatures",
               "report": {
                 "publisher": "LeetCode",
@@ -17547,6 +17571,17 @@
               ]
             },
             {
+              "id": "js-first-missing-positive",
+              "report": {
+                "publisher": "Medium",
+                "date": "2024-11"
+              },
+              "rounds": [
+                "dsa-round",
+                "javascript-react-and-web-fundamentals"
+              ]
+            },
+            {
               "id": "react-implement-usememo-context",
               "report": {
                 "publisher": "Medium",
@@ -17780,6 +17815,9 @@
             },
             {
               "id": "js-curry-function"
+            },
+            {
+              "id": "js-first-missing-positive"
             },
             {
               "id": "js-interval-toolkit"
@@ -18037,6 +18075,9 @@
             },
             {
               "id": "js-curry-function"
+            },
+            {
+              "id": "js-first-missing-positive"
             },
             {
               "id": "js-interval-toolkit"

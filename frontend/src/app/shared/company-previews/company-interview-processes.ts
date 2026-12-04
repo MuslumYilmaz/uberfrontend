@@ -5160,6 +5160,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'First Missing Positive',
         question: 'Find the smallest positive integer missing from an unsorted array (LeetCode First Missing Positive).',
         sources: [WALMART_W11_SDE3_UI],
+        practice: { label: 'First missing positive', path: '/javascript/coding/js-first-missing-positive' },
       },
       {
         id: 'two-sum',
@@ -10897,6 +10898,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'First missing positive',
         question: 'Find the first missing positive number in an array, using constant extra space.',
         sources: [SERVICENOW_SN2],
+        practice: { label: 'First missing positive', path: '/javascript/coding/js-first-missing-positive' },
       },
       {
         id: 'drag-and-drop-events',
