@@ -107,8 +107,12 @@ const THRESHOLDS = {
   eagerJsBytes: 1_260_000,
   // Raised from 820_000 on 2026-12-03: /coding was 813,011 bytes with 112 JavaScript tasks and each task adds about
   // 3.4 KB of card; wave 1 of the company practice plan adds 16 algorithm tasks.
-  codingHtmlBytes: 900_000,
-  totalHtmlBytes: 80_000_000,
+  // Raised from 900_000 on 2026-12-05: waves 2 and 3 of that plan add 29 coding tasks, and /coding measured 957,272
+  // bytes with them.
+  codingHtmlBytes: 1_000_000,
+  // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
+  // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
+  totalHtmlBytes: 82_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };
