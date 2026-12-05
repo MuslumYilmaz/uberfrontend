@@ -554,3 +554,57 @@ A row is open when its unlock would give nothing beyond its topic; every locked 
 
 - **Behavioural rows (open):** `why-elevenlabs`, `proudest-project`, `product-experience`, `built-end-to-end-alone`, `ai-product-experience`, `long-hours`.
 - **Record rows not on the page:** Q6, Q7 (G), Q8, Q11, Q14, Q15, Q18, Q20, Q21 and the airline case.
+
+## Third pass (2026-12-03)
+
+> The user asked for one more frontend-question round on 2026-12-03. Work folder: `research_notes/elevenlabs-fe-round-2026-12-03/` (brief, inputs, prior, `out/<channel>.md`, `raw/<channel>/`, `check-quotes.mjs`). Report for the user: `reports/elevenlabs-sorulari-tur3-2026-12-03.md`. The lead read the browser-gated sites in the user's Chrome (logged out); four agents worked LinkedIn/YouTube/X, non-English sources in 13 languages, blogs/HN/GitHub/Code360, and a freshness check of Aced, PracHub, FrontendLead, TechPrep and the official pages. Nothing was changed on the page, in the catalog or in the process table.
+
+### New question
+
+| # | question or task | round | roles, dates | sources | page | catalog |
+|---|---|---|---|---|---|---|
+| Q22 | Given a JavaScript `TextEditor` class skeleton, implement write, delete and undo; the author's reconstruction is `write(str)` appends, `delete(n)` removes the last n characters, `undo()` reverts the last operation, with a LIFO history of operations | live technical interview with a given skeleton | role and level not stated (the author is a digital analytics / MarTech engineer); interview "a few months" before a post of 2026-11-07 | EB-1 | yes since 2026-12-05: row `text-editor-class-undo`, Live technical round | `js-text-editor-undo-redo` (direct; premium; tagged notion, and since 2026-12-05 elevenlabs with EB-1 as its source); `js-stack-queue-implementation` (close, the stack part) |
+
+- **EB-1**: Paolo Bietolini, "Linked Lists, Pointers, and the Interview I Failed", https://paolobietolini.com/posts/linked-lists-pointers-and-the-interview-i-failed/ , 2026-11-07, F, first-person. "A few months ago I failed a technical interview at ElevenLabs. I was asked to implement three methods for a TextEditor class: roughly write, delete and undo." Also: "The skeleton I was given was a JavaScript class"; "In the interview, my reasoning was right: an undo is a LIFO stack." The author writes "I don't remember the exact spec, so here's my version", so the method signatures are his, not the interviewer's. Found through GitHub code search (the blog's source is public); raw save `raw/blogs-github/paolobietolini-texteditor-interview.txt`.
+- **Judgement**: JavaScript coding in a product framing, so it stays frontend under the 2026-12-01 rule (JS coding counts; UI build not required). Adding a page row and tagging the catalog item need the user's yes.
+
+### 1point3acres, read for the first time (the ban was lifted on 2026-12-02)
+
+The English index https://www.1point3acres.com/interview/company/elevenlabs lists four ElevenLabs threads. All four bbs pages were read logged out: header line, visible first and last lines, replies; the middle sits behind a 188 to 200 point wall that was not bypassed. Raw saves: `raw/lead/1p3a-*.txt`.
+
+| id | thread | posted | account | what it adds |
+|---|---|---|---|---|
+| EC-16 | https://www.1point3acres.com/bbs/thread-1196436-1-1.html | 2026-11-10 | 2026 Q4 onsite, "Full-Stack Engineer (Backend Leaning)", referral, Fail | the first-person original of EC-15 (PracHub, curated): "ElevenLabs的onsite是4轮：" V1 live coding, V2 product decomposition, HM, CTO; a reply asks "Why did they mention about AI fluency in feedback ?"; the candidate: product decomposition had no precedent to study. English index summary: "four rounds, a live-coding text-alignment task, and an open-ended voice-chat product design exercise." Source upgrade for Q12 (row `voice-chat-product-search`) and the spoken-prefix D row: evidence first-person. |
+| EC-17 | https://www.1point3acres.com/bbs/thread-1191666-1-1.html | 2026-10-02 | 2026 Q3 OA, same author as EC-16, referral | the first-person original of EC-6 (PracHub, 2026-09 assessment): "3道题，算是难度递增吧，限时分别是25分钟，30分钟和45分钟"; after submission "AI会生成一个问题问你最后一道题里的一个步骤为什么这么做，为什么不那么做，只有2分钟时间"; the candidate reads it as an anti-AI measure. Problem statements hidden. |
+| EC-11 (resolved) | https://www.1point3acres.com/bbs/thread-1151438-1-1.html | 2025-10-24 | 2025 Q3 OA, general software engineer, mass application, Hard, Fail | "OA是CoderPad Screen 一个半小时3道题 前两道要求20分钟做完 最后一道～50分钟"; five days to complete; problem 1 is the digit-sum sequence join point ("the sequence starting from 471 and the sequence starting from 480 share the number 519"); problem 3 counts leaves left on a grid after wind events (example grid and wind "RR", output 4); first two passed all tests, the third passed but was not optimal; rejected two days later. Algorithmic, not frontend. |
+| EC-10 (resolved) | https://www.1point3acres.com/bbs/thread-1161574-1-1.html | 2026-01-16 | 2026 Q1 OA, general software engineer, master's, mass application | body hidden; a reply: "挂了哈，98% score，我怀疑他们就是随便发oa随便挂" (failed with a 98% score). A search summary, not page text, says one easy, one medium and one hard problem in 1h30. |
+
+- EC-12 (the company page) is the English index above. A help-request thread titled "求 ElevenLabs 技术面试经验（Phone Interview）" appeared only as a title on a Google tag page; its URL never surfaced and the tag page no longer lists it.
+- `atomeocean/job-compass` on GitHub re-posts the hidden body of thread 1196436. It is a mirror of gated content and is NOT used; the details it carries (the sneaker retailer, the example strings) are already in EC-15.
+
+### Other details (no page change proposed)
+
+- **Product decomposition round, process detail:** Blind, "ElevenLabs Product Decomp Interview", https://www.teamblind.com/post/elevenlabs-product-decomp-interview-gpjazk57 , 2025-05-27, a pre-interview first-person post: "I was told I can use Google during the research phase."; asks whether the round is like Palantir's decomposition interview; no reply answers. Bears on Q10 and Q12. Raw: `raw/lead/blind-product-decomp-gpjazk57.txt`.
+- **Frontend screen invite, 2026-07 (GitHub-only, G):** a frontend candidate's own preparation notes, https://github.com/effinrich/OrchidStarter/tree/master/elevenlabs-fe-practice (STRATEGY.md committed 2026-07-26): the React/TypeScript CoderPad screen is 90 minutes, asynchronous, and "Link expires 5 days after you receive it"; "Difficulty is moderate; they say you won't need expert-level React/TS." The candidate's practice tasks are his own guesses, so no question is recorded. The 2026-10 FDE recruiter email (G) said 30 days; this frontend invite says 5. Raw: `raw/blogs-github/github-effinrich-elevenlabs-fe-practice-strategy.txt`.
+- **PracHub bank (P):** three ElevenLabs-tagged items were added on 2026-11-25, none tied to an account: the digit-sum sequence problem (EC-11's problem 1), a metrics monitoring and alerting system design (backend) and linked-list cycle detection. Tag-only.
+- **Outside frontend (G):** an iOS SwiftUI audio-player take-home repository created 2024-06-08 (https://github.com/Antoszku/ElevenLabsCodingTask); nothing in it names elevenlabs.io. GitHub-only, mobile.
+
+### Freshness (2026-12-03)
+
+- Taro: still 39 experiences ("Page 1 of 1 · 39 total"); every title and date matches EL3 to EL34 plus the EL35 to EL39 group; "Solutions Architect, October 19, 2026" is EL27. Raw: `raw/lead/taro-listing-2026-12-03.txt`.
+- Aced: the same 5 experiences and the same 19 bank items; the experience pages gained no text. PracHub: still 2 stories (EC-6, EC-15). FrontendLead: company page 404, discuss search behind a sign-up wall. TechPrep: HTTP 429 (Vercel checkpoint), not retried.
+- Blind: searches for "ElevenLabs interview" and "ElevenLabs" return a referral-bounty post and a news item; the company channel is still a 404; 10 threads opened, none names a round (see the detail above). LeetCode Discuss: the new UI ignores `query=`; no ElevenLabs post.
+- Official: the careers FAQ is unchanged (only "48 locations", 46 before); Ashby lists 100 postings (122 on 11-19, 148 on 11-03), no Engineering & Product posting added since 11-19, none describes the process; frontend-leaning postings open today: EP-1 (Studio), EP-18 (Website Growth Engineer), "Full-Stack Engineer - ElevenAPI" (2026-11-09), "Full-Stack Engineer - ElevenMusic" (2026-11-17). No ElevenLabs blog post since 2026-10 about hiring.
+- Empty channels: LinkedIn posts and Pulse (15 searches: profiles and company pages only), YouTube (16 result queries, 8 descriptions read: company talks, the talent team's AI-recruiter streams, multi-company FDE videos), X/Threads/Bluesky, Polish, Chinese, Russian/Ukrainian, German, Spanish, Portuguese, Bulgarian, Dutch, French, Turkish, Japanese and Korean sources (31 searches), HN, dev.to, Lobsters, Medium, Substack, Hashnode, Code360, GeeksforGeeks, InterviewBit, interviewing.io, Levels.fyi, GitHub (31 repository and 26 code searches beyond the known repositories).
+
+### Verification
+
+- `research_notes/elevenlabs-fe-round-2026-12-03/check-quotes.mjs` (the 11-30 checker): `lead-browser` 7 of 7 quotes found in the saved raw text, `blogs-github` 6 of 6. The other three channel files carry their quotes inline; the agents verified them against their own raw saves (46/46, 4/4, 2/2) and the lead re-scanned the inline quotes against the raw folders.
+- The 1point3acres quotes above are from the visible parts of the pages only.
+
+### Status (added 2026-12-03)
+
+| Step | State | Date |
+|---|---|---|
+| Third pass | written: 1 new question (Q22), 1point3acres read (EC-16, EC-17; EC-10 and EC-11 resolved), freshness sweep empty | 2026-12-03 |
+| Q22 on the page, catalog tag for `js-text-editor-undo-redo`, EC-16 in the process table, the Blind research-phase note | decided by the user: Q22 is row `text-editor-class-undo` and the catalog item carries the elevenlabs tag with EB-1 as its source. EB-1 is also cited on the live technical stage, which binds the task to that round in the plan. EC-16 is cited beside EC-15 on the live technical, product or design and final stages and on `voice-chat-product-search`. Both sources were re-read before citing. The guide's public-source count went from 22 to 24; EC-15 and EC-16 are one loop counted twice, because the count goes by URL. The Blind note stays in this record only (one pre-interview account). | 2026-12-05 |

@@ -101,7 +101,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 11 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 12 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [

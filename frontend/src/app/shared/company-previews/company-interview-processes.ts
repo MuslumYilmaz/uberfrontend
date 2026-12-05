@@ -2715,6 +2715,21 @@ const ELEVENLABS_EC15_2026: InterviewProcessSource = {
   role: 'Software engineer',
   outcome: 'no offer',
 };
+// Read 2026-12-03 and 2026-12-05, logged out: the header line, the opening list of the four onsite rounds, the
+// author's reply that names the role and the site's English summary of the post. The rest sits behind a points
+// threshold and was not opened. This is the first-hand post behind the PracHub account above, which stays cited for
+// the details the visible part does not give. Dated by its post month, which falls in the quarter the header gives.
+const ELEVENLABS_1P3A_ONSITE_2026: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1196436-1-1.html', '2026-11'),
+  role: 'Full-stack engineer (backend-leaning)',
+  outcome: 'no offer',
+};
+// Read 2026-12-03 and 2026-12-05. The post is dated 2026-11-07 and puts the interview "a few months" earlier, with no
+// month, role or round name beyond "a technical interview".
+const ELEVENLABS_BLOG_TEXT_EDITOR_2026: InterviewProcessSource = {
+  ...report('Personal blog', 'https://paolobietolini.com/posts/linked-lists-pointers-and-the-interview-i-failed/', '2026-11'),
+  outcome: 'no offer',
+};
 
 // Waymo's hiring page gives the stage structure. The one complete frontend loop is a PracHub account that the
 // site marks as curated and edited, so its label says so. Re-read 2026-11-13 for the question list: the PracHub
@@ -15519,6 +15534,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ELEVENLABS_EL22_2024,
               ELEVENLABS_EC3_2025,
               ELEVENLABS_EC15_2026,
+              ELEVENLABS_1P3A_ONSITE_2026,
+              ELEVENLABS_BLOG_TEXT_EDITOR_2026,
             ],
             practice: { label: 'Fix an async race', path: '/javascript/debug/js-debug-async-race' },
           },
@@ -15537,6 +15554,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ELEVENLABS_EL16_2026,
               ELEVENLABS_EC3_2025,
               ELEVENLABS_EC15_2026,
+              ELEVENLABS_1P3A_ONSITE_2026,
             ],
           },
           {
@@ -15551,6 +15569,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ELEVENLABS_EL10_2024,
               ELEVENLABS_EL12_2026,
               ELEVENLABS_EC15_2026,
+              ELEVENLABS_1P3A_ONSITE_2026,
             ],
           },
         ],
@@ -15675,7 +15694,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Voice chat for retail product search',
         question:
           'Design voice chat for an online shop: a system design question on retail product search in one 2026 account, and an open product decomposition of a voice chat system for a retailer\'s website in another, where the interviewer turned the question of what it should look like back on the candidate.',
-        sources: [ELEVENLABS_EL16_2026, ELEVENLABS_EC15_2026],
+        sources: [ELEVENLABS_EL16_2026, ELEVENLABS_EC15_2026, ELEVENLABS_1P3A_ONSITE_2026],
         practice: { label: 'Design an AI voice shopping assistant', path: '/system-design/ai-voice-shopping-assistant' },
         answerGuide: 'voice-shopping-search-design',
       },
@@ -15688,6 +15707,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         open: true,
         sources: [ELEVENLABS_EL3_2024],
         practice: { label: 'Valid Sudoku', path: '/javascript/coding/js-valid-sudoku' },
+      },
+      {
+        id: 'text-editor-class-undo',
+        round: 'Live technical round',
+        kind: 'JavaScript',
+        topic: 'Text editor class with undo',
+        question:
+          'Fill in three methods of a JavaScript TextEditor class from the skeleton you are given: write appends text, delete removes characters from the end and undo reverts the latest change, so the class has to keep a history of its edits. The account recalls the spec only roughly.',
+        sources: [ELEVENLABS_BLOG_TEXT_EDITOR_2026],
+        practice: { label: 'Text editor with undo and redo', path: '/javascript/coding/js-text-editor-undo-redo' },
       },
     ],
     // A growth-role question about inventing AI showcases is left out as specific to that role.

@@ -11281,9 +11281,9 @@
       "signature": "Timed coding assessment",
       "framework": "react",
       "checkedAt": "2026-11-21",
-      "sourceCount": 22,
+      "sourceCount": 24,
       "promptCount": 10,
-      "questionCount": 11,
+      "questionCount": 12,
       "variants": [
         {
           "id": "main",
@@ -11295,7 +11295,7 @@
             ],
             "who": "senior, full-stack and frontend-leaning candidates"
           },
-          "sourceCount": 18,
+          "sourceCount": 20,
           "newestReport": "2026-11",
           "rounds": [
             {
@@ -11368,15 +11368,15 @@
                   "date": "2026-11"
                 },
                 {
-                  "label": "Aced",
-                  "date": "2026-07"
+                  "label": "1point3acres",
+                  "date": "2026-11"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2026-05"
+                  "label": "Personal blog",
+                  "date": "2026-11"
                 }
               ],
-              "moreSources": 8
+              "moreSources": 10
             },
             {
               "id": "product-or-design-round",
@@ -11391,15 +11391,15 @@
                   "date": "2026-11"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2026-09"
+                  "label": "1point3acres",
+                  "date": "2026-11"
                 },
                 {
                   "label": "Taro",
-                  "date": "2026-03"
+                  "date": "2026-09"
                 }
               ],
-              "moreSources": 6
+              "moreSources": 7
             },
             {
               "id": "final-conversation",
@@ -11418,11 +11418,11 @@
                   "date": "2026-11"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2026-09"
+                  "label": "1point3acres",
+                  "date": "2026-11"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 4
             }
           ],
           "tasks": [
@@ -11494,6 +11494,16 @@
                 "publisher": "Aced",
                 "date": "2026-11"
               }
+            },
+            {
+              "id": "js-text-editor-undo-redo",
+              "report": {
+                "publisher": "Personal blog",
+                "date": "2026-11"
+              },
+              "rounds": [
+                "live-technical-round"
+              ]
             },
             {
               "id": "ai-voice-shopping-assistant",
