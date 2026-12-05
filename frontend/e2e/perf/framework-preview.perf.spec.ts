@@ -1,0 +1,145 @@
+import type { Browser, Page } from '@playwright/test';
+import { expect, test } from '../fixtures';
+
+// The page fetches each preview runtime once and writes it into every preview document (core/utils/vendor-inline.ts),
+// so an Angular preview is a 9 MB document rebuilt on every edit. These guard its cost: memory over many rebuilds, and
+// time against the frame downloading the runtimes itself, as it did before.
+
+const RUNTIME_FILE = /\/assets\/vendor\/(?:react|react-dom|babel|vue|typescript)\//;
+const CDN_RESPONSES = new Map<string, Promise<{ status: number; headers: Record<string, string>; body: string }>>();
+
+/** Serves Angular's packages from memory after the first download, so the rebuilds measure the preview, not the CDN. */
+async function cacheCdnResponses(page: Page): Promise<void> {
+  await page.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\//, async (route) => {
+    const url = route.request().url();
+    let pending = CDN_RESPONSES.get(url);
+    if (!pending) {
+      pending = route.fetch().then(async (response) => ({
+        status: response.status(),
+        headers: Object.fromEntries(Object.entries(response.headers()).filter(([name]) =>
+          !['content-encoding', 'content-length', 'transfer-encoding'].includes(name.toLowerCase()))),
+        body: await response.text(),
+      }));
+      CDN_RESPONSES.set(url, pending);
+    }
+    try {
+      await route.fulfill(await pending);
+    } catch {
+      CDN_RESPONSES.delete(url);
+      await route.continue();
+    }
+  });
+}
+
+async function waitForPreview(page: Page): Promise<void> {
+  const frame = page.frameLocator('iframe[title="Framework live preview"]');
+  await expect(frame.locator('.value').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('.preview-loading')).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.getByTestId('framework-preview-error')).toHaveCount(0);
+}
+
+/**
+ * Rebuilds the preview and returns the milliseconds from the click to the new document's own ready report, timed in
+ * the page: Playwright's waits poll at growing intervals and would round the result up.
+ */
+async function rebuild(page: Page): Promise<number> {
+  const elapsed = await page.evaluate(() => new Promise<number>((resolve) => {
+    const started = performance.now();
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type !== 'FA_PREVIEW_LIFECYCLE' || event.data?.state !== 'render-ready') return;
+      window.removeEventListener('message', onMessage);
+      resolve(performance.now() - started);
+    };
+    window.addEventListener('message', onMessage);
+    document.querySelector<HTMLButtonElement>('[data-testid="framework-rebuild-preview"]')!.click();
+  }));
+  await waitForPreview(page);
+  return elapsed;
+}
+
+/** Records when the first preview reports ready, in milliseconds from the start of the navigation. */
+async function recordFirstReady(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    window.addEventListener('message', (event) => {
+      const data = event.data as { type?: string; state?: string } | null;
+      const record = window as unknown as { __firstPreviewReady?: number };
+      if (data?.type === 'FA_PREVIEW_LIFECYCLE' && data.state === 'render-ready' && record.__firstPreviewReady === undefined) {
+        record.__firstPreviewReady = performance.now();
+      }
+    });
+  });
+}
+
+const median = (values: number[]) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
+
+test.describe('framework preview runtime cost', () => {
+  test.skip(({ browserName }) => browserName !== 'chromium', 'Chromium-only measurement');
+
+  test('thirty Angular rebuilds leave the page heap where five left it', async ({ page }) => {
+    test.setTimeout(300_000);
+    await cacheCdnResponses(page);
+    await page.goto('/angular/coding/angular-counter-starter');
+    await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 60_000 });
+    await waitForPreview(page);
+
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('HeapProfiler.enable');
+    const usedHeap = async () => {
+      await cdp.send('HeapProfiler.collectGarbage');
+      return (await cdp.send('Runtime.getHeapUsage')).usedSize;
+    };
+
+    for (let build = 0; build < 5; build += 1) await rebuild(page);
+    const afterFive = await usedHeap();
+    for (let build = 0; build < 25; build += 1) await rebuild(page);
+    const afterThirty = await usedHeap();
+
+    const mb = (bytes: number) => Math.round(bytes / 1024 / 1024);
+    test.info().annotations.push({ type: 'heap', description: `after 5: ${mb(afterFive)} MB, after 30: ${mb(afterThirty)} MB` });
+    // A document kept per rebuild would add 9 MB each, 225 MB over the 25.
+    expect(afterThirty - afterFive).toBeLessThan(40 * 1024 * 1024);
+  });
+
+  test('a React preview with the runtimes written in starts as fast as one whose frame downloads them, and rebuilds within 400 ms of it', async ({ browser, baseURL }) => {
+    test.setTimeout(300_000);
+
+    async function measure(written: boolean): Promise<{ first: number; rebuilds: number[] }> {
+      const context = await (browser as Browser).newContext({ baseURL });
+      const page = await context.newPage();
+      if (!written) {
+        // Refuse the page's own fetch (a frame's request carries ?cors=1): each frame then loads the runtimes itself.
+        await page.route((url) => RUNTIME_FILE.test(url.pathname) && !url.search, (route) => route.abort());
+      }
+      await recordFirstReady(page);
+      await page.goto('/react/coding/react-counter');
+      await waitForPreview(page);
+      const first = await page.evaluate(() => (window as unknown as { __firstPreviewReady: number }).__firstPreviewReady);
+      const rebuilds: number[] = [];
+      for (let build = 0; build < 3; build += 1) rebuilds.push(await rebuild(page));
+      await context.close();
+      return { first, rebuilds };
+    }
+
+    await measure(true); // warm the dev server
+    const runs = { written: [] as number[], downloaded: [] as number[], writtenRebuild: [] as number[], downloadedRebuild: [] as number[] };
+    for (let round = 0; round < 3; round += 1) {
+      const downloaded = await measure(false);
+      const written = await measure(true);
+      runs.downloaded.push(downloaded.first);
+      runs.written.push(written.first);
+      runs.downloadedRebuild.push(median(downloaded.rebuilds));
+      runs.writtenRebuild.push(median(written.rebuilds));
+    }
+
+    const first = { written: median(runs.written), downloaded: median(runs.downloaded) };
+    const rebuilt = { written: median(runs.writtenRebuild), downloaded: median(runs.downloadedRebuild) };
+    test.info().annotations.push({ type: 'first preview ms', description: JSON.stringify(first) });
+    test.info().annotations.push({ type: 'rebuild ms', description: JSON.stringify(rebuilt) });
+    expect(first.written).toBeLessThanOrEqual(Math.max(first.downloaded * 1.5, first.downloaded + 1000));
+    // Here the frame's download costs nothing: the server is this machine. What is left is parsing the runtimes from
+    // the document instead of from a stream, about 145 ms a rebuild on an M-series Mac (2026-12-06). On the live site
+    // the download is the larger cost: a rebuild took a median 300 ms there with it, against 218 ms on the production
+    // build without it, on the same Mac.
+    expect(rebuilt.written - rebuilt.downloaded).toBeLessThanOrEqual(400);
+  });
+});

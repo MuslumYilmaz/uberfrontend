@@ -1,7 +1,9 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { PreviewVendorTech, inlineVendorScripts } from '../utils/vendor-inline';
+import { VendorSourceCacheService } from './vendor-source-cache.service';
 
-type FrameworkTech = 'react' | 'angular' | 'vue';
+type FrameworkTech = PreviewVendorTech;
 
 type Pending = {
   resolve: (html: string) => void;
@@ -11,13 +13,24 @@ type Pending = {
 @Injectable({ providedIn: 'root' })
 export class PreviewBuilderService {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly vendorSources = inject(VendorSourceCacheService);
   private worker?: Worker;
   private pending = new Map<string, Pending>();
 
+  /**
+   * The preview document for `files`, with the vendor runtimes written into it (vendor-inline.ts). The live preview,
+   * the solution preview and every framework check use it, so none of their sandboxed frames downloads a runtime.
+   */
   async build(tech: FrameworkTech, files: Record<string, string>): Promise<string> {
     if (!this.isBrowser) return '';
     const assetBase = this.resolveAssetBase();
+    // The vendor files come in while the document is built. inlineTags never rejects: a file it lacks keeps its src.
+    const vendorTags = this.vendorSources.inlineTags(tech, assetBase);
+    const html = await this.buildHtml(tech, files, assetBase);
+    return inlineVendorScripts(html, await vendorTags);
+  }
 
+  private async buildHtml(tech: FrameworkTech, files: Record<string, string>, assetBase: string): Promise<string> {
     try {
       const worker = this.ensureWorker();
       const id = this.makeId();

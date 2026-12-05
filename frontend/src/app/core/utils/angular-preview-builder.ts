@@ -1,5 +1,6 @@
 import { faSignalJitTransformer } from './angular-signal-jit-transform';
 import { ANGULAR_PREVIEW_VERSION } from './angular-preview-version';
+import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
 
 const ZONE_JS_VERSION = '0.16.3';
 const TSLIB_VERSION = '2.8.1';
@@ -282,7 +283,7 @@ function compileTS(src, filename){
   </style>
 
   <script type="importmap">${JSON.stringify(importMap)}</script>
-  <script src="${assetUrl('/assets/vendor/typescript/typescript.js')}"></script>
+  ${vendorScriptTag(VENDOR_PATHS.typescript, assetUrl(VENDOR_PATHS.typescript))}
 </head>
 <body>
   <app-root></app-root>

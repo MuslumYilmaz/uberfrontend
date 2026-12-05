@@ -9,6 +9,8 @@
  * servers do not send, so Vue, the compiler (scripts/vendor-vue-preview.mjs) and Babel load as classic scripts.
  * src/main.ts does not run: the preview mounts App itself, so a check can unmount it.
  */
+import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
+
 const ENTRY_FILES = ['src/App.vue', 'src/App.ts', 'src/App.js'];
 const FALLBACK_APP = '<template><div style="padding:12px">Hello Vue 👋</div></template>';
 
@@ -54,9 +56,9 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
     // hook, when the extension injects one, is kept.
     if (!window.__VUE_DEVTOOLS_GLOBAL_HOOK__) window.__VUE_DEVTOOLS_GLOBAL_HOOK__ = { emit: function(){} };
   </script>
-  <script src="${assetUrl('/assets/vendor/vue/vue.global.js')}"></script>
-  <script src="${assetUrl('/assets/vendor/vue/compiler-sfc.global.js')}"></script>
-  <script src="${assetUrl('/assets/vendor/babel/babel.min.js')}"></script>
+  ${vendorScriptTag(VENDOR_PATHS.vue, assetUrl(VENDOR_PATHS.vue))}
+  ${vendorScriptTag(VENDOR_PATHS.vueCompilerSfc, assetUrl(VENDOR_PATHS.vueCompilerSfc))}
+  ${vendorScriptTag(VENDOR_PATHS.babel, assetUrl(VENDOR_PATHS.babel))}
 </head>
 <body>
   <div id="app"></div>

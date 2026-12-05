@@ -1332,6 +1332,111 @@ test.describe('Framework checks against the production SSR build', () => {
     });
   });
 
+  test.describe('vendor runtimes', () => {
+    // The preview frames are sandboxed to an opaque origin, which never uses the HTTP cache. The page fetches each
+    // runtime once and writes it into every preview and check document (core/utils/vendor-inline.ts).
+    const RUNTIME_FILE = /\/assets\/vendor\/(?:react|react-dom|babel|vue|typescript)\//;
+    const BABEL = '/assets/vendor/babel/babel.min.js';
+
+    type RuntimeRequest = { path: string; fromFrame: boolean };
+
+    function trackRuntimeRequests(page: Page): RuntimeRequest[] {
+      const requests: RuntimeRequest[] = [];
+      page.on('request', (request) => {
+        const path = new URL(request.url()).pathname;
+        if (!RUNTIME_FILE.test(path)) return;
+        let fromFrame = true;
+        try {
+          fromFrame = request.frame() !== page.mainFrame();
+        } catch {
+          // A request without a frame is not the page's own fetch.
+        }
+        requests.push({ path, fromFrame });
+      });
+      return requests;
+    }
+
+    const counters = [
+      { framework: 'react', questionId: 'react-counter', files: 3 },
+      { framework: 'vue', questionId: 'vue-counter', files: 3 },
+      { framework: 'angular', questionId: 'angular-counter-starter', files: 1 },
+    ] as const;
+
+    for (const { framework, questionId, files } of counters) {
+      test(`the ${framework} preview fetches its runtimes once, and no rebuild or check frame downloads one`, async ({ page }) => {
+        const requests = trackRuntimeRequests(page);
+
+        await page.goto(`/${framework}/coding/${questionId}`);
+        await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+        await waitForFrameworkPreview(page, '.value');
+
+        expect(requests.filter((request) => request.fromFrame)).toEqual([]);
+        expect(requests.length).toBe(files);
+        expect(new Set(requests.map((request) => request.path)).size).toBe(files);
+        const afterLoad = requests.length;
+
+        for (let build = 0; build < 5; build += 1) await rebuildPreview(page, '.value');
+        await runChecks(page, COUNTER_CHECKS.length);
+
+        expect(requests.slice(afterLoad)).toEqual([]);
+      });
+    }
+
+    test('ten typed edits rebuild ten React previews, and the checks pass, without a runtime download', async ({ page }) => {
+      const requests = trackRuntimeRequests(page);
+      await page.goto('/react/coding/react-counter');
+      await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+      await waitForFrameworkPreview(page, '.value');
+      const afterLoad = requests.length;
+
+      for (let edit = 1; edit <= 10; edit += 1) {
+        await loadCanonicalFile(page, 'src/App.tsx', `export default function App() {\n  return <div className="value">${edit}</div>;\n}\n`);
+        await expect(livePreview(page).locator('.value')).toHaveText(String(edit), { timeout: 30_000 });
+      }
+      await loadCanonicalFile(page, 'src/App.tsx', COUNTER_SOLUTION);
+      await expect(livePreview(page).locator('.value')).toHaveText('0', { timeout: 30_000 });
+      const results = await runChecks(page, COUNTER_CHECKS.length);
+
+      await expect(results.locator('.framework-check-results__summary')).toHaveText('5/5 passed');
+      expect(requests.slice(afterLoad)).toEqual([]);
+    });
+
+    test.describe('when the page cannot fetch Babel', () => {
+      // The test refuses the page's own Babel request on purpose; any other browser error still fails it.
+      test.use({ consoleErrorAllowlist: ['^Failed to load resource: net::ERR_FAILED \\(https?://[^)]*/assets/vendor/babel/babel\\.min\\.js:'] });
+
+      test('without the page\'s copy of Babel every frame downloads it and the checks still pass, and the next build has it again', async ({ page }) => {
+        const requests = trackRuntimeRequests(page);
+        const framesFetchingBabel = () => requests.filter((request) => request.fromFrame && request.path === BABEL).length;
+        // Only the page's own fetch: a frame asks for the file with ?cors=1.
+        const pageBabel = (url: URL) => url.pathname === BABEL && !url.search;
+        await page.route(pageBabel, (route) => route.abort());
+
+        await page.goto('/react/coding/react-counter');
+        await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+        await waitForFrameworkPreview(page, '.value');
+        // The frame loaded Babel from its src. This also shows the tracker sees a frame's requests.
+        expect(framesFetchingBabel()).toBeGreaterThan(0);
+        expect(requests.filter((request) => request.fromFrame && request.path !== BABEL)).toEqual([]);
+
+        await loadCanonicalFile(page, 'src/App.tsx', COUNTER_SOLUTION);
+        await rebuildPreview(page, '.value');
+        const beforeChecks = framesFetchingBabel();
+        const results = await runChecks(page, COUNTER_CHECKS.length);
+        await expect(results.locator('.framework-check-results__summary')).toHaveText('5/5 passed');
+        // One download per check frame: what every check cost before the page kept the runtimes.
+        expect(framesFetchingBabel() - beforeChecks).toBe(COUNTER_CHECKS.length);
+
+        // A failed fetch is not remembered: once the file can be fetched, the next build writes it in.
+        await page.unroute(pageBabel);
+        const beforeRecovery = framesFetchingBabel();
+        await rebuildPreview(page, '.value');
+        await runChecks(page, COUNTER_CHECKS.length);
+        expect(framesFetchingBabel()).toBe(beforeRecovery);
+      });
+    });
+  });
+
   test('Counter\'s file tabs and the splitter above its checks work from the keyboard', async ({ page }) => {
     await page.goto('/react/coding/react-counter');
     await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });

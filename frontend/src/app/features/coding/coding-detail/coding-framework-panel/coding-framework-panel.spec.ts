@@ -635,6 +635,38 @@ describe('CodingFrameworkPanelComponent', () => {
     component.ngOnDestroy();
   }));
 
+  it('lets go of each preview document once the next one has loaded, and of the last one when it closes', () => {
+    // With the vendor runtimes written in, each document is 3 to 10 MB; a kept blob would pile up with every edit.
+    const component = createComponent();
+    const frame = {
+      contentWindow: {
+        location: { replace: jasmine.createSpy('replace') },
+        postMessage: jasmine.createSpy('postMessage'),
+      },
+      onload: null,
+      src: '',
+    } as unknown as HTMLIFrameElement;
+    component.previewFrame = { nativeElement: frame } as any;
+    let created = 0;
+    spyOn(URL, 'createObjectURL').and.callFake(() => `blob:preview-${++created}`);
+    const revoke = spyOn(URL, 'revokeObjectURL').and.stub();
+
+    for (let build = 1; build <= 5; build += 1) {
+      (component as any).setPreviewHtml(`<!doctype html><html><body>build ${build}</body></html>`);
+      (frame.onload as unknown as () => void)();
+    }
+
+    expect(revoke.calls.allArgs()).toEqual([
+      ['blob:preview-1'],
+      ['blob:preview-2'],
+      ['blob:preview-3'],
+      ['blob:preview-4'],
+    ]);
+    component.ngOnDestroy();
+    expect(revoke.calls.mostRecent().args).toEqual(['blob:preview-5']);
+    expect(revoke).toHaveBeenCalledTimes(5);
+  });
+
   it('runs no checks while a rehearsal keeps the task locked, and runs them again once it lets go', async () => {
     const component = createComponent();
     setCounterCheck(component);

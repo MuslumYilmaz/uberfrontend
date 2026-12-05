@@ -1,8 +1,10 @@
 /** Turn a module-style React file into plain script that runs with UMD globals */
 // core/utils/react-preview-builder.ts
+import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
 
-// Vendor scripts load with crossorigin so their errors keep a message in the opaque preview. The query gives them a
-// new cache key: a response cached without the CORS header would block the script.
+// The workspace writes the vendor scripts into the document (vendor-inline.ts). When it cannot, they load from their src
+// with crossorigin, so their errors keep a message in the opaque preview. The query gives them a new cache key: a
+// response cached without the CORS header would block the script.
 export const VENDOR_CORS_QUERY = 'cors=1';
 
 // These reach the compiled code as function parameters, so declaring them again would be an error.
@@ -272,9 +274,9 @@ export function makeReactPreviewHtml(files: Record<string, string>, assetBase?: 
     #_fa_overlay pre{white-space:pre-wrap;margin:0}
     #_fa_overlay .meta{opacity:.8;margin:6px 0 0}
   </style>
-  <script crossorigin="anonymous" src="${assetUrl(`/assets/vendor/react/react.production.min.js?${VENDOR_CORS_QUERY}`)}"></script>
-  <script crossorigin="anonymous" src="${assetUrl(`/assets/vendor/react-dom/react-dom.production.min.js?${VENDOR_CORS_QUERY}`)}"></script>
-  <script crossorigin="anonymous" src="${assetUrl(`/assets/vendor/babel/babel.min.js?${VENDOR_CORS_QUERY}`)}"></script>
+  ${vendorScriptTag(VENDOR_PATHS.react, assetUrl(`${VENDOR_PATHS.react}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
+  ${vendorScriptTag(VENDOR_PATHS.reactDom, assetUrl(`${VENDOR_PATHS.reactDom}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
+  ${vendorScriptTag(VENDOR_PATHS.babel, assetUrl(`${VENDOR_PATHS.babel}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
 </head>
 <body>
   <div id="root"></div>
