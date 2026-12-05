@@ -1,0 +1,152 @@
+{
+  "contentId": "react-redux-connect-how-it-works",
+  "tech": "react",
+  "query": "how does react-redux connect work",
+  "reviewedAt": "2026-12-04",
+  "reviewedBy": "Claude Code draft",
+  "selection": {
+    "querySource": "manual",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "No GreatFrontEnd quiz page in the offline list of its quiz URLs (docs/audits/greatfrontend-sitemap-2026-10-11.md) covers connect. The closest ones, what-are-higher-order-components-in-react and how-do-you-decide-between-using-react-state-context-and-external-state-managers, explain the higher-order component pattern and when to pick a store, not how connect gets store data into props."
+  },
+  "competitors": [
+    {
+      "label": "connect() | React Redux",
+      "url": "https://redux.js.org/react-redux/api/connect",
+      "category": "canonical_docs",
+      "selectionReason": "The official connect() reference and the first result for the query; react-redux.js.org/api/connect now redirects here.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "theirs",
+        "followUpConfusion": "ours"
+      },
+      "theirStrengths": [
+        "Documents every argument form with its arity rules, the four equality options with their defaults, and the forwardRef and context options.",
+        "About fifteen short examples, from connect() with dispatch only to a factory function that builds a memoized selector per instance.",
+        "Opens with the 9.3.0 deprecation notice and the legacy_connect alias."
+      ],
+      "theirGaps": [
+        "Does not explain how the store reaches the wrapper: Provider and context appear only in the note on the context option.",
+        "Its performance notes (do not return the whole state, memoize new values in mergeProps) are one-line warnings, not cases with a cause and a fix.",
+        "Nothing on the nested subscriptions that make connected parents update first, or on how the hooks differ."
+      ],
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "so the shallow check fails after every dispatch that changes the root state, including dispatches to unrelated slices",
+          "a list item whose record was just deleted runs its selector before the parent removes it"
+        ],
+        "followUpConfusion": [
+          "Provider does not put the state into context",
+          "A child therefore hears about a dispatch only after its connected parent has processed it"
+        ]
+      },
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Warns that connect((state) => state) re-renders after every state change and that new values from mergeProps cause re-renders, but never walks through a failing component or a stale screen."
+        ],
+        "actionableExamples": [
+          "Its Example Usage section has about thirteen variants (null mapStateToProps, bindActionCreators namespaces, ownProps, mergeProps) plus a factory function example, more ready patterns than our two code blocks."
+        ],
+        "followUpConfusion": [
+          "Says the wrapper subscribes to store updates and that the mapStateToProps result decides re-renders, then stops: no context contents, no order of checks, no comparison with useSelector."
+        ]
+      },
+      "nextActions": {
+        "actionableExamples": [
+          "Add a factory-function mapStateToProps that builds one createSelector per list item, next to the ownProps follow-up, so the per-instance memoization pattern has code."
+        ]
+      },
+      "winReason": "The reference is the authority on argument forms and option defaults, but it does not say what Provider puts into context, which checks decide a re-render after one dispatch, or why connected parents update first, and it has no failure case with a cause and a fix; those are what this interview question turns on."
+    },
+    {
+      "label": "connect.js explained (Dan Abramov gist)",
+      "url": "https://gist.github.com/gaearon/1d19088790e70ac32ea636c025ba424e",
+      "category": "tutorial_reference",
+      "selectionReason": "The widely linked mental model of connect by a Redux co-author, on the first page of results for the query, and the classic answer to how connect passes data in.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "theirStrengths": [
+        "A few lines show the whole idea: subscribe in componentDidMount, forceUpdate on change, and spread the mapStateToProps and mapDispatchToProps results into the wrapped component's props.",
+        "Says plainly that it is a mental model, that Provider puts the store in context, and that the real connect avoids renders in vain."
+      ],
+      "theirGaps": [
+        "Class-based with a module-level store: no context read, no useSyncExternalStore and no React.memo.",
+        "Skips every re-render check on purpose, so it cannot say when the wrapped component renders again; questions about hooks in its comments are unanswered."
+      ],
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The root state keeps its reference, so mapStateToProps never runs and the screen keeps showing old data",
+          "It runs for every connected component after every dispatch that changes the state"
+        ],
+        "followUpConfusion": [
+          "Hooks cannot render a context provider",
+          "it carries a deprecated tag, which only makes editors cross out the name"
+        ]
+      },
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Its only example is a counter with an increment action; no failure or performance case appears."
+        ],
+        "actionableExamples": [
+          "The gist is a short, runnable model of connect, as concrete as ours and easier to remember, although it omits the checks ours keeps, so this is tied."
+        ],
+        "followUpConfusion": [
+          "It ends at the mental model: nothing on equality checks, ownProps, update order, hooks or the deprecation."
+        ]
+      },
+      "nextActions": {
+        "actionableExamples": [
+          "Add a runnable sandbox of the model that logs render counts, so readers can watch an unrelated dispatch skip the badge and re-render the filtered list."
+        ]
+      },
+      "winReason": "The gist explains the core idea well, but it leaves out the re-render rules by design and predates hooks, while ours ties the model to failures seen in production and answers the follow-ups on update order, hooks and the 9.3.0 deprecation."
+    },
+    {
+      "label": "Redux connect notes (Awesome-JavaScript-Interviews)",
+      "url": "https://github.com/akadsuki/Awesome-JavaScript-Interviews/blob/master/Redux/Connect.md",
+      "category": "interview_prep",
+      "selectionReason": "The interview-prep page that ranks for the query, collecting the rules candidates repeat about connect.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "theirStrengths": [
+        "Lists rules interviewers check: a given mapStateToProps subscribes the component, null opts out, a two-argument mapStateToProps runs again when props change by shallow equality, and mapStateToProps cannot dispatch.",
+        "Explains why state mapping and dispatch mapping are separate functions."
+      ],
+      "theirGaps": [
+        "No code blocks; it points to a TodoItem example and a MERN shopping-list file instead.",
+        "No mention of Provider, context, the subscription mechanism, the hooks or the deprecation."
+      ],
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Memoize derived data with createSelector from Reselect, which Redux Toolkit re-exports"
+        ],
+        "actionableExamples": [
+          "Object shorthand: connect wraps each action creator in dispatch",
+          "Same root state, same own props: reuse the previous answer"
+        ],
+        "followUpConfusion": [
+          "so (state, ownProps = {}) counts as one argument and never receives the parent's props"
+        ]
+      },
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Mentions where connect sat in a MERN shopping-list app but describes no bug, slow render or stale screen."
+        ],
+        "actionableExamples": [
+          "Has no code at all, only prose summaries of three outside pages."
+        ],
+        "followUpConfusion": [
+          "Covers the ownProps shallow-equality rule and the null opt-out, which we also state, but not the default-parameter trap, the dispatch prop, the update order or the hooks."
+        ]
+      },
+      "nextActions": {},
+      "winReason": "The page is a compact list of rules without code or cases; ours states its rules on subscribing, null and ownProps and adds runnable code, failure cases and the follow-ups on context, update order and hooks."
+    }
+  ]
+}

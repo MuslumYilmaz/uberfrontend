@@ -1,0 +1,73 @@
+{
+  "questionId": "react-article-translations-editor",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type Translation = { title: string; body: string };\nexport type Language = { code: string; name: string };\n\n/** The language every article is written in first. */\nexport const SOURCE_LANGUAGE: Language = { code: 'en', name: 'English' };\n\n/** The 16 languages an article can be translated into, in the order the editor lists them; with English, 17. */\nexport const LANGUAGES: Language[] = [\n  { code: 'ar', name: 'Arabic' },\n  { code: 'de', name: 'German' },\n  { code: 'es', name: 'Spanish' },\n  { code: 'fr', name: 'French' },\n  { code: 'id', name: 'Indonesian' },\n  { code: 'it', name: 'Italian' },\n  { code: 'ja', name: 'Japanese' },\n  { code: 'ko', name: 'Korean' },\n  { code: 'nl', name: 'Dutch' },\n  { code: 'pl', name: 'Polish' },\n  { code: 'pt', name: 'Portuguese' },\n  { code: 'ru', name: 'Russian' },\n  { code: 'th', name: 'Thai' },\n  { code: 'tr', name: 'Turkish' },\n  { code: 'vi', name: 'Vietnamese' },\n  { code: 'zh', name: 'Chinese' },\n];\n\n/** A title may be at most this many characters long, counted after trimming. */\nexport const MAX_TITLE_LENGTH = 80;\n\n/** The article: its English text, and the translations saved so far by language code. */\nexport const ARTICLE: { source: Translation; translations: Record<string, Translation> } = {\n  source: {\n    title: 'Trading fees are changing',\n    body: 'From 1 January, spot trading fees drop to 0.08% for every account. Futures fees stay the same.',\n  },\n  translations: {\n    de: {\n      title: 'Die Handelsgebühren ändern sich',\n      body: 'Ab dem 1. Januar sinken die Spot-Handelsgebühren für alle Konten auf 0,08 %. Die Futures-Gebühren bleiben gleich.',\n    },\n    es: {\n      title: 'Las comisiones de trading cambian',\n      body: 'Desde el 1 de enero, las comisiones de trading al contado bajan al 0,08 % en todas las cuentas. Las de futuros no cambian.',\n    },\n    fr: {\n      title: 'Les frais de trading changent',\n      body: 'À partir du 1er janvier, les frais de trading au comptant passent à 0,08 % pour tous les comptes. Ceux des contrats à terme ne changent pas.',\n    },\n    it: { title: 'Le commissioni di trading cambiano', body: '' },\n    pt: {\n      title: 'As taxas de negociação vão mudar',\n      body: 'A partir de 1 de janeiro, as taxas de negociação à vista caem para 0,08% em todas as contas. As de futuros não mudam.',\n    },\n    tr: {\n      title: 'İşlem ücretleri değişiyor',\n      body: '1 Ocak itibarıyla spot işlem ücretleri tüm hesaplarda %0,08 oluyor. Vadeli işlem ücretleri aynı kalıyor.',\n    },\n  },\n};\n\ntype Errors = { title?: string; body?: string };\n\n/** A language counts as translated when its saved title and body are both non-empty. */\nfunction isTranslated(translation: Translation | undefined): boolean {\n  return !!translation && translation.title.trim() !== '' && translation.body.trim() !== '';\n}\n\nfunction validate(title: string, body: string): Errors {\n  const errors: Errors = {};\n  if (title === '') errors.title = 'Title is required.';\n  else if (title.length > MAX_TITLE_LENGTH) errors.title = `Title must be ${MAX_TITLE_LENGTH} characters or fewer.`;\n  if (body === '') errors.body = 'Body is required.';\n  return errors;\n}\n\nexport default function App() {\n  const [translations, setTranslations] = useState<Record<string, Translation>>(ARTICLE.translations);\n  const [selected, setSelected] = useState(LANGUAGES[0].code);\n  // The fields hold a draft of the selected language until it is saved.\n  const [title, setTitle] = useState(ARTICLE.translations[LANGUAGES[0].code]?.title ?? '');\n  const [body, setBody] = useState(ARTICLE.translations[LANGUAGES[0].code]?.body ?? '');\n  const [errors, setErrors] = useState<Errors>({});\n  const [savedName, setSavedName] = useState<string | null>(null);\n\n  const language = LANGUAGES.find((item) => item.code === selected)!;\n  const translatedCount = LANGUAGES.filter((item) => isTranslated(translations[item.code])).length;\n  const missing = !isTranslated(translations[selected]);\n\n  const select = (code: string) => {\n    setSelected(code);\n    setTitle(translations[code]?.title ?? '');\n    setBody(translations[code]?.body ?? '');\n    setErrors({});\n    setSavedName(null);\n  };\n\n  const save = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    const nextTitle = title.trim();\n    const nextBody = body.trim();\n    const found = validate(nextTitle, nextBody);\n    setErrors(found);\n    if (found.title || found.body) {\n      setSavedName(null);\n      return;\n    }\n    setTranslations((current) => ({ ...current, [selected]: { title: nextTitle, body: nextBody } }));\n    setTitle(nextTitle);\n    setBody(nextBody);\n    setSavedName(language.name);\n  };\n\n  return (\n    <main className=\"translations\">\n      <aside className=\"languages\">\n        <h1 className=\"languages-title\">Translations</h1>\n        <p className=\"progress\">\n          {translatedCount} of {LANGUAGES.length} translated\n        </p>\n        <ul className=\"language-list\">\n          {LANGUAGES.map((item) => (\n            <li key={item.code}>\n              <button\n                type=\"button\"\n                className=\"language\"\n                data-lang={item.code}\n                aria-current={item.code === selected ? 'true' : undefined}\n                onClick={() => select(item.code)}\n              >\n                <span className=\"language-name\">{item.name}</span>\n                <span className=\"language-status\">{isTranslated(translations[item.code]) ? 'Translated' : 'Missing'}</span>\n              </button>\n            </li>\n          ))}\n        </ul>\n      </aside>\n      <form className=\"editor\" noValidate onSubmit={save}>\n        <h2 className=\"editor-heading\">{language.name} translation</h2>\n        {missing && <p className=\"missing-note\">Not translated yet. The English text is shown for reference.</p>}\n        <section className=\"source\" aria-label={`${SOURCE_LANGUAGE.name} text`}>\n          <p className=\"source-label\">{SOURCE_LANGUAGE.name}</p>\n          <p className=\"source-title\">{ARTICLE.source.title}</p>\n          <p className=\"source-body\">{ARTICLE.source.body}</p>\n        </section>\n        <label className=\"field\">\n          <span className=\"field-label\">Title</span>\n          <input\n            className=\"title-input\"\n            value={title}\n            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setTitle(event.target.value)}\n          />\n        </label>\n        {errors.title && <p className=\"title-error\">{errors.title}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Body</span>\n          <textarea\n            className=\"body-input\"\n            rows={5}\n            value={body}\n            onChange={(event: React.ChangeEvent<HTMLTextAreaElement>) => setBody(event.target.value)}\n          />\n        </label>\n        {errors.body && <p className=\"body-error\">{errors.body}</p>}\n        <button type=\"submit\" className=\"save\">\n          Save translation\n        </button>\n        {savedName && (\n          <p className=\"saved\" role=\"status\">\n            Saved the {savedName} translation.\n          </p>\n        )}\n      </form>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-translated-rule",
+          "title": "One rule for translated",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "  return !!translation && translation.title.trim() !== '' && translation.body.trim() !== '';"
+          },
+          "why": "A partial entry, such as Italian's title without a body, is not a translation. One function answers the question for the statuses, the count and the missing note, so they cannot disagree.",
+          "alternative": "Treat any saved entry as translated.",
+          "tradeoff": "Simpler, but a half-done translation would count as done."
+        },
+        {
+          "id": "n2-saved-object",
+          "title": "Saved translations keyed by code",
+          "anchor": {
+            "lineStart": 80,
+            "lineEnd": 80,
+            "snippet": "const [translations, setTranslations] = useState<Record<string, Translation>>(ARTICLE.translations);"
+          },
+          "why": "Looking a language up by code is direct, and saving replaces one key without touching the others.",
+          "alternative": "An array of `{ code, title, body }` entries.",
+          "tradeoff": "Keeps an order, but every read and write searches the array."
+        },
+        {
+          "id": "n3-draft",
+          "title": "The fields are a draft",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "const [title, setTitle] = useState(ARTICLE.translations[LANGUAGES[0].code]?.title ?? '');"
+          },
+          "why": "Typing changes only the draft, so the list and the count keep showing what is saved until Save succeeds.",
+          "alternative": "Write every keystroke into the saved object.",
+          "tradeoff": "No save step, but validation could no longer refuse anything, and the count would jump while typing."
+        },
+        {
+          "id": "n4-select-reloads",
+          "title": "Selecting reloads the draft",
+          "anchor": {
+            "lineStart": 92,
+            "lineEnd": 92,
+            "snippet": "  const select = (code: string) => {"
+          },
+          "why": "Loading the saved text, clearing the errors and the message in the same handler is what drops an unsaved draft.",
+          "alternative": "Remount the editor with `key={selected}` and initialise its state from the saved text.",
+          "tradeoff": "Also correct and clean; the reset then lives in the component's lifetime instead of one handler."
+        },
+        {
+          "id": "n5-validate-trimmed",
+          "title": "Validate the trimmed values",
+          "anchor": {
+            "lineStart": 104,
+            "lineEnd": 104,
+            "snippet": "    const found = validate(nextTitle, nextBody);"
+          },
+          "why": "Spaces alone are not a title, and an 80-character title with spaces around it is fine; trimming first makes both true.",
+          "alternative": "Validate as typed and trim when saving.",
+          "tradeoff": "Then a body of spaces passes the check and is saved empty."
+        }
+      ]
+    }
+  }
+}

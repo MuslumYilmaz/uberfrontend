@@ -1,0 +1,127 @@
+{
+  "questionId": "js-thesaurus-class",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const WORD = /^[a-z]+$/;\nconst PREFIX = /^[a-z]*$/;\n\nfunction assertWord(word, name) {\n  if (typeof word !== 'string' || !WORD.test(word)) {\n    throw new TypeError(`${name} expects a word made of the letters a to z`);\n  }\n}\n\nfunction assertWords(words) {\n  if (!Array.isArray(words)) {\n    throw new TypeError('addRelated expects an array of words');\n  }\n  for (let i = 0; i < words.length; i++) {\n    assertWord(words[i], 'addRelated');\n  }\n}\n\nfunction assertPrefix(prefix) {\n  if (typeof prefix !== 'string' || !PREFIX.test(prefix)) {\n    throw new TypeError('search expects a prefix made of the letters a to z');\n  }\n}\n\nclass Thesaurus {\n  // Each word maps to the Set of its group, and every member of a group shares that one Set.\n  #groupOf = new Map();\n\n  addRelated(words) {\n    assertWords(words);\n    let group = null;\n    for (const word of words) {\n      const current = this.#groupOf.get(word);\n      if (current === undefined) {\n        if (group === null) {\n          group = new Set();\n        }\n        group.add(word);\n        this.#groupOf.set(word, group);\n      } else if (group === null) {\n        group = current;\n      } else if (current !== group) {\n        group = this.#merge(group, current);\n      }\n    }\n  }\n\n  #merge(first, second) {\n    const [smaller, larger] = first.size < second.size ? [first, second] : [second, first];\n    for (const word of smaller) {\n      larger.add(word);\n      this.#groupOf.set(word, larger);\n    }\n    return larger;\n  }\n\n  areRelated(first, second) {\n    assertWord(first, 'areRelated');\n    assertWord(second, 'areRelated');\n    const group = this.#groupOf.get(first);\n    return group !== undefined && group.has(second);\n  }\n\n  relatedTo(word) {\n    assertWord(word, 'relatedTo');\n    const group = this.#groupOf.get(word);\n    const others = [];\n    if (group !== undefined) {\n      for (const other of group) {\n        if (other !== word) {\n          others.push(other);\n        }\n      }\n    }\n    return others.sort();\n  }\n\n  search(prefix) {\n    assertPrefix(prefix);\n    const found = [];\n    for (const word of this.#groupOf.keys()) {\n      if (word.startsWith(prefix)) {\n        found.push(word);\n      }\n    }\n    return found.sort();\n  }\n}\n\nexport default Thesaurus;\n",
+      "nodes": [
+        {
+          "id": "d1-check-the-whole-list-first",
+          "title": "Check the whole list before storing anything",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "    assertWords(words);"
+          },
+          "why": "A list that throws must leave the thesaurus as it was, so every entry is checked before the first word is stored.",
+          "alternative": "Check each word as it is stored.",
+          "tradeoff": "One loop instead of two, but a bad word at the end leaves the earlier words stored and joined."
+        },
+        {
+          "id": "d2-one-set-per-group",
+          "title": "Point every word at its group's shared Set",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "        this.#groupOf.set(word, group);"
+          },
+          "why": "A word belongs to exactly one group, so one Set per group holds each word once and areRelated is a single lookup.",
+          "alternative": "Keep a list of related words for every word.",
+          "tradeoff": "Per-word lists repeat every relation and grow with the square of a group."
+        },
+        {
+          "id": "d3-merge-the-smaller-group",
+          "title": "Move the smaller group into the larger one",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "    const [smaller, larger] = first.size < second.size ? [first, second] : [second, first];"
+          },
+          "why": "A word only moves when its group at least doubles, so no word moves more than about log n times, whatever order the lists arrive in.",
+          "alternative": "Always move the second group into the first.",
+          "tradeoff": "Simpler, but a chain of joins in the wrong order moves the growing group every time."
+        },
+        {
+          "id": "d4-sort-a-copy-of-the-group",
+          "title": "Copy the group without the word, then sort",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "    return others.sort();"
+          },
+          "why": "The copy is a new array the caller may change, and sorting it gives the stated alphabetical order without touching the shared Set.",
+          "alternative": "Keep each group sorted as words arrive.",
+          "tradeoff": "Sorted inserts make every join slower; sorting on read pays only when a list is asked for."
+        },
+        {
+          "id": "d5-scan-for-the-prefix",
+          "title": "Scan the stored words for the prefix",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "      if (word.startsWith(prefix)) {"
+          },
+          "why": "Every stored word is a key of the Map, so one pass finds the matches, and sorting them gives the stated order.",
+          "alternative": "A letter tree as in approach 2.",
+          "tradeoff": "The tree skips words that cannot match; the scan is shorter code and fast enough for tens of thousands of words."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const WORD = /^[a-z]+$/;\nconst PREFIX = /^[a-z]*$/;\n\nfunction assertWord(word, name) {\n  if (typeof word !== 'string' || !WORD.test(word)) {\n    throw new TypeError(`${name} expects a word made of the letters a to z`);\n  }\n}\n\nfunction assertWords(words) {\n  if (!Array.isArray(words)) {\n    throw new TypeError('addRelated expects an array of words');\n  }\n  for (let i = 0; i < words.length; i++) {\n    assertWord(words[i], 'addRelated');\n  }\n}\n\nfunction assertPrefix(prefix) {\n  if (typeof prefix !== 'string' || !PREFIX.test(prefix)) {\n    throw new TypeError('search expects a prefix made of the letters a to z');\n  }\n}\n\nclass Thesaurus {\n  // A parent link per word leads to its group's root; the root knows the group's size.\n  #parent = new Map();\n  #size = new Map();\n  // The words of a group form a ring: following next from any word visits the whole group once.\n  #next = new Map();\n  // A letter tree of every stored word, for prefix search.\n  #letters = { children: new Map(), end: false };\n\n  #root(word) {\n    let current = word;\n    while (this.#parent.get(current) !== current) {\n      const grandparent = this.#parent.get(this.#parent.get(current));\n      this.#parent.set(current, grandparent);\n      current = grandparent;\n    }\n    return current;\n  }\n\n  #insert(word) {\n    this.#parent.set(word, word);\n    this.#size.set(word, 1);\n    this.#next.set(word, word);\n    let node = this.#letters;\n    for (const letter of word) {\n      let child = node.children.get(letter);\n      if (child === undefined) {\n        child = { children: new Map(), end: false };\n        node.children.set(letter, child);\n      }\n      node = child;\n    }\n    node.end = true;\n  }\n\n  #join(first, second) {\n    let big = this.#root(first);\n    let small = this.#root(second);\n    if (big === small) {\n      return;\n    }\n    if (this.#size.get(big) < this.#size.get(small)) {\n      [big, small] = [small, big];\n    }\n    this.#parent.set(small, big);\n    this.#size.set(big, this.#size.get(big) + this.#size.get(small));\n    this.#size.delete(small);\n    // Swapping the successors of two words on different rings joins the rings into one.\n    const afterFirst = this.#next.get(first);\n    this.#next.set(first, this.#next.get(second));\n    this.#next.set(second, afterFirst);\n  }\n\n  addRelated(words) {\n    assertWords(words);\n    for (const word of words) {\n      if (!this.#parent.has(word)) {\n        this.#insert(word);\n      }\n    }\n    for (let i = 1; i < words.length; i++) {\n      this.#join(words[0], words[i]);\n    }\n  }\n\n  areRelated(first, second) {\n    assertWord(first, 'areRelated');\n    assertWord(second, 'areRelated');\n    return this.#parent.has(first) && this.#parent.has(second) && this.#root(first) === this.#root(second);\n  }\n\n  relatedTo(word) {\n    assertWord(word, 'relatedTo');\n    const others = [];\n    if (this.#parent.has(word)) {\n      for (let other = this.#next.get(word); other !== word; other = this.#next.get(other)) {\n        others.push(other);\n      }\n    }\n    return others.sort();\n  }\n\n  search(prefix) {\n    assertPrefix(prefix);\n    let node = this.#letters;\n    for (const letter of prefix) {\n      node = node.children.get(letter);\n      if (node === undefined) {\n        return [];\n      }\n    }\n    const found = [];\n    const pending = [[node, prefix]];\n    while (pending.length > 0) {\n      const [current, text] = pending.pop();\n      if (current.end) {\n        found.push(text);\n      }\n      for (const [letter, child] of current.children) {\n        pending.push([child, text + letter]);\n      }\n    }\n    return found.sort();\n  }\n}\n\nexport default Thesaurus;\n",
+      "nodes": [
+        {
+          "id": "d1-halve-the-path",
+          "title": "Shorten the path while finding the root",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "      this.#parent.set(current, grandparent);"
+          },
+          "why": "Pointing each visited word at its grandparent halves the path, so repeated questions about a long chain stay near constant time.",
+          "alternative": "Follow parent links without changing them.",
+          "tradeoff": "Without shortening, a chain built in an unlucky order makes every lookup walk the whole chain."
+        },
+        {
+          "id": "d2-hang-the-smaller-root",
+          "title": "Hang the smaller tree under the larger root",
+          "anchor": {
+            "lineStart": 69,
+            "lineEnd": 69,
+            "snippet": "    this.#parent.set(small, big);"
+          },
+          "why": "Joining by size keeps every tree shallow, so a root is a few links away from any word.",
+          "alternative": "Always hang the second root under the first.",
+          "tradeoff": "Fine on average, but an adversarial order builds a tall tree that path shortening must repair."
+        },
+        {
+          "id": "d3-splice-the-rings",
+          "title": "Swap two next links to join the member rings",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "    this.#next.set(first, this.#next.get(second));"
+          },
+          "why": "Two separate rings become one when two words from different rings swap successors, so a join lists its members in constant time.",
+          "alternative": "Scan every stored word for the same root when a group is listed.",
+          "tradeoff": "The scan needs no extra links but costs a pass over the whole thesaurus per call."
+        },
+        {
+          "id": "d4-collect-below-the-prefix",
+          "title": "Collect the words below the prefix in the letter tree",
+          "anchor": {
+            "lineStart": 117,
+            "lineEnd": 117,
+            "snippet": "    const pending = [[node, prefix]];"
+          },
+          "why": "Only words that start with the prefix live below its node, so the search never looks at the rest; an explicit stack avoids deep recursion on long words.",
+          "alternative": "Scan every stored word as approach 1 does.",
+          "tradeoff": "The tree costs memory per letter; the scan costs time per stored word."
+        }
+      ]
+    }
+  }
+}

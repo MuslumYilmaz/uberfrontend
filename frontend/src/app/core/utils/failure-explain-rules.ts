@@ -8666,6 +8666,1880 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-fewest-coins-table',
+    questionId: 'js-fewest-coins',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['tricky coin sets', 'no combination', 'large amounts', 'simple amounts', 'exhaustive']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-coins-table',
+      title: 'Build the answer for every total from 0 up',
+      why: buildProgressAwareWhy(snapshot, 'Taking the largest coin first fails coin sets like [1, 3, 4] for 6, and recursion without memory recomputes the same totals until the test times out.'),
+      actions: [
+        'Keep an array where index t holds the fewest coins for the total t: 0 at index 0, an unreachable marker such as `Infinity` everywhere else.',
+        'For each total from 1 up, try every coin that fits and keep the smallest count from the total one coin below, plus one.',
+        'Return -1 when the entry for the amount is still unreachable at the end.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-fewest-coins-default',
+    questionId: 'js-fewest-coins',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-fewest-coins-default',
+      title: 'Validate, then settle the easy amounts',
+      why: buildProgressAwareWhy(snapshot, 'Every test calls fewestCoins with a coin array and an amount; the contract for 0, unreachable amounts and bad input is fixed before the search starts.'),
+      actions: [
+        'Throw a `TypeError` before any work when coins is not a non-empty array of positive integers or amount is not a non-negative integer.',
+        'An amount of 0 needs 0 coins, whatever the coins are.',
+        'Read the coins array; do not sort or change it.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-linked-list-toolkit-pointers',
+    questionId: 'js-linked-list-toolkit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['first node', 'correct head', 'same head', 'strict equality', 'existing node objects', 'first occurrence', 'array model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-toolkit-pointers',
+      title: 'Move pointers, not values',
+      why: buildProgressAwareWhy(snapshot, 'A node leaves the list when the node before it stops pointing at it, so the previous node is what to track, and the head needs its own answer because nothing points at it.'),
+      actions: [
+        'In deleteNode, return `head.next` when the head matches; otherwise walk a `previous` pointer until `previous.next` matches, then set `previous.next = previous.next.next` and stop.',
+        'In removeDuplicates, keep a `Set` of values seen so far; unlink a node whose value is in the set, and only advance `previous` when a node survives.',
+        'Return the same head object whenever it survives; do not rebuild the list from an array.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-linked-list-toolkit-default',
+    questionId: 'js-linked-list-toolkit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-toolkit-default',
+      title: 'Get the node shape and the loops right first',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds lists with fromArray and reads them with toArray, so those two have to agree on the shape { value, next } before the edits can be checked.'),
+      actions: [
+        'Build nodes as plain objects `{ value, next }` with the last `next` set to `null`, and return `null` for an empty array.',
+        'Walk lists with a loop that follows `next` until `null`; recursion overflows on long lists.',
+        'Throw a `TypeError` before any work when the head is neither `null` nor an object with a `next` property.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-circular-linked-list-tail',
+    questionId: 'js-circular-linked-list',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['last node', 'relinks the tail', 'same head', 'strict equality', 'never matches NaN', 'existing nodes', 'ring closed', 'first node', 'array model', 'built by hand']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-circular-linked-list-tail',
+      title: 'Find the tail, then edit in place',
+      why: buildProgressAwareWhy(snapshot, 'The tail is the node whose next is the head. Inserting means slipping the new node between the tail and the head; removing the head means pointing the tail past it and returning the next node.'),
+      actions: [
+        'Walk from the head until `node.next === head`; that node is the tail. Stop walks when you are back at the head, never on `null`.',
+        'In insert, set the new node\'s next to the head and the tail\'s next to the new node, and return the same head.',
+        'In remove, when the head matches: return `null` if the tail is the head, otherwise set `tail.next = head.next` and return `head.next`. Otherwise walk a previous pointer and unlink with one assignment.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-circular-linked-list-default',
+    questionId: 'js-circular-linked-list',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-circular-linked-list-default',
+      title: 'Build the ring first, then the walks',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds rings with fromArray and reads them with toArray, so the shape { value, next } with the last next pointing at the head has to be right before insert and remove can be checked.'),
+      actions: [
+        'Link the values in order and point the last node at the first; a single node points at itself; return `null` for an empty array.',
+        'Read a ring with a loop that starts at the head and stops when it is back at the head; recursion overflows on long rings.',
+        'Throw a `TypeError` for a head that is neither `null` nor an object with `next`, and for a chain that reaches `null` instead of the head.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-linked-list-merge-and-reverse-pointers',
+    questionId: 'js-linked-list-merge-and-reverse',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['ascending', 'values tie', 'Infinity', 'reuses', 'full group', 'shorter than k', 'relinks', 'equal to the length', 'array model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-merge-and-reverse-pointers',
+      title: 'Move the nodes you have; check a group before you reverse it',
+      why: buildProgressAwareWhy(snapshot, 'A merge attaches the smaller head each step and the leftover list at the end, taking the first list\'s node on a tie; a group reversal must first confirm k nodes exist, then reconnect both ends.'),
+      actions: [
+        'In mergeSorted, keep a tail pointer, attach `b` only when `b.value < a.value` (strictly), advance the list you took from, and attach whatever is left of the other list when one runs out.',
+        'In reverseInGroups, walk k nodes ahead first; if fewer remain, stop. Reverse the k nodes with a prev pointer seeded as the node after the group, then point the node before the group at the new group head.',
+        'Return the same node objects; never build new ones.',
+        'End every list: the merged tail and the last node of the final group must point at the rest of the list or at null, never back into the group, or a walk over the result never finishes.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-linked-list-merge-and-reverse-default',
+    questionId: 'js-linked-list-merge-and-reverse',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-linked-list-merge-and-reverse-default',
+      title: 'Settle the empty cases and the k rule first',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds lists with the given fromArray and reads them with toArray; the empty cases and the k check decide several tests on their own.'),
+      actions: [
+        'mergeSorted(null, b) returns b itself and mergeSorted(a, null) returns a itself; both null gives null.',
+        'reverseInGroups throws a `TypeError` unless k is an integer of at least 1; k of 1 leaves the list as it is.',
+        'Walk lists with loops; recursion overflows on 20,000 nodes.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-interval-toolkit-order',
+    questionId: 'js-interval-toolkit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['only touch', 'fewest intervals', 'rooms a set', 'any order', 'two hundred thousand', 'brute-force', 'negative and decimal']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-interval-toolkit-order',
+      title: 'One overlap rule, then sort before you decide',
+      why: buildProgressAwareWhy(snapshot, 'Two intervals overlap only when each starts strictly before the other ends; the removals question is safe to answer greedily once the intervals are sorted by end, and the rooms question once starts and ends are sorted apart.'),
+      actions: [
+        'Write the overlap test as `start < otherEnd && otherStart < end`, with strict comparisons, and use it everywhere.',
+        'For the fewest removals, sort a copy by end time and keep an interval when its start is at or after the last kept end; the answer is the length minus the kept count.',
+        'For rooms, sort the starts and the ends separately; walking the starts, a start at or after the earliest unfinished end frees a room, any other start opens one.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-interval-toolkit-default',
+    questionId: 'js-interval-toolkit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-interval-toolkit-default',
+      title: 'Settle the input contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain [start, end] arrays in any order and expects them back unchanged; the empty list and the touching rule decide several tests on their own.'),
+      actions: [
+        'Throw a `TypeError` for anything that is not an array of two finite numbers with start < end, before any other work.',
+        'Never sort the caller\'s array in place; sort a copy.',
+        'An empty list gives false, 0 and 0; intervals that only touch do not overlap.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-binary-search-toolkit-bounds',
+    questionId: 'js-binary-search-toolkit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['first occurrence', 'rotated', 'square root', 'million', 'brute-force', 'decimals', 'halves the search', 'without Math.sqrt', 'repeated values', 'two thousand large integer square roots', 'infinite targets']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-binary-search-toolkit-bounds',
+      title: 'State the invariant, then move one bound',
+      why: buildProgressAwareWhy(snapshot, 'Each search keeps a range that must still hold the answer; a step that moves the wrong bound, or that compares with the wrong inequality, either skips the first occurrence or loops forever.'),
+      actions: [
+        'For the first occurrence, narrow a half-open range to the first index whose value is at least the target: a middle value below the target moves `low` past it, anything else moves `high` onto it; then compare once.',
+        'In a rotated array, compare the first element of the range with the middle (using <=) to find the sorted half, and keep that half only when the target lies inside its range.',
+        'For the square root, search the integers from 0 to 94,906,266 and keep the largest candidate whose square is at most n.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-binary-search-toolkit-default',
+    questionId: 'js-binary-search-toolkit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-binary-search-toolkit-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain arrays and numbers and expects -1 for a miss; the empty array and the validation rules decide several tests on their own.'),
+      actions: [
+        'Return -1 for an empty array or a target outside the values; never read past the ends.',
+        'Throw a `TypeError` before any work for a non-array, a target that is not a number (NaN included), or an n that is not a non-negative safe integer.',
+        'Do not change the input arrays.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-min-stack-and-sort-a-stack-invariant',
+    questionId: 'js-min-stack-and-sort-a-stack',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['every moment', 'repeated smallest', 'smallest value is at the bottom', 'repeated, negative', 'thousands', 'array model', 'array sort', 'fifty thousand', 'three thousand', 'infinities']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-min-stack-and-sort-a-stack-invariant',
+      title: 'Pay for min() on the way in; sort by sinking each value',
+      why: buildProgressAwareWhy(snapshot, 'The minimum can be answered in one read if every push records the minimum of everything below it; the sort works when each value sinks past the larger values of a second stack kept in order.'),
+      actions: [
+        'Keep a second stack of minimums: push onto it when the value is <= its top (so repeats get their own entry), and pop it when the popped value equals its top.',
+        'In sortStack, pop from a copy of the input; while the sorted stack\'s top is larger than the value, move that top back onto the input, then push the value.',
+        'Return undefined from pop, peek and min on an empty stack, and a new array from sortStack.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-min-stack-and-sort-a-stack-default',
+    questionId: 'js-min-stack-and-sort-a-stack',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-min-stack-and-sort-a-stack-default',
+      title: 'Get the plain stack right first',
+      why: buildProgressAwareWhy(snapshot, 'Every test starts with new MinStack() and plain arrays of numbers; push, pop, peek and size on an array are the base that min() and the sort build on.'),
+      actions: [
+        'Back MinStack with an array: push appends, pop removes the last element, peek reads it, size is the length.',
+        'Throw a `TypeError` in push and sortStack for anything that is not a number, NaN included, before changing anything.',
+        'Copy the input array in sortStack so the caller\'s array stays as it was.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-next-greater-and-daily-temperatures-stack',
+    questionId: 'js-next-greater-and-daily-temperatures',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['next greater', 'nothing greater', 'equal values', 'warmer temperature', 'five thousand', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-greater-and-daily-temperatures-stack',
+      title: 'Keep a stack of indices that are still waiting',
+      why: buildProgressAwareWhy(snapshot, 'One pass is enough when the stack holds the indices whose answer is unknown, in decreasing order of value: the current value resolves every waiting index it strictly beats and none of the others.'),
+      actions: [
+        'Pre-fill the result with null (or 0), then for each index pop waiting indices whose value is strictly less than the current one and write the answer for each; then push the current index.',
+        'Use a strict comparison: an equal value is not greater.',
+        'For daysUntilWarmer, write the index difference (current index minus the popped index) instead of the value.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-next-greater-and-daily-temperatures-default',
+    questionId: 'js-next-greater-and-daily-temperatures',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-greater-and-daily-temperatures-default',
+      title: 'Settle the shape of the answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a new array of the same length, null or 0 for the last element, and the input untouched.'),
+      actions: [
+        'Return a new array of the same length; the last entry is always null for nextGreater and 0 for daysUntilWarmer.',
+        'Throw a `TypeError` for anything but a real array (typed arrays and array-like objects included) and for any element that is missing or not a number, NaN included, before any work.',
+        'Do not change the input array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-ways-to-climb-stairs-recurrence',
+    questionId: 'js-ways-to-climb-stairs',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one or two steps', 'one, two or three', 'different orders', 'no combination', 'larger than the staircase', 'tall staircase', 'brute-force', 'whatever order']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-ways-to-climb-stairs-recurrence',
+      title: 'Count where the last move came from',
+      why: buildProgressAwareWhy(snapshot, 'The ways to reach a stair are the sum of the ways to reach each stair exactly one move below it, with one way to stand at the bottom; order counts on its own because different last steps come from different stairs.'),
+      actions: [
+        'Fill a table from ways[0] = 1 upwards, adding ways[stair - step] for every step size that is not larger than the stair.',
+        'Do not hard-code ways[1] = 1 and do not count unordered combinations; test waysToClimbWith(5, [2, 3]) which must be 2.',
+        'For a tall staircase, reuse each stair\'s count instead of recomputing it: a table or a memo, never plain recursion.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-ways-to-climb-stairs-default',
+    questionId: 'js-ways-to-climb-stairs',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-ways-to-climb-stairs-default',
+      title: 'Settle the contract before counting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a number: 1 for no stairs, 0 for a top no mix of steps can reach, and an untouched step list.'),
+      actions: [
+        'Return 1 for n = 0 and 0 when no combination of steps lands exactly on the top.',
+        'Throw a `TypeError` for an n that is not a non-negative integer, or steps that are not a non-empty array of distinct positive integers, before any work.',
+        'Do not sort or change the steps array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-best-time-to-buy-and-sell-stock-running-minimum',
+    questionId: 'js-best-time-to-buy-and-sell-stock',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['single trade', 'buy and sell days', 'no later day', 'after buying', 'profits tie', 'decimal prices', 'very large prices', 'hundred thousand', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-best-time-to-buy-and-sell-stock-running-minimum',
+      title: 'Carry the lowest price so far through one pass',
+      why: buildProgressAwareWhy(snapshot, 'For each sell day the only buy day that matters is the cheapest earlier one, so a running minimum replaces the search over every pair; the days come from remembering the index of that minimum.'),
+      actions: [
+        'Walk the prices once: a strictly lower price becomes the new buy candidate (remember its day); otherwise compare price minus the lowest with the best profit.',
+        'Replace the best trade only when the profit is strictly larger, so ties keep the earliest buy day and then the earliest sell day.',
+        'Return 0 and null when the best profit never rose above 0; never sell before buying and never compare only adjacent days.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-best-time-to-buy-and-sell-stock-default',
+    questionId: 'js-best-time-to-buy-and-sell-stock',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-best-time-to-buy-and-sell-stock-default',
+      title: 'Settle the shape of the answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a number from maxProfit and either null or { buy, sell, profit } with day indices from bestTrade.'),
+      actions: [
+        'bestTrade returns day indices, not prices, and null (not an object with profit 0) when no later day is higher.',
+        'Throw a `TypeError` for a non-array or any price that is not a finite number, before any work.',
+        'Do not change the prices array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-run-length-compression-runs',
+    questionId: 'js-run-length-compression',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['each run', 'first appearance', 'decompresses', 'round-trips', 'single characters', 'case-sensitive', 'hundred thousand', 'brute-force', 'malformed encoding']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-run-length-compression-runs',
+      title: 'Walk the text run by run, count first',
+      why: buildProgressAwareWhy(snapshot, 'Each run becomes its length followed by its character, totals come from counting into a Map in first-appearance order, and the decoder reads digits as the count and the next code point as the character.'),
+      actions: [
+        'Use Array.from(text) so an emoji is one character, then scan with two indices: the start of the run and the first position that differs.',
+        'Always write the count, even 1, and write it before the character; for compressTotals count into a Map and write the entries in insertion order.',
+        'In decompress, read a maximal run of digits as the count and the next character as the symbol; the count must not start with 0 and must be followed by a character.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-run-length-compression-default',
+    questionId: 'js-run-length-compression',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-run-length-compression-default',
+      title: 'Settle the contract before encoding',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a string back, the empty string for the empty string, and a TypeError for a non-string, a digit in a text to compress or a malformed encoding.'),
+      actions: [
+        'Return \'\' for \'\' in all three functions.',
+        'Throw a `TypeError` for a non-string argument and for a digit inside a text passed to compressRuns or compressTotals.',
+        'In decompress, throw a `TypeError` for a missing count, a count starting with 0, or a count with no non-digit character after it.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-word-abbreviation-walk',
+    questionId: 'js-word-abbreviation',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['four or more letters', 'three letters', 'every word', 'preserves case', 'code point', 'stands for a word', 'leading zero', 'round-trips', 'hundred thousand', 'generated']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-abbreviation-walk',
+      title: 'Group letters into words and read numbers whole',
+      why: buildProgressAwareWhy(snapshot, 'A word is a maximal run of letters from any script, counted by code point; it becomes first letter, letters in between, last letter once it has four or more. The matcher reads a run of digits as one number and must end exactly at the end of the word.'),
+      actions: [
+        'Iterate Array.from(text) and test each code point with /^\\p{L}$/u; abbreviate a group of letters when it closes and copy every other character through.',
+        'Write letters.length - 2 between the first and last letter, and leave words of up to three letters alone.',
+        'In matchesAbbreviation, treat a maximal digit run as one count, reject a count that starts with 0 or runs past the word, and return true only when both indices end together.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-word-abbreviation-default',
+    questionId: 'js-word-abbreviation',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-abbreviation-default',
+      title: 'Settle the contract before abbreviating',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a string from the two abbreviate functions, a boolean from matchesAbbreviation, and a TypeError for a non-string or a word that is not letters only.'),
+      actions: [
+        'Return \'\' for an empty text and true for matchesAbbreviation(\'\', \'\').',
+        'Throw a `TypeError` when an argument is not a string, and when abbreviateWord gets an empty string or anything that is not letters only.',
+        'Do not split on spaces: hyphens, punctuation and digits separate words and must stay where they are.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-first-missing-positive-slots',
+    questionId: 'js-first-missing-positive',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['smallest missing', 'without positives', 'duplicates', 'unsorted', 'same answer in place', 'inside the array', 'copying built-in', 'huge values', 'hundred thousand', 'generated']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-first-missing-positive-slots',
+      title: 'Only values from 1 to n can matter',
+      why: buildProgressAwareWhy(snapshot, 'n numbers cover at most n positives, so the answer is between 1 and n + 1 and every negative, zero, duplicate or large value can be ignored; record which small values appear and count up from 1.'),
+      actions: [
+        'firstMissingPositive: put the numbers in a Set (or mark a table of n + 2 booleans for values in 1..n) and count up from 1 until a value is missing; never size anything by the largest value.',
+        'firstMissingPositiveInPlace: swap each value v in 1..n into index v - 1 while that slot does not already hold v, then return the first index whose value is not index + 1, or n + 1.',
+        'Do not return max + 1 and do not start counting at the smallest positive present; [7, 8, 9] gives 1.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-first-missing-positive-default',
+    questionId: 'js-first-missing-positive',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-first-missing-positive-default',
+      title: 'Settle the contract before counting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a positive integer, 1 for an empty array, an unchanged array from firstMissingPositive and the same numbers (in any order) after firstMissingPositiveInPlace.'),
+      actions: [
+        'Return 1 for an empty array or one without positives.',
+        'firstMissingPositive must not change the array; firstMissingPositiveInPlace may reorder it but must not overwrite values or build a Set, Map, typed array, table or copy.',
+        'Throw a `TypeError` for a non-array or any element that is not an integer, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-array-warm-ups-contract',
+    questionId: 'js-array-warm-ups',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['second largest', 'no second distinct', 'smallest split', 'no split', 'sorts an array', 'decimals and negative', 'one million', 'brute-force', 'built-in sort', 'sums exactly']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-array-warm-ups-contract',
+      title: 'Each question is one pass once its rule is exact',
+      why: buildProgressAwareWhy(snapshot, 'Second largest means the second largest distinct value; a split needs two non-empty parts and reports the first balancing index; sorting three values needs no general sort.'),
+      actions: [
+        'secondLargest: keep largest and second starting at -Infinity; a value above largest demotes it, a value strictly between them becomes second, equal values change nothing; return null when second never moved.',
+        'equalSumSplitIndex: take the total once, then for i from 1 to length - 1 add nums[i - 1] to a left sum and return the first i where left equals total minus left; otherwise -1.',
+        'sortThreeValues: count the 0s, 1s and 2s and write them back in order, or partition a copy with low, mid and high pointers.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-array-warm-ups-default',
+    questionId: 'js-array-warm-ups',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-array-warm-ups-default',
+      title: 'Settle the shape of each answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects null, -1 or [] for the empty cases, untouched inputs, and a TypeError for anything that is not an array of the allowed values.'),
+      actions: [
+        'Return null, -1 and [] for an empty array; never change the array you were given, and return a new array from sortThreeValues.',
+        'Throw a `TypeError` for a non-array, for a non-finite number in secondLargest or equalSumSplitIndex, and for anything other than 0, 1 and 2 in sortThreeValues.',
+        'Work with negative numbers and decimals in the first two functions.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-repeated-character-runs-shape',
+    questionId: 'js-repeated-character-runs',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['every run', 'at the edges', 'reachable by dropping', 'never empties', 'no dictionary word', 'dictionary order', 'hundred thousand', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repeated-character-runs-shape',
+      title: 'Compare run shapes instead of searching deletions',
+      why: buildProgressAwareWhy(snapshot, 'Deleting repeated letters can only shorten a run, so a word is reachable exactly when it has the same run characters as the text, each run no longer than the text\'s, and it is shorter than the text.'),
+      actions: [
+        'Scan with the start of the current run and the first index that differs; report [start, end] only when the run is at least two long, and close the last run at the end of the string.',
+        'Compress the text and each word into (character, length) runs and compare position by position; reject a word whose length is not smaller than the text\'s.',
+        'Iterate a Set of the dictionary so the result keeps dictionary order without duplicates.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-repeated-character-runs-default',
+    questionId: 'js-repeated-character-runs',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-repeated-character-runs-default',
+      title: 'Settle the contract before scanning',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects inclusive [start, end] string indices from findRuns and an array of words from wordsByDroppingRepeats, empty when nothing matches.'),
+      actions: [
+        'Return [] for an empty text, a single character or a text without repeats; indices are positions in the string and the end index is inclusive.',
+        'Never include the text itself and never let a run vanish: \'aab\' can become \'ab\' but not \'b\'.',
+        'Throw a `TypeError` for a non-string text or a dictionary that is not an array of non-empty strings, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-word-break-reachability',
+    questionId: 'js-word-break',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['can be split', 'inserts spaces', 'cannot be split', 'often as needed', 'several exist', 'long texts', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-break-reachability',
+      title: 'Ask which positions a dictionary word can reach',
+      why: buildProgressAwareWhy(snapshot, 'A position is reachable when some dictionary word ends there and starts at an earlier reachable position, with position 0 reachable by definition; the last position answers the question, and remembering the word that reached each position rebuilds one split.'),
+      actions: [
+        'Fill a reachable table from position 0, looking back at most the longest word; mark a position when a reachable start plus a dictionary word covers the gap.',
+        'Do not take the longest matching word greedily and do not remove a word once used; `aaab` with `aa`, `aaa`, `ab` and `aaaaaa` with `aa` show why.',
+        'For a long text that cannot be split, a table or a memo keyed by position keeps the work linear in the text; plain recursion explodes.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-word-break-default',
+    questionId: 'js-word-break',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-word-break-default',
+      title: 'Settle the contract before splitting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a boolean from canBreak and a string from insertSpaces: the empty text is already split, no split gives an empty string, and the dictionary array stays as it was.'),
+      actions: [
+        'Return true and \'\' for the empty text; return \'\' (not null) when no split exists.',
+        'Match case-sensitively; put the words in a Set so duplicates vanish and lookups are constant time.',
+        'Throw a `TypeError` for a non-string text or a dictionary that is not an array of non-empty strings, before any work; never sort or change the dictionary.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-product-of-others-and-rotate-passes',
+    questionId: 'js-product-of-others-and-rotate',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['product of the other elements', 'zeros and negatives', 'decimals in the product', 'wrapping k', 'negative k', 'single-element', 'changes the given array', '1,200,000', 'brute-force']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-product-of-others-and-rotate-passes',
+      title: 'Prefix times suffix; normalise k before rotating',
+      why: buildProgressAwareWhy(snapshot, 'The product of the others is the product of everything before a position times everything after it, which two passes give without dividing; a rotation only makes sense once k is reduced to 0..length-1, which also turns a negative k into a right rotation.'),
+      actions: [
+        'productOfOthers: write the running product of earlier elements in a forward pass, then multiply in the running product of later elements in a backward pass; dividing a total breaks as soon as the array holds a 0.',
+        'Compute shift = ((k % n) + n) % n (0 for an empty array); rotate returns the last shift elements followed by the rest.',
+        'rotateInPlace: reverse the whole array, then the first shift elements, then the remainder, and return the same array.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-product-of-others-and-rotate-default',
+    questionId: 'js-product-of-others-and-rotate',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-product-of-others-and-rotate-default',
+      title: 'Settle the shape of each answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects new arrays from productOfOthers and rotate, the same array object back from rotateInPlace, and a TypeError for a non-array, a non-finite element or a non-integer k.'),
+      actions: [
+        'Return [] for an empty array and [1] for the product of a single element; rotateInPlace must return the array it was given, mutated.',
+        'Never write to the input of productOfOthers or rotate, not even temporarily, and return a new array every time.',
+        'Throw a `TypeError` for a non-array, a non-finite number, or a k that is not an integer, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-subsets-and-permutations-listing',
+    questionId: 'js-subsets-and-permutations',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['every subset', 'order in the input', 'repeated values', 'any kind', '65,536', 'subset rules', 'distinct number once', 'starts a number with 0', '362,880', 'exhaustive search']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-subsets-and-permutations-listing',
+      title: 'Build each answer from a smaller one',
+      why: buildProgressAwareWhy(snapshot, 'The subsets of n items are the subsets of the first n - 1 items, each taken without and with the last item; the numbers made from some digits are found by choosing which digit comes first, then arranging the digits left over.'),
+      actions: [
+        'Start from one empty subset and, for each item in order, add a copy of every subset so far with that item appended at the end.',
+        'For numberPermutations, choose each distinct digit value once per place, from 0 up to 9, and never choose 0 for the first place unless n is 0.',
+        'Record a copy of any working array; keep the values themselves, without converting or copying them.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-subsets-and-permutations-default',
+    questionId: 'js-subsets-and-permutations',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-subsets-and-permutations-default',
+      title: 'Settle the shape of each answer first',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects new arrays: an array of subsets that always includes the empty one, and an ascending array of numbers, with a TypeError for bad input before any work.'),
+      actions: [
+        'Return [[]] for an empty array and [0] for n = 0; numbers are numbers, not digit strings.',
+        'Never change items, and never hand back an array from an earlier call.',
+        'Throw a `TypeError` when items is not a real array or has an empty slot, and when n is not an integer from 0 to 999,999,999.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-thesaurus-class-groups',
+    questionId: 'js-thesaurus-class',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['merges groups', 'alphabetical order', 'by prefix', 'stores each word once', 'group of one', 'relation model', '20,000 words']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thesaurus-class-groups',
+      title: 'One record per group, and join the smaller group into the larger',
+      why: buildProgressAwareWhy(snapshot, 'Every word belongs to exactly one group, and adding a list only ever joins groups. Point each word at its group, and when a list touches two groups, move the words of the smaller one so long chains of joins stay fast.'),
+      actions: [
+        'Map each word to its group (a shared Set works); a list that touches several stored groups joins all of them.',
+        'relatedTo copies the group without the word and sorts it; search collects every stored word that starts with the prefix and sorts the result.',
+        'Store each word once: a repeated word, in one list or across calls, changes nothing.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-thesaurus-class-default',
+    questionId: 'js-thesaurus-class',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-thesaurus-class-default',
+      title: 'Settle the contract of each method first',
+      why: buildProgressAwareWhy(snapshot, 'The checks create new Thesaurus objects and call the four methods with lowercase words; unknown words give false or [], and anything that is not a word throws a TypeError.'),
+      actions: [
+        'areRelated returns true for a stored word and itself, and false whenever either word is unknown.',
+        'Return a new array from relatedTo and search on every call, and never keep or change the array passed to addRelated.',
+        'Throw a `TypeError` for anything that is not a string of the letters a to z, and check a whole list before storing any of it.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-tree-right-view-and-deepest-leaves-depths',
+    questionId: 'js-tree-right-view-and-deepest-leaves',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['seen from the right', 'left subtree', 'greatest depth', 'zero and negative', 'known by construction', '200,000', 'at most 30 times']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-right-view-and-deepest-leaves-depths',
+      title: 'Think in depths, not in right pointers',
+      why: buildProgressAwareWhy(snapshot, 'The right view holds the rightmost node of every depth, which sits in a left subtree when the right side is shorter; the deepest leaves are the nodes of the last depth, not every leaf.'),
+      actions: [
+        'Go through the tree depth by depth, keeping each depth in left-to-right order: the last node of each depth goes into rightView, and the nodes of the last depth make up the sum.',
+        'Do not follow right pointers only: a root whose right child is a leaf can still show a node of its left subtree one depth lower.',
+        'Decide whether a depth is already recorded by its index or the array length, not by whether the stored value is truthy, so a value of 0 counts.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-tree-right-view-and-deepest-leaves-default',
+    questionId: 'js-tree-right-view-and-deepest-leaves',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-right-view-and-deepest-leaves-default',
+      title: 'Settle the tree contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check builds plain { value, left, right } nodes: an empty tree is null, and a node with a value that is not an integer, or with a child that is not null or a node, is bad input.'),
+      actions: [
+        'Return [] and 0 for null, and a new array from rightView on every call.',
+        'Throw a `TypeError` for a root that is not null or a node, and for any node in the tree with a non-integer value or a missing, undefined or non-node child, before answering.',
+        'Never write to the nodes; the checks freeze them.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-combination-targets-search',
+    questionId: 'js-combination-targets',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['adds up to the target', 'at most once', 'same combination twice', 'ascending order', '3,658', 'exhaustive search', 'closest cost', 'equally close', '10 toppings', 'costs built']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-combination-targets-search',
+      title: 'Choose copies of values, and settle ties by cost',
+      why: buildProgressAwareWhy(snapshot, 'A combination is defined by how many copies of each value it takes, not by which positions; a dessert is one base plus zero, one or two of each topping, compared by distance to the target and then by cost.'),
+      actions: [
+        'Sort a copy of the candidates, move past the chosen position for the next step, and at one step never try the same value twice.',
+        'Stop trying values as soon as one is larger than the amount still needed.',
+        'For desserts, try every base with every mix of zero, one or two of each topping, and on equal distance keep the lower cost.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-combination-targets-default',
+    questionId: 'js-combination-targets',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-combination-targets-default',
+      title: 'Settle the contract before searching',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects [[]] for a target of 0, [] when nothing adds up, untouched input arrays and a TypeError for bad input before any work.'),
+      actions: [
+        'Return new arrays from combinationSumUnique and keep the caller arrays unchanged, even when they are frozen.',
+        'Require exactly one base: baseCosts must not be empty, toppingCosts may be.',
+        'Throw a `TypeError` for an array that is not made of positive integers, or a target that is not a non-negative integer.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-keypad-words-and-letter-case-listing',
+    questionId: 'js-keypad-words-and-letter-case',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['digits can spell', 'four letters', 'eight digits', 'generated digit strings', 'lower or upper case', 'digits as they are', 'case the letters start', 'sixteen letters', 'case rules', 'empty digit string']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-words-and-letter-case-listing',
+      title: 'Extend every string by one character at a time',
+      why: buildProgressAwareWhy(snapshot, 'The words for some digits are the words for all but the last digit, each followed by every letter of the last key; the case variants of a text grow the same way, with two forms for a letter and one for a digit.'),
+      actions: [
+        'Write the keypad out as a table: 7 is pqrs, 8 is tuv and 9 is wxyz.',
+        'For a letter, add both its lower-case and its upper-case form to every string so far; a digit adds one form only.',
+        'Handle the empty input on its own: keypadWords returns [] and letterCasePermutations returns [\'\'].',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-keypad-words-and-letter-case-default',
+    questionId: 'js-keypad-words-and-letter-case',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-words-and-letter-case-default',
+      title: 'Settle the contract before listing',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a new array of strings in any order, each string once, and a TypeError for input that is not a string of the allowed characters.'),
+      actions: [
+        'Return a new array on every call, never one kept from an earlier call.',
+        'Accept only the digits 2 to 9 in keypadWords, and only ASCII letters and digits in letterCasePermutations.',
+        'Throw a `TypeError` for anything that is not a string, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-tree-path-between-nodes-meeting-point',
+    questionId: 'js-tree-path-between-nodes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['lowest common ancestor of two nodes', 'own ancestor', 'path from a to b', 'straight path', 'identity', 'not in the tree', '200,000', 'at most 30 times', 'known by construction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-path-between-nodes-meeting-point',
+      title: 'Find where the two routes from the root part ways',
+      why: buildProgressAwareWhy(snapshot, 'The routes from the root to a and to b agree down to the lowest common ancestor and split after it; the path between a and b goes up from a to that node and down to b, and a node that is not in the tree has no route at all.'),
+      actions: [
+        'Know for certain whether a and b are in the tree before answering; return null and [] when either is missing, even if the other one was found.',
+        'Compare nodes with ===, never by value; the checks repeat values on purpose.',
+        'Join the half from a up to the ancestor with the half from the ancestor down to b so the ancestor appears exactly once.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-tree-path-between-nodes-default',
+    questionId: 'js-tree-path-between-nodes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-tree-path-between-nodes-default',
+      title: 'Settle the tree contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check builds plain { value, left, right } nodes and passes a and b as node objects; the answers are nodes of the tree, never copies or values.'),
+      actions: [
+        'Return a node or null from lowestCommonAncestor, and a new array of nodes from pathBetween.',
+        'Throw a `TypeError` for a root that is not null or a node, for a node with a missing, undefined or non-node child anywhere in the tree, and for an a or b that is not an object, before answering.',
+        'Never write to the nodes and keep nothing from an earlier call: the checks freeze some trees and change others between calls.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-sum-tree-values-path-to-root',
+    questionId: 'js-sum-tree-values',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['leaf value and the sum', 'into a leaf', 'frees their ids', 'gives a leaf children', 'non-empty string as an id', 'independent', '10,000', '800 levels deep', 'generated changes']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-sum-tree-values-path-to-root',
+      title: 'A change moves only the sums on its path to the root',
+      why: buildProgressAwareWhy(snapshot, 'Every inner node is worth the sum of its children, so a change at one node shifts that node and each of its ancestors by the same amount and leaves the rest of the tree alone.'),
+      actions: [
+        'Keep a Map from id to a node that knows its parent, its children and its sum; never key ids in a plain object.',
+        'In setLeaf and addChildren, work out the difference between the new and the old value and add it to the node and every ancestor; addChildren drops the old leaf value.',
+        'When a node becomes a leaf, delete every id below it from the Map so the ids can be used again.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-sum-tree-values-default',
+    questionId: 'js-sum-tree-values',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-sum-tree-values-default',
+      title: 'Settle the spec and error contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check builds trees from specs: a leaf { id, value } with an integer value, or an inner node { id, children } with a non-empty array of specs; a call that throws must change nothing.'),
+      actions: [
+        'Throw a `TypeError` for a malformed spec, id or value, and a `RangeError` for an unknown id, a repeated id or addChildren on a node that has children.',
+        'Check a whole new subtree before adding any of its ids, and check the value before setLeaf removes anything.',
+        'Copy what you need from the specs; never write to them or keep them.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-graph-reachability-and-odd-cycle-search',
+    questionId: 'js-graph-reachability-and-odd-cycle',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['chained dependency', 'referral to source only', 'self-dependency', 'exact strings', 'detects an odd cycle', 'every cycle is even', 'connected part', '40,000 logs', 'at most 30 times', 'exhaustive model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-graph-reachability-and-odd-cycle-search',
+      title: 'Search with memory; give every node a side',
+      why: buildProgressAwareWhy(snapshot, 'dependsOn is reachability along logs from referral to source, which needs a record of reached URLs to survive cycles; an undirected graph has an odd cycle exactly when its nodes cannot be split into two sides with every edge crossing between them.'),
+      actions: [
+        'Build a Map from each referral to its sources, start from the sources of `from`, and stop when a followed link reaches `to`; a URL depends on itself only through such a link.',
+        'Never follow logs backwards and never key URLs in a plain object.',
+        'For hasOddCycle, add each edge in both directions, start from every node that has no side yet, and report an edge whose ends share a side, including [u, u].',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-graph-reachability-and-odd-cycle-default',
+    questionId: 'js-graph-reachability-and-odd-cycle',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-graph-reachability-and-odd-cycle-default',
+      title: 'Settle the input contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check passes plain arrays: logs of { referral, source } objects with non-empty string URLs, and edges as pairs of integers from 0 to nodeCount - 1; both functions return a boolean.'),
+      actions: [
+        'Throw a `TypeError` for logs or edges that are not arrays, for empty slots, for a log without string URLs, for a bad URL argument, for a bad nodeCount and for an edge that is not two in-range integers.',
+        'Check every log and every edge before answering, even when the answer is already known.',
+        'Never sort, mark or otherwise change the arrays and objects you are given, and keep nothing from an earlier call: the checks freeze some inputs and add to others between calls.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-islands-as-land-is-added-merges',
+    questionId: 'js-islands-as-land-is-added',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['after each added cell', 'merges every island', 'several sides', 'shared sides', 'non-square', 'already land', '100,000 additions', 'cell-by-cell model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-islands-as-land-is-added-merges',
+      title: 'Count new islands and merges, not cells',
+      why: buildProgressAwareWhy(snapshot, 'The count changes in two ways only: a new land cell adds one island, and each merge of two different islands removes one. A repeated cell changes nothing, and two sides of the same island are one merge, not two.'),
+      actions: [
+        'Number each cell row * cols + col and keep, for every land cell, a pointer towards the cell that represents its island.',
+        'For each neighbour that shares a side, lies inside the grid and is land, find both representatives; merge and subtract one only when they differ.',
+        'Skip a position that is already land, and never rescan the grid: 100,000 additions must stay fast.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-islands-as-land-is-added-default',
+    questionId: 'js-islands-as-land-is-added',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-islands-as-land-is-added-default',
+      title: 'Settle the contract before counting',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a new array with one count per position, computed from an all-water grid on every call, and a TypeError for bad dimensions or positions.'),
+      actions: [
+        'Return [] for an empty positions list, but only after checking rows and cols.',
+        'Never write to positions or its pairs; they may be frozen.',
+        'Throw a `TypeError` when rows or cols is not a positive integer, positions is not an array, or any position is not two integers inside the grid.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-spreadsheet-evaluation-order',
+    questionId: 'js-spreadsheet-evaluation',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['evaluates to', 'later cells', 'left to right', 'letter case', 'several expressions share', 'outside the sheet', 'cycle of references', '300-row', 'step-by-step model']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-spreadsheet-evaluation-order',
+      title: 'Evaluate references first, remember results, mark the path',
+      why: buildProgressAwareWhy(snapshot, 'An expression can only be added up once the cells it names have values, so evaluate those first and store each finished value; a cell met again while it is still being worked out means the references loop back.'),
+      actions: [
+        'Split each expression into signed terms and add them from left to right; a term is a reference or a number.',
+        'Keep three states per cell: not started, in progress and done. Return a done value at once and throw a `ReferenceError` on a cell in progress.',
+        'A reference to row 0 or past the last row or column is a `ReferenceError` too; the column letter may be either case.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-spreadsheet-evaluation-default',
+    questionId: 'js-spreadsheet-evaluation',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-spreadsheet-evaluation-default',
+      title: 'Settle the contract before evaluating',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a new grid of numbers with the sheet left as it was, and a specific error type for each kind of problem.'),
+      actions: [
+        'Check that sheet is an array of equal-length row arrays holding finite numbers or strings before evaluating anything; throw a `TypeError` otherwise.',
+        'Throw a `SyntaxError` for an expression that is not terms joined by + or -, such as `a1+`, `-3`, `2.` or `1e3`.',
+        'Build new row arrays for the result; never write to the sheet or its rows.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-roman-numerals-and-number-words-places',
+    questionId: 'js-roman-numerals-and-number-words',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['as Roman numerals', 'back as numbers', 'every number from 1 to 3999', 'standard form', 'below one hundred in words', 'hundreds to the rest', 'thousands, millions', 'last group', 'up to the billions']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-roman-numerals-and-number-words-places',
+      title: 'Write each place on its own; spell each group of three',
+      why: buildProgressAwareWhy(snapshot, 'A standard Roman numeral is its thousands, hundreds, tens and ones written side by side, and an English number is its groups of three digits, each spelled and followed by its scale word.'),
+      actions: [
+        'toRoman: walk the values 1000, 900, 500, 400 down to 1 and take each one while it fits; fromRoman: subtract a symbol smaller than the next, then accept the text only when toRoman of the total gives the same text.',
+        'toEnglishWords: spell each group from 1 to 999 as hundreds, then and, then the rest; follow each non-zero group with thousand, million or billion, and add and before a last group below one hundred.',
+        'Hyphenate tens and ones, keep the words lowercase and separate them with single spaces.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-roman-numerals-and-number-words-default',
+    questionId: 'js-roman-numerals-and-number-words',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-roman-numerals-and-number-words-default',
+      title: 'Settle the ranges and the TypeError rules first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain numbers or strings: toRoman takes 1 to 3999, toEnglishWords takes 0 to 999,999,999,999, and fromRoman takes only standard uppercase numerals.'),
+      actions: [
+        'Throw a `TypeError` for a number that is not an integer in its range: decimals, NaN, Infinity, numeric strings, null and booleans included.',
+        'Throw a `TypeError` from fromRoman for the empty string, lowercase letters, spaces, other characters and forms such as IIII or IC.',
+        'Return zero for 0 and write lowercase words with no commas.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-string-to-integer-and-nested-decode-scan',
+    questionId: 'js-string-to-integer-and-nested-decode',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['integer at the start', 'no digit', 'space characters', '32-bit', 'generated texts', 'repeated groups', 'nested groups', 'zero counts', 'generated nested', 'large texts', 'malformed']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-string-to-integer-and-nested-decode-scan',
+      title: 'Read in order; keep one frame per open group',
+      why: buildProgressAwareWhy(snapshot, 'parseInteger is a fixed sequence of spaces, one sign and digits; decodeNested needs, for every group still open, the text before it and its count, so a closing bracket can repeat the inner text and append it.'),
+      actions: [
+        'parseInteger: skip only the space character, take at most one sign, stop at the first non-digit and clamp as soon as the value passes 2147483647.',
+        'decodeNested: on an opening bracket save the text so far and the count; on a closing bracket repeat the inner text count times and append it to the saved text.',
+        'Throw a `TypeError` for a count without an opening bracket, an opening bracket without a count, a closing bracket without an open group, or a group still open at the end.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-string-to-integer-and-nested-decode-default',
+    questionId: 'js-string-to-integer-and-nested-decode',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-string-to-integer-and-nested-decode-default',
+      title: 'Settle the contract before parsing',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes a string and expects a number from parseInteger and a string from decodeNested; a value that is not a string throws a TypeError.'),
+      actions: [
+        'Return 0 when no digit follows the spaces and the sign; never return NaN.',
+        'Clamp parseInteger to the range from -2147483648 to 2147483647.',
+        'Throw a `TypeError` for a non-string, String objects included, before any work.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-common-substring-and-minimum-window-reuse',
+    questionId: 'js-common-substring-and-minimum-window',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['longest common substring', 'nothing is shared', 'starts first in a', 'generated pairs', '2,000-character', 'smallest window', 'repeated required', 'no window exists', 'leftmost', 'generated texts', '100,000-character', 'case-sensitive']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-common-substring-and-minimum-window-reuse',
+      title: 'Extend matches; slide the window without going back',
+      why: buildProgressAwareWhy(snapshot, 'A common substring ending at a[i - 1] and b[j - 1] extends the one ending one character earlier in both, and the shortest window for each right edge is found by moving the left edge forward only.'),
+      actions: [
+        'longestCommonSubstring: run[j] = previous[j - 1] + 1 on a match and 0 otherwise; record a run only when it is strictly longer, so ties keep the earliest start in a.',
+        'minimumWindow: count each required character with its repeats, track how many are still missing, and while none is missing shrink from the left, recording strictly shorter windows.',
+        'Return an empty string when nothing is shared, no window exists or required is empty.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-common-substring-and-minimum-window-default',
+    questionId: 'js-common-substring-and-minimum-window',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-common-substring-and-minimum-window-default',
+      title: 'Settle the contract before searching',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes strings and expects a string back: a substring of the first argument, or an empty string when there is none.'),
+      actions: [
+        'Return an empty string, never null or undefined, when there is no answer.',
+        'Compare characters exactly: case matters and spaces count.',
+        'Throw a `TypeError` when either argument is not a string, before any shortcut for empty input.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-k-diff-pairs-and-longest-run-values',
+    questionId: 'js-k-diff-pairs-and-longest-run',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['differ by k', 'pair of values once', 'k of 0', 'longest run', 'repeated value once', 'safe integer range', 'unchanged', '100,000 values', 'exhaustive count', 'built by a generator']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-k-diff-pairs-and-longest-run-values',
+      title: 'Ask which values exist, not where they are',
+      why: buildProgressAwareWhy(snapshot, 'Both answers depend only on the set of distinct values: a pair is found from its smaller value, and a run is measured from its first value, so neither repeats nor positions should change the count.'),
+      actions: [
+        'Put the distinct values in a Set; for k > 0, count each value whose partner value + k is also present, and for k = 0 count the values that appear at least twice.',
+        'Measure a run only from a value whose predecessor is missing, then walk upwards while the next value is present.',
+        'If you sort, sort a copy with (a, b) => a - b, never the input itself.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-k-diff-pairs-and-longest-run-default',
+    questionId: 'js-k-diff-pairs-and-longest-run',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-k-diff-pairs-and-longest-run-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain arrays of safe integers and expects a number back, 0 for an empty array, and a TypeError for anything else.'),
+      actions: [
+        'Return 0 from both functions for an empty array, once the arguments are checked.',
+        'Throw a `TypeError` for a non-array, an element that is not a safe integer (empty slots included) or a k that is not a non-negative safe integer, before any work.',
+        'Never write to the input array.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-primes-and-multiplication-steps',
+    questionId: 'js-primes-and-multiplication',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['primes up to n in ascending order', 'n itself', 'new array on every call', '148,933 primes', 'trial division', 'any sign', 'either number is zero', 'large integers exactly', 'RangeError', 'without the * operator', 'eight-digit', 'built-in product']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-primes-and-multiplication-steps',
+      title: 'Do the work per multiple and per bit, not per number',
+      why: buildProgressAwareWhy(snapshot, 'Primes come out fastest when each prime marks its multiples in a table; an exact product without * comes from adding doubled copies of a for the 1 bits of b, with the overflow checked before each addition.'),
+      actions: [
+        'primesUpTo: keep a Uint8Array of marks; each unmarked number from 2 to n is prime, so record it and mark its multiples from its square up to n.',
+        'multiply: work on absolute values, halve b with Math.floor(b / 2) and double a with a + a, adding a when b is odd; never use >> or & on numbers above 32 bits.',
+        'Before each addition, throw a RangeError if the sum would pass Number.MAX_SAFE_INTEGER, and put the sign back at the end.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-primes-and-multiplication-default',
+    questionId: 'js-primes-and-multiplication',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-primes-and-multiplication-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes plain numbers and expects a new array of primes or an exact product, with a TypeError for bad arguments.'),
+      actions: [
+        'Return [] from primesUpTo for n below 2, and a new array on every call.',
+        'Throw a `TypeError` when n is not an integer from 0 to 2,000,000, or when a or b is not a safe integer, before any other work.',
+        'Keep the * operator and Math.imul out of multiply, comments and strings aside.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-deque-and-end-picking-game-ends',
+    questionId: 'js-deque-and-end-picking-game',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['both ends, in order', 'empty deque', 'any value', 'thousands of adds and removes', 'never shares storage', 'million operations', 'array model', 'play their best', 'tie to the first player', '799 and 800', 'exhaustive game search', 'row unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deque-and-end-picking-game-ends',
+      title: 'Make both ends cheap, then score each slice of the row',
+      why: buildProgressAwareWhy(snapshot, 'A deque needs constant-time access to both ends without moving the values in between; the game is decided by the best margin the player to move can reach on each slice of the row.'),
+      actions: [
+        'Store the deque in a circular buffer with a head index and a count (or a doubly linked list); decide emptiness from the count, and copy in order when you grow.',
+        'For the game, margin(i, j) is the larger of values[i] - margin(i + 1, j) and values[j] - margin(i, j - 1), with 0 for an empty slice; compute each slice once.',
+        'Return margin(0, n - 1) >= 0, so a tie counts for the first player.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-deque-and-end-picking-game-default',
+    questionId: 'js-deque-and-end-picking-game',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-deque-and-end-picking-game-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test builds a new Deque or calls canFirstPlayerWin with a plain array, and expects undefined from an empty deque and a TypeError for bad input.'),
+      actions: [
+        'Return the new size from pushFront and pushBack, and undefined from pops and peeks on an empty deque.',
+        'Throw a `TypeError` when the starting values or the row is not an array, or a number in the row is not an integer from -1,000,000,000 to 1,000,000,000.',
+        'Copy the starting values, return a new array from toArray, and never change the row.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-card-transaction-validation-rules',
+    questionId: 'js-card-transaction-validation',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['length, prefix and checksum', 'only the format', 'expiry month', 'stated order', 'two decimals', 'merchant lock', 'daily limits', 'whole cents', 'known by construction', '200,000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-card-transaction-validation-rules',
+      title: 'Collect every reason in order, and count money in cents',
+      why: buildProgressAwareWhy(snapshot, 'Each failing check compares a whole list of reasons: every rule runs in the stated order, a rule is skipped only when an earlier failure makes it meaningless, and money is compared in whole cents.'),
+      actions: [
+        'Push each failed code onto one array in the stated order instead of returning at the first failure.',
+        'Skip length, prefix and checksum for a number that is not all digits, the expiry comparison for an unreadable expiry, and both limits for an invalid or over-precise amount.',
+        'Convert amounts and limits with Math.round(value * 100) before comparing, and only count history entries dated the same day as the transaction.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-card-transaction-validation-default',
+    questionId: 'js-card-transaction-validation',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-card-transaction-validation-default',
+      title: 'Start with the shape of the result',
+      why: buildProgressAwareWhy(snapshot, 'Both functions return a new array of reason codes, [] for a valid card or transaction, and throw a TypeError only for arguments they cannot read.'),
+      actions: [
+        'Return [] for the valid card and transaction at the top of the tests before adding any rule.',
+        'Throw a `TypeError` when a card or transaction is not an object, history is not an array, or a date is not a real YYYY-MM-DD day.',
+        'Report a wrong field value, such as a number with spaces, as a reason code rather than an exception.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-file-records-api-sync-flow',
+    questionId: 'js-file-records-api-sync',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['quoted fields', 'CRLF', 'SyntaxError', 'CSV writer', '20,000 records', 'retries 429', 'gives up', 'at most three', 'skips records', '2,000 records']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-file-records-api-sync-flow',
+      title: 'Read quotes before line breaks; give each record its own retry loop',
+      why: buildProgressAwareWhy(snapshot, 'A comma or a line break only ends a field when no quote is open, so the parser must track quotes as it reads. The sync is one retry loop per record, run for at most three records at a time.'),
+      actions: [
+        'Read the text one character at a time: inside quotes, a doubled quote is one quote and a single quote closes the field; outside, a comma ends the field and \\n or \\r\\n ends the record.',
+        'For each record, send and on 429, 5xx or a rejected send wait 100, 200, then 400 ms with setTimeout before the next attempt, up to four attempts; any other status fails at once.',
+        'Run three workers that each take the next record in input order, write each result at the record\'s own index, and add an id to synced as soon as it succeeds.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-file-records-api-sync-default',
+    questionId: 'js-file-records-api-sync',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-file-records-api-sync-default',
+      title: 'Get the plain cases and the result shape first',
+      why: buildProgressAwareWhy(snapshot, 'The checks parse simple CSV before quoted fields, and they read every sync result as exactly { id, outcome, attempts, status } in input order, on a fake clock they move themselves.'),
+      actions: [
+        'Turn the header line into column names and every later line into an object of strings.',
+        'Make syncRecords async so bad arguments reject with a `TypeError` before any send.',
+        'Use setTimeout for the waits; the checks advance the fake clock and read the send log at each step.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-includes-and-array-callbacks-rules',
+    questionId: 'js-includes-and-array-callbacks',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['at or after a position', 'whole index', 'into strings', 'regular expression search', 'thisArg', 'holes kept', 'initial value', 'read the length once', 'no elements', 'built-in methods']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-includes-and-array-callbacks-rules',
+      title: 'Write down the built-in contract, then loop over it',
+      why: buildProgressAwareWhy(snapshot, 'Each failing check compares your function with a rule of the built-in: how includes converts its arguments and decides on a regular expression, and how forEach, map and reduce treat holes, the length and an omitted initial value.'),
+      actions: [
+        'includes: Symbol.match decides whether search is a regular expression; convert position with Number, use 0 for NaN, drop the fraction toward zero and clamp it to the text.',
+        'Read the length once before the loop and call the callback only for indexes that pass i in array; map writes into new Array(length).',
+        'reduce: an initial value is given when a third argument was passed at all, which arguments.length or a rest parameter shows.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-includes-and-array-callbacks-default',
+    questionId: 'js-includes-and-array-callbacks',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-includes-and-array-callbacks-default',
+      title: 'Start with the plain cases of each function',
+      why: buildProgressAwareWhy(snapshot, 'The first checks call includes with two strings and the array functions with small arrays and simple callbacks, before conversions, holes and errors come in.'),
+      actions: [
+        'includes: compare the search with the text at each start, one character at a time.',
+        'forEach, map and reduce: loop over the indexes and call callback(value, index, array); reduce calls callback(accumulator, value, index, array).',
+        'Throw a `TypeError` for a non-array or a callback that is not a function, and do not call the built-in methods these functions replace.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-debug-storage-read-returns-nothing-read',
+    questionId: 'js-debug-storage-read-returns-nothing',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['earlier visit', 'until a name is saved', 'empty name', 'reach the caller']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-debug-storage-read-returns-nothing-read',
+      title: 'Compare the read with the write, line by line',
+      why: buildProgressAwareWhy(snapshot, 'saveName and readName must agree on the method family and on the exact key, and readName must not hide what goes wrong.'),
+      actions: [
+        'Compare the key readName uses with NAME_KEY character by character; keys are case-sensitive.',
+        'Return what the storage gives back as it is, so an empty string stays an empty string.',
+        'Ask what the catch block turns into null, and whether the caller should see that error instead.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-debug-storage-read-returns-nothing-default',
+    questionId: 'js-debug-storage-read-returns-nothing',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-debug-storage-read-returns-nothing-default',
+      title: 'Find out why the read never sees the value',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads through readName, so while it returns null nothing can pass; the catch block hides the reason.'),
+      actions: [
+        'Remove the catch for a moment and run the checks to see the error it was hiding.',
+        'Check every storage call against the Web Storage methods: getItem, setItem, removeItem, clear and key.',
+        'Keep the name under the userName key that saveName writes.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'react-calculator-operations',
+    questionId: 'react-calculator',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['left to right', 'replaces the waiting', 'result once', 'forgets the waiting', 'dividing by zero', 'while error shows', '+, −, × and ÷']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-calculator-operations',
+      title: 'Let each operator wait for its second number',
+      why: buildProgressAwareWhy(
+        snapshot,
+        'These checks press operators, `=` and `C` one after another and read `.display` after each key.',
+      ),
+      actions: [
+        'Keep the waiting number and operator, and whether a second number has been typed since the operator.',
+        'An operator after a second number works out the waiting operation and shows the result; before one, it only replaces the waiting operator, and `=` does nothing.',
+        '`=`, `C` and `Error` end the calculation: a digit then starts a new one, and while `Error` shows, operators and `=` change nothing.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-calculator-display',
+    questionId: 'react-calculator',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['lone 0', 'decimal point', 'tenth digit', 'among the 9 digits', 'rounds a result', 'drops zeros', 'more than 9 digits', 'past 9 digits', 'exactly 9 digits']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-calculator-display',
+      title: 'Count digits, not characters',
+      why: buildProgressAwareWhy(snapshot, 'These checks read `.display` while long numbers are typed and after results that need rounding.'),
+      actions: [
+        'Count only the characters `0` to `9` against `MAX_DIGITS`: the point and a minus sign take none, and the `0` of `0.` takes one.',
+        'Start a number begun with `.` as `0.`, and ignore a second point in the same number.',
+        'Round a result to the decimal places left after its whole part, drop the zeros at the end, and show `ERROR` when the whole part needs more than 9 digits.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-calculator-default',
+    questionId: 'react-calculator',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-calculator-default',
+      title: 'Drive the display from state',
+      why: buildProgressAwareWhy(snapshot, 'Every check presses keys by their text and reads the text of `.display`.'),
+      actions: [
+        'Keep the display text in state and render it as the only text of `.display`.',
+        'Give every key button an `onClick` that updates that state.',
+        'A digit replaces a lone `0` and is added to the end of any other number being typed.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-filters',
+    questionId: 'react-dashboard-with-filters',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['contains the search', 'status select', 'site select', 'offline only keeps', 'apply together', 'the count reads']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-filters',
+      title: 'Join every filter with "and"',
+      why: buildProgressAwareWhy(snapshot, 'These checks set the controls one by one and together, and read the card names in order and the count.'),
+      actions: [
+        'Keep each control\'s value in state and filter `CAMERAS` itself, so the given order stays.',
+        'Compare names with the trimmed, lower-cased search; let `all` pass any status or site; let Offline only add one more condition.',
+        'Show `Showing N of 10 cameras`, where N is the number of cards shown.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-empty',
+    questionId: 'react-dashboard-with-filters',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['empty state', 'clear filters resets']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-empty',
+      title: 'Show the empty state, and let it reset every control',
+      why: buildProgressAwareWhy(snapshot, 'This check makes the filters match nothing, presses Clear filters, and reads the controls\' values afterwards.'),
+      actions: [
+        'Render `EmptyState` in place of the cards when no camera matches, and no `.empty` otherwise.',
+        'Clear filters sets the search, both selects and the checkbox back to their starting values.',
+        'The controls must be controlled (`value` and `checked` from state), or the box keeps the old text after a reset.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-layout',
+    questionId: 'react-dashboard-with-filters',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['720 px', '1400 px']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-layout',
+      title: 'Switch the grid at 720 px',
+      why: buildProgressAwareWhy(snapshot, 'These checks set the preview to 720 px and 719 px wide and count the columns the cards sit in.'),
+      actions: [
+        'Make `.camera-grid` a CSS grid with one column.',
+        'Add a media query for widths of 720 px and more that switches it to three equal columns.',
+        'Check the boundary: 720 px is three columns, 719 px is one.',
+      ],
+      confidence: 0.76,
+    }),
+  },
+  {
+    ruleId: 'react-dashboard-with-filters-default',
+    questionId: 'react-dashboard-with-filters',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-dashboard-with-filters-default',
+      title: 'Render the cameras from filtered state',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the `.camera-card` elements, their `.camera-name` texts and `.result-count`.'),
+      actions: [
+        'Render a `CameraCard` for each camera that passes the filters, inside `.camera-grid`.',
+        'Make the search, the two selects and the checkbox controlled.',
+        'Derive the list on every render instead of storing it.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-pattern-matching-prefixes',
+    questionId: 'js-pattern-matching',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['? and * wildcards', 'empty run', '. and starred', 'zero or more', 'wildcardMatch agrees', 'regexLikeMatch agrees', 'star-heavy']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-pattern-matching-prefixes',
+      title: 'Answer each pair of prefixes once',
+      why: buildProgressAwareWhy(snapshot, 'Whether the first i characters of the text match the first j of the pattern depends only on shorter prefixes: a plain character or a one-character wildcard steps back on both, and a star either matches nothing or one more character.'),
+      actions: [
+        'wildcardMatch: for a * use match[i][j - 1] or match[i - 1][j]; for ? or an equal character use match[i - 1][j - 1]; the empty text matches a prefix of stars.',
+        'regexLikeMatch: for x* use match[i][j - 2], or match[i - 1][j] when x is a dot or equals the current character; everything else steps back on both.',
+        'Keep a table or a memo keyed by both positions; plain recursion explodes on patterns full of stars.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-pattern-matching-default',
+    questionId: 'js-pattern-matching',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-pattern-matching-default',
+      title: 'Settle the contract before matching',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a boolean for a match of the whole text, and a TypeError for an argument that is not a string or for a regexLikeMatch star with nothing to repeat.'),
+      actions: [
+        'Match the whole text, not a prefix; treat ?, * and . in the text as plain characters and compare case-sensitively.',
+        'Throw a `TypeError` before any work for a non-string argument, and in regexLikeMatch for a leading star or two stars in a row.',
+        'Use no regular expressions: no literals, no RegExp, and none of match, matchAll or search.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-quicksort-ranks-and-k-smallest-order',
+    questionId: 'js-quicksort-ranks-and-k-smallest',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['ascending order', 'built-in sort', '50,000', 'sorted lists', 'smaller than each', 'brute-force count']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quicksort-ranks-and-k-smallest-order',
+      title: 'Ask where each value lands in sorted order',
+      why: buildProgressAwareWhy(snapshot, 'Sorting puts every value at its place, the first place of a value is the number of smaller elements, and the k smallest values are the first k places.'),
+      actions: [
+        'Partition a copy into smaller, equal and larger values around a middle pivot, and sort only the smaller and larger parts again.',
+        'Never call sort or toSorted inside quickSort; countSmaller and kSmallest may sort any way they like.',
+        'Count smaller elements from the first place of each value in sorted order, and keep repeats in kSmallest.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-quicksort-ranks-and-k-smallest-default',
+    questionId: 'js-quicksort-ranks-and-k-smallest',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-quicksort-ranks-and-k-smallest-default',
+      title: 'Settle the contract before sorting',
+      why: buildProgressAwareWhy(snapshot, 'Every test expects a new array, an unchanged input and a TypeError for bad input before any work.'),
+      actions: [
+        'Copy the input before rearranging anything, and return a new array even for an empty or one-element input.',
+        'Accept only real arrays of finite numbers, with no empty slots.',
+        'Throw a `TypeError` when k is not an integer from 0 to the length, after checking values too.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-matrix-diagonals-and-most-ones-walks',
+    questionId: 'js-matrix-diagonals-and-most-ones',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['alternating directions', 'single rows', '100,000 cells', 'most 1s', 'tied rows', 'full rows', '100,000 by 100,000', 'generated matrices']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-diagonals-and-most-ones-walks',
+      title: 'Walk diagonals by row + column; walk the 1s as a staircase',
+      why: buildProgressAwareWhy(snapshot, 'Cells on one diagonal share row + column, and the direction alternates starting upwards; in a matrix whose rows are 0s then 1s, one pointer that only moves left or down finds the row with the most 1s without reading every cell.'),
+      actions: [
+        'For d from 0 to rows + cols - 2, take the rows from max(0, d - cols + 1) to min(d, rows - 1), bottom-up when d is even and top-down when d is odd.',
+        'Start at the top-right cell: step left over 1s and record the row each time; on a 0 move down. A tied row never steps left, so the first one stays.',
+        'Return -1 when no step left ever happens, and never read every cell: the largest matrix has 10,000,000,000.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-matrix-diagonals-and-most-ones-default',
+    questionId: 'js-matrix-diagonals-and-most-ones',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-diagonals-and-most-ones-default',
+      title: 'Settle the shapes and the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a new array from diagonalOrder, a row index or -1 from rowWithMostOnes, an untouched matrix, and a TypeError for a matrix that is not an array of equal-length rows.'),
+      actions: [
+        'Return [] from diagonalOrder for an empty matrix, and build a new array even for a single row.',
+        'Never write to the matrix or its rows; they may be frozen.',
+        'Throw a `TypeError` when matrix or any row is not an array or the rows differ in length, checking every row first; diagonalOrder also rejects cells that are not finite numbers.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-landing-and-meeting-times-order',
+    questionId: 'js-landing-and-meeting-times',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['stopped before the first one lands', 'moment a shot is ready', 'between two shots', 'lone plane', '100,000 planes', 'every shooting order', 'all objects can meet', 'one object', 'own maximum speed', '100,000 objects', 'built by a generator', 'arrays unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-landing-and-meeting-times-order',
+      title: 'Rank by time, then test a time',
+      why: buildProgressAwareWhy(snapshot, 'Planes are best shot in the order they land, so the answer is the first plane that lands at or before its turn; objects can meet by a time exactly when their reach intervals at that time overlap, which gets easier as the time grows.'),
+      actions: [
+        'Sort a new array of landing times; the plane in position i is shot at second i, and the first one with landing time <= i ends the count.',
+        'For the meeting, test a time t by checking that the largest positions[i] - maxSpeeds[i] * t is at most the smallest positions[i] + maxSpeeds[i] * t.',
+        'Binary search t between 0 and half the spread of the positions until the range is far below 0.000001.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-landing-and-meeting-times-default',
+    questionId: 'js-landing-and-meeting-times',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-landing-and-meeting-times-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes two arrays of the same length and expects a count or a time within 0.000001, with a TypeError for bad input.'),
+      actions: [
+        'Return 0 for empty arrays from both functions.',
+        'Throw a `TypeError` unless both arguments are arrays of the same length holding integers in the stated ranges, before any work.',
+        'Never sort or write to the caller\'s arrays.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-keypad-steps-and-square-points-grid',
+    questionId: 'js-keypad-steps-and-square-points',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['not diagonal neighbours', 'diagonal move', 'same key again', '200,000 digits', 'moves of known length', 'axis-aligned square', 'square at any angle', 'no four points', 'four distinct points', '1,000 points', 'every four points', 'points unchanged']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-steps-and-square-points-grid',
+      title: 'Measure moves on the grid; find corners from two points',
+      why: buildProgressAwareWhy(snapshot, 'With diagonal moves, one step can close a row and a column difference together; a square is fixed by any diagonal, so two points imply the other two corners.'),
+      actions: [
+        'Give digit d the row Math.floor((d - 1) / 3) and the column (d - 1) % 3, and add the larger of the two differences for each pair of neighbouring digits.',
+        'Remove repeated points, then for each pair taken as opposite corners compute the midpoint plus or minus half the diagonal turned a quarter turn.',
+        'Look the two corners up in a Set of the points, skipping corners that are not whole numbers or fall outside the range.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-keypad-steps-and-square-points-default',
+    questionId: 'js-keypad-steps-and-square-points',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-keypad-steps-and-square-points-default',
+      title: 'Settle the contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every test passes a code string or a list of [x, y] pairs and expects a number or a boolean, with a TypeError for bad input.'),
+      actions: [
+        'Return 0 steps for an empty or one-digit code, and false for fewer than four distinct points.',
+        'Throw a `TypeError` for a code that is not a string of the digits 1 to 9, or points that are not [x, y] pairs of integers from -1,000,000 to 1,000,000, before any work.',
+        'Never write to the points or to the pairs inside them.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-matrix-class-operations',
+    questionId: 'js-matrix-class',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['reads its cells', 'quarter turn clockwise', 'transposes', 'same size', 'inner sizes', '100 by 100', 'known results']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-class-operations',
+      title: 'Work out where each cell goes, then build new rows',
+      why: buildProgressAwareWhy(snapshot, 'A clockwise quarter turn makes each column, read from the bottom up, into a row; a transpose reads the columns top down; a product pairs rows of this matrix with columns of the other, so the inner sizes must agree.'),
+      actions: [
+        'For rotate, row c of the result is column c of this matrix from the last row to the first; the result has columnCount rows.',
+        'For multiply, check columnCount against the other matrix\'s rowCount, then sum row[k] * other[k][c] over k for every result cell.',
+        'Return new Matrix(...) from every operation instead of changing the current one.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-matrix-class-default',
+    questionId: 'js-matrix-class',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-matrix-class-default',
+      title: 'Copy on the way in and on the way out',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a matrix that no caller can change: the constructor copies each row, toArray copies each row again, and each operation returns a new Matrix.'),
+      actions: [
+        'Keep rows.map((row) => [...row]) in a private field, and make rowCount and columnCount getters.',
+        'Throw a `TypeError` for bad rows, a non-integer position or an operand that is not a Matrix, and a `RangeError` for a position outside the matrix or sizes that do not fit.',
+        'Never write to the arrays passed in; they may be frozen.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-valid-sudoku-units',
+    questionId: 'js-valid-sudoku',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['without a repeated digit', 'row repeats', 'column repeats', 'box repeats', 'empty cells', 'shares its digit', 'empty list', 'generated boards']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-valid-sudoku-units',
+      title: 'Treat the board as 27 lists of nine cells',
+      why: buildProgressAwareWhy(snapshot, 'Every row, every column and every 3 × 3 box must hold each digit at most once; empty cells do not count, and a valid board does not have to be solvable.'),
+      actions: [
+        'The box of a cell is Math.floor(row / 3) * 3 + Math.floor(col / 3); adding the two block numbers, or using row % 3, gives the wrong box.',
+        'For conflictingCells, flag every cell of a repeated digit in a row, column or box, then read the flags row by row so each cell appears once and in order.',
+        'Skip \'.\' everywhere, and build a new array of new pairs on every call.',
+      ],
+      confidence: 0.86,
+    }),
+  },
+  {
+    ruleId: 'js-valid-sudoku-default',
+    questionId: 'js-valid-sudoku',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-valid-sudoku-default',
+      title: 'Settle the board contract first',
+      why: buildProgressAwareWhy(snapshot, 'Every check expects a board of 9 rows of 9 one-character strings, a boolean or a new sorted list back, an untouched board, and a TypeError for anything else.'),
+      actions: [
+        'Accept only the strings \'1\' to \'9\' and \'.\'; numbers, \'0\', blanks and empty slots throw a `TypeError`.',
+        'Check every row and cell before answering, even when an earlier row already repeats a digit.',
+        'Never write to the board or its rows; they may be frozen.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'react-article-translations-editor-saving',
+    questionId: 'react-article-translations-editor',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['saving', 'title over 80', 'refused save', 'without a title']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-article-translations-editor-saving',
+      title: 'Validate the trimmed draft, then save it or nothing',
+      why: buildProgressAwareWhy(snapshot, 'These checks save with empty, too long and spaced-out fields, then read the messages, the list and the count.'),
+      actions: [
+        'Trim both fields first, then check: a required title of at most 80 characters, and a required body.',
+        'With any error, show every message and save nothing, not even the field that passed.',
+        'Without one, store the trimmed values under the selected language and show `Saved the <Language> translation.`',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-article-translations-editor-selection',
+    questionId: 'react-article-translations-editor',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['selecting', 'missing language', 'marks each language']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-article-translations-editor-selection',
+      title: 'Load the selected language from what is saved',
+      why: buildProgressAwareWhy(snapshot, 'These checks click languages and read `aria-current`, the heading, the fields and the missing note.'),
+      actions: [
+        'A language is translated only when its saved title and body are both non-empty; Italian starts without a body.',
+        'Selecting a language loads its saved title and body, or empty fields, and clears the errors and the saved message.',
+        'Show the missing note only while the selected language is not translated.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-article-translations-editor-default',
+    questionId: 'react-article-translations-editor',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-article-translations-editor-default',
+      title: 'Keep the saved translations and a draft in state',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the language buttons, `.progress` and the editor fields.'),
+      actions: [
+        'Keep the saved translations in state, keyed by language code.',
+        'Keep the selected language and the two field values as a draft.',
+        'Derive each status and the count from the saved translations on every render.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-form-and-table-form',
+    questionId: 'react-form-and-table',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['submitting with', "name's length", 'whole numbers of nights', 'valid submit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-and-table-form',
+      title: 'Check the whole form on submit',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit empty, malformed and boundary values, then read every message and the fields.'),
+      actions: [
+        'Trim the text, then check each rule: a name of 2 to 40 characters, an email with no spaces, one @ and a dot after it, nights in digits from 1 to 30, and a room.',
+        'Show the message of every invalid field after each submit; with any message, add nothing and keep the typed values.',
+        'After a valid submit, add the booking, clear the messages and empty all four fields.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-form-and-table-table',
+    questionId: 'react-form-and-table',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['sorts', 'sorted', 'remove deletes', 'no bookings']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-and-table-table',
+      title: 'Show a sorted copy, and remove by id',
+      why: buildProgressAwareWhy(snapshot, 'These checks sort, add and remove rows, and read the cells in order and `aria-sort`.'),
+      actions: [
+        'Keep the bookings in the order they were made, and render a sorted copy when a sort is on.',
+        'Compare names ignoring case and nights as numbers; a second click flips the direction, the other button starts ascending.',
+        'Remove by the booking\'s id, not by the row\'s position, and never hand out an id twice.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-and-table-default',
+    questionId: 'react-form-and-table',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-and-table-default',
+      title: 'Render the bookings from state',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the `tr.booking-row` rows and their cells.'),
+      actions: [
+        'Keep the bookings in state, starting from `INITIAL_BOOKINGS`.',
+        'Render a row per booking with its four cells and a Remove button named after the guest.',
+        'Make the form controlled so it can be checked and emptied.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-weekly-calendar-lanes',
+    questionId: 'react-weekly-calendar',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['overlap', 'by its start and end minute', 'starts as another ends']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-weekly-calendar-lanes',
+      title: 'Turn minutes into boxes, and overlaps into lanes',
+      why: buildProgressAwareWhy(snapshot, "These checks measure each event's box from the top-left corner of its day's `.day-body`, to within a pixel."),
+      actions: [
+        'Top is (start − 08:00) minutes and height is (end − start) minutes, at one pixel per minute.',
+        'Sort a day\'s events by start; give each the leftmost lane whose last event has ended, and start a new group once nothing in the current one is still running.',
+        'Every event of a group is 140 px divided by the group\'s lanes wide, and its left edge is its lane times that width.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-weekly-calendar-loading',
+    questionId: 'react-weekly-calendar',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['week', 'loading', 'answer']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-weekly-calendar-loading',
+      title: 'Load each week in an effect, and drop late answers',
+      why: buildProgressAwareWhy(snapshot, 'These checks move between weeks, read the loading text and the columns, and wait for the slow next week.'),
+      actions: [
+        'Keep the shown Monday in state; fetch its events in an effect keyed on it, and show `Loading events…` with no events until they arrive.',
+        'In the effect\'s cleanup, mark the request stale, so a late answer for another week is ignored.',
+        'Today on the week already shown must change nothing, or the calendar waits for an answer that never comes.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-weekly-calendar-default',
+    questionId: 'react-weekly-calendar',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-weekly-calendar-default',
+      title: 'Render seven columns for the shown week',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads `.week-label`, the seven `.day-column`s and their headers.'),
+      actions: [
+        'Start from `startOfWeek(TODAY)` and render a `.day-column` per day with `data-date`, a `.day-header` from `dayLabel` and a `.day-body`.',
+        'Mark `TODAY`\'s column with `aria-current="date"`.',
+        'Show the week\'s title with `weekLabel`.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

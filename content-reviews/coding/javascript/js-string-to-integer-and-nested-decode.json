@@ -1,0 +1,57 @@
+{
+  "id": "js-string-to-integer-and-nested-decode",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "f90739e7f6716bbd166e9c534ff036f4179c373161be3fce5f5d9ccc479a48e1",
+  "pageHash": "a54505ec697436104db413dd814faf028c169154338202e4675543f81feda2b5",
+  "checksHash": "359c11971960bc3fac691d7f11ce5bbf36ccc8594f84e9befbddf74ff482c7c4",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two stated behaviours have no check: a [ straight after a ] (such as '2[a][b]') has no count and should throw, and a count of 2^31 or more on an empty group should give ''. A decoder that reads the second bracket as a count of 1, or that cuts counts to 32 bits, therefore passes. Counts so large that the result cannot be built, such as a 400-digit count on an empty group, are covered by neither the page nor the checks.",
+    "B4": "B4: the practice bullet 'nested to any depth' names the skill; the expected-behaviour line and the speed check state 500 levels, and the recursive approach's prose says its depth equals the nesting depth. Malformed text inside a zero-count group, such as '0[a3]', breaks the stated rule that every count is followed by [, whatever the outer count is.",
+    "C4": "C4: 'decodes large texts quickly' covers both large inputs and large outputs, including a short text that expands to 131,072 characters. The two generated checks are named for the function they test. All eleven hint needles were checked locally against the 13 current check names: each matches exactly one check, and the two TypeError checks fall back to the default hint."
+  }
+}

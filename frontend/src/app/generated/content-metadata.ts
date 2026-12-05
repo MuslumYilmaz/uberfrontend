@@ -1533,19 +1533,19 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 605,
-  "premiumPracticeCount": 230,
+  "totalQuestions": 656,
+  "premiumPracticeCount": 256,
   "companyCounts": {
     "agoda": {
-      "all": 12,
-      "coding": 1,
+      "all": 14,
+      "coding": 3,
       "trivia": 8,
       "system": 3,
       "debug": 0
     },
     "airbnb": {
-      "all": 5,
-      "coding": 2,
+      "all": 6,
+      "coding": 3,
       "trivia": 2,
       "system": 1,
       "debug": 0
@@ -1558,8 +1558,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "amazon": {
-      "all": 46,
-      "coding": 18,
+      "all": 52,
+      "coding": 24,
       "trivia": 25,
       "system": 3,
       "debug": 0
@@ -1572,36 +1572,36 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "apple": {
-      "all": 43,
-      "coding": 25,
+      "all": 47,
+      "coding": 29,
       "trivia": 18,
       "system": 0,
       "debug": 0
     },
     "binance": {
-      "all": 29,
-      "coding": 9,
-      "trivia": 19,
+      "all": 32,
+      "coding": 11,
+      "trivia": 20,
       "system": 1,
       "debug": 0
     },
     "booking-com": {
-      "all": 15,
-      "coding": 9,
+      "all": 16,
+      "coding": 10,
       "trivia": 5,
       "system": 1,
       "debug": 0
     },
     "bytedance": {
-      "all": 25,
-      "coding": 9,
+      "all": 34,
+      "coding": 18,
       "trivia": 16,
       "system": 0,
       "debug": 0
     },
     "capital-one": {
-      "all": 12,
-      "coding": 2,
+      "all": 16,
+      "coding": 6,
       "trivia": 3,
       "system": 4,
       "debug": 3
@@ -1614,15 +1614,15 @@ export const SHOWCASE_STATS = {
       "debug": 1
     },
     "crowdstrike": {
-      "all": 13,
-      "coding": 2,
+      "all": 14,
+      "coding": 3,
       "trivia": 9,
       "system": 2,
       "debug": 0
     },
     "datadog": {
-      "all": 9,
-      "coding": 6,
+      "all": 10,
+      "coding": 7,
       "trivia": 0,
       "system": 3,
       "debug": 0
@@ -1635,50 +1635,50 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "elevenlabs": {
-      "all": 13,
-      "coding": 9,
+      "all": 14,
+      "coding": 10,
       "trivia": 0,
       "system": 2,
       "debug": 2
     },
     "gitlab": {
-      "all": 7,
-      "coding": 4,
+      "all": 8,
+      "coding": 5,
       "trivia": 2,
       "system": 0,
       "debug": 1
     },
     "google": {
-      "all": 47,
-      "coding": 15,
+      "all": 48,
+      "coding": 16,
       "trivia": 32,
       "system": 0,
       "debug": 0
     },
     "intuit": {
-      "all": 11,
-      "coding": 10,
+      "all": 12,
+      "coding": 11,
       "trivia": 0,
       "system": 1,
       "debug": 0
     },
     "jpmorgan": {
-      "all": 10,
-      "coding": 3,
+      "all": 11,
+      "coding": 4,
       "trivia": 7,
       "system": 0,
       "debug": 0
     },
     "meta": {
-      "all": 52,
-      "coding": 19,
+      "all": 54,
+      "coding": 21,
       "trivia": 32,
       "system": 1,
       "debug": 0
     },
     "microsoft": {
-      "all": 20,
-      "coding": 7,
+      "all": 28,
+      "coding": 15,
       "trivia": 13,
       "system": 0,
       "debug": 0
@@ -1705,64 +1705,64 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "revolut": {
-      "all": 7,
-      "coding": 3,
+      "all": 8,
+      "coding": 4,
       "trivia": 4,
       "system": 0,
       "debug": 0
     },
     "servicenow": {
-      "all": 8,
-      "coding": 7,
+      "all": 14,
+      "coding": 13,
       "trivia": 0,
       "system": 1,
       "debug": 0
     },
     "shopee": {
-      "all": 42,
-      "coding": 12,
-      "trivia": 29,
+      "all": 47,
+      "coding": 16,
+      "trivia": 30,
       "system": 1,
       "debug": 0
     },
     "spotify": {
-      "all": 13,
-      "coding": 3,
+      "all": 14,
+      "coding": 4,
       "trivia": 10,
       "system": 0,
       "debug": 0
     },
     "stripe": {
-      "all": 7,
-      "coding": 3,
+      "all": 10,
+      "coding": 6,
       "trivia": 1,
       "system": 0,
       "debug": 3
     },
     "tesla": {
-      "all": 22,
-      "coding": 11,
+      "all": 25,
+      "coding": 14,
       "trivia": 10,
       "system": 1,
       "debug": 0
     },
     "uber": {
-      "all": 12,
-      "coding": 6,
+      "all": 15,
+      "coding": 9,
       "trivia": 4,
       "system": 2,
       "debug": 0
     },
     "verkada": {
-      "all": 8,
-      "coding": 5,
+      "all": 10,
+      "coding": 7,
       "trivia": 3,
       "system": 0,
       "debug": 0
     },
     "walmart": {
-      "all": 42,
-      "coding": 10,
+      "all": 52,
+      "coding": 20,
       "trivia": 31,
       "system": 1,
       "debug": 0

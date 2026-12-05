@@ -1,0 +1,163 @@
+{
+  "questionId": "js-islands-as-land-is-added",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertDimension(value, name) {\n  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {\n    throw new TypeError(`islandCounts expects ${name} to be a positive integer`);\n  }\n}\n\nfunction assertPositions(positions, rows, cols) {\n  if (!Array.isArray(positions)) {\n    throw new TypeError('islandCounts expects positions to be an array of [row, col] pairs');\n  }\n  for (let i = 0; i < positions.length; i++) {\n    const position = positions[i];\n    if (!Array.isArray(position) || position.length !== 2) {\n      throw new TypeError(`islandCounts expects position ${i} to be an array of two integers`);\n    }\n    const [row, col] = position;\n    if (!Number.isInteger(row) || !Number.isInteger(col)) {\n      throw new TypeError(`islandCounts expects position ${i} to hold two integers`);\n    }\n    if (row < 0 || row >= rows || col < 0 || col >= cols) {\n      throw new TypeError(`islandCounts expects position ${i} to lie inside the ${rows} x ${cols} grid`);\n    }\n  }\n}\n\nfunction islandCounts(rows, cols, positions) {\n  assertDimension(rows, 'rows');\n  assertDimension(cols, 'cols');\n  assertPositions(positions, rows, cols);\n  const parent = new Int32Array(rows * cols).fill(-1);\n  const size = new Int32Array(rows * cols);\n  const find = (start) => {\n    let cell = start;\n    while (parent[cell] !== cell) {\n      parent[cell] = parent[parent[cell]];\n      cell = parent[cell];\n    }\n    return cell;\n  };\n  const counts = [];\n  let islands = 0;\n  for (const [row, col] of positions) {\n    const cell = row * cols + col;\n    if (parent[cell] === -1) {\n      parent[cell] = cell;\n      size[cell] = 1;\n      islands++;\n      const neighbours = [];\n      if (row > 0) neighbours.push(cell - cols);\n      if (row < rows - 1) neighbours.push(cell + cols);\n      if (col > 0) neighbours.push(cell - 1);\n      if (col < cols - 1) neighbours.push(cell + 1);\n      for (const next of neighbours) {\n        if (parent[next] === -1) {\n          continue;\n        }\n        let a = find(cell);\n        let b = find(next);\n        if (a === b) {\n          continue;\n        }\n        if (size[a] < size[b]) {\n          [a, b] = [b, a];\n        }\n        parent[b] = a;\n        size[a] += size[b];\n        islands--;\n      }\n    }\n    counts.push(islands);\n  }\n  return counts;\n}\n\nexport default islandCounts;\n",
+      "nodes": [
+        {
+          "id": "d1-check-before-allocating",
+          "title": "Check every position before allocating the grid",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "  assertPositions(positions, rows, cols);"
+          },
+          "why": "A bad position anywhere in the list must throw a TypeError, and checking the whole list first means no work is done for a call that is going to fail.",
+          "alternative": "Check each position as the loop reaches it.",
+          "tradeoff": "Gives the same result for a pure function, but a check that runs after a repeat test can let a string such as '1' slip through as a repeat of 1."
+        },
+        {
+          "id": "d2-minus-one-is-water",
+          "title": "Mark water with -1 in a parent array",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "  const parent = new Int32Array(rows * cols).fill(-1);"
+          },
+          "why": "One typed array of rows * cols entries answers both 'is this cell land?' and 'which cell represents its island?', and a grid of at most a million cells fits easily.",
+          "alternative": "A Map keyed by cell number.",
+          "tradeoff": "A Map stores only the land cells, which suits huge sparse grids, but every lookup costs more than an array read."
+        },
+        {
+          "id": "d3-halve-the-path",
+          "title": "Point each visited cell at its grandparent while finding the root",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "      parent[cell] = parent[parent[cell]];"
+          },
+          "why": "Path halving shortens the trees on every lookup, and together with union by size it keeps each find close to constant time without recursion.",
+          "alternative": "A recursive find that compresses the whole path.",
+          "tradeoff": "Equally fast, but its recursion depth follows the tree height; union by size keeps that small, while an unbalanced union could make it deep."
+        },
+        {
+          "id": "d4-skip-existing-land",
+          "title": "Skip a position that is already land",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "    if (parent[cell] === -1) {"
+          },
+          "why": "A repeated cell is already part of an island; treating it as new would add an island or, by resetting its parent, cut it off from its island.",
+          "alternative": "Remove repeated positions before the loop.",
+          "tradeoff": "That changes the number of answers, and the result needs one count per position, repeats included."
+        },
+        {
+          "id": "d5-check-the-edge",
+          "title": "Look at a neighbour only when it lies inside the grid",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "      if (col < cols - 1) neighbours.push(cell + 1);"
+          },
+          "why": "In row-major numbering, cell + 1 from the last column is the first cell of the next row, so the column must be checked before treating it as a neighbour.",
+          "alternative": "Check only that cell + 1 is below rows * cols.",
+          "tradeoff": "That stays inside the array but joins the end of one row to the start of the next."
+        },
+        {
+          "id": "d6-merge-different-roots-only",
+          "title": "Merge only when the two roots differ",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "        if (a === b) {"
+          },
+          "why": "A cell that touches the same island on two sides finds the same root twice; only the first meeting is a merge, so only it lowers the count.",
+          "alternative": "Subtract one for every land neighbour.",
+          "tradeoff": "Undercounts whenever a cell closes a ring or fills the corner of a block."
+        },
+        {
+          "id": "d7-union-by-size",
+          "title": "Hang the smaller tree under the larger one",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "        if (size[a] < size[b]) {"
+          },
+          "why": "Attaching the smaller tree keeps every tree's height logarithmic in its size, which bounds the work of each find.",
+          "alternative": "Always attach the neighbour's root under the new cell.",
+          "tradeoff": "Simple, but a long line of additions can build a chain that every later find walks."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertDimension(value, name) {\n  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1) {\n    throw new TypeError(`islandCounts expects ${name} to be a positive integer`);\n  }\n}\n\nfunction assertPositions(positions, rows, cols) {\n  if (!Array.isArray(positions)) {\n    throw new TypeError('islandCounts expects positions to be an array of [row, col] pairs');\n  }\n  for (let i = 0; i < positions.length; i++) {\n    const position = positions[i];\n    if (!Array.isArray(position) || position.length !== 2) {\n      throw new TypeError(`islandCounts expects position ${i} to be an array of two integers`);\n    }\n    const [row, col] = position;\n    if (!Number.isInteger(row) || !Number.isInteger(col)) {\n      throw new TypeError(`islandCounts expects position ${i} to hold two integers`);\n    }\n    if (row < 0 || row >= rows || col < 0 || col >= cols) {\n      throw new TypeError(`islandCounts expects position ${i} to lie inside the ${rows} x ${cols} grid`);\n    }\n  }\n}\n\nfunction islandCounts(rows, cols, positions) {\n  assertDimension(rows, 'rows');\n  assertDimension(cols, 'cols');\n  assertPositions(positions, rows, cols);\n  const islandOf = new Map();\n  const members = new Map();\n  let nextLabel = 0;\n  const counts = [];\n  for (const [row, col] of positions) {\n    const cell = row * cols + col;\n    if (!islandOf.has(cell)) {\n      const touching = new Set();\n      const look = (inside, next) => {\n        if (inside && islandOf.has(next)) {\n          touching.add(islandOf.get(next));\n        }\n      };\n      look(row > 0, cell - cols);\n      look(row < rows - 1, cell + cols);\n      look(col > 0, cell - 1);\n      look(col < cols - 1, cell + 1);\n      let kept = -1;\n      for (const label of touching) {\n        if (kept === -1 || members.get(label).length > members.get(kept).length) {\n          kept = label;\n        }\n      }\n      if (kept === -1) {\n        kept = nextLabel++;\n        members.set(kept, []);\n      }\n      const keptCells = members.get(kept);\n      for (const label of touching) {\n        if (label === kept) {\n          continue;\n        }\n        for (const moved of members.get(label)) {\n          islandOf.set(moved, kept);\n          keptCells.push(moved);\n        }\n        members.delete(label);\n      }\n      islandOf.set(cell, kept);\n      keptCells.push(cell);\n    }\n    counts.push(members.size);\n  }\n  return counts;\n}\n\nexport default islandCounts;\n",
+      "nodes": [
+        {
+          "id": "d1-collect-distinct-labels",
+          "title": "Collect the distinct islands around the new cell",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "      const touching = new Set();"
+          },
+          "why": "A Set of labels turns 'touches the same island on two sides' into one entry, so the number of distinct entries is exactly the number of islands that merge.",
+          "alternative": "Count the land neighbours.",
+          "tradeoff": "Counts one island twice when the cell touches it on two sides."
+        },
+        {
+          "id": "d2-check-the-edge",
+          "title": "Look at a neighbour only when it lies inside the grid",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "      look(col < cols - 1, cell + 1);"
+          },
+          "why": "The edge test runs before the lookup, so the last cell of a row never sees the first cell of the next row as a neighbour.",
+          "alternative": "Look up cell + 1 without the column test.",
+          "tradeoff": "Joins cells across the row boundary of the numbering."
+        },
+        {
+          "id": "d3-keep-the-largest",
+          "title": "Let the largest touching island keep its label",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "        if (kept === -1 || members.get(label).length > members.get(kept).length) {"
+          },
+          "why": "Moving the smaller islands' cells into the largest one means a cell moves only when its island at least doubles, so no cell moves more than about log n times.",
+          "alternative": "Always keep the first touching island's label.",
+          "tradeoff": "Correct, but a growing island can be relabelled again and again, which turns the total work quadratic."
+        },
+        {
+          "id": "d4-move-the-members",
+          "title": "Move every cell of a smaller island into the kept one",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "          islandOf.set(moved, kept);"
+          },
+          "why": "Relabelling the member list keeps every land cell's label pointing at a live island, so the next lookup needs no chain of pointers.",
+          "alternative": "Leave old labels in place and record that one label now means another.",
+          "tradeoff": "That is a disjoint-set forest again, with the lookups it brings."
+        },
+        {
+          "id": "d5-count-the-live-islands",
+          "title": "Report the number of member lists still alive",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 71,
+            "snippet": "    counts.push(members.size);"
+          },
+          "why": "Each island owns exactly one member list, and merged islands delete theirs, so the size of the map is the island count with no separate counter to keep right.",
+          "alternative": "Keep a counter and adjust it on every addition and merge.",
+          "tradeoff": "Equivalent, with one more value that a missed update would put out of step."
+        }
+      ]
+    }
+  }
+}

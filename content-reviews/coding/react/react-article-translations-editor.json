@@ -1,0 +1,58 @@
+{
+  "id": "react-article-translations-editor",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "6e53f1399a9e6856450810dfa32ede2442632e522467d5607147c817ebca4eb5",
+  "pageHash": "f0712e01667d12628bee121b001ed7989df8da725423bf8442f008a159c6c1d3",
+  "checksHash": "a65e62c423650eba88d5679e90aadad5e309e1c1c32d883a8b155177efce3cad",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 8
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps, not tested: a body stored with the spaces typed around it, and a refused save that writes trimmed text back into the fields (the runner trims field values and texts before comparing, so those spaces cannot be read); a saved message left on screen by a refused save that follows a good one; and a good save that clears only the title message, leaving an earlier Body is required. on screen. The other wrong solutions the reviews found fail a check and are kept as wrong-solution fixtures.",
+    "B2": "The Tech focus bullets 'A count derived from saved data' and 'State keyed by language' name the topics the task practises; they do not describe code, and every behaviour the checks read is stated in the tasks.",
+    "B4": "Task 3 says Save trims both fields and that the errors go on a good save. The trim is checked where it can be seen: a title of exactly 80 characters typed with spaces around it is saved, and a body of only spaces counts as empty. A body saved with spaces around it cannot be told apart, because the runner trims field values before comparing. The body's message is checked to go when a refused save finds the body filled, but not on a good save.",
+    "C4": "tr-failed-save's name covers what it reads: after the good Russian save, a refused save leaves the typed title and body in the fields, and reopening Russian shows the stored title and body, so nothing new was stored; the Vietnamese refusal is checked the same way. The page's other rule for a refused save, no saved message, is not in the name and is not checked there."
+  }
+}

@@ -2,13 +2,15 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 
 /**
  * Waymo frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts); the prompts here are the answer guides of all six. The sources are public accounts
+ * (company-interview-processes.ts); the prompts here are the answer guides of the rows that carry one. The sources are public accounts
  * on PracHub, LeetCode, Blind and Taro and Waymo's hiring page. Nothing here is a leaked, confirmed or official Waymo
  * question, and one complete frontend loop cannot establish a fixed format.
  */
 const WAYMO_REPORT_URL =
   'https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process';
 const WAYMO_REPORT_LABEL = 'Public report: Waymo senior frontend engineer loop, May 2026';
+const WAYMO_1P3A_FE_2023_URL = 'https://www.1point3acres.com/bbs/thread-971650-1-1.html';
+const WAYMO_1P3A_FE_2023_LABEL = 'Public report: Waymo frontend engineer phone screen on 1point3acres, February 2023';
 const WAYMO_SWE_REPORT_URL = 'https://leetcode.com/discuss/post/7949696/';
 const WAYMO_SWE_REPORT_LABEL = 'Public report: Waymo software engineer loop on LeetCode, April 2026';
 
@@ -220,6 +222,32 @@ export const WAYMO_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         resourceLabel: 'Practice the React autocomplete starter',
         resourcePath: '/react/coding/react-autocomplete-search-starter',
         reportedRound: { label: WAYMO_REPORT_LABEL, url: WAYMO_REPORT_URL },
+      },
+      {
+        id: 'design-doc-review-and-data-service',
+        title: 'Review a design document, then write the service it describes',
+        statement:
+          'Read a short design document for an electric-vehicle charging app: ask the questions it leaves open, answer the ones other reviewers left, suggest changes that weigh distance, price and network, then implement the service that fetches the data it needs.',
+        whatThisMeasures:
+          'How you read a design that is not yours, its gaps, its trade-offs and the user it serves, and whether you can turn it into working code in the same hour.',
+        clarifyFirst: [
+          'Ask who the app is for: a driver who needs a charger now, or one planning a trip.',
+          'Ask what the document fixes and what it leaves to you, and whether your changes should stay inside its scope.',
+          'Ask which data exists and where it comes from: stations, prices, live availability, the charging network.',
+          'Ask how much of the service to build: fetch and shape only, or errors, cancellation and caching too.',
+        ],
+        strongAnswer: [
+          "Read the document once for intent and once for gaps, and comment by impact: the user's goal first, then data, then details.",
+          'Ask how the best charger is ranked when distance, price and network conflict, how stale availability may be, and what the app does when the API fails or the car is offline.',
+          'Suggest a ranking the user can see and adjust rather than a hidden score, and one change you would make to the data shape to support it.',
+          'Write the service as a typed function that fetches stations near a point, normalises units and shapes, handles errors and cancellation, and returns one stable shape for the UI.',
+          'Add a usage example or a small test, and say what you would add with more time: caching by area, retries, a stale-while-revalidate read.',
+        ],
+        commonMiss:
+          'Rewriting the document instead of reviewing it, or coding the service before agreeing what the best charger means.',
+        resourceLabel: 'Design a booking frontend with server-priced offers and local availability (Premium)',
+        resourcePath: '/system-design/car-rental-booking-frontend',
+        reportedRound: { label: WAYMO_1P3A_FE_2023_LABEL, url: WAYMO_1P3A_FE_2023_URL },
       },
     ],
   },

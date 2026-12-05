@@ -1,0 +1,127 @@
+{
+  "questionId": "js-common-substring-and-minimum-window",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertStrings(first, second, name) {\n  if (typeof first !== 'string' || typeof second !== 'string') {\n    throw new TypeError(`${name} expects two strings`);\n  }\n}\n\nfunction longestCommonSubstring(a, b) {\n  assertStrings(a, b, 'longestCommonSubstring');\n  let bestLength = 0;\n  let bestEnd = 0;\n  let previous = new Int32Array(b.length + 1);\n  let current = new Int32Array(b.length + 1);\n  for (let i = 1; i <= a.length; i++) {\n    const char = a[i - 1];\n    for (let j = 1; j <= b.length; j++) {\n      current[j] = char === b[j - 1] ? previous[j - 1] + 1 : 0;\n      if (current[j] > bestLength) {\n        bestLength = current[j];\n        bestEnd = i;\n      }\n    }\n    [previous, current] = [current, previous];\n  }\n  return a.slice(bestEnd - bestLength, bestEnd);\n}\n\nfunction minimumWindow(text, required) {\n  assertStrings(text, required, 'minimumWindow');\n  if (required.length === 0) {\n    return '';\n  }\n  const need = new Map();\n  for (let i = 0; i < required.length; i++) {\n    need.set(required[i], (need.get(required[i]) ?? 0) + 1);\n  }\n  let missing = required.length;\n  let bestStart = 0;\n  let bestLength = Infinity;\n  let left = 0;\n  for (let right = 0; right < text.length; right++) {\n    const entering = text[right];\n    if (need.has(entering)) {\n      if (need.get(entering) > 0) {\n        missing--;\n      }\n      need.set(entering, need.get(entering) - 1);\n    }\n    while (missing === 0) {\n      if (right - left + 1 < bestLength) {\n        bestLength = right - left + 1;\n        bestStart = left;\n      }\n      const leaving = text[left];\n      if (need.has(leaving)) {\n        need.set(leaving, need.get(leaving) + 1);\n        if (need.get(leaving) > 0) {\n          missing++;\n        }\n      }\n      left++;\n    }\n  }\n  return bestLength === Infinity ? '' : text.slice(bestStart, bestStart + bestLength);\n}\n\nconst substrings = { longestCommonSubstring, minimumWindow };\nexport default substrings;\n",
+      "nodes": [
+        {
+          "id": "d1-extend-the-diagonal",
+          "title": "Extend the match ending one step back on both texts",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "      current[j] = char === b[j - 1] ? previous[j - 1] + 1 : 0;"
+          },
+          "why": "A common substring that ends at a[i - 1] and b[j - 1] is a common substring ending one character earlier in both, plus this character; a mismatch ends every run, so the entry falls to 0.",
+          "alternative": "Take the maximum of the left and upper neighbours on a mismatch.",
+          "tradeoff": "That is the longest common subsequence, which may skip characters; a substring may not."
+        },
+        {
+          "id": "d2-keep-the-first-longest",
+          "title": "Record a run only when it is strictly longer",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "      if (current[j] > bestLength) {"
+          },
+          "why": "Rows are filled in order of the end position in a, so the first run that reaches the best length also starts first in a; a strict comparison keeps it on a tie.",
+          "alternative": "Use >= to keep the latest run.",
+          "tradeoff": "Same length, but the tie rule asks for the earliest start in a."
+        },
+        {
+          "id": "d3-two-rolling-rows",
+          "title": "Keep two rows and swap them",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "    [previous, current] = [current, previous];"
+          },
+          "why": "Each entry needs only the previous row, so two typed arrays of b.length + 1 entries replace the full table, and every entry of the reused row is overwritten before it is read.",
+          "alternative": "Allocate the full n by m table.",
+          "tradeoff": "Four million entries for two 2,000-character texts; the rows need four thousand."
+        },
+        {
+          "id": "d4-count-what-is-missing",
+          "title": "Count the characters still missing",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "  let missing = required.length;"
+          },
+          "why": "One number says whether the window holds everything: it drops when a needed character enters and rises when one leaves, so the check is constant time instead of comparing every count.",
+          "alternative": "Compare the window's counts with the required counts on every step.",
+          "tradeoff": "Correct, but each comparison costs one step per distinct character."
+        },
+        {
+          "id": "d5-shrink-while-valid",
+          "title": "Shrink from the left for as long as nothing is missing",
+          "anchor": {
+            "lineStart": 48,
+            "lineEnd": 48,
+            "snippet": "    while (missing === 0) {"
+          },
+          "why": "For each right edge, the shortest valid window ends there with the left edge as far right as it can go; shrinking until a character goes missing finds it, and the left edge never moves back, so the whole scan is linear.",
+          "alternative": "Shrink at most one step per new character.",
+          "tradeoff": "That leaves windows longer than necessary and misses the minimum."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertStrings(first, second, name) {\n  if (typeof first !== 'string' || typeof second !== 'string') {\n    throw new TypeError(`${name} expects two strings`);\n  }\n}\nconst BASE = 131;\nconst MOD = 2147483647;\n\n// The smallest start in a of a substring of this length that also occurs in b, or -1.\nfunction firstSharedStart(a, b, length) {\n  if (length === 0) {\n    return 0;\n  }\n  let power = 1;\n  for (let k = 1; k < length; k++) {\n    power = (power * BASE) % MOD;\n  }\n  const startsByHash = new Map();\n  let hash = 0;\n  for (let j = 0; j < b.length; j++) {\n    if (j >= length) {\n      hash = (hash - ((b.charCodeAt(j - length) * power) % MOD) + MOD) % MOD;\n    }\n    hash = (hash * BASE + b.charCodeAt(j)) % MOD;\n    if (j >= length - 1) {\n      const starts = startsByHash.get(hash) ?? [];\n      starts.push(j - length + 1);\n      startsByHash.set(hash, starts);\n    }\n  }\n  hash = 0;\n  for (let i = 0; i < a.length; i++) {\n    if (i >= length) {\n      hash = (hash - ((a.charCodeAt(i - length) * power) % MOD) + MOD) % MOD;\n    }\n    hash = (hash * BASE + a.charCodeAt(i)) % MOD;\n    const start = i - length + 1;\n    const candidates = start >= 0 ? startsByHash.get(hash) : undefined;\n    if (candidates && candidates.some((other) => a.startsWith(b.slice(other, other + length), start))) {\n      return start;\n    }\n  }\n  return -1;\n}\n\nfunction longestCommonSubstring(a, b) {\n  assertStrings(a, b, 'longestCommonSubstring');\n  let low = 0;\n  let high = Math.min(a.length, b.length);\n  while (low < high) {\n    const middle = Math.ceil((low + high) / 2);\n    if (firstSharedStart(a, b, middle) >= 0) {\n      low = middle;\n    } else {\n      high = middle - 1;\n    }\n  }\n  const start = firstSharedStart(a, b, low);\n  return a.slice(start, start + low);\n}\n\n// The smallest start of a window of this length that holds every required character, or -1.\nfunction firstWindowStart(text, need, kinds, length) {\n  const counts = new Int32Array(65536);\n  let satisfied = 0;\n  for (let i = 0; i < text.length; i++) {\n    const entering = text.charCodeAt(i);\n    counts[entering]++;\n    if (need[entering] > 0 && counts[entering] === need[entering]) {\n      satisfied++;\n    }\n    if (i >= length) {\n      const leaving = text.charCodeAt(i - length);\n      if (need[leaving] > 0 && counts[leaving] === need[leaving]) {\n        satisfied--;\n      }\n      counts[leaving]--;\n    }\n    if (i >= length - 1 && satisfied === kinds) {\n      return i - length + 1;\n    }\n  }\n  return -1;\n}\n\nfunction minimumWindow(text, required) {\n  assertStrings(text, required, 'minimumWindow');\n  if (required.length === 0 || required.length > text.length) {\n    return '';\n  }\n  const need = new Int32Array(65536);\n  let kinds = 0;\n  for (let i = 0; i < required.length; i++) {\n    if (need[required.charCodeAt(i)]++ === 0) {\n      kinds++;\n    }\n  }\n  if (firstWindowStart(text, need, kinds, text.length) < 0) {\n    return '';\n  }\n  let low = required.length;\n  let high = text.length;\n  while (low < high) {\n    const middle = Math.floor((low + high) / 2);\n    if (firstWindowStart(text, need, kinds, middle) >= 0) {\n      high = middle;\n    } else {\n      low = middle + 1;\n    }\n  }\n  const start = firstWindowStart(text, need, kinds, low);\n  return text.slice(start, start + low);\n}\n\nconst substrings = { longestCommonSubstring, minimumWindow };\nexport default substrings;\n",
+      "nodes": [
+        {
+          "id": "d1-monotone-length-test",
+          "title": "Binary search the length of the common substring",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "    if (firstSharedStart(a, b, middle) >= 0) {"
+          },
+          "why": "If the texts share a substring of length L, they share one of every shorter length, so the lengths that work form a prefix and binary search finds the longest in a logarithmic number of checks.",
+          "alternative": "Try every length from the longest down.",
+          "tradeoff": "Linear in the number of lengths; binary search needs about eleven checks for 2,000 characters."
+        },
+        {
+          "id": "d2-confirm-hash-matches",
+          "title": "Confirm a hash match by comparing the characters",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "    if (candidates && candidates.some((other) => a.startsWith(b.slice(other, other + length), start))) {"
+          },
+          "why": "Different substrings can share a hash; comparing the characters before returning keeps the answer exact, and scanning a from the left returns the first start in a.",
+          "alternative": "Trust the hash.",
+          "tradeoff": "Faster by a constant, but a collision would return a substring that is not common."
+        },
+        {
+          "id": "d3-fixed-size-window-check",
+          "title": "Check one length with a window of fixed size",
+          "anchor": {
+            "lineStart": 79,
+            "lineEnd": 79,
+            "snippet": "    if (i >= length - 1 && satisfied === kinds) {"
+          },
+          "why": "A window of exactly this length slides one character at a time; counting how many required characters are fully present answers each position in constant time.",
+          "alternative": "A window that grows and shrinks, as in approach 1.",
+          "tradeoff": "One linear scan answers the whole question there; here each length costs a scan, in exchange for a simpler check."
+        },
+        {
+          "id": "d4-smallest-length-that-works",
+          "title": "Binary search the shortest window length",
+          "anchor": {
+            "lineStart": 105,
+            "lineEnd": 105,
+            "snippet": "    if (firstWindowStart(text, need, kinds, middle) >= 0) {"
+          },
+          "why": "A window that holds everything still does when it grows by one, so the lengths that work form a suffix and binary search finds the shortest; the first start of that length is the leftmost answer.",
+          "alternative": "Try every length from required.length up.",
+          "tradeoff": "Quadratic on a long text whose answer is long; binary search keeps it to about seventeen scans of 100,000 characters."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "js-ways-to-climb-stairs",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "48b518e8c98bfae714afbdba55f6d620be208ceded756b94dcd0bfdc257233f6",
+  "pageHash": "2e1b97887e4982bb4003a773b935b86bd851e86b801a8d3f91bc1106db774e34",
+  "checksHash": "c5f4ce29d48d3050a01b22ebacf3c707b00858c76938c72e92b7538b0ed8541a",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "review",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 11,
+      "passedAllChecks": 11
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two gaps are left unchecked. The step-list check calls waysToClimbWith with a list whose sizes all fit the staircase, so a solution that removes oversized steps from the caller's array in place would pass. Step sizes beyond the safe-integer range are not tested, so a validator built on Number.isSafeInteger passes; a check with a step that large would also reject a correct answer that keeps a window as wide as the largest step, so such sizes stay outside the checks. B4: the multi-digit check feeds lists such as [4, 12] and [41, 2], which the page's rules already cover (any distinct positive integers, in any order); naming the mistake it catches on the page would point solvers at one implementation. NaN as a step size is not tested; the page's distinct-positive-integers rule covers it. B5: the item stays intermediate with the default time. No solver timings are recorded to set it from, and first-try passes by model solvers on a fully specified page say little about a person's time. C4: the multi-digit check's name describes its inputs rather than the mistake, for the same reason as B4. The step-list check groups shape, value and duplicate errors that all throw the same TypeError. The hint needles were checked locally: each is a substring of a current check name, and the default hint, which covers every failing check, includes the TypeError rules.",
+    "B4": "A4: two gaps are left unchecked. The step-list check calls waysToClimbWith with a list whose sizes all fit the staircase, so a solution that removes oversized steps from the caller's array in place would pass. Step sizes beyond the safe-integer range are not tested, so a validator built on Number.isSafeInteger passes; a check with a step that large would also reject a correct answer that keeps a window as wide as the largest step, so such sizes stay outside the checks. B4: the multi-digit check feeds lists such as [4, 12] and [41, 2], which the page's rules already cover (any distinct positive integers, in any order); naming the mistake it catches on the page would point solvers at one implementation. NaN as a step size is not tested; the page's distinct-positive-integers rule covers it. B5: the item stays intermediate with the default time. No solver timings are recorded to set it from, and first-try passes by model solvers on a fully specified page say little about a person's time. C4: the multi-digit check's name describes its inputs rather than the mistake, for the same reason as B4. The step-list check groups shape, value and duplicate errors that all throw the same TypeError. The hint needles were checked locally: each is a substring of a current check name, and the default hint, which covers every failing check, includes the TypeError rules.",
+    "B5": "A4: two gaps are left unchecked. The step-list check calls waysToClimbWith with a list whose sizes all fit the staircase, so a solution that removes oversized steps from the caller's array in place would pass. Step sizes beyond the safe-integer range are not tested, so a validator built on Number.isSafeInteger passes; a check with a step that large would also reject a correct answer that keeps a window as wide as the largest step, so such sizes stay outside the checks. B4: the multi-digit check feeds lists such as [4, 12] and [41, 2], which the page's rules already cover (any distinct positive integers, in any order); naming the mistake it catches on the page would point solvers at one implementation. NaN as a step size is not tested; the page's distinct-positive-integers rule covers it. B5: the item stays intermediate with the default time. No solver timings are recorded to set it from, and first-try passes by model solvers on a fully specified page say little about a person's time. C4: the multi-digit check's name describes its inputs rather than the mistake, for the same reason as B4. The step-list check groups shape, value and duplicate errors that all throw the same TypeError. The hint needles were checked locally: each is a substring of a current check name, and the default hint, which covers every failing check, includes the TypeError rules.",
+    "C4": "A4: two gaps are left unchecked. The step-list check calls waysToClimbWith with a list whose sizes all fit the staircase, so a solution that removes oversized steps from the caller's array in place would pass. Step sizes beyond the safe-integer range are not tested, so a validator built on Number.isSafeInteger passes; a check with a step that large would also reject a correct answer that keeps a window as wide as the largest step, so such sizes stay outside the checks. B4: the multi-digit check feeds lists such as [4, 12] and [41, 2], which the page's rules already cover (any distinct positive integers, in any order); naming the mistake it catches on the page would point solvers at one implementation. NaN as a step size is not tested; the page's distinct-positive-integers rule covers it. B5: the item stays intermediate with the default time. No solver timings are recorded to set it from, and first-try passes by model solvers on a fully specified page say little about a person's time. C4: the multi-digit check's name describes its inputs rather than the mistake, for the same reason as B4. The step-list check groups shape, value and duplicate errors that all throw the same TypeError. The hint needles were checked locally: each is a substring of a current check name, and the default hint, which covers every failing check, includes the TypeError rules."
+  }
+}

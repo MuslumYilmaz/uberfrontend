@@ -1,0 +1,127 @@
+{
+  "questionId": "js-first-missing-positive",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertIntegers(nums, name) {\n  if (!Array.isArray(nums)) {\n    throw new TypeError(`${name} expects an array of integers`);\n  }\n  for (const value of nums) {\n    if (typeof value !== 'number' || !Number.isInteger(value)) {\n      throw new TypeError(`${name} expects an array of integers`);\n    }\n  }\n}\n\nfunction firstMissingPositive(nums) {\n  assertIntegers(nums, 'firstMissingPositive');\n  const present = new Set(nums);\n  let candidate = 1;\n  while (present.has(candidate)) {\n    candidate++;\n  }\n  return candidate;\n}\n\nfunction firstMissingPositiveInPlace(nums) {\n  assertIntegers(nums, 'firstMissingPositiveInPlace');\n  const n = nums.length;\n  for (let i = 0; i < n; i++) {\n    while (nums[i] >= 1 && nums[i] <= n && nums[nums[i] - 1] !== nums[i]) {\n      const target = nums[i] - 1;\n      [nums[i], nums[target]] = [nums[target], nums[i]];\n    }\n  }\n  for (let i = 0; i < n; i++) {\n    if (nums[i] !== i + 1) {\n      return i + 1;\n    }\n  }\n  return n + 1;\n}\n\nconst missingPositive = { firstMissingPositive, firstMissingPositiveInPlace };\nexport default missingPositive;\n",
+      "nodes": [
+        {
+          "id": "d1-count-up-from-one",
+          "title": "Count up from 1 against a Set",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "  while (present.has(candidate)) {"
+          },
+          "why": "The answer is the first positive the Set lacks, and the loop can run at most n + 1 times because n numbers cannot cover more than n positives.",
+          "alternative": "Sort a copy and scan.",
+          "tradeoff": "O(n log n) and a copy; the Set is linear and leaves the input alone for free."
+        },
+        {
+          "id": "d2-only-values-that-fit-a-slot",
+          "title": "Move only values that name a slot",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "    while (nums[i] >= 1 && nums[i] <= n && nums[nums[i] - 1] !== nums[i]) {"
+          },
+          "why": "A value v in 1..n belongs at index v - 1; anything else cannot affect the answer and is left where it is. Checking that the target slot does not already hold v stops the loop on duplicates instead of spinning.",
+          "alternative": "Mark presence by flipping signs.",
+          "tradeoff": "Sign marking needs the non-positive numbers moved aside first and the signs restored afterwards, as approach 2 does; the swap leaves nothing to undo."
+        },
+        {
+          "id": "d3-swap-into-place",
+          "title": "Swap the value into its slot and look at what came back",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "      [nums[i], nums[target]] = [nums[target], nums[i]];"
+          },
+          "why": "The swap puts one value in its final slot for good, and the value that arrives at i is handled by the same loop, so every value moves at most once and the pass stays linear.",
+          "alternative": "Copy to a new array indexed by value.",
+          "tradeoff": "Linear too, but it uses O(n) extra memory, which the question forbids."
+        },
+        {
+          "id": "d4-first-slot-without-its-number",
+          "title": "Report the first slot that does not hold its own number",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "    if (nums[i] !== i + 1) {"
+          },
+          "why": "After placement, slot i holds i + 1 exactly when i + 1 was present, so the first mismatch is the smallest missing positive.",
+          "alternative": "Return n + 1 only when the array is a permutation of 1..n.",
+          "tradeoff": "That is what the final return does; the loop finds every earlier answer."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertIntegers(nums, name) {\n  if (!Array.isArray(nums)) {\n    throw new TypeError(`${name} expects an array of integers`);\n  }\n  for (const value of nums) {\n    if (typeof value !== 'number' || !Number.isInteger(value)) {\n      throw new TypeError(`${name} expects an array of integers`);\n    }\n  }\n}\n\nfunction firstMissingPositive(nums) {\n  assertIntegers(nums, 'firstMissingPositive');\n  const seen = new Array(nums.length + 2).fill(false);\n  for (const value of nums) {\n    if (value >= 1 && value <= nums.length) {\n      seen[value] = true;\n    }\n  }\n  let candidate = 1;\n  while (seen[candidate]) {\n    candidate++;\n  }\n  return candidate;\n}\n\nfunction firstMissingPositiveInPlace(nums) {\n  assertIntegers(nums, 'firstMissingPositiveInPlace');\n  // Swap the positive numbers to the front; only they can mark anything.\n  let k = 0;\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] > 0) {\n      [nums[i], nums[k]] = [nums[k], nums[i]];\n      k++;\n    }\n  }\n  // Mark value v as present by making the number at index v - 1 negative.\n  for (let i = 0; i < k; i++) {\n    const value = Math.abs(nums[i]);\n    if (value <= k && nums[value - 1] > 0) {\n      nums[value - 1] = -nums[value - 1];\n    }\n  }\n  let answer = k + 1;\n  for (let i = 0; i < k; i++) {\n    if (nums[i] > 0) {\n      answer = i + 1;\n      break;\n    }\n  }\n  // Every marked number was positive before, so the absolute value restores it.\n  for (let i = 0; i < k; i++) {\n    nums[i] = Math.abs(nums[i]);\n  }\n  return answer;\n}\n\nconst missingPositive = { firstMissingPositive, firstMissingPositiveInPlace };\nexport default missingPositive;\n",
+      "nodes": [
+        {
+          "id": "d1-size-the-table-by-length",
+          "title": "Size the table by the length, not by the values",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "  const seen = new Array(nums.length + 2).fill(false);"
+          },
+          "why": "Only values in 1..n matter, so n + 2 entries are enough; sizing by the largest value would allocate by 1e15 for a two-element array.",
+          "alternative": "A Set as in approach 1.",
+          "tradeoff": "Equivalent cost; the table makes the 1..n bound explicit."
+        },
+        {
+          "id": "d2-mark-only-small-values",
+          "title": "Mark only values from 1 to n",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "    if (value >= 1 && value <= nums.length) {"
+          },
+          "why": "Writing seen[value] for a huge or negative value would index outside the table; the guard keeps the table small and the write safe.",
+          "alternative": "Filter the array first.",
+          "tradeoff": "An extra pass and an extra array for the same check."
+        },
+        {
+          "id": "d3-positives-to-the-front",
+          "title": "Swap the positive numbers to the front",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "      [nums[i], nums[k]] = [nums[k], nums[i]];"
+          },
+          "why": "Only positive numbers can be the answer's witnesses, and keeping zeros and negatives out of the first k slots means every number the marking pass touches was positive, so its sign can carry one bit and be restored exactly.",
+          "alternative": "Replace zeros and negatives with k + 1.",
+          "tradeoff": "Simpler, but those numbers are lost and the array no longer holds the same values."
+        },
+        {
+          "id": "d4-mark-with-a-sign",
+          "title": "Mark value v by negating the number at index v - 1",
+          "anchor": {
+            "lineStart": 41,
+            "lineEnd": 41,
+            "snippet": "      nums[value - 1] = -nums[value - 1];"
+          },
+          "why": "The sign is a free bit in every positive slot; reading Math.abs keeps the original value usable while the mark is in place, and the > 0 check stops a duplicate from flipping a mark back.",
+          "alternative": "A boolean table as in firstMissingPositive.",
+          "tradeoff": "Clearer, but it is n extra entries, which the in-place version may not use."
+        },
+        {
+          "id": "d5-restore-the-signs",
+          "title": "Restore every sign before returning",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "    nums[i] = Math.abs(nums[i]);"
+          },
+          "why": "The caller must get back the same numbers, possibly reordered; since every marked number was positive before, the absolute value undoes each mark.",
+          "alternative": "Leave the marks in place.",
+          "tradeoff": "One pass shorter, but the array then holds different numbers, which breaks the contract."
+        }
+      ]
+    }
+  }
+}

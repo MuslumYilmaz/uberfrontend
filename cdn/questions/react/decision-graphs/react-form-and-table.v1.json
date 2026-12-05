@@ -1,0 +1,85 @@
+{
+  "questionId": "react-form-and-table",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useRef, useState } from 'react';\nimport './App.css';\n\nexport type Room = 'Single' | 'Double' | 'Suite';\n\nexport type Booking = {\n  id: number;\n  name: string;\n  email: string;\n  nights: number;\n  room: Room;\n};\n\n/** The room types, in the order the form offers them. */\nexport const ROOMS: Room[] = ['Single', 'Double', 'Suite'];\n\n/** The bookings the table starts with, in the order they were made. */\nexport const INITIAL_BOOKINGS: Booking[] = [\n  { id: 1, name: 'Maria Lopez', email: 'maria@example.com', nights: 3, room: 'Double' },\n  { id: 2, name: 'ahmed khan', email: 'ahmed@example.com', nights: 10, room: 'Single' },\n  { id: 3, name: 'Chen Wei', email: 'chen@example.com', nights: 9, room: 'Suite' },\n];\n\ntype Form = { name: string; email: string; nights: string; room: string };\ntype Errors = Partial<Record<keyof Form, string>>;\ntype SortKey = 'name' | 'nights';\ntype Sort = { key: SortKey; direction: 'ascending' | 'descending' } | null;\n\nconst EMPTY_FORM: Form = { name: '', email: '', nights: '', room: '' };\n\nfunction validate(form: Form): Errors {\n  const errors: Errors = {};\n  const name = form.name.trim();\n  if (name.length < 2 || name.length > 40) errors.name = 'Enter a name of 2 to 40 characters.';\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email.trim())) errors.email = 'Enter a valid email address.';\n  const nights = form.nights.trim();\n  if (!/^\\d+$/.test(nights) || Number(nights) < 1 || Number(nights) > 30) {\n    errors.nights = 'Nights must be a whole number from 1 to 30.';\n  }\n  if (form.room === '') errors.room = 'Choose a room.';\n  return errors;\n}\n\nfunction compare(a: Booking, b: Booking, key: SortKey): number {\n  if (key === 'nights') return a.nights - b.nights;\n  return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });\n}\n\nexport default function App() {\n  const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);\n  const [form, setForm] = useState<Form>(EMPTY_FORM);\n  const [errors, setErrors] = useState<Errors>({});\n  const [sort, setSort] = useState<Sort>(null);\n  const nextId = useRef(INITIAL_BOOKINGS.length + 1);\n\n  // The rows are a sorted copy, so the stored order never changes and a new booking lands in its sorted place.\n  const rows =\n    sort === null\n      ? bookings\n      : [...bookings].sort((a, b) => compare(a, b, sort.key) * (sort.direction === 'ascending' ? 1 : -1));\n\n  const update = (field: keyof Form) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>\n    setForm((current) => ({ ...current, [field]: event.target.value }));\n\n  const submit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    const found = validate(form);\n    setErrors(found);\n    if (Object.keys(found).length > 0) return;\n    const id = nextId.current;\n    nextId.current += 1;\n    const booking: Booking = {\n      id,\n      name: form.name.trim(),\n      email: form.email.trim(),\n      nights: Number(form.nights.trim()),\n      room: form.room as Room,\n    };\n    setBookings((current) => [...current, booking]);\n    setForm(EMPTY_FORM);\n  };\n\n  const sortBy = (key: SortKey) =>\n    setSort((current) =>\n      current?.key === key && current.direction === 'ascending' ? { key, direction: 'descending' } : { key, direction: 'ascending' },\n    );\n\n  const remove = (id: number) => setBookings((current) => current.filter((booking) => booking.id !== id));\n\n  const ariaSort = (key: SortKey) => (sort?.key === key ? sort.direction : undefined);\n\n  return (\n    <main className=\"bookings-page\">\n      <h1 className=\"page-title\">Bookings</h1>\n      <form className=\"booking-form\" noValidate onSubmit={submit}>\n        <label className=\"field\">\n          <span className=\"field-label\">Guest name</span>\n          <input className=\"guest-name\" value={form.name} onChange={update('name')} />\n        </label>\n        {errors.name && <p className=\"field-error name-error\">{errors.name}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Email</span>\n          <input className=\"email\" inputMode=\"email\" value={form.email} onChange={update('email')} />\n        </label>\n        {errors.email && <p className=\"field-error email-error\">{errors.email}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Nights</span>\n          <input className=\"nights\" inputMode=\"numeric\" value={form.nights} onChange={update('nights')} />\n        </label>\n        {errors.nights && <p className=\"field-error nights-error\">{errors.nights}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Room</span>\n          <select className=\"room\" value={form.room} onChange={update('room')}>\n            <option value=\"\">Choose a room</option>\n            {ROOMS.map((room) => (\n              <option key={room} value={room}>\n                {room}\n              </option>\n            ))}\n          </select>\n        </label>\n        {errors.room && <p className=\"field-error room-error\">{errors.room}</p>}\n        <button type=\"submit\" className=\"add\">\n          Add booking\n        </button>\n      </form>\n      <table className=\"bookings\">\n        <thead>\n          <tr>\n            <th className=\"col-name\" aria-sort={ariaSort('name')}>\n              <button type=\"button\" className=\"sort-name\" onClick={() => sortBy('name')}>\n                Name\n              </button>\n            </th>\n            <th className=\"col-email\">Email</th>\n            <th className=\"col-nights\" aria-sort={ariaSort('nights')}>\n              <button type=\"button\" className=\"sort-nights\" onClick={() => sortBy('nights')}>\n                Nights\n              </button>\n            </th>\n            <th className=\"col-room\">Room</th>\n            <th className=\"col-actions\">Actions</th>\n          </tr>\n        </thead>\n        <tbody>\n          {rows.map((booking) => (\n            <tr key={booking.id} className=\"booking-row\">\n              <td className=\"cell-name\">{booking.name}</td>\n              <td className=\"cell-email\">{booking.email}</td>\n              <td className=\"cell-nights\">{booking.nights}</td>\n              <td className=\"cell-room\">{booking.room}</td>\n              <td>\n                <button\n                  type=\"button\"\n                  className=\"remove\"\n                  aria-label={`Remove ${booking.name}`}\n                  onClick={() => remove(booking.id)}\n                >\n                  Remove\n                </button>\n              </td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n      {bookings.length === 0 && <p className=\"empty\">No bookings yet.</p>}\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-validate",
+          "title": "One function returns every message",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "function validate(form: Form): Errors {"
+          },
+          "why": "Checking all four fields in one pass shows every problem at once, and the same function can later run on change as well.",
+          "alternative": "Check fields one by one and stop at the first problem.",
+          "tradeoff": "Shorter, but the user fixes one field, submits, and meets the next message."
+        },
+        {
+          "id": "n2-trim-first",
+          "title": "Trim before checking",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "  const name = form.name.trim();"
+          },
+          "why": "Spaces typed around a name are not part of it, so `  A  ` is one character and too short.",
+          "alternative": "Check the raw value.",
+          "tradeoff": "Then three spaces and a letter pass as a name."
+        },
+        {
+          "id": "n3-digits-only",
+          "title": "Nights must be digits",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "  if (!/^\\d+$/.test(nights) || Number(nights) < 1 || Number(nights) > 30) {"
+          },
+          "why": "A digits-only pattern refuses `2.5`, `two` and an empty field before the range check, so only whole numbers from 1 to 30 pass.",
+          "alternative": "`parseInt` and a range check.",
+          "tradeoff": "`parseInt('2.5')` is 2, so a fraction would pass as a whole number."
+        },
+        {
+          "id": "n4-sorted-copy",
+          "title": "Rows are a sorted copy",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "  const rows ="
+          },
+          "why": "Deriving the rows from the bookings and the sort on every render keeps the stored order intact and puts a new booking straight into its sorted place.",
+          "alternative": "Sort the stored array when a header is clicked.",
+          "tradeoff": "Simpler to read, but a booking added later goes last until the next click, and the original order is lost."
+        },
+        {
+          "id": "n5-toggle",
+          "title": "A second click flips the direction",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "  const sortBy = (key: SortKey) =>"
+          },
+          "why": "The sort is one value, a column and a direction, so the toggle is a single comparison with the current sort.",
+          "alternative": "Separate state for the column and for the direction.",
+          "tradeoff": "Two updates per click that must stay in step."
+        },
+        {
+          "id": "n6-remove-by-id",
+          "title": "Remove by id",
+          "anchor": {
+            "lineStart": 88,
+            "lineEnd": 88,
+            "snippet": "  const remove = (id: number) => setBookings((current) => current.filter((booking) => booking.id !== id));"
+          },
+          "why": "A row's position on screen is its place in the sorted copy, not in the stored list; filtering by an id that only one booking has, taken from a counter that only grows, removes the right booking in any order and after any removals.",
+          "alternative": "Remove by the index from `map`, or number new bookings by the list's length.",
+          "tradeoff": "The index works only while the table is unsorted, and a length-based id repeats an id still in use once a booking has been removed."
+        }
+      ]
+    }
+  }
+}

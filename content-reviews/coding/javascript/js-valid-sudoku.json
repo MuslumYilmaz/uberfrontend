@@ -1,0 +1,55 @@
+{
+  "id": "js-valid-sudoku",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "eb1992002838fd18b05772cf0f28f68cbfa170b6dfca452b498bc1deecffd524",
+  "pageHash": "1e431f7a6d35e776bfe0a52efea9a746a7835a1280598404171e7d7dbe646bf7",
+  "checksHash": "5abf5b0dbe486548c0add7d9801288e62a8c9537c7911fdc8e26416c732073ba",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two gaps stay open. The hand-written row and column repeats sit away from the last row and the last column, so an off-by-one that skips row 8 or column 8 in isValidSudoku is caught only when a generated board happens to copy a digit there; a skip of row 8 in isValidSudoku alone passes every check. The generated check asserts that both cells of the copied digit are listed and that the list is sorted without repeats, not the whole list, because building the exact list in the visible test would mean writing a second full solution there; extra cells and box-only conflicts outside the hand-written boxes are caught only by the fixed cases. All eight hint needles were checked locally against the current check names, and the default hint says to check every row and cell before answering."
+  }
+}

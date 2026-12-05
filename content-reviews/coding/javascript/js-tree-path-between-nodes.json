@@ -1,0 +1,56 @@
+{
+  "id": "js-tree-path-between-nodes",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bd6a61722300e0f86bdbb1a0e7d8ff7d61d753188e9f341036e0df74932f86ae",
+  "pageHash": "d9589027de16d7604dd032d3149412002880448a20d87f18a757167619d6128d",
+  "checksHash": "b141743a74b3a4adcf2776d0a70dd007b9e8565a38b317e52bfc6676d4892c6a",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two gaps stay known. A solution that checks the whole tree only when both nodes are found would answer null or [] for a missing node in a malformed tree; the checks combine a bad child with found nodes, with an empty tree and with a tree that turned bad between calls, but not with a missing node. Work that does not read left or right, such as copying the route array at every node, stays inside the read budget; like any slow answer, it is only stopped by the site's time limit of about a second per check, which the Node fixture runner cannot apply to synchronous code. B4: 'well under a second' rests on that site limit and on the read budget, since the checks use no clock. The TypeError rules are sampled with the kinds the page lists: missing and undefined children, numbers, strings and booleans as children, and null, undefined, numbers, strings and booleans as a or b; bigint, symbol and function values fall under the same rule but are not sampled.",
+    "B4": "A4: two gaps stay known. A solution that checks the whole tree only when both nodes are found would answer null or [] for a missing node in a malformed tree; the checks combine a bad child with found nodes, with an empty tree and with a tree that turned bad between calls, but not with a missing node. Work that does not read left or right, such as copying the route array at every node, stays inside the read budget; like any slow answer, it is only stopped by the site's time limit of about a second per check, which the Node fixture runner cannot apply to synchronous code. B4: 'well under a second' rests on that site limit and on the read budget, since the checks use no clock. The TypeError rules are sampled with the kinds the page lists: missing and undefined children, numbers, strings and booleans as children, and null, undefined, numbers, strings and booleans as a or b; bigint, symbol and function values fall under the same rule but are not sampled."
+  }
+}

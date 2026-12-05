@@ -1,0 +1,56 @@
+{
+  "id": "js-product-of-others-and-rotate",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0e01424d77c340d6ff9047e6e9b9f4cb6e87ae87564e138326750879a3de58bd",
+  "pageHash": "6e26ebb82fed0af79af2355b9f8a79050f449bf9b7a8201eea5f667b06d6d508",
+  "checksHash": "1553f3a66d5494204b66917a943a1156be44287ca168d3ac2c0e996eb0f797c4",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "review",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision of the checks: arrays with holes are not sampled, so validation that skips holes passes; products above 2 ** 24 are not sampled, so results rounded through 32-bit floats pass; rotations never see decimals or values beyond 2 ** 31. A shift that truncates k fails the three rotation checks that hold the large-k cases, which test one rule on both rotate functions. The page no longer claims constant extra memory, because no check could measure it reliably.",
+    "B5": "All six blind solver runs across the two page versions passed every check on the first try, haiku included. There is no timing data, so the easy rating and the default time stay; reviewers suggest intermediate or about 30 minutes, which is left to the maintainer."
+  }
+}

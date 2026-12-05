@@ -1,0 +1,56 @@
+{
+  "id": "js-landing-and-meeting-times",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "092f420fc8e84f2298a4c090b400b76bec0550962c1264c6b2ae740b6073252c",
+  "pageHash": "7cc0c4431551cef9bfb9b04d8dbbda26fe09ce7cbafbbd450e2174287f4dbdd8",
+  "checksHash": "72906259509e9e85589e98f163346766b394d0c7285398269c178cd88da14ed1",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A landing comparison with a tolerance of 0.00001 or more already fails the lone-plane check, whose plane lands 0.00001 seconds after the first shot, and a smaller tolerance cannot change any answer, because with integers up to 100,000 a landing time that is not a whole second is at least 1 / 100,000 away from one; a case just above a whole second at the top of the speed range is still a useful addition for a later revision. The quadratic planesStopped variant differs only in time: no check measures time, and the site stops each check after about a second, which the Node runner used here cannot do for synchronous code.",
+    "B4": "The page promises well under a second for 100,000 entries; the checks run 100,000 planes and 100,000 objects and the site stops each check after about a second, while no check measures time, because a wall-clock assertion would make results depend on the machine. Every other edge case on the page is tested."
+  }
+}

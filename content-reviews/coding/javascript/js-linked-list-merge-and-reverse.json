@@ -1,0 +1,55 @@
+{
+  "id": "js-linked-list-merge-and-reverse",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "3a926c4c18516de239e5608df74d2e1f3ba903c1ea5b30896e6a46c7e51fd86b",
+  "pageHash": "b58d24c27f0e87b58fb8c3f7c7e9e243fda308b1f23d130adebb4090f1e284cf",
+  "checksHash": "243d5296851397c0c0c26cc5a6864ecadbde3820d154af3dcf6a6473f7e366c3",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "pass",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 15,
+      "passedAllChecks": 15
+    },
+    "A4": {
+      "count": 10,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "B4": "The page's k rule (a TypeError unless k is an integer of at least 1) and the rule that a final group shorter than k keeps its order already cover 2**32+2, 2**53 and 1e21, and node values are plain numbers compared with <, which includes Infinity and -Infinity; the checks probe those edges of the stated contract without adding a rule."
+  }
+}

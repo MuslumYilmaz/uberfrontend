@@ -1,0 +1,55 @@
+{
+  "id": "js-keypad-words-and-letter-case",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "ae2b7f2a9a6de3b85c7a07367fa34962ba230c40258a014413552d69702cf574",
+  "pageHash": "1202e23bbf2d9708d030e9a633d2574306779fc55d97abd19df5ced05fe7031f",
+  "checksHash": "b8a45077fe6e099344e8221f135165f558685d84e4ccd3aa10ab75d5c601293f",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 8,
+      "passedAllChecks": 8
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: the overlaps are deliberate: the size and generated checks restate the same rules on other inputs, so a rule that is broken everywhere also fails them. Valid characters are sampled rather than tried one by one, so a hand-typed list of allowed characters that leaves out, for example, w, 6 or 8 would pass. The new-array check changes results of up to nine strings, so a cache kept only for longer inputs is not caught. The method that adds both cases for digits and removes repeats afterwards no longer finishes the thirty-digit case in time."
+  }
+}

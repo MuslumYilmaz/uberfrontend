@@ -1,0 +1,151 @@
+{
+  "questionId": "js-spreadsheet-evaluation",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const TERM = /^ *(?:([a-zA-Z])(\\d+)|(\\d+(?:\\.\\d+)?)) *$/;\n\nfunction assertSheet(sheet) {\n  if (!Array.isArray(sheet)) {\n    throw new TypeError('evaluateSheet expects an array of rows');\n  }\n  for (let r = 0; r < sheet.length; r++) {\n    const row = sheet[r];\n    if (!Array.isArray(row) || row.length !== sheet[0].length) {\n      throw new TypeError('evaluateSheet expects every row to be an array of the same length');\n    }\n    for (let c = 0; c < row.length; c++) {\n      const cell = row[c];\n      if (typeof cell !== 'string' && (typeof cell !== 'number' || !Number.isFinite(cell))) {\n        throw new TypeError(`evaluateSheet expects row ${r + 1}, column ${c + 1} to hold a finite number or a string`);\n      }\n    }\n  }\n}\n\nfunction parseExpression(text) {\n  const pieces = text.split(/([+-])/);\n  const terms = [];\n  for (let i = 0; i < pieces.length; i += 2) {\n    const match = TERM.exec(pieces[i]);\n    if (match === null) {\n      throw new SyntaxError(`evaluateSheet cannot read the expression '${text}'`);\n    }\n    const sign = i > 0 && pieces[i - 1] === '-' ? -1 : 1;\n    if (match[1] !== undefined) {\n      terms.push({ sign, cell: [Number(match[2]) - 1, match[1].toLowerCase().charCodeAt(0) - 97], value: 0 });\n    } else {\n      terms.push({ sign, cell: null, value: Number(match[3]) });\n    }\n  }\n  return terms;\n}\n\nfunction evaluateSheet(sheet) {\n  assertSheet(sheet);\n  const height = sheet.length;\n  const width = height === 0 ? 0 : sheet[0].length;\n  const values = sheet.map((row) => new Array(row.length));\n  const state = sheet.map((row) => new Array(row.length).fill(0));\n  const valueOf = (row, col) => {\n    if (row < 0 || row >= height || col >= width) {\n      throw new ReferenceError(`evaluateSheet found a reference outside the ${height} x ${width} sheet`);\n    }\n    if (state[row][col] === 2) {\n      return values[row][col];\n    }\n    if (state[row][col] === 1) {\n      throw new ReferenceError('evaluateSheet found a cycle of references');\n    }\n    state[row][col] = 1;\n    const cell = sheet[row][col];\n    let value = 0;\n    if (typeof cell === 'number') {\n      value = cell;\n    } else {\n      for (const term of parseExpression(cell)) {\n        value += term.sign * (term.cell === null ? term.value : valueOf(term.cell[0], term.cell[1]));\n      }\n    }\n    values[row][col] = value;\n    state[row][col] = 2;\n    return value;\n  };\n  return sheet.map((row, r) => row.map((_, c) => valueOf(r, c)));\n}\n\nexport default evaluateSheet;\n",
+      "nodes": [
+        {
+          "id": "d1-check-the-whole-sheet-first",
+          "title": "Check the whole sheet before evaluating anything",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "  assertSheet(sheet);"
+          },
+          "why": "A bad cell must throw a TypeError wherever it sits; checking every row and cell first means an earlier cycle or malformed expression cannot throw a different error before the bad cell is reached.",
+          "alternative": "Check each cell when it is evaluated.",
+          "tradeoff": "Simpler, but the error a caller sees then depends on which cell happens to be evaluated first."
+        },
+        {
+          "id": "d2-split-and-keep-the-operators",
+          "title": "Split on + and - and keep the operators",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "  const pieces = text.split(/([+-])/);"
+          },
+          "why": "A capturing group keeps each operator in the result, so terms sit at even positions and the operator before each term at the odd position just before it.",
+          "alternative": "Scan the string character by character.",
+          "tradeoff": "A scanner gives precise error positions but takes more code; the split plus a strict term pattern rejects the same malformed inputs."
+        },
+        {
+          "id": "d3-strict-term-pattern",
+          "title": "Accept a term only if it is a whole reference or a whole number",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "    if (match === null) {"
+          },
+          "why": "An empty piece means a leading, trailing or doubled operator, and anything that is not exactly a letter with digits or digits with an optional decimal part is malformed, so one failed match covers every SyntaxError case.",
+          "alternative": "parseFloat or Number for numeric terms.",
+          "tradeoff": "Both accept forms such as '2.', '.5', '1e3' or '0x10', and parseFloat ignores trailing letters."
+        },
+        {
+          "id": "d4-reference-outside-the-sheet",
+          "title": "Reject a reference outside the sheet before reading it",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "    if (row < 0 || row >= height || col >= width) {"
+          },
+          "why": "Row 0 parses to index -1 and a long row number to a huge index; checking the bounds first turns both into a ReferenceError instead of a read of a missing row.",
+          "alternative": "Read the cell and treat undefined as an error.",
+          "tradeoff": "Reading sheet[-1][0] throws a TypeError, the wrong kind of error."
+        },
+        {
+          "id": "d5-return-finished-values",
+          "title": "Return a finished cell from the table",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "    if (state[row][col] === 2) {"
+          },
+          "why": "A cell that several expressions use is evaluated once; every later reference reads the stored value, which keeps a sheet of shared references linear.",
+          "alternative": "Evaluate references from scratch each time.",
+          "tradeoff": "Correct, but exponential when each cell uses several cells of the row above."
+        },
+        {
+          "id": "d6-in-progress-means-cycle",
+          "title": "Treat a reference to a cell in progress as a cycle",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "    if (state[row][col] === 1) {"
+          },
+          "why": "A cell is in progress only while its own references are being followed, so reaching it again means the chain has looped back to it.",
+          "alternative": "One seen flag per cell.",
+          "tradeoff": "Cannot tell a cycle from a cell that two expressions share."
+        },
+        {
+          "id": "d7-left-to-right",
+          "title": "Add the signed terms from left to right",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "        value += term.sign * (term.cell === null ? term.value : valueOf(term.cell[0], term.cell[1]));"
+          },
+          "why": "Folding the terms in order with their own signs makes 'a1-b1-c1' equal (a1 - b1) - c1, as the format requires.",
+          "alternative": "Recurse on the rest of the expression after the first operator.",
+          "tradeoff": "That computes a1 - (b1 - c1), which is wrong for subtraction."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const TERM = /^ *(?:([a-zA-Z])(\\d+)|(\\d+(?:\\.\\d+)?)) *$/;\n\nfunction assertSheet(sheet) {\n  if (!Array.isArray(sheet)) {\n    throw new TypeError('evaluateSheet expects an array of rows');\n  }\n  for (let r = 0; r < sheet.length; r++) {\n    const row = sheet[r];\n    if (!Array.isArray(row) || row.length !== sheet[0].length) {\n      throw new TypeError('evaluateSheet expects every row to be an array of the same length');\n    }\n    for (let c = 0; c < row.length; c++) {\n      const cell = row[c];\n      if (typeof cell !== 'string' && (typeof cell !== 'number' || !Number.isFinite(cell))) {\n        throw new TypeError(`evaluateSheet expects row ${r + 1}, column ${c + 1} to hold a finite number or a string`);\n      }\n    }\n  }\n}\n\nfunction parseExpression(text) {\n  const pieces = text.split(/([+-])/);\n  const terms = [];\n  for (let i = 0; i < pieces.length; i += 2) {\n    const match = TERM.exec(pieces[i]);\n    if (match === null) {\n      throw new SyntaxError(`evaluateSheet cannot read the expression '${text}'`);\n    }\n    const sign = i > 0 && pieces[i - 1] === '-' ? -1 : 1;\n    if (match[1] !== undefined) {\n      terms.push({ sign, cell: [Number(match[2]) - 1, match[1].toLowerCase().charCodeAt(0) - 97], value: 0 });\n    } else {\n      terms.push({ sign, cell: null, value: Number(match[3]) });\n    }\n  }\n  return terms;\n}\n\nfunction evaluateSheet(sheet) {\n  assertSheet(sheet);\n  const height = sheet.length;\n  const width = height === 0 ? 0 : sheet[0].length;\n  const total = height * width;\n  const terms = new Array(total).fill(null);\n  const waiting = new Array(total).fill(0);\n  const dependents = Array.from({ length: total }, () => []);\n  for (let index = 0; index < total; index++) {\n    const cell = sheet[Math.floor(index / width)][index % width];\n    if (typeof cell === 'number') {\n      continue;\n    }\n    terms[index] = parseExpression(cell);\n    for (const term of terms[index]) {\n      if (term.cell === null) {\n        continue;\n      }\n      const [row, col] = term.cell;\n      if (row < 0 || row >= height || col >= width) {\n        throw new ReferenceError(`evaluateSheet found a reference outside the ${height} x ${width} sheet`);\n      }\n      dependents[row * width + col].push(index);\n      waiting[index]++;\n    }\n  }\n  const values = new Array(total);\n  const ready = [];\n  for (let index = 0; index < total; index++) {\n    if (waiting[index] === 0) {\n      ready.push(index);\n    }\n  }\n  for (let next = 0; next < ready.length; next++) {\n    const index = ready[next];\n    if (terms[index] === null) {\n      values[index] = sheet[Math.floor(index / width)][index % width];\n    } else {\n      let value = 0;\n      for (const term of terms[index]) {\n        value += term.sign * (term.cell === null ? term.value : values[term.cell[0] * width + term.cell[1]]);\n      }\n      values[index] = value;\n    }\n    for (const dependent of dependents[index]) {\n      waiting[dependent]--;\n      if (waiting[dependent] === 0) {\n        ready.push(dependent);\n      }\n    }\n  }\n  if (ready.length < total) {\n    throw new ReferenceError('evaluateSheet found a cycle of references');\n  }\n  return sheet.map((row, r) => row.map((_, c) => values[r * width + c]));\n}\n\nexport default evaluateSheet;\n",
+      "nodes": [
+        {
+          "id": "d1-record-dependents",
+          "title": "Record each referring cell as a dependent of the cell it names",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "      dependents[row * width + col].push(index);"
+          },
+          "why": "When a cell's value becomes final, its dependents are exactly the cells that may now be ready; storing them as a list keeps one entry per reference, repeats included.",
+          "alternative": "Store dependents in a Set.",
+          "tradeoff": "A Set drops the second copy of a repeated reference such as 'b1+b1', so the count never reaches zero and the cell looks like a cycle."
+        },
+        {
+          "id": "d2-count-unfinished-references",
+          "title": "Count the references each cell still waits for",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "      waiting[index]++;"
+          },
+          "why": "A cell can be evaluated as soon as every cell it names is final; the counter says when that happens without searching.",
+          "alternative": "Scan the sheet repeatedly for cells whose references are all done.",
+          "tradeoff": "Also correct, but each scan costs a pass over the whole sheet."
+        },
+        {
+          "id": "d3-release-dependents",
+          "title": "Release a dependent when its count reaches zero",
+          "anchor": {
+            "lineStart": 85,
+            "lineEnd": 85,
+            "snippet": "      if (waiting[dependent] === 0) {"
+          },
+          "why": "Each finished cell lowers the counts of the cells that use it, and a count of zero means all of that cell's inputs are final, so it joins the ready list in a valid order.",
+          "alternative": "Evaluate dependents recursively as soon as one input finishes.",
+          "tradeoff": "That brings back recursion and the in-progress bookkeeping this approach avoids."
+        },
+        {
+          "id": "d4-left-over-cells-are-a-cycle",
+          "title": "Treat cells that never became ready as a cycle",
+          "anchor": {
+            "lineStart": 90,
+            "lineEnd": 90,
+            "snippet": "  if (ready.length < total) {"
+          },
+          "why": "Every cell outside a cycle eventually reaches a count of zero; a cell on a cycle, or one that depends on it, keeps waiting forever, so a short ready list proves a cycle exists.",
+          "alternative": "Run a separate cycle search first.",
+          "tradeoff": "An extra pass that the counting already answers for free."
+        }
+      ]
+    }
+  }
+}

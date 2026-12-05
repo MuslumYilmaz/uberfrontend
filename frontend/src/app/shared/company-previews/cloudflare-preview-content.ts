@@ -2,9 +2,9 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Cloudflare frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts); the six prompts here are the answer guides of seven rows: the open link question,
+ * (company-interview-processes.ts); the seven prompts here are the answer guides of eight rows: the open link question,
  * the TypeScript task of the app round, the design hour on your own projects, the two debugging-method rows, DNS
- * resolution and the AI-assisted bug fixing round. The frontend rounds come from a LeetCode account of a frontend-heavy
+ * resolution, the AI-assisted bug fixing round and the dashboards data question. The frontend rounds come from a LeetCode account of a frontend-heavy
  * loop in Bengaluru (2025), a PracHub account of a US frontend loop (2026) and Taro pages from 2024 and 2025; most rows of
  * the list come from other teams' loops and from interns and graduates. Cloudflare's careers page, its post on 2026
  * internships (September 2025) and a 2025 Cloudflare TV episode give the official context. Every page the text relies on
@@ -19,6 +19,8 @@ const CLOUDFLARE_LINK_ROUND_2024_URL = `${CLOUDFLARE_TARO}/software-engineer-ger
 const CLOUDFLARE_LINK_ROUND_2024_LABEL = 'Public report: Taro software engineer loop in Germany, 2024';
 const CLOUDFLARE_PORTUGAL_2025_URL = `${CLOUDFLARE_TARO}/frontend-engineer-lisbon-lisbon-district-may-1-2025-no-offer-positive-fffe2762/`;
 const CLOUDFLARE_PORTUGAL_2025_LABEL = 'Public report: Taro frontend engineer loop in Portugal, 2025';
+const CLOUDFLARE_NY_2025_URL = `${CLOUDFLARE_TARO}/software-engineer-new-york-new-york-october-27-2025-no-offer-positive-cb009227/`;
+const CLOUDFLARE_NY_2025_LABEL = 'Public report: Taro software engineer loop in the United States, 2025';
 const CLOUDFLARE_BENGALURU_2025_URL = 'https://leetcode.com/discuss/post/7396827/';
 const CLOUDFLARE_BENGALURU_2025_LABEL = 'Public report: LeetCode frontend-heavy full-stack loop in Bengaluru, 2025';
 const CLOUDFLARE_HM_DEBUGGING_2025_URL =
@@ -238,7 +240,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the reported Cloudflare questions',
     intro:
-      'FrontendAtlas wrote these guides for the open link question and for locked rows from the app round, the design hour, the debugging questions, DNS and the AI-assisted coding round; Cloudflare set none of them.',
+      'FrontendAtlas wrote these guides for the open link question and for locked rows from the app round, the design hour, the debugging questions, DNS, the AI-assisted coding round and the dashboards data question; Cloudflare set none of them.',
     itemListName: 'Cloudflare answer guides',
     items: [
       {
@@ -391,6 +393,31 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         resourceLabel: 'Fix four bugs in an invoicing repo you have not seen (Premium)',
         resourcePath: '/javascript/debug/js-debug-bug-squash-invoices',
         reportedRound: { label: CLOUDFLARE_AUSTIN_2026_LABEL, url: CLOUDFLARE_AUSTIN_2026_URL },
+      },
+      {
+        id: 'missing-data-in-performance-dashboards',
+        title: 'Handle missing and inconsistent data in a performance dashboard',
+        statement:
+          'You are building performance dashboards and the data has gaps and contradictions: late points, intervals with no sample, two sources that disagree. Say what the data layer does before anything reaches a chart, and how the chart shows the gaps truthfully.',
+        whatThisMeasures:
+          'Whether you treat data quality as both a pipeline problem and a reading problem, and keep a dashboard honest instead of smooth.',
+        clarifyFirst: [
+          'Ask where the data comes from and how it arrives: one batch, a stream, several collectors.',
+          'Ask what missing means here, no sample, a null, a late point, and what inconsistent means, two sources disagreeing or a total that does not match its parts.',
+          'Ask who reads the dashboard and what they decide from it, which sets how loudly a gap must show.',
+        ],
+        strongAnswer: [
+          'Normalise onto a time axis of fixed buckets first; a bucket with no sample is a gap, not a zero, and the chart draws it as a break in the line.',
+          'Mark the current, partial bucket differently from complete ones, and carry a quality flag per point, complete, partial, estimated, missing, that the chart styles from.',
+          'Give each metric one source of truth; show a second source as a comparison, and when a total and its parts disagree, show the difference rather than averaging it away.',
+          'Show a last-updated time and a stale state per widget, keep interpolation off by default and labelled when on, and log every anomaly so the collector gets fixed.',
+          'Say how you would test it: fixtures with a gap, a late point and two disagreeing sources, and a screenshot of each.',
+        ],
+        commonMiss:
+          'Letting the chart library connect across a gap or fill it with zero, so a dead collector looks like a sudden improvement.',
+        resourceLabel: 'Design a monitors and alerts console with live status and charts (Premium)',
+        resourcePath: '/system-design/monitors-and-alerts-console',
+        reportedRound: { label: CLOUDFLARE_NY_2025_LABEL, url: CLOUDFLARE_NY_2025_URL },
       },
     ],
   },

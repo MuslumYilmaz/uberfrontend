@@ -1,0 +1,56 @@
+{
+  "id": "js-linked-list-toolkit",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "a3fbbfa7c466cbab030ed117e1c72a9c0d707becd8237ba9dca41e673e49fa37",
+  "pageHash": "3219da3493e3f842291174a47d48bf89e5ea3aeb157ce2544be0586175b3883c",
+  "checksHash": "3445eed5bb66da59fbdf4a9c5998597a620f967c741f28af08777038783f9fd4",
+  "reviewedAt": "2026-12-03",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 8,
+      "passedAllChecks": 8
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: the remaining variants are a quadratic rescan (a complexity choice that the site's worker force-stops on the 50,000-distinct case, while the Node fixture runner cannot interrupt synchronous code), Symbol or function values keyed by their string form, and sparse arrays, which the page leaves unspecified; the checks cover object identity, strict equality on primitives including NaN and signed zero, bare nodes, long lists and every stated input rule. B2: 'as a Set does' is the plain-language statement of the equality rule the page promises; it names a built-in, not the solution, which is the level the house keeps for concept lines and starter comments.",
+    "B2": "A4: the remaining variants are a quadratic rescan (a complexity choice that the site's worker force-stops on the 50,000-distinct case, while the Node fixture runner cannot interrupt synchronous code), Symbol or function values keyed by their string form, and sparse arrays, which the page leaves unspecified; the checks cover object identity, strict equality on primitives including NaN and signed zero, bare nodes, long lists and every stated input rule. B2: 'as a Set does' is the plain-language statement of the equality rule the page promises; it names a built-in, not the solution, which is the level the house keeps for concept lines and starter comments."
+  }
+}

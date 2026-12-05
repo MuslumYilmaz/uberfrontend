@@ -7283,5 +7283,183 @@
       "correctOptionId": "hard-coded-values-bypass-theme",
       "rereadPrompt": "Not quite. Re-read how components get their colors: they ask the theme for a role, and dark mode changes what each role maps to. A hard-coded hex value never asks."
     }
+  },
+  {
+    "id": "react-redux-connect-how-it-works",
+    "title": "How does react-redux's connect() pass store data into a component?",
+    "description": "connect() is a higher-order component. Its wrapper reads the store from the React context that Provider fills, subscribes to updates, runs your two mapping functions and renders your component with the merged result as plain props. When a dispatch changes the state, it maps the state again and re-renders only when the result changes in a shallow comparison. React-Redux 9.3 marks it deprecated in favor of hooks.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "state-management",
+      "store",
+      "hoc",
+      "context",
+      "subscriptions",
+      "selectors",
+      "hooks",
+      "performance"
+    ],
+    "importance": 3,
+    "companies": [
+      "binance"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-plug'></i> <strong>A generated parent that hands store data down as props</strong>\n\n<code>connect</code> never changes your component. It is a <a href=\"/react/trivia/react-higher-order-components\">higher-order component</a>: <code>connect(mapStateToProps, mapDispatchToProps)</code> returns a function, and calling that function with your component returns a wrapper, displayed as <code>Connect(CartBadge)</code>, that renders yours. The wrapper does the Redux work:\n\n1. It reads the store from React context, where <code>&lt;Provider store={store}&gt;</code> put it.\n2. It subscribes to store updates, unless <code>mapStateToProps</code> is missing.\n3. It calls <code>mapStateToProps(state, ownProps)</code> and <code>mapDispatchToProps(dispatch, ownProps)</code>, merges both results with the props the parent passed, and renders your component with that object.\n4. After each dispatch that changes the state, it runs <code>mapStateToProps</code> again and renders your component again only when the result differs from the previous one in a shallow, field-by-field comparison.\n\nThe data therefore reaches your component the ordinary React way, as props from a parent. That parent is the wrapper <code>connect</code> generated, so the component stays a plain function of its props that a test can render with literal values."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { connect, Provider } from 'react-redux';\nimport { store, cartCleared } from './store';\n\n// A plain component: it only sees props\nfunction CartBadge({ count, label, onClear }) {\n  return (\n    <button type=\"button\" aria-label={label} onClick={onClear}>\n      {count}\n    </button>\n  );\n}\n\n// Called with the store state on mount and after any dispatch that changes it\nconst mapStateToProps = (state) => ({ count: state.cart.items.length });\n\n// Object shorthand: connect wraps each action creator in dispatch\nconst mapDispatchToProps = { onClear: cartCleared };\n\nconst ConnectedCartBadge = connect(mapStateToProps, mapDispatchToProps)(CartBadge);\n\nexport function App() {\n  return (\n    <Provider store={store}>\n      {/* CartBadge receives { label, count, onClear } */}\n      <ConnectedCartBadge label=\"Items in cart\" />\n    </Provider>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>What Provider puts into context</strong>\n\n<code>Provider</code> does not put the state into context. In React-Redux 9.3.1 its context value is <code>{ store, subscription }</code>, plus a getter when you pass <code>serverState</code>, and <code>useMemo</code> rebuilds it only when the store or <code>serverState</code> changes. A dispatch does not change that value, so context never re-renders a component on a dispatch. Each connected wrapper reads the current state itself with <code>store.getState()</code> when its subscription fires.\n\nVersion 6 tried the other design: <code>Provider</code> subscribed once and put the store state into context. The release notes of version 7 say context was not optimized well enough for updates this frequent, and version 7 went back to components that subscribe directly. The React Redux docs call their exact use of context an implementation detail, which is why application code reaches the store through <code>useStore</code> or the hooks and not through the context object."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>One dispatch, step by step</strong>\n\nThe reducer returns a new root state and the store calls its listeners. Only <code>Provider</code>'s subscription listens to the store directly; connected wrappers hear about the change through it. Each wrapper then runs its checks, cheapest first, and stops at the first one that reports no change:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Check",
+            "Default comparison",
+            "When it reports no change"
+          ],
+          "rows": [
+            [
+              "Root state",
+              "<code>===</code> against the previous root state (<code>areStatesEqual</code>)",
+              "<code>mapStateToProps</code> does not run at all"
+            ],
+            [
+              "<code>mapStateToProps</code> result",
+              "Shallow, field by field (<code>areStatePropsEqual</code>)",
+              "No re-render; the previous props object is kept"
+            ],
+            [
+              "Props from the parent",
+              "Shallow (<code>areOwnPropsEqual</code>); the wrapper is also a <code>React.memo</code> component",
+              "No re-render when the parent re-renders with equal props"
+            ],
+            [
+              "Your <code>mergeProps</code> result, only if you pass one",
+              "Shallow (<code>areMergedPropsEqual</code>)",
+              "The previous merged props object is kept"
+            ]
+          ],
+          "caption": "What decides whether a connected component renders again (React-Redux 9.3.1 defaults)",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-sitemap'></i> <strong>Why connected parents update first</strong>\n\nWhen a check finds new props, the wrapper hands them to React through <code>useSyncExternalStore</code>, which has carried the subscriptions since version 8, and React renders your component with them.\n\nA wrapper with a <code>mapStateToProps</code> creates its own subscription object, attaches it to the subscription of the nearest connected ancestor (or of <code>Provider</code>), and renders a nested <code>ReactReduxContext.Provider</code> so its connected descendants attach to it. A child therefore hears about a dispatch only after its connected parent has processed it, and its <code>mapStateToProps(state, ownProps)</code> runs with the props the parent just rendered. Without that order you get the zombie child problem: a list item whose record was just deleted runs its selector before the parent removes it, and the selector throws on <code>undefined</code>.\n\nHooks cannot render a context provider, so <code>useSelector</code> calls have no such nesting, and the React Redux docs warn that stale props and zombie children can come back in hook-based code."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>A small model of connect</strong>\n\nThe whole idea fits in one function. This version runs in React 19. It subscribes every wrapper to the store directly and leaves out everything that does not change the picture."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { createContext, memo, useContext, useRef, useSyncExternalStore } from 'react';\n\nconst StoreContext = createContext(null);\n\nexport function Provider({ store, children }) {\n  // The value is the store object, which does not change on a dispatch\n  return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;\n}\n\nfunction shallowEqual(a, b) {\n  const keys = Object.keys(a);\n  return keys.length === Object.keys(b).length && keys.every((key) => Object.is(a[key], b[key]));\n}\n\n// A model: mapDispatchToProps must be a function, and there are no nested subscriptions\nexport function connect(mapStateToProps, mapDispatchToProps) {\n  return function wrap(Component) {\n    function Connected(ownProps) {\n      const store = useContext(StoreContext);\n      const cache = useRef(null);\n\n      // React calls this on every render and after every store update\n      const getStateProps = () => {\n        const state = store.getState();\n        const last = cache.current;\n        // Same root state, same own props: reuse the previous answer\n        if (last && last.state === state && last.ownProps === ownProps) return last.props;\n        const next = mapStateToProps(state, ownProps);\n        // Shallowly equal result: keep the old object, so React sees no change\n        const props = last && shallowEqual(last.props, next) ? last.props : next;\n        cache.current = { state, ownProps, props };\n        return props;\n      };\n\n      const stateProps = useSyncExternalStore(store.subscribe, getStateProps);\n      const dispatchProps = mapDispatchToProps(store.dispatch, ownProps);\n      return <Component {...ownProps} {...stateProps} {...dispatchProps} />;\n    }\n    return memo(Connected);\n  };\n}"
+        },
+        {
+          "type": "text",
+          "text": "The model shows why the data arrives as props: context supplies the store, <code>useSyncExternalStore</code> re-renders the wrapper when the snapshot changes, and the wrapper spreads the selected values into the element it renders. It also shows that the root-state check does more than save time. Remove it, and a <code>mapStateToProps</code> that builds a new array hands React a new snapshot on every call: React 19 warns <em>The result of getSnapshot should be cached to avoid an infinite loop</em> and then throws <em>Maximum update depth exceeded</em>. The real <code>connect</code> adds the nested subscriptions described above, honors the declared argument count of <code>mapStateToProps</code>, computes dispatch props once unless they depend on own props, and supports factory functions, <code>mergeProps</code>, <code>forwardRef</code> and a custom context."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common mistakes</strong>\n\n- <strong>Building new objects in <code>mapStateToProps</code>.</strong> A call such as <code>state.orders.filter(...)</code> returns a new array every time, so the shallow check fails after every dispatch that changes the root state, including dispatches to unrelated slices. Memoize derived data with <code>createSelector</code> from Reselect, which Redux Toolkit re-exports.\n- <strong>Mutating state in a reducer.</strong> The root state keeps its reference, so <code>mapStateToProps</code> never runs and the screen keeps showing old data. <code>combineReducers</code> returns the old root object when no slice reducer returned a new value.\n- <strong>Declaring <code>ownProps</code> without using it.</strong> A two-argument <code>mapStateToProps</code> also runs whenever the parent passes new props. The count comes from the function's <code>length</code>, so <code>(state, ownProps = {})</code> counts as one argument and never receives the parent's props.\n- <strong>Expecting <code>dispatch</code> as a prop.</strong> The wrapper injects <code>dispatch</code> only when you leave out <code>mapDispatchToProps</code>.\n- <strong>Passing <code>null</code> as <code>mapStateToProps</code> and expecting updates.</strong> Without it the wrapper does not subscribe at all.\n- <strong>Slow work in <code>mapStateToProps</code>.</strong> It runs for every connected component after every dispatch that changes the state, so sorting a long list there without memoization costs time on every action."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Aspect",
+            "<code>connect</code>",
+            "<code>useSelector</code> and <code>useDispatch</code>"
+          ],
+          "rows": [
+            [
+              "What the component reads",
+              "Props built by <code>mapStateToProps</code> and <code>mapDispatchToProps</code>",
+              "The value of each <code>useSelector</code> call, and <code>dispatch</code> from <code>useDispatch</code>"
+            ],
+            [
+              "Default comparison",
+              "Shallow, field by field, on the whole <code>mapStateToProps</code> result",
+              "<code>===</code> on each selected value; pass <code>shallowEqual</code> as the second argument to change it"
+            ],
+            [
+              "Parent re-renders",
+              "Skipped when the parent's props are shallowly equal (<code>React.memo</code>)",
+              "The component re-renders with its parent unless you wrap it in <code>React.memo</code>"
+            ],
+            [
+              "Update order",
+              "Nested subscriptions: connected parents update before connected children",
+              "No nesting; each call subscribes on its own"
+            ],
+            [
+              "Status in 9.3",
+              "Marked <code>@deprecated</code>, still supported; <code>legacy_connect</code> has no marker",
+              "The recommended API; added in version 7.1"
+            ]
+          ],
+          "caption": "connect against the hooks API in React-Redux 9.3",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Follow-up questions</strong>\n\n<em>Is connect deprecated?</em> Since React-Redux 9.3.0, released in May 2026, it carries a <code>@deprecated</code> tag, which only makes editors cross out the name. Its behavior did not change, the maintainers say they do not intend to remove it, and <code>legacy_connect</code> exports the same function without the tag. New components use the hooks; existing connected components can move over when they are next touched.\n\n<em>How does connect relate to hooks internally?</em> Since version 7, <code>connect</code> itself is built from hooks, and since version 8 it subscribes through React's <code>useSyncExternalStore</code>, like <code>useSelector</code>. What differs is the outside: one memoized wrapper with shallow comparison and nested subscriptions, against one selector per value compared with <code>===</code>.\n\n<em>When does mapStateToProps need ownProps?</em> When the selection depends on the parent, as in <code>(state, ownProps) =&gt; ({ todo: state.todos.byId[ownProps.id] })</code>. For a memoized selector per instance, <code>mapStateToProps</code> can return a function instead of an object; <code>connect</code> then uses that function for that component instance.\n\n<em>Is this the same question as Redux against Context?</em> No. The <a href=\"/react/trivia/react-state-management-redux\">Redux versus Context answer</a> covers when a store is worth it, and the <a href=\"/react/trivia/react-context-performance-issues\">Context performance answer</a> shows why a plain context re-renders every consumer, which is the problem that a store in context, with the state outside it, avoids."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- <code>connect</code> renders your component from a generated wrapper, so store data arrives as props.\n- <code>Provider</code> puts the store and a subscription object into context, not the state; each wrapper reads the state with <code>getState()</code> when it is notified.\n- After a dispatch the wrapper compares the root state with <code>===</code>, runs <code>mapStateToProps</code>, compares the result shallowly and renders only on a change; connected parents go before connected children.\n- The hooks read the same store with <code>===</code> per value and no nesting; <code>connect</code> has been marked deprecated since 9.3.0 and still works."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "How react-redux connect() Works Under the Hood",
+      "description": "Interview answer: connect() reads the store from context, subscribes, re-runs mapStateToProps when state changes, and re-renders only on a shallow change."
+    },
+    "incidentCard": {
+      "title": "Connected List Re-render Check",
+      "scenario": "An OrderList is connected with mapStateToProps = (state) => ({ orders: state.orders.list.filter((order) => order.open) }). Profiling shows it rendering again after every dispatch, including one that only toggles a sidebar flag in another slice. What is the most likely cause?",
+      "options": [
+        {
+          "id": "context-holds-whole-state",
+          "label": "Provider puts the whole state into context, so every dispatch re-renders every component below it; moving the sidebar flag into local state is the only fix."
+        },
+        {
+          "id": "filter-returns-new-array",
+          "label": "filter() returns a new array on every call. The sidebar dispatch changed the root state, so mapStateToProps ran, and the shallow comparison saw a new orders reference; a memoized selector built with createSelector keeps the same array until state.orders.list changes."
+        },
+        {
+          "id": "root-state-rerenders-all",
+          "label": "connect compares the root state with ===, and any change there re-renders every connected component whatever mapStateToProps returns; setting areStatesEqual to () => true fixes it."
+        }
+      ],
+      "correctOptionId": "filter-returns-new-array",
+      "rereadPrompt": "Not quite. Re-read the table of checks: the root state did change, so mapStateToProps ran, and its result is compared field by field. A fresh array never equals the previous one."
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-redux-connect-how-it-works.md",
+      "competitorReview": "content-reviews/trivia/react/react-redux-connect-how-it-works.json",
+      "primaryKeyword": "how react-redux connect works",
+      "searchIntent": "A React developer or candidate wants to know why a component wrapped in connect() receives Redux state as props, and what decides when it renders again.",
+      "readerPromise": "You can explain connect() as a higher-order component that reads the store from context, subscribes, and turns mapStateToProps results into props, and you can say when it re-renders and how the hooks differ.",
+      "uniqueAngle": "Explains connect from the react-redux 9.3.1 source: what Provider really puts into context, the checks that decide a re-render, the nested subscriptions behind top-down updates, and the 9.3.0 deprecation marker.",
+      "factCheckedAt": "2026-12-04",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

@@ -1,0 +1,127 @@
+{
+  "questionId": "js-linked-list-merge-and-reverse",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertList(head, name) {\n  if (head !== null && (typeof head !== 'object' || !('next' in head))) {\n    throw new TypeError(`${name} expects a list head: null or a node with a next property`);\n  }\n}\n\nfunction fromArray(values) {\n  if (!Array.isArray(values)) {\n    throw new TypeError('fromArray expects an array');\n  }\n  let head = null;\n  for (let i = values.length - 1; i >= 0; i--) {\n    head = { value: values[i], next: head };\n  }\n  return head;\n}\n\nfunction toArray(head) {\n  assertList(head, 'toArray');\n  const values = [];\n  for (let node = head; node !== null; node = node.next) {\n    values.push(node.value);\n  }\n  return values;\n}\n\nfunction mergeSorted(a, b) {\n  assertList(a, 'mergeSorted');\n  assertList(b, 'mergeSorted');\n  const sentinel = { value: undefined, next: null };\n  let tail = sentinel;\n  while (a !== null && b !== null) {\n    if (b.value < a.value) {\n      tail.next = b;\n      b = b.next;\n    } else {\n      tail.next = a;\n      a = a.next;\n    }\n    tail = tail.next;\n  }\n  tail.next = a !== null ? a : b;\n  return sentinel.next;\n}\n\nfunction reverseInGroups(head, k) {\n  assertList(head, 'reverseInGroups');\n  if (!Number.isInteger(k) || k < 1) {\n    throw new TypeError('reverseInGroups expects k to be an integer of at least 1');\n  }\n  const sentinel = { value: undefined, next: head };\n  let groupPrev = sentinel;\n  while (true) {\n    let probe = groupPrev.next;\n    let count = 0;\n    while (probe !== null && count < k) {\n      probe = probe.next;\n      count++;\n    }\n    if (count < k) {\n      break;\n    }\n    const first = groupPrev.next;\n    let prev = probe;\n    let node = first;\n    for (let i = 0; i < k; i++) {\n      const next = node.next;\n      node.next = prev;\n      prev = node;\n      node = next;\n    }\n    groupPrev.next = prev;\n    groupPrev = first;\n  }\n  return sentinel.next;\n}\n\nconst linkedListOps = { fromArray, toArray, mergeSorted, reverseInGroups };\nexport default linkedListOps;\n",
+      "nodes": [
+        {
+          "id": "d1-sentinel-in-front-of-the-merge",
+          "title": "Start the merge from a sentinel",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "const sentinel = { value: undefined, next: null };"
+          },
+          "why": "With a throwaway node in front, the first attachment is the same code as every later one, and the result is read from sentinel.next.",
+          "alternative": "Pick the smaller head as the result head first.",
+          "tradeoff": "Picking the head first saves one object and adds two early returns and a branch."
+        },
+        {
+          "id": "d2-strict-less-than-keeps-ties-stable",
+          "title": "Compare with strict less-than so ties keep the first list's node",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "if (b.value < a.value) {"
+          },
+          "why": "Taking b only when it is strictly smaller means equal values come from a first, which is what a stable merge promises.",
+          "alternative": "Use <= and take b on ties.",
+          "tradeoff": "Both produce ascending values; only the strict comparison keeps the stated order of equal nodes."
+        },
+        {
+          "id": "d3-attach-the-leftover-list",
+          "title": "Attach the leftover list in one assignment",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "tail.next = a !== null ? a : b;"
+          },
+          "why": "Once one list is empty the other is already in order, so the rest of it can hang off the tail as it is.",
+          "alternative": "Keep looping and append the remaining nodes one at a time.",
+          "tradeoff": "The one-line attach is O(1) and cannot drop a tail by mistake."
+        },
+        {
+          "id": "d4-probe-before-reversing",
+          "title": "Probe k nodes ahead before reversing a group",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "if (count < k) {"
+          },
+          "why": "A final group shorter than k must stay in order, so the walk checks the group is full before any pointer moves.",
+          "alternative": "Reverse first and undo when the group turns out short.",
+          "tradeoff": "Probing costs a second walk over each group; undoing costs a second reversal and a harder proof."
+        },
+        {
+          "id": "d5-relink-through-the-old-group-head",
+          "title": "Relink the group and advance through its old head",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "groupPrev = first;"
+          },
+          "why": "After the reversal the old first node is the group's last, so it is the predecessor of the next group and the place to hang the next reversed run.",
+          "alternative": "Recompute the group's last node by walking k - 1 steps.",
+          "tradeoff": "Remembering the old head is free; walking again doubles the work per group."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertList(head, name) {\n  if (head !== null && (typeof head !== 'object' || !('next' in head))) {\n    throw new TypeError(`${name} expects a list head: null or a node with a next property`);\n  }\n}\n\nfunction fromArray(values) {\n  if (!Array.isArray(values)) {\n    throw new TypeError('fromArray expects an array');\n  }\n  let head = null;\n  for (let i = values.length - 1; i >= 0; i--) {\n    head = { value: values[i], next: head };\n  }\n  return head;\n}\n\nfunction toArray(head) {\n  assertList(head, 'toArray');\n  const values = [];\n  for (let node = head; node !== null; node = node.next) {\n    values.push(node.value);\n  }\n  return values;\n}\n\nfunction mergeSorted(a, b) {\n  assertList(a, 'mergeSorted');\n  assertList(b, 'mergeSorted');\n  if (a === null) {\n    return b;\n  }\n  if (b === null) {\n    return a;\n  }\n  let head;\n  if (b.value < a.value) {\n    head = b;\n    b = b.next;\n  } else {\n    head = a;\n    a = a.next;\n  }\n  let tail = head;\n  while (a !== null && b !== null) {\n    if (b.value < a.value) {\n      tail.next = b;\n      b = b.next;\n    } else {\n      tail.next = a;\n      a = a.next;\n    }\n    tail = tail.next;\n  }\n  tail.next = a !== null ? a : b;\n  return head;\n}\n\nfunction reverseInGroups(head, k) {\n  assertList(head, 'reverseInGroups');\n  if (!Number.isInteger(k) || k < 1) {\n    throw new TypeError('reverseInGroups expects k to be an integer of at least 1');\n  }\n  const sentinel = { value: undefined, next: head };\n  let before = sentinel;\n  let node = head;\n  while (node !== null) {\n    const group = [];\n    let probe = node;\n    while (probe !== null && group.length < k) {\n      group.push(probe);\n      probe = probe.next;\n    }\n    if (group.length < k) {\n      break;\n    }\n    for (let i = group.length - 1; i > 0; i--) {\n      group[i].next = group[i - 1];\n    }\n    group[0].next = probe;\n    before.next = group[group.length - 1];\n    before = group[0];\n    node = probe;\n  }\n  return sentinel.next;\n}\n\nconst linkedListOps = { fromArray, toArray, mergeSorted, reverseInGroups };\nexport default linkedListOps;\n",
+      "nodes": [
+        {
+          "id": "d1-handle-empty-lists-first",
+          "title": "Return the other list when one is empty",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "if (a === null) {"
+          },
+          "why": "Without a sentinel, the result head has to be a real node, so the empty cases are answered before any comparison.",
+          "alternative": "Use a sentinel so empty lists need no branch.",
+          "tradeoff": "Two early returns against one extra object; the loop is the same either way."
+        },
+        {
+          "id": "d2-pick-the-smaller-head",
+          "title": "Pick the smaller head as the result head",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "head = b;"
+          },
+          "why": "The first node of the result is whichever head is smaller, with a winning a tie, and the rest of the merge appends after it.",
+          "alternative": "Start from a sentinel and let the loop choose the first node too.",
+          "tradeoff": "The explicit pick repeats the comparison once; the sentinel avoids that at the cost of the extra node."
+        },
+        {
+          "id": "d3-collect-the-group-into-an-array",
+          "title": "Collect the next k nodes before relinking",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "const group = [];"
+          },
+          "why": "With the group in an array, every pointer of the reversal can be written by index, and a short group is detected by the array's length.",
+          "alternative": "Reverse with three pointers and no array.",
+          "tradeoff": "The array costs k references per group but makes the four relinks plain to read."
+        },
+        {
+          "id": "d4-hook-the-group-into-the-list",
+          "title": "Hook the reversed group to both neighbours",
+          "anchor": {
+            "lineStart": 81,
+            "lineEnd": 81,
+            "snippet": "before.next = group[group.length - 1];"
+          },
+          "why": "The old last node becomes the group's head and must hang off the node before the group, while the old first node now points at the node after the group.",
+          "alternative": "Return the reversed group and let the caller connect it.",
+          "tradeoff": "Connecting inside the loop keeps the list whole after every group."
+        }
+      ]
+    }
+  }
+}

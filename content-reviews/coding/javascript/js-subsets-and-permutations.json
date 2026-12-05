@@ -1,0 +1,57 @@
+{
+  "id": "js-subsets-and-permutations",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "079af8f03c3a537fd3c377d9256d122813c462225cc810846eac74fea706be85",
+  "pageHash": "49c212029006b43e34ebc5face7d3a14ae5aff0ef2ad4697127bea083d3fe326",
+  "checksHash": "2c7b3bac30c196e6d1c2ead51e6dcb6b59e24698c281646d21b22c15a9538c3e",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: ascending order is checked on whole lists of numbers with up to four digits, on four of the 24 entries for 4321 and on the seeded numbers of up to four digits; for the nine-digit and eight-digit numbers the checks verify count, uniqueness and digits only, so an order that changes with the number of digits would pass. A method that builds every ordering and removes repeats afterwards finishes the nine-digit case inside the one second the runner gives each check, so it passes; no separate clock is asserted. B4: an array with extra named properties is still an array without empty slots, which the page's rule for items covers; the two assertions keep a key-count shortcut from rejecting such an array or from missing a hole next to a named property. C4: the new-array check covers both functions because both promise new arrays, and the nine-digit check runs an eight-digit number as a second input for the same rule. The hint needles were checked locally: each is a substring of a current check name, and the default hint covers the contract checks.",
+    "B4": "A4: ascending order is checked on whole lists of numbers with up to four digits, on four of the 24 entries for 4321 and on the seeded numbers of up to four digits; for the nine-digit and eight-digit numbers the checks verify count, uniqueness and digits only, so an order that changes with the number of digits would pass. A method that builds every ordering and removes repeats afterwards finishes the nine-digit case inside the one second the runner gives each check, so it passes; no separate clock is asserted. B4: an array with extra named properties is still an array without empty slots, which the page's rule for items covers; the two assertions keep a key-count shortcut from rejecting such an array or from missing a hole next to a named property. C4: the new-array check covers both functions because both promise new arrays, and the nine-digit check runs an eight-digit number as a second input for the same rule. The hint needles were checked locally: each is a substring of a current check name, and the default hint covers the contract checks.",
+    "C4": "A4: ascending order is checked on whole lists of numbers with up to four digits, on four of the 24 entries for 4321 and on the seeded numbers of up to four digits; for the nine-digit and eight-digit numbers the checks verify count, uniqueness and digits only, so an order that changes with the number of digits would pass. A method that builds every ordering and removes repeats afterwards finishes the nine-digit case inside the one second the runner gives each check, so it passes; no separate clock is asserted. B4: an array with extra named properties is still an array without empty slots, which the page's rule for items covers; the two assertions keep a key-count shortcut from rejecting such an array or from missing a hole next to a named property. C4: the new-array check covers both functions because both promise new arrays, and the nine-digit check runs an eight-digit number as a second input for the same rule. The hint needles were checked locally: each is a substring of a current check name, and the default hint covers the contract checks."
+  }
+}

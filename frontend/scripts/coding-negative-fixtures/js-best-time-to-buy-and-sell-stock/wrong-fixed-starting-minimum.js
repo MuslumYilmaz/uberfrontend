@@ -1,0 +1,51 @@
+// Wrong: starts the lowest price at a fixed 1e6 instead of Infinity, so prices above a million are never treated as a buy day.
+// Fails: handles negative and very large prices
+function assertPrices(prices, name) {
+  if (!Array.isArray(prices)) {
+    throw new TypeError(`${name} expects an array of prices`);
+  }
+  for (const price of prices) {
+    if (typeof price !== 'number' || !Number.isFinite(price)) {
+      throw new TypeError(`${name} expects every price to be a finite number`);
+    }
+  }
+}
+
+function maxProfit(prices) {
+  assertPrices(prices, 'maxProfit');
+  let lowest = 1e6;
+  let best = 0;
+  for (const price of prices) {
+    if (price < lowest) {
+      lowest = price;
+    } else if (price - lowest > best) {
+      best = price - lowest;
+    }
+  }
+  return best;
+}
+
+function bestTrade(prices) {
+  assertPrices(prices, 'bestTrade');
+  let lowest = 1e6;
+  let lowestDay = -1;
+  const best = { buy: 0, sell: 0, profit: 0 };
+  for (let day = 0; day < prices.length; day++) {
+    const price = prices[day];
+    if (price < lowest) {
+      lowest = price;
+      lowestDay = day;
+      continue;
+    }
+    const profit = price - lowest;
+    if (profit > best.profit) {
+      best.buy = lowestDay;
+      best.sell = day;
+      best.profit = profit;
+    }
+  }
+  return best.profit > 0 ? best : null;
+}
+
+const stock = { maxProfit, bestTrade };
+export default stock;

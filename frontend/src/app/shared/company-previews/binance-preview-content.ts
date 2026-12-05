@@ -2,8 +2,8 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Binance frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts); the prompts here are the answer guides of all twenty locked rows and of the open
- * first row, one guide per row. The rounds come from
+ * (company-interview-processes.ts); the prompts here are the answer guides of its locked rows and of the open first
+ * row, one guide per row. The rounds come from
  * interview.tw, PTT, GoodJob, Juejin and Medium accounts of loops from 2020 to 2024, all in Chinese; the guide's own
  * sources list adds what the table does not cite: Binance's careers page, its post on early-career programs, the three
  * frontend postings read on 16 November 2026, a 2022 Blind comment, two interview.tw cards on algorithms, and three 2025
@@ -690,6 +690,32 @@ export const BINANCE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         resourceLabel: 'Practise the live half on the order book task (Premium)',
         resourcePath: '/react/coding/react-order-book-socket-feed',
         reportedRound: { label: 'Public report: PTT comment, March 2021, on a take-home', url: 'https://www.ptt.cc/bbs/Soft_Job/M.1614929795.A.64E.html' },
+      },
+      {
+        id: 'code-review-as-a-practice',
+        title: 'Say what code review is for and how you review',
+        statement:
+          'Asked in the fourth round, after the list component and list recycling: what is your view of code review? Give your position, then how you review a change and how you take a review of your own.',
+        whatThisMeasures:
+          'Whether you see review as part of shipping, defects caught early, knowledge spread, a codebase kept consistent, and whether you can be concrete about how you do it, in a round that follows your own code.',
+        clarifyFirst: [
+          'Ask whether they want your view, your process as a reviewer, or how you respond as an author.',
+          'Ask how reviews work on their team, who approves and how long a change waits, so you can speak to it.',
+          'Offer to review the list component you just wrote as the example.',
+        ],
+        strongAnswer: [
+          'State the purpose in one line: a second reader finds what the author cannot see, and the team learns the code it did not write.',
+          'Review by impact: correctness and the edge cases first, then readability and naming, and style only where a linter does not already decide it.',
+          'Keep changes small enough to read in one sitting, and ask for a split when one is not.',
+          'Write comments with a reason and a suggestion, and mark what blocks the merge apart from what is a nit.',
+          'As an author, describe the change and how to test it, answer every comment, and let automation handle formatting, types and tests so people look at design.',
+          'Point at your own list component: the two things you would flag in it, and what a reviewer could not know without the description.',
+        ],
+        commonMiss:
+          'Saying that review catches bugs and stopping there, or describing it as the senior correcting the junior.',
+        resourceLabel: 'Review a small merge request by impact (Vue; Premium)',
+        resourcePath: '/vue/coding/vue-issue-list-merge-request-review',
+        reportedRound: { label: BINANCE_INTERVIEWTW_2022_LABEL, url: BINANCE_INTERVIEWTW_2022_URL },
       },
     ],
   },

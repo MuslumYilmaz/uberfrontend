@@ -1,0 +1,127 @@
+{
+  "questionId": "js-circular-linked-list",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertRing(head, name) {\n  if (head !== null && (typeof head !== 'object' || !('next' in head))) {\n    throw new TypeError(`${name} expects a ring head: null or a node with a next property`);\n  }\n}\n\nfunction tailOf(head, name) {\n  let node = head;\n  while (node.next !== head) {\n    node = node.next;\n    if (node === null || typeof node !== 'object') {\n      throw new TypeError(`${name} expects a ring: the last node must point back at the head`);\n    }\n  }\n  return node;\n}\n\nfunction fromArray(values) {\n  if (!Array.isArray(values)) {\n    throw new TypeError('fromArray expects an array');\n  }\n  if (values.length === 0) {\n    return null;\n  }\n  const head = { value: values[0], next: null };\n  let tail = head;\n  for (let i = 1; i < values.length; i++) {\n    tail.next = { value: values[i], next: null };\n    tail = tail.next;\n  }\n  tail.next = head;\n  return head;\n}\n\nfunction toArray(head) {\n  assertRing(head, 'toArray');\n  if (head === null) {\n    return [];\n  }\n  const values = [head.value];\n  for (let node = head.next; node !== head; node = node.next) {\n    if (node === null || typeof node !== 'object') {\n      throw new TypeError('toArray expects a ring: the last node must point back at the head');\n    }\n    values.push(node.value);\n  }\n  return values;\n}\n\nfunction insert(head, value) {\n  assertRing(head, 'insert');\n  const node = { value, next: null };\n  if (head === null) {\n    node.next = node;\n    return node;\n  }\n  const tail = tailOf(head, 'insert');\n  node.next = head;\n  tail.next = node;\n  return head;\n}\n\nfunction remove(head, value) {\n  assertRing(head, 'remove');\n  if (head === null) {\n    return null;\n  }\n  const tail = tailOf(head, 'remove');\n  if (head.value === value) {\n    if (tail === head) {\n      return null;\n    }\n    tail.next = head.next;\n    return head.next;\n  }\n  let previous = head;\n  while (previous.next !== head && previous.next.value !== value) {\n    previous = previous.next;\n  }\n  if (previous.next !== head) {\n    previous.next = previous.next.next;\n  }\n  return head;\n}\n\nconst circularList = { fromArray, toArray, insert, remove };\nexport default circularList;\n",
+      "nodes": [
+        {
+          "id": "d1-stop-when-back-at-the-head",
+          "title": "Stop the walk when the next node is the head",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "while (node.next !== head) {"
+          },
+          "why": "A ring has no null, so being back at the start is the only safe end condition; a null on the way means the chain is not a ring and the TypeError says so.",
+          "alternative": "Count the nodes first and walk that many steps.",
+          "tradeoff": "Counting needs the same walk, and it cannot tell a broken chain from a short one."
+        },
+        {
+          "id": "d2-single-node-points-at-itself",
+          "title": "Make a lone node point at itself",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "node.next = node;"
+          },
+          "why": "A ring of one node still has a last node that points at the head, and that node is itself; every other function relies on it.",
+          "alternative": "Represent a single node with next set to null.",
+          "tradeoff": "A null next would need its own branch in toArray, insert and remove."
+        },
+        {
+          "id": "d3-slip-the-new-node-before-the-head",
+          "title": "Slip the new node between the tail and the head",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "tail.next = node;"
+          },
+          "why": "The last node is the one that points at the head, so pointing it at the new node and the new node at the head appends in place and keeps the head unchanged.",
+          "alternative": "Insert right after the head, which needs no tail walk.",
+          "tradeoff": "Inserting after the head is O(1) but puts the value second, which the contract does not allow."
+        },
+        {
+          "id": "d4-relink-the-tail-when-the-head-goes",
+          "title": "Point the tail at the next node when the head is removed",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "tail.next = head.next;"
+          },
+          "why": "The tail is the head's predecessor, so unlinking the head means the tail must point past it, and the node after the head becomes the one to return.",
+          "alternative": "Copy the next node's value into the head and unlink the next node instead.",
+          "tradeoff": "Copying keeps the head object but moves a value into a node the caller may still hold, and it fails for a ring of one."
+        },
+        {
+          "id": "d5-walk-with-a-previous-pointer",
+          "title": "Walk with a previous pointer and stop at the head",
+          "anchor": {
+            "lineStart": 77,
+            "lineEnd": 77,
+            "snippet": "while (previous.next !== head && previous.next.value !== value) {"
+          },
+          "why": "Unlinking needs the node before the match, and the walk must end when it is back at the head so an absent value leaves the ring untouched.",
+          "alternative": "Compare the current node and keep the previous one in a second variable.",
+          "tradeoff": "Looking one node ahead keeps a single pointer and makes the unlink one assignment."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertRing(head, name) {\n  if (head !== null && (typeof head !== 'object' || !('next' in head))) {\n    throw new TypeError(`${name} expects a ring head: null or a node with a next property`);\n  }\n}\n\nfunction tailOf(head, name) {\n  let node = head;\n  while (node.next !== head) {\n    node = node.next;\n    if (node === null || typeof node !== 'object') {\n      throw new TypeError(`${name} expects a ring: the last node must point back at the head`);\n    }\n  }\n  return node;\n}\n\nfunction fromArray(values) {\n  if (!Array.isArray(values)) {\n    throw new TypeError('fromArray expects an array');\n  }\n  if (values.length === 0) {\n    return null;\n  }\n  const head = { value: values[0], next: null };\n  let tail = head;\n  for (let i = 1; i < values.length; i++) {\n    tail.next = { value: values[i], next: null };\n    tail = tail.next;\n  }\n  tail.next = head;\n  return head;\n}\n\nfunction toArray(head) {\n  assertRing(head, 'toArray');\n  if (head === null) {\n    return [];\n  }\n  const values = [head.value];\n  for (let node = head.next; node !== head; node = node.next) {\n    if (node === null || typeof node !== 'object') {\n      throw new TypeError('toArray expects a ring: the last node must point back at the head');\n    }\n    values.push(node.value);\n  }\n  return values;\n}\n\nfunction insert(head, value) {\n  assertRing(head, 'insert');\n  if (head === null) {\n    const only = { value, next: null };\n    only.next = only;\n    return only;\n  }\n  const tail = tailOf(head, 'insert');\n  tail.next = null;\n  tail.next = { value, next: head };\n  return head;\n}\n\nfunction remove(head, value) {\n  assertRing(head, 'remove');\n  if (head === null) {\n    return null;\n  }\n  const tail = tailOf(head, 'remove');\n  tail.next = null;\n  let start = head;\n  if (head.value === value) {\n    start = head.next;\n  } else {\n    let previous = head;\n    while (previous.next !== null && previous.next.value !== value) {\n      previous = previous.next;\n    }\n    if (previous.next !== null) {\n      previous.next = previous.next.next;\n    }\n  }\n  if (start === null) {\n    return null;\n  }\n  let last = start;\n  while (last.next !== null) {\n    last = last.next;\n  }\n  last.next = start;\n  return start;\n}\n\nconst circularList = { fromArray, toArray, insert, remove };\nexport default circularList;\n",
+      "nodes": [
+        {
+          "id": "d1-open-the-ring",
+          "title": "Open the ring by cutting the tail's link",
+          "anchor": {
+            "lineStart": 69,
+            "lineEnd": 69,
+            "snippet": "tail.next = null;"
+          },
+          "why": "With the tail pointing at null the ring is a plain list, and the plain-list logic for removal applies without a head special case beyond taking head.next.",
+          "alternative": "Edit the ring in place with the tail as the head's predecessor.",
+          "tradeoff": "In place saves the closing walk; opening the ring reuses code you already trust."
+        },
+        {
+          "id": "d2-plain-list-removal",
+          "title": "Remove as in a plain list",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "while (previous.next !== null && previous.next.value !== value) {"
+          },
+          "why": "Once the chain ends in null, the usual previous-pointer walk and the usual head case are correct as they are.",
+          "alternative": "Keep the ring closed and stop at the head.",
+          "tradeoff": "Both work; this one keeps one mental model for rings and lists."
+        },
+        {
+          "id": "d3-close-the-ring-again",
+          "title": "Walk to the new last node and close the ring",
+          "anchor": {
+            "lineStart": 89,
+            "lineEnd": 89,
+            "snippet": "last.next = start;"
+          },
+          "why": "The edit may have changed the head or the last node, so the closing link is recomputed from the surviving nodes.",
+          "alternative": "Track the last node during the removal walk to avoid a second pass.",
+          "tradeoff": "Tracking saves a walk but adds bookkeeping to every branch."
+        },
+        {
+          "id": "d4-nothing-left-means-null",
+          "title": "Return null when nothing is left",
+          "anchor": {
+            "lineStart": 82,
+            "lineEnd": 82,
+            "snippet": "if (start === null) {"
+          },
+          "why": "After the only node is removed there is no ring to close, and the contract promises null for an empty ring.",
+          "alternative": "Return a sentinel empty node.",
+          "tradeoff": "A sentinel would be a node the caller never created and would break toArray's contract."
+        }
+      ]
+    }
+  }
+}

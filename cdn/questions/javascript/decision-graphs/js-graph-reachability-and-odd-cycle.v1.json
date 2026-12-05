@@ -1,0 +1,139 @@
+{
+  "questionId": "js-graph-reachability-and-odd-cycle",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertUrl(url, name) {\n  if (typeof url !== 'string' || url === '') {\n    throw new TypeError(`${name} expects every URL to be a non-empty string`);\n  }\n}\n\nfunction assertLogs(logs) {\n  if (!Array.isArray(logs)) {\n    throw new TypeError('dependsOn expects an array of logs');\n  }\n  for (let i = 0; i < logs.length; i++) {\n    if (!(i in logs)) {\n      throw new TypeError('dependsOn expects an array of logs without empty slots');\n    }\n    const log = logs[i];\n    if (typeof log !== 'object' || log === null) {\n      throw new TypeError('dependsOn expects every log to be an object');\n    }\n    assertUrl(log.referral, 'dependsOn');\n    assertUrl(log.source, 'dependsOn');\n  }\n}\n\nfunction assertGraph(nodeCount, edges) {\n  if (typeof nodeCount !== 'number' || !Number.isInteger(nodeCount) || nodeCount < 0) {\n    throw new TypeError('hasOddCycle expects nodeCount to be a non-negative integer');\n  }\n  if (!Array.isArray(edges)) {\n    throw new TypeError('hasOddCycle expects an array of edges');\n  }\n  for (let i = 0; i < edges.length; i++) {\n    if (!(i in edges)) {\n      throw new TypeError('hasOddCycle expects an array of edges without empty slots');\n    }\n    const edge = edges[i];\n    if (!Array.isArray(edge) || edge.length !== 2) {\n      throw new TypeError('hasOddCycle expects every edge to be an array of two nodes');\n    }\n    for (const end of [edge[0], edge[1]]) {\n      if (!Number.isInteger(end) || end < 0 || end >= nodeCount) {\n        throw new TypeError('hasOddCycle expects every node to be an integer from 0 to nodeCount - 1');\n      }\n    }\n  }\n}\n\nfunction dependsOn(logs, from, to) {\n  assertLogs(logs);\n  assertUrl(from, 'dependsOn');\n  assertUrl(to, 'dependsOn');\n  const sourcesOf = new Map();\n  for (const { referral, source } of logs) {\n    if (!sourcesOf.has(referral)) {\n      sourcesOf.set(referral, []);\n    }\n    sourcesOf.get(referral).push(source);\n  }\n  const seen = new Set();\n  const queue = [from];\n  for (let head = 0; head < queue.length; head++) {\n    for (const next of sourcesOf.get(queue[head]) ?? []) {\n      if (next === to) {\n        return true;\n      }\n      if (!seen.has(next)) {\n        seen.add(next);\n        queue.push(next);\n      }\n    }\n  }\n  return false;\n}\n\nfunction hasOddCycle(nodeCount, edges) {\n  assertGraph(nodeCount, edges);\n  const neighbours = Array.from({ length: nodeCount }, () => []);\n  for (const [u, v] of edges) {\n    neighbours[u].push(v);\n    neighbours[v].push(u);\n  }\n  const side = new Array(nodeCount).fill(-1);\n  for (let start = 0; start < nodeCount; start++) {\n    if (side[start] !== -1) {\n      continue;\n    }\n    side[start] = 0;\n    const queue = [start];\n    for (let head = 0; head < queue.length; head++) {\n      const node = queue[head];\n      for (const next of neighbours[node]) {\n        if (side[next] === -1) {\n          side[next] = 1 - side[node];\n          queue.push(next);\n        } else if (side[next] === side[node]) {\n          return true;\n        }\n      }\n    }\n  }\n  return false;\n}\n\nconst graphs = { dependsOn, hasOddCycle };\nexport default graphs;\n",
+      "nodes": [
+        {
+          "id": "d1-links-in-a-map",
+          "title": "Collect each referral's sources in a Map",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "sourcesOf.get(referral).push(source);"
+          },
+          "why": "One pass over the logs gives every URL its outgoing links, so the search never rescans the logs; a Map keeps URLs such as constructor or __proto__ ordinary keys.",
+          "alternative": "Scan the whole log list for every URL the search reaches.",
+          "tradeoff": "Quadratic in the number of logs, which a large log file cannot afford."
+        },
+        {
+          "id": "d2-start-from-the-links-of-from",
+          "title": "Check each followed link against the target",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "if (next === to) {"
+          },
+          "why": "Only a URL reached through at least one log can count, so the start itself is never compared with the target; that is what keeps a URL from depending on itself without a chain.",
+          "alternative": "Mark the start as reached and test reached.has(to) at the end.",
+          "tradeoff": "Answers true for every url compared with itself."
+        },
+        {
+          "id": "d3-remember-reached-urls",
+          "title": "Queue a URL only the first time it is reached",
+          "anchor": {
+            "lineStart": 65,
+            "lineEnd": 65,
+            "snippet": "if (!seen.has(next)) {"
+          },
+          "why": "Logs may form cycles, and remembering reached URLs keeps the search finite and linear.",
+          "alternative": "Follow every link every time.",
+          "tradeoff": "Never finishes once a cycle is reachable."
+        },
+        {
+          "id": "d4-both-directions",
+          "title": "Add every edge in both directions",
+          "anchor": {
+            "lineStart": 79,
+            "lineEnd": 79,
+            "snippet": "neighbours[v].push(u);"
+          },
+          "why": "The graph is undirected, so each end must see the other; with one direction only, a node can be assigned a side before the edge that constrains it is seen.",
+          "alternative": "Store each edge once and look it up from both ends.",
+          "tradeoff": "Needs a second index; the double push is the simplest form."
+        },
+        {
+          "id": "d5-same-side-means-odd",
+          "title": "An edge between two nodes on the same side closes an odd cycle",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "} else if (side[next] === side[node]) {"
+          },
+          "why": "Sides alternate along every path, so an edge joining two same-side nodes closes a cycle with an odd number of edges; an edge from a node to itself is the shortest case.",
+          "alternative": "Report any edge to an already-visited node.",
+          "tradeoff": "That finds every cycle, even ones of even length."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertUrl(url, name) {\n  if (typeof url !== 'string' || url === '') {\n    throw new TypeError(`${name} expects every URL to be a non-empty string`);\n  }\n}\n\nfunction assertLogs(logs) {\n  if (!Array.isArray(logs)) {\n    throw new TypeError('dependsOn expects an array of logs');\n  }\n  for (let i = 0; i < logs.length; i++) {\n    if (!(i in logs)) {\n      throw new TypeError('dependsOn expects an array of logs without empty slots');\n    }\n    const log = logs[i];\n    if (typeof log !== 'object' || log === null) {\n      throw new TypeError('dependsOn expects every log to be an object');\n    }\n    assertUrl(log.referral, 'dependsOn');\n    assertUrl(log.source, 'dependsOn');\n  }\n}\n\nfunction assertGraph(nodeCount, edges) {\n  if (typeof nodeCount !== 'number' || !Number.isInteger(nodeCount) || nodeCount < 0) {\n    throw new TypeError('hasOddCycle expects nodeCount to be a non-negative integer');\n  }\n  if (!Array.isArray(edges)) {\n    throw new TypeError('hasOddCycle expects an array of edges');\n  }\n  for (let i = 0; i < edges.length; i++) {\n    if (!(i in edges)) {\n      throw new TypeError('hasOddCycle expects an array of edges without empty slots');\n    }\n    const edge = edges[i];\n    if (!Array.isArray(edge) || edge.length !== 2) {\n      throw new TypeError('hasOddCycle expects every edge to be an array of two nodes');\n    }\n    for (const end of [edge[0], edge[1]]) {\n      if (!Number.isInteger(end) || end < 0 || end >= nodeCount) {\n        throw new TypeError('hasOddCycle expects every node to be an integer from 0 to nodeCount - 1');\n      }\n    }\n  }\n}\n\nfunction dependsOn(logs, from, to) {\n  assertLogs(logs);\n  assertUrl(from, 'dependsOn');\n  assertUrl(to, 'dependsOn');\n  const dependentsOf = new Map();\n  for (const { referral, source } of logs) {\n    if (!dependentsOf.has(source)) {\n      dependentsOf.set(source, []);\n    }\n    dependentsOf.get(source).push(referral);\n  }\n  const seen = new Set();\n  const stack = [to];\n  while (stack.length > 0) {\n    const url = stack.pop();\n    for (const dependent of dependentsOf.get(url) ?? []) {\n      if (dependent === from) {\n        return true;\n      }\n      if (!seen.has(dependent)) {\n        seen.add(dependent);\n        stack.push(dependent);\n      }\n    }\n  }\n  return false;\n}\n\nfunction hasOddCycle(nodeCount, edges) {\n  assertGraph(nodeCount, edges);\n  const parent = Array.from({ length: nodeCount }, (_, node) => node);\n  const flipToParent = new Array(nodeCount).fill(0);\n  const find = (node) => {\n    let root = node;\n    let flips = 0;\n    while (parent[root] !== root) {\n      flips ^= flipToParent[root];\n      root = parent[root];\n    }\n    let current = node;\n    let toRoot = flips;\n    while (parent[current] !== root && parent[current] !== current) {\n      const next = parent[current];\n      const step = flipToParent[current];\n      parent[current] = root;\n      flipToParent[current] = toRoot;\n      toRoot ^= step;\n      current = next;\n    }\n    return [root, flips];\n  };\n  for (const [u, v] of edges) {\n    const [rootU, sideU] = find(u);\n    const [rootV, sideV] = find(v);\n    if (rootU === rootV) {\n      if (sideU === sideV) {\n        return true;\n      }\n    } else {\n      parent[rootU] = rootV;\n      flipToParent[rootU] = sideU ^ sideV ^ 1;\n    }\n  }\n  return false;\n}\n\nconst graphs = { dependsOn, hasOddCycle };\nexport default graphs;\n",
+      "nodes": [
+        {
+          "id": "d1-reverse-the-links",
+          "title": "Index the logs by source",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "dependentsOf.get(source).push(referral);"
+          },
+          "why": "Searching backwards needs, for each URL, the URLs that depend on it directly.",
+          "alternative": "Search forwards from `from` as approach 1 does.",
+          "tradeoff": "The same work; backwards can be faster when few URLs depend on the target."
+        },
+        {
+          "id": "d2-meet-the-start",
+          "title": "Stop when the backward search meets from",
+          "anchor": {
+            "lineStart": 63,
+            "lineEnd": 63,
+            "snippet": "if (dependent === from) {"
+          },
+          "why": "A backward step from the target to a URL that depends on it mirrors a forward step, so meeting `from` means a chain of one or more logs leads from `from` to the target.",
+          "alternative": "Collect everything that depends on the target and test membership at the end.",
+          "tradeoff": "Same answer, but it never stops early."
+        },
+        {
+          "id": "d3-parity-to-the-root",
+          "title": "Track which side a node is on relative to its set's root",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "flips ^= flipToParent[root];"
+          },
+          "why": "Each node stores whether it is on the same side as its parent, so XOR along the path gives its side relative to the root.",
+          "alternative": "Store an explicit side for every node and relabel whole sets on a merge.",
+          "tradeoff": "Relabelling is O(n) per merge; parity bits make merges cheap."
+        },
+        {
+          "id": "d4-join-on-opposite-sides",
+          "title": "Join two sets so the edge's ends land on opposite sides",
+          "anchor": {
+            "lineStart": 107,
+            "lineEnd": 107,
+            "snippet": "flipToParent[rootU] = sideU ^ sideV ^ 1;"
+          },
+          "why": "When an edge connects two different sets, the parity bit of the new link is chosen so that its two ends end up on opposite sides.",
+          "alternative": "Join the sets without a parity bit.",
+          "tradeoff": "That only tracks connectivity and cannot tell odd cycles from even ones."
+        },
+        {
+          "id": "d5-same-set-same-side",
+          "title": "Same set and same side means an odd cycle",
+          "anchor": {
+            "lineStart": 102,
+            "lineEnd": 102,
+            "snippet": "if (sideU === sideV) {"
+          },
+          "why": "Two nodes already in one set have a fixed relative side; an edge between two nodes on the same side closes an odd cycle.",
+          "alternative": "Treat any edge inside one set as a cycle.",
+          "tradeoff": "Reports even cycles too."
+        }
+      ]
+    }
+  }
+}

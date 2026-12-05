@@ -1,0 +1,148 @@
+{
+  "contentId": "js-html2canvas-how-it-works",
+  "tech": "javascript",
+  "query": "how does html2canvas work",
+  "reviewedAt": "2026-12-04",
+  "reviewedBy": "Claude Code draft",
+  "selection": {
+    "querySource": "manual",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "No GreatFrontEnd quiz page in the offline list of its quiz URLs (docs/audits/greatfrontend-sitemap-2026-10-11.md) covers html2canvas, screenshots or drawing the DOM onto a canvas; its nearest pages, on the DOM tree and on reflows and repaints, do not answer this question."
+  },
+  "competitors": [
+    {
+      "label": "html2canvas documentation",
+      "url": "https://html2canvas.hertzen.com/documentation",
+      "category": "canonical_docs",
+      "selectionReason": "The project's own page on how the script works and what it cannot do, a top result for the query.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "theirStrengths": [
+        "States the core idea correctly: the script traverses the DOM and builds a representation of the page from the properties it reads, instead of taking a screenshot, so only the CSS it understands renders.",
+        "Names the main limits: images must be same-origin or go through a proxy, canvases tainted by cross-origin content cannot be read, and plugin content is not rendered."
+      ],
+      "theirGaps": [
+        "No code and no scenario on the page: it never shows what a skipped image, a tainted export or a clipped scroll area looks like.",
+        "Does not separate useCORS, proxy and allowTaint, and says nothing about fonts, scroll positions or canvas size limits."
+      ],
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A product photo with object-fit: cover is drawn stretched to fill its box",
+          "A feedback widget that attaches an html2canvas capture shows the library's rendering, not the user's screen"
+        ],
+        "actionableExamples": [
+          "Runs on the copy only: show every row of the scrolling list"
+        ],
+        "followUpConfusion": [
+          "allowTaint only helps when nobody reads the canvas back, which rules out saving or uploading the image"
+        ]
+      },
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The page stays at the level of principles and names no project situation in which a limit shows up."
+        ],
+        "actionableExamples": [
+          "The page has no code; usage and options live on other pages of the site."
+        ],
+        "followUpConfusion": [
+          "Its Limitations section answers why cross-origin images fail (same origin or a proxy) and stops there: no useCORS, no allowTaint, no fonts, scrolling or size."
+        ]
+      },
+      "nextActions": {},
+      "winReason": "The documentation states the principle and the main limits accurately, but this page gives no code, no project scenario and no answer to the next questions (CORS against taint, fonts, scroll areas, canvas size), which ours covers with the 1.4.1 behavior."
+    },
+    {
+      "label": "niklasvh/html2canvas README",
+      "url": "https://github.com/niklasvh/html2canvas",
+      "category": "canonical_docs",
+      "selectionReason": "The project's GitHub page, ranked first for the query, whose README carries the How does it work? section.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "theirStrengths": [
+        "Its How does it work? section gives the right short answer: the page is rendered from the DOM and the styles applied to its elements, entirely in the browser.",
+        "Adds facts the documentation page lacks: the library is not suitable for Node.js, cross-origin content needs a proxy, and the author still calls the script experimental."
+      ],
+      "theirGaps": [
+        "The only code is html2canvas(document.body).then(...) appending the canvas to the page.",
+        "No scenario, no option beyond the proxy note, and a browser list that still names IE9 and Firefox 3.5."
+      ],
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "At the default scale, the canvas can pass the browser's size cap and come back empty"
+        ],
+        "actionableExamples": [
+          "toBlob throws a SecurityError on a tainted canvas, which rejects this promise"
+        ],
+        "followUpConfusion": [
+          "html2canvas trades accuracy for working without a prompt and without a server"
+        ]
+      },
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "No project scenario: the README describes what the script does, not what goes wrong with it."
+        ],
+        "actionableExamples": [
+          "One four-line usage example that appends the canvas to the page."
+        ],
+        "followUpConfusion": [
+          "Answers whether it runs in Node.js and whether it bypasses content policies, but not how to load cross-origin images with CORS, why an export throws, or what to use instead."
+        ]
+      },
+      "nextActions": {},
+      "winReason": "The README is the right short answer and the source of the production warning we repeat, but it has one usage snippet and no failure case; ours adds a working capture helper, the failures seen in projects and the follow-ups on CORS, taint and alternatives."
+    },
+    {
+      "label": "Export React components as images using html2canvas (LogRocket)",
+      "url": "https://blog.logrocket.com/export-react-components-as-images-html2canvas/",
+      "category": "tutorial_reference",
+      "selectionReason": "The most complete tutorial in the results for the query, with a full export flow in React.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "theirs",
+        "followUpConfusion": "ours"
+      },
+      "theirStrengths": [
+        "A full React flow: a ref on the element, html2canvas, toDataURL and a download helper that clicks a temporary link.",
+        "A workaround for wide layouts: widen html and body by the horizontal overflow before the capture and restore them afterwards.",
+        "Says the result is built from the DOM and is not an exact screenshot."
+      ],
+      "theirGaps": [
+        "Lists box-shadow as unsupported, while the 1.4.1 renderer draws box shadows.",
+        "Treats cross-origin content only as needing a proxy: no useCORS, no allowTaint and no tainted export error."
+      ],
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Gradient text made with background-clip: text turns into a gradient that fills the whole box",
+          "A page 20,000 pixels tall at a device pixel ratio of 2 needs a canvas 40,000 pixels tall"
+        ],
+        "followUpConfusion": [
+          "with allowTaint: false and no useCORS or proxy, the image is not drawn at all",
+          "and the first toBlob or toDataURL call throws"
+        ]
+      },
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Its one case is exporting a React component as a PNG, with a fix for wide layouts; blank cross-origin images, tainted exports and oversized canvases do not come up."
+        ],
+        "actionableExamples": [
+          "Its code is a complete, copyable export (capture, toDataURL and a download link wired to a button), which goes further than our helper that stops at a Blob."
+        ],
+        "followUpConfusion": [
+          "Its limits list names plugins, unsupported CSS, proxies and off-screen content without explaining any of them, and its box-shadow claim does not match the 1.4.1 renderer."
+        ]
+      },
+      "nextActions": {
+        "actionableExamples": [
+          "Extend the capture helper with the last step, turning the Blob into a download through URL.createObjectURL and a temporary link, so the example ends in a saved file."
+        ]
+      },
+      "winReason": "LogRocket's tutorial is the better copy-paste starting point, but it explains no failure beyond the proxy note and repeats the box-shadow claim that the 1.4.1 renderer contradicts; ours ties each failure seen in projects to a pipeline step and answers the follow-ups on CORS, taint, size and alternatives."
+    }
+  ]
+}

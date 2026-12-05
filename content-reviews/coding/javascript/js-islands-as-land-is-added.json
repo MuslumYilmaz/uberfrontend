@@ -1,0 +1,56 @@
+{
+  "id": "js-islands-as-land-is-added",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "8d0a5b0aa43e7b0693ebfdf921f9c49b68968005a72dbaa020792691d64c2249",
+  "pageHash": "71949abe14c4dbdd5abca5624a2f2434428175badfed9e61605de20a77a921c7",
+  "checksHash": "446c7cde93709759884aff0a155d2f71d94c213be8f2449809940747d0608573",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two gaps stay open. No check makes a valid call after a call that threw, so a solution that reuses one grid buffer across calls, checks positions inside its loop and clears the buffer only after a successful call would pass; every successful call is checked to start from an all-water grid. Speed is enforced only by the site's time limit, because the Node runner cannot interrupt synchronous code and the checks do not time themselves. The second 100,000-addition check grows one island from alternating sides, so a relabelling solution without a size rule took about 50 seconds in Node and the site stops it, but union-find without union by size and without path compression is not singled out by either large order: an order that forced long find chains would also need recursion far deeper than 1,000 calls in a correct recursive find without balancing, which the checks avoid. C4: the two size checks keep 'quickly' in their names because the site stops a check after about a second; in Node they assert values only. The position cases stay in one check per argument because they all throw the same TypeError. All eight hint needles were checked locally against the current check names.",
+    "C4": "A4: two gaps stay open. No check makes a valid call after a call that threw, so a solution that reuses one grid buffer across calls, checks positions inside its loop and clears the buffer only after a successful call would pass; every successful call is checked to start from an all-water grid. Speed is enforced only by the site's time limit, because the Node runner cannot interrupt synchronous code and the checks do not time themselves. The second 100,000-addition check grows one island from alternating sides, so a relabelling solution without a size rule took about 50 seconds in Node and the site stops it, but union-find without union by size and without path compression is not singled out by either large order: an order that forced long find chains would also need recursion far deeper than 1,000 calls in a correct recursive find without balancing, which the checks avoid. C4: the two size checks keep 'quickly' in their names because the site stops a check after about a second; in Node they assert values only. The position cases stay in one check per argument because they all throw the same TypeError. All eight hint needles were checked locally against the current check names."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "js-primes-and-multiplication",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "6cde5f7e68e3327f7326a576145bbbb42776c17f892bc6cb37a60272fc3737c2",
+  "pageHash": "1eb45345fe619010242d90e4cdb4d65d5606336c7695b99d00282b0950e21cf9",
+  "checksHash": "e434217d1bff63376f7d6b6eba7f65132a5995d50309d0eae8b1e3237e7634da",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision: the RangeError check has no product that reaches 2 ** 53 through a small factor, such as 4 times 2 ** 51, so an overflow test built on floating-point division can pass; the source scan removes block comments before quoted strings, so comment markers placed inside strings can hide a * from it; helpers that multiply calls, and a Math.imul saved before the call, are not read, which the page states as a rule the checks cannot see; and no check measures time, so a trial-division primesUpTo can pass the Node runner used here, while the site stops each check after about a second. Fresh arrays are checked for n of 0, 1, 20, 1,000 and 2,000,000, the largest allowed."
+  }
+}

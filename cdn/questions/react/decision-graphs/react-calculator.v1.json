@@ -1,0 +1,97 @@
+{
+  "questionId": "react-calculator",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useReducer } from 'react';\nimport './App.css';\n\nexport type Digit = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';\nexport type Operator = '+' | '−' | '×' | '÷';\nexport type Key = Digit | Operator | '.' | '=' | 'C';\n\n/** The most digits the display holds. The point and a minus sign take none; the 0 before a point takes one. */\nexport const MAX_DIGITS = 9;\n\n/** What the display shows after a division by zero or a result too large for it. */\nexport const ERROR = 'Error';\n\n/** The keypad in reading order, four keys to a row; C spans three columns and 0 two. */\nexport const KEYS: Key[] = ['C', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '='];\n\n/** What a screen reader announces for the keys whose symbol it might read differently. */\nconst KEY_NAMES: Partial<Record<Key, string>> = {\n  C: 'Clear',\n  '÷': 'Divide',\n  '×': 'Multiply',\n  '−': 'Subtract',\n  '+': 'Add',\n  '.': 'Decimal point',\n  '=': 'Equals',\n};\n\nfunction keyClass(key: Key): string {\n  if (key === 'C') return 'key key-clear';\n  if (key === '0') return 'key key-zero';\n  if (key === '+' || key === '−' || key === '×' || key === '÷' || key === '=') return 'key key-operator';\n  return 'key';\n}\n\ntype State = {\n  /** The text on the display: the number being typed, a result, or ERROR. */\n  display: string;\n  /** The first number of the operation that waits for its second number. */\n  stored: number;\n  /** The operator that waits for its second number, if one does. */\n  operator: Operator | null;\n  /** True while a number is being typed, so the next digit or point joins it. */\n  typing: boolean;\n};\n\nconst START: State = { display: '0', stored: 0, operator: null, typing: false };\n\nfunction isDigit(key: Key): key is Digit {\n  return /^[0-9]$/.test(key);\n}\n\n/** How many of the digits 0 to 9 a text holds: the point and a minus sign take none. */\nfunction digitCount(text: string): number {\n  return text.replace(/[^0-9]/g, '').length;\n}\n\nfunction calculate(first: number, operator: Operator, second: number): number {\n  if (operator === '+') return first + second;\n  if (operator === '−') return first - second;\n  if (operator === '×') return first * second;\n  return second === 0 ? NaN : first / second;\n}\n\n/** A result as the display shows it: rounded to the decimal places that fit, zeros at the end dropped, or ERROR. */\nfunction fit(value: number): string {\n  if (!Number.isFinite(value) || Math.abs(value) >= 10 ** MAX_DIGITS) return ERROR;\n  const wholeDigits = String(Math.trunc(Math.abs(value))).length;\n  let text = value.toFixed(MAX_DIGITS - wholeDigits);\n  if (text.includes('.')) text = text.replace(/\\.?0+$/, '');\n  // Rounding can carry into a tenth digit, as 999999999.6 does.\n  if (digitCount(text) > MAX_DIGITS) return ERROR;\n  return text === '-0' ? '0' : text;\n}\n\nfunction press(state: State, key: Key): State {\n  if (key === 'C') return START;\n  const failed = state.display === ERROR;\n  if (key === '.' || isDigit(key)) {\n    // A new number starts after an operator, a result, C and ERROR; after ERROR nothing waits any more.\n    const from = failed ? START : state;\n    if (!from.typing) return { ...from, display: key === '.' ? '0.' : key, typing: true };\n    if (key === '.') return from.display.includes('.') ? from : { ...from, display: `${from.display}.` };\n    if (digitCount(from.display) >= MAX_DIGITS) return from;\n    return { ...from, display: from.display === '0' ? key : from.display + key };\n  }\n  // Operators and = do nothing while ERROR shows.\n  if (failed) return state;\n  if (key === '=') {\n    // = waits for a second number and works the operation out once.\n    if (state.operator === null || !state.typing) return state;\n    return { ...START, display: fit(calculate(state.stored, state.operator, Number(state.display))) };\n  }\n  if (state.operator !== null && state.typing) {\n    // A chain: work out the waiting operation first, so the keys run from left to right.\n    const display = fit(calculate(state.stored, state.operator, Number(state.display)));\n    if (display === ERROR) return { ...START, display };\n    return { display, stored: Number(display), operator: key, typing: false };\n  }\n  // No second number yet: this operator replaces any waiting one.\n  return { ...state, stored: Number(state.display), operator: key, typing: false };\n}\n\nexport default function App() {\n  const [state, dispatch] = useReducer(press, START);\n\n  return (\n    <main className=\"calculator\">\n      <h1 className=\"calculator-title\">Calculator</h1>\n      <output className=\"display\" aria-live=\"polite\">\n        {state.display}\n      </output>\n      <div className=\"keypad\">\n        {KEYS.map((key) => (\n          <button\n            key={key}\n            type=\"button\"\n            className={keyClass(key)}\n            aria-label={KEY_NAMES[key]}\n            onClick={() => dispatch(key)}\n          >\n            {key}\n          </button>\n        ))}\n      </div>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-state",
+          "title": "One state object, one starting point",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "const START: State = { display: '0', stored: 0, operator: null, typing: false };"
+          },
+          "why": "Four values describe the calculator at any moment. `C` and `Error` both go back to `START`, so a clear can never leave a stale operator behind.",
+          "alternative": "Four `useState` calls, one per value.",
+          "tradeoff": "It works, but a key that changes three values needs three setters kept in step, and the rules spread over several handlers."
+        },
+        {
+          "id": "n2-fit",
+          "title": "Round to the decimal places left after the whole part",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "let text = value.toFixed(MAX_DIGITS - wholeDigits);"
+          },
+          "why": "The decimal places that fit are nine minus the digits before the point. `toFixed` rounds there, and trimming the zeros at the end also removes floating point noise such as the tail of `0.1 + 0.2`.",
+          "alternative": "`toPrecision(9)`.",
+          "tradeoff": "It counts significant digits, so `2 ÷ 3` shows ten digits with the leading `0`, and turning its text back into a number switches small results to exponent notation."
+        },
+        {
+          "id": "n3-typing-flag",
+          "title": "A flag says whether a digit joins the display",
+          "anchor": {
+            "lineStart": 81,
+            "lineEnd": 81,
+            "snippet": "if (!from.typing) return { ...from, display: key === '.' ? '0.' : key, typing: true };"
+          },
+          "why": "Operators, `=`, `C` and `Error` all end the number on the display. One flag records that, so the next digit starts a new number instead of joining the old one.",
+          "alternative": "Compare the display with the stored number to decide.",
+          "tradeoff": "That breaks as soon as the second number equals the first, as in 5 + 5."
+        },
+        {
+          "id": "n4-count-digits",
+          "title": "Count digits, not characters",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "if (digitCount(from.display) >= MAX_DIGITS) return from;"
+          },
+          "why": "The display's limit is nine digits. Counting only `0` to `9` lets the point follow nine digits and counts the `0` of `0.` as the display shows it.",
+          "alternative": "Compare `display.length` with nine.",
+          "tradeoff": "The point then takes a digit's place, so `123.456789` stops one digit early."
+        },
+        {
+          "id": "n5-error-blocks",
+          "title": "Error blocks operators and =",
+          "anchor": {
+            "lineStart": 87,
+            "lineEnd": 87,
+            "snippet": "if (failed) return state;"
+          },
+          "why": "`Error` is only a display value. Returning early for operators and `=` keeps a NaN from ever reaching a calculation, and a digit starts again from `START`.",
+          "alternative": "A separate error flag in the state.",
+          "tradeoff": "One more value that every branch must reset."
+        },
+        {
+          "id": "n6-equals-once",
+          "title": "= needs a waiting operator and a second number",
+          "anchor": {
+            "lineStart": 90,
+            "lineEnd": 90,
+            "snippet": "if (state.operator === null || !state.typing) return state;"
+          },
+          "why": "Returning the same state makes an early `=` and a repeated `=` do nothing, and the result clears the operator, so the second `=` always finds none.",
+          "alternative": "Remember the last operation and repeat it on every `=`.",
+          "tradeoff": "Phone calculators do that, but it needs the second number kept after the result, and this page asks for `=` to work once."
+        },
+        {
+          "id": "n7-chain-first",
+          "title": "An operator after a second number works out the waiting one",
+          "anchor": {
+            "lineStart": 93,
+            "lineEnd": 93,
+            "snippet": "if (state.operator !== null && state.typing) {"
+          },
+          "why": "This is the moment a pocket calculator works out an operation. Doing it here runs a chain from left to right and shows each result before the next number is typed.",
+          "alternative": "Keep every number and operator and work them all out at `=`.",
+          "tradeoff": "Needed for operator precedence, but nothing shows before `=`, and a chain no longer runs from left to right."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "questionId": "js-next-greater-and-daily-temperatures",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertNumbers(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of numbers`);\n  }\n  for (const value of values) {\n    if (typeof value !== 'number' || Number.isNaN(value)) {\n      throw new TypeError(`${name} expects an array of numbers`);\n    }\n  }\n}\n\nfunction nextGreater(values) {\n  assertNumbers(values, 'nextGreater');\n  const result = new Array(values.length).fill(null);\n  const pending = [];\n  for (let i = 0; i < values.length; i++) {\n    while (pending.length > 0 && values[pending[pending.length - 1]] < values[i]) {\n      result[pending.pop()] = values[i];\n    }\n    pending.push(i);\n  }\n  return result;\n}\n\nfunction daysUntilWarmer(temperatures) {\n  assertNumbers(temperatures, 'daysUntilWarmer');\n  const result = new Array(temperatures.length).fill(0);\n  const pending = [];\n  for (let i = 0; i < temperatures.length; i++) {\n    while (pending.length > 0 && temperatures[pending[pending.length - 1]] < temperatures[i]) {\n      const earlier = pending.pop();\n      result[earlier] = i - earlier;\n    }\n    pending.push(i);\n  }\n  return result;\n}\n\nconst lookahead = { nextGreater, daysUntilWarmer };\nexport default lookahead;\n",
+      "nodes": [
+        {
+          "id": "d1-prefill-the-answer",
+          "title": "Pre-fill the result with the no-answer value",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "const result = new Array(values.length).fill(null);"
+          },
+          "why": "Indices that never get beaten keep the pre-filled null or 0, so the loop never needs a second pass to fill gaps.",
+          "alternative": "Leave the array sparse and fill the gaps at the end.",
+          "tradeoff": "A second pass costs another walk and a chance to miss an index."
+        },
+        {
+          "id": "d2-pop-while-strictly-less",
+          "title": "Pop every waiting index the current value strictly beats",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "while (pending.length > 0 && values[pending[pending.length - 1]] < values[i]) {"
+          },
+          "why": "The current value is the first greater value for each index it pops; the strict comparison keeps equal values from counting as greater.",
+          "alternative": "Compare with <= so ties resolve.",
+          "tradeoff": "That changes the contract: plateaus would get answers the page says they must not."
+        },
+        {
+          "id": "d3-record-value-or-distance",
+          "title": "Record the value for one question and the distance for the other",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "result[earlier] = i - earlier;"
+          },
+          "why": "The two questions share the walk and differ only in what is written when an index is resolved: the greater value, or how many positions later it came.",
+          "alternative": "Record the index and convert afterwards.",
+          "tradeoff": "Converting later adds a pass; writing the final answer at pop time is free."
+        },
+        {
+          "id": "d4-push-the-current-index",
+          "title": "Push the current index as the newest waiting entry",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "    pending.push(i);"
+          },
+          "why": "The current element has no answer yet, and because everything it beat was popped, the stack stays in decreasing order of value.",
+          "alternative": "Push only when the stack is empty or the value is smaller.",
+          "tradeoff": "After the pops the value is already smaller than the top, so the condition is always true and the check is wasted."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertNumbers(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of numbers`);\n  }\n  for (const value of values) {\n    if (typeof value !== 'number' || Number.isNaN(value)) {\n      throw new TypeError(`${name} expects an array of numbers`);\n    }\n  }\n}\n\nfunction nextGreater(values) {\n  assertNumbers(values, 'nextGreater');\n  const result = new Array(values.length).fill(null);\n  const candidates = [];\n  for (let i = values.length - 1; i >= 0; i--) {\n    while (candidates.length > 0 && candidates[candidates.length - 1] <= values[i]) {\n      candidates.pop();\n    }\n    result[i] = candidates.length > 0 ? candidates[candidates.length - 1] : null;\n    candidates.push(values[i]);\n  }\n  return result;\n}\n\nfunction daysUntilWarmer(temperatures) {\n  assertNumbers(temperatures, 'daysUntilWarmer');\n  const result = new Array(temperatures.length).fill(0);\n  const candidates = [];\n  for (let i = temperatures.length - 1; i >= 0; i--) {\n    while (candidates.length > 0 && temperatures[candidates[candidates.length - 1]] <= temperatures[i]) {\n      candidates.pop();\n    }\n    result[i] = candidates.length > 0 ? candidates[candidates.length - 1] - i : 0;\n    candidates.push(i);\n  }\n  return result;\n}\n\nconst lookahead = { nextGreater, daysUntilWarmer };\nexport default lookahead;\n",
+      "nodes": [
+        {
+          "id": "d1-walk-from-the-right",
+          "title": "Walk from the right so the stack already knows the future",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "for (let i = values.length - 1; i >= 0; i--) {"
+          },
+          "why": "Everything to the right has been seen, so the stack can hold the candidates that could answer for the current element.",
+          "alternative": "Walk from the left and resolve on the way.",
+          "tradeoff": "Both are one pass; the left walk writes answers for earlier indices, the right walk writes the current one."
+        },
+        {
+          "id": "d2-drop-candidates-not-greater",
+          "title": "Drop candidates that are not strictly greater",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "while (candidates.length > 0 && candidates[candidates.length - 1] <= values[i]) {"
+          },
+          "why": "A candidate the current element already beats can never be the next greater value for anything further left, because the current element stands in front of it.",
+          "alternative": "Keep every candidate and scan the stack.",
+          "tradeoff": "Scanning makes it quadratic; dropping keeps each value pushed and popped once."
+        },
+        {
+          "id": "d3-read-the-top-or-null",
+          "title": "Read the answer from the top, or null",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "result[i] = candidates.length > 0 ? candidates[candidates.length - 1] : null;"
+          },
+          "why": "After the drops, the top is the nearest value to the right that is strictly greater, and an empty stack means none exists.",
+          "alternative": "Search the remaining stack for the nearest one.",
+          "tradeoff": "The top is already the nearest, since later candidates were pushed later."
+        },
+        {
+          "id": "d4-store-indices-for-distances",
+          "title": "Store indices when the answer is a distance",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "result[i] = candidates.length > 0 ? candidates[candidates.length - 1] - i : 0;"
+          },
+          "why": "The temperatures question asks how many days later, so the stack must remember where each candidate is, not only how warm it was.",
+          "alternative": "Store values and look up positions afterwards.",
+          "tradeoff": "Looking up positions is a second search per element; indices carry both facts."
+        }
+      ]
+    }
+  }
+}

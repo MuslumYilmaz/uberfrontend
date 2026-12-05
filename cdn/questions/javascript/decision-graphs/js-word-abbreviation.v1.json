@@ -1,0 +1,139 @@
+{
+  "questionId": "js-word-abbreviation",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const LETTER = /^\\p{L}$/u;\n\nfunction assertString(value, name) {\n  if (typeof value !== 'string') {\n    throw new TypeError(`${name} expects a string`);\n  }\n}\n\nfunction abbreviateLetters(letters) {\n  if (letters.length < 4) {\n    return letters.join('');\n  }\n  return letters[0] + (letters.length - 2) + letters[letters.length - 1];\n}\n\nfunction abbreviateWord(word) {\n  assertString(word, 'abbreviateWord');\n  const letters = Array.from(word);\n  if (letters.length === 0 || !letters.every((char) => LETTER.test(char))) {\n    throw new TypeError('abbreviateWord expects a word made of letters only');\n  }\n  return abbreviateLetters(letters);\n}\n\nfunction abbreviateText(text) {\n  assertString(text, 'abbreviateText');\n  const chars = Array.from(text);\n  let out = '';\n  let i = 0;\n  while (i < chars.length) {\n    if (LETTER.test(chars[i])) {\n      let j = i;\n      while (j < chars.length && LETTER.test(chars[j])) {\n        j++;\n      }\n      out += abbreviateLetters(chars.slice(i, j));\n      i = j;\n    } else {\n      out += chars[i];\n      i++;\n    }\n  }\n  return out;\n}\n\nfunction matchesAbbreviation(word, abbreviation) {\n  assertString(word, 'matchesAbbreviation');\n  assertString(abbreviation, 'matchesAbbreviation');\n  const letters = Array.from(word);\n  const pattern = Array.from(abbreviation);\n  let i = 0;\n  let j = 0;\n  while (j < pattern.length) {\n    if (pattern[j] >= '0' && pattern[j] <= '9') {\n      if (pattern[j] === '0') {\n        return false;\n      }\n      let count = 0;\n      while (j < pattern.length && pattern[j] >= '0' && pattern[j] <= '9') {\n        count = count * 10 + Number(pattern[j]);\n        j++;\n      }\n      i += count;\n      if (i > letters.length) {\n        return false;\n      }\n    } else {\n      if (i >= letters.length || letters[i] !== pattern[j]) {\n        return false;\n      }\n      i++;\n      j++;\n    }\n  }\n  return i === letters.length;\n}\n\nconst abbreviation = { abbreviateWord, abbreviateText, matchesAbbreviation };\nexport default abbreviation;\n",
+      "nodes": [
+        {
+          "id": "d1-unicode-letter-test",
+          "title": "Test letters with a Unicode property escape",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "const LETTER = /^\\p{L}$/u;"
+          },
+          "why": "\\\\p{L} with the u flag matches a letter from any script as one code point, so café and 日本語 behave like ASCII words.",
+          "alternative": "Test [a-zA-Z].",
+          "tradeoff": "Simpler, but accented letters split words and other scripts never form a word."
+        },
+        {
+          "id": "d2-short-words-stay",
+          "title": "Keep words of up to three letters as they are",
+          "anchor": {
+            "lineStart": 10,
+            "lineEnd": 10,
+            "snippet": "  if (letters.length < 4) {"
+          },
+          "why": "First letter, count, last letter needs at least one letter in between to shorten anything; the question says four or more.",
+          "alternative": "Abbreviate every word, giving c1t for cat.",
+          "tradeoff": "Longer than the original and not what was asked."
+        },
+        {
+          "id": "d3-count-the-letters-between",
+          "title": "Write the count of letters between the first and the last",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "  return letters[0] + (letters.length - 2) + letters[letters.length - 1];"
+          },
+          "why": "elephant is e, six letters, t: the number counts what was removed, not the whole word.",
+          "alternative": "Write the total length, e8t.",
+          "tradeoff": "That is a different code; i18n, l10n and a11y all count the middle."
+        },
+        {
+          "id": "d4-copy-separators-through",
+          "title": "Copy every non-letter through unchanged",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "      out += chars[i];"
+          },
+          "why": "Hyphens, spaces, digits and punctuation are the boundaries of words and must land exactly where they were, which a split-and-join on spaces cannot guarantee.",
+          "alternative": "Split on whitespace, map, join.",
+          "tradeoff": "Loses hyphenated words like elephant-walk and collapses repeated spaces."
+        },
+        {
+          "id": "d5-a-number-is-a-whole-digit-run",
+          "title": "Read a maximal digit run as one number",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "        count = count * 10 + Number(pattern[j]);"
+          },
+          "why": "i12iz4n skips twelve letters, not one and then two; the run of digits is the number, and a leading 0 is rejected before it starts.",
+          "alternative": "Treat each digit as its own count.",
+          "tradeoff": "Wrong for any number above 9, which real abbreviations such as i18n need."
+        },
+        {
+          "id": "d6-end-together",
+          "title": "Require both indices to end together",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "  return i === letters.length;"
+          },
+          "why": "An abbreviation that leaves letters unread, such as a3 for apple, or that runs past the end does not stand for the word.",
+          "alternative": "Return true once the abbreviation is consumed.",
+          "tradeoff": "Accepts prefixes and makes a3 match apple."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const LETTER = /^\\p{L}$/u;\n\nfunction assertString(value, name) {\n  if (typeof value !== 'string') {\n    throw new TypeError(`${name} expects a string`);\n  }\n}\n\nfunction abbreviateText(text) {\n  assertString(text, 'abbreviateText');\n  return text.replace(/\\p{L}{4,}/gu, (word) => {\n    const letters = Array.from(word);\n    return letters[0] + (letters.length - 2) + letters[letters.length - 1];\n  });\n}\n\nfunction abbreviateWord(word) {\n  assertString(word, 'abbreviateWord');\n  if (!/^\\p{L}+$/u.test(word)) {\n    throw new TypeError('abbreviateWord expects a word made of letters only');\n  }\n  return abbreviateText(word);\n}\n\nfunction matchesAbbreviation(word, abbreviation) {\n  assertString(word, 'matchesAbbreviation');\n  assertString(abbreviation, 'matchesAbbreviation');\n  if (/(?:^|[^0-9])0/.test(abbreviation)) {\n    return false;\n  }\n  const escape = (char) => char.replace(/[\\\\^$.*+?()[\\]{}|]/g, (c) => '\\\\' + c);\n  let pattern = '^';\n  for (const part of abbreviation.match(/[0-9]+|[^0-9]/gu) ?? []) {\n    pattern += /^[0-9]+$/.test(part) ? `.{${part}}` : escape(part);\n  }\n  return new RegExp(pattern + '$', 'su').test(word);\n}\n\nconst abbreviation = { abbreviateWord, abbreviateText, matchesAbbreviation };\nexport default abbreviation;\n",
+      "nodes": [
+        {
+          "id": "d1-replace-long-words-in-one-call",
+          "title": "Replace runs of four or more letters in one call",
+          "anchor": {
+            "lineStart": 11,
+            "lineEnd": 11,
+            "snippet": "  return text.replace(/\\p{L}{4,}/gu, (word) => {"
+          },
+          "why": "The regex finds exactly the words to abbreviate and leaves everything else, shorter words included, untouched; the callback computes each replacement.",
+          "alternative": "Walk the characters as in approach 1.",
+          "tradeoff": "The walk is easier to step through; the replace is three lines and the flags carry the Unicode rule."
+        },
+        {
+          "id": "d2-reject-leading-zero-first",
+          "title": "Reject a number that starts with 0 before building the pattern",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "  if (/(?:^|[^0-9])0/.test(abbreviation)) {"
+          },
+          "why": "A wildcard .{05} would be read as five by the engine, so the zero rule has to be checked on the abbreviation itself.",
+          "alternative": "Parse the digits by hand and compare counts.",
+          "tradeoff": "Also fine; the test keeps the pattern builder to one line per part."
+        },
+        {
+          "id": "d3-numbers-become-fixed-width-wildcards",
+          "title": "Turn each number into a fixed-width wildcard",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "    pattern += /^[0-9]+$/.test(part) ? `.{${part}}` : escape(part);"
+          },
+          "why": "A number means 'any n letters here', which is exactly .{n}; letters are escaped so a dot or a bracket matches itself.",
+          "alternative": "Expand the abbreviation into every possible word.",
+          "tradeoff": "Exponential; the pattern lets the engine check the one candidate directly."
+        },
+        {
+          "id": "d4-anchor-both-ends",
+          "title": "Anchor the pattern at both ends",
+          "anchor": {
+            "lineStart": 36,
+            "lineEnd": 36,
+            "snippet": "  return new RegExp(pattern + '$', 'su').test(word);"
+          },
+          "why": "Without ^ and $ the pattern would accept a word that merely contains the abbreviated shape; the s and u flags keep the dot matching any single code point.",
+          "alternative": "Use test without anchors and compare lengths after.",
+          "tradeoff": "More steps for the same result; the anchors say it directly."
+        }
+      ]
+    }
+  }
+}

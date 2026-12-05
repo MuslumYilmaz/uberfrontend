@@ -1,0 +1,55 @@
+{
+  "id": "js-min-stack-and-sort-a-stack",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "fd39bf01deef4fe93ca3d46a8201e11902ff51b1f38bcdd7ec29574deace4b3f",
+  "pageHash": "d2c34c3291b2a4f7b38e4e34593c52edc58a9858a63885b032c00df3669c5fdc",
+  "checksHash": "e75f0130161dd57e3381b19909635b23b916f94332fb31a93a729f4a29b68df2",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: a sortStack built on Array.prototype.sort cannot be told apart by return values, and the page says so plainly: the push, pop and peek rule is guidance for the exercise, not a checked rule. A MinStack that rescans after popping its minimum differs only in time; on the site the worker's hard timeout stops it, while the Node fixture runner cannot interrupt synchronous code, so no fixture can hold it. Sparse inputs with holes are not covered by a check; the reference solutions read a hole as undefined and throw, as the page's not-a-number rule implies."
+  }
+}

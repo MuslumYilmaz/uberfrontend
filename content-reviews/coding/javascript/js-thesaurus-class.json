@@ -1,0 +1,55 @@
+{
+  "id": "js-thesaurus-class",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e96453cc82b165a314cec12ebf96d8743956c6c4ecb476d2aa353a85c14048ed",
+  "pageHash": "32fbad48e06a2754d915b3f77407e0947b6d19271cc06632f28fa817be0ebe60",
+  "checksHash": "1859c7c17d229b973e0974b5fa2412bf460fbe2828dbb081441b7305b3a1d361",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Two time-only gaps stay open. A design that rescans every stored word on each merge passes in Node, whose fixture runner cannot interrupt synchronous code, but it took about 1.5 s on the 20,000-word check locally, past the site's limit of about one second per check, so the site fails it. The checks add lists of at most six words, so linking every pair inside one very long list is not measured; the page's speed claim is for 20,000 words joined pair by pair, which is what the scale check builds."
+  }
+}

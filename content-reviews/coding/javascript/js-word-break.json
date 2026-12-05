@@ -1,0 +1,57 @@
+{
+  "id": "js-word-break",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "69b62a46a4083bc2d4defde1f6a9428cd6adc1c008afd9ffa6f53c5ab4cb5189",
+  "pageHash": "fc465ed63d8156c805e08c4bb7b950acb076ab8e1ce259b91a06cc961a4e9cb5",
+  "checksHash": "186f6ce3cfc0eb72b3fd8283a0a598a1b8c254fd432dccd9de1a50728a6e9210",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 11,
+      "passedAllChecks": 11
+    },
+    "A4": {
+      "count": 12,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: a non-string text of length 0 (an empty array or an array-like) is not in the TypeError check, and trimming the output around whitespace words is not tested; both stay known gaps after six rounds. An exponential solution still fails; the remaining point is only that its failure is not limited to the speed check. B4: prototype-named and whitespace words follow from the stated rule that each word is a non-empty string matched exactly. C4: check names kept; all seven hint needles were checked locally against the current check names.",
+    "B4": "A4: a non-string text of length 0 (an empty array or an array-like) is not in the TypeError check, and trimming the output around whitespace words is not tested; both stay known gaps after six rounds. An exponential solution still fails; the remaining point is only that its failure is not limited to the speed check. B4: prototype-named and whitespace words follow from the stated rule that each word is a non-empty string matched exactly. C4: check names kept; all seven hint needles were checked locally against the current check names.",
+    "C4": "A4: a non-string text of length 0 (an empty array or an array-like) is not in the TypeError check, and trimming the output around whitespace words is not tested; both stay known gaps after six rounds. An exponential solution still fails; the remaining point is only that its failure is not limited to the speed check. B4: prototype-named and whitespace words follow from the stated rule that each word is a non-empty string matched exactly. C4: check names kept; all seven hint needles were checked locally against the current check names."
+  }
+}

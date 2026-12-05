@@ -1,0 +1,127 @@
+{
+  "questionId": "js-sum-tree-values",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertId(id, name) {\n  if (typeof id !== 'string' || id === '') {\n    throw new TypeError(`${name} expects an id: a non-empty string`);\n  }\n}\n\nfunction assertSpecList(specs, name) {\n  if (!Array.isArray(specs) || specs.length === 0) {\n    throw new TypeError(`${name} expects a non-empty array of specs`);\n  }\n  for (let i = 0; i < specs.length; i++) {\n    if (!(i in specs)) {\n      throw new TypeError(`${name} expects an array of specs without empty slots`);\n    }\n  }\n}\n\nfunction readSpec(spec, name) {\n  if (typeof spec !== 'object' || spec === null || Array.isArray(spec)) {\n    throw new TypeError(`${name} expects every spec to be an object`);\n  }\n  const { id, value, children } = spec;\n  assertId(id, name);\n  if ((value === undefined) === (children === undefined)) {\n    throw new TypeError(`${name} expects every spec to have exactly one of value and children`);\n  }\n  if (children === undefined && !Number.isSafeInteger(value)) {\n    throw new TypeError(`${name} expects a leaf value to be a safe integer`);\n  }\n  if (children !== undefined) {\n    assertSpecList(children, name);\n  }\n  return { id, value, children };\n}\n\nclass SumTree {\n  #nodes = new Map();\n\n  constructor(spec) {\n    const staged = new Map();\n    this.#build(spec, null, staged, 'SumTree');\n    this.#nodes = staged;\n  }\n\n  value(id) {\n    return this.#find(id, 'value').sum;\n  }\n\n  setLeaf(id, value) {\n    const node = this.#find(id, 'setLeaf');\n    if (!Number.isSafeInteger(value)) {\n      throw new TypeError('setLeaf expects the value to be a safe integer');\n    }\n    if (node.children !== null) {\n      this.#forget(node.children);\n      node.children = null;\n    }\n    this.#shift(node, value - node.sum);\n  }\n\n  addChildren(id, specs) {\n    const node = this.#find(id, 'addChildren');\n    if (node.children !== null) {\n      throw new RangeError(`addChildren expects ${id} to be a leaf`);\n    }\n    assertSpecList(specs, 'addChildren');\n    const staged = new Map();\n    const children = specs.map((spec) => this.#build(spec, node, staged, 'addChildren'));\n    for (const [key, child] of staged) {\n      this.#nodes.set(key, child);\n    }\n    node.children = children;\n    let total = 0;\n    for (const child of children) {\n      total += child.sum;\n    }\n    this.#shift(node, total - node.sum);\n  }\n\n  #find(id, name) {\n    assertId(id, name);\n    const node = this.#nodes.get(id);\n    if (node === undefined) {\n      throw new RangeError(`${name} found no node with the id ${id}`);\n    }\n    return node;\n  }\n\n  #build(spec, parent, staged, name) {\n    const { id, value, children } = readSpec(spec, name);\n    if (staged.has(id) || this.#nodes.has(id)) {\n      throw new RangeError(`${name} found the id ${id} twice`);\n    }\n    const node = { id, parent, children: null, sum: 0 };\n    staged.set(id, node);\n    if (children === undefined) {\n      node.sum = value;\n      return node;\n    }\n    node.children = children.map((child) => this.#build(child, node, staged, name));\n    for (const child of node.children) {\n      node.sum += child.sum;\n    }\n    return node;\n  }\n\n  #shift(node, delta) {\n    for (let current = node; current !== null; current = current.parent) {\n      current.sum += delta;\n    }\n  }\n\n  #forget(children) {\n    const pending = [...children];\n    while (pending.length > 0) {\n      const node = pending.pop();\n      this.#nodes.delete(node.id);\n      if (node.children !== null) {\n        pending.push(...node.children);\n      }\n    }\n  }\n}\n\nconst sumTree = { SumTree };\nexport default sumTree;\n",
+      "nodes": [
+        {
+          "id": "d1-stage-before-commit",
+          "title": "Build new nodes into a staging Map first",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "const children = specs.map((spec) => this.#build(spec, node, staged, 'addChildren'));"
+          },
+          "why": "A bad spec can sit at the end of the list, so the new nodes and their ids live in a separate Map until the whole subtree has been checked; only then are they copied into the tree.",
+          "alternative": "Register each id as soon as its node is built.",
+          "tradeoff": "Simpler, but a failure halfway leaves part of the subtree registered."
+        },
+        {
+          "id": "d2-reject-repeated-ids",
+          "title": "Reject an id already staged or already in the tree",
+          "anchor": {
+            "lineStart": 91,
+            "lineEnd": 91,
+            "snippet": "if (staged.has(id) || this.#nodes.has(id)) {"
+          },
+          "why": "Ids must stay unique, so a new id is checked against both the ids of this call and the ids already in the tree.",
+          "alternative": "Check only against the tree.",
+          "tradeoff": "Two new specs with the same id would then both be accepted, and one would shadow the other."
+        },
+        {
+          "id": "d3-check-the-value-before-removing",
+          "title": "Check the value before removing anything",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "throw new TypeError('setLeaf expects the value to be a safe integer');"
+          },
+          "why": "setLeaf on an inner node removes its subtree, so the value check has to come first or a bad call would lose nodes.",
+          "alternative": "Remove the subtree, then check.",
+          "tradeoff": "Breaks the rule that a call that throws changes nothing."
+        },
+        {
+          "id": "d4-push-the-difference-up",
+          "title": "Add the difference to the node and every ancestor",
+          "anchor": {
+            "lineStart": 109,
+            "lineEnd": 109,
+            "snippet": "current.sum += delta;"
+          },
+          "why": "Only the sums on the path from the change to the root move, and all by the same amount, so one walk up keeps every stored sum right.",
+          "alternative": "Recompute each ancestor from its children.",
+          "tradeoff": "Also correct, but each step costs the number of children instead of one addition."
+        },
+        {
+          "id": "d5-free-the-removed-ids",
+          "title": "Forget every id below a node that becomes a leaf",
+          "anchor": {
+            "lineStart": 117,
+            "lineEnd": 117,
+            "snippet": "this.#nodes.delete(node.id);"
+          },
+          "why": "Removed nodes must stop answering and their ids must be reusable, so every descendant leaves the Map.",
+          "alternative": "Drop only the reference to the children array.",
+          "tradeoff": "The old ids would still be found and could never be added again."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertId(id, name) {\n  if (typeof id !== 'string' || id === '') {\n    throw new TypeError(`${name} expects an id: a non-empty string`);\n  }\n}\n\nfunction assertSpecList(specs, name) {\n  if (!Array.isArray(specs) || specs.length === 0) {\n    throw new TypeError(`${name} expects a non-empty array of specs`);\n  }\n  for (let i = 0; i < specs.length; i++) {\n    if (!(i in specs)) {\n      throw new TypeError(`${name} expects an array of specs without empty slots`);\n    }\n  }\n}\n\nfunction readSpec(spec, name) {\n  if (typeof spec !== 'object' || spec === null || Array.isArray(spec)) {\n    throw new TypeError(`${name} expects every spec to be an object`);\n  }\n  const { id, value, children } = spec;\n  assertId(id, name);\n  if ((value === undefined) === (children === undefined)) {\n    throw new TypeError(`${name} expects every spec to have exactly one of value and children`);\n  }\n  if (children === undefined && !Number.isSafeInteger(value)) {\n    throw new TypeError(`${name} expects a leaf value to be a safe integer`);\n  }\n  if (children !== undefined) {\n    assertSpecList(children, name);\n  }\n  return { id, value, children };\n}\n\nclass SumTree {\n  #nodes = new Map();\n\n  constructor(spec) {\n    const staged = new Map();\n    this.#build(spec, null, staged, 'SumTree');\n    this.#nodes = staged;\n  }\n\n  value(id) {\n    return this.#refresh(this.#find(id, 'value'));\n  }\n\n  setLeaf(id, value) {\n    const node = this.#find(id, 'setLeaf');\n    if (!Number.isSafeInteger(value)) {\n      throw new TypeError('setLeaf expects the value to be a safe integer');\n    }\n    if (node.children !== null) {\n      const pending = [...node.children];\n      while (pending.length > 0) {\n        const gone = pending.pop();\n        this.#nodes.delete(gone.id);\n        if (gone.children !== null) {\n          pending.push(...gone.children);\n        }\n      }\n      node.children = null;\n    }\n    node.leafValue = value;\n    node.stale = false;\n    this.#markStale(node.parent);\n  }\n\n  addChildren(id, specs) {\n    const node = this.#find(id, 'addChildren');\n    if (node.children !== null) {\n      throw new RangeError(`addChildren expects ${id} to be a leaf`);\n    }\n    assertSpecList(specs, 'addChildren');\n    const staged = new Map();\n    const children = specs.map((spec) => this.#build(spec, node, staged, 'addChildren'));\n    for (const [key, child] of staged) {\n      this.#nodes.set(key, child);\n    }\n    node.children = children;\n    node.stale = false;\n    this.#markStale(node);\n  }\n\n  #find(id, name) {\n    assertId(id, name);\n    const node = this.#nodes.get(id);\n    if (node === undefined) {\n      throw new RangeError(`${name} found no node with the id ${id}`);\n    }\n    return node;\n  }\n\n  #build(spec, parent, staged, name) {\n    const { id, value, children } = readSpec(spec, name);\n    if (staged.has(id) || this.#nodes.has(id)) {\n      throw new RangeError(`${name} found the id ${id} twice`);\n    }\n    const node = { id, parent, children: null, leafValue: 0, cached: 0, stale: false };\n    staged.set(id, node);\n    if (children === undefined) {\n      node.leafValue = value;\n      return node;\n    }\n    node.stale = true;\n    node.children = children.map((child) => this.#build(child, node, staged, name));\n    return node;\n  }\n\n  #markStale(node) {\n    for (let current = node; current !== null && !current.stale; current = current.parent) {\n      current.stale = true;\n    }\n  }\n\n  #refresh(node) {\n    if (node.children === null) {\n      return node.leafValue;\n    }\n    if (node.stale) {\n      let total = 0;\n      for (const child of node.children) {\n        total += this.#refresh(child);\n      }\n      node.cached = total;\n      node.stale = false;\n    }\n    return node.cached;\n  }\n}\n\nconst sumTree = { SumTree };\nexport default sumTree;\n",
+      "nodes": [
+        {
+          "id": "d1-mark-up-to-a-stale-node",
+          "title": "Mark ancestors stale and stop at the first marked one",
+          "anchor": {
+            "lineStart": 112,
+            "lineEnd": 112,
+            "snippet": "for (let current = node; current !== null && !current.stale; current = current.parent) {"
+          },
+          "why": "A stale node always has a stale parent, so once a marked node is reached everything above it is already marked and the walk can stop.",
+          "alternative": "Mark the whole path to the root every time.",
+          "tradeoff": "Correct, but repeated changes under the same node pay for the full path again."
+        },
+        {
+          "id": "d2-recompute-only-stale-nodes",
+          "title": "Recompute a node only when it is stale",
+          "anchor": {
+            "lineStart": 121,
+            "lineEnd": 121,
+            "snippet": "if (node.stale) {"
+          },
+          "why": "A clean node's cache is still right, so a read after one change recomputes only the nodes on that change's path.",
+          "alternative": "Recompute on every read.",
+          "tradeoff": "Simple and correct, but every read walks the whole subtree."
+        },
+        {
+          "id": "d3-new-inner-nodes-start-stale",
+          "title": "Start every new inner node stale",
+          "anchor": {
+            "lineStart": 106,
+            "lineEnd": 106,
+            "snippet": "node.stale = true;"
+          },
+          "why": "A freshly built inner node has no cached sum yet, so the first read computes it.",
+          "alternative": "Compute every sum while building.",
+          "tradeoff": "Front-loads the work; the lazy start pays only for what is read."
+        },
+        {
+          "id": "d4-a-new-leaf-marks-its-parent",
+          "title": "Mark the parent after setLeaf",
+          "anchor": {
+            "lineStart": 67,
+            "lineEnd": 67,
+            "snippet": "this.#markStale(node.parent);"
+          },
+          "why": "The node itself is now a leaf with a known value, so only the nodes above it need recomputing.",
+          "alternative": "Mark the node too.",
+          "tradeoff": "Harmless for a leaf, but the flag means nothing there."
+        }
+      ]
+    }
+  }
+}

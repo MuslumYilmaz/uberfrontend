@@ -1,0 +1,127 @@
+{
+  "questionId": "js-k-diff-pairs-and-longest-run",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertValues(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of safe integers`);\n  }\n  for (const value of values) {\n    if (!Number.isSafeInteger(value)) {\n      throw new TypeError(`${name} expects every value to be a safe integer`);\n    }\n  }\n}\n\nfunction assertDifference(k) {\n  if (!Number.isSafeInteger(k) || k < 0) {\n    throw new TypeError('kDiffPairs expects k to be a non-negative safe integer');\n  }\n}\n\nfunction kDiffPairs(values, k) {\n  assertValues(values, 'kDiffPairs');\n  assertDifference(k);\n  if (k === 0) {\n    const seen = new Set();\n    const repeated = new Set();\n    for (const value of values) {\n      if (seen.has(value)) {\n        repeated.add(value);\n      }\n      seen.add(value);\n    }\n    return repeated.size;\n  }\n  const distinct = new Set(values);\n  let count = 0;\n  for (const value of distinct) {\n    if (distinct.has(value + k)) {\n      count++;\n    }\n  }\n  return count;\n}\n\nfunction longestConsecutive(values) {\n  assertValues(values, 'longestConsecutive');\n  const present = new Set(values);\n  let longest = 0;\n  for (const value of present) {\n    if (present.has(value - 1)) {\n      continue;\n    }\n    let end = value;\n    while (present.has(end + 1)) {\n      end++;\n    }\n    longest = Math.max(longest, end - value + 1);\n  }\n  return longest;\n}\n\nconst pairsAndRuns = { kDiffPairs, longestConsecutive };\nexport default pairsAndRuns;\n",
+      "nodes": [
+        {
+          "id": "d1-validate-everything-first",
+          "title": "Check every value before answering",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "    if (!Number.isSafeInteger(value)) {"
+          },
+          "why": "for...of reads an empty slot as undefined, so a hole fails the check like any other bad value, and the loop finishes before any counting starts.",
+          "alternative": "Validate with every() or some().",
+          "tradeoff": "Both skip empty slots, so an array with a hole would be accepted."
+        },
+        {
+          "id": "d2-repeats-for-a-zero-difference",
+          "title": "Answer k = 0 with the values seen twice",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "      if (seen.has(value)) {"
+          },
+          "why": "With k = 0 both ends of a pair are the same value, so the question becomes which values appear at least twice; collecting them in a Set counts each such value once.",
+          "alternative": "Run the general loop with k = 0.",
+          "tradeoff": "Every value would find itself in the Set and count as a pair."
+        },
+        {
+          "id": "d3-count-from-the-smaller-end",
+          "title": "Count a pair only from its smaller value",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "    if (distinct.has(value + k)) {"
+          },
+          "why": "Each pair has exactly one smaller value, so asking only about value + k finds every pair once, and iterating the distinct values makes repeats irrelevant.",
+          "alternative": "Also look for value - k.",
+          "tradeoff": "Each pair would then be found from both ends and counted twice."
+        },
+        {
+          "id": "d4-start-only-at-run-starts",
+          "title": "Start counting only where a run begins",
+          "anchor": {
+            "lineStart": 47,
+            "lineEnd": 47,
+            "snippet": "    if (present.has(value - 1)) {"
+          },
+          "why": "A value whose predecessor is present lies inside a run that will be measured from its first value; skipping it means each value is walked over once, so the scan stays linear.",
+          "alternative": "Walk upwards from every value.",
+          "tradeoff": "Correct, but one run of 100,000 values costs about five billion steps."
+        },
+        {
+          "id": "d5-walk-the-run-upwards",
+          "title": "Walk upwards while the next value is present",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "    while (present.has(end + 1)) {"
+          },
+          "why": "From the start of a run, the run ends at the first missing value; the walk measures its length without sorting anything.",
+          "alternative": "Sort a copy and scan neighbours.",
+          "tradeoff": "Simpler to reason about, but O(n log n) and it needs a numeric comparison function."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertValues(values, name) {\n  if (!Array.isArray(values)) {\n    throw new TypeError(`${name} expects an array of safe integers`);\n  }\n  for (const value of values) {\n    if (!Number.isSafeInteger(value)) {\n      throw new TypeError(`${name} expects every value to be a safe integer`);\n    }\n  }\n}\n\nfunction assertDifference(k) {\n  if (!Number.isSafeInteger(k) || k < 0) {\n    throw new TypeError('kDiffPairs expects k to be a non-negative safe integer');\n  }\n}\n\nfunction sortedCopy(values) {\n  return [...values].sort((a, b) => a - b);\n}\n\nfunction kDiffPairs(values, k) {\n  assertValues(values, 'kDiffPairs');\n  assertDifference(k);\n  const sorted = sortedCopy(values);\n  let count = 0;\n  let ahead = 0;\n  for (let i = 0; i < sorted.length; i++) {\n    if (i > 0 && sorted[i] === sorted[i - 1]) {\n      continue;\n    }\n    ahead = Math.max(ahead, i + 1);\n    while (ahead < sorted.length && sorted[ahead] - sorted[i] < k) {\n      ahead++;\n    }\n    if (ahead < sorted.length && sorted[ahead] - sorted[i] === k) {\n      count++;\n    }\n  }\n  return count;\n}\n\nfunction longestConsecutive(values) {\n  assertValues(values, 'longestConsecutive');\n  const sorted = sortedCopy(values);\n  let longest = 0;\n  let run = 0;\n  for (let i = 0; i < sorted.length; i++) {\n    if (i > 0 && sorted[i] === sorted[i - 1]) {\n      continue;\n    }\n    run = i > 0 && sorted[i] === sorted[i - 1] + 1 ? run + 1 : 1;\n    longest = Math.max(longest, run);\n  }\n  return longest;\n}\n\nconst pairsAndRuns = { kDiffPairs, longestConsecutive };\nexport default pairsAndRuns;\n",
+      "nodes": [
+        {
+          "id": "d1-sort-a-copy-numerically",
+          "title": "Sort a copy with a numeric comparison",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "  return [...values].sort((a, b) => a - b);"
+          },
+          "why": "The copy keeps the caller's array, frozen or not, as it was, and (a, b) => a - b orders numbers by value; the default sort compares their text.",
+          "alternative": "Sort the input in place.",
+          "tradeoff": "One allocation less, but it changes the caller's data and throws on a frozen array."
+        },
+        {
+          "id": "d2-each-smaller-value-once",
+          "title": "Take each distinct value once, from its first copy",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "    if (i > 0 && sorted[i] === sorted[i - 1]) {"
+          },
+          "why": "After sorting, repeats sit next to each other; skipping all but the first copy makes every pair count once, whatever the repeats.",
+          "alternative": "Collect pairs as strings in a Set and return its size.",
+          "tradeoff": "Also correct, but it builds a string per pair."
+        },
+        {
+          "id": "d3-move-the-second-index-forward-only",
+          "title": "Move the second index forward until the difference reaches k",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "    while (ahead < sorted.length && sorted[ahead] - sorted[i] < k) {"
+          },
+          "why": "As the smaller value grows, the first partner at least k above it can only move right, so the index never resets and the scan after the sort is linear.",
+          "alternative": "Binary search for value + k for each value.",
+          "tradeoff": "O(n log n) as well and simple, but more code than one forward-moving index."
+        },
+        {
+          "id": "d4-extend-or-restart-the-run",
+          "title": "Extend the run when a value is one more than the last",
+          "anchor": {
+            "lineStart": 52,
+            "lineEnd": 52,
+            "snippet": "    run = i > 0 && sorted[i] === sorted[i - 1] + 1 ? run + 1 : 1;"
+          },
+          "why": "Repeats were skipped just before, so the previous element is the previous distinct value; one more means the run continues, anything else starts a new run of 1.",
+          "alternative": "Treat a repeat as a break in the run.",
+          "tradeoff": "[1, 2, 2, 3] would then report 2 instead of 3."
+        }
+      ]
+    }
+  }
+}

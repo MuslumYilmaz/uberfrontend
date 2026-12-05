@@ -1,0 +1,127 @@
+{
+  "questionId": "js-interval-toolkit",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertInterval(interval, name) {\n  if (!Array.isArray(interval) || interval.length !== 2 || !Number.isFinite(interval[0]) || !Number.isFinite(interval[1]) || interval[0] >= interval[1]) {\n    throw new TypeError(`${name} expects intervals as [start, end] pairs of finite numbers with start < end`);\n  }\n}\n\nfunction assertIntervals(intervals, name) {\n  if (!Array.isArray(intervals)) {\n    throw new TypeError(`${name} expects an array of intervals`);\n  }\n  for (const interval of intervals) {\n    assertInterval(interval, name);\n  }\n}\n\nfunction overlapsAny(meetings, candidate) {\n  assertIntervals(meetings, 'overlapsAny');\n  assertInterval(candidate, 'overlapsAny');\n  const [start, end] = candidate;\n  for (const [a, b] of meetings) {\n    if (start < b && a < end) {\n      return true;\n    }\n  }\n  return false;\n}\n\nfunction minRemovals(intervals) {\n  assertIntervals(intervals, 'minRemovals');\n  const byEnd = [...intervals].sort((x, y) => x[1] - y[1]);\n  let kept = 0;\n  let lastEnd = -Infinity;\n  for (const [start, end] of byEnd) {\n    if (start >= lastEnd) {\n      kept++;\n      lastEnd = end;\n    }\n  }\n  return intervals.length - kept;\n}\n\nfunction roomsNeeded(meetings) {\n  assertIntervals(meetings, 'roomsNeeded');\n  const starts = meetings.map((meeting) => meeting[0]).sort((x, y) => x - y);\n  const ends = meetings.map((meeting) => meeting[1]).sort((x, y) => x - y);\n  let rooms = 0;\n  let freed = 0;\n  for (const start of starts) {\n    if (start >= ends[freed]) {\n      freed++;\n    } else {\n      rooms++;\n    }\n  }\n  return rooms;\n}\n\nconst intervals = { overlapsAny, minRemovals, roomsNeeded };\nexport default intervals;\n",
+      "nodes": [
+        {
+          "id": "d1-one-shared-validator",
+          "title": "Validate every interval in one helper",
+          "anchor": {
+            "lineStart": 1,
+            "lineEnd": 1,
+            "snippet": "function assertInterval(interval, name) {"
+          },
+          "why": "All three functions promise the same TypeError for the same bad shapes, so one helper keeps the rule identical and the messages consistent.",
+          "alternative": "Check inside each function as needed.",
+          "tradeoff": "Inline checks drift apart over time; a helper costs one call per interval."
+        },
+        {
+          "id": "d2-strict-two-sided-overlap",
+          "title": "Define overlap with two strict comparisons",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "if (start < b && a < end) {"
+          },
+          "why": "Two intervals share more than a point exactly when each starts before the other ends; strict comparisons make touching intervals disjoint, as the page promises.",
+          "alternative": "Use <= on either side.",
+          "tradeoff": "One <= flips every shared-endpoint case, and the three functions must agree on it."
+        },
+        {
+          "id": "d3-sort-a-copy-by-end",
+          "title": "Sort a copy by end time",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "const byEnd = [...intervals].sort((x, y) => x[1] - y[1]);"
+          },
+          "why": "Keeping the interval that ends earliest leaves the most room for the rest, so the greedy walk is optimal; the copy keeps the caller's order intact.",
+          "alternative": "Sort by start and keep the first interval of each overlapping run.",
+          "tradeoff": "Sorting by start keeps a long interval that blocks several short ones unless the kept end is adjusted, as approach 2 does."
+        },
+        {
+          "id": "d4-keep-when-start-clears-last-end",
+          "title": "Keep an interval when its start clears the last kept end",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "if (start >= lastEnd) {"
+          },
+          "why": ">= rather than > is the touching rule again: an interval that starts exactly where the last kept one ends does not overlap it.",
+          "alternative": "Count removals directly when an interval starts before the last kept end.",
+          "tradeoff": "Counting kept intervals and subtracting reads the same; both need the same comparison."
+        },
+        {
+          "id": "d5-walk-starts-against-sorted-ends",
+          "title": "Walk the sorted starts against the sorted ends",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "if (start >= ends[freed]) {"
+          },
+          "why": "Which meeting ends does not matter, only that some room is free by the time the next meeting starts, so the two lists can be sorted apart and compared in order.",
+          "alternative": "Keep a min-heap of end times and pop the earliest.",
+          "tradeoff": "The heap is the general tool; two sorted lists give the same count with no data structure."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertInterval(interval, name) {\n  if (!Array.isArray(interval) || interval.length !== 2 || !Number.isFinite(interval[0]) || !Number.isFinite(interval[1]) || interval[0] >= interval[1]) {\n    throw new TypeError(`${name} expects intervals as [start, end] pairs of finite numbers with start < end`);\n  }\n}\n\nfunction assertIntervals(intervals, name) {\n  if (!Array.isArray(intervals)) {\n    throw new TypeError(`${name} expects an array of intervals`);\n  }\n  for (const interval of intervals) {\n    assertInterval(interval, name);\n  }\n}\n\nfunction overlapsAny(meetings, candidate) {\n  assertIntervals(meetings, 'overlapsAny');\n  assertInterval(candidate, 'overlapsAny');\n  return meetings.some(([a, b]) => candidate[0] < b && a < candidate[1]);\n}\n\nfunction minRemovals(intervals) {\n  assertIntervals(intervals, 'minRemovals');\n  const byStart = [...intervals].sort((x, y) => x[0] - y[0]);\n  let removed = 0;\n  let currentEnd = -Infinity;\n  for (const [start, end] of byStart) {\n    if (start < currentEnd) {\n      removed++;\n      currentEnd = Math.min(currentEnd, end);\n    } else {\n      currentEnd = end;\n    }\n  }\n  return removed;\n}\n\nfunction roomsNeeded(meetings) {\n  assertIntervals(meetings, 'roomsNeeded');\n  const events = [];\n  for (const [start, end] of meetings) {\n    events.push([start, 1], [end, -1]);\n  }\n  events.sort((x, y) => x[0] - y[0] || x[1] - y[1]);\n  let open = 0;\n  let rooms = 0;\n  for (const [, delta] of events) {\n    open += delta;\n    if (open > rooms) {\n      rooms = open;\n    }\n  }\n  return rooms;\n}\n\nconst intervals = { overlapsAny, minRemovals, roomsNeeded };\nexport default intervals;\n",
+      "nodes": [
+        {
+          "id": "d1-some-over-the-meetings",
+          "title": "Let some() stop at the first overlap",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "return meetings.some(([a, b]) => candidate[0] < b && a < candidate[1]);"
+          },
+          "why": "The question asks whether any meeting overlaps, so the scan can stop at the first hit; the comparison is the same strict pair as in approach 1.",
+          "alternative": "Collect every overlapping meeting and test the list's length.",
+          "tradeoff": "Collecting does the whole scan; some() returns early."
+        },
+        {
+          "id": "d2-shrink-the-kept-end",
+          "title": "Shrink the kept end when dropping an overlap",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "currentEnd = Math.min(currentEnd, end);"
+          },
+          "why": "Sorted by start, the interval to drop from an overlapping pair is the one that reaches further, so the surviving end is the smaller one.",
+          "alternative": "Sort by end so the earliest end is always the kept one.",
+          "tradeoff": "Sorting by end needs no min(); sorting by start matches how people read a schedule."
+        },
+        {
+          "id": "d3-ends-before-starts-at-equal-times",
+          "title": "Order ends before starts at equal times",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "events.sort((x, y) => x[0] - y[0] || x[1] - y[1]);"
+          },
+          "why": "A meeting that ends at 30 frees its room before one that starts at 30 is seated, which is the touching rule expressed as event order.",
+          "alternative": "Order starts first.",
+          "tradeoff": "Starts first counts touching meetings as concurrent and opens a room too many."
+        },
+        {
+          "id": "d4-track-the-peak",
+          "title": "Track the highest running total",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "if (open > rooms) {"
+          },
+          "why": "The number of rooms is the most meetings ever open at the same time, so the sweep only has to remember its peak.",
+          "alternative": "Record the open count at every event and take the maximum afterwards.",
+          "tradeoff": "Recording costs memory for no extra information."
+        }
+      ]
+    }
+  }
+}

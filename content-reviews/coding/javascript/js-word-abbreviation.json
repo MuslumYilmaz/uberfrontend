@@ -1,0 +1,57 @@
+{
+  "id": "js-word-abbreviation",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0ce68d28b837f70c14b3fb7679de15fa1d14e8bf60b8a5912a657a522b96d1eb",
+  "pageHash": "f5cb0fd46ba0216808c129070841d3fcba598ab5dd26f9015b552db9b1e2dff5",
+  "checksHash": "1d6afd407a72a47f366dbf42c9085ee3a097f66cdbdcc77a1f8e062a7e84ae2b",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 11,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Remaining untested deviations from the stated rules: no check uses a titlecase or modifier letter (Lt, Lm), so a letter test that lists only some letter categories passes; no check gives matchesAbbreviation a decomposed string, so normalizing both inputs before comparing passes; no check gives abbreviateWord a multi-line string whose first line is letters, so a letters-only pattern with the multiline flag passes. The page states letters from any script, exact matching counted by code point, and letters only. The cases a.e and a.c sit in the leading-zero check, so a solution that leaves regular-expression symbols unescaped fails that check as well as the literal-character cases in the matching check.",
+    "B2": "The comment above the literal-character cases says which characters they use, symbols that are special in regular expressions, and states the behaviour (each stands for itself); it does not say how to achieve it, and a solution that walks the abbreviation one character at a time is unaffected.",
+    "C4": "Some checks group related cases under one name: the code-point check holds every ruling on what is a letter (accents, other scripts, letters outside the Basic Multilingual Plane, combining marks), and the leading-zero check also holds the literal cases a.e and a.c. The hint needles were verified locally: each of the ten needles in the item's failure-explain rule is a substring of a current check name, and the TypeError check falls to the item's default rule."
+  }
+}

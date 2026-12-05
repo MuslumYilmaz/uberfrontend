@@ -3312,6 +3312,26 @@
     "assetRef": "questions/javascript/coding.json#js-three-sum"
   },
   {
+    "id": "js-deque-and-end-picking-game",
+    "family": "question",
+    "title": "A Deque and the End-Picking Game",
+    "route": "/javascript/coding/js-deque-and-end-picking-game",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two questions about taking from both ends in JavaScript: a Deque class that adds and removes values at its front and its back in constant time, and canFirstPlayerWin, which decides a game where two players take numbers from either end of a row and both play their best.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "classes",
+      "arrays"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-deque-and-end-picking-game"
+  },
+  {
     "id": "js-page-iframe-communication",
     "family": "question",
     "title": "A page holds a same-origin iframe: how can the two communicate?",
@@ -3424,6 +3444,26 @@
     "assetRef": "questions/javascript/trivia.json#ai-ux-integration-challenges"
   },
   {
+    "id": "js-array-warm-ups",
+    "family": "question",
+    "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",
+    "route": "/javascript/coding/js-array-warm-ups",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Three short array questions from ServiceNow front-end loops, each solved in one pass once the contract is clear: the second largest distinct value, the first index that splits an array into equal sums, and sorting an array of 0s, 1s and 2s without a general sort.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-array-warm-ups"
+  },
+  {
     "id": "js-array-sort-pitfalls",
     "family": "question",
     "title": "Array.sort Pitfalls in JavaScript (Lexicographic Sorting, Mutation, Comparator)",
@@ -3511,6 +3551,26 @@
     "assetRef": "questions/javascript/coding.json#js-autocomplete-engine"
   },
   {
+    "id": "js-best-time-to-buy-and-sell-stock",
+    "family": "question",
+    "title": "Best Time to Buy and Sell Stock",
+    "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "prices[i] is a stock's price on day i.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-best-time-to-buy-and-sell-stock"
+  },
+  {
     "id": "js-big-o-notation",
     "family": "question",
     "title": "Big-O Notation (Time and Space Complexity)",
@@ -3529,6 +3589,46 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-big-o-notation"
+  },
+  {
+    "id": "js-binary-search-toolkit",
+    "family": "question",
+    "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
+    "route": "/javascript/coding/js-binary-search-toolkit",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "sqrt or exponent operators. The arrays hold numbers, may hold a million elements and are not changed; a non-array, a target that is not a number, or an n that is not a non-negative safe integer throws a TypeError.",
+    "tags": [
+      "algorithms",
+      "search",
+      "arrays",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-binary-search-toolkit"
+  },
+  {
+    "id": "js-tree-right-view-and-deepest-leaves",
+    "family": "question",
+    "title": "Binary Tree Right View and Deepest Leaves Sum",
+    "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two binary tree questions on plain nodes { value, left, right }: rightView(root) returns the values you see when you look at the tree from the right, one per depth from the root down, and deepestLeavesSum(root) returns the sum of the values of the leaves at the greatest depth.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "traversal",
+      "recursion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-tree-right-view-and-deepest-leaves"
   },
   {
     "id": "js-debug-notes-app-repo",
@@ -3777,6 +3877,26 @@
     "assetRef": "questions/javascript/coding.json#js-arrays-equal"
   },
   {
+    "id": "js-circular-linked-list",
+    "family": "question",
+    "title": "Circular Linked List: Insert and Remove in a Ring",
+    "route": "/javascript/coding/js-circular-linked-list",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Implement insert and remove on a circular singly linked list in JavaScript: a ring of nodes that each hold a value and a next link, whose last node points back at the head, with the head and the only node as the cases that trip people up.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "objects",
+      "iteration"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-circular-linked-list"
+  },
+  {
     "id": "js-number-clamp",
     "family": "question",
     "title": "Clamp",
@@ -3857,6 +3977,26 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-color-contrast-ratio"
+  },
+  {
+    "id": "js-combination-targets",
+    "family": "question",
+    "title": "Combination Sum Without Reuse and the Closest Dessert Cost",
+    "route": "/javascript/coding/js-combination-targets",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two target questions in JavaScript: combinationSumUnique lists every combination of candidates that adds up to a target, each candidate used at most once and no combination repeated, and closestDessertCost finds the dessert price nearest a target from one base and up to two of each topping.",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "arrays",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-combination-targets"
   },
   {
     "id": "js-compose",
@@ -4347,6 +4487,26 @@
     "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
   },
   {
+    "id": "js-matrix-diagonals-and-most-ones",
+    "family": "question",
+    "title": "Diagonal Order and the Row with the Most 1s",
+    "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two matrix questions from front-end loops.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "optimization"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-matrix-diagonals-and-most-ones"
+  },
+  {
     "id": "js-dom-walk-text-content-1",
     "family": "question",
     "title": "DOM Tree Walk 1: Collect Text Nodes",
@@ -4517,6 +4677,26 @@
     "assetRef": "questions/javascript/trivia.json#js-esm-vs-cjs"
   },
   {
+    "id": "js-spreadsheet-evaluation",
+    "family": "question",
+    "title": "Evaluate a Spreadsheet of Cell References",
+    "route": "/javascript/coding/js-spreadsheet-evaluation",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Implement evaluateSheet in JavaScript: each cell of a small spreadsheet holds a number or an expression that adds and subtracts other cells, and the function returns a new sheet of plain numbers, with cycles, bad references and malformed expressions reported as errors.",
+    "tags": [
+      "algorithms",
+      "parsing",
+      "recursion",
+      "strings"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-spreadsheet-evaluation"
+  },
+  {
     "id": "js-event-emitter-mini",
     "family": "question",
     "title": "Event Emitter (Mini Implementation)",
@@ -4619,6 +4799,26 @@
     "assetRef": "questions/javascript/coding.json#js-fetch-json-timeout"
   },
   {
+    "id": "js-fewest-coins",
+    "family": "question",
+    "title": "Fewest Coins for an Amount (Coin Change)",
+    "route": "/javascript/coding/js-fewest-coins",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Implement fewestCoins(coins, amount) in JavaScript: the smallest number of coins that adds up to an amount, with coin sets chosen so that taking the largest coin first gives the wrong answer.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "numbers",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-fewest-coins"
+  },
+  {
     "id": "js-filter-tree-render-indented",
     "family": "question",
     "title": "Filter a Tree by Substring and Render It Indented",
@@ -4697,6 +4897,45 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-dom-twin-node"
+  },
+  {
+    "id": "js-first-missing-positive",
+    "family": "question",
+    "title": "First Missing Positive",
+    "route": "/javascript/coding/js-first-missing-positive",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "firstMissingPositive(nums) returns the smallest positive integer that is not in an unsorted array of integers and leaves the array as it was; firstMissingPositiveInPlace(nums) returns the same answer with only constant extra memory, which means it may reorder the array but builds no Set, Map, typed array, table or copy of it and must leave the same numbers in it.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "hash-map",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-first-missing-positive"
+  },
+  {
+    "id": "js-debug-storage-read-returns-nothing",
+    "family": "question",
+    "title": "Fix a storage read that always returns `null`",
+    "route": "/javascript/debug/js-debug-storage-read-returns-nothing",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A profile page keeps the display name a user picked through this small helper around localStorage.",
+    "tags": [
+      "local-storage",
+      "debugging",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 12,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/debug.json#js-debug-storage-read-returns-nothing"
   },
   {
     "id": "js-debug-async-race",
@@ -5114,6 +5353,32 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#web-performance-optimize-load-time"
+  },
+  {
+    "id": "js-html2canvas-how-it-works",
+    "family": "question",
+    "title": "How does html2canvas work, and why isn't its output a real screenshot?",
+    "route": "/javascript/trivia/js-html2canvas-how-it-works",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "html2canvas does not capture pixels. It clones the document into a hidden iframe, reads each element's computed styles and layout boxes, and repaints them on a canvas with the 2D drawing API, in CSS painting order.",
+    "tags": [
+      "dom",
+      "rendering",
+      "css",
+      "images",
+      "cors",
+      "same-origin",
+      "security",
+      "fonts",
+      "stacking-context",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-html2canvas-how-it-works"
   },
   {
     "id": "ai-streaming-data-handling",
@@ -5629,6 +5894,26 @@
     "assetRef": "questions/javascript/trivia.json#js-object-creation-methods"
   },
   {
+    "id": "js-interval-toolkit",
+    "family": "question",
+    "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
+    "route": "/javascript/coding/js-interval-toolkit",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Three interval questions in JavaScript: does a new meeting overlap an existing one, how many intervals must go so that none overlap, and how many rooms does a set of meetings need.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "sorting",
+      "numbers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-interval-toolkit"
+  },
+  {
     "id": "js-browser-tabs-processes-threads",
     "family": "question",
     "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
@@ -5770,6 +6055,106 @@
     "assetRef": "questions/javascript/trivia.json#js-memory-leaks-common-sources"
   },
   {
+    "id": "js-k-diff-pairs-and-longest-run",
+    "family": "question",
+    "title": "K-diff Pairs and the Longest Consecutive Run",
+    "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two array questions from front-end online assessments.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "hash-map",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-k-diff-pairs-and-longest-run"
+  },
+  {
+    "id": "js-keypad-steps-and-square-points",
+    "family": "question",
+    "title": "Keypad Steps and Square Detection",
+    "route": "/javascript/coding/js-keypad-steps-and-square-points",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two grid questions in JavaScript: keypadSteps counts the steps a finger needs to type a code on a keypad of the digits 1 to 9 when diagonal moves are allowed, and hasSquare says whether any four of a list of points are the corners of a square at any angle.",
+    "tags": [
+      "algorithms",
+      "math",
+      "strings",
+      "hash-map"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-keypad-steps-and-square-points"
+  },
+  {
+    "id": "js-linked-list-toolkit",
+    "family": "question",
+    "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+    "route": "/javascript/coding/js-linked-list-toolkit",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Implement a small toolkit over singly linked lists made of plain nodes { value, next }: fromArray(values) builds a list, toArray(head) reads it back, deleteNode(head, value) unlinks the first node whose value matches and returns the head that results, and removeDuplicates(head) unlinks every later repeat of a value, keeping the first occurrence.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "objects",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-linked-list-toolkit"
+  },
+  {
+    "id": "js-linked-list-merge-and-reverse",
+    "family": "question",
+    "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+    "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two classic edits on a singly linked list of plain nodes { value, next }, with fromArray and toArray given: mergeSorted(a, b) joins two lists that are already in ascending order into one ascending list that reuses their nodes, keeping the node from a first when values tie, and reverseInGroups(head, k) reverses every group of k consecutive nodes in place, leaving a final group shorter than k in its order.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "sorting",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-linked-list-merge-and-reverse"
+  },
+  {
+    "id": "js-common-substring-and-minimum-window",
+    "family": "question",
+    "title": "Longest Common Substring and Minimum Window",
+    "route": "/javascript/coding/js-common-substring-and-minimum-window",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Two substring questions in JavaScript: longestCommonSubstring returns the longest run of characters two texts share, and minimumWindow returns the shortest part of a text that holds every required character with repeats counted, both fast enough for texts of thousands of characters.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "search",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-common-substring-and-minimum-window"
+  },
+  {
     "id": "js-longest-substring-without-repeating",
     "family": "question",
     "title": "Longest Substring Without Repeating Characters",
@@ -5788,6 +6173,26 @@
     "updatedAt": "2026-11-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-longest-substring-without-repeating"
+  },
+  {
+    "id": "js-tree-path-between-nodes",
+    "family": "question",
+    "title": "Lowest Common Ancestor and the Path Between Two Tree Nodes",
+    "route": "/javascript/coding/js-tree-path-between-nodes",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two questions about two nodes of a binary tree in JavaScript: find their lowest common ancestor and return every node on the path between them, matching nodes by identity and answering null or an empty path when a node is missing from the tree.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "traversal",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-tree-path-between-nodes"
   },
   {
     "id": "js-map-filter-reduce",
@@ -5811,6 +6216,26 @@
     "updatedAt": "2026-10-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-map-filter-reduce"
+  },
+  {
+    "id": "js-matrix-class",
+    "family": "question",
+    "title": "Matrix Operations Class",
+    "route": "/javascript/coding/js-matrix-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a Matrix class in JavaScript that reads cells, turns a matrix a quarter turn clockwise, transposes, adds and multiplies, always returning new matrices and never changing the rows a caller passed in.",
+    "tags": [
+      "algorithms",
+      "classes",
+      "arrays",
+      "math"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-matrix-class"
   },
   {
     "id": "js-maze-path",
@@ -5937,6 +6362,26 @@
     "assetRef": "questions/javascript/trivia.json#js-microtasks-vs-macrotasks"
   },
   {
+    "id": "js-min-stack-and-sort-a-stack",
+    "family": "question",
+    "title": "Min Stack and Sort a Stack",
+    "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two stack questions in JavaScript: a MinStack class whose min() answers in constant time and stays right through pushes, pops and repeated values, and a sortStack function that sorts with nothing but push, pop and one extra stack.",
+    "tags": [
+      "data-structures",
+      "algorithms",
+      "classes",
+      "sorting"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-min-stack-and-sort-a-stack"
+  },
+  {
     "id": "js-mock-vs-stub-vs-spy",
     "family": "question",
     "title": "Mocks vs Stubs vs Spies (Test Doubles) in JavaScript",
@@ -5981,6 +6426,46 @@
     "assetRef": "questions/javascript/coding.json#js-named-task-scheduler"
   },
   {
+    "id": "js-next-greater-and-daily-temperatures",
+    "family": "question",
+    "title": "Next Greater Element and Daily Temperatures",
+    "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two related questions about what comes later in an array: nextGreater(values) returns, for each index, the first value to its right that is strictly greater, or null when none follows, and daysUntilWarmer(temperatures) returns, for each day, how many days pass until a strictly warmer one, or 0 when no later day is warmer.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "data-structures",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-03",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-next-greater-and-daily-temperatures"
+  },
+  {
+    "id": "js-islands-as-land-is-added",
+    "family": "question",
+    "title": "Number of Islands as Land Is Added",
+    "route": "/javascript/coding/js-islands-as-land-is-added",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Implement islandCounts in JavaScript: land is added to a grid of water one cell at a time, and after every addition the function reports how many islands the grid holds, fast enough for 100,000 additions.",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "arrays",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-islands-as-land-is-added"
+  },
+  {
     "id": "js-object-create-vs-new",
     "family": "question",
     "title": "Object.create vs new in JavaScript (Prototypes, Constructors, and Inheritance)",
@@ -6023,6 +6508,29 @@
     "assetRef": "questions/javascript/coding.json#js-once"
   },
   {
+    "id": "js-file-records-api-sync",
+    "family": "question",
+    "title": "Parse CSV Records and Sync Them Through an API",
+    "route": "/javascript/coding/js-file-records-api-sync",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A small import job in JavaScript: parse CSV text with quoted fields and both line endings into records, then send each record through an API client with three requests in progress at most, retries with growing waits, and a second run that skips what already went through.",
+    "tags": [
+      "algorithms",
+      "parsing",
+      "strings",
+      "async",
+      "promises",
+      "concurrency",
+      "timers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-file-records-api-sync"
+  },
+  {
     "id": "js-passing-by-value-and-by-reference",
     "family": "question",
     "title": "Passing by value vs passing by reference in JavaScript",
@@ -6045,6 +6553,26 @@
     "assetRef": "questions/javascript/trivia.json#js-passing-by-value-and-by-reference"
   },
   {
+    "id": "js-pattern-matching",
+    "family": "question",
+    "title": "Pattern Matching Without Regular Expressions",
+    "route": "/javascript/coding/js-pattern-matching",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Two pattern matchers in JavaScript written without regular expressions: wildcardMatch handles a one-character wildcard and a wildcard for any run, and regexLikeMatch handles a dot and a repeating star, both matching the whole text and both fast on long texts with patterns full of stars.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "optimization"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-pattern-matching"
+  },
+  {
     "id": "js-performance-profiling-workflow",
     "family": "question",
     "title": "Performance Profiling Workflow (Browser DevTools)",
@@ -6065,6 +6593,45 @@
     "updatedAt": "2026-02-03",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-performance-profiling-workflow"
+  },
+  {
+    "id": "js-keypad-words-and-letter-case",
+    "family": "question",
+    "title": "Phone Keypad Words and Letter Case Permutations",
+    "route": "/javascript/coding/js-keypad-words-and-letter-case",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "keypadWords(digits) returns every word that a string of phone keypad digits can spell, with abc on 2, def on 3, ghi on 4, jkl on 5, mno on 6, pqrs on 7, tuv on 8 and wxyz on 9, and letterCasePermutations(text) returns every string made by writing each letter of text in lower or upper case, with digits left as they are.",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "strings"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-keypad-words-and-letter-case"
+  },
+  {
+    "id": "js-landing-and-meeting-times",
+    "family": "question",
+    "title": "Planes Stopped Before Landing and the Earliest Meeting Time",
+    "route": "/javascript/coding/js-landing-and-meeting-times",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two timing questions in JavaScript: planesStopped counts how many descending planes can be shot down, one per second, before the first one lands, and earliestMeetingTime finds the least time at which objects on a line, each with its own top speed, can all stand at one point.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "sorting",
+      "math"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-landing-and-meeting-times"
   },
   {
     "id": "js-poll-until",
@@ -6174,6 +6741,46 @@
     "updatedAt": "2026-07-17",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-var-hoisting-shadowing-output"
+  },
+  {
+    "id": "js-primes-and-multiplication",
+    "family": "question",
+    "title": "Primes up to n and Multiplication Without the * Operator",
+    "route": "/javascript/coding/js-primes-and-multiplication",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two number questions from front-end loops.",
+    "tags": [
+      "algorithms",
+      "math",
+      "numbers",
+      "optimization"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-primes-and-multiplication"
+  },
+  {
+    "id": "js-product-of-others-and-rotate",
+    "family": "question",
+    "title": "Product of the Other Elements and Array Rotation",
+    "route": "/javascript/coding/js-product-of-others-and-rotate",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two array questions from front-end loops: productOfOthers(nums) returns a new array where each position holds the product of every other element, so [3, 4, 5] becomes [20, 15, 12], and it must work when the array holds zeros; rotate(nums, k) returns a new array rotated right by k, with a negative k rotating left and any k taken modulo the length; rotateInPlace(nums, k) does the same to the given array itself and returns that same array.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "iteration",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-product-of-others-and-rotate"
   },
   {
     "id": "js-promise-combinators-all-allsettled-race-any",
@@ -6296,6 +6903,26 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-querystring-parse-3"
+  },
+  {
+    "id": "js-quicksort-ranks-and-k-smallest",
+    "family": "question",
+    "title": "Quicksort, Smaller Counts and the K Smallest Values",
+    "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Three questions about the order of numbers: quickSort(values) returns a new array with the values in ascending order without calling a built-in sort; countSmaller(values) returns, for each element, how many elements of the array are strictly smaller than it, so [8, 1, 2, 2, 3] gives [4, 0, 1, 1, 3]; kSmallest(values, k) returns the k smallest values in ascending order, repeats included.",
+    "tags": [
+      "algorithms",
+      "sorting",
+      "arrays",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-quicksort-ranks-and-k-smallest"
   },
   {
     "id": "js-recover-bst-swapped-nodes",
@@ -6427,6 +7054,26 @@
     "assetRef": "questions/javascript/coding.json#js-reverse-string"
   },
   {
+    "id": "js-roman-numerals-and-number-words",
+    "family": "question",
+    "title": "Roman Numerals and Numbers in Words",
+    "route": "/javascript/coding/js-roman-numerals-and-number-words",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Three number conversions from interview loops: toRoman(n) writes an integer from 1 to 3999 as a Roman numeral in standard form, so 1994 is MCMXCIV; fromRoman(text) reads a numeral in standard form back and throws a TypeError for any other text, such as IIII or IC; toEnglishWords(n) spells an integer from 0 to 999,999,999,999 in British English words, so 123 is one hundred and twenty-three and 1001 is one thousand and one.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-roman-numerals-and-number-words"
+  },
+  {
     "id": "js-run-with-perf-budget",
     "family": "question",
     "title": "Run With a Performance Budget (Sync or Async)",
@@ -6449,6 +7096,46 @@
     "updatedAt": "2026-02-05",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-run-with-perf-budget"
+  },
+  {
+    "id": "js-run-length-compression",
+    "family": "question",
+    "title": "Run-Length String Compression",
+    "route": "/javascript/coding/js-run-length-compression",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Run-length encoding in JavaScript three ways: compress the runs of a string, total its characters in order of first appearance, and decode the result again, with the empty string, emoji, case and malformed input handled.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration",
+      "parsing"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-run-length-compression"
+  },
+  {
+    "id": "js-repeated-character-runs",
+    "family": "question",
+    "title": "Runs of Repeated Characters and Words by Dropping Repeats",
+    "route": "/javascript/coding/js-repeated-character-runs",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two parts of one Microsoft question about repeated characters.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration",
+      "arrays"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-repeated-character-runs"
   },
   {
     "id": "js-safe-json-parse",
@@ -6812,6 +7499,46 @@
     "assetRef": "questions/javascript/trivia.json#content-delivery-caching-strategies-streaming"
   },
   {
+    "id": "js-string-to-integer-and-nested-decode",
+    "family": "question",
+    "title": "String to Integer and Nested String Decoding",
+    "route": "/javascript/coding/js-string-to-integer-and-nested-decode",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two parsing questions: parseInteger(text) reads the integer at the start of a text by LeetCode's string-to-integer rules, skipping leading spaces, taking one optional sign and the digits that follow, returning 0 when no digit comes next and clamping the result to the 32-bit signed range; decodeNested(text) expands groups written as a count followed by brackets, so 3[a2[c]] becomes accaccacc, and throws a TypeError for malformed text.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "parsing",
+      "recursion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-string-to-integer-and-nested-decode"
+  },
+  {
+    "id": "js-subsets-and-permutations",
+    "family": "question",
+    "title": "Subsets of an Array and Permutations of a Number",
+    "route": "/javascript/coding/js-subsets-and-permutations",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "subsets(items) returns every subset of an array, and numberPermutations(n) returns every distinct number whose digits are a reordering of the digits of n, in ascending order.",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "arrays",
+      "numbers"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-subsets-and-permutations"
+  },
+  {
     "id": "js-sum-numbers",
     "family": "question",
     "title": "Sum of Numbers in an Array",
@@ -6831,6 +7558,26 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-sum-numbers"
+  },
+  {
+    "id": "js-sum-tree-values",
+    "family": "question",
+    "title": "Sum Tree with Node Changes",
+    "route": "/javascript/coding/js-sum-tree-values",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A SumTree class in JavaScript whose inner nodes are worth the sum of their children, with reads, leaf changes and new subtrees that stay correct and fast without recomputing the whole tree after every change.",
+    "tags": [
+      "algorithms",
+      "tree",
+      "classes",
+      "data-structures"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-sum-tree-values"
   },
   {
     "id": "js-take-latest",
@@ -6920,6 +7667,28 @@
     "assetRef": "questions/javascript/coding.json#js-text-editor-undo-redo"
   },
   {
+    "id": "js-thesaurus-class",
+    "family": "question",
+    "title": "Thesaurus Class: Related Words and Prefix Search",
+    "route": "/javascript/coding/js-thesaurus-class",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A Thesaurus class in JavaScript that stores each word once, keeps groups of related words that join through shared words, and answers whether two words are related, which words share a group and which words start with a prefix.",
+    "tags": [
+      "algorithms",
+      "classes",
+      "oop",
+      "data-structures",
+      "hash-map",
+      "strings"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-thesaurus-class"
+  },
+  {
     "id": "js-throttle",
     "family": "question",
     "title": "Throttle Function",
@@ -6937,6 +7706,26 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-throttle"
+  },
+  {
+    "id": "js-graph-reachability-and-odd-cycle",
+    "family": "question",
+    "title": "Transitive Dependency and Odd Cycle Detection",
+    "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two graph questions in JavaScript: decide whether one URL depends on another through a chain of referral logs that may loop, and whether an undirected graph has a cycle of odd length, both in linear time and without changing the input.",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "traversal",
+      "hash-map"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-graph-reachability-and-odd-cycle"
   },
   {
     "id": "js-trim-by-hand",
@@ -7092,6 +7881,26 @@
     "assetRef": "questions/javascript/coding.json#js-valid-parentheses"
   },
   {
+    "id": "js-valid-sudoku",
+    "family": "question",
+    "title": "Valid Sudoku and Conflicting Cells",
+    "route": "/javascript/coding/js-valid-sudoku",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "' for an empty cell, and returns true when no row, column or 3 × 3 box holds the same digit twice; empty cells are ignored and the board does not have to be solvable.",
+    "tags": [
+      "algorithms",
+      "arrays",
+      "hash-map",
+      "iteration"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-valid-sudoku"
+  },
+  {
     "id": "js-validate-username",
     "family": "question",
     "title": "Validate Username (Rules + Edge Cases)",
@@ -7111,6 +7920,48 @@
     "updatedAt": "2026-02-03",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-validate-username"
+  },
+  {
+    "id": "js-card-transaction-validation",
+    "family": "question",
+    "title": "Virtual Card and Transaction Validation",
+    "route": "/javascript/coding/js-card-transaction-validation",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two JavaScript validators for a virtual card network that return every reason a card or a transaction fails, in a fixed order: the card number's length, prefix and Luhn checksum, the expiry and the status, then the amount, the currency, a merchant lock and the per-transaction and daily limits.",
+    "tags": [
+      "algorithms",
+      "validation",
+      "strings",
+      "numbers",
+      "date-time",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-card-transaction-validation"
+  },
+  {
+    "id": "js-ways-to-climb-stairs",
+    "family": "question",
+    "title": "Ways to Climb a Staircase",
+    "route": "/javascript/coding/js-ways-to-climb-stairs",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "waysToClimb(n) returns the number of ways to climb a staircase of n stairs taking 1 or 2 stairs per move, and waysToClimbWith(n, steps) answers the same question for any list of allowed step sizes, such as [1, 2, 3].",
+    "tags": [
+      "algorithms",
+      "recursion",
+      "memoization",
+      "math"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-ways-to-climb-stairs"
   },
   {
     "id": "js-web-workers-basics",
@@ -7751,6 +8602,28 @@
     "assetRef": "questions/javascript/trivia.json#js-variables-stack-heap-memory"
   },
   {
+    "id": "js-spa-oauth-token-storage",
+    "family": "question",
+    "title": "Where should a single-page app keep its OAuth tokens?",
+    "route": "/javascript/trivia/js-spa-oauth-token-storage",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The storage debate (localStorage, cookie or memory) is downstream of the architecture.",
+    "tags": [
+      "authentication",
+      "security",
+      "cookies",
+      "spa",
+      "browser",
+      "http"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-spa-oauth-token-storage"
+  },
+  {
     "id": "js-service-workers-modern-web-apis",
     "family": "question",
     "title": "Which current web technologies do you know, such as service workers?",
@@ -8058,6 +8931,67 @@
     "assetRef": "questions/javascript/trivia.json#js-base64-inline-images"
   },
   {
+    "id": "js-word-abbreviation",
+    "family": "question",
+    "title": "Word Abbreviation",
+    "route": "/javascript/coding/js-word-abbreviation",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Abbreviate words to their first letter, the count of letters in between and the last letter, do it across a whole text without disturbing spaces or punctuation, and check whether an abbreviation such as i12iz4n stands for a word, with letters from any script counted correctly.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "iteration"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-word-abbreviation"
+  },
+  {
+    "id": "js-word-break",
+    "family": "question",
+    "title": "Word Break: Check and Insert Spaces",
+    "route": "/javascript/coding/js-word-break",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Two word-break questions in JavaScript: canBreak tells whether a text can be cut into dictionary words, and insertSpaces returns the text with the spaces put back or an empty string when no split exists, both in one pass over the positions instead of trying every cut.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "memoization",
+      "recursion"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-word-break"
+  },
+  {
+    "id": "js-includes-and-array-callbacks",
+    "family": "question",
+    "title": "Write includes, forEach, map and reduce by Hand",
+    "route": "/javascript/coding/js-includes-and-array-callbacks",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Four built-ins written as plain functions that follow the built-ins' rules.",
+    "tags": [
+      "algorithms",
+      "strings",
+      "array-methods",
+      "callbacks",
+      "higher-order-functions",
+      "polyfills"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-includes-and-array-callbacks"
+  },
+  {
     "id": "js-axios-vs-ajax-fetch-xhr",
     "family": "question",
     "title": "You used Axios: how does it differ from Ajax?",
@@ -8085,6 +9019,29 @@
     "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
   },
   {
+    "id": "react-article-translations-editor",
+    "family": "question",
+    "title": "Article Translations Editor: Missing Languages, Progress and Validation",
+    "route": "/react/coding/react-article-translations-editor",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build the translation screen of a small content management system in React: one article in English with translations into up to 16 other languages, a language list that marks each one translated or missing, a progress count, and an editor that loads a language next to the English text and validates on save.",
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "validation",
+      "lists",
+      "conditional-rendering",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-article-translations-editor"
+  },
+  {
     "id": "react-battery-site-layout",
     "family": "question",
     "title": "Battery Site Layout Planner (Take-Home Style)",
@@ -8105,6 +9062,29 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-battery-site-layout"
+  },
+  {
+    "id": "react-form-and-table",
+    "family": "question",
+    "title": "Bookings Form and Table: Validation, Sorting and Removal",
+    "route": "/react/coding/react-form-and-table",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a booking form and table in React: validate four fields on submit, add a valid booking as a row and reset the form, sort by name or nights in both directions, remove rows, and show an empty message.",
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "tables",
+      "sorting",
+      "state",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-form-and-table"
   },
   {
     "id": "react-vanilla-dropdown-port",
@@ -8133,6 +9113,51 @@
     "updatedAt": "2026-10-23",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-vanilla-dropdown-port"
+  },
+  {
+    "id": "react-calculator",
+    "family": "question",
+    "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
+    "route": "/react/coding/react-calculator",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a calculator widget in React: numbers with one decimal point, four operators worked out from left to right, a clear key, an error for division by zero, and results that fit a nine-digit display.",
+    "tags": [
+      "react",
+      "state",
+      "event-handlers",
+      "numbers",
+      "math",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-calculator"
+  },
+  {
+    "id": "react-dashboard-with-filters",
+    "family": "question",
+    "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
+    "route": "/react/coding/react-dashboard-with-filters",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build a camera dashboard in React whose four controlled filters combine: a name search, a status select, a site select and an Offline only checkbox.",
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "filtering",
+      "derived-state",
+      "responsive-ui",
+      "css"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-dashboard-with-filters"
   },
   {
     "id": "react-render-nothing-return-value",
@@ -8772,6 +9797,31 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-component-library-theming"
+  },
+  {
+    "id": "react-redux-connect-how-it-works",
+    "family": "question",
+    "title": "How does react-redux's connect() pass store data into a component?",
+    "route": "/react/trivia/react-redux-connect-how-it-works",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "connect() is a higher-order component.",
+    "tags": [
+      "react",
+      "state-management",
+      "store",
+      "hoc",
+      "context",
+      "subscriptions",
+      "selectors",
+      "hooks",
+      "performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-redux-connect-how-it-works"
   },
   {
     "id": "react-concurrent-rendering",
@@ -9913,6 +10963,29 @@
     "updatedAt": "2026-11-18",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-webhook-deliveries-four-tasks"
+  },
+  {
+    "id": "react-weekly-calendar",
+    "family": "question",
+    "title": "Weekly Calendar: Week Navigation, Minute Placement and Side-by-Side Events",
+    "route": "/react/coding/react-weekly-calendar",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a weekly calendar in React: navigate weeks, load each week's events from a fake endpoint with a loading state, ignore late answers, place events by their exact minutes, and set overlapping events side by side.",
+    "tags": [
+      "react",
+      "state",
+      "async",
+      "layout",
+      "positioning",
+      "algorithms",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-weekly-calendar"
   },
   {
     "id": "react-render-props-vs-hocs",

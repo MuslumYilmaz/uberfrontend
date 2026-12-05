@@ -1,0 +1,151 @@
+{
+  "questionId": "js-subsets-and-permutations",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const MAX_NUMBER = 999999999;\n\nfunction assertItems(items) {\n  if (!Array.isArray(items)) {\n    throw new TypeError('subsets expects an array');\n  }\n  for (let i = 0; i < items.length; i++) {\n    if (!(i in items)) {\n      throw new TypeError('subsets expects an array without empty slots');\n    }\n  }\n}\n\nfunction assertNumber(n) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0 || n > MAX_NUMBER) {\n    throw new TypeError('numberPermutations expects an integer from 0 to 999,999,999');\n  }\n}\n\nfunction subsets(items) {\n  assertItems(items);\n  const result = [[]];\n  for (const item of items) {\n    const count = result.length;\n    for (let i = 0; i < count; i++) {\n      result.push([...result[i], item]);\n    }\n  }\n  return result;\n}\n\nfunction numberPermutations(n) {\n  assertNumber(n);\n  const counts = new Array(10).fill(0);\n  const text = String(n);\n  for (const char of text) {\n    counts[Number(char)]++;\n  }\n  const result = [];\n  const build = (value, placed) => {\n    if (placed === text.length) {\n      result.push(value);\n      return;\n    }\n    for (let digit = 0; digit <= 9; digit++) {\n      if (counts[digit] === 0 || (digit === 0 && placed === 0 && text.length > 1)) {\n        continue;\n      }\n      counts[digit]--;\n      build(value * 10 + digit, placed + 1);\n      counts[digit]++;\n    }\n  };\n  build(0, 0);\n  return result;\n}\n\nconst combinatorics = { subsets, numberPermutations };\nexport default combinatorics;\n",
+      "nodes": [
+        {
+          "id": "d1-start-from-the-empty-subset",
+          "title": "Start from the one empty subset",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "  const result = [[]];"
+          },
+          "why": "Every subset is built by adding items to a smaller subset, and the smallest one is the empty choice; it is also the whole answer for an empty array.",
+          "alternative": "Start from an empty list and add each single item as a new subset.",
+          "tradeoff": "That misses the empty subset unless it is added separately, which is the most common slip in this question."
+        },
+        {
+          "id": "d2-read-the-count-before-copying",
+          "title": "Fix the number of subsets before copying them",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "    const count = result.length;"
+          },
+          "why": "The loop appends to the list it reads; reading the length once means only the subsets from before this item are copied, so each item is added at most once per subset.",
+          "alternative": "Loop with for...of over result while pushing to it.",
+          "tradeoff": "The loop then sees its own new entries and never ends."
+        },
+        {
+          "id": "d3-append-to-keep-input-order",
+          "title": "Append the item to a copy of each subset",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "      result.push([...result[i], item]);"
+          },
+          "why": "Items are visited in input order and always added at the end, so every subset lists its values in their input order; the spread makes a new array, so no two subsets share one.",
+          "alternative": "Push the item into the existing subset.",
+          "tradeoff": "That changes the subset already in the list, so the version without the item is lost."
+        },
+        {
+          "id": "d4-count-each-digit",
+          "title": "Count each digit instead of keeping positions",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "    counts[Number(char)]++;"
+          },
+          "why": "Choosing a digit value at each place, rather than one of the positions it came from, makes two equal digits interchangeable, so a number can only be built one way.",
+          "alternative": "Permute the positions and remove duplicates with a Set.",
+          "tradeoff": "Correct, but it builds every repeated arrangement first, which is far more work when digits repeat."
+        },
+        {
+          "id": "d5-no-zero-in-front",
+          "title": "Skip 0 in the first place unless n has one digit",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "      if (counts[digit] === 0 || (digit === 0 && placed === 0 && text.length > 1)) {"
+          },
+          "why": "A leading 0 would make a shorter number such as 12 from 120; the single-digit case keeps 0 itself as the answer for n = 0.",
+          "alternative": "Build every arrangement and filter out the short numbers afterwards.",
+          "tradeoff": "Same answer with wasted work on every branch that starts with 0."
+        },
+        {
+          "id": "d6-smallest-digit-first",
+          "title": "Try the digits from 0 up to 9",
+          "anchor": {
+            "lineStart": 45,
+            "lineEnd": 45,
+            "snippet": "    for (let digit = 0; digit <= 9; digit++) {"
+          },
+          "why": "Filling every place with the smallest available digit first visits the numbers in ascending order, so the list needs no sort at the end.",
+          "alternative": "Collect the numbers in any order and sort them numerically.",
+          "tradeoff": "An extra O(k log k) sort over k results, and an easy place to forget the numeric comparator."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const MAX_NUMBER = 999999999;\n\nfunction assertItems(items) {\n  if (!Array.isArray(items)) {\n    throw new TypeError('subsets expects an array');\n  }\n  for (let i = 0; i < items.length; i++) {\n    if (!(i in items)) {\n      throw new TypeError('subsets expects an array without empty slots');\n    }\n  }\n}\n\nfunction assertNumber(n) {\n  if (typeof n !== 'number' || !Number.isInteger(n) || n < 0 || n > MAX_NUMBER) {\n    throw new TypeError('numberPermutations expects an integer from 0 to 999,999,999');\n  }\n}\n\nfunction subsets(items) {\n  assertItems(items);\n  const total = 2 ** items.length;\n  const result = [];\n  for (let mask = 0; mask < total; mask++) {\n    const subset = [];\n    for (let i = 0; i < items.length; i++) {\n      if ((mask >> i) & 1) {\n        subset.push(items[i]);\n      }\n    }\n    result.push(subset);\n  }\n  return result;\n}\n\nfunction nextArrangement(digits) {\n  let pivot = digits.length - 2;\n  while (pivot >= 0 && digits[pivot] >= digits[pivot + 1]) {\n    pivot--;\n  }\n  if (pivot < 0) {\n    return false;\n  }\n  let swap = digits.length - 1;\n  while (digits[swap] <= digits[pivot]) {\n    swap--;\n  }\n  [digits[pivot], digits[swap]] = [digits[swap], digits[pivot]];\n  for (let left = pivot + 1, right = digits.length - 1; left < right; left++, right--) {\n    [digits[left], digits[right]] = [digits[right], digits[left]];\n  }\n  return true;\n}\n\nfunction numberPermutations(n) {\n  assertNumber(n);\n  const digits = Array.from(String(n), Number).sort((a, b) => a - b);\n  const firstNonZero = digits.findIndex((digit) => digit !== 0);\n  if (firstNonZero > 0) {\n    [digits[0], digits[firstNonZero]] = [digits[firstNonZero], digits[0]];\n  }\n  const result = [];\n  do {\n    let value = 0;\n    for (const digit of digits) {\n      value = value * 10 + digit;\n    }\n    result.push(value);\n  } while (nextArrangement(digits));\n  return result;\n}\n\nconst combinatorics = { subsets, numberPermutations };\nexport default combinatorics;\n",
+      "nodes": [
+        {
+          "id": "d1-one-number-per-subset",
+          "title": "Count from 0 to 2^n - 1",
+          "anchor": {
+            "lineStart": 24,
+            "lineEnd": 24,
+            "snippet": "  for (let mask = 0; mask < total; mask++) {"
+          },
+          "why": "Each integer below 2^n names exactly one choice of items through its bits, so counting visits every subset once without recursion.",
+          "alternative": "Recurse with an include branch and an exclude branch per item.",
+          "tradeoff": "Same output size; the recursion is easier to extend to rules such as a maximum size, the mask is shorter."
+        },
+        {
+          "id": "d2-read-the-bits-in-order",
+          "title": "Read the bits from the lowest up",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "      if ((mask >> i) & 1) {"
+          },
+          "why": "Bit i stands for items[i]; reading i upwards pushes the chosen values in their input order.",
+          "alternative": "Read the bits from the highest down.",
+          "tradeoff": "That reverses the values inside each subset."
+        },
+        {
+          "id": "d3-smallest-valid-number-first",
+          "title": "Move the smallest non-zero digit to the front",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "    [digits[0], digits[firstNonZero]] = [digits[firstNonZero], digits[0]];"
+          },
+          "why": "The sorted digits give the smallest arrangement, but it may start with 0; swapping in the smallest non-zero digit gives the smallest valid number and leaves the rest sorted.",
+          "alternative": "Start from the sorted digits and drop numbers that are too short.",
+          "tradeoff": "Every arrangement with a leading 0 is generated and thrown away."
+        },
+        {
+          "id": "d4-find-the-pivot",
+          "title": "Find the rightmost digit smaller than its neighbour",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "  while (pivot >= 0 && digits[pivot] >= digits[pivot + 1]) {"
+          },
+          "why": "Everything to the right of the pivot is already in its largest order, so the pivot is the leftmost place that can grow by the smallest amount.",
+          "alternative": "Generate all arrangements and sort them.",
+          "tradeoff": "Sorting costs O(k log k) and needs a Set for repeated digits; the step needs neither."
+        },
+        {
+          "id": "d5-reverse-the-tail",
+          "title": "Reverse the digits after the pivot",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "  for (let left = pivot + 1, right = digits.length - 1; left < right; left++, right--) {"
+          },
+          "why": "After the swap the tail is still in descending order; reversing it makes it the smallest tail, so the result is the very next number and none is skipped.",
+          "alternative": "Sort the tail.",
+          "tradeoff": "Same result in O(k log k) instead of O(k), since the tail is known to be descending."
+        }
+      ]
+    }
+  }
+}

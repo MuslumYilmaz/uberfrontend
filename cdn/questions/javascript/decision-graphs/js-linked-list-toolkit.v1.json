@@ -1,0 +1,127 @@
+{
+  "questionId": "js-linked-list-toolkit",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function assertList(head, name) {\n  if (head !== null && (typeof head !== 'object' || !('next' in head))) {\n    throw new TypeError(`${name} expects a list head: null or a node with a next property`);\n  }\n}\n\nfunction fromArray(values) {\n  if (!Array.isArray(values)) {\n    throw new TypeError('fromArray expects an array');\n  }\n  let head = null;\n  for (let i = values.length - 1; i >= 0; i--) {\n    head = { value: values[i], next: head };\n  }\n  return head;\n}\n\nfunction toArray(head) {\n  assertList(head, 'toArray');\n  const values = [];\n  for (let node = head; node !== null; node = node.next) {\n    values.push(node.value);\n  }\n  return values;\n}\n\nfunction deleteNode(head, value) {\n  assertList(head, 'deleteNode');\n  if (head === null) {\n    return null;\n  }\n  if (head.value === value) {\n    return head.next;\n  }\n  let previous = head;\n  while (previous.next !== null && previous.next.value !== value) {\n    previous = previous.next;\n  }\n  if (previous.next !== null) {\n    previous.next = previous.next.next;\n  }\n  return head;\n}\n\nfunction removeDuplicates(head) {\n  assertList(head, 'removeDuplicates');\n  if (head === null) {\n    return null;\n  }\n  const seen = new Set([head.value]);\n  let previous = head;\n  while (previous.next !== null) {\n    if (seen.has(previous.next.value)) {\n      previous.next = previous.next.next;\n    } else {\n      seen.add(previous.next.value);\n      previous = previous.next;\n    }\n  }\n  return head;\n}\n\nconst linkedList = { fromArray, toArray, deleteNode, removeDuplicates };\nexport default linkedList;\n",
+      "nodes": [
+        {
+          "id": "d1-check-the-head-shape-first",
+          "title": "Check that the head is null or a node first",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "if (head !== null && (typeof head !== 'object' || !('next' in head))) {"
+          },
+          "why": "The contract promises a TypeError for bad input, and a loop over something without next would otherwise fail in a confusing place.",
+          "alternative": "Trust the caller and let the loop crash on its own.",
+          "tradeoff": "One shared check keeps every function's error the same and early."
+        },
+        {
+          "id": "d2-link-from-the-end",
+          "title": "Link from the end so each node points at the chain so far",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "for (let i = values.length - 1; i >= 0; i--) {"
+          },
+          "why": "Walking the array backwards means the node being created already knows its next, so no tail pointer is needed.",
+          "alternative": "Walk forwards and keep a tail pointer to append to.",
+          "tradeoff": "Backwards is shorter; forwards reads more naturally and is what the sentinel approach does."
+        },
+        {
+          "id": "d3-return-next-when-the-head-matches",
+          "title": "Return the next node when the head itself matches",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "if (head.value === value) {"
+          },
+          "why": "No node points at the head, so nothing can be redirected past it; the caller gets the new head as the return value instead.",
+          "alternative": "Put a sentinel node before the head so it needs no special case.",
+          "tradeoff": "An explicit branch keeps the function allocation-free; the sentinel keeps it branch-free."
+        },
+        {
+          "id": "d4-redirect-previous-next",
+          "title": "Unlink by redirecting the previous node's next",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "previous.next = previous.next.next;"
+          },
+          "why": "A node leaves the list the moment nothing points at it, so one assignment on the previous node is the whole deletion and the other nodes stay as they were.",
+          "alternative": "Rebuild the list from an array without the value.",
+          "tradeoff": "Rebuilding gives the right values but replaces every node object, which callers holding references notice."
+        },
+        {
+          "id": "d5-seen-set-in-one-pass",
+          "title": "Record seen values in a Set and unlink repeats in one pass",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "const seen = new Set([head.value]);"
+          },
+          "why": "A Set answers has in constant time, so duplicates cost one walk; the head is seeded because nothing before it can be a repeat.",
+          "alternative": "Compare every node with every earlier node.",
+          "tradeoff": "The nested walk needs no memory but is quadratic, which matters at tens of thousands of nodes."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function assertList(head, name) {\n  if (head !== null && (typeof head !== 'object' || !('next' in head))) {\n    throw new TypeError(`${name} expects a list head: null or a node with a next property`);\n  }\n}\n\nfunction fromArray(values) {\n  if (!Array.isArray(values)) {\n    throw new TypeError('fromArray expects an array');\n  }\n  const sentinel = { value: undefined, next: null };\n  let tail = sentinel;\n  for (const value of values) {\n    tail.next = { value, next: null };\n    tail = tail.next;\n  }\n  return sentinel.next;\n}\n\nfunction toArray(head) {\n  assertList(head, 'toArray');\n  const values = [];\n  let node = head;\n  while (node !== null) {\n    values.push(node.value);\n    node = node.next;\n  }\n  return values;\n}\n\nfunction deleteNode(head, value) {\n  assertList(head, 'deleteNode');\n  const sentinel = { value: undefined, next: head };\n  let previous = sentinel;\n  while (previous.next !== null) {\n    if (previous.next.value === value) {\n      previous.next = previous.next.next;\n      break;\n    }\n    previous = previous.next;\n  }\n  return sentinel.next;\n}\n\nfunction removeDuplicates(head) {\n  assertList(head, 'removeDuplicates');\n  const sentinel = { value: undefined, next: head };\n  const seen = new Set();\n  let previous = sentinel;\n  while (previous.next !== null) {\n    if (seen.has(previous.next.value)) {\n      previous.next = previous.next.next;\n    } else {\n      seen.add(previous.next.value);\n      previous = previous.next;\n    }\n  }\n  return sentinel.next;\n}\n\nconst linkedList = { fromArray, toArray, deleteNode, removeDuplicates };\nexport default linkedList;\n",
+      "nodes": [
+        {
+          "id": "d1-sentinel-ahead-of-the-head",
+          "title": "Put a sentinel ahead of the head",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "const sentinel = { value: undefined, next: head };"
+          },
+          "why": "With a node in front of the head, the head is unlinked the same way as any other node, and the result is read from sentinel.next.",
+          "alternative": "Handle a matching head with its own branch.",
+          "tradeoff": "One extra object per call against one fewer branch and no special case to forget."
+        },
+        {
+          "id": "d2-append-with-a-tail-pointer",
+          "title": "Append in order with a tail pointer",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "tail.next = { value, next: null };"
+          },
+          "why": "A tail pointer lets the builder walk the array forwards, which reads in the order the list will have.",
+          "alternative": "Link from the end of the array backwards.",
+          "tradeoff": "Forward building needs the tail variable; backward building needs neither tail nor sentinel."
+        },
+        {
+          "id": "d3-stop-after-the-first-match",
+          "title": "Stop after the first match",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "break;"
+          },
+          "why": "The contract unlinks only the first matching node, so the loop must end once it has done so.",
+          "alternative": "Keep walking and unlink every match.",
+          "tradeoff": "Unlinking all matches is a different function; stopping keeps the promise the page makes."
+        },
+        {
+          "id": "d4-return-the-sentinel-next",
+          "title": "Return sentinel.next as the new head",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "return sentinel.next;"
+          },
+          "why": "Whether the old head survived or not, the node after the sentinel is the list that remains.",
+          "alternative": "Track a separate new-head variable.",
+          "tradeoff": "Reading it from the sentinel means no bookkeeping, and the head case needs no thought."
+        }
+      ]
+    }
+  }
+}

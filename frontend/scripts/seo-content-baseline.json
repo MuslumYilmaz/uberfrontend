@@ -1,42 +1,52 @@
 {
   "schemaVersion": 1,
   "projectionVersion": "seo-content-v3",
-  "checkpointCommit": "cf17b5a5e6c5ea3fb6f0f990af26cc3fd7f62a25",
+  "checkpointCommit": "f6e374032ebb89fbe4c3dc2547fb550fb2d74c14",
   "routes": {
     "/": {
-      "fingerprint": "2c79c8b8811a58283027547c362623d46a19301c1ee1c027cd43587a67dbedf1",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "e7246ce65ad0d2d92f14442f437c762e326490dd"
+      "fingerprint": "3ffb8038316040c717791201712098952755034fcd6208c61039e5845fe35ba4",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
+    },
+    "/angular/coding/angular-autocomplete-search-starter": {
+      "fingerprint": "b25326be84dedaf70e167f762f424cecdb41db5e3bd9161972de9abcdbd3381d",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/angular/coding/angular-counter-starter": {
-      "fingerprint": "f286d7cdd67f88538b5bfb217ce2f7c562cd41902b1608dfe5e7a1d501281ce7",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "8ff782f59fecd05281cf9edf0aae50e7d8fc19bf"
+      "fingerprint": "a533a58f8e816ec94176e359e0cab5c88e51080f315cecb1fc0aab9b10091de4",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/angular/coding/angular-snake-game": {
-      "fingerprint": "0b14d420558ee0e35e36acb1a2c16387f3f6379cb01263b03cb430018b6c06e1",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "8ff782f59fecd05281cf9edf0aae50e7d8fc19bf"
+      "fingerprint": "a7de2b9470efb37edd53a9d20aa28ee13e5f62ec073fbbe8cf57310fd5965bf7",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/angular/coding/angular-todo-list-starter": {
-      "fingerprint": "493706432c6f0c74335da46e8fe74ae9124dcd47ce5117d916215b170305d323",
-      "lastmod": "2026-10-10",
-      "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+      "fingerprint": "354672d12b2f859bcbd35009f429fb28fe5a4164c5a0421713bc225d5bacbbf6",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/angular/debug/ng-debug-counter-change-detection": {
-      "fingerprint": "e6b23747b574074ecce1bcf99305d1d52c54bddd54c8b4f9d26c2e9558923eda",
-      "lastmod": "2026-10-02",
-      "sourceCommit": "26d7f1f75d5717eb8adf7e62183504f8370309f8"
+      "fingerprint": "38f596851da2fc96408206658ec70a6ff342132d0c5a7a83e12683e014cb86d3",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+    },
+    "/angular/debug/ng-debug-zoneless-shipment-board": {
+      "fingerprint": "9e1b687a48c950a32b920608de92d445a5ae7d3d5a4b9fcbc7b4aac23f42e648",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/angular/interview-questions": {
-      "fingerprint": "1a3eaa1796b0e5aa2e7e3d1db0c183d31b9b66291a52ce6ca601a43a34ddd965",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "e8557cac68e9e7e910f3e43f957b72ada2bccc7bf257eca963334045c740c725",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "b8e8ebfb9b050d22b937f9f663c65560cdee29d9"
     },
     "/angular/trivia/angular-appmodule-standalone-changes": {
-      "fingerprint": "c328657d0902a55c910d149d5ef940a96ac46e5b7d28898c080e25d8b6113a78",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "efd0eede5e5508cf570df3fbeceec167732b46fc553f6815b754cbc7350d3f6e",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-change-detection-strategies": {
       "fingerprint": "f7550664492a088694ce714b27c561363bc13d95162521e4ecfc1304a51448f1",
@@ -44,9 +54,9 @@
       "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
     },
     "/angular/trivia/angular-component-metadata": {
-      "fingerprint": "3e4ed3d5de6307a48b729f03b2e23fda3dd27c698a3894b8d396a51371f2a488",
-      "lastmod": "2026-10-14",
-      "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
+      "fingerprint": "e707405d2023185bbca2a585576662246aa492f1437f9a437bd914e849f2e90d",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-component-vs-service-responsibilities": {
       "fingerprint": "edda52ad8e9ad6dfe9a02a54d17e83c62118fc55a8a653c09c8d0cd19f4ad1a2",
@@ -64,19 +74,19 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/angular/trivia/angular-data-binding": {
-      "fingerprint": "897bc171b0954154b1b296f51b0656f8be3abde7a165575b78c6bd04e49035d7",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "4a61a852ae55b3ef41781bbb9b5bff254041fdd2a9f15f12762f6f4ce88b41a4",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "b8e8ebfb9b050d22b937f9f663c65560cdee29d9"
     },
     "/angular/trivia/angular-dependency-injection": {
-      "fingerprint": "c464c7d47f07075b32f7091c4cf76a320e1d326602aeb973d4e42a0c44021005",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "0c27e313293e64870e18ab1b4cbb63ce0c36ad952c8e0c193d026d50e29d02d6",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-directives": {
-      "fingerprint": "5773c583e0908adbd79d0b1ba3a19fad34e3d11e57874cc22f6bb01f5caf7eed",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "82770b39e64f0b3c5ff5cbc4894bf90f3e7505b902c183b315380bd824acc21e",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-event-binding-dom-vs-output-change-detection": {
       "fingerprint": "858f0dffd49151b78375f25cb005230f7ace98d3e8440c613f578c1307c5e69f",
@@ -89,9 +99,9 @@
       "sourceCommit": "a68d95d22e4d5722c17f5ab50f19556ab7d6731f"
     },
     "/angular/trivia/angular-hierarchical-dependency-injection-real-bug": {
-      "fingerprint": "6dbc92ab4a3d232df44f6285ef8280a027512b30fc2319dab42bfd8106ebd33c",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "b77a29f8f2b5286479d5c5f268cebf8d58c8294b774e176b22f85fbdad942ab3",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-http-what-actually-cancels-request": {
       "fingerprint": "36a97ce4d5d5abd32a86871975469bd07113519693b6bf32b6094229f9d4f360",
@@ -109,9 +119,9 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/angular/trivia/angular-lazy-loading": {
-      "fingerprint": "5f521db21cfb670ebc067eaf07a1d985d4b9c6b9e9af78258d3b61f57846c58f",
-      "lastmod": "2026-10-14",
-      "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
+      "fingerprint": "6cadadbddc6373d8f332d52c5a20ab75936ed9559ced7b214169919b396dfd3f",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-lifecycle-constructor-oninit-afterviewinit-dom": {
       "fingerprint": "e8e92b165274e762b557ee642ea4be73d26f671aacdb5395632eead500201217",
@@ -124,14 +134,14 @@
       "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
     },
     "/angular/trivia/angular-ngfor-trackby": {
-      "fingerprint": "ce1d23c9740c087e4b602e24ec97ba905e42e1e2f06350d54734315c12eae18a",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "9e934c88717babe99436d88b57f16e4d48a43e6ffd2c054e33f94dc70dfd37a3",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-ngif-dom-lifecycle": {
-      "fingerprint": "b0655bca8c1674336faac95095cccfbe5d7bd5751f6edcc69cb331f0003dde7d",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "cc7a7b5cd436da2de508c208c2a37b85a8f7d22f8d4053aabc4212be8a1dbbaf",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-ngmodules-vs-standalone": {
       "fingerprint": "9a612d20b9d7b0f5251362ca566bc05c37a6179fd7b9095bdbfaa24770353902",
@@ -139,9 +149,9 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/angular/trivia/angular-ngonchanges-vs-ngdocheck": {
-      "fingerprint": "2e840f7970187c317043d20a2654dd8bac7423c8bc38ff0f4333f1e3912f3558",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "56bcfd9451737b8116f7acab88cd13949014b824d8cef01e84290873911fd9c9",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-ngoninit-vs-constructor": {
       "fingerprint": "4784d452979504db17f0173e6a19a57760882d685f33c521fff7e2be2e3db489",
@@ -149,9 +159,9 @@
       "sourceCommit": "2dbe92c7560f8fa85bbdf5f57c5b80dc23f6b0a9"
     },
     "/angular/trivia/angular-observables-rxjs": {
-      "fingerprint": "3adf9ad6224ca232a21172a00d24a090aaa9e6b7752d3491228ca04f051c5025",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
+      "fingerprint": "04224c8a8bf237dcfe00d51a19e7106eab75e21082cdf3dd8d2bccb1456c95de",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
     },
     "/angular/trivia/angular-onpush-change-detection-debugging-real-bug": {
       "fingerprint": "5558c79359ba73a5da2783968522f85df463296c1be2e54e7fb8b1a66a4dceac",
@@ -159,9 +169,9 @@
       "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
     },
     "/angular/trivia/angular-performance-optimization": {
-      "fingerprint": "e2b0d841a2de1eb3d8c9769ca202c708fc4915d1b97a700fc8a43f33d6cad768",
-      "lastmod": "2026-10-14",
-      "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
+      "fingerprint": "18a38d64e23cf087c23c567d1805518ef02b393c4f0b313d7fa413b730fce473",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-pipes": {
       "fingerprint": "85d7c2e9b5567ff17ac2ad3f40030312d1285e52cad64f71b028571313983386",
@@ -174,14 +184,14 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/angular/trivia/angular-routing": {
-      "fingerprint": "b2bb7a5456a871d561757f6bdff39d2633559bf648b4c6709c7620171deeabf6",
-      "lastmod": "2026-10-14",
-      "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
+      "fingerprint": "025d9aac66529bcf62402ef0c33c336c18496e9c0f0c649b2b5edb2929b00d89",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-services": {
-      "fingerprint": "224e1b30a0d8d9a09142420df9a59cd9f40efe462a1b231c2ae6ac13c9873a0c",
-      "lastmod": "2026-10-14",
-      "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
+      "fingerprint": "47ef15c8785a8b7f29faac47fac974e64a05c6c92e229421ae5551c18b4fa93c",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-structural-vs-attribute-directives": {
       "fingerprint": "cc10e746c0cf876d64fa37238b59c55ff9b91e8b838372791cf2ea4beb72d6d3",
@@ -189,19 +199,19 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/angular/trivia/angular-template-compilation-and-binding": {
-      "fingerprint": "cfd641d10a44a7fe29198a7692354082d3ca113221ffb75cb5e56f3f14df1482",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "769ae9e64c233e883584278190bdac44f45975d6738e31c95c46454fb2e8ffe5",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-template-driven-vs-reactive-forms-which-scales": {
-      "fingerprint": "e2c32a68299689e275ed85573b54a4d0e66b49046369db854cfe9edf152e0747",
-      "lastmod": "2026-08-27",
-      "sourceCommit": "3c84cb22af05efa4884026f061eea7c9c6897913"
+      "fingerprint": "18fe987a1d6df32ed1922830afae471d48d812ed1e23133a7a0eea5512fc3650",
+      "lastmod": "2026-10-23",
+      "sourceCommit": "698aa3663b87cf789a7ea890b1b77c9a9a272383"
     },
     "/angular/trivia/angular-vs-angularjs": {
-      "fingerprint": "c5ff9c1db2382a3ba6f9adfec24e3a22a2efb44bab5cac5585151b81048ae594",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "cb6d8989f917fff80fb7e7ce9de989c4c4973425df78d2f5a0cd888c45f98061",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/angular-zonejs-change-detection": {
       "fingerprint": "6edeefb764176b90354c6fbfa912072bd257cc11b5a2eab6bb7fec16516fe34a",
@@ -214,9 +224,9 @@
       "sourceCommit": "03c4468f4e6a057a610139f40073b674f1385551"
     },
     "/angular/trivia/ngrx-reducer-pure-function-immutability-side-effects": {
-      "fingerprint": "098c613c6ad8e59a9add403b1ff0e85a113b3b8f9f990fbe0689d0399986fcc7",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "780a6333165e090eaba01623534bc6c8986e91afae20340502fe0bf5aea9d5da",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/ngrx-selectors-memoization-derived-state-performance": {
       "fingerprint": "2c20dad41cc288a1b184d19684082b4dc3ec5b63c32464bc03739524cc8394ca",
@@ -224,14 +234,14 @@
       "sourceCommit": "85d2d06328ffbbe83c317df7eb7f480a0c1e4d37"
     },
     "/angular/trivia/ngrx-store-vs-component-state-angular-when-to-use": {
-      "fingerprint": "eec99166c0c69e0f8a48b386593b80dcf2663a91e0b3cbc123cfe66666ece19c",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "f4dc940fd532d96420774d7208e90119e4b88a21f252636690f50a273ee4c6d8",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/angular/trivia/rxjs-sharereplay-angular-how-it-breaks-your-app": {
-      "fingerprint": "53da72d9bbf29c9649f5137ac03571342bbc2ce1580d87251be6481f2b6b9cd4",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
+      "fingerprint": "af5d4cf5c73d7e76b523d5b5a22fa2da94132b0670e1d11c74a403bc4565cd29",
+      "lastmod": "2026-11-10",
+      "sourceCommit": "38eba49b2efbbcda55b21eb8d36388be3daccdd2"
     },
     "/angular/trivia/rxjs-subject-vs-behaviorsubject-vs-replaysubject-vs-asyncsubject": {
       "fingerprint": "453e76efa98846e2d6f06278cf3e65b8c886f50b6babfb86cb7af0c43b27664f",
@@ -249,194 +259,279 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/changelog": {
-      "fingerprint": "a5f32aa2b497a76c2dd6f7778000655080c455918b9230a513bff483570a43b6",
-      "lastmod": "2026-10-16",
-      "sourceCommit": "2b2792c94ae3520f79935dc6165d34dd5c7e6df3"
+      "fingerprint": "7e59db2add95ef44747ddf60c24e1fee36faa0b7c41c74fb7f89796b317a65f7",
+      "lastmod": "2026-11-24",
+      "sourceCommit": "02fcc37ed0d52127842f679a71626dde948f9a5e"
     },
     "/coding": {
-      "fingerprint": "5db268093282d4ea808acb7f7e8dea4a5158b81c1b797f67ecdf0e8b684cc20d",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "e7246ce65ad0d2d92f14442f437c762e326490dd"
+      "fingerprint": "1a78d3da90fc0fcdfaef6096a0035c2614efae8757ade1ce90cfcf94d4e57f47",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/companies": {
-      "fingerprint": "4a35b1925844e86ce88df85a2149edebad8a6c412df94c923fea39fa97208c97",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "fd97c461e55f69aeeb0331aee1615e924fe1857f"
+      "fingerprint": "24385999a46bcc9df7de6b630bae701d3fc5eb33a128a989375b96b75b0f4893",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
+    },
+    "/companies/agoda/preview": {
+      "fingerprint": "9c98410be08cc079fee9342339472878b7b06120be8640815ea6fdafb648c622",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7723f214b141a026f62dfccebd8f45144f1b6e1c"
     },
     "/companies/airbnb/preview": {
-      "fingerprint": "f72e3033884b31e6fc3becb101fdc216737c1e4051b2aaf4f72409819b16be44",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "71e2c74a8d4efa3c6d7c939d9169a40fa6a13725297b8c0418fd1d55deb7ccdb",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "702eb552065cc00f542b57d8590faca948c21968"
+    },
+    "/companies/airwallex/preview": {
+      "fingerprint": "e9b5029dd6b8f0505acd388e9fdb3d0a10190607819645237fb1bade13c1559f",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
     },
     "/companies/amazon/preview": {
-      "fingerprint": "f7971c8c3c01583516b706a7ff52648481a994c7b7c2076d522ff3acf1c23f77",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "f3de4efda51568e3a334806374af3488ee3a376d"
+      "fingerprint": "c150a51302cae7e3adb7ca625a729e42944d47582220c75271ae323a8ad7dcea",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "782e4fa4b1dd34a0a059b5ca7aab9a0996bf4aac"
+    },
+    "/companies/anduril/preview": {
+      "fingerprint": "c9ecd132f1d1c9a8ce6d49c9c104c9f53b41fa4b44c77d12f99e73bae875b5b2",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "5c88f4fbc26b0da9f975e2b4fb31a0949c175b1f"
     },
     "/companies/apple/preview": {
-      "fingerprint": "7a08ebbb8753167f90ac70c6e438423924dbb6c794b6bd83f20a5be726f538a6",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "d1c656e1d502ace2d7178ee0559dc8ed5e62bea296dc9c4f7fde2daef0ed3bc6",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "67a213950df9d761d5bee85ca6eb2a4d0d280560"
+    },
+    "/companies/binance/preview": {
+      "fingerprint": "76e55454c37edeaca31a3c808dfb4c2ef022ea3634c8d0c5483c404250142ed1",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "6cf60f9baaf1a4c7480ffdeeace41ed58bb5aedd"
     },
     "/companies/booking-com/preview": {
-      "fingerprint": "b4f22529ee8b6543cd8b3183e701a8f704c4fa1323ee46f55925481f5f5f478f",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "99be23f998812e5b7c293ee1c4d86b70c9acd250adf68520d7f3398480455917",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "644ba082ff2365f6d06e518c588d4c0a5766ec33"
     },
     "/companies/bytedance/preview": {
-      "fingerprint": "92b69d26ea20edaea7cba44de4924ff61681d8c847b684bd4cddd30e05902f97",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "2e6434bb998ae5f6862ad590bc17c2da25b0c4221f620594edf903bfa04180e0",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "6a0e60f694bcf2d909856183578c60e7125784ee"
+    },
+    "/companies/capital-one/preview": {
+      "fingerprint": "7754c04c41bd67fac53b825a3da74ad6bb636cadbe6d800af722b456788f49e6",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "782e4fa4b1dd34a0a059b5ca7aab9a0996bf4aac"
+    },
+    "/companies/cloudflare/preview": {
+      "fingerprint": "9b8c2c1b9a4b9b180ff22b835abb6a486406952ba6f2db5a32f772188abb2abb",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+    },
+    "/companies/crowdstrike/preview": {
+      "fingerprint": "5f55bb9cb4c93e9c52b0ebf266e84b952868a4a9a03cfb1b71d932451ab41f2f",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "576c218c116ec7d72a180f96f96983e93b16edb9"
     },
     "/companies/datadog/preview": {
-      "fingerprint": "2aa8810bde0a7e3ecedb576581096c3684419645a76b57139e67b65a3f2056e6",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "6b57592c6dca2f439136290216130bec189b2b3da4926f48d34d8483361a7803",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "f8410a98df279df074dde91905d93380a47cf4ab"
+    },
+    "/companies/disney/preview": {
+      "fingerprint": "10e509afea7f37cbfbe98e7e4b0a69a8dab2c976ef8c9b8a86d02b33b19b0b9e",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
     },
     "/companies/elevenlabs/preview": {
-      "fingerprint": "d0c4eca72aad78326b2d9b66ad0c4051e3a58d2b404b6b62c5ad6c1b80c777e6",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "fd97c461e55f69aeeb0331aee1615e924fe1857f"
+      "fingerprint": "7f0cf41772e4339dcf256026e916836e93409dc0654bd414eb32a1eebac09075",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ab7caa52c2587fafd2d214faa5f9e60bbe3f2c62"
+    },
+    "/companies/gitlab/preview": {
+      "fingerprint": "e057d384d0f88b261e68c45b2621ac973cce90d2a4111534c1df4fd88cd600c4",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
     },
     "/companies/google/preview": {
-      "fingerprint": "04d80f65cd0791075bf78a4bc6ecb40a48133d6766d6a29d1d3e3451f2e4812a",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "3cd49d41fff153aa936c411874dc30aa2b0c40bf6ec72446725ba8c86ec008b7",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "df574c50d62e73235c8a57dbb8da21c169f12b99"
     },
     "/companies/intuit/preview": {
-      "fingerprint": "7488b9c77e4b4d573abc0a9a18792509be8897fbefa3ee5e4caaae90f999601a",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "b9916fac2345e1756860cc645a836cad8ef030d9960c8ad07fa850077c74736b",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+    },
+    "/companies/jpmorgan/preview": {
+      "fingerprint": "6e18c11850b79dc862d17e6ed56e40a71f185de7e89218fbf65b64378f885b7d",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
     },
     "/companies/meta/preview": {
-      "fingerprint": "46769fe4d6efe379135e4f87a713fc141d5fcd6c4024b911b58fb3a40ba46c2b",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "6cc2f24b7fde997ddd4599e6206db903c9561822ae2b97a86134fec6c43e9dd6",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7889025ae01c8a787ee61fe3c5299fd0185f0c3a"
     },
     "/companies/microsoft/preview": {
-      "fingerprint": "268a818aee145854e6a83b5eefc898b21f4181df5a62ef93ba7a0b7657be0053",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "090babbd4fa3d8e5118a0c52ef40575062a0bc361003b2ad68ddbb6ef957f976",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/companies/netflix/preview": {
-      "fingerprint": "4e9d06c6e82e24a4307558f65304054189ddd492a6df23e4700806a67aca61c4",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "ae4285c06a68715ad95c36808300eebc651dfc13"
+      "fingerprint": "28a64602d8639d2057792dcd1988e345f1cf0d5b2209e98c94990d9803956bc0",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+    },
+    "/companies/notion/preview": {
+      "fingerprint": "75160486d42e6ef68d3d563a331b9a10c88fa6b2ab646b766ce79e5370143af6",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
     },
     "/companies/openai/preview": {
-      "fingerprint": "2befacf59445dfa2ab80d5f06f19d16050e9cc42fc7d1b0f588b535810b572b9",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "ae4285c06a68715ad95c36808300eebc651dfc13"
+      "fingerprint": "c257c1afa033a159d3f86924767b42cd97e77c59fbd14e177ebda46ba85ed99d",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
     },
     "/companies/revolut/preview": {
-      "fingerprint": "21206baa3043acd51f5cb80aa28f32f0e58c10a33773ffc34f081d4200192819",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "5fe4b2addb46c43762cdbfae09446e8df003983f7bdade8006c088326c940025",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "6a0e60f694bcf2d909856183578c60e7125784ee"
     },
     "/companies/servicenow/preview": {
-      "fingerprint": "969e0f17ff06091fdcc47881ee09fb90abb0706672ffe137c3838d2992d598f2",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "cc91001db7b811177de00c03bfa30467cf12ca73fd62c2cd5773fd0ea498cf67",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "2e6ccb4f8712b666688c1aa8fd36fb0e17bdf239"
+    },
+    "/companies/shopee/preview": {
+      "fingerprint": "cb8ccf99d6ea6ed9e14f177350cc6ad1457db516ba327c367c1124e630b34a7b",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7ca62cdd142319c38a4ddcc85262288429498d57"
     },
     "/companies/spotify/preview": {
-      "fingerprint": "c7a1edaf27c299f835970ea4e37fbecb12bd4dce1545a9193cb21bc6670d43bf",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "ba630f0443704a60873f58ce8c4528cd901374011c0c55186319bf3de61052a7",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "b4adf36c7783ad26821b79f44511ca5e0957ce6f"
     },
     "/companies/stripe/preview": {
-      "fingerprint": "62761712c961219188dd8fbf022458c5f59cf4f84dedd0314cf6e12fb6158c1d",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "1414995d8b7cad9e0cbf5592c26b489f38d134083c5907619be47590605f7fc5",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "79eee841abdc76fa30d835f651e9cf65cac84ea0"
     },
     "/companies/tesla/preview": {
-      "fingerprint": "60273cc9eee50c4e83acbfcf245114d66d1d8caf2cf547c283525ce45c349db4",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "f3de4efda51568e3a334806374af3488ee3a376d"
+      "fingerprint": "cc3ea5394b201be05bcad4731647510ae5a184f85913673ac5f47a65bef68bc4",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "e6c17ff3449ee2f780cf5334ea5ab37000ffff50"
     },
     "/companies/uber/preview": {
-      "fingerprint": "480ac7f978bb81dbf3a7cc5aae8657b680c30d50e7a96c81afe3e4f3ad420a55",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "e9bd8e5bcea6879789a38e93bd1516e55622c219c594bd2c852ee3fd6514a540",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7723f214b141a026f62dfccebd8f45144f1b6e1c"
+    },
+    "/companies/verkada/preview": {
+      "fingerprint": "482b341a62ad673281dfce5067c7717e0f9fb42edab9b60d6428feeffc0fdb90",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "02fb27903a377b37e700a1ceddce16b07f4c65fa"
     },
     "/companies/walmart/preview": {
-      "fingerprint": "2fdfc49d5019ba28ffe4f76fbb72c5c17cf29ada934bf511f24207635394aa8c",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "f3de4efda51568e3a334806374af3488ee3a376d"
+      "fingerprint": "2981dc60669f98679dcdcfef8fc6f3ec4f722b2aed44511caa224879ff7b97bc",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "e6c17ff3449ee2f780cf5334ea5ab37000ffff50"
     },
     "/companies/waymo/preview": {
-      "fingerprint": "98eb951db02243ea714070a1661187dbe6b728d8e89707ff45d425ae720e3259",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "fd97c461e55f69aeeb0331aee1615e924fe1857f"
+      "fingerprint": "efc28a5b15bcdbd7cd3f3b0afafd1f8d40ddfde6f9e57591b64197e1e6a12b88",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+    },
+    "/companies/xai/preview": {
+      "fingerprint": "c1aa2324126d19407e98b12430d24621b307e3abfa64dab4236a0abdcae6076e",
+      "lastmod": "2026-12-02",
+      "sourceCommit": "a0a9f14a4d067b5a3609197d235a0c4ba63cd1d2"
     },
     "/companies/zalando/preview": {
-      "fingerprint": "215ab756496b80bbe1f07f531afdc0b88bd7b8b5b0c5b6b03df84f31e60be1fe",
-      "lastmod": "2026-10-20",
-      "sourceCommit": "1175b47e1a93b00de29433b20616530e7d6d10e3"
+      "fingerprint": "da8a28974c7f9c3ff23fc9aea26f221fa885cf70b43fdc7ea16717d7a926e567",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "adbc60f6e220b245a286b172f389f1701495e771"
     },
     "/css/coding/css-box-model-margin-padding-border": {
-      "fingerprint": "f94fa1dfb1b27f97283a4875a2ec1160784c5d50143fad15d2430c8220309ee2",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "292d0d3861f7525537c140b6aca1e45c237a8e901c1b8b5a37978392dfc6b393",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-flexbox-navbar": {
-      "fingerprint": "6e675cd0569f98dc86edd8d8fdd5f9deb6f71602c0304138a708ca46ce4d15e6",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "5ab0132d74257ee744d5ddd4ee7b726d7b060f4c9df2ef0a8ea1e73c9acd4d16",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-fluid-clamp": {
-      "fingerprint": "989dea6bac443aae2a704066400347bf27ec9a5220c2a38ea69ce5231a5244bf",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "72e9c24beef6cf34a33e5d3f820d6226e832d85f88a51bb9f1aea22c377db408",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-forms-pseudoclasses": {
-      "fingerprint": "8633f5ad4861ad3cba71f85e57712daeeb1b82e80ee761621a2df83ef7f50f98",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "01209d415f404694ab7dc940195e78504c7ad0d4df438a26cd5f70afc60e0287",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-grid-card-gallery": {
-      "fingerprint": "f4f689d9812afa173d37e8f537c31a8f46f31011a521d15dc231a9f82f1b55e2",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "5c912b5f1b784104fc8967c5b77ff3631b314c843ad9df5abe02dc58b21f720a",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
+    },
+    "/css/coding/css-iceland-flag": {
+      "fingerprint": "5eea5aee2c04867e1f92afe4f6353c2dab16cb7261441620d2d722d73d36b76a",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "07371d815f4075e6219e9f2e7a25d2e559d125a5"
     },
     "/css/coding/css-inline-centering": {
-      "fingerprint": "5b9dadd6b7d2c1bb2981f9ed9787450e43c63864adfe82b0641121977fec7789",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "55d0e635410434a14edee2224dde65eacc42c0e6f131024ede44768e3d618e97",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
+    },
+    "/css/coding/css-loading-spinner": {
+      "fingerprint": "f25952f6672148b2bacbe4d6394f81a3b1989811acf3eb1172b816743058e283",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "b95c348a3d35515cac17f8619febd925d8327512"
     },
     "/css/coding/css-positioning-badge": {
-      "fingerprint": "9bedfccbf12b02cbcabe957cbb334f629930f6b6147f5ce2ec530e3f233fea77",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "b0bbd8d6431368535e15d99d7aa54e1f04dd311a918c4074070c321d641521d9",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-selectors-text-basics": {
-      "fingerprint": "0da48a4515cf0b556921efa6abd2587aebb150c89467e8224544c11dd8c4633f",
-      "lastmod": "2026-02-28",
-      "sourceCommit": "3424491933a3ab3a8693312573fe448fecca1c17"
+      "fingerprint": "a1eac4c16b43c1ef186fd94a3ff81dc4b3f57a6b472e51948c72a36d6bdaec80",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-theme-variables-dark-mode": {
-      "fingerprint": "bda95fc6e28565878cc7608a74b5a5de8dd15083083062180a3a5faa6131036c",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "90064f50d7d31be00ee4880b9060e17b5ecb9ecc58d1f93aecd8ab914cd40484",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/coding/css-transitions-transforms-lift": {
-      "fingerprint": "21d00aed52085d2366bc14322b6d690d8c423fcc9c3f94a7892f716b894652a1",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "bcbc7a7d7ab4361c1bdb04a67d54fcb1703595412019c0e3db86809aa88a6415",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/css/interview-questions": {
-      "fingerprint": "85f4fde10efea4d6fee02171bade4861ceef5c6f1473144082dc2a1d8ec8db86",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "293e154e71d39acbba2a62507391626816db181692db6e966cd102729350ca4c",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/css/trivia/css-box-model": {
-      "fingerprint": "aa13082ce31fcc8ddfce0bf47cf21481326fbb0e0d1e04270a3e8bf9fd6bb781",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "534c5dd3b582fd30d2e49060b3bdfbd479158b88bfcc07dcafa8bfa23654f56a",
+      "lastmod": "2026-10-26",
+      "sourceCommit": "72e105e7358be7729cfac16e86f898cdc23bbf9c"
     },
     "/css/trivia/css-cascade-order": {
-      "fingerprint": "ff205d1f15ecd8b834cdcc3867041e975ea42018c45e70e052a355300a554daa",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "79a5c9c9e9e628b88630f30c3415f0e7474c4fa3325a75d387bc1acdce002844",
+      "lastmod": "2026-10-21",
+      "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
+    },
+    "/css/trivia/css-collapsing-margins": {
+      "fingerprint": "f29d93976dd6ad65e4f212d0662235ac440ddad89123722e72c9f10389824304",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/css/trivia/css-color-property": {
       "fingerprint": "0b3e0c18e46aa4e8dc9d553ee59af17e911ef3542641a8d4690f6028af9ff429",
@@ -449,19 +544,19 @@
       "sourceCommit": "55ea1c1f2fab1d39d96277a3d1082605918a5038"
     },
     "/css/trivia/css-display-flex": {
-      "fingerprint": "ddd5522235cc2c8ff4740446369598178c6fc4b3116e6e0f0dbbf5f074a9b6af",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "80165d4c2c06c9821de83a3048654f28469b663afd9219144f4412be7320e217",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/css/trivia/css-float-clear": {
-      "fingerprint": "63d205c276591820a3354b56504113550b8d2abb0cce86d8cea541c5b110afb8",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "41d436d7da9aebf1d0cac55db16388aaaec150ee6b93a3a3c3a20b24078537b4",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/css/trivia/css-font-family": {
-      "fingerprint": "19f9fa49c7b06b869150380502012f30daa9cbcd23b934883526c8dededeeff2",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "e04c23854b6487a74da45d667b769d62d211c66e7905189da7080bbca11ffdd7",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
     },
     "/css/trivia/css-grid-vs-flexbox": {
       "fingerprint": "f909ce73ccf13526bee5ede7b34a5cb587fcda8b3282056fa7e822547028b7c3",
@@ -474,9 +569,9 @@
       "sourceCommit": "abb58adb0edb167d1a0731feddb125189ed6d073"
     },
     "/css/trivia/css-inline-internal-external": {
-      "fingerprint": "a0a61add110ddff0cd68430231d6001f45f06ee6b391b42a4c21545c390eacb7",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "68b80b2e124c612add2f38205271e73667ea00b99ba89fc85963fd6498a7b9bb",
+      "lastmod": "2026-10-30",
+      "sourceCommit": "2882bf4579dad99ac054393f7b2d3c9eac7f1d8f"
     },
     "/css/trivia/css-make-element-responsive": {
       "fingerprint": "b989ea607524196c946d18b63ed1293a5d24e9ee07a6c24d347ca2ee750cfe17",
@@ -499,19 +594,29 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/css/trivia/css-position-relative-absolute-fixed": {
-      "fingerprint": "10e7c25668198125e6ebeb06e5d87fd3b96b08f8160941b3aab85ba3b650f29b",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "1f889c1f6fc37e78b62c2b6752b189b7b3a0f532998dc3218b066aaee48ebe21",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
     },
     "/css/trivia/css-position-sticky-not-working": {
       "fingerprint": "9a0217e72190513c230bd080a5d5d8019ff533d9307f7329bb9799e7a383296c",
       "lastmod": "2026-08-13",
       "sourceCommit": "69af1e501b8f29e2a4a6526862274060b773c692"
     },
+    "/css/trivia/css-preprocessors-sass-less": {
+      "fingerprint": "5f145a6690420e06d1af4aafb5fffc9368b6a972458c6fede941cc5ea11c9959",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
     "/css/trivia/css-pseudo-classes-elements": {
       "fingerprint": "b7948434e7b7a0682fec712b11ba3011423c79d5b0f59116e09d833426d5d5f5",
       "lastmod": "2026-10-17",
       "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+    },
+    "/css/trivia/css-text-overflow-ellipsis": {
+      "fingerprint": "b25fde73d9690b884ddd9a40305cb0d796985426d44afe1b9abacb1e680d1804",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/css/trivia/css-units-em-rem-percent-px": {
       "fingerprint": "089facd4e0ceff93f27213c3bd6db31ffa5e17384f4ce0a80ab38c87be203754",
@@ -519,14 +624,14 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/css/trivia/css-visibility-vs-display": {
-      "fingerprint": "c4c51b44c820a1be0f86149c51bb4016252908c72fbe4ba0363bb3ddef1c3fdc",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "491346206154267a27e3796290ddfa8a682be9d1f7fa3a23ddc72502b76b2065",
+      "lastmod": "2026-10-21",
+      "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
     },
     "/css/trivia/css-z-index": {
-      "fingerprint": "af404a9524fe385379a6a33cc8fdf50160dc01c8cb8a79f4594d20f39a3a5527",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "a57637a03d003285882c3bc9519314dfae5441481176661623a703d144563090",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/focus-areas": {
       "fingerprint": "f2d03d5bbd1470db65410678788d5bb532acda8063ae84bbd6a67aa1c0db1b92",
@@ -534,9 +639,9 @@
       "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
     },
     "/guides/behavioral": {
-      "fingerprint": "a0f156dbe713afe5678bbcad48f407e023dbd12d524b4efacc0d720e9b6dc879",
-      "lastmod": "2026-06-19",
-      "sourceCommit": "ff7bcf174c67a93a05f4716f88fde280a115b8e8"
+      "fingerprint": "35b9b0a26b4c0b442239e313c80e2efd276b10f2adff1c81538abdd0fd8a99c3",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/guides/behavioral/big-picture": {
       "fingerprint": "05b41863270a82990089801b30c0ced90e560f57a983d19fe1ad4d945e0b031c",
@@ -559,9 +664,9 @@
       "sourceCommit": "697721f8ec4ae83b582a4018c50fed7aff40e31c"
     },
     "/guides/behavioral/fe-advanced": {
-      "fingerprint": "744336f6f79137581e0db7da83b689964866302ed0b79e088f9be1b5d5e6ad35",
-      "lastmod": "2026-07-16",
-      "sourceCommit": "0bfdf5c8027365dca2ee03cb234c59d624dacdfd"
+      "fingerprint": "2288a8d5536b883adeba2d2a7eb63e86d73c33e7e89a0585df6a2ca0b9779d37",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/guides/behavioral/intro": {
       "fingerprint": "abf6f80d9b3ca4157cd921d96528c216d44aeb642b1cf010f656909c366a080a",
@@ -589,9 +694,9 @@
       "sourceCommit": "d90166b1983a780d6504f6f58c551b169c0ba157"
     },
     "/guides/framework-prep/angular-prep-path": {
-      "fingerprint": "f1a7dbb90640f9e1c7f6b00360abd440e3234e2891ff0073b23292604491630a",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "697721f8ec4ae83b582a4018c50fed7aff40e31c"
+      "fingerprint": "de5afe1b61a2ca4d110c4b2862383407e792374ebbe04165cfd87981afd6d9f4",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
     },
     "/guides/framework-prep/javascript-prep-path": {
       "fingerprint": "bc41807eb9bf12ffb4a0a88fa75ab666a015d7073dffdb9ac94b115e24ff8f82",
@@ -609,9 +714,9 @@
       "sourceCommit": "697721f8ec4ae83b582a4018c50fed7aff40e31c"
     },
     "/guides/framework-prep/vue-prep-path": {
-      "fingerprint": "dbe820070f0f843161f57588ea7c4def298cc4230a6a3b3b89f1e09b14927c7c",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "697721f8ec4ae83b582a4018c50fed7aff40e31c"
+      "fingerprint": "90341aea74a75035321f3bf02d1e8451765691e32b6a495600d96ed0cacfe442",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "261f15789fddc89f733aac2a94f0250f87ba72a7"
     },
     "/guides/interview-blueprint": {
       "fingerprint": "7c47b01a84640af929c5fe19029a02aa47b6b89ce26ddd4d54e09446255c2335",
@@ -629,9 +734,9 @@
       "sourceCommit": "0bfdf5c8027365dca2ee03cb234c59d624dacdfd"
     },
     "/guides/interview-blueprint/dsa-for-fe": {
-      "fingerprint": "bfad1a862cb3a54c6f9306c0c13b3362d44af7af36f8548d1519b5cc779f79fc",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "697721f8ec4ae83b582a4018c50fed7aff40e31c"
+      "fingerprint": "b4a3718a4de230243ec9ecc4615e573a5b937ab5139db94b91cf6e47d98fd15a",
+      "lastmod": "2026-11-08",
+      "sourceCommit": "c41e29ed65c38fdd5f0c6be6c543e506a9c65539"
     },
     "/guides/interview-blueprint/intro": {
       "fingerprint": "bc26f360bee9fdfe5f8f07aa93e1a5253b94007f04c16aba9c21b9871bd2398a",
@@ -729,59 +834,64 @@
       "sourceCommit": "697721f8ec4ae83b582a4018c50fed7aff40e31c"
     },
     "/html-css/interview-questions": {
-      "fingerprint": "92eaea518881d35f0fccc177734ec62f00e988bb71d77349a791b4d5e56bb197",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "5c1e809a1fb87314cdb2b594110f8b9a71b897b1c7d0cf691a41672e1f7c421d",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/html/coding/html-basic-structure": {
-      "fingerprint": "b4496bb88fe028226b15aa3a3a7747cef4597d0080d3b6cd8764b274ea199d23",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "89c167c3b662b95e9ba0e822aabf71e39bd4437a80b0176c3f692fb894467360",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-contact-form-labeled": {
-      "fingerprint": "95dc5499e0f998aa2e195d100c1471decdef3a431f7b2a30c178e3b306f7853b",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "540406eedefef84c93a73e7e831a3dd6bb669864675a9d8bc1a80a20f0c05ab2",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
+    },
+    "/html/coding/html-fix-broken-page": {
+      "fingerprint": "f1179ac4b9d332ba7ad8e2a54829d7d650893933a3bc5b3830ea6282c788fbc3",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "9e836c0eb17c4ad7a938a2fd22a93146544cedfb"
     },
     "/html/coding/html-forms-validation-required": {
-      "fingerprint": "6edc411da644b23e501e0081045105dc1e6807ea1703df3258949bd8ba6e5723",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "83b6319386e5df81adbc456e4f84f9eae3a4fd106e715ff48829e2551953fbf7",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-head-seo-basics": {
-      "fingerprint": "699d97fc7d00a32210af64a7aafea7cf72a62474ae36ac375fe1934bdca328f5",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "03086364842b94b23b50bdf04723ba4a3ac64d6ba15bdfbd2fe597d90644034c",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-inline-vs-block": {
-      "fingerprint": "19dba8ed0fedb0adeae8278731def30a8b2486beb92b20abf2433ffd933ef33f",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "648734c4ac6ebb53ca1fde99160bfb33b4d69a5ab92858fcee1af64e167b00c0",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-links-and-images": {
-      "fingerprint": "ad22e9c528522a1d8e94c21f065a375fb7da2a7f5cd3c3a42611ad2c0ee14c0a",
-      "lastmod": "2026-07-15",
-      "sourceCommit": "55ea1c1f2fab1d39d96277a3d1082605918a5038"
+      "fingerprint": "6723d790f01f7302a604b239944d2c69fd5db155f53d5d714ee0e50ebf32fed4",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-lists-and-navigation": {
-      "fingerprint": "88617cb05f7b47c4b1064351ce7e6647a7e79fabf5a637e44ad6ed03dcbcf1c7",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "23fa1696da3f03786d716dddcb114b337f3bb00774416084e128661a08d35172",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-semantic-layout": {
-      "fingerprint": "09290755d1cc321efaea9bd0b4893804ede740a590592e00b6ec05d260986f7a",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "33eb0c77a24ecafbc717733273b0364892f40103b924ca6f1979a03ab144e54d",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/coding/html-tables-accessibility": {
-      "fingerprint": "6af08135142159eb467573ab6ab4d3081fef607041b8ab1ef43c8347d3e4679e",
-      "lastmod": "2026-03-01",
-      "sourceCommit": "06ea37af1dc8065bb35210c5dcda9e0f5cad3759"
+      "fingerprint": "1538b99169830db669fd8af1df12905502caca24ff151da0a883b7259e1fee91",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/html/interview-questions": {
-      "fingerprint": "03c8fd8489016da5417951b809a5bf7419449dc6f530b4a5453540109b6da9ca",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "53b88db46dea834518ca32bd954fd89a54d4be27af8c7c058bb73b1e3e1fd326",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "8ea244ab02c61f3019d78607dd01ab98d21111a3"
     },
     "/html/trivia/html-a-tag": {
       "fingerprint": "8e601da7bfe559a495dc1e75165ad25d84eb2966ba0efcb4a04347c284a3c553",
@@ -824,9 +934,9 @@
       "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
     },
     "/html/trivia/html-dom-tree-structure": {
-      "fingerprint": "8332fec805821689eb74f0f32c2caea87c8403d6b743d85928d8fce94aa1b121",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "cf4923f6d8e4f83518b384b5c4e0b41b86a08da6638c069f3c9501324d00af43",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/html/trivia/html-form-default-method": {
       "fingerprint": "2264959cee54a52f936d59e467519cfb1e42fc5b28a905a364d1002f91bb25a5",
@@ -839,9 +949,9 @@
       "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
     },
     "/html/trivia/html-href-attribute": {
-      "fingerprint": "958e4b05517e5bdde1cb373a6b1b0056bbc69aee5a410060a5198147c548f46a",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "0a540f6b469731414991559a79f8497d54f0e006"
+      "fingerprint": "7c65ea5e360681c837a69debdb7e5c5f5e9c71aa285a0fe68344b24c99ce1f2a",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "b8e8ebfb9b050d22b937f9f663c65560cdee29d9"
     },
     "/html/trivia/html-id-vs-class": {
       "fingerprint": "b1057edaff09c4a04c94c67c0bedd1a3865532ed7504e285e7841bfb1a660d77",
@@ -864,9 +974,9 @@
       "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
     },
     "/html/trivia/html-input-placeholder": {
-      "fingerprint": "a89e88abf056b59d5eaa61f879a7b1d07b02e0b4ebb064d3e0218fb649289701",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "c75320fd1cbeadc7e2526262601bcae585dcd079e445a59133c69a164833edba",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/html/trivia/html-meta-tag": {
       "fingerprint": "342667cbe21d909515d893abcfb6fe55188120a23f687cffddac654b84c8b076",
@@ -874,29 +984,29 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/html/trivia/html-ol-ul-dl-difference": {
-      "fingerprint": "e7daa092b073f3df6f83d6d722b02aa73811f1883758fd5577e18464de01388d",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "6dcee14895457d4c131d6db3d9eaa8fbeccd078165b13eccd7b957aad972cf66",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "261f15789fddc89f733aac2a94f0250f87ba72a7"
     },
     "/html/trivia/html-parsing-rendering": {
-      "fingerprint": "0840c1b08c77db251d994da66b45669bc98999834bb412acc646a9fd3d48f251",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "aee08dc60d2345cf1a438052f7280ff57b8c93b159c8ee8d5661988c4701bbcb",
+      "lastmod": "2026-11-15",
+      "sourceCommit": "15ada7a30e92d9d8149a72431308b55bc660ddbd"
     },
     "/html/trivia/html-semantic-elements": {
-      "fingerprint": "de663fa3de502ff30e02e90822ff09e81d302ad1605cb2b16d3cfbf1fd65a542",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "443b7c7c8eb3c5820211f1c09cdd3b488e1f7b053df3c3a29cf6789a2787057f",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "261f15789fddc89f733aac2a94f0250f87ba72a7"
     },
     "/html/trivia/html-shadow-dom": {
-      "fingerprint": "66b8f8e36a14dbedfb4eae35ba43e960ee406cdfd59e1c2453c7a20427afa1b9",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "4701f0c82c8bd23c50b6a1965edd73492ce77ea9d1dbbbec68ab9e6942ac1d80",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/html/trivia/html-tags": {
-      "fingerprint": "ecd448bac9ffe127839b9e7f7c1f6c328158d921d630438284284d8ed0076f2c",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "e2f3b23910e94f98d15035a32a77bf9eb2bb1688647b4738c3be67dd15eb2001",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/html/trivia/html-title-tag": {
       "fingerprint": "becccc3ec738b6a0809f2cb64d38a1f108c80352dfd29407a66201510f7b1d54",
@@ -914,9 +1024,9 @@
       "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
     },
     "/incidents": {
-      "fingerprint": "46a9861cd42d5021803024fb9468fab887093e355d9b0e920d05fa793c6539eb",
-      "lastmod": "2026-08-23",
-      "sourceCommit": "48fa784c43a51cee561f9f7ececa5a8bf2fe1313"
+      "fingerprint": "5f51136e54fda9e716d090e8ff37725a283097b45c1acb12e8b02d828c3468e5",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "261f15789fddc89f733aac2a94f0250f87ba72a7"
     },
     "/incidents/angular-duplicate-cart-service": {
       "fingerprint": "270867160eb636d519487b0af38319a29444d22755107ca94997ba61d60e414a",
@@ -944,14 +1054,14 @@
       "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
     },
     "/interview-questions": {
-      "fingerprint": "0d8c8792bcc2ea9021ce4c5a79539d70d5c8b46a17a40183e52f312a0c3818f4",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "e7246ce65ad0d2d92f14442f437c762e326490dd"
+      "fingerprint": "d577e6037f030c4cd9c19bdbc630ccefcb4ce9a49bf2e9503dba708ffa78653d",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/interview-questions/essential": {
-      "fingerprint": "6c33f15b1702e2f147697c4854e4da2f5007886838bdedf8ab2c84d5f6ef23a3",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "b1f003f0bdefd9a059dff9d37f693196078df1c4e1890f6252b4ff6a59d9c530",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/javascript/coding/js-array-foreach": {
       "fingerprint": "4df0a602a4d5fe34998b271729a4e6148211da90cf1077ffea813aed13563696",
@@ -963,10 +1073,20 @@
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
+    "/javascript/coding/js-best-time-to-buy-and-sell-stock": {
+      "fingerprint": "e2eb9277820f25abdca26411591413645ab4004419200dd53650e1bf29be4879",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "5c4ea88e5663005f04669e9ad5debb1560e7fe26"
+    },
+    "/javascript/coding/js-binary-search-toolkit": {
+      "fingerprint": "4869a19a9cae5e8f19b759421df0f72ef3b59f847b27ada4404903cab4ed9c41",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "a29314d8bffefd7be33d5fe8695410a5cc90436d"
+    },
     "/javascript/coding/js-build-tree-from-flat-list": {
-      "fingerprint": "cabcdd4310359e579d9e80037cea76461b1c58d7f7897afd92cbde115da9e581",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "9baad4b4854b2c453353cc8a60bb6ebbb8651a3c2978427d6c42a214af97a9a6",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "8dfe88bf35b7904f2551994e90457d7994070cc9"
     },
     "/javascript/coding/js-capitalize-words": {
       "fingerprint": "5ed41f154cf48a70dcf5fe56bbcd02f2ac5c9d83f17278e1ebf8eaf50a6f1cc6",
@@ -974,9 +1094,9 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-color-contrast-ratio": {
-      "fingerprint": "fea175abb1741e4a05dcdfc4dff0974895778a4154dc17f026a9b018b39c9058",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "d7046267834254ee11148dac46e693ae2e3de1aa"
+      "fingerprint": "963dc9ebc217a833d8b25b1009f379b9b538a378f2daeb8c6a516b058a4924c9",
+      "lastmod": "2026-10-22",
+      "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
     },
     "/javascript/coding/js-compact": {
       "fingerprint": "65b50376bbf366ce2e475f63a72718cb933727b7e0acc2e84e84c91a2e1e1637",
@@ -984,9 +1104,9 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-count-vowels": {
-      "fingerprint": "dbc8e3d11d8e5071246664413bf28b6d8c0dde9c8a91d1e8959b1f964c5b00d9",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "10be757b3275dab0b1c86016a1d2792072f330d85757c8a3a4e0f8233b16eebd",
+      "lastmod": "2026-10-22",
+      "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
     },
     "/javascript/coding/js-create-cleanup-bag": {
       "fingerprint": "db16c47c0f3a8169401215d0d69db6e5949d55c9c50b0178172abb9d641d9fea",
@@ -994,29 +1114,29 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-create-counter": {
-      "fingerprint": "2fa660174c087d4d7c266be467c9efdc749f4abce45f2b217119baa87a222f63",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "d0c8d6f9ee0d34794c95f3e3e3ebc61554fc55fbe48b5db65be4ab534c143505",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/javascript/coding/js-create-deferred-promise": {
-      "fingerprint": "dec47bd05df11d4c8b21331370db7ed911fb1713482a41efe5ce80f6a161f3c0",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "08109b31e2d7c5f350c51907ae2707164e496b0ba3fd1aa14f233d22aefdb218",
+      "lastmod": "2026-10-21",
+      "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
     },
     "/javascript/coding/js-create-lru-cache": {
-      "fingerprint": "7afa9ca187fcf5c1541c0373db298f2837c2d108647dca053328e65f77ca1252",
-      "lastmod": "2026-10-10",
-      "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+      "fingerprint": "c77d033afc139bc10bf93de8a77dc98bae1c86bf911238931f05ad85349bcd65",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/javascript/coding/js-create-spy-function": {
-      "fingerprint": "1f11e78a590b97977a10564912fbe123c92da8d50dd969f4cb0465ee217962c0",
-      "lastmod": "2026-10-10",
-      "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+      "fingerprint": "beba619afe158c6b1630c4a24c69a8e47ec0e14d8dea629906e0b55d4c2fe78a",
+      "lastmod": "2026-10-23",
+      "sourceCommit": "003dd5cc05e01219a1bd232e61c8e4a68e720877"
     },
     "/javascript/coding/js-debounce": {
-      "fingerprint": "dfb0ca9a743f9d9f30884807255df3edc4604ecc032cba928e7839b4677b898f",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "399447e63f26ce5102c5d33b26f3574f9b46a66a528a75cd384590b506b721cb",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/javascript/coding/js-escape-html": {
       "fingerprint": "2021d51cc367467abc5d6dde4af671db4856b969d30235ae26d86fda17321a65",
@@ -1024,19 +1144,29 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-fetch-json-timeout": {
-      "fingerprint": "94b6abe5c8747d0b7e8bf82cf8aabe425f65d62c57433ae1c2820e6dcf4e39f2",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "95febef75296d09f45b2441b0a8af5fd043446bf687fb251d7f7764b8dbf5da2",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/javascript/coding/js-filter-tree-render-indented": {
-      "fingerprint": "d05772c8e49fd08ebe0610d5b175651cfe3d7f0f3ffa989c73de859ca6062808",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "642ae984b2287b0e12c64afa1a7276a37220644a6689625f41e0bcbbfa1e851f",
+      "lastmod": "2026-11-14",
+      "sourceCommit": "8a6f4fc31e6b62446ffac4101fa68501c88b261d"
+    },
+    "/javascript/coding/js-first-missing-positive": {
+      "fingerprint": "c48c3f1c8f642c68a494a48299fa1cccbc361568f2ce3b15268315270e9b4d06",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "5c4ef7af569a2f65960aa49e13be46914fc3cc13"
+    },
+    "/javascript/coding/js-flatten-object-keys": {
+      "fingerprint": "ff6777400baedcc8db09c709aa4737cf5ad0e09c0c83ba7770830d69e46f5880",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "49645a91814232c1b73c076bf7681cd8c6e43815"
     },
     "/javascript/coding/js-flatten-once": {
-      "fingerprint": "4a6b9d08d57ec0313c03885ffcf0b7189ff31ce0525c7e91e964deedf41d4c03",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "2cb6e3abc7220f2fb03d524f5382d0099329ee1618c243a5362c233107dd5f29",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/coding/js-format-date-timezone": {
       "fingerprint": "564c7e812e6b880972f5e3cde898f79c8d09d27ff2e805eee45783d4373282ee",
@@ -1049,9 +1179,9 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-implement-bind": {
-      "fingerprint": "e26d3574f10fa0eb6db6c34e2c7a517e9fd87dcd011ea366f7f26aaab52eee9d",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "96c435e648e184442289be75421ab5745d0695bb677425c840360c009b650fba",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/javascript/coding/js-implement-instanceof": {
       "fingerprint": "1458e612a07b6a055eaa145b1cd39bc5e8615431d2467e0930a61c4ea0e06924",
@@ -1059,19 +1189,54 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-implement-new": {
-      "fingerprint": "e6221e1d8060359d6b21163f4829fd826a7790066d97ed47202f509acd02264f",
-      "lastmod": "2026-10-10",
-      "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+      "fingerprint": "d52f1070b1782a1eb66de67dbcd27a0dd9bb95850d8dfffad856edcb5209bfec",
+      "lastmod": "2026-10-21",
+      "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
+    },
+    "/javascript/coding/js-includes-and-array-callbacks": {
+      "fingerprint": "9384a14bfc7e8d30c4b418a972997033b46411a6805405d9f985c107375f6d3c",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "6b9ae1d6690050d244f1ec1b81d1e945e4c7330d"
     },
     "/javascript/coding/js-is-object-empty": {
       "fingerprint": "9f22d535e5908f15ebc059485b38ff0150313792f621aaa32ed8732cf140edd3",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
+    "/javascript/coding/js-k-diff-pairs-and-longest-run": {
+      "fingerprint": "7d1ed484260aa0d57d7054d61651f9dd6068d103cf24f3e36b5642454d3a0fea",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "fbbfa1bfbdcffad721e3fe6029d59213d28e1c0c"
+    },
+    "/javascript/coding/js-keypad-words-and-letter-case": {
+      "fingerprint": "a910a2373e7d3f69ef9b9aa828105fc00cef1fee74221af626e8efa0a9278521",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ebc5f2048fd6be512d1654fd92fb4e6c23c88a55"
+    },
+    "/javascript/coding/js-linked-list-merge-and-reverse": {
+      "fingerprint": "4723f6c79ad69129cd0ff9cf42e8559f382133687ed559bd20874a3ff6b8a447",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+    },
+    "/javascript/coding/js-linked-list-toolkit": {
+      "fingerprint": "75ec8aeacde955932d58bc502cd2e17175dc4461c4a7a7d0cf406e0b37e232a3",
+      "lastmod": "2026-12-03",
+      "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
+    },
+    "/javascript/coding/js-matrix-diagonals-and-most-ones": {
+      "fingerprint": "65dce570764e6a9f3bf80107577de55822ec7d28e4ef93757a087bf352433f51",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "782e4fa4b1dd34a0a059b5ca7aab9a0996bf4aac"
+    },
     "/javascript/coding/js-measure-duration": {
       "fingerprint": "c6c23e1e26780cb9ea97be728d938deea6dbc1858d3a0bbc979abb5f4074fe30",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-next-greater-and-daily-temperatures": {
+      "fingerprint": "83975565103b97ece681557229739636cd52a49fbde3d13843532859ea3f41f2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "48b8387bb1ebf3ecdfcaf636f3e03507dd4a35a9"
     },
     "/javascript/coding/js-number-clamp": {
       "fingerprint": "28d38d3a86130778ad6adfdbcbdfc881c65b81722b66fdc5e9ea4c5c06b4cce7",
@@ -1084,24 +1249,44 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-once": {
-      "fingerprint": "2407e2ebe904b82e50c330f859d9df3d6860c71eaa5fb66935a769c2f03f88f2",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "51660e3580fd04b3efc3da73b95940785ed962eca14a583a61a117fbd3fc4ff3",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/javascript/coding/js-poll-until": {
-      "fingerprint": "1dc7fc1e8a0f8e386df7f84be1e949e30360e58c493e257a8fff772b32b92fb8",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "a8ae4fbf26f7445c4b707cf6f9f94c96efeac64d632b68a2a5fef1b2f3b30650",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
+    },
+    "/javascript/coding/js-primes-and-multiplication": {
+      "fingerprint": "76df564880c0556999c81a6d7e068f14e3dc27c567379b2a79d19fe998e04b7a",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "67a213950df9d761d5bee85ca6eb2a4d0d280560"
+    },
+    "/javascript/coding/js-product-of-others-and-rotate": {
+      "fingerprint": "8fbf5e6cf3a25bfaf83d6d79a15ad13c5d0fde2a573767d954a7a7d6a83c055b",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "fcf675830d1b9c9a5a87170d0786388d5c3f2d7c"
     },
     "/javascript/coding/js-promise-any": {
-      "fingerprint": "3add77191d7d17fb5b3d1237388cb0d38ceca95063d4db5557b800eacd6714ad",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "82309ff9624d98b3a37b4b6476fc7fd2d06c4f6eefb2e5e01512ee9703317241",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/javascript/coding/js-querystring-parse-1": {
       "fingerprint": "1f1c168c1fd66de393ef66c4f74e53e937fb5b67dde4f7bbf67afc4d3a23e27f",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-quicksort-ranks-and-k-smallest": {
+      "fingerprint": "1c8853d6444ccc0478ed425fda952e77f845e4c136352c1728405422637927ff",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "5f2a1d803ff47035ce3e55e66e1a44c39938cfc1"
+    },
+    "/javascript/coding/js-repeated-character-runs": {
+      "fingerprint": "71f24ec32f2c245928315b423921e733d3c60e8769b6560496abdaa4de373ac2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "262ec93d2ff43eb568128b6e6c37ea2dd1d0484e"
     },
     "/javascript/coding/js-resolve-package-exports": {
       "fingerprint": "b638113bea926203aff32dc1b3cc389f3ef26e829cc738f958ce045bde7a0d7c",
@@ -1112,6 +1297,11 @@
       "fingerprint": "3c2541e0706d29b7f5a0875b59a65cd10a9282106a670e1c8b620b7b6ee9f788",
       "lastmod": "2026-10-15",
       "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+    },
+    "/javascript/coding/js-roman-numerals-and-number-words": {
+      "fingerprint": "f34fae7e1bf35cd617f908d7c00f34590d0018137077d0a286c42948c395112e",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "b4adf36c7783ad26821b79f44511ca5e0957ce6f"
     },
     "/javascript/coding/js-run-with-perf-budget": {
       "fingerprint": "02ac5c7769407a4a9be7ea7eb264fc910aa643d7e192efdda6e1a8a777fd1f86",
@@ -1129,9 +1319,9 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-shallow-clone": {
-      "fingerprint": "aa2d153e390c2a4daaaec9484ae1bfe976ea5a01f6bc03222a3f5f996a818dcc",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "9f744d24de08da457b764b4a2ca39488e5f75b674e5efb0c3620904ff1fa2c4f",
+      "lastmod": "2026-10-21",
+      "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
     },
     "/javascript/coding/js-sleep": {
       "fingerprint": "6d09737379d165c986db74094c5563ba959f572b50bb6044a6e70acf611ca1c5",
@@ -1144,9 +1334,19 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-stream-to-text": {
-      "fingerprint": "ffa7a2e31bc1ab7511252ee69c69a4a862d410d833e6fdeabff026fb46fedcc7",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "fdfe0a730ce9066d27ad85244916d52dffbbbd424653d89abcfdc92e199a70ef",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
+    },
+    "/javascript/coding/js-string-to-integer-and-nested-decode": {
+      "fingerprint": "b9464bf5c0cf2fc1d104bbfd11f1057d8179d18bfa379db1dc1f1bb7fc4b241f",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "edf76c727bcaf6e43ee05143e48009ca6bed90b9"
+    },
+    "/javascript/coding/js-subsets-and-permutations": {
+      "fingerprint": "8754bbf6f8d84146c1667a0d022a7712132d56e058a43d2f5ee7f0e7bfd56595",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "cfb4ce0daa21da54b61ca6a7358c8881cc1be03d"
     },
     "/javascript/coding/js-sum-numbers": {
       "fingerprint": "ba9c74c50fe9e4318ae1aef67bb30013f02016f4c828232664d8bec3baf9a3a7",
@@ -1154,29 +1354,54 @@
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
     "/javascript/coding/js-take-latest": {
-      "fingerprint": "b8fc263814110a54def6e05225631ee9ed4c9c75d1dfb7175f42dd18217aa172",
-      "lastmod": "2026-10-10",
-      "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+      "fingerprint": "d1c707bf5d68fdddd5ee50b29c3b69825fba7c6d3d960d23dcf9c4701077f54b",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
+    },
+    "/javascript/coding/js-thousands-separator": {
+      "fingerprint": "6ce8d5a74e087d4830136b9a47b6e54eef5707eb5c1edde9bdd298eb79ca4e49",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "49645a91814232c1b73c076bf7681cd8c6e43815"
+    },
+    "/javascript/coding/js-tree-right-view-and-deepest-leaves": {
+      "fingerprint": "2c4b94b91ee819d9d399dc3e7752146e3e592035d4e4027c7feca37d960b30d7",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "2e6ccb4f8712b666688c1aa8fd36fb0e17bdf239"
+    },
+    "/javascript/coding/js-trim-by-hand": {
+      "fingerprint": "63dc69fc08119ee785efe359e026071d025069fb8d156d3b2398d0079afc83b8",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "49645a91814232c1b73c076bf7681cd8c6e43815"
     },
     "/javascript/coding/js-update-at-index": {
-      "fingerprint": "1969ea1ce7c7459807745eb7d389e85697fe7963f54059d32a1bc1618710442c",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "755982bb7e831562719df403d5bee692f2714a68b98df621a124110d1527a318",
+      "lastmod": "2026-10-22",
+      "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
     },
     "/javascript/coding/js-valid-parentheses": {
-      "fingerprint": "92f8944572b15b6b6ccb58fe89aaeb30199919b5d0b451d1f45d94cda7f3a17e",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "09c8b05863885d1510d1477ff89d9d96149902ff"
+      "fingerprint": "f8dcda81587109ed46e6029d453482c805598be7f7b435824682b017779708c9",
+      "lastmod": "2026-10-22",
+      "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
+    },
+    "/javascript/coding/js-valid-sudoku": {
+      "fingerprint": "8a1d6586379bcf4019325dda3286bef006ac21a603f1229e7c472baeace8b4b8",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ab7caa52c2587fafd2d214faa5f9e60bbe3f2c62"
     },
     "/javascript/coding/js-validate-username": {
       "fingerprint": "b4c3fd09f2b0b4443b878c37f999481ff756d90cf3044acb36154060f1438e52",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
+    "/javascript/coding/js-ways-to-climb-stairs": {
+      "fingerprint": "8e80b8831aac670f7e0e5822787a3824003156f75fe0c991c29d514ed61bdf6a",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "9bc223140625ef1813355a55b64165f0eb133253"
+    },
     "/javascript/debug/js-debug-async-race": {
-      "fingerprint": "b4744a66a90228708bd645984901e12cf2c6783115c1a126d61b47ae9db1f7d4",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "55eda3f54eb517d3eb7f01d30fec9feb9bd8658fc7c74b7dbb6876bfbef1e901",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/debug/js-debug-lost-this-binding": {
       "fingerprint": "415290d4ac76afaa39befb5ce3c1822f4e668c74baa7031dad9c1912c1199464",
@@ -1189,14 +1414,14 @@
       "sourceCommit": "cff40275699b24a784e26b2ab4ef9b6492d7745f"
     },
     "/javascript/debug/js-debug-mutating-input": {
-      "fingerprint": "4029030008b173fa9ce95911f87538bd3f7ffce41d383c05de935abfe3c0f660",
-      "lastmod": "2026-04-02",
-      "sourceCommit": "cff40275699b24a784e26b2ab4ef9b6492d7745f"
+      "fingerprint": "226ff74a363be84278195762534badb14029810de4247d41c3f8501a0b6ee603",
+      "lastmod": "2026-10-23",
+      "sourceCommit": "698aa3663b87cf789a7ea890b1b77c9a9a272383"
     },
     "/javascript/debug/js-debug-nullish-defaults": {
-      "fingerprint": "f68aa7a76938440c02cbdbe5256bfd99ec7fc05b1d6461afd63161b6c8e6a52a",
-      "lastmod": "2026-04-02",
-      "sourceCommit": "cff40275699b24a784e26b2ab4ef9b6492d7745f"
+      "fingerprint": "8e439f9b525765a53f9352db35e6361f5e01a027f6dc973b48430932cc2413bf",
+      "lastmod": "2026-10-23",
+      "sourceCommit": "698aa3663b87cf789a7ea890b1b77c9a9a272383"
     },
     "/javascript/debug/js-debug-numeric-sort": {
       "fingerprint": "aa29a733c49fd96357c4748bfa1ef4c0bb9c4929e163e6c8c53cf5c97ac21e47",
@@ -1209,19 +1434,24 @@
       "sourceCommit": "cff40275699b24a784e26b2ab4ef9b6492d7745f"
     },
     "/javascript/debug/js-debug-stale-closure-autosave": {
-      "fingerprint": "58871eb2f0a1f0ceffbe90a063d196d6d57cd306bc1d79596b89be4521f5df39",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "5251611ccd9b41f4ef237efc4591bd944f5958d6ae0c5a6db4b95759400ef983",
+      "lastmod": "2026-10-22",
+      "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
+    },
+    "/javascript/debug/js-debug-storage-read-returns-nothing": {
+      "fingerprint": "1efd440580571e796dc80b22eb3997f3306173cdd56593bf1565e4a126812db2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "fb8e8d92d7028722dea1e886a6c7c937e4b229c2"
     },
     "/javascript/interview-questions": {
-      "fingerprint": "f3409bc46f9777cae8b4f668d987d0878dbdec778d760c44d8573303d209238e",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "fefc88cf892ed7e5b2d056ae2282aa6f19a958f1"
+      "fingerprint": "129f011904ca44ac789073bd0eb4f9085190a85ac7ff9b253e55c59ed5fe16e2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ab7caa52c2587fafd2d214faa5f9e60bbe3f2c62"
     },
     "/javascript/trivia/ai-streaming-data-handling": {
-      "fingerprint": "7a3064b246e60f3bb665ec4488c43eb6063bc8529f34e985fb4a22592f8b6477",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "4c3f528756c9a0c8be88d3d0d761225f36a0fa4afe9277c3fff6e4bedbafc769",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/ai-ux-integration-challenges": {
       "fingerprint": "5236da564f7e7742ea6b6db0aefa197a7a23e7b1d5e08e616519de22e46bc555",
@@ -1229,9 +1459,9 @@
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
     "/javascript/trivia/chat-conversation-state-management": {
-      "fingerprint": "ba5eb6a83adde4aea6e4ec59202a9a9124681f1515531143d661b7b78bf0c5e3",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "05773f2b717ba64b7c50f79625be9fa9d88f9b93295ffcb90b9a7fc83a297018",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/content-delivery-caching-strategies-streaming": {
       "fingerprint": "ce27ef8b9fc8b6971ead21cec7bee5c55f06bbd780e2e593d60460e4789e655c",
@@ -1239,14 +1469,14 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/javascript/trivia/debounce-vs-throttle-search-input": {
-      "fingerprint": "bf4177b7d43a6b49d52777e53230c3e159185c4d99a45f18560b3eadb1ff0d13",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "4d9c5c56719bd96e1e7de1ac94bd47384980d2ba29da50d5bf6fabf679d6808a",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/http-caching-basics": {
-      "fingerprint": "6f7a87285b40ab2ef22bd676a8d72d38eda3a581f722d0205a873aaf15ce4174",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "f66177a4c4d3fcb05aab36d270eccdd77ed82c4b11edf43566612e5b584798d1",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/js-argument-passing-object-mutation-output": {
       "fingerprint": "b4b8158b4b4dbf85173088e9dce3ac28343d705a7ab4d0dda365a05fd88a2ddf",
@@ -1259,14 +1489,14 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/javascript/trivia/js-arrow-functions": {
-      "fingerprint": "0d20e4ac40028a9fde16bf6a1a294e29cf4275ea518bc61a4b6f83fed8c8fceb",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "f8d3e5f402ce5f8811068743dad508f926718b9d59fa75293ec2f3a98526b7ac",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-arrow-vs-regular-functions": {
-      "fingerprint": "10bbcfd6313a62ae3be7778705caf4a5b60843fd05474290b5482aed150caec3",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "fbf9ca1fa8a659be98354f59b02da3c07a180865371e327e2b5d6f6b6a76ea20",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-async-await-example-when-promise-is-preferred": {
       "fingerprint": "02d9486df9806de6b437f3180b90527431dd4df2878c709cb535ebe477b22733",
@@ -1278,20 +1508,45 @@
       "lastmod": "2026-09-26",
       "sourceCommit": "c78370fe9a1e57800eb0415a45176b7f523b74e8"
     },
+    "/javascript/trivia/js-axios-vs-ajax-fetch-xhr": {
+      "fingerprint": "eebd88d039c18c2dcf846eb682d2e4ce5f60960633769fce6e8186dd4a1dee16",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
+    "/javascript/trivia/js-base64-inline-images": {
+      "fingerprint": "48eef80ee16c3ab41d32527f6c0fe9131f30d904c8861a64127377b0c43db41d",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
     "/javascript/trivia/js-big-o-notation": {
-      "fingerprint": "7445486f0f46069f1f0330a0791454eac872be66619f02c137c2423e700f1d5e",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "660d445c6bea27a71219bb58c554d0eba080019313fe19ac65c33864c6fb874b",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-bigint-data-type": {
       "fingerprint": "367a68d94230e525f0b48743df777ca1f9d7dbb482da66be5be59e7f1a3e2d3a",
       "lastmod": "2026-04-19",
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
+    "/javascript/trivia/js-blank-page-on-load": {
+      "fingerprint": "7bd2d4be73d68417a5261690711a0f73fe9c026c10b9bf04e55d282a9dfd2659",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
     "/javascript/trivia/js-block-scoped-or-function-scoped": {
-      "fingerprint": "9d8a25887b4e54db2fba2b5563d31f5ebda72e42e844d4955951f904c44b1607",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "608ef61882a061994fabcaa92bba280bc93728bad6726c027802c1b593a1a88a",
+      "lastmod": "2026-10-26",
+      "sourceCommit": "72e105e7358be7729cfac16e86f898cdc23bbf9c"
+    },
+    "/javascript/trivia/js-browser-tabs-processes-threads": {
+      "fingerprint": "3a188b711334691df1c392abbbea48e576032e2297228272e9a21637b184d800",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
+    "/javascript/trivia/js-button-cannot-be-clicked": {
+      "fingerprint": "e185a2a44a6444e8e274c53a554ecb67ccae851437f29e1d0e01894ac5cd7156",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
     },
     "/javascript/trivia/js-call-apply-bind": {
       "fingerprint": "1bcbb7d3b2170ed93be5164611b0e494dca054430ffca0bffb2343d7ce505ea2",
@@ -1299,34 +1554,39 @@
       "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
     },
     "/javascript/trivia/js-check-data-type-with-typeof": {
-      "fingerprint": "2b8076ab957a080b63d5394a88b23af83edbafa0cf6bc295162382a495a805f4",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "fa84c9fb98a3f36fa136b6af685310f2be469fe782d112d9829c53e3bfe1efba",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/js-classes": {
-      "fingerprint": "5e3dd3abe86edfec562c40a69a4b8e519e6ed1fceeb341592956a794488ecf26",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "ee9016a35c0964707b11469df5d0835eea48c4b273152c3819729a044f85881d",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-closures": {
-      "fingerprint": "34f5d7394787b156bcc87db9591a9f61b474e4e3853d5f84ba609fb29f5901c9",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "3ead4060beb9fb29e5aa2dd130b07578a39f874663fd331487ae21de98f73b0c",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/javascript/trivia/js-compare-two-objects": {
-      "fingerprint": "527f51b89c70e16a0409b2ccd1c502a42403cf6bdeec8a69659142ba4319a4fe",
-      "lastmod": "2026-10-07",
-      "sourceCommit": "a68d95d22e4d5722c17f5ab50f19556ab7d6731f"
+      "fingerprint": "ed5039280ca3213cdecf8813feccc73fd1d113d93f4bcfd94958761cd3519bd6",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "b8e8ebfb9b050d22b937f9f663c65560cdee29d9"
+    },
+    "/javascript/trivia/js-compute-on-frontend-or-backend": {
+      "fingerprint": "c69346394a8e99b2f54852c14a2775b3bbbc7843c102b813d254efae04106945",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
     },
     "/javascript/trivia/js-cookie-options": {
-      "fingerprint": "3c47dc4bdb46374ad9fbeef5690dbc74df57c19ae1f22182eef85bd2fca1c1bf",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "df6c47868d53273f91f97679ba6e305849f196577518a34f2dec9e5c3b16ee4a",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-cookie-sessionstorage-localstorage": {
-      "fingerprint": "74870704872aa575ea7456e59ba86709a12945336b1f955cf419bd07e65ab571",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "5294a72ccce24875eb4987d105d2451f28585269a4ef393044a986a67c3416fc",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/js-current-trends": {
       "fingerprint": "20bf9c13b2a1ac92acc4d2fcd52fe5530135c55922446ef88a9ae591c6d78487",
@@ -1334,19 +1594,19 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/javascript/trivia/js-currying": {
-      "fingerprint": "fb0b9815c2d0f5e5e916592be1d136fcf6607d96298bb57faa902a94d83a9a57",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "9af1112a85d9d8649cd2782313492c4ccecfb767291091107596631378ccbb2b",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-deferred-scripts": {
-      "fingerprint": "e5e17d9aedc07b43b0d7a6048cd8ce7ed9c14145c8a58e8107b9c43935b2845f",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "587dd220ae895bd04acf91fcbeb07de119ef810c1a04bb51d6b1402fe85325da",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-design-patterns": {
-      "fingerprint": "b7d996b7644aa1344971002c4bcf1251968c61200cc09afa8536384c76fe7a3c",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "66aa4d08ece79870e98dd5227db466701d19216a903eb31c21d80d1f92b86300",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-equality-vs-strict-equality": {
       "fingerprint": "0fb60ae8e26e258a35799de062dce08495fb614a16cdfebe032ce69f17281bac",
@@ -1354,24 +1614,24 @@
       "sourceCommit": "258c85b41f39dcf0bceb6364b19d2560d20ece9d"
     },
     "/javascript/trivia/js-escape-vs-sanitize": {
-      "fingerprint": "ba3050a17efeb313f59541efb7c5fb80597a15304907f35738acf7003dc91384",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "d2097d2fd300100c1e1a6c8cca2054ea791bace9531801cb95addad25ccef124",
+      "lastmod": "2026-10-30",
+      "sourceCommit": "43455c9ad213ce3099298d8376f0fb016e0947ec"
     },
     "/javascript/trivia/js-esm-vs-cjs": {
-      "fingerprint": "1617a0abeca93e92a0d3f8f7d8518c9897618188256c254476341baa2f2bebe3",
-      "lastmod": "2026-03-13",
-      "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
+      "fingerprint": "fbd28c5dce066766f22c5fc00927f03713084fd9d58314e6d067a4f51921ddba",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4baf34e35b16a996d78c4023121908171069ff4b"
     },
     "/javascript/trivia/js-event-delegation": {
-      "fingerprint": "ad0d04a7f788b68bad8a8c27f920987d9666f6e29cab740b86b82ec269622bc8",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "ca042410b1b991976e727adada16caa3c20177d6ae7ffcec81655ae353324f44",
+      "lastmod": "2026-10-26",
+      "sourceCommit": "72e105e7358be7729cfac16e86f898cdc23bbf9c"
     },
     "/javascript/trivia/js-event-loop": {
-      "fingerprint": "814bbb084f950958107fc89873be89e91fff3f81a5ebba8074dfc8e951aa35f3",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "c9063945c8bea5e7aa97737ac89b1d3b645c3c4478823d9a1e076e27ddfcfbfc",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/js-event-loop-nested-microtask-output": {
       "fingerprint": "a38c75297c098d0a644305fd528562706a7ae43635cd19d2840edbd8f5f5ba06",
@@ -1384,29 +1644,54 @@
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
     "/javascript/trivia/js-garbage-collection-and-gc-pauses": {
-      "fingerprint": "a15ef4f2e585169077aa46533890f76c8f830e3e29a9d5af38957dacb7e003b5",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "5a851bba76261be055676caf34b6f0285a803061008d7d6bba4a34427a66263c",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-higher-order-function": {
-      "fingerprint": "20d61ee28562871840493b8a230e8766264ed3655e7ddd455aab534258c510d9",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "3e343af290e60e853819980db85221459b2edc2ec965d7546fa0650358df27e9",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-hoisting": {
       "fingerprint": "24c704c9be4a456655488b366508e4f0e741e92609e52f414eb60600b7cec2ae",
       "lastmod": "2026-10-19",
       "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
     },
+    "/javascript/trivia/js-html2canvas-how-it-works": {
+      "fingerprint": "178283cd424ca4ecded43af718483f62cc98d36960924196f722792c3ada6af4",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7ca62cdd142319c38a4ddcc85262288429498d57"
+    },
+    "/javascript/trivia/js-http2-vs-http1-keep-alive": {
+      "fingerprint": "d02c66973e4cea6f02aa7bfd5e545bfa7f0f483a0317a867c038e60bb52b38fb",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
     "/javascript/trivia/js-intl-datetime-timezone": {
-      "fingerprint": "2ede131b02301dba9e4a56c4b8e05367d3a28b4f791405c5d6ef0d9e658e38a7",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "6c413f2fb0fb448530891eebab1ce71806ce2fdfe80e033e1e396ba6370a40c9",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
+    },
+    "/javascript/trivia/js-iteration-vs-recursion": {
+      "fingerprint": "6b6a7481ae06e48ac94a729e8a197efc7e337ac98a8e8eb2a654d57c8a584bb1",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
+    "/javascript/trivia/js-lazy-loading-intersection-observer": {
+      "fingerprint": "377cd69a73704c5a227d4ef2aa2c3a0b9bf474f76da04d8deb0570c40ec47668",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
+    "/javascript/trivia/js-load-css-dynamically": {
+      "fingerprint": "23cae3596bb47cc5f6a49e8ff3dbecf255f5ad80e548fb80d441be83c2766d6d",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/javascript/trivia/js-map-filter-reduce": {
-      "fingerprint": "a4ce496ac55e2a6641d0b501db3bfa6137bb708c95ef7141eab932a1ace51d95",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "291b9eb4b8efe6ecc91d1c15604fb0e4e9b887974e07fdb969944e0809f1894e",
+      "lastmod": "2026-10-30",
+      "sourceCommit": "413e7b4fe65bc26b01eec3d5b9485b4504af5cf9"
     },
     "/javascript/trivia/js-map-parseint-callback-arity-output": {
       "fingerprint": "8cc94f7b9d49b10880332166531180b43081859477dcde5ead4a79c639d59760",
@@ -1424,9 +1709,9 @@
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
     "/javascript/trivia/js-memoization": {
-      "fingerprint": "750b2fc4a7113e241ecd4fa830430992f1151c2ab163057b75f01c3373bf06fe",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "cd23dab342b8687dad4f8468de83782a97e9279d6a4b31841a9102e72273812a",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "71381ad03c562a2572cba86d89003151608c0d36"
     },
     "/javascript/trivia/js-memory-leaks-common-sources": {
       "fingerprint": "ac65292fef7bcc5c808beef5a91707936698ff33d43b171e04345037e0415aa1",
@@ -1434,24 +1719,24 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/javascript/trivia/js-microtasks-vs-macrotasks": {
-      "fingerprint": "00886680b208ae863958455b2502ef22ea9194acff29023d20932e225859c206",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "d4547d70ef543b019c6817ea63cfa8aa541ac77959b0d62f6e27ed9811e80743",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/js-mock-vs-stub-vs-spy": {
-      "fingerprint": "dfa4f4238670e33ae03bd6691913147ba50ef6a020825bd2005d0a92f420e324",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "284edfb39c32af537ffa730c3d87acd03313750116aaafa25837d4b1ff2dfe87",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "b4cc8b7eeca75bb4ff17992340dd744712825dc0"
     },
     "/javascript/trivia/js-mutability-vs-immutability": {
-      "fingerprint": "b560e30a562a63b3247cc758dd1ddfcfae75a62ce8f664a5810bf9bf8a0af7e2",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "4d34081ad005ad72550c6236a6d72e07f0d994923ac7bf25114847562267bbc4",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "282a3dd3549a416ba52e1569b023c2f1fdb918bc"
     },
     "/javascript/trivia/js-null-coalescing-operator": {
-      "fingerprint": "7730af5c6d56d02ca127ac698f7f3ebf6f0bb5332726f010f5247635ec932090",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "24a7622d48b55b411baf473a2a90274a1ec56450264852f9588531e14da93982",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-null-undefined-undeclared": {
       "fingerprint": "cfe1360a257d34cf5eb1103a3d9218f41ae0ce789824fbbc45d964174a16cfa6",
@@ -1464,24 +1749,29 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/javascript/trivia/js-object-creation-methods": {
-      "fingerprint": "e49ddb3723771dbcfbb8d8f6ea1444dacb27bd53903452566c53fdf3a8052ed2",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "0f0245c35318e082d02fa0556567036ffbf81333cb701553660b08185bb12b74",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-object-destructuring": {
-      "fingerprint": "a157074633aa50b7a2f4f3bb606609b988a4c9a7f23008d269684259b7848614",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "05c9095ee2990c9bd3e5c860c1c9431b63a626a43a3e7617d8435a4208c03573",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
+    },
+    "/javascript/trivia/js-page-iframe-communication": {
+      "fingerprint": "19b53d062be4d284469fd2f36947a1994675afd337951327ff1a06dff485c148",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/javascript/trivia/js-passing-by-value-and-by-reference": {
-      "fingerprint": "c49c858186854259b1ca52d374ecaba76d1ae8708c2ec8e21b895c9c209ea5d1",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "c517e59454e76be904d8770da9e54af9187c56728cc51652dfae94991ab24097",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-performance-profiling-workflow": {
-      "fingerprint": "9b5cc1b6ea4fa842e28e35b8926477745e894211d1aec91d8e36f52ddd414a16",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "1a86fad8537265d265c968cce9e3a3d5550f5f57e6f1d917e861120bef2f531a",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-promise-combinators-all-allsettled-race-any": {
       "fingerprint": "68642a7f99b461689355b0b121d19ba870361b28c0f9e90d845486592f4f3cee",
@@ -1489,19 +1779,19 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/javascript/trivia/js-promises-async-await": {
-      "fingerprint": "f48f00c2b9652163e19efa366975aa3e6bbad072f90daad539fb0a5b661eb845",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "a70134e5a341eb79fa02a84e256bb76c73653bf80e135a08a69f899531ee73f4",
+      "lastmod": "2026-11-15",
+      "sourceCommit": "15ada7a30e92d9d8149a72431308b55bc660ddbd"
     },
     "/javascript/trivia/js-prototypal-inheritance": {
-      "fingerprint": "1e33791306355f79fbac123272b3709cff3cde6df47f79d53ea7ac6bcf7449b6",
-      "lastmod": "2026-10-17",
-      "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
+      "fingerprint": "d7f2b123c53cd8e9fd95ee45fd1e86bf3cd0069cc2b8bebd1c8ef3dfbef4334f",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-prototype-vs-proto": {
-      "fingerprint": "7a229d2d86eef08b62577c82e5810094cc0fe6db9b5db117098b065525bcd49c",
-      "lastmod": "2026-07-04",
-      "sourceCommit": "85d2d06328ffbbe83c317df7eb7f480a0c1e4d37"
+      "fingerprint": "1004a6c8929794a5e49bb553438c9bb6ba8a1de3c0796189777bc5900ed6cace",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/js-queue-vs-stack": {
       "fingerprint": "a42568aa9e8ea1ca2c05cbb06ff753c490216baeee33225340227ea6938c68f1",
@@ -1513,15 +1803,35 @@
       "lastmod": "2026-04-19",
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
+    "/javascript/trivia/js-request-animation-frame": {
+      "fingerprint": "f15919794804e02533fcd918ab111f20900d53aea60ebe24fb31bc7aaa4cea6a",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
     "/javascript/trivia/js-secure-cors-handling": {
-      "fingerprint": "2168fe1a6e1af1bc101e8f74867141570701979fcaa6517ec8b46b7e950d40bb",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "a1fd016038a4c7b74d8bb319d11363e866fed0d8299409941c1b4ce99f09ee97",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4064e346d13f1edca9860dead9adf28dd7ca5959"
+    },
+    "/javascript/trivia/js-separation-of-concerns-single-file-components": {
+      "fingerprint": "be003ab527c289c22e0e8756336c4f5d7afec33a2cbd7c64aceaa75fef70feb6",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
+    "/javascript/trivia/js-service-workers-modern-web-apis": {
+      "fingerprint": "b47d13d610203c7ced244a2ea6368fa2e3be8b5f414c57b8256fad5e03f9a0a9",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
     },
     "/javascript/trivia/js-shallow-vs-deep-copy": {
       "fingerprint": "f3ba900742131e59d578ce03d2451740b5b72c3b09d696cd00758de0cb7c5d8e",
       "lastmod": "2026-10-19",
       "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+    },
+    "/javascript/trivia/js-spa-oauth-token-storage": {
+      "fingerprint": "e3298a525c7f33ed5ddf123a5bdc0eb34038185853f5aecd3f7f4df01e318cd9",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "d4d73186a3dd76f322f1a3f47afc8bd9acde2769"
     },
     "/javascript/trivia/js-spread-vs-rest-parameters": {
       "fingerprint": "5b68091e32cd793ac45aa737d08311eb562b8d54853aa4aba67822c970223cd5",
@@ -1533,10 +1843,15 @@
       "lastmod": "2026-03-15",
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
+    "/javascript/trivia/js-structure-new-repository": {
+      "fingerprint": "938987e73d8447d34730ec91cca6ec907e8cf309780e4cf3905038f4469a753a",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
     "/javascript/trivia/js-testing-edge-cases-strategy": {
-      "fingerprint": "47d99f71b536e30a656ed5ce6c74aa4116ac261ea77c4966bc608e142a7ce92b",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "01e2733b341b0a3c05a457f381fce1c5f1e6901df4aa5607a058d61dabc846f8",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-this-keyword": {
       "fingerprint": "58185cb84cb39b3246ff4fb0eac2d36d66380bfe30adad530435605019c01a51",
@@ -1554,39 +1869,69 @@
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
     "/javascript/trivia/js-type-coercion": {
-      "fingerprint": "86635baffa0fd36373c5c34f7a49287105d2ca4f37312c6a21d7d4f9a9b82875",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "c76f271ee9584f5147ba7321fed2edc16cabb4f9b980324c5d040ed24a17baa7",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-undefined-vs-not-defined": {
       "fingerprint": "2bcfadcc7c030b662d8d8922e7985b93ca72eda674150d7793de47d80ec5e9d8",
       "lastmod": "2026-04-19",
       "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
     },
+    "/javascript/trivia/js-unit-vs-integration-testing": {
+      "fingerprint": "e67a01d6ead953331166ae81dd1a915357d2317130fed6177b95cb306912e934",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
     "/javascript/trivia/js-use-strict-describe": {
-      "fingerprint": "c6cd41ad5a20ad4338dfe4bb3a72013a7bd045c23a0dc174f210515b84adc442",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "a8004b30ab1f6ebda327821d5e844dd1e7919831dbacb36854a29ecb0147d91c",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/js-var-hoisting-shadowing-output": {
       "fingerprint": "96a65fd10691dc33e9510ba611267e67ef14edd60e20022ba121e18f44129c04",
       "lastmod": "2026-07-18",
       "sourceCommit": "0cdcc6ae58c6b7b528a9e5d96c68fb69f074416a"
     },
+    "/javascript/trivia/js-variables-stack-heap-memory": {
+      "fingerprint": "022d27743fc55df9835e591664f7fbe91269a8a5990b1f2267b0fd6db88fc950",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
     "/javascript/trivia/js-web-workers-basics": {
       "fingerprint": "b0d1ff5ade65deb4be2477ac51fc34be02aafe7724efab83d6e3ad38a94063b9",
       "lastmod": "2026-03-13",
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
+    "/javascript/trivia/js-webpack-5-vs-4-and-vite": {
+      "fingerprint": "2d16cabc23087397f318a31e335ae98ae80227abab532894ea566283ecd64204",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
+    "/javascript/trivia/js-what-happens-when-you-type-a-url": {
+      "fingerprint": "34991b05e431a1a9fd38ad451985ac3164236bc90e2e10c1fab1e3feb5a638bc",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
     "/javascript/trivia/js-why-eval-function-considered-dangerous": {
-      "fingerprint": "d9bcce480bff062ef3232e6bb800bb7272208bcd8174d17c8b1cffeb4588d843",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "50c1c9029b030bf246ca3a741aa484f4aac8758c41e2cfed8b23a2c4553d417f",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
+    },
+    "/javascript/trivia/js-window-history-api": {
+      "fingerprint": "890eea33688e577d3c376cc6ad837fa0068e72d9f20091d5f5b96b6302e32e80",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "aaa473c0c7bda39b4f6b32cbd899ee3bd597ec80"
+    },
+    "/javascript/trivia/js-xhr-withcredentials-fetch-credentials": {
+      "fingerprint": "0b8b90c8b292563147a620fd09cababd1b1ee49306dfdafc21221f218480be1b",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/javascript/trivia/js-xss-dom-sinks": {
-      "fingerprint": "1e610743d03e594d563ac68b3000760f75246324d5f98de2d19fae9be2ac4563",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "5fca0bac2cd575ea043df9f6daf6d1ff3dd92825eb4adcc9bc11426b179c5b69",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/javascript/trivia/prompt-engineering-frontend": {
       "fingerprint": "8c2ef1c27f762298d69a87b71bccde7403ef161b8f5ae444e63dc819686071a3",
@@ -1594,79 +1939,114 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/javascript/trivia/sse-vs-websocket-real-time": {
-      "fingerprint": "45ee90f67b45199c4b2f866be3d5570a68078a9ef29a2b31db443ab39cbba5b0",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "aa898d41785db53fee3f96227bd69c7e2283b09014eafe0bad48e62dc11fe94e",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/javascript/trivia/web-performance-optimize-load-time": {
-      "fingerprint": "b0288f3eb203e98ee74d7e305230acaf825f4338c7182d78cece92bb653ee9a0",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "b41ff3a98b9629581a3e41b4629be0e0319d29a24dd5e829b90431a093005af9",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/legal": {
-      "fingerprint": "0911331526b123d42292051874e0e55981f387532f35efbcdab0eccf951d0889",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "d6a0122578c58359575bee8efc31e26f4c00790c"
+      "fingerprint": "4a7fe96aa065468b25f8692e054a53ceda3851d0453882f3b66438db81aaf4c1",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/legal/cookies": {
-      "fingerprint": "a8017785ee496014259e96e4d2a48ecd4bb6c5ccd6e47df6a05505fb85598bc0",
-      "lastmod": "2026-08-09",
-      "sourceCommit": "dd8ae69efc275212f710fdc9267239bc09cf955b"
+      "fingerprint": "37c282dcf1553c76744d83cd8f9ad8faca70fe3dff6f7c726d41e754539cfb09",
+      "lastmod": "2026-11-28",
+      "sourceCommit": "f0bdbb3f12ed3c15b137aea3cd5c913eeea7ec97"
     },
     "/legal/editorial-policy": {
-      "fingerprint": "a15fc3117103ac4f46789f93cdec2183ea80836f62f94fa2807ecb5f82404776",
-      "lastmod": "2026-07-16",
-      "sourceCommit": "0bfdf5c8027365dca2ee03cb234c59d624dacdfd"
+      "fingerprint": "ec8072c84a9f3e54877aa03da26ace8ee667d3af28672d955dfc8d4c185bb80c",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/legal/privacy": {
-      "fingerprint": "76d3f5dc83f99253b1ea1315d57ef4f9107d82a89376adf1dfc71132ef1503e1",
-      "lastmod": "2026-10-01",
-      "sourceCommit": "ebe39c2e3cd9d71a9db069aa690d301b2a9078f2"
+      "fingerprint": "4311070e144f64472761d0c52a0fc732ce485d2b03ab92854c726d03befbbfb2",
+      "lastmod": "2026-11-28",
+      "sourceCommit": "f0bdbb3f12ed3c15b137aea3cd5c913eeea7ec97"
     },
     "/legal/refund": {
-      "fingerprint": "26cdb464371498f76ca3d4f477bea2b8d52d5b6dd7c88ff06e17195737aadf93",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "d6a0122578c58359575bee8efc31e26f4c00790c"
+      "fingerprint": "1b2490225d3853c7233552bca4e234711d9de1dffcfc218369e63aecd3e357cd",
+      "lastmod": "2026-11-24",
+      "sourceCommit": "02fcc37ed0d52127842f679a71626dde948f9a5e"
     },
     "/legal/terms": {
-      "fingerprint": "2dd849dab361ad13ecff7497a11a0e0c78220b09bdb7b61adc3f0d4c8627fbe0",
-      "lastmod": "2026-08-09",
-      "sourceCommit": "dd8ae69efc275212f710fdc9267239bc09cf955b"
+      "fingerprint": "245cc4171fc3bcc5119b42190987b3d3820ba8f32c9cf6f100552033684e5ee6",
+      "lastmod": "2026-11-23",
+      "sourceCommit": "435b61394378aba62da118df97b2f6b350593992"
     },
     "/machine-coding": {
-      "fingerprint": "993c0047b6ad52572d65bb9bfe50fba901dc5fda0405fba0b5a6b82117c67f1f",
-      "lastmod": "2026-07-15",
-      "sourceCommit": "55ea1c1f2fab1d39d96277a3d1082605918a5038"
+      "fingerprint": "5109db959add5c9d55f49f344fb032650f0f0ebbdb3f794c0feec9507ab6a1e6",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/pricing": {
-      "fingerprint": "1f58bb6b49155b8c67e5ebc5c056fc6afc1198da5e95bc1f29472136df69890c",
-      "lastmod": "2026-10-18",
-      "sourceCommit": "3326e12c7bcf7793e740d4efd7da874baed8e313"
+      "fingerprint": "d6b7bf66efc159fb27071cda1d64d7a596df379490317f8c354cecb6b8d02e80",
+      "lastmod": "2026-11-28",
+      "sourceCommit": "f0bdbb3f12ed3c15b137aea3cd5c913eeea7ec97"
+    },
+    "/react/coding/react-article-translations-editor": {
+      "fingerprint": "a0d860f7e28630863ffecd4ea87710173e730106a059c374e49bbe6cc43249d9",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "6cf60f9baaf1a4c7480ffdeeace41ed58bb5aedd"
     },
     "/react/coding/react-autocomplete-search-starter": {
-      "fingerprint": "dee0401d0fd2a64f741da7b5eb957ce4b6943a50a50ce779061e1923805b3041",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "1fde047c91dcc8e7b57766e718a69ea0d36bae3772322daf6570b8be390a31e7",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/coding/react-counter": {
-      "fingerprint": "0e96b57b6e7684c21b9a7a9d561c5d2a0732820645682ace22cd2d8703a5daf4",
-      "lastmod": "2026-08-20",
-      "sourceCommit": "258c85b41f39dcf0bceb6364b19d2560d20ece9d"
+      "fingerprint": "9c32c5d9e4ba6dcac6647e8dc6d7b489f8cadff15d191d338365b494d028b438",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+    },
+    "/react/coding/react-dashboard-with-filters": {
+      "fingerprint": "2591aef953b1bb83361d681362be07d5bc5933bef676636d4e82a165ea94f622",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "02fb27903a377b37e700a1ceddce16b07f4c65fa"
+    },
+    "/react/coding/react-dice-roller": {
+      "fingerprint": "a27ea3290b7a024e4952fe71e72e00d9a851987576028deb4b121ba978bcba86",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "b95c348a3d35515cac17f8619febd925d8327512"
     },
     "/react/coding/react-fetch-list-states": {
-      "fingerprint": "d0c658276af6bdc2f972cc9361e169695b7184c5297e9e8c57da674d9353149f",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
+      "fingerprint": "22783cc960b34e3a63c07254207f6f5ebb6b8cf77c3d6c791a80ce46db8285b9",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+    },
+    "/react/coding/react-minesweeper": {
+      "fingerprint": "3be8e8563b169cb6cac9b46777b3eb2800ea2f1f65f1c0b99cbdcc25a82c7810",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "f99b5729bb0c4d228d5ca83bb277f6098aba523a"
+    },
+    "/react/coding/react-snake-game": {
+      "fingerprint": "8244fa1a0ecdb5ee3875960ea0d773f80533bf9d73fbf4e21155b9b1a54ba963",
+      "lastmod": "2026-11-23",
+      "sourceCommit": "644d69815ee07f631786b3e03355f9baf7f9f37e"
     },
     "/react/coding/react-todo-list": {
-      "fingerprint": "ee766aa2256f06e88323c17e700744cb1b38ce96689642778200f7ccf46d4096",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "8ff782f59fecd05281cf9edf0aae50e7d8fc19bf"
+      "fingerprint": "ad687def273d6e61d3c9fe9cfade53cd146fde51d051406cee2e2339be7cbf2d",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+    },
+    "/react/coding/react-vanilla-dropdown-port": {
+      "fingerprint": "6bc093cfca5879a7d9ea1dc7d7306a8d669ae6a4ae88c55965b4e35782d2f6ec",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+    },
+    "/react/coding/react-virtualized-list-recycling": {
+      "fingerprint": "143c2fb1fd76c5b86098a348613993b1236e62c1b412ea564a6e654ef788570c",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/interview-questions": {
-      "fingerprint": "7a9c5e0c1f15bd8bb9e6b762da7b3300d888ace6c3d5968f0edab84ccb113344",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "e7246ce65ad0d2d92f14442f437c762e326490dd"
+      "fingerprint": "191d355cde6e5e091b5b4de4815f8d34a89f7534bae6e803d834a62e857c6c77",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/react/trivia/react-18-whats-new": {
       "fingerprint": "69c4b20b943b5f773c8b79ca14dd65e024a275fab1fdd70cb368ea2ef3fecc8a",
@@ -1678,15 +2058,20 @@
       "lastmod": "2026-10-19",
       "sourceCommit": "91efc1bb1453f2b5a9781f834b4ee29ab317b87c"
     },
+    "/react/trivia/react-component-library-theming": {
+      "fingerprint": "1e125f4b2a6eb80ca7e2d3f78d6dd31259fd2f5e1d89c1383d19343143303c1e",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
     "/react/trivia/react-concurrent-rendering": {
-      "fingerprint": "a9fce2ca997d3d3699a79aa630443601a0e4e0b905738393482a461e51e3797c",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "5fda4724dee66febaf7ca7117a44cb5a82fc797e1db3a7987d7da3751161ecc9",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/react/trivia/react-conditional-rendering": {
-      "fingerprint": "5583bab64e411596517b16149c1f27dfbd6badeff31f4b5f3881d989c29b1f64",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "850f5cedc10f3385d2e6c7715978658d64f80fdfa1b49129de2e05eeb58f5b68",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
     },
     "/react/trivia/react-context-performance-issues": {
       "fingerprint": "30ed43426ffa51fa8337eea90ed6db7a70eb3962376722414b36c8785b536aac",
@@ -1714,14 +2099,19 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/react/trivia/react-diffing-algorithm": {
-      "fingerprint": "c919bac11e7887a99458fe286180b264b20c868e359c5b4a92baf7e37840ef37",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "8705698c312583ba11520fae0e6047b1c83536fb926382dc4db2883c7155681f",
+      "lastmod": "2026-10-21",
+      "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
     },
     "/react/trivia/react-error-boundaries-what-they-solve": {
       "fingerprint": "981f92120ecf2a11f286419159f0fd95cc63f3c4c47996135efc72f2f90a8c53",
       "lastmod": "2026-10-19",
       "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+    },
+    "/react/trivia/react-fiber-scheduling": {
+      "fingerprint": "07e08f06a3f3019b74458608744e2602d0925e80320ef3fab154e9ea5cc87355",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-fragments-dom-and-reconciliation": {
       "fingerprint": "74f8026609df268cf2e7af2a9bdc654a255d0e425fc9c6e381effd906109c43f",
@@ -1739,14 +2129,14 @@
       "sourceCommit": "03c272e06d2ed2c7651da7e6472012ba5bb10bb7"
     },
     "/react/trivia/react-higher-order-components": {
-      "fingerprint": "c3a1c3e7906a64f9e2dadde68a5d4db980ad21e9ea60f6d2a0a956cd0ac18764",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "ecd3a98cfb666834ef8188452fd70efdc46c7981fde56dd532f062103e3fbdb3",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-hooks-youve-used": {
-      "fingerprint": "a90717a64ed8e79d219987a92f065857d95f76e1448b843e8cae692c4d00dd4a",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "47a2c7d0a2b17459509b8545051c65a6f17dd1d2e5b039b19dcac643f447203f",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/trivia/react-jsx-transform-and-why-not-required": {
       "fingerprint": "93166a86cd14e87843659f6ca29370f676badd9679876c77d3dbb8fb0d029688",
@@ -1754,9 +2144,9 @@
       "sourceCommit": "0a540f6b469731414991559a79f8497d54f0e006"
     },
     "/react/trivia/react-keys-in-lists": {
-      "fingerprint": "690f36e8018aea148f8a8cea8616cb2b8d8da0c3f72b75681068cbb549d97a81",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
+      "fingerprint": "e59802845a7b4db5e6ce817c234e2ef06c20c8cf275414a7af8e628e0382e260",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-lifting-state-up": {
       "fingerprint": "0c7b2d15a3db6efa0fbf114334fda0b717cc34d656963b5e4fe1cf698d5a9c4d",
@@ -1769,9 +2159,9 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/react/trivia/react-one-way-data-flow": {
-      "fingerprint": "22d996eecf50a5c12f4c93094dddad26cc6c51c01d5a280244d6b647700cfcd1",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "e36a78506a1ec91eed85fbaf247bfd50aa6eaf1567e4cc06ee8bee2270d8845a",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/react/trivia/react-portals": {
       "fingerprint": "4cab248c6f1de954d5d4775184ba500ce38aacf22bce0480629465e424dd4cf6",
@@ -1783,6 +2173,11 @@
       "lastmod": "2026-10-09",
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
+    "/react/trivia/react-redux-connect-how-it-works": {
+      "fingerprint": "f47c762530c3e784ddf34d8964a7a2d8fa875aa2e449f9dcaae9a3e4017af864",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "80217e8757eef81672ce43a0a48425e299263ccb"
+    },
     "/react/trivia/react-render-nothing-return-value": {
       "fingerprint": "5bb2bd19d387b25619dedcca772fe5451afb11404d449eb793e7585cc81abab7",
       "lastmod": "2026-09-26",
@@ -1793,25 +2188,35 @@
       "lastmod": "2026-03-13",
       "sourceCommit": "7188174e3c9122f94de7b3ca1bcd5d9dedc225ad"
     },
+    "/react/trivia/react-render-vs-commit-phase": {
+      "fingerprint": "85c3114faecbb05c4ab65b2145d4a8a22c4ca1bc5d4da2eb2169472b3ca8af79",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
+    },
     "/react/trivia/react-rerender-decision-and-render": {
-      "fingerprint": "ef080170b6102f402a0bab9ae397973840fdd150b764e2693eaa82925f895ee6",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "f34ba97f89a9a60aa3aac1cb163748afc85cfec604d322fc3c686396550ea066",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
+    },
+    "/react/trivia/react-router-client-side-routing": {
+      "fingerprint": "c80efd6ad81305b81b04d01e642876bf05a3349bc33e44c3da19d87de7a3ed15",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/react/trivia/react-ssr-hydration": {
-      "fingerprint": "12234c84696b8c8e0c87eab58f1162a849216b2fd98ee5b55ba89c232d62bbfe",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "fbb038f6b5845832a6f77d2443655b85848ee633"
+      "fingerprint": "d586927aa09e3e90d3dbed27ecf8d5ae39fbb8b941723a6af959fe78ace90bb6",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-stale-state-closures": {
-      "fingerprint": "87e378c90f9845cd182dad52357d58ea4dd615a950d503598836da41d310825c",
-      "lastmod": "2026-08-03",
-      "sourceCommit": "47bb55f92a723068d1b75a9e840f06045bf5371c"
+      "fingerprint": "e6f058168efbfae7753e7e3382092e297f3c2e206b8f78ae83b9c6343754f00d",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/trivia/react-state-management-redux": {
-      "fingerprint": "4319ad63266000711ee088eb7ecf1b7d34cf784a2e52d1b7d7a3bc06a6ad1e87",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "8facb413cae9e271736333cb091b846d0a843c96"
+      "fingerprint": "890a731053abeb3ece2036d1823a628aec963551601a2304a3273445e08cb534",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-strictmode-double-invoke-effects": {
       "fingerprint": "b1365609220c0572a728c84f412a4957cb88d42a76e4564a7d3efad9abdebb36",
@@ -1819,29 +2224,34 @@
       "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
     },
     "/react/trivia/react-useeffect-purpose": {
-      "fingerprint": "470616d340039033a8a768a5fad738d4ececb4215768c70df8febcac1b2dafa7",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "2527f0f68085436b052689c991efc7c1bc1499508707cdf198197502923b3381",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/trivia/react-useeffect-vs-uselayouteffect": {
-      "fingerprint": "f86685f20e5cc6e42c61db8a0579667b7b5445d28f000f8f86ee9422842ce15a",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "e0e6e5b01c2d02079a8ec8366d1dec6dca62be2d457d7e9ee094d8cedec24559",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
+    },
+    "/react/trivia/react-useimperativehandle-forwardref": {
+      "fingerprint": "3468ee293290c000bc4bfb006e9c5a9462970aaf505668921183c42fb3829a93",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/react/trivia/react-usememo-vs-usecallback": {
-      "fingerprint": "60ee1671df752913d2cf1de2a2653861da9d2861b21593677c8b32f0d1f49ed6",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
+      "fingerprint": "10b3996a7745595c2bd50d2c744e0b1de41151a764805107df1f5cea37530997",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/trivia/react-useref-vs-usestate": {
-      "fingerprint": "046bf43a49804ff504cb7f6ed0da9c4d10e96b75cf9fd9ec5fcc505e42121bc9",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "93f2a081895e6f17a9ec069bbffc16945e6462d38c514252be02ffb30271333d",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5ecb11644f35061dd34fa960b5d42922ac51fca4"
     },
     "/react/trivia/react-usestate-purpose": {
-      "fingerprint": "bbeb29a006d7f22180c069261c285725d05217fb764c9a3f708cc78e329016a2",
-      "lastmod": "2026-10-09",
-      "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
+      "fingerprint": "90a20f63a8c41312b0ca3255002005219169194a824b8b5482cd3a296e6ec6f5",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/trivia/react-why-batching-state-updates": {
       "fingerprint": "2bb0dbea4fe10ec9eff3dccfa46790d2f5827acc46c14bd9c1ecd07fb9132f13",
@@ -1854,74 +2264,94 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/react/trivia/react-why-hooks-have-rules": {
-      "fingerprint": "c9037226cd36633e239391966a7a100bae400d7731e347f49ac2f4a57a5ebc39",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "debde409e50dc5269ba48bdbeea6c3bdafbfb653d57419dbcf453f92e0e47526",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/react/trivia/react-why-props-immutable": {
       "fingerprint": "f639aa5845b6cc8640d3adffeaa59893eb97aea5498b11e150d92494605589d8",
       "lastmod": "2026-10-09",
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
+    "/research": {
+      "fingerprint": "7d2e6629ea664c937bf033157f8d36d404ba93626cf314d3c971061d0145a45e",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "5def02b8a8daffa060a557cd8419adc588423984"
+    },
+    "/research/angular-onpush-readiness": {
+      "fingerprint": "06b47d806d48553c3b16737f45bdbb5c590814a3c7c6b70496f390d3add7547d",
+      "lastmod": "2026-11-26",
+      "sourceCommit": "815fee1d85af6aae06b21128a3e3b2ee8dac86a1"
+    },
     "/system-design": {
-      "fingerprint": "e70a24ee1a3be760b56972924dfd056fdd373dc6ff8658e265d4a578d16d3773",
-      "lastmod": "2026-10-19",
-      "sourceCommit": "78bdc1053536ba6061d0161a4822a180e7c87f68"
+      "fingerprint": "121d99ac244f2e9790c0939a00910c1cdc45c491725f38df0f9ee7b33f87d235",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "f57691d697552c36ba27ea13df1d3a346131ba6a"
     },
     "/system-design/ai-agent-run-inspector": {
-      "fingerprint": "f325066a70d2d84ccd82de32510efa8c6b57c56e1f630cee87f95a58c256d5c2",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "17c349f143666a633d7fc00d09b1df7d279eaa3f"
+      "fingerprint": "be7ba357eb00c27b0964eee98fa6ce9d7f728668a742af041092a3ce33baf0d9",
+      "lastmod": "2026-10-25",
+      "sourceCommit": "3ba0f71639043f24a5f277702ff5f897cc209fe1"
     },
     "/system-design/ai-chat-textarea-design": {
-      "fingerprint": "7d11ab63c971d9b4ea4b5935c8b22dabee9fda0537fab4d7ee03747eba6b5e0d",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "6e216139202f7f6bea821096d5cc741ebb7a5da8dd8f6537edfd445af0adbf77",
+      "lastmod": "2026-10-25",
+      "sourceCommit": "3ba0f71639043f24a5f277702ff5f897cc209fe1"
     },
     "/system-design/dashboard-widgets-draggable-resizable": {
-      "fingerprint": "b23d8b74010d4cad8db89c5b5bfc5454a732cd8eb5a62729abfa68634841b859",
-      "lastmod": "2026-10-10",
-      "sourceCommit": "0a1499e4506f72f66516428ed4aa55cb82ce01ce"
+      "fingerprint": "da71cf0f9d53daa1a04f018803c79c56b3f1ac4cdab12ee248d70c3d0cbe06d5",
+      "lastmod": "2026-10-25",
+      "sourceCommit": "ded879a15d3b8a75bf5d8912ae104fd8f5c3d211"
     },
     "/system-design/infinite-scroll-list": {
-      "fingerprint": "d98ba442f9156d58d29fd4814fe144baef6c5350f644c8ff1b6ba7e000c8c9e3",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "9cdf55b6d3534094797810cbbe889f233f014a690990536af182c4d2a9e8a4fa",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/system-design/notification-toast-system": {
-      "fingerprint": "70462d02531347a4b1c71861902058e06cdca6c31211ed39cac8a18725148d9d",
-      "lastmod": "2026-10-15",
-      "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+      "fingerprint": "5972fce5c93a38981c21716eeaabb21aeeb6925c201628108266a8488e39635f",
+      "lastmod": "2026-11-04",
+      "sourceCommit": "76493e4e09e47cd207150d2a84437a6527b82e94"
     },
     "/system-design/offline-email-client": {
-      "fingerprint": "ccbeb77f7a0eb198699cbd89a5b102a16de7977b4baabeb55988937d9d7382cb",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "17c349f143666a633d7fc00d09b1df7d279eaa3f"
+      "fingerprint": "b639c3ed3c08b66d7d6d975923e07d30afc82df604bc395bf4d2eba44edb3f93",
+      "lastmod": "2026-10-25",
+      "sourceCommit": "ded879a15d3b8a75bf5d8912ae104fd8f5c3d211"
     },
     "/system-design/resilient-checkout-payment-flow": {
-      "fingerprint": "42c4e2e37c7bc4994c2ab830a367481c6d281e29ebb3baf84341b6aacef6e863",
-      "lastmod": "2026-08-12",
-      "sourceCommit": "b5457493ca20888a3ae0d32185ef154e2839b562"
+      "fingerprint": "2451a4615f6e437355bd576e80c1e9a8185222a13d9dd4a8a58d7c31128af4ce",
+      "lastmod": "2026-10-25",
+      "sourceCommit": "ded879a15d3b8a75bf5d8912ae104fd8f5c3d211"
+    },
+    "/system-design/schema-driven-admin-forms": {
+      "fingerprint": "bfc26af0c13f92e576a6d2cd64a7b485a75ba3a03413ed7a99ee28c757dec8f0",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "f57691d697552c36ba27ea13df1d3a346131ba6a"
+    },
+    "/system-design/web-file-browser": {
+      "fingerprint": "192ae1312d38987b75d3a7ef03c8e2eecb7782f9d2ae13f98ced3ca3a1050e9b",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "f57691d697552c36ba27ea13df1d3a346131ba6a"
     },
     "/tools/cv": {
-      "fingerprint": "dad9657aa45d99db930fc6cb9b02d4879272a99d79f06ae2a90892c63af54a84",
-      "lastmod": "2026-07-07",
-      "sourceCommit": "e1b8acd52e6840d3905fdde160177b07953a4065"
+      "fingerprint": "218d693c4d197cf0a8917a5e27e628ac098b0594c2e0faabe3701a144f8d7e35",
+      "lastmod": "2026-11-28",
+      "sourceCommit": "f0bdbb3f12ed3c15b137aea3cd5c913eeea7ec97"
     },
     "/tracks": {
-      "fingerprint": "bcbd4dd1db0b7c3a3524ce437b14ac3f923ffa886c06a601f231ebc23f7e9b90",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "93a106f9228019468eadd5e1a5aec2e90cd5c3fdc177b613cccb6688a510cf09",
+      "lastmod": "2026-11-25",
+      "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
     "/tracks/crash-7d/preview": {
-      "fingerprint": "4f7625b2748278ac7d17ce9ff234302efedf56bd2402f8ff2cfe9c4cc855b459",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "72d9f47c134f4ec6899d297830b3c6337181331ec6655100507b2ba45738c79a",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/tracks/foundations-30d/preview": {
-      "fingerprint": "a48bb483e06a3321d59984acdba9712d851c0b6e1a5ea1b9ee586527d1ea9d24",
-      "lastmod": "2026-10-12",
-      "sourceCommit": "5fa726a9d3111a3f03b8b95707095ce20cba3b57"
+      "fingerprint": "00d571d4280be15b8ad86ecffb0b6aed7512ead5d2edc721d454d53a5a9f2915",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/tradeoffs": {
       "fingerprint": "0b9650b11926171eca8377d139af67e89915c1b355d84600e81e2e0110a5d8ba",
@@ -1978,25 +2408,45 @@
       "lastmod": "2026-03-30",
       "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
     },
+    "/vue/coding/vue-autocomplete-search": {
+      "fingerprint": "cd1335893e15b672cec299763047eeff621a81ea4fe5ebaeb55a029121f8a890",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+    },
     "/vue/coding/vue-counter": {
-      "fingerprint": "4d1858d9d5371c5c7d238a291566bd7cf85e903e476543bfc036f4dfd1d48d31",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "8ff782f59fecd05281cf9edf0aae50e7d8fc19bf"
+      "fingerprint": "244ec3c5187952ef276ffeba030092dd26d528aa827927f526b95e7f7f49b298",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+    },
+    "/vue/coding/vue-snake-game": {
+      "fingerprint": "a9895988d91d188fd9fc647619ce8ef57897c1610b887523f02d222b32f15b3a",
+      "lastmod": "2026-11-23",
+      "sourceCommit": "644d69815ee07f631786b3e03355f9baf7f9f37e"
     },
     "/vue/coding/vue-todo-list": {
-      "fingerprint": "b219893c0aae3977bb83f1102dec4f8e97d9dde847a3ab7be5fa6e8d24229318",
-      "lastmod": "2026-08-06",
-      "sourceCommit": "8ff782f59fecd05281cf9edf0aae50e7d8fc19bf"
+      "fingerprint": "bb620c6919b28308767e42800093d54152aa3c5cb29425f56f2bc0ae1a9f3b7a",
+      "lastmod": "2026-11-12",
+      "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
     },
     "/vue/interview-questions": {
-      "fingerprint": "3d8420e76e993b358c882dc3f3eccb8e77a7b56a86cb54b4b76cecc38a12138c",
-      "lastmod": "2026-10-18",
-      "sourceCommit": "6d3cfdf3476bd3f077251849ab3ddda8ab119c95"
+      "fingerprint": "7f4e114a3c5e59daeb7a001c45ded07a69036d54f78f0d045766a0f078151da8",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/vue/trivia/vue-architecture-decisions-scalability": {
       "fingerprint": "ded9f36d378f373c0b04ff76aaf1d6b76ba7e5a558556ace64fe437b50741a0e",
       "lastmod": "2026-03-15",
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+    },
+    "/vue/trivia/vue-array-methods-reactivity": {
+      "fingerprint": "fd5c0fa9b9c3389c9a8ac927391f7afb573bc98b16dd64523ab71897a25c9a66",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+    },
+    "/vue/trivia/vue-attrs-vs-props-fallthrough": {
+      "fingerprint": "cbd5ee76f2b1f48cb904cba9d69759634621ad187c8eb16785174b46a73abe1f",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
     },
     "/vue/trivia/vue-child-mutates-prop-directly": {
       "fingerprint": "30fa4eee494cdce017da37d6544c3ba9a0f2c1669731e66900c32d3ad64a2267",
@@ -2004,9 +2454,9 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/vue/trivia/vue-composition-api": {
-      "fingerprint": "9939f9e1992a95207e583cb494009e21bfcb3a9dd0fd1dcb78abb8c4fd3a1ce1",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "27a810264fd1ef96975c48e1e49dfc06a4cbbc991b172eda3b0ffea7c3f3b02d",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-composition-api-vs-mixins": {
       "fingerprint": "8b8bd5083b53003a1902e2a5e1f29e4cd29fda42ed97b240a81a0f24dc370a43",
@@ -2019,9 +2469,9 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/vue/trivia/vue-computed-vs-watchers": {
-      "fingerprint": "9f7bbd79b03ea9c0c8cc97e2c4eadcf9daf0effb029d6b4bb8fc2a5924ff4bdd",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "6de9c69c1d3fcbb0455df848cebd4837d662b1b8ffa8222ea20c90b4331f4419",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "261f15789fddc89f733aac2a94f0250f87ba72a7"
     },
     "/vue/trivia/vue-conditional-list-rendering": {
       "fingerprint": "d5acb2fff7671d74bf15f520954baa18ad4bd2d170a2dbabe217a55624265e27",
@@ -2039,19 +2489,19 @@
       "sourceCommit": "c06b4820d4615164cd5df45537805ffb6042a790"
     },
     "/vue/trivia/vue-directives": {
-      "fingerprint": "753deee75029f029d33dd10750a6185d3b3ce6bf162349fb107a95d3b1a86fdf",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "1011840205712aafbaf1bf67f4a49bdbe3f825ade162c8d6e496e3b6f9ce85b8",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-internal-rendering-pipeline": {
-      "fingerprint": "e1b679bf9e8696ac6d1c70eba5411b904eeb8a00ef1e6056a53dc1f05cb06269",
-      "lastmod": "2026-03-15",
-      "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
+      "fingerprint": "00a7d320f26d4105eff58dd5dbf85036a293c2e835425ddb644cbf4804205e8c",
+      "lastmod": "2026-11-22",
+      "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
     "/vue/trivia/vue-lifecycle-hooks": {
-      "fingerprint": "c886ca90e3d124664c36761127e724165ffc4aa4039db96f3148a268b2ae0a75",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "3e58e72a541be163b1643313bcc92d39ea7d271497e5f3a975f325930d40c862",
+      "lastmod": "2026-10-23",
+      "sourceCommit": "003dd5cc05e01219a1bd232e61c8e4a68e720877"
     },
     "/vue/trivia/vue-methods-in-templates": {
       "fingerprint": "8e61ca1cbc2746714d3303cbecfa251f1d4e1ff657628c3023cb82295cdd5ed0",
@@ -2079,9 +2529,9 @@
       "sourceCommit": "b32e5e92d5af2a57f451452f7965f9f661714052"
     },
     "/vue/trivia/vue-reactivity-system": {
-      "fingerprint": "a4d868e54d63860c7b8082c385f99aa4fbe46dfd95bdcf070eb0cb7362edf56f",
-      "lastmod": "2026-06-17",
-      "sourceCommit": "c06b4820d4615164cd5df45537805ffb6042a790"
+      "fingerprint": "1888b9a880aa91641a81bcbad9d630aa4209f96128f10c0c03818b4d5d2e320d",
+      "lastmod": "2026-12-01",
+      "sourceCommit": "cc9b159f2d4dacf7dd275e83be39d1e72f81784f"
     },
     "/vue/trivia/vue-reactivity-vs-react-concepts": {
       "fingerprint": "c5a2738f5707414b74d7f310e01cf749be6c93790b5951307b7a59c1175be2cd",
@@ -2099,9 +2549,9 @@
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
     },
     "/vue/trivia/vue-sfc-vs-global-components": {
-      "fingerprint": "9a978438acb0d805d208b07290516b031f2e56a6788822f7d6c54b0dd69d31a1",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "ad6ae00d088f95ceee6841231a6e9ceaf005c5cd77085fb2c7590201bc351cc6",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-slots-default-named-scoped-slot-props": {
       "fingerprint": "500204161e4d80654c37039771ec881f838b26d5c3f685aa3d60d472041e05b7",
@@ -2129,24 +2579,24 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/vue/trivia/vue-v-if-component-creation-destruction": {
-      "fingerprint": "ec224569712615dda613b937f645a424e2cdacb9eae8db3f916c3b9f5679bff2",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "13fd98365ff551a242e513bb3fabbc2d0fb847dbfbd2dfbcffd6de1649929869",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-v-model-syntax-sugar-expansion": {
-      "fingerprint": "5b5988c3e9cfd4a77d8255aff18ea0708d956084c0f5b736938ae72d0126cfd8",
-      "lastmod": "2026-04-04",
-      "sourceCommit": "61af843b5c010d1760398eaa2653e3fdcb8c352e"
+      "fingerprint": "4f15c1ad470a94a586455b73049ce25dbe61cb5d1c57b2d5fc94c129d8c23f0c",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-v-show-vs-v-if-dom-lifecycle": {
-      "fingerprint": "3f519f7be0fafe74dea33f10f5474149ccd07f5e99e9e45983e900a2351ca290",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "789c98fb573d3729f35c858d81157f21f99b35693af9a1d8d77e7137e6d0d5c4",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-virtual-dom-diffing": {
-      "fingerprint": "78ee20ba951131ddbd4999f04e338df49d8b9c074482f337e04a6d022675a55b",
-      "lastmod": "2026-04-19",
-      "sourceCommit": "799d39a704a44cb472cdd863cfa7f27e2c267bdf"
+      "fingerprint": "c90b0654bada6b8dea66dd52e0851b37c3a26fb4b8491ceecc371fbae00bc3cd",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     },
     "/vue/trivia/vue-watch-vs-watcheffect-differences-infinite-loops": {
       "fingerprint": "1dece33b86bfa0c06b824134b8ec955377fe820038e7829325dd969443984d78",
@@ -2159,9 +2609,9 @@
       "sourceCommit": "1f08d8ad57c62fbd2022b9a3ddceb9cc95fdd7f0"
     },
     "/vue/trivia/vuex-state-management": {
-      "fingerprint": "fd59c05409cc30ba156ab3dbbff7e2e87e9f4417e0a3a172509a3a4fabe3be69",
-      "lastmod": "2026-04-22",
-      "sourceCommit": "cbc3f8e6a54e91f84a61cfcabe0a7317f31741eb"
+      "fingerprint": "d6dc7c36db24a214ed640c2e3acca44f89332e0b4facd162ff4702c381c0cea5",
+      "lastmod": "2026-11-02",
+      "sourceCommit": "3baca9de16ac577ebf7c09ab350c792f0e60279b"
     }
   }
 }

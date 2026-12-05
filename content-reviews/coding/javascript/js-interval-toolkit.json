@@ -1,0 +1,57 @@
+{
+  "id": "js-interval-toolkit",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "376159a43e6ff052fb83ee0787559c075ff42c1f63dcf0ac1865f624dc9c3c10",
+  "pageHash": "0c4166ce51d10d4926ccd445c34a3a3c0b7a9de6a16b2b44ead8ea001ac33b9c",
+  "checksHash": "25a735f98063eb70308dcadd71bc5534a59c2f46ec50f5d8cf941ddd9c6a4ea7",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: outer-list holes, iterable non-arrays and a nested 200,000-interval case are adversarial readings of the stated bad-input and scale rules; both references reject the first two through the same Array.isArray and per-interval checks, and the nested scale case would make a sorted-array rooms variant quadratic, which the fixture runner cannot interrupt, so it stays out of the deterministic checks. B4: the page's rules (exactly two finite numbers with start < end, the whole list and the candidate validated before any answer) already cover large magnitudes, holes and array-likes; listing each tested input would restate them. C4: the hint needles were checked locally against the ten check names and each one matches.",
+    "B4": "A4: outer-list holes, iterable non-arrays and a nested 200,000-interval case are adversarial readings of the stated bad-input and scale rules; both references reject the first two through the same Array.isArray and per-interval checks, and the nested scale case would make a sorted-array rooms variant quadratic, which the fixture runner cannot interrupt, so it stays out of the deterministic checks. B4: the page's rules (exactly two finite numbers with start < end, the whole list and the candidate validated before any answer) already cover large magnitudes, holes and array-likes; listing each tested input would restate them. C4: the hint needles were checked locally against the ten check names and each one matches.",
+    "C4": "A4: outer-list holes, iterable non-arrays and a nested 200,000-interval case are adversarial readings of the stated bad-input and scale rules; both references reject the first two through the same Array.isArray and per-interval checks, and the nested scale case would make a sorted-array rooms variant quadratic, which the fixture runner cannot interrupt, so it stays out of the deterministic checks. B4: the page's rules (exactly two finite numbers with start < end, the whole list and the candidate validated before any answer) already cover large magnitudes, holes and array-likes; listing each tested input would restate them. C4: the hint needles were checked locally against the ten check names and each one matches."
+  }
+}

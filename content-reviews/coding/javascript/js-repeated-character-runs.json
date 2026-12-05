@@ -1,0 +1,57 @@
+{
+  "id": "js-repeated-character-runs",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "7e3a36852b9115a06fe1c606365bfcc43a7f767c314774d2ac71dd1700f0b351",
+  "pageHash": "0ceba3355f363077fb4ba2e3d123081e4c813a5c4701f3fd766ff0d3c25a3251",
+  "checksHash": "d61c71f43359ee3a22bfc1a0bb0b024b33772b417572d6a8aa751a2130fefe31",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 7,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision: the checks hold no astral characters, so a findRuns that walks code points gives the same answers on every checked text; an empty-string dictionary entry is checked only with two-letter texts ('aa', 'ab'), so a validator that tests for empty words after its length filter passes ('', ['']); every bad dictionary entry in the checks is the only or the last element, so a validator that reads only the last entry passes; and a findRuns that copies its result for every run took about 1.5 s on the 33,333-run check in Node here, close to the site's 1.5 s per-check stop, so whether it is stopped depends on the machine. Some mistakes also fail the brute-force model check as well as their own.",
+    "B4": "The page defines the dictionary as an array of non-empty strings, so words named constructor or __proto__ are ordinary words under the stated contract; the checks hold two such cases to catch deduplication through a plain object. Astral characters are not in the checks; the page and the starter define indices as string positions, as text[i] reads them.",
+    "C4": "Hint needles checked by hand: both rules exist, every needle of the specific rule is a substring of a current check name, and the default rule, which matches every failure, covers the empty-text check, the case and punctuation check and the TypeError check. The prototype-named words test keeping each word once, which the dedupe check's name states, and the case check's name lists the punctuation and line breaks it holds."
+  }
+}

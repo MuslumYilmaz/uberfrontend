@@ -730,6 +730,24 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Best Time to Buy and Sell Stock",
+    "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
+    "route": "/javascript/coding/js-binary-search-toolkit"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Binary Tree Right View and Deepest Leaves Sum",
+    "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Build a Tree from a Flat List of Nodes",
     "route": "/javascript/coding/js-build-tree-from-flat-list"
   },
@@ -820,6 +838,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Diagonal Order and the Row with the Most 1s",
+    "route": "/javascript/coding/js-matrix-diagonals-and-most-ones"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Escape HTML for Safe Text",
     "route": "/javascript/coding/js-escape-html"
   },
@@ -840,6 +864,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Filter a Tree by Substring and Render It Indented",
     "route": "/javascript/coding/js-filter-tree-render-indented"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "First Missing Positive",
+    "route": "/javascript/coding/js-first-missing-positive"
   },
   {
     "tech": "javascript",
@@ -892,8 +922,32 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "K-diff Pairs and the Longest Consecutive Run",
+    "route": "/javascript/coding/js-k-diff-pairs-and-longest-run"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
+    "route": "/javascript/coding/js-linked-list-toolkit"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
+    "route": "/javascript/coding/js-linked-list-merge-and-reverse"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Measure Function Duration (Profiling Wrapper)",
     "route": "/javascript/coding/js-measure-duration"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Next Greater Element and Daily Temperatures",
+    "route": "/javascript/coding/js-next-greater-and-daily-temperatures"
   },
   {
     "tech": "javascript",
@@ -904,8 +958,26 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Phone Keypad Words and Letter Case Permutations",
+    "route": "/javascript/coding/js-keypad-words-and-letter-case"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Poll Until (with Timeout + Abort)",
     "route": "/javascript/coding/js-poll-until"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Primes up to n and Multiplication Without the * Operator",
+    "route": "/javascript/coding/js-primes-and-multiplication"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Product of the Other Elements and Array Rotation",
+    "route": "/javascript/coding/js-product-of-others-and-rotate"
   },
   {
     "tech": "javascript",
@@ -922,6 +994,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Quicksort, Smaller Counts and the K Smallest Values",
+    "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Resolve package.json Exports (Import vs Require)",
     "route": "/javascript/coding/js-resolve-package-exports"
   },
@@ -934,8 +1012,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Roman Numerals and Numbers in Words",
+    "route": "/javascript/coding/js-roman-numerals-and-number-words"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Run With a Performance Budget (Sync or Async)",
     "route": "/javascript/coding/js-run-with-perf-budget"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Runs of Repeated Characters and Words by Dropping Repeats",
+    "route": "/javascript/coding/js-repeated-character-runs"
   },
   {
     "tech": "javascript",
@@ -976,6 +1066,18 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "String to Integer and Nested String Decoding",
+    "route": "/javascript/coding/js-string-to-integer-and-nested-decode"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Subsets of an Array and Permutations of a Number",
+    "route": "/javascript/coding/js-subsets-and-permutations"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Sum of Numbers in an Array",
     "route": "/javascript/coding/js-sum-numbers"
   },
@@ -1006,8 +1108,32 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Valid Sudoku and Conflicting Cells",
+    "route": "/javascript/coding/js-valid-sudoku"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Validate Username (Rules + Edge Cases)",
     "route": "/javascript/coding/js-validate-username"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Ways to Climb a Staircase",
+    "route": "/javascript/coding/js-ways-to-climb-stairs"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Write includes, forEach, map and reduce by Hand",
+    "route": "/javascript/coding/js-includes-and-array-callbacks"
+  },
+  {
+    "tech": "javascript",
+    "kind": "debug",
+    "title": "Fix a storage read that always returns `null`",
+    "route": "/javascript/debug/js-debug-storage-read-returns-nothing"
   },
   {
     "tech": "javascript",
@@ -1164,6 +1290,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How do you optimize a web page’s response or load time?",
     "route": "/javascript/trivia/web-performance-optimize-load-time"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How does html2canvas work, and why isn't its output a real screenshot?",
+    "route": "/javascript/trivia/js-html2canvas-how-it-works"
   },
   {
     "tech": "javascript",
@@ -1564,6 +1696,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Where should a single-page app keep its OAuth tokens?",
+    "route": "/javascript/trivia/js-spa-oauth-token-storage"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Which current web technologies do you know, such as service workers?",
     "route": "/javascript/trivia/js-service-workers-modern-web-apis"
   },
@@ -1648,8 +1786,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Article Translations Editor: Missing Languages, Progress and Validation",
+    "route": "/react/coding/react-article-translations-editor"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
     "route": "/react/coding/react-vanilla-dropdown-port"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
+    "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
+    "route": "/react/coding/react-dashboard-with-filters"
   },
   {
     "tech": "react",
@@ -1764,6 +1914,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How does Material UI's design system use the theme to decide the colors of its components?",
     "route": "/react/trivia/react-component-library-theming"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "How does react-redux's connect() pass store data into a component?",
+    "route": "/react/trivia/react-redux-connect-how-it-works"
   },
   {
     "tech": "react",

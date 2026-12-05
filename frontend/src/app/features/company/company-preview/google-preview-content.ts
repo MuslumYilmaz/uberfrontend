@@ -49,7 +49,7 @@ export const GOOGLE_PROCESS_NOTE = {
 /**
  * The answer guides of the reported questions in company-interview-processes.ts: the first is the open question's
  * (a depth-first walk over HTML nodes), the others answer the delayed-run API, the autocomplete round and the critical
- * rendering path follow-up. Three earlier prompts that matched no reported question (take-latest requests, delegated
+ * rendering path follow-up and the drone shopping design round. Three earlier prompts that matched no reported question (take-latest requests, delegated
  * events, search suggestions for a large list) were removed on 2026-11-13.
  */
 export const GOOGLE_PRACTICE_PROMPTS: readonly GooglePracticePrompt[] = [
@@ -144,6 +144,32 @@ export const GOOGLE_PRACTICE_PROMPTS: readonly GooglePracticePrompt[] = [
       'Listing optimizations without measurement, or improving speed while ignoring unsafe rendering and data exposure.',
     resourceLabel: 'Review web load-time optimization trade-offs',
     resourcePath: '/javascript/trivia/web-performance-optimize-load-time',
+  },
+  {
+    id: 'drone-shopping-app-design',
+    title: 'Design a drone shopping app like Google Express',
+    statement:
+      'Design the frontend of an app in which you order items and drones do the shopping and the delivery: the catalogue and basket, the live status of an order from pickup to drop-off, and what the screen does when an item is out of stock or a drone stops reporting.',
+    whatThisMeasures:
+      'Product framing in a design round: the requirements you pin down before drawing, the states an order can be in, and how a screen stays honest when live data is late or missing.',
+    clarifyFirst: [
+      'Ask who the user is and on what device: a shopper on a phone, a store packing the order, or both.',
+      'Ask what "drones shop" changes for the UI: availability per store, delivery time, a substitution when something is missing.',
+      'Ask what must be live and how fresh: the order state, the drone position, or only an estimated arrival.',
+      'Ask whether to go deep on one screen; order tracking is the one with the hardest states.',
+    ],
+    strongAnswer: [
+      'Name the three screens, search and catalogue, basket and checkout, order tracking, and spend most of the time on tracking.',
+      'Write the order as a state machine, placed, being shopped, needs a substitution, in flight, delivered, failed, and render every screen from that state rather than from loose booleans.',
+      'Feed live updates over server-sent events or a socket with a snapshot plus sequenced updates, so a reconnect resumes, and show a last-updated time when data stops.',
+      'Design the substitution step as a decision the user takes on the phone, with a default and a time limit, and say what happens when they do not answer.',
+      'Cap how often the map moves the drone and update only the parts of the screen whose data changed; announce a status change with one live region, not every position.',
+      'Finish with the failure states, a cancelled order, a failed delivery, an app opened offline, and how each one reads on screen.',
+    ],
+    commonMiss:
+      "Drawing a map with a moving dot and leaving out the order's states, so the design has no answer for an out-of-stock item or a drone that stops reporting.",
+    resourceLabel: 'Design a checkout that recovers its order status after a failure (free)',
+    resourcePath: '/system-design/resilient-checkout-payment-flow',
   },
 ];
 

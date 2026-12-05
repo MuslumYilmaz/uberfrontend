@@ -2,7 +2,7 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Notion frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its ten locked rows. The guide names
+ * (company-interview-processes.ts), and the prompts here are the answer guides of its locked rows. The guide names
  * no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the method note says how
  * the questions were collected. Notion's own interview guides are public, so their facts appear in open sections; the
  * 2026/27 take-home is described only in its locked row, in our own words. Open sections (decoders, FAQ, free
@@ -423,7 +423,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         id: 'take-home-one-direction',
         title: 'Plan and defend a 3-hour take-home',
-        statement: 'Build and defend a feature in a 3-hour take-home.',
+        statement: 'Build and defend a feature in a 3-hour take-home, then extend it with the team in the review.',
         whatThisMeasures:
           "Whether you can scope: pick the direction that shows the most judgment, finish it well, and write down what you left and why, which matches what Notion's guide says reviewers look for.",
         clarifyFirst: [
@@ -439,6 +439,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           'Resolve a relative date against the clock when it is used, instead of storing it as a word.',
           'Write the trade-offs plainly: what you chose, what you left, and what you would do next with more time.',
           'Prepare for the review: after 5 minutes of introductions, the onsite debugging slot gives 10 minutes to your take-home.',
+          'Expect to extend it live with the team: name the feature that fits the structure you built, and the one change it would force.',
         ],
         commonMiss:
           'Spreading three hours over every direction, so nothing is finished, or writing the write-up as a list of features instead of the trade-offs behind the choice.',

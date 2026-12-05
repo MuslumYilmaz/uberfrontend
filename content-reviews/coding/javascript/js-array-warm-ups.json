@@ -1,0 +1,56 @@
+{
+  "id": "js-array-warm-ups",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "41f0ca810132386d2b62e20c1d6d06c8c43bf341ff8d98dc0babbdb9feb97157",
+  "pageHash": "bb7bf79eae5f95ec9bf8fa838e371dbe66d66f93d4e162758c0b7e2b2bcf97b4",
+  "checksHash": "08188bf30460cc45957dda45dfa41adc20bd82737e51a8c75e87fc503d8e62ab",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps after eight rounds: a built-in sort saved at module load is an alias no runtime check can see, while the counter, proven armed by two control calls, counts every sort or toSorted call through the array and typed-array prototypes during sortThreeValues; one module-level array returned for every empty input is not caught, because the new-array check compares results with their own input and across different contents; array holes are outside the page's rules, so validation that skips them is left open. A logic bug also fails the seeded model check of the same function, which tests the same rule on generated inputs.",
+    "C4": "The -1e20 and -Number.MAX_VALUE cases sit in the decimals-and-negative-numbers check because they are negative numbers the page accepts; a separate sentinel check is a known gap for a later revision. Hint needles were verified by hand: each is a substring of a current check name, the built-in sort check is covered by the specific hint, and the default hint covers the rest."
+  }
+}

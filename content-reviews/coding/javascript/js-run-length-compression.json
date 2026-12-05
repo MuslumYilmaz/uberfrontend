@@ -1,0 +1,56 @@
+{
+  "id": "js-run-length-compression",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "1c3f899d5f94377a44ef3d46466b5df894db73e7a35a41d3b1a7621222f302da",
+  "pageHash": "0ce8f214f9757fbff4295f55c1a0956e88eadddc8a780566904975ed3caa4d31",
+  "checksHash": "63120a03f6c73475bec3c4106f3cb99c9f92010a0f217057b022cdbb9c7e3abd",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 5
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps for a later revision: leading zeros are checked only as a lone 0 or a single 0 before a nonzero digit ('0A', '03A', '2A03B', '2A0B'), so a decoder that rejects only those forms accepts '003A'; no malformed encoding starts with whitespace, so a decoder that skips leading whitespace passes; the checks use only the precomposed é, with no combining marks, joiner sequences or decomposed letters, so a solution that groups or normalizes them passes (line breaks written as \\r\\n are checked); and the 100,000-character checks use at most two distinct characters, so a totals count that rescans its list of seen characters, which is slow when most characters differ, passes. Some mistakes also fail the brute-force model check as well as their own.",
+    "C4": "Hint needles checked by hand: both rules exist, every needle of the specific rule is a substring of a current check name, and the default rule, which matches every failure, covers the empty-string check and the non-string and digit TypeError checks. The round-trip check's length comparison for decompress(compressTotals(text)) is part of the same round trip, and the single-characters check holds every punctuation case, regex-special characters included, for all three functions."
+  }
+}

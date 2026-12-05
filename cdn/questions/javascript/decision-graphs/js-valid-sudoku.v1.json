@@ -1,0 +1,127 @@
+{
+  "questionId": "js-valid-sudoku",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const DIGITS = new Set(['1', '2', '3', '4', '5', '6', '7', '8', '9']);\n\nfunction assertBoard(board, name) {\n  if (!Array.isArray(board) || board.length !== 9) {\n    throw new TypeError(`${name} expects an array of 9 rows`);\n  }\n  for (const row of board) {\n    if (!Array.isArray(row) || row.length !== 9) {\n      throw new TypeError(`${name} expects every row to be an array of 9 cells`);\n    }\n    for (const cell of row) {\n      if (cell !== '.' && !DIGITS.has(cell)) {\n        throw new TypeError(`${name} expects every cell to be a digit from '1' to '9' or '.'`);\n      }\n    }\n  }\n}\n\nconst UNITS = [];\nfor (let i = 0; i < 9; i++) {\n  const top = Math.floor(i / 3) * 3;\n  const left = (i % 3) * 3;\n  UNITS.push(Array.from({ length: 9 }, (_, j) => [i, j]));\n  UNITS.push(Array.from({ length: 9 }, (_, j) => [j, i]));\n  UNITS.push(Array.from({ length: 9 }, (_, j) => [top + Math.floor(j / 3), left + (j % 3)]));\n}\n\nfunction isValidSudoku(board) {\n  assertBoard(board, 'isValidSudoku');\n  return UNITS.every((unit) => {\n    const seen = new Set();\n    for (const [row, col] of unit) {\n      const cell = board[row][col];\n      if (cell === '.') {\n        continue;\n      }\n      if (seen.has(cell)) {\n        return false;\n      }\n      seen.add(cell);\n    }\n    return true;\n  });\n}\n\nfunction conflictingCells(board) {\n  assertBoard(board, 'conflictingCells');\n  const flagged = Array.from({ length: 9 }, () => new Array(9).fill(false));\n  for (const unit of UNITS) {\n    const byDigit = new Map();\n    for (const [row, col] of unit) {\n      const cell = board[row][col];\n      if (cell === '.') {\n        continue;\n      }\n      if (!byDigit.has(cell)) {\n        byDigit.set(cell, []);\n      }\n      byDigit.get(cell).push([row, col]);\n    }\n    for (const cells of byDigit.values()) {\n      if (cells.length > 1) {\n        for (const [row, col] of cells) {\n          flagged[row][col] = true;\n        }\n      }\n    }\n  }\n  const result = [];\n  for (let row = 0; row < 9; row++) {\n    for (let col = 0; col < 9; col++) {\n      if (flagged[row][col]) {\n        result.push([row, col]);\n      }\n    }\n  }\n  return result;\n}\n\nconst sudoku = { isValidSudoku, conflictingCells };\nexport default sudoku;\n",
+      "nodes": [
+        {
+          "id": "d1-check-every-cell-first",
+          "title": "Check every cell before answering",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "  assertBoard(board, 'isValidSudoku');"
+          },
+          "why": "isValidSudoku can stop at the first repeat, so the input check has to run over the whole board first, or a bad cell after a repeat would go unnoticed.",
+          "alternative": "Check each cell as the units are scanned.",
+          "tradeoff": "Shorter, but a board with an early repeat and a bad cell later returns false instead of throwing."
+        },
+        {
+          "id": "d2-box-positions",
+          "title": "List the cells of box i from its corner",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "  UNITS.push(Array.from({ length: 9 }, (_, j) => [top + Math.floor(j / 3), left + (j % 3)]));"
+          },
+          "why": "Box i starts at row Math.floor(i / 3) * 3 and column (i % 3) * 3, and its nine cells are three rows of three, so the same j-to-offset arithmetic walks every box.",
+          "alternative": "Compute each cell's box number on the fly.",
+          "tradeoff": "Equivalent; precomputed units let rows, columns and boxes share one loop."
+        },
+        {
+          "id": "d3-skip-empty-cells",
+          "title": "Skip empty cells",
+          "anchor": {
+            "lineStart": 34,
+            "lineEnd": 34,
+            "snippet": "      if (cell === '.') {"
+          },
+          "why": "Empty cells are not digits; counting '.' would make almost every board look invalid.",
+          "alternative": "Check whether the board can still be completed.",
+          "tradeoff": "That is solving, a much harder problem the question does not ask for."
+        },
+        {
+          "id": "d4-stop-at-the-first-repeat",
+          "title": "Return false at the first repeat",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "      if (seen.has(cell)) {"
+          },
+          "why": "One repeated digit anywhere is enough to answer, so there is no reason to scan the rest of the board.",
+          "alternative": "Count everything, then decide.",
+          "tradeoff": "Same answer, more work for an invalid board."
+        },
+        {
+          "id": "d5-flag-whole-groups",
+          "title": "Flag every cell of a repeated digit",
+          "anchor": {
+            "lineStart": 62,
+            "lineEnd": 62,
+            "snippet": "      if (cells.length > 1) {"
+          },
+          "why": "Both copies of a repeated digit are wrong from the player's point of view, so every cell in a group of two or more is flagged, not just the later one.",
+          "alternative": "Flag a cell when its digit was already seen.",
+          "tradeoff": "Misses the first copy of every repeat."
+        },
+        {
+          "id": "d6-read-flags-in-order",
+          "title": "Read the flags row by row",
+          "anchor": {
+            "lineStart": 72,
+            "lineEnd": 72,
+            "snippet": "      if (flagged[row][col]) {"
+          },
+          "why": "A boolean grid merges the three kinds of unit, so a cell flagged twice is still listed once, and reading it in row-major order gives the sorted result with no sort call.",
+          "alternative": "Push positions as they are found and sort and dedupe at the end.",
+          "tradeoff": "Works, but needs a comparator and a duplicate check."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const DIGITS = new Set(['1', '2', '3', '4', '5', '6', '7', '8', '9']);\n\nfunction assertBoard(board, name) {\n  if (!Array.isArray(board) || board.length !== 9) {\n    throw new TypeError(`${name} expects an array of 9 rows`);\n  }\n  for (const row of board) {\n    if (!Array.isArray(row) || row.length !== 9) {\n      throw new TypeError(`${name} expects every row to be an array of 9 cells`);\n    }\n    for (const cell of row) {\n      if (cell !== '.' && !DIGITS.has(cell)) {\n        throw new TypeError(`${name} expects every cell to be a digit from '1' to '9' or '.'`);\n      }\n    }\n  }\n}\n\nfunction unitsOf(row, col) {\n  return [row, 9 + col, 18 + Math.floor(row / 3) * 3 + Math.floor(col / 3)];\n}\n\nfunction countDigits(board) {\n  const counts = Array.from({ length: 27 }, () => new Map());\n  for (let row = 0; row < 9; row++) {\n    for (let col = 0; col < 9; col++) {\n      const cell = board[row][col];\n      if (cell === '.') {\n        continue;\n      }\n      for (const unit of unitsOf(row, col)) {\n        counts[unit].set(cell, (counts[unit].get(cell) ?? 0) + 1);\n      }\n    }\n  }\n  return counts;\n}\n\nfunction isValidSudoku(board) {\n  assertBoard(board, 'isValidSudoku');\n  return countDigits(board).every((unit) => [...unit.values()].every((count) => count === 1));\n}\n\nfunction conflictingCells(board) {\n  assertBoard(board, 'conflictingCells');\n  const counts = countDigits(board);\n  const result = [];\n  for (let row = 0; row < 9; row++) {\n    for (let col = 0; col < 9; col++) {\n      const cell = board[row][col];\n      if (cell !== '.' && unitsOf(row, col).some((unit) => counts[unit].get(cell) > 1)) {\n        result.push([row, col]);\n      }\n    }\n  }\n  return result;\n}\n\nconst sudoku = { isValidSudoku, conflictingCells };\nexport default sudoku;\n",
+      "nodes": [
+        {
+          "id": "d1-three-unit-numbers",
+          "title": "Give every cell three unit numbers",
+          "anchor": {
+            "lineStart": 20,
+            "lineEnd": 20,
+            "snippet": "  return [row, 9 + col, 18 + Math.floor(row / 3) * 3 + Math.floor(col / 3)];"
+          },
+          "why": "Rows take 0–8, columns 9–17 and boxes 18–26, so one array of 27 counters covers all units without separate code for each kind.",
+          "alternative": "Three separate arrays of counters.",
+          "tradeoff": "Equivalent, with three nearly identical loops."
+        },
+        {
+          "id": "d2-count-per-unit",
+          "title": "Count each digit in each of its units",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "        counts[unit].set(cell, (counts[unit].get(cell) ?? 0) + 1);"
+          },
+          "why": "After one pass, a count above 1 anywhere means a repeat, and the same counts answer both questions.",
+          "alternative": "A Set per unit.",
+          "tradeoff": "A Set says whether a repeat exists but not which cells are involved."
+        },
+        {
+          "id": "d3-conflict-in-any-unit",
+          "title": "A cell conflicts when any of its units counts its digit twice",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "      if (cell !== '.' && unitsOf(row, col).some((unit) => counts[unit].get(cell) > 1)) {"
+          },
+          "why": "Reading the counts in a second row-major pass lists each cell once, already sorted, however many units it conflicts in.",
+          "alternative": "Collect cells per unit and merge.",
+          "tradeoff": "Needs deduplication and sorting afterwards."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "js-matrix-diagonals-and-most-ones",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "bc898c75eb01519f1c9c62a030fa0365e80a965f5cf2964064ecd07c214c2068",
+  "pageHash": "29918931b8ab6993a042dddbdf57bcf72251394f9554169eab85d03e77143c09",
+  "checksHash": "840d8e09131d867f82ea1d42679996e3f2c352c9a2bd579bf0e2c220dc97f5ce",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 13,
+      "passedAllChecks": 6
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "A4: two gaps stay open. A row check that skips empty slots is not caught: in the checks, every empty slot in place of a row sits where reading the missing row throws anyway, so a hole between empty rows or after a row of all 1s would be needed to show it. diagonalOrder's speed is enforced only by the site's time limit: its 100,000-cell check compares values, and a solution that rescans every row for each diagonal can still read each cell only once, so a read budget like the one rowWithMostOnes is held to (1,000,000 reads) cannot tell it apart; on the tall matrix it takes over a billion steps, which the site stops. B4: the rule that every row is checked before answering, even after a row of all 1s, is tested with a string, null and rows of the wrong length in that position but not with an empty slot. C4: each input-error check covers one function, so a failure names the expected TypeError but not the input that got through. All eight hint needles were checked locally against the current check names.",
+    "B4": "A4: two gaps stay open. A row check that skips empty slots is not caught: in the checks, every empty slot in place of a row sits where reading the missing row throws anyway, so a hole between empty rows or after a row of all 1s would be needed to show it. diagonalOrder's speed is enforced only by the site's time limit: its 100,000-cell check compares values, and a solution that rescans every row for each diagonal can still read each cell only once, so a read budget like the one rowWithMostOnes is held to (1,000,000 reads) cannot tell it apart; on the tall matrix it takes over a billion steps, which the site stops. B4: the rule that every row is checked before answering, even after a row of all 1s, is tested with a string, null and rows of the wrong length in that position but not with an empty slot. C4: each input-error check covers one function, so a failure names the expected TypeError but not the input that got through. All eight hint needles were checked locally against the current check names.",
+    "C4": "A4: two gaps stay open. A row check that skips empty slots is not caught: in the checks, every empty slot in place of a row sits where reading the missing row throws anyway, so a hole between empty rows or after a row of all 1s would be needed to show it. diagonalOrder's speed is enforced only by the site's time limit: its 100,000-cell check compares values, and a solution that rescans every row for each diagonal can still read each cell only once, so a read budget like the one rowWithMostOnes is held to (1,000,000 reads) cannot tell it apart; on the tall matrix it takes over a billion steps, which the site stops. B4: the rule that every row is checked before answering, even after a row of all 1s, is tested with a string, null and rows of the wrong length in that position but not with an empty slot. C4: each input-error check covers one function, so a failure names the expected TypeError but not the input that got through. All eight hint needles were checked locally against the current check names."
+  }
+}

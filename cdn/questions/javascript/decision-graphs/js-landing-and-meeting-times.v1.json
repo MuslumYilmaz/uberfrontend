@@ -1,0 +1,127 @@
+{
+  "questionId": "js-landing-and-meeting-times",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const LIMIT = 100000;\n\nfunction assertSameLength(first, second, name) {\n  if (!Array.isArray(first) || !Array.isArray(second) || first.length !== second.length) {\n    throw new TypeError(`${name} expects two arrays of the same length`);\n  }\n}\n\nfunction assertIntegers(values, low, high, name) {\n  for (const value of values) {\n    if (!Number.isInteger(value) || value < low || value > high) {\n      throw new TypeError(`${name} expects integers from ${low} to ${high}`);\n    }\n  }\n}\n\nfunction planesStopped(distances, speeds) {\n  assertSameLength(distances, speeds, 'planesStopped');\n  assertIntegers(distances, 1, LIMIT, 'planesStopped');\n  assertIntegers(speeds, 1, LIMIT, 'planesStopped');\n  const arrivals = distances.map((distance, i) => distance / speeds[i]).sort((a, b) => a - b);\n  for (let shot = 0; shot < arrivals.length; shot++) {\n    if (arrivals[shot] <= shot) {\n      return shot;\n    }\n  }\n  return arrivals.length;\n}\n\nfunction earliestMeetingTime(positions, maxSpeeds) {\n  assertSameLength(positions, maxSpeeds, 'earliestMeetingTime');\n  assertIntegers(positions, -LIMIT, LIMIT, 'earliestMeetingTime');\n  assertIntegers(maxSpeeds, 1, LIMIT, 'earliestMeetingTime');\n  let leftmost = Infinity;\n  let rightmost = -Infinity;\n  for (const position of positions) {\n    leftmost = Math.min(leftmost, position);\n    rightmost = Math.max(rightmost, position);\n  }\n  if (positions.length === 0) {\n    return 0;\n  }\n  const allCanMeetBy = (time) => {\n    let latestLeftEdge = -Infinity;\n    let earliestRightEdge = Infinity;\n    for (let i = 0; i < positions.length; i++) {\n      latestLeftEdge = Math.max(latestLeftEdge, positions[i] - maxSpeeds[i] * time);\n      earliestRightEdge = Math.min(earliestRightEdge, positions[i] + maxSpeeds[i] * time);\n    }\n    return latestLeftEdge <= earliestRightEdge;\n  };\n  let low = 0;\n  let high = (rightmost - leftmost) / 2;\n  for (let round = 0; round < 64; round++) {\n    const middle = (low + high) / 2;\n    if (allCanMeetBy(middle)) {\n      high = middle;\n    } else {\n      low = middle;\n    }\n  }\n  return high;\n}\n\nconst motion = { planesStopped, earliestMeetingTime };\nexport default motion;\n",
+      "nodes": [
+        {
+          "id": "d1-sort-a-copy-of-landing-times",
+          "title": "Sort a new array of landing times",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "  const arrivals = distances.map((distance, i) => distance / speeds[i]).sort((a, b) => a - b);"
+          },
+          "why": "Only the landing times matter, and map builds them in a new array, so sorting never touches the caller's distances or breaks a distance away from its speed.",
+          "alternative": "Sort the distances and speeds themselves.",
+          "tradeoff": "It changes the caller's arrays, and sorting them separately pairs each distance with the wrong speed."
+        },
+        {
+          "id": "d2-landing-at-the-shot-ends-the-game",
+          "title": "Stop at the first plane that lands at or before its shot",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "    if (arrivals[shot] <= shot) {"
+          },
+          "why": "The plane in sorted position shot can only be hit at second shot; if it lands at that second or earlier, it gets through, and the planes before it are the ones stopped.",
+          "alternative": "Compare with <.",
+          "tradeoff": "That shoots a plane landing exactly as the shot is ready, which the question counts as landed."
+        },
+        {
+          "id": "d3-bound-the-time-by-the-spread",
+          "title": "Bound the answer by half the spread of the positions",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "  let high = (rightmost - leftmost) / 2;"
+          },
+          "why": "Every object moves at least one unit per second, so all of them can reach the middle of the spread in half its length; the answer lies between 0 and that bound.",
+          "alternative": "Start from a large constant such as 10 ** 9.",
+          "tradeoff": "Also correct, but it needs more halvings to reach the same precision."
+        },
+        {
+          "id": "d4-reach-intervals-overlap",
+          "title": "Test a time by intersecting every object's reach",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "    return latestLeftEdge <= earliestRightEdge;"
+          },
+          "why": "Intervals on a line share a point exactly when the largest left end is at most the smallest right end, so one pass answers whether all objects can meet by that time.",
+          "alternative": "Check every pair of objects.",
+          "tradeoff": "Pairs give the exact answer as the largest gap divided by the two speeds, but they cost O(n squared)."
+        },
+        {
+          "id": "d5-halve-64-times",
+          "title": "Halve the range of times 64 times",
+          "anchor": {
+            "lineStart": 54,
+            "lineEnd": 54,
+            "snippet": "  for (let round = 0; round < 64; round++) {"
+          },
+          "why": "Each halving keeps a range that still holds the answer; 64 halvings of at most 100,000 seconds leave a range far below 0.000001.",
+          "alternative": "Halve until the range is below 0.000001.",
+          "tradeoff": "Equivalent; a fixed count cannot loop forever on rounding."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const LIMIT = 100000;\n\nfunction assertSameLength(first, second, name) {\n  if (!Array.isArray(first) || !Array.isArray(second) || first.length !== second.length) {\n    throw new TypeError(`${name} expects two arrays of the same length`);\n  }\n}\n\nfunction assertIntegers(values, low, high, name) {\n  for (const value of values) {\n    if (!Number.isInteger(value) || value < low || value > high) {\n      throw new TypeError(`${name} expects integers from ${low} to ${high}`);\n    }\n  }\n}\n\nfunction planesStopped(distances, speeds) {\n  assertSameLength(distances, speeds, 'planesStopped');\n  assertIntegers(distances, 1, LIMIT, 'planesStopped');\n  assertIntegers(speeds, 1, LIMIT, 'planesStopped');\n  const n = distances.length;\n  // withShots[k] counts the planes that leave exactly k shots, at times 0 to k - 1, before they land.\n  const withShots = new Array(n + 1).fill(0);\n  for (let i = 0; i < n; i++) {\n    withShots[Math.min(n, Math.ceil(distances[i] / speeds[i]))]++;\n  }\n  let atMost = 0;\n  for (let shots = 1; shots <= n; shots++) {\n    const before = atMost;\n    atMost += withShots[shots];\n    if (atMost > shots) {\n      return Math.max(before, shots);\n    }\n  }\n  return n;\n}\n\nfunction earliestMeetingTime(positions, maxSpeeds) {\n  assertSameLength(positions, maxSpeeds, 'earliestMeetingTime');\n  assertIntegers(positions, -LIMIT, LIMIT, 'earliestMeetingTime');\n  assertIntegers(maxSpeeds, 1, LIMIT, 'earliestMeetingTime');\n  if (positions.length === 0) {\n    return 0;\n  }\n  // The longest time any object to the left of the point, and any object to its right, needs to reach it.\n  const slowestArrivals = (point) => {\n    let fromLeft = 0;\n    let fromRight = 0;\n    for (let i = 0; i < positions.length; i++) {\n      const time = (point - positions[i]) / maxSpeeds[i];\n      if (time > 0) {\n        fromLeft = Math.max(fromLeft, time);\n      } else {\n        fromRight = Math.max(fromRight, -time);\n      }\n    }\n    return [fromLeft, fromRight];\n  };\n  let low = Infinity;\n  let high = -Infinity;\n  for (const position of positions) {\n    low = Math.min(low, position);\n    high = Math.max(high, position);\n  }\n  for (let round = 0; round < 64; round++) {\n    const middle = (low + high) / 2;\n    const [fromLeft, fromRight] = slowestArrivals(middle);\n    if (fromLeft < fromRight) {\n      low = middle;\n    } else {\n      high = middle;\n    }\n  }\n  const [fromLeft, fromRight] = slowestArrivals((low + high) / 2);\n  return Math.max(fromLeft, fromRight);\n}\n\nconst motion = { planesStopped, earliestMeetingTime };\nexport default motion;\n",
+      "nodes": [
+        {
+          "id": "d1-shots-before-landing",
+          "title": "Count the shots each plane leaves before it lands",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "    withShots[Math.min(n, Math.ceil(distances[i] / speeds[i]))]++;"
+          },
+          "why": "A plane landing at time t can be hit by the shots at 0 up to the last whole second before t, which is t rounded up shots; capping at n keeps the table small.",
+          "alternative": "Sort the landing times.",
+          "tradeoff": "Sorting is O(n log n); counting is O(n) and needs no comparison function."
+        },
+        {
+          "id": "d2-more-planes-than-shots",
+          "title": "Stop where more planes than shots must be served",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "    if (atMost > shots) {"
+          },
+          "why": "If more than k planes leave at most k shots, one of them gets through; with the planes served soonest first, the first plane to get through is at position max(before, k).",
+          "alternative": "Simulate the shots second by second.",
+          "tradeoff": "A simulation that looks for the next plane each second is quadratic."
+        },
+        {
+          "id": "d3-left-and-right-needs",
+          "title": "Measure the slowest arrival from each side of a point",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "      if (time > 0) {"
+          },
+          "why": "Objects left of the point need more time as the point moves right, objects right of it need less; the meeting time at a point is the larger of the two needs.",
+          "alternative": "Search over the time instead of the point.",
+          "tradeoff": "Both converge in 64 halvings; searching the point also gives the meeting place."
+        },
+        {
+          "id": "d4-move-towards-the-slower-side",
+          "title": "Move the point towards the side that needs longer",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "    if (fromLeft < fromRight) {"
+          },
+          "why": "When the right side needs longer, moving the point right shortens that need, so the balance point, and the best meeting time, lies to the right.",
+          "alternative": "Meet at the midpoint of the outermost objects.",
+          "tradeoff": "That ignores the speeds and fails whenever a slow object sets the pace."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "react-calculator",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "046105498b377c3f3ffbc3f3d2b33cc9c90bc95b3f3249ae7efd57af20715a58",
+  "pageHash": "4a5b0de4369d94776fb80a706ac29e5e33ab892ca23ce63a217559b5829b83a8",
+  "checksHash": "dd6e60301093ec9b529f7f29b1b632f29fb202437dc3ae15ccd986adfd59398d",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps, not tested: a result whose rounding carries into a tenth digit, such as 999999999 + 0.6; a tiny negative result that rounds to zero and could read -0; how exact halfway values round, such as 0 − 1 ÷ 512; and a nine-digit whole result that ends in 0, such as 100000000, where Task 5 drops zeros only from a decimal part. The page states no rule for the first three. The other wrong solutions the reviews found now fail a check, and the same mistakes are kept as wrong-solution fixtures.",
+    "C4": "calc-result-nine-digits ends one step past its subject: -999999999 − 1 must show Error. Its name covers only the nine-digit display, but a failure there shows the hint that states the Error rule for a whole part over nine digits."
+  }
+}

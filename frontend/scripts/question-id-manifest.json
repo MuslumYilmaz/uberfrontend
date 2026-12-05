@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T11:38:10.175Z",
+  "generatedAt": "2026-12-05T06:17:25.598Z",
   "entries": [
     {
       "tech": "angular",
@@ -923,6 +923,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-array-warm-ups",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-arrays-equal",
       "file": "javascript/coding.json"
     },
@@ -930,6 +936,18 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-autocomplete-engine",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-best-time-to-buy-and-sell-stock",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-binary-search-toolkit",
       "file": "javascript/coding.json"
     },
     {
@@ -947,13 +965,37 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-card-transaction-validation",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-chainable-ride-queue",
       "file": "javascript/coding.json"
     },
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-circular-linked-list",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-color-contrast-ratio",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-combination-targets",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-common-substring-and-minimum-window",
       "file": "javascript/coding.json"
     },
     {
@@ -1073,6 +1115,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-deque-and-end-picking-game",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-dom-find-node",
       "file": "javascript/coding.json"
     },
@@ -1145,7 +1193,25 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-fewest-coins",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-file-records-api-sync",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-filter-tree-render-indented",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-first-missing-positive",
       "file": "javascript/coding.json"
     },
     {
@@ -1193,6 +1259,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-graph-reachability-and-odd-cycle",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-group-by",
       "file": "javascript/coding.json"
     },
@@ -1223,13 +1295,67 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-includes-and-array-callbacks",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-interval-toolkit",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-is-object-empty",
       "file": "javascript/coding.json"
     },
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-islands-as-land-is-added",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-json-stringify",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-k-diff-pairs-and-longest-run",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-keypad-steps-and-square-points",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-keypad-words-and-letter-case",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-landing-and-meeting-times",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-linked-list-merge-and-reverse",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-linked-list-toolkit",
       "file": "javascript/coding.json"
     },
     {
@@ -1242,6 +1368,18 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-longest-substring-without-repeating",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-matrix-class",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-matrix-diagonals-and-most-ones",
       "file": "javascript/coding.json"
     },
     {
@@ -1283,7 +1421,19 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-min-stack-and-sort-a-stack",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-named-task-scheduler",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-next-greater-and-daily-temperatures",
       "file": "javascript/coding.json"
     },
     {
@@ -1313,7 +1463,25 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-pattern-matching",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-poll-until",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-primes-and-multiplication",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-product-of-others-and-rotate",
       "file": "javascript/coding.json"
     },
     {
@@ -1355,7 +1523,19 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-quicksort-ranks-and-k-smallest",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-recover-bst-swapped-nodes",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-repeated-character-runs",
       "file": "javascript/coding.json"
     },
     {
@@ -1374,6 +1554,18 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-reverse-string",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-roman-numerals-and-number-words",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-run-length-compression",
       "file": "javascript/coding.json"
     },
     {
@@ -1433,6 +1625,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-spreadsheet-evaluation",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-stack-queue-implementation",
       "file": "javascript/coding.json"
     },
@@ -1457,7 +1655,25 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-string-to-integer-and-nested-decode",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-subsets-and-permutations",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-sum-numbers",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-sum-tree-values",
       "file": "javascript/coding.json"
     },
     {
@@ -1470,6 +1686,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-text-editor-undo-redo",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-thesaurus-class",
       "file": "javascript/coding.json"
     },
     {
@@ -1505,6 +1727,18 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-tree-path-between-nodes",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-tree-right-view-and-deepest-leaves",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-trim-by-hand",
       "file": "javascript/coding.json"
     },
@@ -1535,7 +1769,31 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-valid-sudoku",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-validate-username",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-ways-to-climb-stairs",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-word-abbreviation",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-word-break",
       "file": "javascript/coding.json"
     },
     {
@@ -1608,6 +1866,12 @@
       "tech": "javascript",
       "kind": "debug",
       "id": "js-debug-stale-closure-autosave",
+      "file": "javascript/debug.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "debug",
+      "id": "js-debug-storage-read-returns-nothing",
       "file": "javascript/debug.json"
     },
     {
@@ -1865,6 +2129,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-html2canvas-how-it-works",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-http2-vs-http1-keep-alive",
       "file": "javascript/trivia.json"
     },
@@ -2063,6 +2333,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-spa-oauth-token-storage",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-spread-vs-rest-parameters",
       "file": "javascript/trivia.json"
     },
@@ -2213,6 +2489,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-article-translations-editor",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-autocomplete-search-starter",
       "file": "react/coding.json"
     },
@@ -2220,6 +2502,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-battery-site-layout",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-calculator",
       "file": "react/coding.json"
     },
     {
@@ -2274,6 +2562,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-counter",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-dashboard-with-filters",
       "file": "react/coding.json"
     },
     {
@@ -2364,6 +2658,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-filterable-user-list",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-form-and-table",
       "file": "react/coding.json"
     },
     {
@@ -2590,6 +2890,12 @@
     },
     {
       "tech": "react",
+      "kind": "coding",
+      "id": "react-weekly-calendar",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
       "kind": "trivia",
       "id": "react-18-whats-new",
       "file": "react/trivia.json"
@@ -2742,6 +3048,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-pure-function-of-props-and-state",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-redux-connect-how-it-works",
       "file": "react/trivia.json"
     },
     {
