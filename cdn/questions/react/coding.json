@@ -45508,5 +45508,2338 @@
       "title": "React Translations Editor: Missing Languages and Validation",
       "description": "Practise a React translations editor: a language list marked translated or missing, a progress count, the English text beside the fields, and validation on save."
     }
+  },
+  {
+    "id": "react-form-and-table",
+    "title": "Bookings Form and Table: Validation, Sorting and Removal",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "tables",
+      "sorting",
+      "state",
+      "typescript"
+    ],
+    "companies": [
+      "booking-com"
+    ],
+    "description": {
+      "summary": "Build a booking form and table in React: check four fields on submit against stated rules, add a valid booking as a row and empty the form, sort the table by name or by nights in either direction, remove rows, and show a message when the table is empty. The checks fill the form, submit it, and read the messages, the rows and the sort marks. A 2025 Booking.com online assessment set a single frontend task in plain JavaScript, mostly a form and a table graded by test cases; this practice version builds it in React. Concepts: react, forms, validation, tables, sorting.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`; the preview runs React 18 without StrictMode. `ROOMS`, `INITIAL_BOOKINGS` (three bookings in the order they were made) and the markup are given: `form.booking-form`, which has `noValidate`, with `input.guest-name`, `input.email`, `input.nights`, `select.room` (an empty `Choose a room` option, then each room) and the Add booking button; and `table.bookings`, whose header holds `button.sort-name` in `th.col-name` and `button.sort-nights` in `th.col-nights`.",
+          "Task 1, table: render one `tr.booking-row` per booking in its `tbody`, with `td.cell-name`, `td.cell-email`, `td.cell-nights` and `td.cell-room`, and a Remove button whose accessible name is `Remove` and the guest's name, such as `Remove Maria Lopez`. Without a sort the rows keep the order the bookings were made in, new ones last. Remove deletes that booking. With no bookings, `p.empty` reads `No bookings yet.`; there is no `.empty` while any booking exists.",
+          "Task 2, form: Add booking checks every field, ignoring spaces at either end of the typed text. The guest name must have 2 to 40 characters (`Enter a name of 2 to 40 characters.` in `.name-error`). The email must have no spaces, one `@` with at least one character before it, and a dot after the `@` with at least one character on each side (`Enter a valid email address.` in `.email-error`). Nights must be a whole number from 1 to 30 written in digits (`Nights must be a whole number from 1 to 30.` in `.nights-error`). A room must be chosen (`Choose a room.` in `.room-error`). Each submit shows the message of every field that is invalid at that moment and of no other; with any message nothing is added and the fields keep what was typed. A valid submit adds the booking, removes every message and empties the form, with the room back on `Choose a room`.",
+          "Task 3, sorting: `button.sort-name` sorts by guest name from A to Z, ignoring case, and `button.sort-nights` by nights from fewest to most. Clicking the sorted column's button again flips the direction; clicking the other column's button sorts by that column, starting from A to Z or from fewest. The sorted column's `th` has `aria-sort` set to `ascending` or `descending`, and no other `th` has either value; `aria-sort=\"none\"`, or no attribute, is fine elsewhere. While the table is sorted, a new booking takes its sorted place."
+        ],
+        "expectedBehavior": [
+          "At the start the rows read Maria Lopez, ahmed khan and Chen Wei, and no column is marked as sorted.",
+          "Submitting the empty form shows all four messages and adds nothing.",
+          "`  A  ` is refused as a name and `Bo` is accepted; `ana@site`, `ana souza@site.com`, `ana@x@site.com`, `ana@site.` and `ana@.com` are refused as emails, and `  ana@site.com  ` is accepted.",
+          "`0`, `31`, `2.5`, `two` and `1e1` are refused as nights; `1`, `30` and ` 7 ` are accepted.",
+          "Sorting by name gives ahmed khan, Chen Wei and Maria Lopez, and a second click gives the reverse.",
+          "Sorting by nights gives 3, 9 and 10; with that sort on, a booking for 5 nights lands second.",
+          "Removing all three bookings shows `No bookings yet.`"
+        ],
+        "implementationNotes": [
+          "The checks set the fields' values, click the buttons, and read the rows' cells in order, the messages, the fields' values and which `th` has `aria-sort` set to `ascending` or `descending`.",
+          "The form has `noValidate`, so the browser's own validation never blocks a submit: every rule above is yours to check."
+        ],
+        "techFocus": [
+          "Validation on submit",
+          "Emptying a form after a submit",
+          "Sorting in both directions",
+          "Adding and removing rows"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "ft-table",
+        "name": "Lists the starting bookings in the order they were made, with no sort and no empty message",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-email",
+            "text": "maria@example.com",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-room",
+            "text": "Double",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-email",
+            "text": "chen@example.com",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "9",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-room",
+            "text": "Suite",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "th[aria-sort=\"ascending\"], th[aria-sort=\"descending\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ft-required",
+        "name": "Submitting with fields missing shows each field's message, adds nothing and keeps what was typed",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name of 2 to 40 characters.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".room-error",
+            "text": "Choose a room.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Ana Souza"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@example.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".email-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".room-error",
+            "text": "Choose a room.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectValue",
+            "selector": ".guest-name",
+            "value": "Ana Souza"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".email",
+            "value": "ana@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "45"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".room-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": ".nights",
+            "value": "45"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "ft-name-email-rules",
+        "name": "Checks the name's length with spaces at either end ignored and the email's shape; with only one of them wrong, a submit adds nothing and keeps every field",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "  A  "
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@site"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name of 2 to 40 characters.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Alexandra Konstantinopoulou-Whitfield Jr."
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana souza@site.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name of 2 to 40 characters.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "  Alexandra Konstantinopoulou-Whitfield Jr  "
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "@site.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana.x@site"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@x@site.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@site."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Bo"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "  ana@site.com  "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".email-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "a@b.c"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".email-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "3"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@site.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "A"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name of 2 to 40 characters.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".email-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".room-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectValue",
+            "selector": ".guest-name",
+            "value": "A"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".email",
+            "value": "ana@site.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".nights",
+            "value": "3"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Bo"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@si te.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".email-error",
+            "text": "Enter a valid email address.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".room-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectValue",
+            "selector": ".guest-name",
+            "value": "Bo"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".email",
+            "value": "ana@si te.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".nights",
+            "value": "3"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".room",
+            "value": "Double"
+          }
+        ]
+      },
+      {
+        "id": "ft-nights-room-rules",
+        "name": "Accepts whole numbers of nights from 1 to 30 only, and requires a room: with only the room missing, a submit adds nothing and keeps every field",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".room-error",
+            "text": "Choose a room.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "31"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Single"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".room-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "2.5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "two"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "1e1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "+5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "5."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".nights-error",
+            "text": "Nights must be a whole number from 1 to 30.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": " 7 "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "30"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": ""
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".room-error",
+            "text": "Choose a room.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Ana Souza"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@example.com"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".room-error",
+            "text": "Choose a room.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".email-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectValue",
+            "selector": ".guest-name",
+            "value": "Ana Souza"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".email",
+            "value": "ana@example.com"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".nights",
+            "value": "30"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".room",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "id": "ft-add",
+        "name": "A valid submit adds the booking as the last row, clears the messages and empties the form",
+        "steps": [
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name of 2 to 40 characters.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Ana Souza"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "30"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Suite"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Ana Souza",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-email",
+            "text": "ana@example.com",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "30",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-room",
+            "text": "Suite",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".email-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".nights-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".room-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": ".guest-name",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".email",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".nights",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".room",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Bo"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "bo@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "1"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Single"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Ana Souza",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Bo",
+            "match": "equals",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "1",
+            "match": "equals",
+            "index": 4
+          },
+          {
+            "type": "expectValue",
+            "selector": ".guest-name",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "id": "ft-sort-name",
+        "name": "Name sorts by the whole guest name from A to Z ignoring case, then from Z to A on a second click, marked with aria-sort",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Maria Adams"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "maria.a@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "4"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Single"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Adams",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"ascending\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "th[aria-sort=\"ascending\"], th[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Adams",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "th[aria-sort=\"ascending\"], th[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Adams",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"ascending\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ft-sort-nights",
+        "name": "Nights sorts from fewest to most and flips on a second click, and a switch between the columns always starts from A to Z or from fewest",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "9",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "10",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-nights[aria-sort=\"ascending\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"ascending\"], th.col-name[aria-sort=\"descending\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "10",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "9",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-nights[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"ascending\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-nights[aria-sort=\"ascending\"], th.col-nights[aria-sort=\"descending\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "9",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "10",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-nights[aria-sort=\"ascending\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"ascending\"], th.col-name[aria-sort=\"descending\"]",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ft-sorted-add",
+        "name": "A booking added while the table is sorted appears in its sorted place, in either direction",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Dana Ross"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "dana@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "5"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Dana Ross",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "5",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "9",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "10",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Gus Hart"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "gus@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "7"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Single"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "10",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "9",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "7",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "5",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Gus Hart",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-nights[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Bea Hall"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "bea@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Suite"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Bea Hall",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Dana Ross",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Gus Hart",
+            "match": "equals",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 5
+          },
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Finn Lake"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "finn@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "4"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 7
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Gus Hart",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Finn Lake",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Dana Ross",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Bea Hall",
+            "match": "equals",
+            "index": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"descending\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ft-remove",
+        "name": "Remove deletes that booking while the table is sorted by name or by nights, and the other rows keep the sort and its aria-sort mark",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".sort-name"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove Chen Wei"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-name[aria-sort=\"ascending\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "click",
+            "selector": ".sort-nights"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "10",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-nights",
+            "text": "3",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove ahmed khan"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "th.col-nights[aria-sort=\"descending\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ft-remove-repeated",
+        "name": "Remove deletes only its own row, also beside a booking with the same name, whatever was added or removed before",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Maria Lopez"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "maria.l@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Single"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove Maria Lopez"
+            },
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "ahmed khan",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-email",
+            "text": "maria@example.com",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove ahmed khan"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Dana Ross"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "dana@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "5"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Dana Ross",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove Dana Ross"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Bea Hall"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "bea@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Suite"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Chen Wei",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Bea Hall",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove Chen Wei"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Maria Lopez",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Bea Hall",
+            "match": "equals",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-email",
+            "text": "bea@example.com",
+            "match": "equals",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "id": "ft-empty",
+        "name": "With no bookings left, No bookings yet. shows until a booking is added",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove Maria Lopez"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove ahmed khan"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Remove Chen Wei"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".empty",
+            "text": "No bookings yet.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".guest-name",
+            "value": "Ana Souza"
+          },
+          {
+            "type": "setValue",
+            "selector": ".email",
+            "value": "ana@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": ".nights",
+            "value": "4"
+          },
+          {
+            "type": "setValue",
+            "selector": ".room",
+            "value": "Double"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add booking"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".booking-row",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".cell-name",
+            "text": "Ana Souza",
+            "match": "equals",
+            "index": 0
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-form-and-table.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-form-and-table"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-form-and-table-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-form-and-table.v1.json",
+    "premiumPreview": {
+      "summary": "Build a booking form and table in React: validate four fields on submit, add a valid booking as a row and reset the form, sort by name or nights in both directions, remove rows, and show an empty message.",
+      "learningOutcomes": [
+        "Validate a whole form on submit and show a message for each invalid field.",
+        "Keep a form controlled so a successful submit can empty it.",
+        "Sort a copy of the rows so new rows land in their sorted place.",
+        "Remove rows by identity so a sorted view never deletes the wrong one."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The bookings, the form's four values, the messages and the sort are four pieces of state. The rows shown are a sorted copy of the bookings, derived on every render, so the stored order stays the order of booking and a new row falls into place. Submitting validates the whole form at once; removing filters by id.",
+      "approaches": [
+        {
+          "title": "Form state, a validate function, and rows derived from a sort",
+          "prose": "1. Keep the bookings, the four form values (as one object), the messages and the sort (`null`, or a column and a direction) in state, and a ref for the next id.\n2. `validate` takes the form and returns a message per invalid field, trimming text first: a name of 2 to 40 characters, an email with no spaces, one `@` and a dot after it, nights in digits from 1 to 30, and a chosen room.\n3. On submit, prevent the reload, store the messages, and stop if there are any; the fields keep what was typed. Otherwise append the booking, with the trimmed values and the next id from the ref, and reset the form object.\n4. Derive the rows: without a sort, the bookings as stored; with one, a sorted copy. Names compare with `localeCompare` at base sensitivity, so case is ignored; nights compare as numbers. `Array.prototype.sort` is stable, so ties keep the booking order.\n5. Each header button toggles the direction when its column is sorted and starts ascending otherwise; the sorted `th` gets `aria-sort`.\n6. Remove filters the bookings by id, not by the row's position, which differs from the stored position whenever a sort is on. The ids come from a counter that only grows, so an id is never handed out twice, even after removals.\n\n**Follow-ups an interviewer asks**\n- Validate as the user types after the first submit, and move focus to the first invalid field on submit.\n- Duplicate bookings: refuse a second booking with the same email and dates.\n- Editing a row in place, with the same validation as the form.\n- Many rows: paginate or virtualize, and keep the sort in the URL.\n- In plain JavaScript, as the assessment asked: keep the same data and functions, render the `tbody` from the sorted copy after each change, and attach one delegated click listener for the Remove buttons that reads a `data-id`.",
+          "codeJs": "import React, { useRef, useState } from 'react';\nimport './App.css';\n\nexport type Room = 'Single' | 'Double' | 'Suite';\n\nexport type Booking = {\n  id: number;\n  name: string;\n  email: string;\n  nights: number;\n  room: Room;\n};\n\n/** The room types, in the order the form offers them. */\nexport const ROOMS: Room[] = ['Single', 'Double', 'Suite'];\n\n/** The bookings the table starts with, in the order they were made. */\nexport const INITIAL_BOOKINGS: Booking[] = [\n  { id: 1, name: 'Maria Lopez', email: 'maria@example.com', nights: 3, room: 'Double' },\n  { id: 2, name: 'ahmed khan', email: 'ahmed@example.com', nights: 10, room: 'Single' },\n  { id: 3, name: 'Chen Wei', email: 'chen@example.com', nights: 9, room: 'Suite' },\n];\n\ntype Form = { name: string; email: string; nights: string; room: string };\ntype Errors = Partial<Record<keyof Form, string>>;\ntype SortKey = 'name' | 'nights';\ntype Sort = { key: SortKey; direction: 'ascending' | 'descending' } | null;\n\nconst EMPTY_FORM: Form = { name: '', email: '', nights: '', room: '' };\n\nfunction validate(form: Form): Errors {\n  const errors: Errors = {};\n  const name = form.name.trim();\n  if (name.length < 2 || name.length > 40) errors.name = 'Enter a name of 2 to 40 characters.';\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email.trim())) errors.email = 'Enter a valid email address.';\n  const nights = form.nights.trim();\n  if (!/^\\d+$/.test(nights) || Number(nights) < 1 || Number(nights) > 30) {\n    errors.nights = 'Nights must be a whole number from 1 to 30.';\n  }\n  if (form.room === '') errors.room = 'Choose a room.';\n  return errors;\n}\n\nfunction compare(a: Booking, b: Booking, key: SortKey): number {\n  if (key === 'nights') return a.nights - b.nights;\n  return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });\n}\n\nexport default function App() {\n  const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);\n  const [form, setForm] = useState<Form>(EMPTY_FORM);\n  const [errors, setErrors] = useState<Errors>({});\n  const [sort, setSort] = useState<Sort>(null);\n  const nextId = useRef(INITIAL_BOOKINGS.length + 1);\n\n  // The rows are a sorted copy, so the stored order never changes and a new booking lands in its sorted place.\n  const rows =\n    sort === null\n      ? bookings\n      : [...bookings].sort((a, b) => compare(a, b, sort.key) * (sort.direction === 'ascending' ? 1 : -1));\n\n  const update = (field: keyof Form) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>\n    setForm((current) => ({ ...current, [field]: event.target.value }));\n\n  const submit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    const found = validate(form);\n    setErrors(found);\n    if (Object.keys(found).length > 0) return;\n    const id = nextId.current;\n    nextId.current += 1;\n    const booking: Booking = {\n      id,\n      name: form.name.trim(),\n      email: form.email.trim(),\n      nights: Number(form.nights.trim()),\n      room: form.room as Room,\n    };\n    setBookings((current) => [...current, booking]);\n    setForm(EMPTY_FORM);\n  };\n\n  const sortBy = (key: SortKey) =>\n    setSort((current) =>\n      current?.key === key && current.direction === 'ascending' ? { key, direction: 'descending' } : { key, direction: 'ascending' },\n    );\n\n  const remove = (id: number) => setBookings((current) => current.filter((booking) => booking.id !== id));\n\n  const ariaSort = (key: SortKey) => (sort?.key === key ? sort.direction : undefined);\n\n  return (\n    <main className=\"bookings-page\">\n      <h1 className=\"page-title\">Bookings</h1>\n      <form className=\"booking-form\" noValidate onSubmit={submit}>\n        <label className=\"field\">\n          <span className=\"field-label\">Guest name</span>\n          <input className=\"guest-name\" value={form.name} onChange={update('name')} />\n        </label>\n        {errors.name && <p className=\"field-error name-error\">{errors.name}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Email</span>\n          <input className=\"email\" inputMode=\"email\" value={form.email} onChange={update('email')} />\n        </label>\n        {errors.email && <p className=\"field-error email-error\">{errors.email}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Nights</span>\n          <input className=\"nights\" inputMode=\"numeric\" value={form.nights} onChange={update('nights')} />\n        </label>\n        {errors.nights && <p className=\"field-error nights-error\">{errors.nights}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Room</span>\n          <select className=\"room\" value={form.room} onChange={update('room')}>\n            <option value=\"\">Choose a room</option>\n            {ROOMS.map((room) => (\n              <option key={room} value={room}>\n                {room}\n              </option>\n            ))}\n          </select>\n        </label>\n        {errors.room && <p className=\"field-error room-error\">{errors.room}</p>}\n        <button type=\"submit\" className=\"add\">\n          Add booking\n        </button>\n      </form>\n      <table className=\"bookings\">\n        <thead>\n          <tr>\n            <th className=\"col-name\" aria-sort={ariaSort('name')}>\n              <button type=\"button\" className=\"sort-name\" onClick={() => sortBy('name')}>\n                Name\n              </button>\n            </th>\n            <th className=\"col-email\">Email</th>\n            <th className=\"col-nights\" aria-sort={ariaSort('nights')}>\n              <button type=\"button\" className=\"sort-nights\" onClick={() => sortBy('nights')}>\n                Nights\n              </button>\n            </th>\n            <th className=\"col-room\">Room</th>\n            <th className=\"col-actions\">Actions</th>\n          </tr>\n        </thead>\n        <tbody>\n          {rows.map((booking) => (\n            <tr key={booking.id} className=\"booking-row\">\n              <td className=\"cell-name\">{booking.name}</td>\n              <td className=\"cell-email\">{booking.email}</td>\n              <td className=\"cell-nights\">{booking.nights}</td>\n              <td className=\"cell-room\">{booking.room}</td>\n              <td>\n                <button\n                  type=\"button\"\n                  className=\"remove\"\n                  aria-label={`Remove ${booking.name}`}\n                  onClick={() => remove(booking.id)}\n                >\n                  Remove\n                </button>\n              </td>\n            </tr>\n          ))}\n        </tbody>\n      </table>\n      {bookings.length === 0 && <p className=\"empty\">No bookings yet.</p>}\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "React Form and Table: Validation, Sorting and Row Removal",
+      "description": "Practise a React form and table: validate four fields on submit, add bookings as rows, sort by name or nights both ways, remove rows by id and show an empty message."
+    }
   }
 ]

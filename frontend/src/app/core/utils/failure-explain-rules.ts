@@ -10432,6 +10432,60 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-form-and-table-form',
+    questionId: 'react-form-and-table',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['submitting with', "name's length", 'whole numbers of nights', 'valid submit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-and-table-form',
+      title: 'Check the whole form on submit',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit empty, malformed and boundary values, then read every message and the fields.'),
+      actions: [
+        'Trim the text, then check each rule: a name of 2 to 40 characters, an email with no spaces, one @ and a dot after it, nights in digits from 1 to 30, and a room.',
+        'Show the message of every invalid field after each submit; with any message, add nothing and keep the typed values.',
+        'After a valid submit, add the booking, clear the messages and empty all four fields.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-form-and-table-table',
+    questionId: 'react-form-and-table',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['sorts', 'sorted', 'remove deletes', 'no bookings']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-and-table-table',
+      title: 'Show a sorted copy, and remove by id',
+      why: buildProgressAwareWhy(snapshot, 'These checks sort, add and remove rows, and read the cells in order and `aria-sort`.'),
+      actions: [
+        'Keep the bookings in the order they were made, and render a sorted copy when a sort is on.',
+        'Compare names ignoring case and nights as numbers; a second click flips the direction, the other button starts ascending.',
+        'Remove by the booking\'s id, not by the row\'s position, and never hand out an id twice.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-form-and-table-default',
+    questionId: 'react-form-and-table',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-form-and-table-default',
+      title: 'Render the bookings from state',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the `tr.booking-row` rows and their cells.'),
+      actions: [
+        'Keep the bookings in state, starting from `INITIAL_BOOKINGS`.',
+        'Render a row per booking with its four cells and a Remove button named after the guest.',
+        'Make the form controlled so it can be checked and emptied.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

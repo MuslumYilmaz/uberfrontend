@@ -1,0 +1,58 @@
+{
+  "id": "react-form-and-table",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4196e6fc195f0832fd96c76ba66b802c78fed0f6a50072e9a256829b68403ad4",
+  "pageHash": "0ce1b2ff4b3c5c220eb50704aa1467c7e5210a3b687f2ab8dd9aae4b80379021",
+  "checksHash": "4d7375000f4bbdc9dec86cd107a298981ea9cd5e07245d383dff966fe75b8b94",
+  "reviewedAt": "2026-12-05",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 10,
+      "passedAllChecks": 10
+    },
+    "A4": {
+      "count": 13,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known gaps, not tested: an email rule that allows only one dot after the @ (every accepted email in the checks has a single dot in its domain, so ana@mail.site.com is never tried); and whether a valid booking keeps the spaces typed around its text, which the page leaves open and the runner cannot read, because it trims cell text before comparing. A nights rule that accepts 45 fails ft-required as well as the nights check, because ft-required's third submit uses 45 nights. The other wrong solutions written in rounds 2 to 6 fail a check and are kept as wrong-solution fixtures.",
+    "B2": "The check names describe what a person sees: Remove deletes only its own row, also beside a booking with the same name, whatever was added or removed before, and the rows keep the sort and its aria-sort mark after a removal. They name no id scheme or data structure, and both follow from the page's rules that Remove deletes that booking and that the sorted column's th carries aria-sort.",
+    "B4": "Repeated guest names, bookings added after removals and a removal while the table is sorted are not named on the page as cases, but each follows from its rules: the form refuses no repeated name, Remove deletes that booking, and the sorted column's th carries aria-sort while a sort is on. The checks apply these rules to a second Maria Lopez, clicking the second of the two Remove buttons, to bookings added after removals, and to removals under a name sort and a nights sort.",
+    "C4": "ft-name-email-rules and ft-nights-room-rules each cover two fields, and their names list both rules and the one-field-wrong submits they make; a failure reports the step and the selector that broke. ft-required's name speaks of missing fields, and its third submit also refuses 45 nights, which the nights check covers too. The hint needles were checked against failure-explain-rules.ts: ten of the eleven check names match the form or the table rule, and ft-table falls to the item's default hint."
+  }
+}

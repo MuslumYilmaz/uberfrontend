@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 56,
+      "react": 57,
       "angular": 23,
       "vue": 23,
       "javascript": 87,
@@ -3551,6 +3551,18 @@
       "access": "premium",
       "minutes": 30,
       "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-form-and-table": {
+      "id": "react-form-and-table",
+      "title": "Bookings Form and Table: Validation, Sorting and Removal",
+      "route": "/react/coding/react-form-and-table",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -7939,6 +7951,9 @@
             },
             {
               "id": "js-flatten-once"
+            },
+            {
+              "id": "react-form-and-table"
             },
             {
               "id": "rehearsal-booking-com-hackerrank-assessment",

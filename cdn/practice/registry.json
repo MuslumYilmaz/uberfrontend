@@ -9064,6 +9064,29 @@
     "assetRef": "questions/react/coding.json#react-battery-site-layout"
   },
   {
+    "id": "react-form-and-table",
+    "family": "question",
+    "title": "Bookings Form and Table: Validation, Sorting and Removal",
+    "route": "/react/coding/react-form-and-table",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a booking form and table in React: validate four fields on submit, add a valid booking as a row and reset the form, sort by name or nights in both directions, remove rows, and show an empty message.",
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "tables",
+      "sorting",
+      "state",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-form-and-table"
+  },
+  {
     "id": "react-vanilla-dropdown-port",
     "family": "question",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",

@@ -4106,8 +4106,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-form-and-table",
+            "access": "premium"
+          },
           "answerGuide": null
         }
       ]

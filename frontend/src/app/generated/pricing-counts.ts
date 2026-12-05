@@ -32,9 +32,9 @@ export const PRICING_COUNTS: PricingCounts = {
   "premiumRehearsals": 5,
   "areas": {
     "react": {
-      "total": 67,
+      "total": 68,
       "free": 11,
-      "premium": 56,
+      "premium": 57,
       "premiumHard": 7
     },
     "angular": {

@@ -9971,6 +9971,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'A 150-minute online assessment with a single frontend task in plain JavaScript, mostly a form and a table, graded by test cases. The recruiter then sent a second assessment with React and algorithm questions.',
         sources: [BOOKINGCOM_1P3A_SHANGHAI_OA_2025],
+        practice: { label: 'Form and table (React)', path: '/react/coding/react-form-and-table' },
       },
     ],
   },
