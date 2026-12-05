@@ -3196,6 +3196,18 @@
       ],
       "family": "accordion"
     },
+    "react-article-translations-editor": {
+      "id": "react-article-translations-editor",
+      "title": "Article Translations Editor: Missing Languages, Progress and Validation",
+      "route": "/react/coding/react-article-translations-editor",
+      "kind": "coding",
+      "tech": "react",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-autocomplete-search-starter": {
       "id": "react-autocomplete-search-starter",
       "title": "React Autocomplete Interview Question",
@@ -7538,6 +7550,9 @@
             },
             {
               "id": "js-compose"
+            },
+            {
+              "id": "react-article-translations-editor"
             }
           ]
         },
@@ -7703,6 +7718,9 @@
             },
             {
               "id": "js-includes-and-array-callbacks"
+            },
+            {
+              "id": "react-article-translations-editor"
             },
             {
               "id": "infinite-scroll-list"

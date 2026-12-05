@@ -44639,5 +44639,874 @@
       "title": "React Dashboard with Filters: Controlled Inputs and Empty State",
       "description": "Practise a React dashboard with filters: a search, two selects and a checkbox that combine, a result count, an empty state that clears them, and a responsive grid."
     }
+  },
+  {
+    "id": "react-article-translations-editor",
+    "title": "Article Translations Editor: Missing Languages, Progress and Validation",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "easy",
+    "importance": 3,
+    "estimatedMinutes": 30,
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "validation",
+      "lists",
+      "conditional-rendering",
+      "typescript"
+    ],
+    "companies": [
+      "binance"
+    ],
+    "description": {
+      "summary": "Build the translation screen of a small content management system in React: one article in English with translations into up to 16 other languages, a language list that marks each one translated or missing, a progress count, and an editor that loads a language next to the English text and validates on save. The checks pick languages, type, save, and read the list, the count, the fields and the messages. A Binance take-home described in a 2022 comment asked for a content management system for a site in up to 17 languages, with a screen to enter an article's translations. Concepts: react, forms, state, validation.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`; the preview runs React 18 without StrictMode. `SOURCE_LANGUAGE`, `LANGUAGES` (16 languages in a fixed order), `MAX_TITLE_LENGTH` (80), `ARTICLE` (the English text and the translations saved so far, by language code) and the markup are given: `ul.language-list` with a `button.language` per language, whose `data-lang` is the code and which holds `.language-name` and `.language-status`; `p.progress`; and `form.editor` with `.editor-heading`, the English text in `.source-title` and `.source-body`, `input.title-input`, `textarea.body-input` and the Save translation button.",
+          "Task 1, list: a language counts as translated when its saved title and body are both non-empty, so Italian, whose starting translation has no body, is missing. Each `.language-status` reads `Translated` or `Missing`, and `.progress` reads `5 of 16 translated` at the start, counting the saved translations as they change. The first language starts selected. The selected language's button, and only it, has `aria-current=\"true\"`; clicking another button selects that language.",
+          "Task 2, editor: `.editor-heading` reads the language's name and `translation`, such as `German translation`, and the two fields show its saved title and body, or nothing where it has none. While the selected language is missing, `p.missing-note` reads `Not translated yet. The English text is shown for reference.`; a translated language has no `.missing-note`.",
+          "Task 3, saving: Save translation trims both fields and then checks them. An empty title shows `Title is required.` in `p.title-error`, a title longer than 80 characters shows `Title must be 80 characters or fewer.` there, and an empty body shows `Body is required.` in `p.body-error`. With any error nothing is saved, the fields keep what was typed, and there is no `.saved`. Without one, the title and body become the language's translation, the list and the count update, the errors go, and `p.saved` reads `Saved the <Language> translation.`, such as `Saved the Japanese translation.`",
+          "Task 4, switching: selecting another language drops anything typed and not saved, loads that language's saved text, and removes the errors and the `.saved` message."
+        ],
+        "expectedBehavior": [
+          "At the start Arabic is selected and Missing, German is Translated, and the count reads `5 of 16 translated`.",
+          "Italian opens with its saved title, an empty body and the missing note.",
+          "Saving a Japanese title and body marks Japanese Translated, the count reads `6 of 16 translated`, and `Saved the Japanese translation.` shows.",
+          "Saving Korean with both fields empty shows `Title is required.` and `Body is required.`, and Korean stays Missing.",
+          "A title of 81 characters is refused; one of exactly 80, even with spaces around it, is saved.",
+          "Typing a Spanish title, then picking German and Spanish again, shows the saved Spanish title, not the typed one."
+        ],
+        "implementationNotes": [
+          "The checks click the language buttons, set the fields' values, press Save translation, and read the buttons' `aria-current` and statuses, `.progress`, the fields' values and the messages.",
+          "Translations live only in the component's state; nothing is sent anywhere."
+        ],
+        "techFocus": [
+          "State keyed by language",
+          "Validation on submit",
+          "A count derived from saved data",
+          "Dropping drafts when the selection changes"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "tr-list",
+        "name": "Marks each language Translated or Missing, counts the translations and selects the first language",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"ar\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"de\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"it\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"tr\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"zh\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "5 of 16 translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".language[aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".language[data-lang=\"ar\"][aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".editor-heading",
+            "text": "Arabic translation",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "tr-open-translated",
+        "name": "Selecting a translated language loads its saved title and body, without the missing note",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"de\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".language[aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".language[data-lang=\"de\"][aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".editor-heading",
+            "text": "German translation",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Die Handelsgebühren ändern sich"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": "Ab dem 1. Januar sinken die Spot-Handelsgebühren für alle Konten auf 0,08 %. Die Futures-Gebühren bleiben gleich."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".missing-note",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"fr\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".language[aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".language[data-lang=\"fr\"][aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".editor-heading",
+            "text": "French translation",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Les frais de trading changent"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": "À partir du 1er janvier, les frais de trading au comptant passent à 0,08 % pour tous les comptes. Ceux des contrats à terme ne changent pas."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".missing-note",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "tr-open-missing",
+        "name": "A missing language shows its saved text or empty fields, with the missing note",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ja\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".editor-heading",
+            "text": "Japanese translation",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": ".missing-note",
+            "text": "Not translated yet. The English text is shown for reference.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"it\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".editor-heading",
+            "text": "Italian translation",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Le commissioni di trading cambiano"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": ".missing-note",
+            "text": "Not translated yet. The English text is shown for reference.",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "tr-save-new",
+        "name": "Saving a title and body marks the language Translated, updates the count and confirms the save",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ja\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "取引手数料が変わります"
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "1月1日から、現物取引の手数料はすべての口座で0.08%になります。"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"ja\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "6 of 16 translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved",
+            "text": "Saved the Japanese translation.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".missing-note",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"it\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "Dal 1° gennaio le commissioni spot scendono allo 0,08%."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"it\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "7 of 16 translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved",
+            "text": "Saved the Italian translation.",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "tr-required",
+        "name": "Saving without a title or a body, spaces counting as nothing, shows each message and saves nothing",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ko\"]"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".title-error",
+            "text": "Title is required.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".body-error",
+            "text": "Body is required.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"ko\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "5 of 16 translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".saved",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "거래 수수료가 바뀝니다"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".title-error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".body-error",
+            "text": "Body is required.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "   "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".body-error",
+            "text": "Body is required.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"ko\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "5 of 16 translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "거래 수수료가 바뀝니다"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "   "
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "1월 1일부터 수수료가 내려갑니다."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".title-error",
+            "text": "Title is required.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".body-error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"ko\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "tr-title-length",
+        "name": "Refuses a title over 80 characters and saves one of exactly 80, spaces around it ignored",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"nl\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "Per 1 januari dalen de handelskosten voor spothandel op alle accounts tot 0,08%.s"
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "Vanaf 1 januari dalen de spotkosten naar 0,08%."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".title-error",
+            "text": "Title must be 80 characters or fewer.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"nl\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".saved",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "  Per 1 januari dalen de handelskosten voor spothandel op alle accounts tot 0,08%.  "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".title-error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"nl\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "6 of 16 translated",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "tr-edit-existing",
+        "name": "Saving an edited translation keeps the count and shows the new text when the language is opened again",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"fr\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "  Nouveaux frais de trading  "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"fr\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "5 of 16 translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved",
+            "text": "Saved the French translation.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"de\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"fr\"]"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Nouveaux frais de trading"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": "À partir du 1er janvier, les frais de trading au comptant passent à 0,08 % pour tous les comptes. Ceux des contrats à terme ne changent pas."
+          }
+        ]
+      },
+      {
+        "id": "tr-switch-discards",
+        "name": "Selecting another language drops unsaved text, errors and the saved message",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"es\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "Borrador sin guardar"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"de\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"es\"]"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Las comisiones de trading cambian"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": "Desde el 1 de enero, las comisiones de trading al contado bajan al 0,08 % en todas las cuentas. Las de futuros no cambian."
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ko\"]"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".title-error",
+            "text": "Title is required.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"pl\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".title-error",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".body-error",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"pt\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "  Novas taxas de negociação  "
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved",
+            "text": "Saved the Portuguese translation.",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ar\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".saved",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "tr-failed-save",
+        "name": "A refused save keeps the typed text in the fields and stores nothing, after a good save too",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ru\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "Торговые комиссии меняются"
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "С 1 января комиссии снижаются до 0,08 %."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".saved",
+            "text": "Saved the Russian translation.",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": ".body-input",
+            "value": "Комиссии по фьючерсам не меняются."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".title-error",
+            "text": "Title is required.",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"ru\"] .language-status",
+            "text": "Translated",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": "Комиссии по фьючерсам не меняются."
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"de\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"ru\"]"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Торговые комиссии меняются"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": "С 1 января комиссии снижаются до 0,08 %."
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"vi\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": ".title-input",
+            "value": "Phí giao dịch thay đổi"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save translation"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".body-error",
+            "text": "Body is required.",
+            "match": "equals"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": "Phí giao dịch thay đổi"
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"vi\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"zh\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".language[data-lang=\"vi\"]"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".title-input",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": ".body-input",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": ".language[data-lang=\"vi\"] .language-status",
+            "text": "Missing",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".progress",
+            "text": "6 of 16 translated",
+            "match": "equals"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-article-translations-editor.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-article-translations-editor"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-article-translations-editor-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-article-translations-editor.v1.json",
+    "solutionBlock": {
+      "overview": "The saved translations are one object keyed by language code, and the editor's two fields are a draft of the selected language. Selecting a language reloads the draft from the saved object; saving validates the trimmed draft and writes it back. The statuses and the count are derived from the saved object on every render.",
+      "approaches": [
+        {
+          "title": "Saved translations keyed by language, one draft for the selected one",
+          "prose": "1. Keep the saved translations in state as an object keyed by language code, starting from `ARTICLE.translations`. A language is translated when its saved title and body are both non-empty, which a small function decides for the list, the count and the missing note alike.\n2. Keep the selected language and the draft (the two field values) in state. Selecting a language sets all three from the saved object and clears the errors and the saved message, which is what drops an unsaved draft.\n3. On submit, prevent the page reload, trim the draft and validate the trimmed values: required title, at most 80 characters, required body. Show every error at once and keep the draft.\n4. When the draft is valid, write the trimmed values into the saved object under the selected code, put the trimmed values back in the fields, and show the saved message. The list and the count follow from the saved object on the next render.\n\n**Follow-ups an interviewer asks**\n- Unsaved changes: warn before switching languages, or keep drafts per language on purpose and mark them in the list.\n- The data model for a real CMS: articles, languages and translations as separate records, with a translation's source version so it can be flagged when the English text changes.\n- Right-to-left languages such as Arabic: set `dir=\"rtl\"` on the fields and test the layout.\n- Persistence: save through an API with a pending state and an error state, and keep the draft on failure.\n- Many languages: search and filter the list, and group languages by status.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type Translation = { title: string; body: string };\nexport type Language = { code: string; name: string };\n\n/** The language every article is written in first. */\nexport const SOURCE_LANGUAGE: Language = { code: 'en', name: 'English' };\n\n/** The 16 languages an article can be translated into, in the order the editor lists them; with English, 17. */\nexport const LANGUAGES: Language[] = [\n  { code: 'ar', name: 'Arabic' },\n  { code: 'de', name: 'German' },\n  { code: 'es', name: 'Spanish' },\n  { code: 'fr', name: 'French' },\n  { code: 'id', name: 'Indonesian' },\n  { code: 'it', name: 'Italian' },\n  { code: 'ja', name: 'Japanese' },\n  { code: 'ko', name: 'Korean' },\n  { code: 'nl', name: 'Dutch' },\n  { code: 'pl', name: 'Polish' },\n  { code: 'pt', name: 'Portuguese' },\n  { code: 'ru', name: 'Russian' },\n  { code: 'th', name: 'Thai' },\n  { code: 'tr', name: 'Turkish' },\n  { code: 'vi', name: 'Vietnamese' },\n  { code: 'zh', name: 'Chinese' },\n];\n\n/** A title may be at most this many characters long, counted after trimming. */\nexport const MAX_TITLE_LENGTH = 80;\n\n/** The article: its English text, and the translations saved so far by language code. */\nexport const ARTICLE: { source: Translation; translations: Record<string, Translation> } = {\n  source: {\n    title: 'Trading fees are changing',\n    body: 'From 1 January, spot trading fees drop to 0.08% for every account. Futures fees stay the same.',\n  },\n  translations: {\n    de: {\n      title: 'Die Handelsgebühren ändern sich',\n      body: 'Ab dem 1. Januar sinken die Spot-Handelsgebühren für alle Konten auf 0,08 %. Die Futures-Gebühren bleiben gleich.',\n    },\n    es: {\n      title: 'Las comisiones de trading cambian',\n      body: 'Desde el 1 de enero, las comisiones de trading al contado bajan al 0,08 % en todas las cuentas. Las de futuros no cambian.',\n    },\n    fr: {\n      title: 'Les frais de trading changent',\n      body: 'À partir du 1er janvier, les frais de trading au comptant passent à 0,08 % pour tous les comptes. Ceux des contrats à terme ne changent pas.',\n    },\n    it: { title: 'Le commissioni di trading cambiano', body: '' },\n    pt: {\n      title: 'As taxas de negociação vão mudar',\n      body: 'A partir de 1 de janeiro, as taxas de negociação à vista caem para 0,08% em todas as contas. As de futuros não mudam.',\n    },\n    tr: {\n      title: 'İşlem ücretleri değişiyor',\n      body: '1 Ocak itibarıyla spot işlem ücretleri tüm hesaplarda %0,08 oluyor. Vadeli işlem ücretleri aynı kalıyor.',\n    },\n  },\n};\n\ntype Errors = { title?: string; body?: string };\n\n/** A language counts as translated when its saved title and body are both non-empty. */\nfunction isTranslated(translation: Translation | undefined): boolean {\n  return !!translation && translation.title.trim() !== '' && translation.body.trim() !== '';\n}\n\nfunction validate(title: string, body: string): Errors {\n  const errors: Errors = {};\n  if (title === '') errors.title = 'Title is required.';\n  else if (title.length > MAX_TITLE_LENGTH) errors.title = `Title must be ${MAX_TITLE_LENGTH} characters or fewer.`;\n  if (body === '') errors.body = 'Body is required.';\n  return errors;\n}\n\nexport default function App() {\n  const [translations, setTranslations] = useState<Record<string, Translation>>(ARTICLE.translations);\n  const [selected, setSelected] = useState(LANGUAGES[0].code);\n  // The fields hold a draft of the selected language until it is saved.\n  const [title, setTitle] = useState(ARTICLE.translations[LANGUAGES[0].code]?.title ?? '');\n  const [body, setBody] = useState(ARTICLE.translations[LANGUAGES[0].code]?.body ?? '');\n  const [errors, setErrors] = useState<Errors>({});\n  const [savedName, setSavedName] = useState<string | null>(null);\n\n  const language = LANGUAGES.find((item) => item.code === selected)!;\n  const translatedCount = LANGUAGES.filter((item) => isTranslated(translations[item.code])).length;\n  const missing = !isTranslated(translations[selected]);\n\n  const select = (code: string) => {\n    setSelected(code);\n    setTitle(translations[code]?.title ?? '');\n    setBody(translations[code]?.body ?? '');\n    setErrors({});\n    setSavedName(null);\n  };\n\n  const save = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    const nextTitle = title.trim();\n    const nextBody = body.trim();\n    const found = validate(nextTitle, nextBody);\n    setErrors(found);\n    if (found.title || found.body) {\n      setSavedName(null);\n      return;\n    }\n    setTranslations((current) => ({ ...current, [selected]: { title: nextTitle, body: nextBody } }));\n    setTitle(nextTitle);\n    setBody(nextBody);\n    setSavedName(language.name);\n  };\n\n  return (\n    <main className=\"translations\">\n      <aside className=\"languages\">\n        <h1 className=\"languages-title\">Translations</h1>\n        <p className=\"progress\">\n          {translatedCount} of {LANGUAGES.length} translated\n        </p>\n        <ul className=\"language-list\">\n          {LANGUAGES.map((item) => (\n            <li key={item.code}>\n              <button\n                type=\"button\"\n                className=\"language\"\n                data-lang={item.code}\n                aria-current={item.code === selected ? 'true' : undefined}\n                onClick={() => select(item.code)}\n              >\n                <span className=\"language-name\">{item.name}</span>\n                <span className=\"language-status\">{isTranslated(translations[item.code]) ? 'Translated' : 'Missing'}</span>\n              </button>\n            </li>\n          ))}\n        </ul>\n      </aside>\n      <form className=\"editor\" noValidate onSubmit={save}>\n        <h2 className=\"editor-heading\">{language.name} translation</h2>\n        {missing && <p className=\"missing-note\">Not translated yet. The English text is shown for reference.</p>}\n        <section className=\"source\" aria-label={`${SOURCE_LANGUAGE.name} text`}>\n          <p className=\"source-label\">{SOURCE_LANGUAGE.name}</p>\n          <p className=\"source-title\">{ARTICLE.source.title}</p>\n          <p className=\"source-body\">{ARTICLE.source.body}</p>\n        </section>\n        <label className=\"field\">\n          <span className=\"field-label\">Title</span>\n          <input\n            className=\"title-input\"\n            value={title}\n            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setTitle(event.target.value)}\n          />\n        </label>\n        {errors.title && <p className=\"title-error\">{errors.title}</p>}\n        <label className=\"field\">\n          <span className=\"field-label\">Body</span>\n          <textarea\n            className=\"body-input\"\n            rows={5}\n            value={body}\n            onChange={(event: React.ChangeEvent<HTMLTextAreaElement>) => setBody(event.target.value)}\n          />\n        </label>\n        {errors.body && <p className=\"body-error\">{errors.body}</p>}\n        <button type=\"submit\" className=\"save\">\n          Save translation\n        </button>\n        {savedName && (\n          <p className=\"saved\" role=\"status\">\n            Saved the {savedName} translation.\n          </p>\n        )}\n      </form>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "React Translations Editor: Missing Languages and Validation",
+      "description": "Practise a React translations editor: a language list marked translated or missing, a progress count, the English text beside the fields, and validation on save."
+    }
   }
 ]

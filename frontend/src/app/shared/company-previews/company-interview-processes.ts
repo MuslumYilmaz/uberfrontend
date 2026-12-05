@@ -19182,6 +19182,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'A take-home brief: design and code a content management system for a site in up to 17 languages, where each article has some of its translations but not always all, with a user interface for entering the translations of an article, handed in as a public repository. The commenter declined it.',
         open: true,
         sources: [BINANCE_B7_HN_2022],
+        practice: { label: 'Article translations editor', path: '/react/coding/react-article-translations-editor' },
       },
     ],
     behaviouralQuestions: [

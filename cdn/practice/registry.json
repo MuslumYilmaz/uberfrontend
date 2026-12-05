@@ -9019,6 +9019,29 @@
     "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
   },
   {
+    "id": "react-article-translations-editor",
+    "family": "question",
+    "title": "Article Translations Editor: Missing Languages, Progress and Validation",
+    "route": "/react/coding/react-article-translations-editor",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build the translation screen of a small content management system in React: one article in English with translations into up to 16 other languages, a language list that marks each one translated or missing, a progress count, and an editor that loads a language next to the English text and validates on save.",
+    "tags": [
+      "react",
+      "forms",
+      "state",
+      "validation",
+      "lists",
+      "conditional-rendering",
+      "typescript"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-article-translations-editor"
+  },
+  {
     "id": "react-battery-site-layout",
     "family": "question",
     "title": "Battery Site Layout Planner (Take-Home Style)",

@@ -1786,6 +1786,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "coding",
+    "title": "Article Translations Editor: Missing Languages, Progress and Validation",
+    "route": "/react/coding/react-article-translations-editor"
+  },
+  {
+    "tech": "react",
+    "kind": "coding",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
     "route": "/react/coding/react-vanilla-dropdown-port"
   },

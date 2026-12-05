@@ -3946,7 +3946,10 @@
           "newUntil": "2022-08-29",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-article-translations-editor",
+            "access": "free"
+          },
           "answerGuide": null
         }
       ]

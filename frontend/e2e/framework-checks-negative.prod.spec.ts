@@ -118,6 +118,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['vue', 'vue-dialog-on-demand', 'premium'],
   ['react', 'react-calculator', 'premium'],
   ['react', 'react-dashboard-with-filters'],
+  ['react', 'react-article-translations-editor'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1185,6 +1186,18 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-uncontrolled-search.tsx', fails: ['dash-clear-filters'] },
   { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-clear-keeps-checkbox.tsx', fails: ['dash-clear-filters'] },
   { framework: 'react', id: 'react-dashboard-with-filters', fixture: 'react-dash-clear-keeps-selects.tsx', fails: ['dash-clear-filters'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-any-entry-counts.tsx', fails: ['tr-list', 'tr-open-missing', 'tr-save-new', 'tr-required', 'tr-title-length', 'tr-edit-existing', 'tr-failed-save'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-count-of-17.tsx', fails: ['tr-list', 'tr-save-new', 'tr-required', 'tr-title-length', 'tr-edit-existing', 'tr-failed-save'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-status-from-start.tsx', fails: ['tr-save-new', 'tr-title-length', 'tr-failed-save'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-source-prefilled.tsx', fails: ['tr-open-missing', 'tr-required', 'tr-switch-discards', 'tr-failed-save'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-note-always.tsx', fails: ['tr-open-translated', 'tr-save-new'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-untrimmed-checks.tsx', fails: ['tr-required', 'tr-title-length'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-length-off-by-one.tsx', fails: ['tr-title-length'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-partial-save.tsx', fails: ['tr-required', 'tr-failed-save'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-title-checked-before-trim.tsx', fails: ['tr-required', 'tr-title-length'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-drafts-kept.tsx', fails: ['tr-switch-discards', 'tr-failed-save'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-errors-kept.tsx', fails: ['tr-switch-discards'] },
+  { framework: 'react', id: 'react-article-translations-editor', fixture: 'react-translations-saved-message-kept.tsx', fails: ['tr-switch-discards'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

@@ -10378,6 +10378,60 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'react-article-translations-editor-saving',
+    questionId: 'react-article-translations-editor',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['saving', 'title over 80', 'refused save', 'without a title']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-article-translations-editor-saving',
+      title: 'Validate the trimmed draft, then save it or nothing',
+      why: buildProgressAwareWhy(snapshot, 'These checks save with empty, too long and spaced-out fields, then read the messages, the list and the count.'),
+      actions: [
+        'Trim both fields first, then check: a required title of at most 80 characters, and a required body.',
+        'With any error, show every message and save nothing, not even the field that passed.',
+        'Without one, store the trimmed values under the selected language and show `Saved the <Language> translation.`',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-article-translations-editor-selection',
+    questionId: 'react-article-translations-editor',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['selecting', 'missing language', 'marks each language']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-article-translations-editor-selection',
+      title: 'Load the selected language from what is saved',
+      why: buildProgressAwareWhy(snapshot, 'These checks click languages and read `aria-current`, the heading, the fields and the missing note.'),
+      actions: [
+        'A language is translated only when its saved title and body are both non-empty; Italian starts without a body.',
+        'Selecting a language loads its saved title and body, or empty fields, and clears the errors and the saved message.',
+        'Show the missing note only while the selected language is not translated.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-article-translations-editor-default',
+    questionId: 'react-article-translations-editor',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-article-translations-editor-default',
+      title: 'Keep the saved translations and a draft in state',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the language buttons, `.progress` and the editor fields.'),
+      actions: [
+        'Keep the saved translations in state, keyed by language code.',
+        'Keep the selected language and the two field values as a draft.',
+        'Derive each status and the count from the saved translations on every render.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
