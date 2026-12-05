@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "projectionVersion": "seo-content-v3",
-  "checkpointCommit": "c849d72d6c52f38669055f1c447126799da9e9f4",
+  "checkpointCommit": "f6e374032ebb89fbe4c3dc2547fb550fb2d74c14",
   "routes": {
     "/": {
-      "fingerprint": "236029f64bbd5b94239e2827c4fc4a262c90671fb3ad5f3014170cc1f2768a3c",
-      "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "fingerprint": "3ffb8038316040c717791201712098952755034fcd6208c61039e5845fe35ba4",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/angular/coding/angular-autocomplete-search-starter": {
       "fingerprint": "b25326be84dedaf70e167f762f424cecdb41db5e3bd9161972de9abcdbd3381d",
@@ -264,24 +264,24 @@
       "sourceCommit": "02fcc37ed0d52127842f679a71626dde948f9a5e"
     },
     "/coding": {
-      "fingerprint": "a6a5cf7995da70c11927852be74ac100da2330f64bc0d96e7cd603d506e3bd40",
-      "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "fingerprint": "1a78d3da90fc0fcdfaef6096a0035c2614efae8757ade1ce90cfcf94d4e57f47",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/companies": {
-      "fingerprint": "6b6660b89246ec262f48e628e046bb08edd856260e509d0a3ec2c04d46c4a950",
-      "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "fingerprint": "24385999a46bcc9df7de6b630bae701d3fc5eb33a128a989375b96b75b0f4893",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/companies/agoda/preview": {
-      "fingerprint": "45e1edf73f79e1ecc9966013a577cf458a07ac38a3e1090e37e102075fd19d9d",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+      "fingerprint": "9c98410be08cc079fee9342339472878b7b06120be8640815ea6fdafb648c622",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7723f214b141a026f62dfccebd8f45144f1b6e1c"
     },
     "/companies/airbnb/preview": {
-      "fingerprint": "9da9912d00d053d628920d9fc1f7ce95fc7cb9f2d23680fe44c7be62aa83bd71",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "2887ba01637851e43e85f6358958202bd4a70bdc"
+      "fingerprint": "71e2c74a8d4efa3c6d7c939d9169a40fa6a13725297b8c0418fd1d55deb7ccdb",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "702eb552065cc00f542b57d8590faca948c21968"
     },
     "/companies/airwallex/preview": {
       "fingerprint": "e9b5029dd6b8f0505acd388e9fdb3d0a10190607819645237fb1bade13c1559f",
@@ -289,9 +289,9 @@
       "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
     },
     "/companies/amazon/preview": {
-      "fingerprint": "791d7c33efdfe785b2bead23d3661b6db44cfc3be981820440bce055aaa18051",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+      "fingerprint": "c150a51302cae7e3adb7ca625a729e42944d47582220c75271ae323a8ad7dcea",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "782e4fa4b1dd34a0a059b5ca7aab9a0996bf4aac"
     },
     "/companies/anduril/preview": {
       "fingerprint": "c9ecd132f1d1c9a8ce6d49c9c104c9f53b41fa4b44c77d12f99e73bae875b5b2",
@@ -299,29 +299,29 @@
       "sourceCommit": "5c88f4fbc26b0da9f975e2b4fb31a0949c175b1f"
     },
     "/companies/apple/preview": {
-      "fingerprint": "423d88b88be2920898f45785535a5008c3c5eb0412d4736703831a40db39d026",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+      "fingerprint": "d1c656e1d502ace2d7178ee0559dc8ed5e62bea296dc9c4f7fde2daef0ed3bc6",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "67a213950df9d761d5bee85ca6eb2a4d0d280560"
     },
     "/companies/binance/preview": {
-      "fingerprint": "24d765e4805888423f889d180313fa1b4169971cbd9fbcfa24e9cf9b705ef008",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+      "fingerprint": "76e55454c37edeaca31a3c808dfb4c2ef022ea3634c8d0c5483c404250142ed1",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "6cf60f9baaf1a4c7480ffdeeace41ed58bb5aedd"
     },
     "/companies/booking-com/preview": {
-      "fingerprint": "921da4617823a1d139597d2b280c43b3a21beff9bc8679c1b7f00228fa05ed62",
-      "lastmod": "2026-12-02",
-      "sourceCommit": "a0a9f14a4d067b5a3609197d235a0c4ba63cd1d2"
+      "fingerprint": "99be23f998812e5b7c293ee1c4d86b70c9acd250adf68520d7f3398480455917",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "644ba082ff2365f6d06e518c588d4c0a5766ec33"
     },
     "/companies/bytedance/preview": {
-      "fingerprint": "94d40657c1a7371addf7a2308ff8a08a831e10553d7ea00616cf5a7c047a465e",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+      "fingerprint": "2e6434bb998ae5f6862ad590bc17c2da25b0c4221f620594edf903bfa04180e0",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "6a0e60f694bcf2d909856183578c60e7125784ee"
     },
     "/companies/capital-one/preview": {
-      "fingerprint": "38047c24668124417569c5ae3338d39d7bcd3ca5c0a406d13ad0f058634d0209",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "f57691d697552c36ba27ea13df1d3a346131ba6a"
+      "fingerprint": "7754c04c41bd67fac53b825a3da74ad6bb636cadbe6d800af722b456788f49e6",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "782e4fa4b1dd34a0a059b5ca7aab9a0996bf4aac"
     },
     "/companies/cloudflare/preview": {
       "fingerprint": "9b8c2c1b9a4b9b180ff22b835abb6a486406952ba6f2db5a32f772188abb2abb",
@@ -329,14 +329,14 @@
       "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
     },
     "/companies/crowdstrike/preview": {
-      "fingerprint": "8c98ae4bad791708e45f396128bb7e28ffc0dcf5f40db9808199b87c8f3c438f",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+      "fingerprint": "5f55bb9cb4c93e9c52b0ebf266e84b952868a4a9a03cfb1b71d932451ab41f2f",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "576c218c116ec7d72a180f96f96983e93b16edb9"
     },
     "/companies/datadog/preview": {
-      "fingerprint": "49ca02ac05b45c9f27f5811bbd93972a1ef430d56f9ce123d1faf403a9eb00d3",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "f57691d697552c36ba27ea13df1d3a346131ba6a"
+      "fingerprint": "6b57592c6dca2f439136290216130bec189b2b3da4926f48d34d8483361a7803",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "f8410a98df279df074dde91905d93380a47cf4ab"
     },
     "/companies/disney/preview": {
       "fingerprint": "10e509afea7f37cbfbe98e7e4b0a69a8dab2c976ef8c9b8a86d02b33b19b0b9e",
@@ -344,9 +344,9 @@
       "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
     },
     "/companies/elevenlabs/preview": {
-      "fingerprint": "acb899e399c22a1b29d38757cf95afca77d71b88c34354a07807a121892cddd6",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "7d91f43ec7311c0d30d8b1a6a731f3d111782940"
+      "fingerprint": "7f0cf41772e4339dcf256026e916836e93409dc0654bd414eb32a1eebac09075",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ab7caa52c2587fafd2d214faa5f9e60bbe3f2c62"
     },
     "/companies/gitlab/preview": {
       "fingerprint": "e057d384d0f88b261e68c45b2621ac973cce90d2a4111534c1df4fd88cd600c4",
@@ -354,9 +354,9 @@
       "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
     },
     "/companies/google/preview": {
-      "fingerprint": "5307fed466d3d94e8005ab7218d39b3204afbacac9ade2797dd7f8a73a2c7a6a",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+      "fingerprint": "3cd49d41fff153aa936c411874dc30aa2b0c40bf6ec72446725ba8c86ec008b7",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "df574c50d62e73235c8a57dbb8da21c169f12b99"
     },
     "/companies/intuit/preview": {
       "fingerprint": "b9916fac2345e1756860cc645a836cad8ef030d9960c8ad07fa850077c74736b",
@@ -369,14 +369,14 @@
       "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
     },
     "/companies/meta/preview": {
-      "fingerprint": "7e413fe07d14ad65078eddc544f51dc32e27c2a1cf3273c1d9e8bf52577f464b",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "e31baef53a9c4d825a833416c948ff08d885115f"
+      "fingerprint": "6cc2f24b7fde997ddd4599e6206db903c9561822ae2b97a86134fec6c43e9dd6",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7889025ae01c8a787ee61fe3c5299fd0185f0c3a"
     },
     "/companies/microsoft/preview": {
-      "fingerprint": "345bbf0b3b1756489cb6959b525b9e431638a4be6e4f3b7b03cbe43dd311b8c8",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
+      "fingerprint": "090babbd4fa3d8e5118a0c52ef40575062a0bc361003b2ad68ddbb6ef957f976",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/companies/netflix/preview": {
       "fingerprint": "28a64602d8639d2057792dcd1988e345f1cf0d5b2209e98c94990d9803956bc0",
@@ -394,49 +394,49 @@
       "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
     },
     "/companies/revolut/preview": {
-      "fingerprint": "72a92de72c53c12ef64d1e81464df2b5bb39e57f0b654ed1e9d2f7e4c77eea39",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "204f1deee6d78fafe0234f5f46df7870f9f61f89"
+      "fingerprint": "5fe4b2addb46c43762cdbfae09446e8df003983f7bdade8006c088326c940025",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "6a0e60f694bcf2d909856183578c60e7125784ee"
     },
     "/companies/servicenow/preview": {
-      "fingerprint": "3d1d2f47997cabb01269d1451821fc97061d7785dcfeb07fa59d94b453fc06fe",
+      "fingerprint": "cc91001db7b811177de00c03bfa30467cf12ca73fd62c2cd5773fd0ea498cf67",
       "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "sourceCommit": "2e6ccb4f8712b666688c1aa8fd36fb0e17bdf239"
     },
     "/companies/shopee/preview": {
-      "fingerprint": "4596e42783d093c83439d66198b30df5f04b69b391838cc5d2f513bfda799c97",
+      "fingerprint": "cb8ccf99d6ea6ed9e14f177350cc6ad1457db516ba327c367c1124e630b34a7b",
       "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "sourceCommit": "7ca62cdd142319c38a4ddcc85262288429498d57"
     },
     "/companies/spotify/preview": {
-      "fingerprint": "12835f68127fe5cf4c7b048a3c418cc286764dcadec26407c485b9492a831110",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+      "fingerprint": "ba630f0443704a60873f58ce8c4528cd901374011c0c55186319bf3de61052a7",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "b4adf36c7783ad26821b79f44511ca5e0957ce6f"
     },
     "/companies/stripe/preview": {
-      "fingerprint": "bfe15bd37a555b49e3a752e14ff3f193dddf0274561ed88b482ae79bf95f1fb7",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "2887ba01637851e43e85f6358958202bd4a70bdc"
+      "fingerprint": "1414995d8b7cad9e0cbf5592c26b489f38d134083c5907619be47590605f7fc5",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "79eee841abdc76fa30d835f651e9cf65cac84ea0"
     },
     "/companies/tesla/preview": {
-      "fingerprint": "e803c33bc5cd592310a84ff6c65f79c6f9425958e801cae4c51d84fd56fc36e3",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+      "fingerprint": "cc3ea5394b201be05bcad4731647510ae5a184f85913673ac5f47a65bef68bc4",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "e6c17ff3449ee2f780cf5334ea5ab37000ffff50"
     },
     "/companies/uber/preview": {
-      "fingerprint": "b025417040cd91afc482af63f9aa4c06aedf04f1515ddd5ea09a882f4ea17817",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "de847080563c8512de7af87d71d140a3294ddec2"
+      "fingerprint": "e9bd8e5bcea6879789a38e93bd1516e55622c219c594bd2c852ee3fd6514a540",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7723f214b141a026f62dfccebd8f45144f1b6e1c"
     },
     "/companies/verkada/preview": {
-      "fingerprint": "f60b76b083d0cc5a45686a15ae2b81aba6e67d4f00b4dd7048fe89e830dd4d4e",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "a921a86aada21270e549f686a458db3e2e1a93b0"
+      "fingerprint": "482b341a62ad673281dfce5067c7717e0f9fb42edab9b60d6428feeffc0fdb90",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "02fb27903a377b37e700a1ceddce16b07f4c65fa"
     },
     "/companies/walmart/preview": {
-      "fingerprint": "e624f6672281d29206c1e7ec8e7fd8f673ed619b76b5535d6b7338a99f4f6ce7",
-      "lastmod": "2026-12-03",
-      "sourceCommit": "e31baef53a9c4d825a833416c948ff08d885115f"
+      "fingerprint": "2981dc60669f98679dcdcfef8fc6f3ec4f722b2aed44511caa224879ff7b97bc",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "e6c17ff3449ee2f780cf5334ea5ab37000ffff50"
     },
     "/companies/waymo/preview": {
       "fingerprint": "efc28a5b15bcdbd7cd3f3b0afafd1f8d40ddfde6f9e57591b64197e1e6a12b88",
@@ -1054,9 +1054,9 @@
       "sourceCommit": "21f83b2fb959656de53c2f07454db06d2bb4d964"
     },
     "/interview-questions": {
-      "fingerprint": "15a678e1520a6f9d4b34815c563754be1eb7012ef4c7b29c943d737444d1c0c6",
-      "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "fingerprint": "d577e6037f030c4cd9c19bdbc630ccefcb4ce9a49bf2e9503dba708ffa78653d",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/interview-questions/essential": {
       "fingerprint": "b1f003f0bdefd9a059dff9d37f693196078df1c4e1890f6252b4ff6a59d9c530",
@@ -1072,6 +1072,16 @@
       "fingerprint": "dffb68c9bd42f1ad6264a7a2870c9da7bfffb5adbb4696246d0bf64575fe0741",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-best-time-to-buy-and-sell-stock": {
+      "fingerprint": "e2eb9277820f25abdca26411591413645ab4004419200dd53650e1bf29be4879",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "5c4ea88e5663005f04669e9ad5debb1560e7fe26"
+    },
+    "/javascript/coding/js-binary-search-toolkit": {
+      "fingerprint": "4869a19a9cae5e8f19b759421df0f72ef3b59f847b27ada4404903cab4ed9c41",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "a29314d8bffefd7be33d5fe8695410a5cc90436d"
     },
     "/javascript/coding/js-build-tree-from-flat-list": {
       "fingerprint": "9baad4b4854b2c453353cc8a60bb6ebbb8651a3c2978427d6c42a214af97a9a6",
@@ -1143,6 +1153,11 @@
       "lastmod": "2026-11-14",
       "sourceCommit": "8a6f4fc31e6b62446ffac4101fa68501c88b261d"
     },
+    "/javascript/coding/js-first-missing-positive": {
+      "fingerprint": "c48c3f1c8f642c68a494a48299fa1cccbc361568f2ce3b15268315270e9b4d06",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "5c4ef7af569a2f65960aa49e13be46914fc3cc13"
+    },
     "/javascript/coding/js-flatten-object-keys": {
       "fingerprint": "ff6777400baedcc8db09c709aa4737cf5ad0e09c0c83ba7770830d69e46f5880",
       "lastmod": "2026-12-01",
@@ -1178,10 +1193,25 @@
       "lastmod": "2026-10-21",
       "sourceCommit": "f91bbadd1546ea16b7b9e220a90d19065cae948e"
     },
+    "/javascript/coding/js-includes-and-array-callbacks": {
+      "fingerprint": "9384a14bfc7e8d30c4b418a972997033b46411a6805405d9f985c107375f6d3c",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "6b9ae1d6690050d244f1ec1b81d1e945e4c7330d"
+    },
     "/javascript/coding/js-is-object-empty": {
       "fingerprint": "9f22d535e5908f15ebc059485b38ff0150313792f621aaa32ed8732cf140edd3",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-k-diff-pairs-and-longest-run": {
+      "fingerprint": "7d1ed484260aa0d57d7054d61651f9dd6068d103cf24f3e36b5642454d3a0fea",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "fbbfa1bfbdcffad721e3fe6029d59213d28e1c0c"
+    },
+    "/javascript/coding/js-keypad-words-and-letter-case": {
+      "fingerprint": "a910a2373e7d3f69ef9b9aa828105fc00cef1fee74221af626e8efa0a9278521",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ebc5f2048fd6be512d1654fd92fb4e6c23c88a55"
     },
     "/javascript/coding/js-linked-list-merge-and-reverse": {
       "fingerprint": "4723f6c79ad69129cd0ff9cf42e8559f382133687ed559bd20874a3ff6b8a447",
@@ -1193,10 +1223,20 @@
       "lastmod": "2026-12-03",
       "sourceCommit": "6c8b7ebebf879c650e6d3a42a411cb5419dd2879"
     },
+    "/javascript/coding/js-matrix-diagonals-and-most-ones": {
+      "fingerprint": "65dce570764e6a9f3bf80107577de55822ec7d28e4ef93757a087bf352433f51",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "782e4fa4b1dd34a0a059b5ca7aab9a0996bf4aac"
+    },
     "/javascript/coding/js-measure-duration": {
       "fingerprint": "c6c23e1e26780cb9ea97be728d938deea6dbc1858d3a0bbc979abb5f4074fe30",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-next-greater-and-daily-temperatures": {
+      "fingerprint": "83975565103b97ece681557229739636cd52a49fbde3d13843532859ea3f41f2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "48b8387bb1ebf3ecdfcaf636f3e03507dd4a35a9"
     },
     "/javascript/coding/js-number-clamp": {
       "fingerprint": "28d38d3a86130778ad6adfdbcbdfc881c65b81722b66fdc5e9ea4c5c06b4cce7",
@@ -1218,6 +1258,16 @@
       "lastmod": "2026-11-22",
       "sourceCommit": "e99380575e56c33dafebaa4aaddd22a79ee19922"
     },
+    "/javascript/coding/js-primes-and-multiplication": {
+      "fingerprint": "76df564880c0556999c81a6d7e068f14e3dc27c567379b2a79d19fe998e04b7a",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "67a213950df9d761d5bee85ca6eb2a4d0d280560"
+    },
+    "/javascript/coding/js-product-of-others-and-rotate": {
+      "fingerprint": "8fbf5e6cf3a25bfaf83d6d79a15ad13c5d0fde2a573767d954a7a7d6a83c055b",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "fcf675830d1b9c9a5a87170d0786388d5c3f2d7c"
+    },
     "/javascript/coding/js-promise-any": {
       "fingerprint": "82309ff9624d98b3a37b4b6476fc7fd2d06c4f6eefb2e5e01512ee9703317241",
       "lastmod": "2026-11-12",
@@ -1228,6 +1278,16 @@
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
     },
+    "/javascript/coding/js-quicksort-ranks-and-k-smallest": {
+      "fingerprint": "1c8853d6444ccc0478ed425fda952e77f845e4c136352c1728405422637927ff",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "5f2a1d803ff47035ce3e55e66e1a44c39938cfc1"
+    },
+    "/javascript/coding/js-repeated-character-runs": {
+      "fingerprint": "71f24ec32f2c245928315b423921e733d3c60e8769b6560496abdaa4de373ac2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "262ec93d2ff43eb568128b6e6c37ea2dd1d0484e"
+    },
     "/javascript/coding/js-resolve-package-exports": {
       "fingerprint": "b638113bea926203aff32dc1b3cc389f3ef26e829cc738f958ce045bde7a0d7c",
       "lastmod": "2026-10-10",
@@ -1237,6 +1297,11 @@
       "fingerprint": "3c2541e0706d29b7f5a0875b59a65cd10a9282106a670e1c8b620b7b6ee9f788",
       "lastmod": "2026-10-15",
       "sourceCommit": "3ec118ac695b9f5a73211df6d6ce92f62964e36c"
+    },
+    "/javascript/coding/js-roman-numerals-and-number-words": {
+      "fingerprint": "f34fae7e1bf35cd617f908d7c00f34590d0018137077d0a286c42948c395112e",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "b4adf36c7783ad26821b79f44511ca5e0957ce6f"
     },
     "/javascript/coding/js-run-with-perf-budget": {
       "fingerprint": "02ac5c7769407a4a9be7ea7eb264fc910aa643d7e192efdda6e1a8a777fd1f86",
@@ -1273,6 +1338,16 @@
       "lastmod": "2026-11-25",
       "sourceCommit": "6d61223c5ec7dd5537bcd46b897f7214ab9bc5f5"
     },
+    "/javascript/coding/js-string-to-integer-and-nested-decode": {
+      "fingerprint": "b9464bf5c0cf2fc1d104bbfd11f1057d8179d18bfa379db1dc1f1bb7fc4b241f",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "edf76c727bcaf6e43ee05143e48009ca6bed90b9"
+    },
+    "/javascript/coding/js-subsets-and-permutations": {
+      "fingerprint": "8754bbf6f8d84146c1667a0d022a7712132d56e058a43d2f5ee7f0e7bfd56595",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "cfb4ce0daa21da54b61ca6a7358c8881cc1be03d"
+    },
     "/javascript/coding/js-sum-numbers": {
       "fingerprint": "ba9c74c50fe9e4318ae1aef67bb30013f02016f4c828232664d8bec3baf9a3a7",
       "lastmod": "2026-10-10",
@@ -1287,6 +1362,11 @@
       "fingerprint": "6ce8d5a74e087d4830136b9a47b6e54eef5707eb5c1edde9bdd298eb79ca4e49",
       "lastmod": "2026-12-01",
       "sourceCommit": "49645a91814232c1b73c076bf7681cd8c6e43815"
+    },
+    "/javascript/coding/js-tree-right-view-and-deepest-leaves": {
+      "fingerprint": "2c4b94b91ee819d9d399dc3e7752146e3e592035d4e4027c7feca37d960b30d7",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "2e6ccb4f8712b666688c1aa8fd36fb0e17bdf239"
     },
     "/javascript/coding/js-trim-by-hand": {
       "fingerprint": "63dc69fc08119ee785efe359e026071d025069fb8d156d3b2398d0079afc83b8",
@@ -1303,10 +1383,20 @@
       "lastmod": "2026-10-22",
       "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
     },
+    "/javascript/coding/js-valid-sudoku": {
+      "fingerprint": "8a1d6586379bcf4019325dda3286bef006ac21a603f1229e7c472baeace8b4b8",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ab7caa52c2587fafd2d214faa5f9e60bbe3f2c62"
+    },
     "/javascript/coding/js-validate-username": {
       "fingerprint": "b4c3fd09f2b0b4443b878c37f999481ff756d90cf3044acb36154060f1438e52",
       "lastmod": "2026-10-10",
       "sourceCommit": "cb3c37dade439faa7ec8084edef3674cfa8d0d28"
+    },
+    "/javascript/coding/js-ways-to-climb-stairs": {
+      "fingerprint": "8e80b8831aac670f7e0e5822787a3824003156f75fe0c991c29d514ed61bdf6a",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "9bc223140625ef1813355a55b64165f0eb133253"
     },
     "/javascript/debug/js-debug-async-race": {
       "fingerprint": "55eda3f54eb517d3eb7f01d30fec9feb9bd8658fc7c74b7dbb6876bfbef1e901",
@@ -1348,10 +1438,15 @@
       "lastmod": "2026-10-22",
       "sourceCommit": "7c0498a90a4671a4d7762db22fc867d1b0b1a233"
     },
-    "/javascript/interview-questions": {
-      "fingerprint": "0dbe4f961e8ba5dde54d8918252135493c87e10dda819558517fa5645c47936d",
+    "/javascript/debug/js-debug-storage-read-returns-nothing": {
+      "fingerprint": "1efd440580571e796dc80b22eb3997f3306173cdd56593bf1565e4a126812db2",
       "lastmod": "2026-12-04",
-      "sourceCommit": "c849d72d6c52f38669055f1c447126799da9e9f4"
+      "sourceCommit": "fb8e8d92d7028722dea1e886a6c7c937e4b229c2"
+    },
+    "/javascript/interview-questions": {
+      "fingerprint": "129f011904ca44ac789073bd0eb4f9085190a85ac7ff9b253e55c59ed5fe16e2",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "ab7caa52c2587fafd2d214faa5f9e60bbe3f2c62"
     },
     "/javascript/trivia/ai-streaming-data-handling": {
       "fingerprint": "4c3f528756c9a0c8be88d3d0d761225f36a0fa4afe9277c3fff6e4bedbafc769",
@@ -1563,6 +1658,11 @@
       "lastmod": "2026-10-19",
       "sourceCommit": "b8e35e82d08dc711f38ca756c7d1c01a3ddb704d"
     },
+    "/javascript/trivia/js-html2canvas-how-it-works": {
+      "fingerprint": "178283cd424ca4ecded43af718483f62cc98d36960924196f722792c3ada6af4",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "7ca62cdd142319c38a4ddcc85262288429498d57"
+    },
     "/javascript/trivia/js-http2-vs-http1-keep-alive": {
       "fingerprint": "d02c66973e4cea6f02aa7bfd5e545bfa7f0f483a0317a867c038e60bb52b38fb",
       "lastmod": "2026-12-01",
@@ -1728,6 +1828,11 @@
       "lastmod": "2026-10-19",
       "sourceCommit": "426f3799d83fe8af9a7c2fd0b8457dc9f78179a1"
     },
+    "/javascript/trivia/js-spa-oauth-token-storage": {
+      "fingerprint": "e3298a525c7f33ed5ddf123a5bdc0eb34038185853f5aecd3f7f4df01e318cd9",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "d4d73186a3dd76f322f1a3f47afc8bd9acde2769"
+    },
     "/javascript/trivia/js-spread-vs-rest-parameters": {
       "fingerprint": "5b68091e32cd793ac45aa737d08311eb562b8d54853aa4aba67822c970223cd5",
       "lastmod": "2026-10-12",
@@ -1883,6 +1988,11 @@
       "lastmod": "2026-11-28",
       "sourceCommit": "f0bdbb3f12ed3c15b137aea3cd5c913eeea7ec97"
     },
+    "/react/coding/react-article-translations-editor": {
+      "fingerprint": "a0d860f7e28630863ffecd4ea87710173e730106a059c374e49bbe6cc43249d9",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "6cf60f9baaf1a4c7480ffdeeace41ed58bb5aedd"
+    },
     "/react/coding/react-autocomplete-search-starter": {
       "fingerprint": "1fde047c91dcc8e7b57766e718a69ea0d36bae3772322daf6570b8be390a31e7",
       "lastmod": "2026-11-22",
@@ -1892,6 +2002,11 @@
       "fingerprint": "9c32c5d9e4ba6dcac6647e8dc6d7b489f8cadff15d191d338365b494d028b438",
       "lastmod": "2026-11-12",
       "sourceCommit": "baf1c58e60aa1937e949e384c50c4aa3bfab954b"
+    },
+    "/react/coding/react-dashboard-with-filters": {
+      "fingerprint": "2591aef953b1bb83361d681362be07d5bc5933bef676636d4e82a165ea94f622",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "02fb27903a377b37e700a1ceddce16b07f4c65fa"
     },
     "/react/coding/react-dice-roller": {
       "fingerprint": "a27ea3290b7a024e4952fe71e72e00d9a851987576028deb4b121ba978bcba86",
@@ -1929,9 +2044,9 @@
       "sourceCommit": "fef997fd8805c1304c5607d5a24f9eb012676a09"
     },
     "/react/interview-questions": {
-      "fingerprint": "6bad138e4881f6647e3772f17634122b1569167a6e1c12e1e1d5fe32d72dd44f",
-      "lastmod": "2026-12-01",
-      "sourceCommit": "4251b935988d750138e9724233ea008cc923c39f"
+      "fingerprint": "191d355cde6e5e091b5b4de4815f8d34a89f7534bae6e803d834a62e857c6c77",
+      "lastmod": "2026-12-05",
+      "sourceCommit": "e521c88bf1c98fc18c6a451ee8648e4db1d737c6"
     },
     "/react/trivia/react-18-whats-new": {
       "fingerprint": "69c4b20b943b5f773c8b79ca14dd65e024a275fab1fdd70cb368ea2ef3fecc8a",
@@ -2057,6 +2172,11 @@
       "fingerprint": "d05721013f64ac99712150bb3efd73af9df31c91fc033fe67dcdc338b8c25560",
       "lastmod": "2026-10-09",
       "sourceCommit": "12b9f739d541afc18d368170507011c56c39e081"
+    },
+    "/react/trivia/react-redux-connect-how-it-works": {
+      "fingerprint": "f47c762530c3e784ddf34d8964a7a2d8fa875aa2e449f9dcaae9a3e4017af864",
+      "lastmod": "2026-12-04",
+      "sourceCommit": "80217e8757eef81672ce43a0a48425e299263ccb"
     },
     "/react/trivia/react-render-nothing-return-value": {
       "fingerprint": "5bb2bd19d387b25619dedcca772fe5451afb11404d449eb793e7585cc81abab7",
