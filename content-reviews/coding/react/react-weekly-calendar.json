@@ -1,0 +1,57 @@
+{
+  "id": "react-weekly-calendar",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "3b933b480ef748f7a96f27ac4158d00c5f80fc1c9b2750af36348ab404f585b0",
+  "pageHash": "2c0948c6def0e3b19b7b86cecf61aba91d16aa816005430a54b59c53624ecfbe",
+  "checksHash": "84afe8e9be942bceb4fddf5e8f114a207e516155e338d1f64fc6a792a3fe4cbb",
+  "reviewedAt": "2026-12-04",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "The reviewer doubted that checks which seed the fake server through localStorage work for a solution that fetches in a layout effect. The runner fills the mocked storage before the app's scripts run, and the reviewer's own variant that fetches in useLayoutEffect passed all 15 checks.",
+    "A4": "Known gaps, not tested: no check observes the calls to fetchWeekEvents, so a fetch that is debounced and skips the weeks a quick series of clicks passes through goes unnoticed; and boxes are measured to within a pixel, so a gap of less than a pixel left outside the boxes passes. The other wrong solutions the reviews wrote fail a check and are kept as wrong-solution fixtures.",
+    "B1": "The haiku solver's guard against late answers compares the week captured in its effect with itself, so it never ignores an answer and fails the two late-answer checks. Ignoring late answers is stated in Task 2 and in two expected-behavior examples, and both sonnet solvers passed all 15 checks, so the page does not leave the rule out."
+  }
+}

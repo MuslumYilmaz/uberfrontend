@@ -10368,7 +10368,10 @@
           "newUntil": "2020-03-31",
           "open": true,
           "unlockable": false,
-          "practice": null,
+          "practice": {
+            "route": "/react/coding/react-weekly-calendar",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

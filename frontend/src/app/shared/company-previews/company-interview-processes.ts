@@ -6847,6 +6847,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Build a weekly calendar with no framework, only JavaScript, HTML and CSS: seven columns, one per day, filled with events from an API endpoint, with buttons for the previous and next week and a today button that returns to the current week. Events can start at any time, not only on the hour or half hour, and events in the same time slot sit side by side.',
         sources: [MICROSOFT_MS3],
+        practice: { label: 'Weekly calendar view (React)', path: '/react/coding/react-weekly-calendar' },
       },
       {
         id: 'react-step-form',

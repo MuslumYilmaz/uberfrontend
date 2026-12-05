@@ -175,6 +175,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-use-effect-once",
   "/react/coding/react-voice-service-wiring",
   "/react/coding/react-webhook-deliveries-four-tasks",
+  "/react/coding/react-weekly-calendar",
   "/react/trivia/react-phone-screen-search-bar-rehearsal",
   "/react/trivia/react-take-home-table-review-questions",
   "/system-design/ai-image-generation-mvp",

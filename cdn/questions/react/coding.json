@@ -47841,5 +47841,1396 @@
       "title": "React Form and Table: Validation, Sorting and Row Removal",
       "description": "Practise a React form and table: validate four fields on submit, add bookings as rows, sort by name or nights both ways, remove rows by id and show an empty message."
     }
+  },
+  {
+    "id": "react-weekly-calendar",
+    "title": "Weekly Calendar: Week Navigation, Minute Placement and Side-by-Side Events",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "state",
+      "async",
+      "layout",
+      "positioning",
+      "algorithms",
+      "typescript"
+    ],
+    "companies": [
+      "microsoft"
+    ],
+    "description": {
+      "summary": "Build a weekly calendar in React: seven day columns for the week that holds a fixed today, events loaded per week from a fake endpoint with a loading state, Previous week, Next week and Today buttons, events placed by their exact start and end minute, and events that overlap set side by side in lanes. The checks navigate, wait for the endpoint and measure each event's box in its day column. A 2020 Microsoft machine-coding round asked for a weekly calendar with no framework, with events from an API endpoint, week navigation and side-by-side events at any start time; this practice version builds it in React. Concepts: react, async state, layout, positioning.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`; the preview runs React 18 without StrictMode. Given: `TODAY` (2026-07-01, a Wednesday), the calendar's fixed today, which it uses instead of the real date, `DAY_START_MINUTES` (08:00), `PX_PER_MINUTE` (1), `COLUMN_WIDTH` (140), the date helpers `addDays`, `startOfWeek`, `dayLabel`, `weekLabel` and `minutesOf`, the fake endpoint `fetchWeekEvents(weekStart)`, which serves `DEFAULT_EVENTS` unless a check has given the server other events through `localStorage` (see `serverEvents`), the `EventBox` component, the toolbar with the Previous week, Today and Next week buttons and `h1.week-label`, an empty `div.week`, and `App.css`, which makes each `.day-body` 140 px wide and 720 px tall and positions `.event` absolutely inside it.",
+          "Task 1, the week: show the Monday-to-Sunday week that holds `TODAY` at first. `.week-label` reads `weekLabel` of the week's Monday, such as `29 Jun – 5 Jul 2026`. Inside `.week`, render one `section.day-column` per day, Monday first, with the date in `data-date`, an `h2.day-header` reading `dayLabel` of the date, such as `Mon 29 Jun`, and a `div.day-body`. Today's column has `aria-current=\"date\"`, and only it. Previous week and Next week move seven days back or forward. Today shows `TODAY`'s week again, and changes nothing while that week is already shown.",
+          "Task 2, loading: every time a week is shown, at the start and after each move to another week, call `fetchWeekEvents` with its Monday. A week shown and loaded before is loaded again in the same way, and its earlier events are not shown meanwhile. Until the answer arrives, `p.loading` reads `Loading events…` and the page holds no `.event`, not even a hidden one; then render each event in its own day's `.day-body`, with `EventBox` or the same markup: `div.event` with the event's id in `data-id`, the title in `.event-title` and `start–end` in `.event-time`, such as `09:15–10:40`. An answer for a week that is no longer shown is ignored, whether it arrives before or after the shown week's own answer. The endpoint answers in 600 ms, except for the week after `TODAY`'s week, which takes 1500 ms.",
+          "Task 3, placement: an event's box sits inside its `.day-body` with its top `(start − 08:00)` minutes and its height `(end − start)` minutes from the top, at one pixel per minute, so 09:15 to 10:40 is 75 px down and 85 px tall. An event that overlaps no other fills the column: left 0, 140 px wide.",
+          "Task 4, overlaps: two events overlap when each starts before the other ends; an event that starts as another ends does not overlap it. In each day, events that overlap one another, directly or through a chain of overlaps, form a group. Take a group's events by start time, the longer first on a tie, and put each in the leftmost lane that is free when it starts: a lane is free once its last event has ended. Every event of the group, the first one included, is as wide as the column divided by the number of lanes the whole group uses, and its left edge is its lane number times that width. Any gap between events belongs inside an event's box, as padding, not outside it."
+        ],
+        "expectedBehavior": [
+          "The page opens on `29 Jun – 5 Jul 2026`, with Wednesday 1 July marked, `Loading events…` for 600 ms, then 22 events.",
+          "Design review, 09:15 to 10:40 on Monday, is 75 px down, 85 px tall and 140 px wide.",
+          "On Tuesday, Sprint planning (10:00 to 11:30) and Vendor call (10:30 to 12:00) are 70 px wide each, at left 0 and 70.",
+          "On Wednesday, Workshop, One-to-one and Interview all overlap, so each is a third of the column, in that order, Workshop included, although it starts before the other two.",
+          "On Thursday, Triage (09:00 to 10:00) overlaps Code review (09:30 to 11:00), which overlaps Pairing (10:00 to 11:30); the group needs two lanes, so all three are 70 px wide, and Pairing, which starts as Triage ends, takes Triage's lane 0.",
+          "On Friday, Demo ends at 15:00 as Retro starts, so both fill the column.",
+          "Two weeks back, `15 – 21 Jun 2026` has no events: once its answer arrives, the loading message goes and no event shows.",
+          "Next week, then Previous week before the slow answer arrives: the calendar shows `Loading events…` again, then this week's events, and the late answer for next week changes nothing.",
+          "Previous week, Next week and Next week in quick succession: the answers for the two weeks passed through arrive while next week is still loading and change nothing; the page shows `Loading events…` and no event until next week's own answer.",
+          "Events a check gives the server follow the same rules. A 13:00 to 16:00 event with events at 13:10 to 13:40, 13:20 to 13:50 and 14:00 to 14:30 is one group of three lanes, and the 14:00 event takes lane 1, the leftmost free one. Of two events that both start at 09:00, the one that ends at 10:00 takes lane 0 and the one that ends at 09:15 lane 1."
+        ],
+        "implementationNotes": [
+          "The checks click the three buttons, wait for the endpoint, read the label, the headers, `data-date` and `aria-current`, and measure each `.event`'s box from the top-left corner of its day's `.day-body`, to within a pixel, in a 1200 by 1000 px preview. The loading message counts as gone once no visible element reads `Loading events…`, so removing it or hiding it both work.",
+          "Some checks give the fake server other events through `localStorage` before the page loads, so a layout that follows the rules places them too, while one built around the default events does not."
+        ],
+        "techFocus": [
+          "Fetching per week with a loading state",
+          "Ignoring late answers",
+          "Placing boxes from times",
+          "Lanes for overlapping events"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "cal-week-columns",
+        "name": "Opens on the Monday-to-Sunday week that holds today, with seven dated columns and today marked",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".day-column",
+            "count": 7,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "29 Jun – 5 Jul 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 29 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 5 Jul",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day-column",
+            "index": 0,
+            "attribute": "data-date",
+            "expected": "2026-06-29"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".day-column",
+            "index": 6,
+            "attribute": "data-date",
+            "expected": "2026-07-05"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Wed 1 Jul",
+            "match": "equals",
+            "index": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[aria-current=\"date\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-01\"][aria-current=\"date\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "cal-loads-week",
+        "name": "Shows Loading events… until the week's events arrive, then each event in its own day",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Loading events…"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-06-29\"] .day-body .event",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-06-30\"] .day-body .event",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-01\"] .day-body .event",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-02\"] .day-body .event",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-03\"] .day-body .event",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-04\"] .day-body .event",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-05\"] .day-body .event",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".event[data-id=\"e1\"] .event-title",
+            "text": "Design review",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".event[data-id=\"e1\"] .event-time",
+            "text": "09:15–10:40",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "cal-minute-placement",
+        "name": "Places an event by its start and end minute, not only on the hour",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-29\"] .day-body"
+            },
+            "top": 75,
+            "height": 85,
+            "left": 0,
+            "width": 140
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e12\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-04\"] .day-body"
+            },
+            "top": 125,
+            "height": 15,
+            "left": 0,
+            "width": 140
+          }
+        ]
+      },
+      {
+        "id": "cal-two-overlap",
+        "name": "Two events that overlap sit side by side, half the column each",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-30\"] .day-body"
+            },
+            "top": 120,
+            "height": 90,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e3\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-30\"] .day-body"
+            },
+            "top": 150,
+            "height": 90,
+            "left": 70,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e18\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-05\"] .day-body"
+            },
+            "top": 60,
+            "height": 60,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e19\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-05\"] .day-body"
+            },
+            "top": 80,
+            "height": 60,
+            "left": 70,
+            "width": 70
+          }
+        ]
+      },
+      {
+        "id": "cal-three-overlap",
+        "name": "Three events that all overlap take a third of the column each, in start order",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e4\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 300,
+            "height": 120,
+            "left": 0,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e5\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 330,
+            "height": 30,
+            "left": 46.67,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e6\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 345,
+            "height": 45,
+            "left": 93.33,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e20\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-05\"] .day-body"
+            },
+            "top": 300,
+            "height": 60,
+            "left": 0,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e21\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-05\"] .day-body"
+            },
+            "top": 315,
+            "height": 30,
+            "left": 46.67,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e22\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-05\"] .day-body"
+            },
+            "top": 330,
+            "height": 60,
+            "left": 93.33,
+            "width": 46.67
+          }
+        ]
+      },
+      {
+        "id": "cal-chained-overlap",
+        "name": "Events linked through a chain of overlaps share lanes, and a later event reuses a lane that has come free",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e7\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 60,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e8\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 90,
+            "left": 70,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e9\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 120,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e13\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 30,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e14\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 60,
+            "left": 70,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e15\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 105,
+            "left": 0,
+            "width": 70
+          }
+        ]
+      },
+      {
+        "id": "cal-touching-events",
+        "name": "An event that starts as another ends does not overlap it, so both fill the column",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e10\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 360,
+            "height": 60,
+            "left": 0,
+            "width": 140
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e11\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 420,
+            "height": 60,
+            "left": 0,
+            "width": 140
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e16\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-04\"] .day-body"
+            },
+            "top": 180,
+            "height": 60,
+            "left": 0,
+            "width": 140
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"e17\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-04\"] .day-body"
+            },
+            "top": 240,
+            "height": 30,
+            "left": 0,
+            "width": 140
+          }
+        ]
+      },
+      {
+        "id": "cal-free-lanes",
+        "name": "With events the checks give the server, a group of overlapping events stays one group until its last event ends, and a later event takes the leftmost lane that is free",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "calendar-server-events": "[{\"id\":\"s1\",\"title\":\"Offsite\",\"date\":\"2026-06-29\",\"start\":\"13:00\",\"end\":\"16:00\"},{\"id\":\"s2\",\"title\":\"Badges\",\"date\":\"2026-06-29\",\"start\":\"13:10\",\"end\":\"13:40\"},{\"id\":\"s3\",\"title\":\"Catering\",\"date\":\"2026-06-29\",\"start\":\"13:20\",\"end\":\"13:50\"},{\"id\":\"s4\",\"title\":\"Debrief\",\"date\":\"2026-06-29\",\"start\":\"14:00\",\"end\":\"14:30\"},{\"id\":\"t1\",\"title\":\"Standup\",\"date\":\"2026-06-30\",\"start\":\"09:00\",\"end\":\"09:15\"},{\"id\":\"t2\",\"title\":\"Planning\",\"date\":\"2026-06-30\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"t3\",\"title\":\"Review\",\"date\":\"2026-06-30\",\"start\":\"15:00\",\"end\":\"15:30\"},{\"id\":\"t4\",\"title\":\"Workshop\",\"date\":\"2026-06-30\",\"start\":\"15:00\",\"end\":\"17:00\"},{\"id\":\"w1\",\"title\":\"Alpha\",\"date\":\"2026-07-01\",\"start\":\"10:00\",\"end\":\"11:00\"},{\"id\":\"w2\",\"title\":\"Bravo\",\"date\":\"2026-07-01\",\"start\":\"10:10\",\"end\":\"11:00\"},{\"id\":\"w3\",\"title\":\"Charlie\",\"date\":\"2026-07-01\",\"start\":\"10:20\",\"end\":\"11:00\"},{\"id\":\"w4\",\"title\":\"Delta\",\"date\":\"2026-07-01\",\"start\":\"10:30\",\"end\":\"11:00\"},{\"id\":\"x1\",\"title\":\"Kickoff\",\"date\":\"2026-07-02\",\"start\":\"13:00\",\"end\":\"13:50\"},{\"id\":\"x2\",\"title\":\"Hiring sync\",\"date\":\"2026-07-02\",\"start\":\"13:10\",\"end\":\"13:40\"},{\"id\":\"x3\",\"title\":\"Deep work\",\"date\":\"2026-07-02\",\"start\":\"13:15\",\"end\":\"16:00\"},{\"id\":\"x4\",\"title\":\"Retro prep\",\"date\":\"2026-07-02\",\"start\":\"14:00\",\"end\":\"14:30\"},{\"id\":\"y1\",\"title\":\"Breakfast\",\"date\":\"2026-07-03\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"y2\",\"title\":\"Briefing\",\"date\":\"2026-07-03\",\"start\":\"10:00\",\"end\":\"11:00\"},{\"id\":\"y3\",\"title\":\"Call\",\"date\":\"2026-07-03\",\"start\":\"10:30\",\"end\":\"11:30\"}]"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 19,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"s1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-29\"] .day-body"
+            },
+            "top": 300,
+            "height": 180,
+            "left": 0,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"s2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-29\"] .day-body"
+            },
+            "top": 310,
+            "height": 30,
+            "left": 46.67,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"s3\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-29\"] .day-body"
+            },
+            "top": 320,
+            "height": 30,
+            "left": 93.33,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"s4\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-29\"] .day-body"
+            },
+            "top": 360,
+            "height": 30,
+            "left": 46.67,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"w1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 120,
+            "height": 60,
+            "left": 0,
+            "width": 35
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"w2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 130,
+            "height": 50,
+            "left": 35,
+            "width": 35
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"w3\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 140,
+            "height": 40,
+            "left": 70,
+            "width": 35
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"w4\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-01\"] .day-body"
+            },
+            "top": 150,
+            "height": 30,
+            "left": 105,
+            "width": 35
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"x1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 300,
+            "height": 50,
+            "left": 0,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"x2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 310,
+            "height": 30,
+            "left": 46.67,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"x3\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 315,
+            "height": 165,
+            "left": 93.33,
+            "width": 46.67
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"x4\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-02\"] .day-body"
+            },
+            "top": 360,
+            "height": 30,
+            "left": 0,
+            "width": 46.67
+          }
+        ]
+      },
+      {
+        "id": "cal-touching-groups",
+        "name": "With events the checks give the server, an event that starts as another ends begins a new group instead of sharing its lanes",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "calendar-server-events": "[{\"id\":\"s1\",\"title\":\"Offsite\",\"date\":\"2026-06-29\",\"start\":\"13:00\",\"end\":\"16:00\"},{\"id\":\"s2\",\"title\":\"Badges\",\"date\":\"2026-06-29\",\"start\":\"13:10\",\"end\":\"13:40\"},{\"id\":\"s3\",\"title\":\"Catering\",\"date\":\"2026-06-29\",\"start\":\"13:20\",\"end\":\"13:50\"},{\"id\":\"s4\",\"title\":\"Debrief\",\"date\":\"2026-06-29\",\"start\":\"14:00\",\"end\":\"14:30\"},{\"id\":\"t1\",\"title\":\"Standup\",\"date\":\"2026-06-30\",\"start\":\"09:00\",\"end\":\"09:15\"},{\"id\":\"t2\",\"title\":\"Planning\",\"date\":\"2026-06-30\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"t3\",\"title\":\"Review\",\"date\":\"2026-06-30\",\"start\":\"15:00\",\"end\":\"15:30\"},{\"id\":\"t4\",\"title\":\"Workshop\",\"date\":\"2026-06-30\",\"start\":\"15:00\",\"end\":\"17:00\"},{\"id\":\"w1\",\"title\":\"Alpha\",\"date\":\"2026-07-01\",\"start\":\"10:00\",\"end\":\"11:00\"},{\"id\":\"w2\",\"title\":\"Bravo\",\"date\":\"2026-07-01\",\"start\":\"10:10\",\"end\":\"11:00\"},{\"id\":\"w3\",\"title\":\"Charlie\",\"date\":\"2026-07-01\",\"start\":\"10:20\",\"end\":\"11:00\"},{\"id\":\"w4\",\"title\":\"Delta\",\"date\":\"2026-07-01\",\"start\":\"10:30\",\"end\":\"11:00\"},{\"id\":\"x1\",\"title\":\"Kickoff\",\"date\":\"2026-07-02\",\"start\":\"13:00\",\"end\":\"13:50\"},{\"id\":\"x2\",\"title\":\"Hiring sync\",\"date\":\"2026-07-02\",\"start\":\"13:10\",\"end\":\"13:40\"},{\"id\":\"x3\",\"title\":\"Deep work\",\"date\":\"2026-07-02\",\"start\":\"13:15\",\"end\":\"16:00\"},{\"id\":\"x4\",\"title\":\"Retro prep\",\"date\":\"2026-07-02\",\"start\":\"14:00\",\"end\":\"14:30\"},{\"id\":\"y1\",\"title\":\"Breakfast\",\"date\":\"2026-07-03\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"y2\",\"title\":\"Briefing\",\"date\":\"2026-07-03\",\"start\":\"10:00\",\"end\":\"11:00\"},{\"id\":\"y3\",\"title\":\"Call\",\"date\":\"2026-07-03\",\"start\":\"10:30\",\"end\":\"11:30\"}]"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 19,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"y1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 60,
+            "height": 60,
+            "left": 0,
+            "width": 140
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"y2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 120,
+            "height": 60,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"y3\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-03\"] .day-body"
+            },
+            "top": 150,
+            "height": 60,
+            "left": 70,
+            "width": 70
+          }
+        ]
+      },
+      {
+        "id": "cal-start-ties",
+        "name": "Overlapping events that start at the same minute are taken longest first",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "calendar-server-events": "[{\"id\":\"s1\",\"title\":\"Offsite\",\"date\":\"2026-06-29\",\"start\":\"13:00\",\"end\":\"16:00\"},{\"id\":\"s2\",\"title\":\"Badges\",\"date\":\"2026-06-29\",\"start\":\"13:10\",\"end\":\"13:40\"},{\"id\":\"s3\",\"title\":\"Catering\",\"date\":\"2026-06-29\",\"start\":\"13:20\",\"end\":\"13:50\"},{\"id\":\"s4\",\"title\":\"Debrief\",\"date\":\"2026-06-29\",\"start\":\"14:00\",\"end\":\"14:30\"},{\"id\":\"t1\",\"title\":\"Standup\",\"date\":\"2026-06-30\",\"start\":\"09:00\",\"end\":\"09:15\"},{\"id\":\"t2\",\"title\":\"Planning\",\"date\":\"2026-06-30\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"t3\",\"title\":\"Review\",\"date\":\"2026-06-30\",\"start\":\"15:00\",\"end\":\"15:30\"},{\"id\":\"t4\",\"title\":\"Workshop\",\"date\":\"2026-06-30\",\"start\":\"15:00\",\"end\":\"17:00\"},{\"id\":\"w1\",\"title\":\"Alpha\",\"date\":\"2026-07-01\",\"start\":\"10:00\",\"end\":\"11:00\"},{\"id\":\"w2\",\"title\":\"Bravo\",\"date\":\"2026-07-01\",\"start\":\"10:10\",\"end\":\"11:00\"},{\"id\":\"w3\",\"title\":\"Charlie\",\"date\":\"2026-07-01\",\"start\":\"10:20\",\"end\":\"11:00\"},{\"id\":\"w4\",\"title\":\"Delta\",\"date\":\"2026-07-01\",\"start\":\"10:30\",\"end\":\"11:00\"},{\"id\":\"x1\",\"title\":\"Kickoff\",\"date\":\"2026-07-02\",\"start\":\"13:00\",\"end\":\"13:50\"},{\"id\":\"x2\",\"title\":\"Hiring sync\",\"date\":\"2026-07-02\",\"start\":\"13:10\",\"end\":\"13:40\"},{\"id\":\"x3\",\"title\":\"Deep work\",\"date\":\"2026-07-02\",\"start\":\"13:15\",\"end\":\"16:00\"},{\"id\":\"x4\",\"title\":\"Retro prep\",\"date\":\"2026-07-02\",\"start\":\"14:00\",\"end\":\"14:30\"},{\"id\":\"y1\",\"title\":\"Breakfast\",\"date\":\"2026-07-03\",\"start\":\"09:00\",\"end\":\"10:00\"},{\"id\":\"y2\",\"title\":\"Briefing\",\"date\":\"2026-07-03\",\"start\":\"10:00\",\"end\":\"11:00\"},{\"id\":\"y3\",\"title\":\"Call\",\"date\":\"2026-07-03\",\"start\":\"10:30\",\"end\":\"11:30\"}]"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 19,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"t2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-30\"] .day-body"
+            },
+            "top": 60,
+            "height": 60,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"t1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-30\"] .day-body"
+            },
+            "top": 60,
+            "height": 15,
+            "left": 70,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"t4\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-30\"] .day-body"
+            },
+            "top": 420,
+            "height": 120,
+            "left": 0,
+            "width": 70
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"t3\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-30\"] .day-body"
+            },
+            "top": 420,
+            "height": 30,
+            "left": 70,
+            "width": 70
+          }
+        ]
+      },
+      {
+        "id": "cal-next-week",
+        "name": "Next week shows the following week, loading it before its events show",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next week"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "6 – 12 Jul 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 6 Jul",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 12 Jul",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[aria-current=\"date\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 2,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"n1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-06\"] .day-body"
+            },
+            "top": 0,
+            "height": 45,
+            "left": 0,
+            "width": 140
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"n2\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-07-08\"] .day-body"
+            },
+            "top": 660,
+            "height": 60
+          }
+        ]
+      },
+      {
+        "id": "cal-previous-weeks",
+        "name": "Previous week goes back a week at a time, and a week without events shows none once loaded",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous week"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "22 – 28 Jun 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 22 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 28 Jun",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 1,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectBox",
+            "selector": ".event[data-id=\"p1\"]",
+            "than": {
+              "selector": ".day-column[data-date=\"2026-06-26\"] .day-body"
+            },
+            "top": 500,
+            "height": 45
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous week"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "15 – 21 Jun 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 15 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 21 Jun",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "text": "Loading events…"
+            },
+            "count": 0,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "cal-today",
+        "name": "Today returns to today's week from weeks back or ahead and loads it again, and changes nothing while today's week is shown",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous week"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 1,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous week"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "15 – 21 Jun 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 15 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 21 Jun",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "text": "Loading events…"
+            },
+            "count": 0,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Today"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "29 Jun – 5 Jul 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 29 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 5 Jul",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".day-column[data-date=\"2026-07-01\"][aria-current=\"date\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Today"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Loading events…"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 22
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next week"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Today"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "29 Jun – 5 Jul 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 29 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 5 Jul",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          }
+        ]
+      },
+      {
+        "id": "cal-late-answer",
+        "name": "An answer that arrives after the week has changed is ignored, and a week shown again is loaded again",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next week"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous week"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "29 Jun – 5 Jul 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 29 Jun",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 5 Jul",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "wait",
+            "durationMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 22
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event[data-id=\"n1\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "29 Jun – 5 Jul 2026",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "cal-stale-while-loading",
+        "name": "Moving through several weeks quickly ends on the last week's own events, with nothing shown from the weeks passed through",
+        "viewport": {
+          "width": 1200,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 22,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous week"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next week"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next week"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".week-label",
+            "text": "6 – 12 Jul 2026",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Mon 6 Jul",
+            "match": "equals",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".day-header",
+            "text": "Sun 12 Jul",
+            "match": "equals",
+            "index": 6
+          },
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 700
+          },
+          {
+            "type": "waitForText",
+            "selector": ".loading",
+            "text": "Loading events…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".event",
+            "count": 2,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event[data-id=\"n1\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event[data-id=\"p1\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".event[data-id=\"e1\"]",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-weekly-calendar.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-weekly-calendar"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-weekly-calendar-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-weekly-calendar.v1.json",
+    "premiumPreview": {
+      "summary": "Build a weekly calendar in React: navigate weeks, load each week's events from a fake endpoint with a loading state, ignore late answers, place events by their exact minutes, and set overlapping events side by side.",
+      "learningOutcomes": [
+        "Fetch data per week in an effect and drop answers for a week no longer shown.",
+        "Turn start and end times into pixel positions inside a day column.",
+        "Group overlapping events and give each the leftmost free lane.",
+        "Keep date logic in UTC so no time zone shifts a day."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The shown week's Monday and its events (or `null` while they load) are the only state. An effect fetches whenever the Monday changes and drops a late answer through its cleanup. Each day's events go through `layoutDay`, which forms groups of overlapping events, gives each the leftmost free lane, and turns minutes into a box.",
+      "approaches": [
+        {
+          "title": "A week in state, an effect per week, and a lane layout per day",
+          "prose": "1. Keep the shown week's Monday in state, starting at `startOfWeek(TODAY)`, and the events as `null` while loading. The buttons call one `goTo`, which does nothing for the week already shown and otherwise sets the events to `null` and the new Monday.\n2. An effect keyed on the Monday calls `fetchWeekEvents`. Its cleanup flips a flag, so an answer that arrives after the Monday changed is dropped: the slow next week can no longer overwrite this week.\n3. Render seven columns from the Monday with `addDays`, a header from `dayLabel`, and `aria-current=\"date\"` on `TODAY`'s column.\n4. `layoutDay` sorts a day's events by start (longer first on a tie). It keeps the end of each lane; an event takes the first lane whose end is at or before its start, or opens a new one. When an event starts at or after the end of everything in the current group, the group is finished: each of its events gets the column width divided by the group's lanes, and its lane times that width as its left edge.\n5. Top and height come straight from the minutes: `(start − 08:00) × 1 px` and `(end − start) × 1 px`.\n\n**Follow-ups an interviewer asks**\n- Events that cross midnight or span days: split them per day, or draw an all-day row above the grid.\n- A current-time line, kept up to date with an interval that the effect clears.\n- Time zones: store events in UTC and place them in the viewer's zone, and test a daylight saving change.\n- Dragging an event to move it, snapping to 15 minutes.\n- In plain JavaScript, as the round asked: the same `layoutDay` works unchanged; render each week into the columns with absolutely positioned elements, and keep a request counter so a late answer can be recognised and dropped.",
+          "codeJs": "import React, { useEffect, useState } from 'react';\nimport './App.css';\n\nexport type CalendarEvent = { id: string; title: string; date: string; start: string; end: string };\n\n/** The day the calendar treats as today. It is fixed, so the page always opens on the same week; it is a Wednesday. */\nexport const TODAY = '2026-07-01';\n\n/** The grid covers 08:00 to 20:00 at one pixel per minute, so a day's `.day-body` is 720 px tall. */\nexport const DAY_START_MINUTES = 8 * 60;\nexport const PX_PER_MINUTE = 1;\n\n/** A day's `.day-body` is 140 px wide; App.css sets the same width. */\nexport const COLUMN_WIDTH = 140;\n\n/** The events the fake server knows when a check gives it none. Each starts and ends on its own day, inside 08:00 to 20:00. */\nconst DEFAULT_EVENTS: CalendarEvent[] = [\n  { id: 'e1', title: 'Design review', date: '2026-06-29', start: '09:15', end: '10:40' },\n  { id: 'e2', title: 'Sprint planning', date: '2026-06-30', start: '10:00', end: '11:30' },\n  { id: 'e3', title: 'Vendor call', date: '2026-06-30', start: '10:30', end: '12:00' },\n  { id: 'e4', title: 'Workshop', date: '2026-07-01', start: '13:00', end: '15:00' },\n  { id: 'e5', title: 'One-to-one', date: '2026-07-01', start: '13:30', end: '14:00' },\n  { id: 'e6', title: 'Interview', date: '2026-07-01', start: '13:45', end: '14:30' },\n  { id: 'e7', title: 'Triage', date: '2026-07-02', start: '09:00', end: '10:00' },\n  { id: 'e8', title: 'Code review', date: '2026-07-02', start: '09:30', end: '11:00' },\n  { id: 'e9', title: 'Pairing', date: '2026-07-02', start: '10:00', end: '11:30' },\n  { id: 'e10', title: 'Demo', date: '2026-07-03', start: '14:00', end: '15:00' },\n  { id: 'e11', title: 'Retro', date: '2026-07-03', start: '15:00', end: '16:00' },\n  { id: 'e12', title: 'Gym', date: '2026-07-04', start: '10:05', end: '10:20' },\n  { id: 'e13', title: 'Inbox zero', date: '2026-07-03', start: '08:30', end: '09:30' },\n  { id: 'e14', title: 'Roadmap', date: '2026-07-03', start: '09:00', end: '10:00' },\n  { id: 'e15', title: 'Coffee chat', date: '2026-07-03', start: '09:45', end: '10:15' },\n  { id: 'e16', title: 'Swim', date: '2026-07-04', start: '11:00', end: '12:00' },\n  { id: 'e17', title: 'Lunch', date: '2026-07-04', start: '12:00', end: '12:30' },\n  { id: 'e18', title: 'Brunch', date: '2026-07-05', start: '09:00', end: '10:00' },\n  { id: 'e19', title: 'Call home', date: '2026-07-05', start: '09:20', end: '10:20' },\n  { id: 'e20', title: 'Board game', date: '2026-07-05', start: '13:00', end: '14:00' },\n  { id: 'e21', title: 'Walk', date: '2026-07-05', start: '13:15', end: '13:45' },\n  { id: 'e22', title: 'Reading', date: '2026-07-05', start: '13:30', end: '14:30' },\n  { id: 'n1', title: 'Board prep', date: '2026-07-06', start: '08:00', end: '08:45' },\n  { id: 'n2', title: 'Release party', date: '2026-07-08', start: '19:00', end: '20:00' },\n  { id: 'p1', title: 'Quarterly review', date: '2026-06-26', start: '16:20', end: '17:05' },\n];\n\nconst MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\nconst WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];\n\nfunction parts(date: string): [number, number, number] {\n  const [year, month, day] = date.split('-').map(Number);\n  return [year, month, day];\n}\n\n/** Dates are 'YYYY-MM-DD' strings. The helpers count in UTC, so no time zone can shift a day. */\nexport function addDays(date: string, days: number): string {\n  const [year, month, day] = parts(date);\n  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);\n}\n\n/** The Monday of the week that holds `date`. */\nexport function startOfWeek(date: string): string {\n  const [year, month, day] = parts(date);\n  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();\n  return addDays(date, -((weekday + 6) % 7));\n}\n\n/** A day's header text, such as `Mon 29 Jun`. */\nexport function dayLabel(date: string): string {\n  const [year, month, day] = parts(date);\n  return `${WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()]} ${day} ${MONTHS[month - 1]}`;\n}\n\n/** The week's title, such as `29 Jun – 5 Jul 2026`, or `6 – 12 Jul 2026` inside one month. */\nexport function weekLabel(weekStart: string): string {\n  const [, startMonth, startDay] = parts(weekStart);\n  const [endYear, endMonth, endDay] = parts(addDays(weekStart, 6));\n  const from = startMonth === endMonth ? `${startDay}` : `${startDay} ${MONTHS[startMonth - 1]}`;\n  return `${from} – ${endDay} ${MONTHS[endMonth - 1]} ${endYear}`;\n}\n\n/** Minutes since midnight of an 'HH:MM' time. */\nexport function minutesOf(time: string): number {\n  const [hours, minutes] = time.split(':').map(Number);\n  return hours * 60 + minutes;\n}\n\n/** How long the fake server takes to answer: the week after TODAY's week is slow on purpose. */\nexport function latencyFor(weekStart: string): number {\n  return weekStart === addDays(startOfWeek(TODAY), 7) ? 1500 : 600;\n}\n\n/**\n * The fake server's events. Some checks give it other events of the same shape through localStorage before the page\n * loads, so the calendar must place events by the rules, never by these ids or times.\n */\nfunction serverEvents(): CalendarEvent[] {\n  try {\n    const seeded = window.localStorage.getItem('calendar-server-events');\n    if (seeded) return JSON.parse(seeded) as CalendarEvent[];\n  } catch {\n    // This frame may have no storage: the default events apply.\n  }\n  return DEFAULT_EVENTS;\n}\n\n/** The fake endpoint: the events of the 7 days from `weekStart`, a Monday, after `latencyFor(weekStart)` ms. */\nexport function fetchWeekEvents(weekStart: string): Promise<CalendarEvent[]> {\n  const days = new Set(Array.from({ length: 7 }, (_, index) => addDays(weekStart, index)));\n  const events = serverEvents().filter((event) => days.has(event.date)).map((event) => ({ ...event }));\n  return new Promise((resolve) => {\n    window.setTimeout(() => resolve(events), latencyFor(weekStart));\n  });\n}\n\nexport type Box = { top: number; left: number; width: number; height: number };\n\n/** One event, placed at `box` (in pixels) inside its day's `.day-body`. */\nexport function EventBox({ event, box }: { event: CalendarEvent; box: Box }) {\n  return (\n    <div className=\"event\" data-id={event.id} style={{ top: box.top, left: box.left, width: box.width, height: box.height }}>\n      <span className=\"event-title\">{event.title}</span>\n      <span className=\"event-time\">\n        {event.start}–{event.end}\n      </span>\n    </div>\n  );\n}\n\n/**\n * Places one day's events. Events that overlap, directly or through others, form a group; each event takes the\n * leftmost lane that is free when it starts, and every event of a group is as wide as the column divided by its lanes.\n */\nfunction layoutDay(events: CalendarEvent[]): Map<string, Box> {\n  const sorted = [...events].sort(\n    (a, b) => minutesOf(a.start) - minutesOf(b.start) || minutesOf(b.end) - minutesOf(a.end),\n  );\n  const boxes = new Map<string, Box>();\n  let group: { event: CalendarEvent; lane: number }[] = [];\n  let laneEnds: number[] = [];\n  let groupEnd = 0;\n\n  const place = () => {\n    const width = COLUMN_WIDTH / laneEnds.length;\n    for (const { event, lane } of group) {\n      const start = minutesOf(event.start);\n      const end = minutesOf(event.end);\n      boxes.set(event.id, {\n        top: (start - DAY_START_MINUTES) * PX_PER_MINUTE,\n        height: (end - start) * PX_PER_MINUTE,\n        left: lane * width,\n        width,\n      });\n    }\n    group = [];\n    laneEnds = [];\n  };\n\n  for (const event of sorted) {\n    const start = minutesOf(event.start);\n    const end = minutesOf(event.end);\n    // An event that starts when the group has ended (touching is not overlapping) starts a new group.\n    if (group.length > 0 && start >= groupEnd) place();\n    let lane = laneEnds.findIndex((laneEnd) => laneEnd <= start);\n    if (lane === -1) {\n      lane = laneEnds.length;\n      laneEnds.push(end);\n    } else {\n      laneEnds[lane] = end;\n    }\n    groupEnd = group.length === 0 ? end : Math.max(groupEnd, end);\n    group.push({ event, lane });\n  }\n  if (group.length > 0) place();\n  return boxes;\n}\n\nexport default function App() {\n  const [weekStart, setWeekStart] = useState(() => startOfWeek(TODAY));\n  // null while the shown week's events are on their way.\n  const [events, setEvents] = useState<CalendarEvent[] | null>(null);\n\n  useEffect(() => {\n    let current = true;\n    fetchWeekEvents(weekStart).then((loaded) => {\n      // An answer for a week that is no longer shown is dropped.\n      if (current) setEvents(loaded);\n    });\n    return () => {\n      current = false;\n    };\n  }, [weekStart]);\n\n  const goTo = (next: string) => {\n    if (next === weekStart) return;\n    setEvents(null);\n    setWeekStart(next);\n  };\n\n  const days = Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));\n\n  return (\n    <main className=\"calendar\">\n      <header className=\"toolbar\">\n        <button type=\"button\" className=\"previous\" onClick={() => goTo(addDays(weekStart, -7))}>\n          Previous week\n        </button>\n        <button type=\"button\" className=\"today\" onClick={() => goTo(startOfWeek(TODAY))}>\n          Today\n        </button>\n        <button type=\"button\" className=\"next\" onClick={() => goTo(addDays(weekStart, 7))}>\n          Next week\n        </button>\n        <h1 className=\"week-label\">{weekLabel(weekStart)}</h1>\n      </header>\n      {events === null && (\n        <p className=\"loading\" role=\"status\">\n          Loading events…\n        </p>\n      )}\n      <div className=\"week\">\n        {days.map((date) => {\n          const dayEvents = (events ?? []).filter((event) => event.date === date);\n          const boxes = layoutDay(dayEvents);\n          return (\n            <section key={date} className=\"day-column\" data-date={date} aria-current={date === TODAY ? 'date' : undefined}>\n              <h2 className=\"day-header\">{dayLabel(date)}</h2>\n              <div className=\"day-body\">\n                {dayEvents.map((event) => (\n                  <EventBox key={event.id} event={event} box={boxes.get(event.id)!} />\n                ))}\n              </div>\n            </section>\n          );\n        })}\n      </div>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-04",
+    "seo": {
+      "title": "React Weekly Calendar: Week Navigation and Overlapping Events",
+      "description": "Practise a React weekly calendar: per-week loading from a fake endpoint, ignoring late answers, minute-exact event placement, and overlapping events side by side in lanes."
+    }
   }
 ]

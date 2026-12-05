@@ -120,6 +120,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-dashboard-with-filters'],
   ['react', 'react-article-translations-editor'],
   ['react', 'react-form-and-table', 'premium'],
+  ['react', 'react-weekly-calendar', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1234,6 +1235,29 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-form-and-table', premium: true, fixture: 'react-bookings-name-first-letter-sort.tsx', fails: ['ft-sort-name'] },
   { framework: 'react', id: 'react-form-and-table', premium: true, fixture: 'react-bookings-email-two-char-parts.tsx', fails: ['ft-name-email-rules'] },
   { framework: 'react', id: 'react-form-and-table', premium: true, fixture: 'react-bookings-id-from-length.tsx', fails: ['ft-remove-repeated'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-hour-only.tsx', fails: ['cal-minute-placement', 'cal-two-overlap', 'cal-three-overlap', 'cal-chained-overlap', 'cal-free-lanes', 'cal-touching-groups', 'cal-previous-weeks'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-one-hour-tall.tsx', fails: ['cal-minute-placement', 'cal-two-overlap', 'cal-three-overlap', 'cal-touching-events', 'cal-free-lanes', 'cal-start-ties', 'cal-next-week', 'cal-previous-weeks'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-no-lanes.tsx', fails: ['cal-two-overlap', 'cal-three-overlap', 'cal-chained-overlap', 'cal-free-lanes', 'cal-touching-groups', 'cal-start-ties'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-direct-overlaps-only.tsx', fails: ['cal-chained-overlap', 'cal-free-lanes'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-today-steps-one-week.tsx', fails: ['cal-today'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-real-clock-week.tsx', fails: ['cal-week-columns', 'cal-loads-week', 'cal-minute-placement', 'cal-two-overlap', 'cal-three-overlap', 'cal-chained-overlap', 'cal-touching-events', 'cal-free-lanes', 'cal-touching-groups', 'cal-start-ties', 'cal-next-week', 'cal-previous-weeks', 'cal-today', 'cal-late-answer', 'cal-stale-while-loading'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-earliest-freed-lane.tsx', fails: ['cal-free-lanes'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-touching-joins-group.tsx', fails: ['cal-touching-groups'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-lane-width-while-placing.tsx', fails: ['cal-two-overlap', 'cal-three-overlap', 'cal-chained-overlap', 'cal-free-lanes', 'cal-touching-groups', 'cal-start-ties'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-group-by-previous-end.tsx', fails: ['cal-free-lanes'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-rightmost-free-lane.tsx', fails: ['cal-free-lanes'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-tie-in-server-order.tsx', fails: ['cal-start-ties'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-first-answer-while-loading.tsx', fails: ['cal-stale-while-loading'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-old-week-while-reloading.tsx', fails: ['cal-today', 'cal-late-answer'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-lane-reuse-strict.tsx', fails: ['cal-chained-overlap'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-touching-overlaps.tsx', fails: ['cal-chained-overlap', 'cal-touching-events', 'cal-touching-groups'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-week-from-today.tsx', fails: ['cal-week-columns', 'cal-loads-week', 'cal-minute-placement', 'cal-two-overlap', 'cal-three-overlap', 'cal-chained-overlap', 'cal-touching-events', 'cal-free-lanes', 'cal-touching-groups', 'cal-start-ties', 'cal-next-week', 'cal-previous-weeks', 'cal-today', 'cal-late-answer', 'cal-stale-while-loading'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-today-every-week.tsx', fails: ['cal-next-week'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-old-events-while-loading.tsx', fails: ['cal-loads-week', 'cal-next-week', 'cal-today', 'cal-late-answer', 'cal-stale-while-loading'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-late-answer-shown.tsx', fails: ['cal-late-answer', 'cal-stale-while-loading'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-cached-weeks.tsx', fails: ['cal-today', 'cal-late-answer'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-today-stuck-loading.tsx', fails: ['cal-today'] },
+  { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-day-steps.tsx', fails: ['cal-next-week', 'cal-previous-weeks', 'cal-today', 'cal-stale-while-loading'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

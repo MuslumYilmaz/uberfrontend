@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T06:16:00.580Z",
+  "generatedAt": "2026-12-05T06:17:25.598Z",
   "entries": [
     {
       "tech": "angular",
@@ -2886,6 +2886,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-webhook-deliveries-four-tasks",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-weekly-calendar",
       "file": "react/coding.json"
     },
     {

@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 57,
+      "react": 58,
       "angular": 23,
       "vue": 23,
       "javascript": 87,
@@ -4113,6 +4113,18 @@
       "access": "premium",
       "minutes": 60,
       "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-weekly-calendar": {
+      "id": "react-weekly-calendar",
+      "title": "Weekly Calendar: Week Navigation, Minute Placement and Side-by-Side Events",
+      "route": "/react/coding/react-weekly-calendar",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -13880,6 +13892,9 @@
               "id": "react-snake-game"
             },
             {
+              "id": "react-weekly-calendar"
+            },
+            {
               "id": "react-chessboard-click-highlight"
             }
           ]
@@ -13954,6 +13969,9 @@
             },
             {
               "id": "react-snake-game"
+            },
+            {
+              "id": "react-weekly-calendar"
             },
             {
               "id": "react-chessboard-click-highlight"

@@ -598,6 +598,7 @@
 /react/coding/react-virtualized-list-recycling
 /react/coding/react-voice-service-wiring
 /react/coding/react-webhook-deliveries-four-tasks
+/react/coding/react-weekly-calendar
 /react/interview-questions
 /react/trivia/react-18-whats-new
 /react/trivia/react-code-splitting-module-federation

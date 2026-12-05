@@ -10486,6 +10486,60 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-weekly-calendar-lanes',
+    questionId: 'react-weekly-calendar',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['overlap', 'by its start and end minute', 'starts as another ends']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-weekly-calendar-lanes',
+      title: 'Turn minutes into boxes, and overlaps into lanes',
+      why: buildProgressAwareWhy(snapshot, "These checks measure each event's box from the top-left corner of its day's `.day-body`, to within a pixel."),
+      actions: [
+        'Top is (start − 08:00) minutes and height is (end − start) minutes, at one pixel per minute.',
+        'Sort a day\'s events by start; give each the leftmost lane whose last event has ended, and start a new group once nothing in the current one is still running.',
+        'Every event of a group is 140 px divided by the group\'s lanes wide, and its left edge is its lane times that width.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-weekly-calendar-loading',
+    questionId: 'react-weekly-calendar',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['week', 'loading', 'answer']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-weekly-calendar-loading',
+      title: 'Load each week in an effect, and drop late answers',
+      why: buildProgressAwareWhy(snapshot, 'These checks move between weeks, read the loading text and the columns, and wait for the slow next week.'),
+      actions: [
+        'Keep the shown Monday in state; fetch its events in an effect keyed on it, and show `Loading events…` with no events until they arrive.',
+        'In the effect\'s cleanup, mark the request stale, so a late answer for another week is ignored.',
+        'Today on the week already shown must change nothing, or the calendar waits for an answer that never comes.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-weekly-calendar-default',
+    questionId: 'react-weekly-calendar',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-weekly-calendar-default',
+      title: 'Render seven columns for the shown week',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads `.week-label`, the seven `.day-column`s and their headers.'),
+      actions: [
+        'Start from `startOfWeek(TODAY)` and render a `.day-column` per day with `data-date`, a `.day-header` from `dayLabel` and a `.day-body`.',
+        'Mark `TODAY`\'s column with `aria-current="date"`.',
+        'Show the week\'s title with `weekLabel`.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

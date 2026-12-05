@@ -10965,6 +10965,29 @@
     "assetRef": "questions/react/coding.json#react-webhook-deliveries-four-tasks"
   },
   {
+    "id": "react-weekly-calendar",
+    "family": "question",
+    "title": "Weekly Calendar: Week Navigation, Minute Placement and Side-by-Side Events",
+    "route": "/react/coding/react-weekly-calendar",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a weekly calendar in React: navigate weeks, load each week's events from a fake endpoint with a loading state, ignore late answers, place events by their exact minutes, and set overlapping events side by side.",
+    "tags": [
+      "react",
+      "state",
+      "async",
+      "layout",
+      "positioning",
+      "algorithms",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-weekly-calendar"
+  },
+  {
     "id": "react-render-props-vs-hocs",
     "family": "question",
     "title": "What are render props and how do they differ from HOCs?",
