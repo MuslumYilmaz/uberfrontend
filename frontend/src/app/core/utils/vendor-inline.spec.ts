@@ -127,7 +127,7 @@ describe('vendor-inline', () => {
       it(`mark every vendor script of the ${tech} preview, in the order the cache knows`, () => {
         const html = builders[tech](files[tech], 'https://frontendatlas.com');
         const marked = [...html.matchAll(/data-fa-vendor="([^"]+)"/g)].map((match) => match[1]);
-        const vendorTags = (html.match(/<script\b[^>]*>/g) ?? []).filter((tag) => tag.includes('/assets/vendor/'));
+        const vendorTags = (html.match(/<script\b[^>]*>/gi) ?? []).filter((tag) => tag.includes('/assets/vendor/'));
 
         expect(marked).toEqual([...PREVIEW_VENDOR_SCRIPTS[tech]]);
         // A vendor script without the mark would download again on every rebuild.
