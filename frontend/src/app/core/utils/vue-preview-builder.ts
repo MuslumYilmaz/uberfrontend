@@ -9,66 +9,80 @@
  * servers do not send, so Vue, the compiler (scripts/vendor-vue-preview.mjs) and Babel load as classic scripts.
  * src/main.ts does not run: the preview mounts App itself, so a check can unmount it.
  */
+import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
+import { PREVIEW_CSP, makePreviewHostHtml } from './preview-host-kernel';
+import { previewScopeScript } from './preview-scope';
+
 const ENTRY_FILES = ['src/App.vue', 'src/App.ts', 'src/App.js'];
 const FALLBACK_APP = '<template><div style="padding:12px">Hello Vue 👋</div></template>';
 
-export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: string): string {
+const VUE_BASE_STYLE = String.raw`html,body,#app{height:100%}
+    body{margin:16px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial}`;
+const VUE_OVERLAY_STYLE = String.raw`#_fa_overlay{position:fixed;inset:0;background:#2b0000;color:#ffd6d6;padding:16px;display:none;overflow:auto;z-index:999999;border-top:4px solid #ff5555}
+    #_fa_overlay h1{margin:0 0 8px 0;font-size:16px;color:#fff}
+    #_fa_overlay pre{white-space:pre-wrap;margin:0}
+    #_fa_overlay .meta{opacity:.8;margin:6px 0 0}`;
+const VUE_DEVTOOLS_HOOK = String.raw`<script>
+    // Without devtools, Vue's development build starts a 3-second timer at mount to drop its event buffer, and a check
+    // for timers still running after unmount would count it. A hook that ignores the events avoids it; a real devtools
+    // hook, when the extension injects one, is kept.
+    if (!window.__VUE_DEVTOOLS_GLOBAL_HOOK__) window.__VUE_DEVTOOLS_GLOBAL_HOOK__ = { emit: function(){} };
+  </script>`;
+const VUE_BODY = String.raw`<div id="app"></div>
+  <div id="_fa_overlay">
+    <h1>Something went wrong</h1>
+    <pre id="_fa_overlay_msg"></pre>
+    <div id="_fa_overlay_meta" class="meta"></div>
+  </div>`;
+
+/** What one build of `files` gives the Vue preview: the workspace files, the file to mount, and the global CSS. */
+export interface VueRenderPayload {
+  files: Record<string, string>;
+  entry: string;
+  css: string;
+}
+
+export function makeVueRenderPayload(files: Record<string, string>): VueRenderPayload {
+  const entry = ENTRY_FILES.find((path) => files[path] != null);
+  return {
+    files: entry ? { ...files } : { ...files, 'src/App.vue': FALLBACK_APP },
+    entry: entry ?? 'src/App.vue',
+    css: files['src/styles.css'] ?? files['src/App.css'] ?? files['public/styles.css'] ?? '',
+  };
+}
+
+function vueAssetUrl(assetBase?: string): (path: string) => string {
   const base =
     assetBase ||
     (typeof window !== 'undefined' && window.location && window.location.origin
       ? window.location.origin
       : '');
-  const assetUrl = (path: string) =>
-    base ? new URL(path, base).toString() : path;
+  return (path: string) => (base ? new URL(path, base).toString() : path);
+}
 
-  const entry = ENTRY_FILES.find((path) => files[path] != null);
-  const sources: Record<string, string> = entry ? { ...files } : { ...files, 'src/App.vue': FALLBACK_APP };
-  const css =
-    files['src/styles.css'] ??
-    files['src/App.css'] ??
-    files['public/styles.css'] ??
-    '';
-  // Inside a script element, "<" is escaped so that no file can close it.
-  const filesJson = JSON.stringify(sources).replace(/</g, '\\u003c');
+function vueVendorTags(assetUrl: (path: string) => string): string {
+  return `${vendorScriptTag(VENDOR_PATHS.vue, assetUrl(VENDOR_PATHS.vue))}
+  ${vendorScriptTag(VENDOR_PATHS.vueCompilerSfc, assetUrl(VENDOR_PATHS.vueCompilerSfc))}
+  ${vendorScriptTag(VENDOR_PATHS.babel, assetUrl(VENDOR_PATHS.babel))}`;
+}
 
-  return String.raw`<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https: http:; connect-src https: data: blob:; font-src data: https:; base-uri 'none'; form-action 'none';">
-  <title>Vue Preview</title>
-  <style>
-    html,body,#app{height:100%}
-    body{margin:16px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial}
-    ${css}
-    #_fa_overlay{position:fixed;inset:0;background:#2b0000;color:#ffd6d6;padding:16px;display:none;overflow:auto;z-index:999999;border-top:4px solid #ff5555}
-    #_fa_overlay h1{margin:0 0 8px 0;font-size:16px;color:#fff}
-    #_fa_overlay pre{white-space:pre-wrap;margin:0}
-    #_fa_overlay .meta{opacity:.8;margin:6px 0 0}
-  </style>
-
-  <script>
-    // Without devtools, Vue's development build starts a 3-second timer at mount to drop its event buffer, and a check
-    // for timers still running after unmount would count it. A hook that ignores the events avoids it; a real devtools
-    // hook, when the extension injects one, is kept.
-    if (!window.__VUE_DEVTOOLS_GLOBAL_HOOK__) window.__VUE_DEVTOOLS_GLOBAL_HOOK__ = { emit: function(){} };
-  </script>
-  <script src="${assetUrl('/assets/vendor/vue/vue.global.js')}"></script>
-  <script src="${assetUrl('/assets/vendor/vue/compiler-sfc.global.js')}"></script>
-  <script src="${assetUrl('/assets/vendor/babel/babel.min.js')}"></script>
-</head>
-<body>
-  <div id="app"></div>
-  <div id="_fa_overlay">
-    <h1>Something went wrong</h1>
-    <pre id="_fa_overlay_msg"></pre>
-    <div id="_fa_overlay_meta" class="meta"></div>
-  </div>
-
-  <script id="_fa_files" type="application/json">${filesJson}</script>
-
-  <script>
+/**
+ * The Vue preview's runtime: the network stub, the form bridge, the error overlay, the SFC compiler pipeline and
+ * start(files, entry, notify). A one-shot document ('document', every check and the reload mode) also counts its timers
+ * here and starts the build it carries; a persistent host ('host') registers an adapter that starts each build the
+ * workspace sends (preview-host-kernel.ts).
+ */
+function vueRuntimeScript(mode: 'document' | 'host', entry = 'src/App.vue'): string {
+  const begin = mode === 'document'
+    ? String.raw`    start(JSON.parse(document.getElementById('_fa_files').textContent || '{}'), ${JSON.stringify(entry)}, notifyReady, function(){ return true; });`
+    : String.raw`    window.__FA_PREVIEW_HOST.register({
+      render: function(payload, context){
+        currentNotify = context.notify;
+        context.setUserCss((payload && payload.css) || '');
+        return start((payload && payload.files) || {}, (payload && payload.entry) || 'src/App.vue', context.notify, context.isCurrent);
+      }
+    });`;
+  return String.raw`
   (function(){
     // Strip common network APIs in the sandboxed preview (keep navigator for libs)
     ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
@@ -135,71 +149,20 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
       }, true);
     })();
 
-    (function(){
-      const originalSetTimeout = window.setTimeout.bind(window);
-      const originalClearTimeout = window.clearTimeout.bind(window);
-      const originalSetInterval = window.setInterval.bind(window);
-      const originalClearInterval = window.clearInterval.bind(window);
-      const originalAddEventListener = document.addEventListener.bind(document);
-      const originalRemoveEventListener = document.removeEventListener.bind(document);
-      const activeTimers = new Set();
-      const documentListeners = new Set();
-      let timerBaseline = new Set();
+    ${mode === 'document' ? previewScopeScript() : ''}
 
-      window.setTimeout = function(fn, delay){
-        let id;
-        const wrapped = function(){
-          activeTimers.delete(id);
-          if (typeof fn === 'function') return fn.apply(this, arguments);
-          try { return (0, eval)(String(fn)); } catch (_e) { return undefined; }
-        };
-        id = originalSetTimeout(wrapped, delay);
-        activeTimers.add(id);
-        return id;
+    // Looked up on every use: a persistent host puts a fresh body in place before each render.
+    function overlayParts(){
+      return {
+        overlay: document.getElementById('_fa_overlay'),
+        msg: document.getElementById('_fa_overlay_msg'),
+        meta: document.getElementById('_fa_overlay_meta')
       };
-      window.clearTimeout = function(id){
-        activeTimers.delete(id);
-        return originalClearTimeout(id);
-      };
-      window.setInterval = function(fn, delay){
-        const id = originalSetInterval(fn, delay);
-        activeTimers.add(id);
-        return id;
-      };
-      window.clearInterval = function(id){
-        activeTimers.delete(id);
-        return originalClearInterval(id);
-      };
-      document.addEventListener = function(type, listener, options){
-        if (listener) documentListeners.add(type + ':' + String(listener));
-        return originalAddEventListener(type, listener, options);
-      };
-      document.removeEventListener = function(type, listener, options){
-        if (listener) documentListeners.delete(type + ':' + String(listener));
-        return originalRemoveEventListener(type, listener, options);
-      };
-      window.__FA_GET_PREVIEW_LEAKS = function(){
-        return { timers: activeTimers.size, documentListeners: documentListeners.size };
-      };
-      window.__FA_MARK_PREVIEW_TIMER_BASELINE = function(){
-        timerBaseline = new Set(activeTimers);
-      };
-      window.__FA_GET_PREVIEW_TIMER_LEAKS = function(){
-        let count = 0;
-        activeTimers.forEach(function(id){
-          if (!timerBaseline.has(id)) count += 1;
-        });
-        return count;
-      };
-    })();
-
-    const overlay = document.getElementById('_fa_overlay');
-    const overlayMsg = document.getElementById('_fa_overlay_msg');
-    const overlayMeta = document.getElementById('_fa_overlay_meta');
+    }
     function lifecycleDetail(msg){
       try { return String(msg || '').split(/\r?\n/, 1)[0].slice(0, 500); } catch { return ''; }
     }
-    function notifyReady(reason, detail){
+    function notifyGlobal(reason, detail){
       try{
         if (typeof window.__FA_NOTIFY_PREVIEW_READY === 'function') {
           window.__FA_NOTIFY_PREVIEW_READY(reason || 'render', detail || '');
@@ -212,18 +175,23 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
         }
       } catch {}
     }
-    function waitForHostPaint(selector, timeoutMs){
+    // A one-shot document reports through the page's bridge; a persistent host points this at the render under way.
+    let currentNotify = notifyGlobal;
+    function notifyReady(reason, detail){
+      currentNotify(reason, detail);
+    }
+    function waitForHostPaint(selector, timeoutMs, notify){
       const deadline = Date.now() + (timeoutMs || 10000);
       const tick = () => {
         try{
           const host = document.querySelector(selector);
           const painted = !!(host && host.childNodes && host.childNodes.length > 0);
           if (painted || Date.now() >= deadline) {
-            notifyReady('render');
+            notify('render');
             return;
           }
         } catch {
-          notifyReady('render');
+          notify('render');
           return;
         }
         requestAnimationFrame(tick);
@@ -233,9 +201,10 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
 
     function showOverlay(msg, meta, lifecycleState){
       try {
-        overlayMsg.textContent = msg || 'Unknown error';
-        overlayMeta.textContent = meta || '';
-        overlay.style.display = 'block';
+        const parts = overlayParts();
+        parts.msg.textContent = msg || 'Unknown error';
+        parts.meta.textContent = meta || '';
+        parts.overlay.style.display = 'block';
       } catch {}
       const state = lifecycleState || 'runtime-error';
       // A workspace has several files, so a compile error names the one it is in.
@@ -245,9 +214,10 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
 
     function hideOverlay(){
       try {
-        overlay.style.display = 'none';
-        overlayMsg.textContent = '';
-        overlayMeta.textContent = '';
+        const parts = overlayParts();
+        parts.overlay.style.display = 'none';
+        parts.msg.textContent = '';
+        parts.meta.textContent = '';
       } catch {}
     }
 
@@ -264,11 +234,13 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
     });
 
     // ---------- Compile the workspace into ES modules ----------
-    const FILES = JSON.parse(document.getElementById('_fa_files').textContent || '{}');
-    const ENTRY = ${JSON.stringify(entry ?? 'src/App.vue')};
+    // The build being compiled: start() sets these for each build. A module is cached by its path, so a persistent host
+    // starts every build with an empty cache, or a changed file would run as it was.
+    let FILES = {};
+    let ENTRY = 'src/App.vue';
     const SFC = self.VueCompilerSFC;
-    const urls = new Map();
-    const loading = new Set();
+    let urls = new Map();
+    let loading = new Set();
     let collectedCss = '';
     let vueUrl = '';
     let emptyUrl = '';
@@ -443,7 +415,17 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
       return url;
     }
 
-    async function start(){
+    // files and entry: the build; notify: the render's report; isCurrent: whether a newer build has not taken over.
+    async function start(files, entry, notify, isCurrent){
+      FILES = files || {};
+      ENTRY = entry || 'src/App.vue';
+      urls = new Map();
+      loading = new Set();
+      collectedCss = '';
+      // This build's module URLs, let go once its import has settled: by then every module is loaded. A newer build that
+      // starts meanwhile leaves them alone, since this one may still be fetching them.
+      const built = urls;
+      const release = function(){ built.forEach(function(url){ try { URL.revokeObjectURL(url); } catch (_e) {} }); };
       if (!self.Vue || !SFC || !self.Babel) {
         showOverlay('The preview could not load Vue, its compiler or Babel.', 'boot', 'boot-error');
         return;
@@ -452,6 +434,7 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
       try {
         entryUrl = moduleUrl(ENTRY);
       } catch (e) {
+        release();
         if (e instanceof PreviewCompileError) {
           showOverlay(e.message, e.file + (e.line ? ':' + e.line + ':' + e.column : ''), 'compile-error');
         } else {
@@ -466,7 +449,14 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
       }
       try {
         hideOverlay();
-        const entryModule = await import(entryUrl);
+        let entryModule;
+        try {
+          entryModule = await import(entryUrl);
+        } finally {
+          release();
+        }
+        // A newer build started while this one loaded: that one owns the page and reports for it.
+        if (!isCurrent()) return;
         const App = entryModule.default;
         if (!App) {
           showOverlay('No App component: make it the default export of ' + ENTRY + '.', ENTRY, 'runtime-error');
@@ -477,15 +467,66 @@ export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: st
           try { app.unmount(); } catch (_e) {}
         };
         app.mount('#app');
-        waitForHostPaint('#app', 10000);
+        waitForHostPaint('#app', 10000, notify);
       } catch (e) {
-        showOverlay(String((e && e.stack) || e), ENTRY, 'runtime-error');
+        if (isCurrent()) showOverlay(String((e && e.stack) || e), ENTRY, 'runtime-error');
       }
     }
 
-    start();
-  })();
+${begin}
+  })();`;
+}
+
+export function makeVuePreviewHtml(files: Record<string, string>, assetBase?: string): string {
+  const payload = makeVueRenderPayload(files);
+  // Inside a script element, "<" is escaped so that no file can close it.
+  const filesJson = JSON.stringify(payload.files).replace(/</g, '\\u003c');
+
+  return String.raw`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}">
+  <title>Vue Preview</title>
+  <style>
+    ${VUE_BASE_STYLE}
+    ${payload.css}
+    ${VUE_OVERLAY_STYLE}
+  </style>
+
+  ${VUE_DEVTOOLS_HOOK}
+  ${vueVendorTags(vueAssetUrl(assetBase))}
+</head>
+<body>
+  ${VUE_BODY}
+
+  <script id="_fa_files" type="application/json">${filesJson}</script>
+
+  <script>${vueRuntimeScript('document', payload.entry)}
   </script>
 </body>
 </html>`;
+}
+
+/**
+ * The persistent Vue host: Vue, its compiler, Babel and the runtime above load once, and each build arrives as a
+ * VueRenderPayload. Its styles keep the one-shot document's order: the base rules, the build's CSS, the overlay, then
+ * the styles the build's components bring.
+ */
+export function makeVueHostHtml(assetBase?: string): string {
+  return makePreviewHostHtml({
+    title: 'Vue Preview',
+    head: String.raw`<style>
+    ${VUE_BASE_STYLE}
+  </style>
+  ${VUE_DEVTOOLS_HOOK}
+  ${vueVendorTags(vueAssetUrl(assetBase))}`,
+    body: VUE_BODY,
+    scripts: String.raw`<style>
+    ${VUE_OVERLAY_STYLE}
+  </style>
+  <script>${vueRuntimeScript('host')}
+  </script>`,
+  });
 }

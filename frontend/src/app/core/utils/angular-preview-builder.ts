@@ -1,73 +1,106 @@
+/**
+ * Angular preview. Each TypeScript file the app imports is compiled in the preview frame by TypeScript's
+ * transpileModule, with its templateUrl and styleUrl(s) written in first, and becomes an ES module behind a blob URL;
+ * relative imports are linked to those URLs, and '@angular/*', rxjs, tslib and zone.js come from the import map.
+ * Components compile just in time. src/main.ts runs as written, except that its bootstrapApplication call goes through
+ * the preview, which keeps the bootstrap promise, asks for zone change detection unless the app picks its own, and
+ * reports the errors Angular hands its ErrorHandler.
+ */
 import { faSignalJitTransformer } from './angular-signal-jit-transform';
 import { ANGULAR_PREVIEW_VERSION } from './angular-preview-version';
+import { VENDOR_PATHS, scriptSafeStringLiteral, vendorScriptTag } from './vendor-inline';
+import { PREVIEW_CSP, makePreviewHostHtml } from './preview-host-kernel';
+import { previewScopeScript } from './preview-scope';
 
 const ZONE_JS_VERSION = '0.16.3';
 const TSLIB_VERSION = '2.8.1';
 
-export function makeAngularPreviewHtmlV1(files: Record<string, any>, assetBase?: string): string {
+const APP_PATH = 'src/app/app.component.ts';
+const MAIN_PATH = 'src/main.ts';
+
+const ng = (pkg: string, file: string) =>
+  `https://cdn.jsdelivr.net/npm/@angular/${pkg}@${ANGULAR_PREVIEW_VERSION}/fesm2022/${file}`;
+const IMPORT_MAP = {
+  imports: {
+    '@angular/core': ng('core', 'core.mjs'),
+    '@angular/core/rxjs-interop': ng('core', 'rxjs-interop.mjs'),
+    '@angular/core/primitives/di': ng('core', 'primitives-di.mjs'),
+    '@angular/core/primitives/signals': ng('core', 'primitives-signals.mjs'),
+    '@angular/core/primitives/event-dispatch': ng('core', 'primitives-event-dispatch.mjs'),
+    '@angular/common': ng('common', 'common.mjs'),
+    '@angular/common/http': ng('common', 'http.mjs'),
+    '@angular/forms': ng('forms', 'forms.mjs'),
+    '@angular/platform-browser': ng('platform-browser', 'platform-browser.mjs'),
+    '@angular/platform-browser-dynamic': ng('platform-browser-dynamic', 'platform-browser-dynamic.mjs'),
+    '@angular/compiler': ng('compiler', 'compiler.mjs'),
+    '@angular/router': ng('router', 'router.mjs'),
+    'tslib': `https://cdn.jsdelivr.net/npm/tslib@${TSLIB_VERSION}/tslib.es6.mjs`,
+    'rxjs': 'https://cdn.jsdelivr.net/npm/rxjs@7.8.2/+esm',
+    'rxjs/operators': 'https://cdn.jsdelivr.net/npm/rxjs@7.8.2/+esm',
+    'zone.js': `https://cdn.jsdelivr.net/npm/zone.js@${ZONE_JS_VERSION}/fesm2015/zone.js`
+  }
+};
+
+const ANGULAR_STYLE = String.raw`<style>
+    html,body,app-root{height:100%}
+    body{margin:0;background:#0c0f16;color:#e5e7eb;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+    app-root{display:block;min-height:100%}
+    #_fa_overlay{position:fixed;inset:0;background:#1a1a1a;color:#ffd6d6;padding:16px;display:none;overflow:auto;z-index:999999;border-top:4px solid #ff5555}
+    #_fa_overlay h1{margin:0 0 8px 0;font-size:16px;color:#fff}
+    #_fa_overlay pre{white-space:pre-wrap;margin:0}
+    #_fa_overlay .meta{opacity:.8;margin:6px 0 0}
+  </style>`;
+const ANGULAR_BODY = String.raw`<app-root></app-root>
+
+  <div id="_fa_overlay"><h1>Something went wrong</h1><pre id="_fa_overlay_msg"></pre><div id="_fa_overlay_meta" class="meta"></div></div>`;
+
+/** What one build of `files` gives the Angular preview. */
+export interface AngularRenderPayload {
+  /** The workspace files by path, without a leading slash. */
+  files: Record<string, string>;
+  /**
+   * Angular 21 starts zoneless unless the app asks for zone change detection. The tasks are written for zone.js, so the
+   * preview asks for it, except in an app that chooses its own change detection.
+   */
+  choosesChangeDetection: boolean;
+  /** There is no src/main.ts or src/app/app.component.ts to start. */
+  missingEntry: boolean;
+}
+
+/** The text of `path`, from files whose paths may start with "/" and whose values may be { code }. */
+function fileText(files: Record<string, any>, path: string): string {
+  for (const value of [files[path], files['/' + path]]) {
+    if (typeof value === 'string') return value;
+    if (value && typeof value.code === 'string') return value.code;
+  }
+  return '';
+}
+
+export function makeAngularRenderPayload(files: Record<string, any>): AngularRenderPayload {
+  const normalized: Record<string, string> = {};
+  for (const [path, value] of Object.entries(files)) {
+    normalized[path.replace(/^\/+/, '')] = typeof value === 'string' ? value : (value && value.code) || '';
+  }
+  return {
+    files: normalized,
+    choosesChangeDetection: Object.keys(files).some((path) =>
+      /provide(?:Experimental)?Zone(?:less)?ChangeDetection/.test(fileText(files, path.replace(/^\//, '')))),
+    missingEntry: !fileText(files, APP_PATH).trim() || !fileText(files, MAIN_PATH).trim(),
+  };
+}
+
+function angularAssetUrl(assetBase?: string): (path: string) => string {
   const base =
     assetBase ||
     (typeof window !== 'undefined' && window.location && window.location.origin
       ? window.location.origin
       : '');
-  const assetUrl = (path: string) =>
-    base ? new URL(path, base).toString() : path;
+  return (path: string) => (base ? new URL(path, base).toString() : path);
+}
 
-  const appPath = 'src/app/app.component.ts';
-  const mainPath = 'src/main.ts';
+const esc = (s: string) => String(s || '').replace(/<\/script>/g, '<\\/script>');
 
-  const getCode = (p: string): string => {
-    const a = files[p];
-    const b = files['/' + p];
-    if (typeof a === 'string') return a;
-    if (a && typeof a.code === 'string') return a.code;
-    if (typeof b === 'string') return b;
-    if (b && typeof b.code === 'string') return b.code;
-    return '';
-  };
-
-  const appTs = String(getCode(appPath)).trim();
-  const mainTs = String(getCode(mainPath)).trim();
-
-  if (!appTs || !mainTs) {
-    const fallback =
-      getCode('index.html') ||
-      getCode('public/index.html') ||
-      '<!doctype html><html><body style="font-family:system-ui;padding:16px">No Angular entry files found</body></html>';
-    return fallback;
-  }
-
-  const ng = (pkg: string, file: string) =>
-    `https://cdn.jsdelivr.net/npm/@angular/${pkg}@${ANGULAR_PREVIEW_VERSION}/fesm2022/${file}`;
-  const importMap = {
-    imports: {
-      '@angular/core': ng('core', 'core.mjs'),
-      '@angular/core/rxjs-interop': ng('core', 'rxjs-interop.mjs'),
-      '@angular/core/primitives/di': ng('core', 'primitives-di.mjs'),
-      '@angular/core/primitives/signals': ng('core', 'primitives-signals.mjs'),
-      '@angular/core/primitives/event-dispatch': ng('core', 'primitives-event-dispatch.mjs'),
-      '@angular/common': ng('common', 'common.mjs'),
-      '@angular/common/http': ng('common', 'http.mjs'),
-      '@angular/forms': ng('forms', 'forms.mjs'),
-      '@angular/platform-browser': ng('platform-browser', 'platform-browser.mjs'),
-      '@angular/platform-browser-dynamic': ng('platform-browser-dynamic', 'platform-browser-dynamic.mjs'),
-      '@angular/compiler': ng('compiler', 'compiler.mjs'),
-      '@angular/router': ng('router', 'router.mjs'),
-      'tslib': `https://cdn.jsdelivr.net/npm/tslib@${TSLIB_VERSION}/tslib.es6.mjs`,
-      'rxjs': 'https://cdn.jsdelivr.net/npm/rxjs@7.8.2/+esm',
-      'rxjs/operators': 'https://cdn.jsdelivr.net/npm/rxjs@7.8.2/+esm',
-      'zone.js': `https://cdn.jsdelivr.net/npm/zone.js@${ZONE_JS_VERSION}/fesm2015/zone.js`
-    }
-  };
-
-  // Angular 21 starts zoneless unless the app asks for zone change detection. The tasks are written for zone.js, so the
-  // preview asks for it, except in an app that chooses its own change detection.
-  const choosesChangeDetection = Object.keys(files).some((path) =>
-    /provide(?:Experimental)?Zone(?:less)?ChangeDetection/.test(String(getCode(path.replace(/^\//, '')))));
-
-  const esc = (s: string) => String(s || '').replace(/<\/script>/g, '<\\/script>');
-
-  const TS = `
+const TS = `
 var faSignalJitTransformer = (${faSignalJitTransformer.toString()});
 function compileTS(src, filename){
   const clean = String(src||'')
@@ -122,22 +155,225 @@ function compileTS(src, filename){
 }
 `;
 
-  const RUNTIME = `
-(function(){
-  // ---------- Build normalized in-memory FS ----------
-  var RAW = ${JSON.stringify(files)};
-  var FA = {};
-  for (var k in RAW) {
-    if (!Object.prototype.hasOwnProperty.call(RAW, k)) continue;
-    var key = String(k).replace(/^\\/+/,''); // drop leading /
-    var v = RAW[k];
-    var code = (typeof v === 'string') ? v : (v && v.code) || '';
-    FA[key] = code;
-  }
-  self.FA_FILES = FA;
+/**
+ * The Angular preview's runtime: the network stub, the form bridge, the error overlay, the TypeScript compiler, and
+ * start(), which compiles one build's files into ES modules, imports src/main.ts and waits for the app to paint. A
+ * one-shot document ('document': every check, and the reload mode) also counts its timers here, loads zone.js and
+ * Angular, and starts the build it carries; a persistent host ('host') loads them once and registers an adapter that
+ * starts each build the workspace sends (preview-host-kernel.ts).
+ */
+function angularRuntimeScript(mode: 'document' | 'host', payload?: AngularRenderPayload): string {
+  const host = mode === 'host';
+  const begin = host
+    ? String.raw`  boot().then(function(){
+    window.__FA_PREVIEW_HOST.register({
+      render: function(payload, context){
+        currentNotify = context.notify;
+        payload = payload || {};
+        return start(payload.files || {}, payload.choosesChangeDetection, payload.missingEntry, context.notify, context.isCurrent);
+      }
+    });
+  }, function(e){
+    const message = 'The preview could not load Angular: ' + String((e && e.message) || e);
+    window.__FA_PREVIEW_HOST.register({
+      render: function(_payload, context){ context.notify('boot-error', message); }
+    });
+  });`
+    : String.raw`  hideOverlay();
+  boot().then(function(){
+    return start(JSON.parse(${scriptSafeStringLiteral(JSON.stringify(payload?.files ?? {}))}), ${JSON.stringify(!!payload?.choosesChangeDetection)}, false, notifyReady, function(){ return true; });
+  }, function(e){
+    // Also in the workspace's Console.
+    try { console.error(e); } catch (_e) {}
+    showOverlay((e && e.message) || e, 'bootstrap', 'error');
+  });`;
 
+  const prepare = host
+    ? String.raw`// Each build defines its components afresh: forget the last build's, or Angular's development mode warns that
+      // their ids collide (NG0912).
+      try { angularCore['\u0275resetCompiledComponents'](); } catch (_e) {}`
+    : '';
+  const unmountBeforeImport = host
+    ? String.raw`// Taken down before the next render: Angular's platform goes, with every app on it. An app that is still
+      // starting cannot be stopped half way, so the next render asks for a new host instead.
+      window.__FA_UNMOUNT_PREVIEW = function(){
+        if (build.starting) throw new Error('Angular was still starting the last build.');
+        try { angularCore.destroyPlatform(); } catch (_e) {}
+      };`
+    : '';
+  const unmountAfterBootstrap = host
+    ? ''
+    : String.raw`window.__FA_UNMOUNT_PREVIEW = function(){
+        try { if (appRef && typeof appRef.destroy === 'function') appRef.destroy(); } catch (_e) {}
+      };`;
+
+  return String.raw`
+(function(){
+  // Strip common network APIs inside the sandboxed preview (keep navigator for libs)
+  ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
+  // Prevent native form submission inside sandboxed iframes (no allow-forms),
+  // while still allowing frameworks to handle submit events.
+  (function(){
+    function isSubmitter(el){
+      if (!el || !el.tagName) return false;
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'button') {
+        const t = (el.getAttribute('type') || '').toLowerCase();
+        return !t || t === 'submit';
+      }
+      if (tag === 'input') {
+        const t = (el.getAttribute('type') || '').toLowerCase();
+        return t === 'submit' || t === 'image';
+      }
+      return false;
+    }
+
+    function dispatchSyntheticSubmit(form, submitter){
+      if (!form) return;
+      try{
+        let ev;
+        if (typeof SubmitEvent === 'function') {
+          ev = new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter: submitter || undefined });
+        } else if (typeof Event === 'function') {
+          ev = new Event('submit', { bubbles: true, cancelable: true });
+        } else {
+          ev = document.createEvent('Event');
+          ev.initEvent('submit', true, true);
+        }
+        form.dispatchEvent(ev);
+      }catch(_e){}
+    }
+
+    function findForm(el){
+      try{
+        // button/input have a .form property that resolves associated form even when outside.
+        if (el && el.form) return el.form;
+      }catch(_e){}
+      try{
+        if (el && el.closest) return el.closest('form');
+      }catch(_e){}
+      return null;
+    }
+
+    document.addEventListener('click', function(e){
+      const target = e && e.target;
+      const el = (target && target.closest) ? target.closest('button, input') : target;
+      if (!isSubmitter(el)) return;
+      const form = findForm(el);
+      if (!form) return;
+      // Cancel the browser's default submit action (which is blocked by sandbox and logs a warning).
+      try{ e.preventDefault(); }catch(_e){}
+      // Re-emit a synthetic submit event so framework handlers (ngSubmit/onSubmit) still run.
+      dispatchSyntheticSubmit(form, el);
+    }, true);
+
+    document.addEventListener('keydown', function(e){
+      if (!e || e.key !== 'Enter') return;
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      // Don't hijack Enter in textareas/contenteditable
+      const tag = target.tagName ? target.tagName.toLowerCase() : '';
+      if (tag === 'textarea') return;
+      if ((target).isContentEditable) return;
+      const form = target.closest ? target.closest('form') : null;
+      if (!form) return;
+      try{ e.preventDefault(); }catch(_e){}
+      const submitter = form.querySelector('button[type="submit"], button:not([type]), input[type="submit"], input[type="image"]');
+      dispatchSyntheticSubmit(form, submitter);
+    }, true);
+  })();
+
+  ${host ? '' : previewScopeScript({ resolveListenersPerCall: true })}
+
+  // Looked up on every use: a persistent host puts a fresh body in place before each render.
+  function overlayParts(){
+    return {
+      overlay: document.getElementById('_fa_overlay'),
+      msg: document.getElementById('_fa_overlay_msg'),
+      meta: document.getElementById('_fa_overlay_meta')
+    };
+  }
+  function lifecycleDetail(msg){
+    try { return String(msg || '').split(/\r?\n/, 1)[0].slice(0, 500); } catch (_e) { return ''; }
+  }
+  function notifyGlobal(reason, detail){
+    try {
+      if (typeof window.__FA_NOTIFY_PREVIEW_READY === 'function') {
+        window.__FA_NOTIFY_PREVIEW_READY(reason || 'render', detail || '');
+        return;
+      }
+    } catch (_e) {}
+    try {
+      if (window.parent) {
+        window.parent.postMessage({ type: 'FA_PREVIEW_READY', reason: String(reason || 'render'), detail: String(detail || '') }, '*');
+      }
+    } catch (_e) {}
+  }
+  // A one-shot document reports through the page's bridge; a persistent host points this at the render under way.
+  let currentNotify = notifyGlobal;
+  function notifyReady(reason, detail){
+    currentNotify(reason, detail);
+  }
+  function waitForHostPaint(selector, timeoutMs){
+    return new Promise(function(resolve){
+      const deadline = Date.now() + timeoutMs;
+      const tick = function(){
+        try {
+          const root = document.querySelector(selector);
+          const painted = !!(root && root.childNodes && root.childNodes.length > 0);
+          if (painted || Date.now() >= deadline) {
+            resolve(undefined);
+            return;
+          }
+        } catch (_e) {
+          resolve(undefined);
+          return;
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+  }
+  // notify: the report of the build that failed; by default the render under way.
+  function showOverlay(msg, meta, reason, notify){
+    try {
+      const parts = overlayParts();
+      parts.msg.textContent = String(msg || 'Unknown error');
+      parts.meta.textContent = meta || '';
+      parts.overlay.style.display = 'block';
+    } catch (_e) {}
+    (notify || notifyReady)(reason || 'error', lifecycleDetail(msg));
+  }
+  function hideOverlay(){
+    try {
+      const parts = overlayParts();
+      parts.overlay.style.display = 'none';
+      parts.msg.textContent = '';
+      parts.meta.textContent = '';
+    } catch (_e) {}
+  }
+  function reportRuntimeError(error, notify){
+    const message = String(error && error.message ? error.message : error || 'Error');
+    const stack = error && error.stack ? '\n\n' + error.stack : '';
+    showOverlay(message + stack, 'runtime', 'runtime-error', notify);
+  }
+
+  window.addEventListener('error', function(e){
+    const basic = String(e && (e.message || e.error) || 'Error');
+    const where = (e && e.filename) ? (e.filename + (e.lineno ? ':' + e.lineno + (e.colno ? ':' + e.colno : '') : '')) : '';
+    const stack = e && e.error && e.error.stack ? '\n\n' + e.error.stack : '';
+    showOverlay(basic + stack, where, (e && e.error && e.error.name === 'SyntaxError') ? 'compile-error' : 'error');
+  });
+  window.addEventListener('unhandledrejection', function(e){
+    const r = e && (e.reason || e.message) || 'Unhandled promise rejection';
+    const stack = r && r.stack ? '\n\n' + r.stack : '';
+    showOverlay(String(r) + stack, '');
+  });
+
+  // ---------- TypeScript ----------
+${TS}
   // ---------- Path helpers ----------
-  function norm(p){ return String(p||'').replace(/^\\/+/,'').replace(/\\\\+/g,'/'); }
+  function norm(p){ return String(p||'').replace(/^\/+/,'').replace(/\\+/g,'/'); }
   function join(a,b){
     a = norm(a); b = String(b||'');
     if (b.startsWith('/')) return norm(b);
@@ -151,375 +387,242 @@ function compileTS(src, filename){
     }
     return out.join('/');
   }
-  function readFile(path){
+  function normalizeFiles(raw){
+    var files = {};
+    for (var k in raw) {
+      if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+      var v = raw[k];
+      files[String(k).replace(/^\/+/,'')] = (typeof v === 'string') ? v : (v && v.code) || '';
+    }
+    return files;
+  }
+  function readFile(build, path){
     path = norm(path);
-    if (FA[path] != null) return FA[path];
-    if (FA['src/' + path] != null) return FA['src/' + path];
-    if (FA['src/app/' + path] != null) return FA['src/app/' + path];
+    if (build.files[path] != null) return build.files[path];
+    if (build.files['src/' + path] != null) return build.files['src/' + path];
+    if (build.files['src/app/' + path] != null) return build.files['src/app/' + path];
     return '';
   }
 
   // ---------- Inline external resources in components ----------
-  function inlineTemplateAndStyles(src, fromPath){
+  function inlineTemplateAndStyles(build, src, fromPath){
     // templateUrl -> inline template
-    src = src.replace(/templateUrl\\s*:\\s*(['"])(.+?)\\1/g, function(_m, _q, url){
-      var resolved = url.startsWith('.') || !/^\\//.test(url) ? join(fromPath, url) : norm(url);
-      var html = readFile(resolved);
+    src = src.replace(/templateUrl\s*:\s*(['"])(.+?)\1/g, function(_m, _q, url){
+      var resolved = url.startsWith('.') || !/^\//.test(url) ? join(fromPath, url) : norm(url);
+      var html = readFile(build, resolved);
       return 'template: ' + JSON.stringify(String(html||''));
     });
     // styleUrls -> inline styles
-    src = src.replace(/styleUrls\\s*:\\s*\\[([\\s\\S]*?)\\]/g, function(_m, inner){
+    src = src.replace(/styleUrls\s*:\s*\[([\s\S]*?)\]/g, function(_m, inner){
       var urls = [];
       var re = /['"](.+?)['"]/g, mm;
       while ((mm = re.exec(inner))) urls.push(mm[1]);
-      return inlineStyles(urls, fromPath);
+      return inlineStyles(build, urls, fromPath);
     });
     // styleUrl (one file, Angular 17+) -> inline styles
-    src = src.replace(/styleUrl\\s*:\\s*(['"])(.+?)\\1/g, function(_m, _q, url){
-      return inlineStyles([url], fromPath);
+    src = src.replace(/styleUrl\s*:\s*(['"])(.+?)\1/g, function(_m, _q, url){
+      return inlineStyles(build, [url], fromPath);
     });
     return src;
   }
-  function inlineStyles(urls, fromPath){
+  function inlineStyles(build, urls, fromPath){
     var cssArr = urls.map(function(u){
-      var resolved = u.startsWith('.') || !/^\\//.test(u) ? join(fromPath, u) : norm(u);
-      return JSON.stringify(String(readFile(resolved) || ''));
+      var resolved = u.startsWith('.') || !/^\//.test(u) ? join(fromPath, u) : norm(u);
+      return JSON.stringify(String(readFile(build, resolved) || ''));
     });
     return 'styles: [' + cssArr.join(',') + ']';
   }
 
   // ---------- Module emitter (TS->JS + import rewrites) ----------
-  var urls = new Map();
-  var seen = new Set();
-
   function blobURLFor(code, path){
-    var blob = new Blob([code + '\\n//# sourceURL=' + path], { type: 'text/javascript' });
+    var blob = new Blob([code + '\n//# sourceURL=' + path], { type: 'text/javascript' });
     return URL.createObjectURL(blob);
   }
 
-  function resolveImport(fromPath, spec){
+  function resolveImport(build, fromPath, spec){
     if (!spec.startsWith('.')) return null; // bare imports handled by import map
     var base = join(fromPath, spec);
     var cands = [base, base + '.ts', base + '.tsx', base + '.js', base + '/index.ts', base + '/index.tsx'];
-    for (var i=0;i<cands.length;i++){ var c=cands[i]; if (FA[c] != null) return c; }
+    for (var i=0;i<cands.length;i++){ var c=cands[i]; if (build.files[c] != null) return c; }
     return base;
   }
 
-  function FA_emit(path){
+  function emitModule(build, path){
     path = norm(path);
-    if (urls.has(path)) return urls.get(path);
-    if (seen.has(path)) return urls.get(path) || '';
-    seen.add(path);
+    if (build.urls.has(path)) return build.urls.get(path);
+    if (build.seen.has(path)) return build.urls.get(path) || '';
+    build.seen.add(path);
 
-    var src = String(FA[path] || '');
+    var src = String(build.files[path] || '');
     if (!src) throw new Error('File not found: ' + path);
 
     if (path === 'src/main.ts') {
       // The starter's .catch(console.error) would turn a failed bootstrap into a quiet success: the preview keeps the
       // bootstrap promise itself and reports the failure.
-      src = src.replace(/bootstrapApplication\\s*\\(/, 'globalThis.__FA_bootstrap(bootstrapApplication, ');
+      src = src.replace(/bootstrapApplication\s*\(/, 'globalThis.__FA_bootstrap(' + build.id + ', bootstrapApplication, ');
     }
 
     // Inline external resources BEFORE compiling
-    src = inlineTemplateAndStyles(src, path);
+    src = inlineTemplateAndStyles(build, src, path);
 
     var js = compileTS(src, path);
 
     // rewrite only RELATIVE imports to blob URLs
-    js = js.replace(/from\\s+(['"])(\\.\\.?[^'"]*)\\1/g, function(m, q, spec){
-      var child = resolveImport(path, spec);
-      var childUrl = FA_emit(child);
+    js = js.replace(/from\s+(['"])(\.\.?[^'"]*)\1/g, function(m, q, spec){
+      var child = resolveImport(build, path, spec);
+      var childUrl = emitModule(build, child);
       return 'from ' + q + childUrl + q;
     });
+    // A build that a newer one replaced while its modules loaded stops here, before its main.ts runs.
+    if (path === 'src/main.ts') js = 'globalThis.__FA_assertCurrentBuild(' + build.id + ');' + js;
 
     var url = blobURLFor(js, path);
-    urls.set(path, url);
+    build.urls.set(path, url);
     return url;
   }
 
-  self.FA_emit = FA_emit;
+  // ---------- Angular, and the build under way ----------
+  let angularCore = null;
+  let buildCount = 0;
+  let current = null;
 
-  globalThis.__FA_bootstrap = function(bootstrap, component, options){
-    var rest = Array.prototype.slice.call(arguments, 3);
-    var config = options || {};
-    var provide = globalThis.__FA_provideZoneChangeDetection;
-    if (provide && !${JSON.stringify(choosesChangeDetection)}) {
-      config = Object.assign({}, config, { providers: [provide()].concat(config.providers || []) });
+  // zone.js first, then the JIT compiler, then Angular: once for a document, and for a host and every render it takes.
+  async function boot(){
+    await import('zone.js');
+    await import('@angular/compiler');
+    angularCore = await import('@angular/core');
+    if (typeof window.__FA_PREPARE_ANGULAR_HTTP_CHECK === 'function') {
+      const [{ HttpClient }, { Observable }] = await Promise.all([
+        import('@angular/common/http'),
+        import('rxjs'),
+      ]);
+      window.__FA_PREPARE_ANGULAR_HTTP_CHECK(HttpClient, Observable);
+    }
+  }
+
+  globalThis.__FA_assertCurrentBuild = function(id){
+    if (!current || current.id !== id || !current.isCurrent()) throw new Error('A newer build of the preview took over.');
+  };
+
+  globalThis.__FA_bootstrap = function(id, bootstrap, component, options){
+    const build = current;
+    // A newer build took over: this one never starts.
+    if (!build || build.id !== id || !build.isCurrent()) return new Promise(function(){});
+    const rest = Array.prototype.slice.call(arguments, 4);
+    let config = options || {};
+    if (!build.choosesChangeDetection) {
+      config = Object.assign({}, config, { providers: [angularCore.provideZoneChangeDetection()].concat(config.providers || []) });
     }
     // Angular sends handler and change-detection errors here, not to window. First, so the app's own handler wins.
-    var errorHandler = globalThis.__FA_ErrorHandler;
-    if (errorHandler) {
-      config = Object.assign({}, config, { providers: [{ provide: errorHandler, useValue: {
-        handleError: function(error){
-          try { console.error('ERROR', error); } catch (_e) {}
-          if (typeof globalThis.__FA_REPORT_RUNTIME_ERROR === 'function') globalThis.__FA_REPORT_RUNTIME_ERROR(error);
-        }
-      } }].concat(config.providers || []) });
-    }
-    var promise = bootstrap.apply(null, [component, config].concat(rest));
-    globalThis.__FA_BOOTSTRAP_PROMISE = promise;
+    config = Object.assign({}, config, { providers: [{ provide: angularCore.ErrorHandler, useValue: {
+      handleError: function(error){
+        if (!build.isCurrent()) return;
+        try { console.error('ERROR', error); } catch (_e) {}
+        reportRuntimeError(error, build.notify);
+      }
+    } }].concat(config.providers || []) });
+    build.starting = true;
+    const promise = bootstrap.apply(null, [component, config].concat(rest));
+    build.bootstrap = promise;
+    const settled = function(){ build.starting = false; };
+    if (promise && typeof promise.then === 'function') promise.then(settled, settled);
+    else settled();
     return promise;
   };
+
+  // files: the build's workspace files; choosesChangeDetection: the app picks zone or zoneless change detection itself;
+  // missingEntry: there is no app to start; notify: the render's report; isCurrent: whether a newer build has not
+  // taken over.
+  async function start(files, choosesChangeDetection, missingEntry, notify, isCurrent){
+    const build = {
+      id: ++buildCount, files: normalizeFiles(files), choosesChangeDetection: !!choosesChangeDetection, notify: notify,
+      isCurrent: isCurrent, urls: new Map(), seen: new Set(), bootstrap: undefined, starting: false
+    };
+    current = build;
+    self.FA_FILES = build.files;
+    self.FA_emit = function(path){ return emitModule(build, path); };
+    // This build's module URLs, let go once its import has settled: by then every module is loaded. A newer build that
+    // starts meanwhile leaves them alone, since this one may still be fetching them.
+    const release = function(){ build.urls.forEach(function(url){ try { URL.revokeObjectURL(url); } catch (_e) {} }); };
+    hideOverlay();
+    if (missingEntry) {
+      const root = document.querySelector('app-root');
+      if (root) root.textContent = 'No Angular entry files found';
+      notify('render');
+      return;
+    }
+    try {
+      ${prepare}
+      const mainURL = emitModule(build, 'src/main.ts');
+      ${unmountBeforeImport}
+      try {
+        await import(mainURL);
+      } finally {
+        release();
+      }
+      // A newer build started while this one loaded: that one owns the page and reports for it.
+      if (!isCurrent()) return;
+      const appRef = await build.bootstrap;
+      if (!isCurrent()) return;
+      ${unmountAfterBootstrap}
+      await waitForHostPaint('app-root', 10000);
+      notify('render');
+    } catch (e) {
+      release();
+      if (!isCurrent()) return;
+      const isSyntax = !!(e && e.name === 'SyntaxError');
+      // Also in the workspace's Console, where a template error can be read in full.
+      try { console.error(e); } catch (_e) {}
+      showOverlay((e && e.message) || e, isSyntax ? 'compile' : 'bootstrap', isSyntax ? 'compile-error' : 'error', notify);
+    }
+  }
+
+${begin}
 })();
 `;
+}
 
-  // Build HTML
+export function makeAngularPreviewHtmlV1(files: Record<string, any>, assetBase?: string): string {
+  const payload = makeAngularRenderPayload(files);
+  if (payload.missingEntry) {
+    return (
+      fileText(files, 'index.html') ||
+      fileText(files, 'public/index.html') ||
+      '<!doctype html><html><body style="font-family:system-ui;padding:16px">No Angular entry files found</body></html>'
+    );
+  }
+
   return String.raw`<!doctype html>
 <html>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https: http:; connect-src https: data: blob:; font-src data: https:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}">
   <title>Angular Preview</title>
-  <style>
-    html,body,app-root{height:100%}
-    body{margin:0;background:#0c0f16;color:#e5e7eb;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial}
-    app-root{display:block;min-height:100%}
-    #_fa_overlay{position:fixed;inset:0;background:#1a1a1a;color:#ffd6d6;padding:16px;display:none;overflow:auto;z-index:999999;border-top:4px solid #ff5555}
-    #_fa_overlay h1{margin:0 0 8px 0;font-size:16px;color:#fff}
-    #_fa_overlay pre{white-space:pre-wrap;margin:0}
-    #_fa_overlay .meta{opacity:.8;margin:6px 0 0}
-  </style>
+  ${ANGULAR_STYLE}
 
-  <script type="importmap">${JSON.stringify(importMap)}</script>
-  <script src="${assetUrl('/assets/vendor/typescript/typescript.js')}"></script>
+  <script type="importmap">${JSON.stringify(IMPORT_MAP)}</script>
+  ${vendorScriptTag(VENDOR_PATHS.typescript, angularAssetUrl(assetBase)(VENDOR_PATHS.typescript))}
 </head>
 <body>
-  <app-root></app-root>
+  ${ANGULAR_BODY}
 
-  <div id="_fa_overlay"><h1>Something went wrong</h1><pre id="_fa_overlay_msg"></pre><div id="_fa_overlay_meta" class="meta"></div></div>
-
-  <script>
-    const overlay = document.getElementById('_fa_overlay');
-    const overlayMsg = document.getElementById('_fa_overlay_msg');
-    const overlayMeta = document.getElementById('_fa_overlay_meta');
-    const lifecycleDetail = (msg) => {
-      try { return String(msg || '').split(/\r?\n/, 1)[0].slice(0, 500); } catch { return ''; }
-    };
-    const notifyReady = (reason='render', detail='') => {
-      try {
-        if (typeof window.__FA_NOTIFY_PREVIEW_READY === 'function') {
-          window.__FA_NOTIFY_PREVIEW_READY(reason, detail || '');
-          return;
-        }
-      } catch {}
-      try {
-        if (window.parent) {
-          window.parent.postMessage({ type: 'FA_PREVIEW_READY', reason: String(reason || 'render'), detail: String(detail || '') }, '*');
-        }
-      } catch {}
-    };
-    const waitForHostPaint = (selector, timeoutMs = 10000) =>
-      new Promise((resolve) => {
-        const deadline = Date.now() + timeoutMs;
-        const tick = () => {
-          try {
-            const host = document.querySelector(selector);
-            const painted = !!(host && host.childNodes && host.childNodes.length > 0);
-            if (painted || Date.now() >= deadline) {
-              resolve(undefined);
-              return;
-            }
-          } catch {
-            resolve(undefined);
-            return;
-          }
-          requestAnimationFrame(tick);
-        };
-        tick();
-      });
-    const showOverlay = (msg, meta='', reason='error') => {
-      try { overlayMsg.textContent = String(msg||'Unknown error'); overlayMeta.textContent = meta; overlay.style.display='block'; } catch {}
-      notifyReady(reason, lifecycleDetail(msg));
-    };
-    const hideOverlay = () => { try { overlay.style.display='none'; overlayMsg.textContent=''; overlayMeta.textContent=''; } catch {} };
-    window.__FA_REPORT_RUNTIME_ERROR = (error) => {
-      const message = String(error && error.message ? error.message : error || 'Error');
-      const stack = error && error.stack ? '\n\n'+error.stack : '';
-      showOverlay(message+stack, 'runtime', 'runtime-error');
-    };
-
-    // Strip common network APIs inside the sandboxed preview (keep navigator for libs)
-    ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
-    // Prevent native form submission inside sandboxed iframes (no allow-forms),
-    // while still allowing frameworks to handle submit events.
-    (function(){
-      function isSubmitter(el){
-        if (!el || !el.tagName) return false;
-        const tag = el.tagName.toLowerCase();
-        if (tag === 'button') {
-          const t = (el.getAttribute('type') || '').toLowerCase();
-          return !t || t === 'submit';
-        }
-        if (tag === 'input') {
-          const t = (el.getAttribute('type') || '').toLowerCase();
-          return t === 'submit' || t === 'image';
-        }
-        return false;
-      }
-
-      function dispatchSyntheticSubmit(form, submitter){
-        if (!form) return;
-        try{
-          let ev;
-          if (typeof SubmitEvent === 'function') {
-            ev = new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter: submitter || undefined });
-          } else if (typeof Event === 'function') {
-            ev = new Event('submit', { bubbles: true, cancelable: true });
-          } else {
-            ev = document.createEvent('Event');
-            ev.initEvent('submit', true, true);
-          }
-          form.dispatchEvent(ev);
-        }catch(_e){}
-      }
-
-      function findForm(el){
-        try{
-          // button/input have a .form property that resolves associated form even when outside.
-          if (el && el.form) return el.form;
-        }catch(_e){}
-        try{
-          if (el && el.closest) return el.closest('form');
-        }catch(_e){}
-        return null;
-      }
-
-      document.addEventListener('click', function(e){
-        const target = e && e.target;
-        const el = (target && target.closest) ? target.closest('button, input') : target;
-        if (!isSubmitter(el)) return;
-        const form = findForm(el);
-        if (!form) return;
-        // Cancel the browser's default submit action (which is blocked by sandbox and logs a warning).
-        try{ e.preventDefault(); }catch(_e){}
-        // Re-emit a synthetic submit event so framework handlers (ngSubmit/onSubmit) still run.
-        dispatchSyntheticSubmit(form, el);
-      }, true);
-
-      document.addEventListener('keydown', function(e){
-        if (!e || e.key !== 'Enter') return;
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-        // Don't hijack Enter in textareas/contenteditable
-        const tag = target.tagName ? target.tagName.toLowerCase() : '';
-        if (tag === 'textarea') return;
-        if ((target).isContentEditable) return;
-        const form = target.closest ? target.closest('form') : null;
-        if (!form) return;
-        try{ e.preventDefault(); }catch(_e){}
-        const submitter = form.querySelector('button[type="submit"], button:not([type]), input[type="submit"], input[type="image"]');
-        dispatchSyntheticSubmit(form, submitter);
-      }, true);
-    })();
-
-    (function(){
-      const originalSetTimeout = window.setTimeout.bind(window);
-      const originalClearTimeout = window.clearTimeout.bind(window);
-      const originalSetInterval = window.setInterval.bind(window);
-      const originalClearInterval = window.clearInterval.bind(window);
-      const activeTimers = new Set();
-      const documentListeners = new Set();
-      let timerBaseline = new Set();
-
-      window.setTimeout = function(fn, delay){
-        let id;
-        const wrapped = function(){
-          activeTimers.delete(id);
-          if (typeof fn === 'function') return fn.apply(this, arguments);
-          try { return (0, eval)(String(fn)); } catch (_e) { return undefined; }
-        };
-        id = originalSetTimeout(wrapped, delay);
-        activeTimers.add(id);
-        return id;
-      };
-      window.clearTimeout = function(id){
-        activeTimers.delete(id);
-        return originalClearTimeout(id);
-      };
-      window.setInterval = function(fn, delay){
-        const id = originalSetInterval(fn, delay);
-        activeTimers.add(id);
-        return id;
-      };
-      window.clearInterval = function(id){
-        activeTimers.delete(id);
-        return originalClearInterval(id);
-      };
-      // Resolve these per call: zone.js patches EventTarget later, and a listener that
-      // skips the patch never triggers Angular change detection.
-      document.addEventListener = function(type, listener, options){
-        if (listener) documentListeners.add(type + ':' + String(listener));
-        return EventTarget.prototype.addEventListener.call(document, type, listener, options);
-      };
-      document.removeEventListener = function(type, listener, options){
-        if (listener) documentListeners.delete(type + ':' + String(listener));
-        return EventTarget.prototype.removeEventListener.call(document, type, listener, options);
-      };
-      window.__FA_GET_PREVIEW_LEAKS = function(){
-        return { timers: activeTimers.size, documentListeners: documentListeners.size };
-      };
-      window.__FA_MARK_PREVIEW_TIMER_BASELINE = function(){
-        timerBaseline = new Set(activeTimers);
-      };
-      window.__FA_GET_PREVIEW_TIMER_LEAKS = function(){
-        let count = 0;
-        activeTimers.forEach(function(id){
-          if (!timerBaseline.has(id)) count += 1;
-        });
-        return count;
-      };
-    })();
-
-    window.addEventListener('error', (e) => {
-      const basic = String(e && (e.message || e.error) || 'Error');
-      const where = (e && e.filename) ? (e.filename + (e.lineno? ':'+e.lineno+(e.colno? ':'+e.colno:'') : '')) : '';
-      const stack = e && e.error && e.error.stack ? '\\n\\n'+e.error.stack : '';
-      showOverlay(basic+stack, where, (e && e.error && e.error.name === 'SyntaxError') ? 'compile-error' : 'error');
-    });
-    window.addEventListener('unhandledrejection', (e) => {
-      const r = e && (e.reason || e.message) || 'Unhandled promise rejection';
-      const stack = r && r.stack ? '\\n\\n'+r.stack : '';
-      showOverlay(String(r)+stack, '');
-    });
-  </script>
-
-  <script>${esc(TS)}</script>
-  <script>${esc(RUNTIME)}</script>
-
-  <script type="module">
-    try{
-      hideOverlay();
-      // ESM Angular deps
-      await import('zone.js');
-      await import('@angular/compiler');
-      const angularCore = await import('@angular/core');
-      globalThis.__FA_provideZoneChangeDetection = angularCore.provideZoneChangeDetection;
-      globalThis.__FA_ErrorHandler = angularCore.ErrorHandler;
-      if (typeof window.__FA_PREPARE_ANGULAR_HTTP_CHECK === 'function') {
-        const [{ HttpClient }, { Observable }] = await Promise.all([
-          import('@angular/common/http'),
-          import('rxjs'),
-        ]);
-        window.__FA_PREPARE_ANGULAR_HTTP_CHECK(HttpClient, Observable);
-      }
-
-      // Build & import your app entry via Blob URL (no percent-encoded data URLs)
-      const mainURL = self.FA_emit('src/main.ts');
-      await import(mainURL);
-      const appRef = await self.__FA_BOOTSTRAP_PROMISE;
-      window.__FA_UNMOUNT_PREVIEW = function(){
-        try { if (appRef && typeof appRef.destroy === 'function') appRef.destroy(); } catch (_e) {}
-      };
-      await waitForHostPaint('app-root', 10000);
-      notifyReady('render');
-    }catch(e){
-      const isSyntax = !!(e && e.name === 'SyntaxError');
-      // Also in the workspace's Console, where a template error can be read in full.
-      try{ console.error(e); }catch{}
-      try{ showOverlay(e?.message || e, isSyntax ? 'compile' : 'bootstrap', isSyntax ? 'compile-error' : 'error'); }catch{}
-    }
-  </script>
+  <script>${esc(angularRuntimeScript('document', payload))}</script>
 </body>
 </html>`;
+}
+
+/**
+ * The persistent Angular host: TypeScript, zone.js, the JIT compiler and Angular load once, and each build arrives as
+ * an AngularRenderPayload. Before the next build, Angular's platform is destroyed with the app on it.
+ */
+export function makeAngularHostHtml(assetBase?: string): string {
+  return makePreviewHostHtml({
+    title: 'Angular Preview',
+    head: String.raw`${ANGULAR_STYLE}
+  <script type="importmap">${JSON.stringify(IMPORT_MAP)}</script>
+  ${vendorScriptTag(VENDOR_PATHS.typescript, angularAssetUrl(assetBase)(VENDOR_PATHS.typescript))}`,
+    body: ANGULAR_BODY,
+    scripts: `<script>${esc(angularRuntimeScript('host'))}</script>`,
+  });
 }

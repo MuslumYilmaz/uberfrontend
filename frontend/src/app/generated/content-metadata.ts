@@ -1635,8 +1635,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "elevenlabs": {
-      "all": 14,
-      "coding": 10,
+      "all": 15,
+      "coding": 11,
       "trivia": 0,
       "system": 2,
       "debug": 2

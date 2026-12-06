@@ -2100,6 +2100,22 @@
         ]
       },
       {
+        "id": "js-text-editor-undo-redo",
+        "kind": "coding",
+        "tech": "javascript",
+        "title": "Text Editor with Undo and Redo: Edits, a Cursor and a History",
+        "access": "premium",
+        "route": "/javascript/coding/js-text-editor-undo-redo",
+        "sources": [
+          {
+            "label": "Personal blog: ElevenLabs technical interview, 2026",
+            "url": "https://paolobietolini.com/posts/linked-lists-pointers-and-the-interview-i-failed/",
+            "publisher": "Personal blog",
+            "date": "2026-11"
+          }
+        ]
+      },
+      {
         "id": "js-valid-sudoku",
         "kind": "coding",
         "tech": "javascript",
