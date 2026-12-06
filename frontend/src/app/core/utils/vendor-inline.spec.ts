@@ -42,8 +42,8 @@ describe('vendor-inline', () => {
     const source = [
       "const LEXICAL = 'a top-level const';",
       '// a comment with </script> and <!-- and <script> in it',
-      'var TEXTS = ["</script>", "</SCRIPT >", "<!--", "<script>", "-->", "$&", "$1", "$$", "\\u2028", "é", '
-        + '"😀", "\\u0000", String.raw`</script>`, /<!--/u.source, /<\\/script>/.source];',
+      'var TEXTS = ["</script>", "</SCRIPT >", "<!--", "<script>", "-->", "$&", "$1", "$$", "\\u2028", "\u00e9", '
+        + '"\ud83d\ude00", "\\u0000", String.raw`</script>`, /<!--/u.source, /<\\/script>/.source];',
     ].join('\n');
     const html = inlineVendorScripts(
       documentWith(vendorScriptTag(path, '/missing.js'), '<p id="after">after</p><script>window.AFTER = typeof LEXICAL;</script>'),
@@ -53,7 +53,7 @@ describe('vendor-inline', () => {
     const win = await open(html, (w) => w.AFTER !== undefined);
 
     expect(win.TEXTS).toEqual([
-      '</script>', '</SCRIPT >', '<!--', '<script>', '-->', '$&', '$1', '$$', ' ', 'é', '😀', '\u0000',
+      '</script>', '</SCRIPT >', '<!--', '<script>', '-->', '$&', '$1', '$$', '\u2028', '\u00e9', '\ud83d\ude00', '\u0000',
       '</script>', '<!--', '<\\/script>',
     ]);
     // The rest of the document was parsed, and a later script sees the file's top-level const.
@@ -99,10 +99,10 @@ describe('vendor-inline', () => {
   });
 
   it('writes a string literal with no "<", ">" or non-ASCII character that reads back as the same text', () => {
-    const value = '</script><!--<script>  é😀\ud800"\\\n\t\u0000$&';
+    const value = '</script><!--<script>\u2028\u2029\u00e9\ud83d\ude00\ud800"\\\n\t\u0000$&';
     const literal = scriptSafeStringLiteral(value);
 
-    expect(literal).not.toMatch(/[<>\u007f-￿]/);
+    expect(literal).not.toMatch(/[<>\u007f-\uffff]/);
     expect(new Function(`return ${literal};`)()).toBe(value);
   });
 

@@ -52,7 +52,7 @@ export function inlineVendorScriptTag(path: string, source: string, sourceUrl: s
 
 /** A JS string literal with no "<", ">" or non-ASCII character in it, safe as the text of an HTML script element. */
 export function scriptSafeStringLiteral(value: string): string {
-  return JSON.stringify(value).replace(/[<>\u007f-￿]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  return JSON.stringify(value).replace(/[<>\u007f-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 }
 
 const VENDOR_TAG = /<script\b[^>]*?\sdata-fa-vendor="([^"]+)"[^>]*><\/script>/g;
