@@ -1,5 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { makePreviewHostHtml } from '../utils/preview-host-kernel';
+import { PREVIEW_HOST_BUILDERS, withPreviewHostId } from '../utils/preview-host-protocol';
 import { VENDOR_PATHS, inlineVendorScriptTag, vendorScriptTag } from '../utils/vendor-inline';
 import { PreviewBuilderService } from './preview-builder.service';
 import { VendorSourceCacheService } from './vendor-source-cache.service';
@@ -57,6 +59,14 @@ describe('PreviewBuilderService', () => {
     });
   }
 
+  async function waitFor(condition: () => boolean): Promise<void> {
+    const deadline = Date.now() + 20_000;
+    while (!condition()) {
+      if (Date.now() > deadline) throw new Error('the frame never answered');
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+  }
+
   /** Loads `html` into a same-origin frame and returns its window once `ready` holds. */
   async function openSameOrigin(html: string, ready: (win: any) => boolean): Promise<any> {
     const frame = document.createElement('iframe');
@@ -71,6 +81,65 @@ describe('PreviewBuilderService', () => {
     }
     throw new Error('the preview never got ready');
   }
+
+  describe('persistent hosts', () => {
+    afterEach(() => {
+      delete PREVIEW_HOST_BUILDERS.react;
+    });
+
+    it('has none for a framework without a host builder', async () => {
+      const service = create();
+
+      await expectAsync(service.buildHostDocument('vue')).toBeRejectedWithError('The vue preview has no persistent host');
+      await expectAsync(service.buildRenderPayload('vue', {})).toBeRejectedWithError('The vue preview has no persistent host');
+    });
+
+    it('builds a host with the runtimes written in, which renders the payload of a build in a sandboxed frame', async () => {
+      PREVIEW_HOST_BUILDERS.react = async () => ({
+        host: (assetBase: string) => makePreviewHostHtml({
+          title: 'React host',
+          head: vendorScriptTag(VENDOR_PATHS.react, `${assetBase}${VENDOR_PATHS.react}`),
+          body: '<div id="root"></div>',
+          scripts: '<script>window.__FA_PREVIEW_HOST.register({ render: function (payload, context) {'
+            + " var root = document.getElementById('root'); root.textContent = payload.text + ' with React ' + typeof React;"
+            + " context.notify('render-ready'); parent.postMessage({ type: 'rendered', text: root.textContent }, '*'); } });</script>",
+        }),
+        payload: (files: Record<string, string>) => ({ text: files['src/App.tsx'] }),
+      });
+      const service = create();
+
+      const html = await service.buildHostDocument('react');
+      const payload = await service.buildRenderPayload('react', { 'src/App.tsx': 'hello' });
+
+      expect(vendorSources(html)).toEqual([]);
+      expect(payload).toEqual({ text: 'hello' });
+      const frame = document.createElement('iframe');
+      frame.setAttribute('sandbox', 'allow-scripts');
+      frames.push(frame);
+      const objectUrl = URL.createObjectURL(new Blob([withPreviewHostId(html, 'service-host')], { type: 'text/html' }));
+      objectUrls.push(objectUrl);
+      const messages: Array<Record<string, unknown>> = [];
+      const listener = (event: MessageEvent) => {
+        if (event.source === frame.contentWindow) messages.push(event.data);
+      };
+      window.addEventListener('message', listener);
+      try {
+        frame.src = objectUrl;
+        document.body.appendChild(frame);
+        await waitFor(() => messages.some((message) => message['type'] === 'FA_PREVIEW_HOST_READY'));
+        expect(messages[0]).toEqual({ type: 'FA_PREVIEW_HOST_READY', version: 3, hostId: 'service-host' });
+
+        frame.contentWindow!.postMessage({ type: 'FA_PREVIEW_RENDER', version: 3, token: 'first', payload }, '*');
+        await waitFor(() => messages.some((message) => message['type'] === 'rendered'));
+
+        expect(messages.find((message) => message['type'] === 'rendered')).toEqual({ type: 'rendered', text: 'hello with React object' });
+        expect(messages.find((message) => message['type'] === 'FA_PREVIEW_LIFECYCLE'))
+          .toEqual({ type: 'FA_PREVIEW_LIFECYCLE', version: 3, token: 'first', state: 'render-ready', error: '' });
+      } finally {
+        window.removeEventListener('message', listener);
+      }
+    }, 30_000);
+  });
 
   it('starts the vendor download together with the build and writes the files into the document', async () => {
     const service = create();

@@ -1,5 +1,6 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { PREVIEW_HOST_BUILDERS, PreviewHostBuilder } from '../utils/preview-host-protocol';
 import { PreviewVendorTech, inlineVendorScripts } from '../utils/vendor-inline';
 import { VendorSourceCacheService } from './vendor-source-cache.service';
 
@@ -28,6 +29,29 @@ export class PreviewBuilderService {
     const vendorTags = this.vendorSources.inlineTags(tech, assetBase);
     const html = await this.buildHtml(tech, files, assetBase);
     return inlineVendorScripts(html, await vendorTags);
+  }
+
+  /**
+   * The persistent host document of `tech`'s live preview (preview-host-kernel.ts), with the runtimes written in. It is
+   * built once for each host the frame loads; a framework without a host builder has none.
+   */
+  async buildHostDocument(tech: FrameworkTech): Promise<string> {
+    if (!this.isBrowser) return '';
+    const assetBase = this.resolveAssetBase();
+    const vendorTags = this.vendorSources.inlineTags(tech, assetBase);
+    const builder = await this.hostBuilder(tech);
+    return inlineVendorScripts(builder.host(assetBase), await vendorTags);
+  }
+
+  /** What the persistent host is sent to render `files`. */
+  async buildRenderPayload(tech: FrameworkTech, files: Record<string, string>): Promise<unknown> {
+    return (await this.hostBuilder(tech)).payload(files);
+  }
+
+  private async hostBuilder(tech: FrameworkTech): Promise<PreviewHostBuilder> {
+    const load = PREVIEW_HOST_BUILDERS[tech];
+    if (!load) throw new Error(`The ${tech} preview has no persistent host`);
+    return load();
   }
 
   private async buildHtml(tech: FrameworkTech, files: Record<string, string>, assetBase: string): Promise<string> {

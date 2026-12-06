@@ -2008,6 +2008,16 @@ test.describe('seo-ssr', () => {
     'SSR tests require prerender/SSR output (set PLAYWRIGHT_SSR=1 to force).',
   );
 
+  test('framework coding pages prerender nothing of the live preview runtime', async ({ request }) => {
+    // The preview frame, its host document and the runtimes written into it exist only in the browser.
+    for (const path of ['/react/coding/react-counter', '/vue/coding/vue-counter', '/angular/coding/angular-counter-starter']) {
+      const html = await readRawHtml(request, path);
+      for (const marker of ['FA_PREVIEW_RENDER', 'FA_PREVIEW_LIFECYCLE', '__FA_PREVIEW_HOST', 'data-fa-vendor', 'blob:']) {
+        expect(html.includes(marker), `${path} has ${marker}`).toBe(false);
+      }
+    }
+  });
+
   test('public main schema modification dates match the served sitemap', async ({ request }) => {
     const cases = [
       { path: '/react/coding/react-counter', type: 'TechArticle' },

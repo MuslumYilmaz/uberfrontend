@@ -1,6 +1,7 @@
 import { faSignalJitTransformer } from './angular-signal-jit-transform';
 import { ANGULAR_PREVIEW_VERSION } from './angular-preview-version';
 import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
+import { previewScopeScript } from './preview-scope';
 
 const ZONE_JS_VERSION = '0.16.3';
 const TSLIB_VERSION = '2.8.1';
@@ -414,63 +415,7 @@ function compileTS(src, filename){
       }, true);
     })();
 
-    (function(){
-      const originalSetTimeout = window.setTimeout.bind(window);
-      const originalClearTimeout = window.clearTimeout.bind(window);
-      const originalSetInterval = window.setInterval.bind(window);
-      const originalClearInterval = window.clearInterval.bind(window);
-      const activeTimers = new Set();
-      const documentListeners = new Set();
-      let timerBaseline = new Set();
-
-      window.setTimeout = function(fn, delay){
-        let id;
-        const wrapped = function(){
-          activeTimers.delete(id);
-          if (typeof fn === 'function') return fn.apply(this, arguments);
-          try { return (0, eval)(String(fn)); } catch (_e) { return undefined; }
-        };
-        id = originalSetTimeout(wrapped, delay);
-        activeTimers.add(id);
-        return id;
-      };
-      window.clearTimeout = function(id){
-        activeTimers.delete(id);
-        return originalClearTimeout(id);
-      };
-      window.setInterval = function(fn, delay){
-        const id = originalSetInterval(fn, delay);
-        activeTimers.add(id);
-        return id;
-      };
-      window.clearInterval = function(id){
-        activeTimers.delete(id);
-        return originalClearInterval(id);
-      };
-      // Resolve these per call: zone.js patches EventTarget later, and a listener that
-      // skips the patch never triggers Angular change detection.
-      document.addEventListener = function(type, listener, options){
-        if (listener) documentListeners.add(type + ':' + String(listener));
-        return EventTarget.prototype.addEventListener.call(document, type, listener, options);
-      };
-      document.removeEventListener = function(type, listener, options){
-        if (listener) documentListeners.delete(type + ':' + String(listener));
-        return EventTarget.prototype.removeEventListener.call(document, type, listener, options);
-      };
-      window.__FA_GET_PREVIEW_LEAKS = function(){
-        return { timers: activeTimers.size, documentListeners: documentListeners.size };
-      };
-      window.__FA_MARK_PREVIEW_TIMER_BASELINE = function(){
-        timerBaseline = new Set(activeTimers);
-      };
-      window.__FA_GET_PREVIEW_TIMER_LEAKS = function(){
-        let count = 0;
-        activeTimers.forEach(function(id){
-          if (!timerBaseline.has(id)) count += 1;
-        });
-        return count;
-      };
-    })();
+    ${previewScopeScript({ resolveListenersPerCall: true })}
 
     window.addEventListener('error', (e) => {
       const basic = String(e && (e.message || e.error) || 'Error');

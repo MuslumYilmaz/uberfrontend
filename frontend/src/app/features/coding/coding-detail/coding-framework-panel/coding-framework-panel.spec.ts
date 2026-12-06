@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 import { AttemptInsightsService } from '../../../../core/services/attempt-insights.service';
 import { CodeStorageService } from '../../../../core/services/code-storage.service';
 import { PreviewBuilderService } from '../../../../core/services/preview-builder.service';
+import { PREVIEW_HOST_MODE } from '../../../../core/utils/preview-host-protocol';
 import { userVisibleFailures } from '../../../../core/utils/user-visible-failure-reporter';
 import { CodingFrameworkPanelComponent } from './coding-framework-panel';
 
@@ -34,7 +35,7 @@ describe('CodingFrameworkPanelComponent', () => {
     }));
     codeStore.resetFrameworkAsync.and.resolveTo(undefined);
 
-    previewBuilder = jasmine.createSpyObj<PreviewBuilderService>('PreviewBuilderService', ['build']);
+    previewBuilder = jasmine.createSpyObj<PreviewBuilderService>('PreviewBuilderService', ['build', 'buildHostDocument', 'buildRenderPayload']);
     previewBuilder.build.and.resolveTo('<!doctype html><html><body>preview</body></html>');
     attemptInsights = jasmine.createSpyObj<AttemptInsightsService>('AttemptInsightsService', [
       'getRunsForQuestion',
@@ -964,6 +965,262 @@ describe('CodingFrameworkPanelComponent', () => {
 
     expect(results.map((result) => result.passed)).toEqual([true, true]);
   }, 15_000);
+  describe('with a persistent preview host', () => {
+    type Posted = { type: string; version: number; token: string; payload: unknown };
+    let posted: Posted[];
+    let frame: HTMLIFrameElement;
+    let createUrl: jasmine.Spy;
+
+    beforeEach(() => {
+      posted = [];
+      frame = {
+        contentWindow: {
+          location: { replace: jasmine.createSpy('replace') },
+          postMessage: jasmine.createSpy('postMessage').and.callFake((message: Posted) => { posted.push(message); }),
+        },
+        onload: null,
+        src: '',
+      } as unknown as HTMLIFrameElement;
+      previewBuilder.buildHostDocument.and.resolveTo('<!doctype html><html><head></head><body><div id="root"></div></body></html>');
+      previewBuilder.buildRenderPayload.and.callFake(async (_tech: any, files: Record<string, string>) => ({ files }));
+      let created = 0;
+      createUrl = spyOn(URL, 'createObjectURL').and.callFake(() => `blob:document-${++created}`);
+      spyOn(URL, 'revokeObjectURL').and.stub();
+    });
+
+    function persistent(component: CodingFrameworkPanelComponent): CodingFrameworkPanelComponent {
+      (component as any).previewHostModes = { react: 'persistent', vue: 'reload', angular: 'reload' };
+      component.previewFrame = { nativeElement: frame } as any;
+      return component;
+    }
+
+    const renders = () => posted.filter((message) => message.type === 'FA_PREVIEW_RENDER');
+    const hostId = (component: CodingFrameworkPanelComponent): string => (component as any).previewHost?.id;
+
+    function fromHost(component: CodingFrameworkPanelComponent, data: Record<string, unknown>): void {
+      (component as any).onPreviewMessage({ source: frame.contentWindow, data: { version: 3, ...data } });
+    }
+
+    function hostReady(component: CodingFrameworkPanelComponent): void {
+      fromHost(component, { type: 'FA_PREVIEW_HOST_READY', hostId: hostId(component) });
+    }
+
+    function lifecycle(component: CodingFrameworkPanelComponent, token: string, state: string, error = ''): void {
+      fromHost(component, { type: 'FA_PREVIEW_LIFECYCLE', token, state, error });
+    }
+
+    async function until(condition: () => boolean): Promise<void> {
+      for (let i = 0; i < 100 && !condition(); i += 1) await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(condition()).withContext('condition never held').toBeTrue();
+    }
+
+    /** A host loaded, ready, and done with its first build. */
+    async function hostWithFirstBuild(component: CodingFrameworkPanelComponent): Promise<Posted> {
+      await component.rebuildFrameworkPreview(undefined, undefined, { freshDocument: true });
+      hostReady(component);
+      const first = renders()[0];
+      lifecycle(component, first.token, 'render-ready');
+      return first;
+    }
+
+    it('keeps every framework on reload mode for now: each build is a new document and no build is sent', async () => {
+      expect(PREVIEW_HOST_MODE).toEqual({ react: 'reload', vue: 'reload', angular: 'reload' });
+      const component = createComponent();
+      component.previewFrame = { nativeElement: frame } as any;
+
+      for (let build = 0; build < 3; build += 1) await component.rebuildFrameworkPreview();
+
+      expect(previewBuilder.build).toHaveBeenCalledTimes(3);
+      expect(createUrl).toHaveBeenCalledTimes(3);
+      expect(previewBuilder.buildHostDocument).not.toHaveBeenCalled();
+      expect(previewBuilder.buildRenderPayload).not.toHaveBeenCalled();
+      expect(renders()).toEqual([]);
+      component.ngOnDestroy();
+    });
+
+    it('loads one host and sends it every build, each with a token of its own', async () => {
+      const component = persistent(createComponent());
+
+      await component.rebuildFrameworkPreview(undefined, undefined, { freshDocument: true });
+      // Nothing is sent before the host says it is ready.
+      expect(createUrl).toHaveBeenCalledTimes(1);
+      expect(renders()).toEqual([]);
+      expect(component.loadingPreview()).toBeTrue();
+
+      hostReady(component);
+      const first = renders()[0];
+      expect(first).toEqual(jasmine.objectContaining({ type: 'FA_PREVIEW_RENDER', version: 3, payload: { files: component.filesMap() } }));
+      lifecycle(component, first.token, 'render-ready');
+      expect(component.loadingPreview()).toBeFalse();
+      expect(component.previewFailure()).toBeNull();
+
+      await component.rebuildFrameworkPreview();
+      await component.rebuildFrameworkPreview();
+
+      expect(createUrl).toHaveBeenCalledTimes(1);
+      expect(previewBuilder.buildHostDocument).toHaveBeenCalledTimes(1);
+      expect(previewBuilder.build).not.toHaveBeenCalled();
+      expect(new Set(renders().map((render) => render.token)).size).toBe(3);
+      component.ngOnDestroy();
+    });
+
+    it('ignores a report about a build that is no longer the latest', async () => {
+      const component = persistent(createComponent());
+      await hostWithFirstBuild(component);
+
+      await component.rebuildFrameworkPreview();
+      await component.rebuildFrameworkPreview();
+      const [, older, newer] = renders();
+      lifecycle(component, older.token, 'render-ready');
+      expect(component.loadingPreview()).toBeTrue();
+
+      lifecycle(component, newer.token, 'runtime-error', 'Cannot read properties of undefined');
+      expect(component.loadingPreview()).toBeFalse();
+      expect(component.previewFailure()).toEqual({
+        kind: 'preview-runtime',
+        message: 'Preview failed during render: Cannot read properties of undefined',
+      });
+      component.ngOnDestroy();
+    });
+
+    it('gives the same build to a new host when the host asks for one', async () => {
+      const component = persistent(createComponent());
+      const first = await hostWithFirstBuild(component);
+      await component.rebuildFrameworkPreview();
+      const second = renders()[1];
+
+      lifecycle(component, second.token, 'needs-reload', 'The last build defined the custom element <x-a>');
+      await until(() => createUrl.calls.count() === 2);
+      expect(previewBuilder.buildHostDocument).toHaveBeenCalledTimes(2);
+      expect(component.loadingPreview()).toBeTrue();
+
+      hostReady(component);
+      expect(renders().length).toBe(3);
+      expect(renders()[2].token).toBe(second.token);
+      expect(renders()[2].payload).toEqual(second.payload);
+      lifecycle(component, second.token, 'render-ready');
+      expect(component.loadingPreview()).toBeFalse();
+      expect(component.previewFailure()).toBeNull();
+      expect(first.token).not.toBe(second.token);
+      component.ngOnDestroy();
+    });
+
+    it('tries a build that fails to boot once more in a new host, then reports it', async () => {
+      const component = persistent(createComponent());
+      await component.rebuildFrameworkPreview(undefined, undefined, { freshDocument: true });
+      hostReady(component);
+      const { token } = renders()[0];
+
+      lifecycle(component, token, 'boot-error', 'The preview compiler could not start.');
+      await until(() => createUrl.calls.count() === 2);
+      hostReady(component);
+      lifecycle(component, token, 'boot-error', 'The preview compiler could not start.');
+
+      expect(component.loadingPreview()).toBeFalse();
+      expect(component.previewFailure()).toEqual({
+        kind: 'preview-boot',
+        message: 'Preview failed to boot: The preview compiler could not start.',
+      });
+      expect(previewBuilder.buildHostDocument).toHaveBeenCalledTimes(2);
+      component.ngOnDestroy();
+    });
+
+    it('starts each task in a new host and drops the reports of the last one', async () => {
+      const component = persistent(createComponent());
+      component.disablePersistence = true;
+      component.starterFilesOverride = { 'src/App.tsx': 'export default function App() { return <div>Task</div>; }' };
+      component.question = { id: 'react-first-task', tags: ['react'] } as any;
+      component.initFromQuestion();
+      await until(() => createUrl.calls.count() === 1);
+      hostReady(component);
+      await until(() => renders().length === 1);
+      const firstTask = renders()[0];
+
+      component.question = { id: 'react-second-task', tags: ['react'] } as any;
+      component.initFromQuestion();
+      await until(() => createUrl.calls.count() === 2);
+      lifecycle(component, firstTask.token, 'render-ready');
+      expect(component.loadingPreview()).toBeTrue();
+
+      hostReady(component);
+      await until(() => renders().length === 2);
+      lifecycle(component, renders()[1].token, 'render-ready');
+      expect(component.loadingPreview()).toBeFalse();
+      expect(previewBuilder.buildHostDocument).toHaveBeenCalledTimes(2);
+      component.ngOnDestroy();
+    });
+
+    it('loads a new host for the Rebuild button, and for a frame the code navigated away', async () => {
+      const component = persistent(createComponent());
+      await hostWithFirstBuild(component);
+
+      await component.rebuildFreshPreview();
+      expect(createUrl).toHaveBeenCalledTimes(2);
+      expect(renders().length).toBe(1);
+      hostReady(component);
+      expect(renders().length).toBe(2);
+
+      (frame.onload as unknown as () => void)();
+      (frame.onload as unknown as () => void)();
+      await component.rebuildFrameworkPreview();
+      expect(createUrl).toHaveBeenCalledTimes(3);
+      component.ngOnDestroy();
+    });
+
+    it('still renders a locked task\'s preview, as reload mode does; only its checks wait', async () => {
+      const component = persistent(createComponent());
+      component.locked = true;
+
+      await hostWithFirstBuild(component);
+      await component.rebuildFrameworkPreview();
+
+      expect(renders().length).toBe(2);
+      component.ngOnDestroy();
+    });
+
+    it('shows the console of the latest build only', async () => {
+      const component = persistent(createComponent());
+      await component.rebuildFrameworkPreview(undefined, undefined, { freshDocument: true });
+      hostReady(component);
+      const { token } = renders()[0];
+
+      fromHost(component, { type: 'FA_PREVIEW_CONSOLE', token, level: 'warn', message: 'from this build' });
+      fromHost(component, { type: 'FA_PREVIEW_CONSOLE', token: 'an-earlier-build', level: 'log', message: 'from an earlier build' });
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+      expect(component.previewConsole().map(({ level, message }) => ({ level, message })))
+        .toEqual([{ level: 'warn', message: 'from this build' }]);
+      component.ngOnDestroy();
+    });
+
+    it('renders the solution preview in the same host', async () => {
+      const component = persistent(createComponent());
+      await hostWithFirstBuild(component);
+
+      await component.openSolutionPreview();
+
+      expect(renders().length).toBe(2);
+      expect(renders()[1].payload).toEqual({ files: component.solutionFilesMap });
+      expect(component.showingFrameworkSolutionPreview()).toBeTrue();
+      expect(createUrl).toHaveBeenCalledTimes(1);
+      component.ngOnDestroy();
+    });
+
+    it('reports the infrastructure timeout when a host never says it is ready', fakeAsync(() => {
+      const component = persistent(createComponent());
+
+      (component as any).renderInPreviewHost({ files: {} }, '<!doctype html><html><head></head><body></body></html>');
+      tick(29_999);
+      expect(component.loadingPreview()).toBeTrue();
+      tick(1);
+
+      expect(component.loadingPreview()).toBeFalse();
+      expect(component.previewFailure()?.kind).toBe('infrastructure-timeout');
+      expect(renders()).toEqual([]);
+      component.ngOnDestroy();
+    }));
+  });
+
 });
 
 function deferred<T>() {

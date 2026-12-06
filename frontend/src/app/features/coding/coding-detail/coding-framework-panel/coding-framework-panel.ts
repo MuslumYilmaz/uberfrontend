@@ -26,6 +26,15 @@ import { AnalyticsService } from '../../../../core/services/analytics.service';
 import { AttemptInsightsService } from '../../../../core/services/attempt-insights.service';
 import { CodeStorageService } from '../../../../core/services/code-storage.service';
 import { PreviewBuilderService } from '../../../../core/services/preview-builder.service';
+import { PREVIEW_MEMORY_STORAGE, previewConsoleBridge, scriptStringLiteral } from '../../../../core/utils/preview-bridge';
+import {
+  PREVIEW_HOST_MODE,
+  PREVIEW_HOST_PROTOCOL,
+  PreviewHostMessage,
+  PreviewHostMode,
+  withPreviewHostId,
+} from '../../../../core/utils/preview-host-protocol';
+import type { PreviewVendorTech } from '../../../../core/utils/vendor-inline';
 import { computeFrameworkContentVersion } from '../../../../core/utils/content-version.util';
 import { classifyFailureCategory } from '../../../../core/utils/error-taxonomy.util';
 import { createFailureSignature, normalizeErrorLine, stableHash } from '../../../../core/utils/failure-signature.util';
@@ -63,6 +72,29 @@ type PreviewFailure = {
   message: string;
 };
 
+/** A build sent to the persistent host; a new host is sent the same build after a reload. */
+type HostRender = { token: string; payload: unknown; navId: number; reloaded: boolean };
+
+/** What a preview's lifecycle report means: null when it rendered, undefined for a state this panel does not know. */
+function previewLifecycleFailure(state: string, error: unknown): PreviewFailure | null | undefined {
+  if (state === 'render-ready') return null;
+  const kind = state === 'compile-error'
+    ? 'compilation'
+    : state === 'boot-error' || state === 'needs-reload'
+      ? 'preview-boot'
+      : state === 'runtime-error'
+        ? 'preview-runtime'
+        : null;
+  if (!kind) return undefined;
+  const detail = String(error || '').split(/\r?\n/, 1)[0].replace(/[<>]/g, '').slice(0, 500);
+  const prefix = kind === 'compilation'
+    ? 'Preview compilation failed'
+    : kind === 'preview-boot'
+      ? 'Preview failed to boot'
+      : 'Preview failed during render';
+  return { kind, message: `${prefix}${detail ? `: ${detail}` : ''}` };
+}
+
 export type FrameworkCheckRunEvent = {
   questionId: string;
   passed: boolean;
@@ -71,50 +103,6 @@ export type FrameworkCheckRunEvent = {
 
 /** The preview console keeps the latest entries, as a browser console does. */
 const PREVIEW_CONSOLE_MAX = 200;
-/** A preview logging in a loop stops reporting after this many messages, with one line saying so. */
-const PREVIEW_CONSOLE_POST_LIMIT = 300;
-
-/** A string as a JSON literal for an inline script: no character in it can close the script tag or end the line. */
-function scriptStringLiteral(value: string): string {
-  return JSON.stringify(value).replace(/[<>\/\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-}
-
-/** The sandboxed preview has no storage (localStorage throws), so it gets empty in-memory stores per build, as checks do. */
-export const PREVIEW_MEMORY_STORAGE = `(function(){function memory(){var items=new Map();return{get length(){return items.size;},`
-  + `key:function(i){var k=Array.from(items.keys())[i];return k===undefined?null:k;},`
-  + `getItem:function(k){k=String(k);return items.has(k)?items.get(k):null;},`
-  + `setItem:function(k,v){items.set(String(k),String(v));},removeItem:function(k){items.delete(String(k));},`
-  + `clear:function(){items.clear();}};}`
-  + `['localStorage','sessionStorage'].forEach(function(name){var store=memory();`
-  + `try{Object.defineProperty(window,name,{configurable:true,get:function(){return store;}});}catch(_e){}});})();`;
-
-/**
- * Injected first into the preview document: console.log/info/warn/error/debug and uncaught errors are posted to this
- * panel with the preview's token, then go on to the browser console as before. Values are written as a console writes
- * them (strings bare, objects as JSON, %s and %c in a first string argument filled in), 2,000 characters at most.
- */
-export function previewConsoleBridge(token: string): string {
-  return `(function(){var token=${scriptStringLiteral(token)};var sent=0;var LIMIT=${PREVIEW_CONSOLE_POST_LIMIT};`
-    + `function fmt(v){try{if(typeof v==='string')return v;if(v===undefined)return 'undefined';`
-    + `if(typeof v==='function')return '[Function'+(v.name?' '+v.name:'')+']';if(typeof v==='bigint')return String(v)+'n';`
-    + `if(typeof v==='symbol')return String(v);if(v instanceof Error)return (v.name||'Error')+': '+v.message;`
-    + `if(v&&v.nodeType===1)return '<'+String(v.tagName).toLowerCase()+'>';var seen=[];`
-    + `return JSON.stringify(v,function(k,x){if(typeof x==='bigint')return String(x)+'n';if(x===undefined)return 'undefined';`
-    + `if(typeof x==='function')return '[Function]';if(x&&typeof x==='object'){if(seen.indexOf(x)!==-1)return '[Circular]';seen.push(x);}return x;});`
-    + `}catch(e){try{return String(v);}catch(_e){return '[value]';}}}`
-    + `function text(args){var list=Array.prototype.slice.call(args);var head='';`
-    + `if(typeof list[0]==='string'&&list[0].indexOf('%')!==-1){head=list.shift().replace(/%[sdifoOc%]/g,function(m){`
-    + `if(m==='%%')return '%';if(!list.length)return m;var a=list.shift();if(m==='%c')return '';`
-    + `if(m==='%d'||m==='%i')return String(parseInt(a,10));if(m==='%f')return String(parseFloat(a));return fmt(a);});}`
-    + `var rest=list.map(fmt).join(' ');return (head&&rest?head+' '+rest:head||rest).slice(0,2000);}`
-    + `function send(level,message){try{window.parent.postMessage({type:'FA_PREVIEW_CONSOLE',version:2,token:token,level:level,message:message},'*');}catch(_e){}}`
-    + `function post(level,message){if(sent>=LIMIT){if(sent===LIMIT){sent++;send('warn','The preview logged more than '+LIMIT+' messages; the rest are not shown here.');}return;}sent++;send(level,message);}`
-    + `['log','info','warn','error','debug'].forEach(function(name){var original=console[name];if(typeof original!=='function')return;`
-    + `console[name]=function(){try{post(name==='debug'?'log':name,text(arguments));}catch(_e){}return original.apply(console,arguments);};});`
-    + `window.addEventListener('error',function(e){var err=e&&e.error;post('error',err&&err.message?(err.name||'Error')+': '+err.message:String((e&&e.message)||'Script error'));});`
-    + `window.addEventListener('unhandledrejection',function(e){post('error','Unhandled promise rejection: '+fmt(e&&e.reason));});})();`;
-}
-
 /** Set-up files a task is not solved in; the file tree lists them, the editor's tabs leave them out. */
 const SETUP_FILE = /(^|\/)(package\.json|tsconfig[^/]*\.json|index\.html)$|(^|\/)src\/(main|index)\.(ts|tsx|js|jsx)$/i;
 
@@ -209,6 +197,12 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
   private previewNavId = 0;
   private previewBuildGeneration = 0;
   private expectedPreviewReadyToken: string | null = null;
+  /** How each framework's preview reaches the frame (PREVIEW_HOST_MODE); a field so a test can switch one over. */
+  private previewHostModes: Readonly<Record<PreviewVendorTech, PreviewHostMode>> = PREVIEW_HOST_MODE;
+  /** The persistent host in the frame (protocol version 3) while one is loaded; ready once it says so. */
+  private previewHost: { tech: Tech; id: string; ready: boolean } | null = null;
+  private previewHostSeq = 0;
+  private hostRender: HostRender | null = null;
   /** The preview's console: what its code logs, and its uncaught errors, since the last build of the preview. */
   readonly previewConsole = signal<ConsoleEntry[]>([]);
   readonly consoleOpen = signal(false);
@@ -434,6 +428,8 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     } catch { }
     this.previewObjectUrl = null;
     this.expectedPreviewReadyToken = null;
+    this.previewHost = null;
+    this.hostRender = null;
     try {
       const frameEl = this.previewFrame?.nativeElement;
       if (frameEl?.contentWindow) {
@@ -597,6 +593,12 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     const activeTech = this.tech;
 
     try {
+      if (this.usesPreviewHost(activeTech)) {
+        if (await this.showInPreviewHost(sol, buildGeneration, q, activeTech, false, initToken, q)) {
+          this.showingFrameworkSolutionPreview.set(true);
+        }
+        return;
+      }
       const html = await this.previewBuilder.build(this.tech as 'react' | 'angular' | 'vue', sol);
       if (!this.isCurrentPreviewBuild(buildGeneration, q, activeTech)) return;
       if (!this.isActiveInit(initToken, q)) return;
@@ -720,7 +722,7 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.frameworkEntryFile = entry;
     this.editorContent.set(visibleFiles[entry] ?? '');
 
-    await this.rebuildFrameworkPreview(initToken, q).catch(() => {
+    await this.rebuildFrameworkPreview(initToken, q, { freshDocument: true }).catch(() => {
       if (this.isActiveInit(initToken, q)) this.setPreviewHtml(null);
     });
     if (!this.isActiveInit(initToken, q)) return;
@@ -854,7 +856,7 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
       this.editorContent.set(files[entryFile] ?? '');
 
       if (this.shouldBuildPreview()) {
-        await this.rebuildFrameworkPreview(initToken, q);
+        await this.rebuildFrameworkPreview(initToken, q, { freshDocument: true });
       } else {
         if (!this.isActiveInit(initToken, q)) return;
         this.loadingPreview.set(false);
@@ -903,7 +905,7 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     this.editorContent.set(files[entryFile] ?? '');
 
     if (this.shouldBuildPreview()) {
-      await this.rebuildFrameworkPreview(initToken, q);
+      await this.rebuildFrameworkPreview(initToken, q, { freshDocument: true });
     } else {
       if (!this.isActiveInit(initToken, q)) return;
       this.setPreviewHtml(null);
@@ -1051,7 +1053,11 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     }, 200);
   }
 
-  async rebuildFrameworkPreview(initToken?: number, q?: Question): Promise<void> {
+  /**
+   * Builds the preview of the workspace files. A fresh document is asked for when a task, a draft or a reset starts the
+   * workspace, and by the Rebuild button; an edit renders in the host the frame already has, in persistent mode.
+   */
+  async rebuildFrameworkPreview(initToken?: number, q?: Question, options: { freshDocument?: boolean } = {}): Promise<void> {
     if (this.destroy) return;
     this.ensurePreviewReady();
     if (this.rebuildTimer) {
@@ -1068,6 +1074,10 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     const buildGeneration = this.beginPreviewBuild();
     try {
       const files = this.filesMap();
+      if (this.usesPreviewHost(activeTech)) {
+        await this.showInPreviewHost(files, buildGeneration, activeQuestion, activeTech, !!options.freshDocument, initToken, q);
+        return;
+      }
 
       const html = await this.previewBuilder.build(this.tech as 'react' | 'angular' | 'vue', files);
       if (!this.isCurrentPreviewBuild(buildGeneration, activeQuestion, activeTech)) return;
@@ -1093,7 +1103,12 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
   onRunShortcut(): void {
     if (this.locked || this.frameworkChecksRunning()) return;
     if (this.frameworkChecks().length) void this.runFrameworkChecks();
-    else void this.rebuildFrameworkPreview().catch(() => undefined);
+    else void this.rebuildFreshPreview();
+  }
+
+  /** The Rebuild button: a fresh preview document, with nothing of earlier builds in it. */
+  rebuildFreshPreview(): Promise<void> {
+    return this.rebuildFrameworkPreview(undefined, undefined, { freshDocument: true }).catch(() => undefined);
   }
 
   /**
@@ -1335,6 +1350,9 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
   ) {
     if (this.destroy) return;
     if (buildGeneration !== undefined && buildGeneration !== this.previewBuildGeneration) return;
+    // A one-shot document (or none) takes the frame: a host loaded before is gone.
+    this.previewHost = null;
+    this.hostRender = null;
     const frameEl = this.previewFrame?.nativeElement;
     if (!frameEl) {
       // iframe not ready yet; retry once
@@ -1468,6 +1486,10 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
       level?: unknown;
       message?: unknown;
     } | null;
+    if (payload?.version === PREVIEW_HOST_PROTOCOL) {
+      this.onPreviewHostMessage(payload as Record<string, unknown>);
+      return;
+    }
     if (payload?.type === 'FA_PREVIEW_CONSOLE' && payload.version === 2) {
       this.onPreviewConsole(payload);
       return;
@@ -1477,29 +1499,165 @@ export class CodingFrameworkPanelComponent implements OnInit, AfterViewInit, OnC
     const token = typeof payload.token === 'string' ? payload.token : '';
     if (!this.expectedPreviewReadyToken || token !== this.expectedPreviewReadyToken) return;
     const state = typeof payload.state === 'string' ? payload.state : '';
-    if (state === 'render-ready') {
-      this.finishPreviewLoading(this.previewNavId);
+    // Version 2 never says 'needs-reload'; that state is the persistent host's.
+    if (state === 'needs-reload') return;
+    const failure = previewLifecycleFailure(state, payload.error);
+    if (failure === undefined) return;
+    this.finishPreviewLoading(this.previewNavId, failure);
+  };
+
+  // ---------- persistent host (protocol version 3) ----------
+
+  private usesPreviewHost(tech: Tech): boolean {
+    return (tech === 'react' || tech === 'vue' || tech === 'angular') && this.previewHostModes[tech] === 'persistent';
+  }
+
+  /**
+   * Sends `files` to the persistent host, loading a host first when the frame has none for this framework or a fresh
+   * document is asked for. Returns false when a newer build or another task took over while this one was being built.
+   */
+  private async showInPreviewHost(
+    files: Record<string, string>,
+    buildGeneration: number,
+    activeQuestion: Question | undefined,
+    activeTech: Tech,
+    freshDocument: boolean,
+    initToken?: number,
+    q?: Question,
+  ): Promise<boolean> {
+    const tech = activeTech as PreviewVendorTech;
+    const isCurrent = () => this.isCurrentPreviewBuild(buildGeneration, activeQuestion, activeTech)
+      && !(initToken !== undefined && q && !this.isActiveInit(initToken, q));
+    const hasHost = () => !!this.previewHost && this.previewHost.tech === activeTech;
+    const [builtHost, payload] = await Promise.all([
+      freshDocument || !hasHost() ? this.previewBuilder.buildHostDocument(tech) : Promise.resolve(null),
+      this.previewBuilder.buildRenderPayload(tech, files),
+    ]);
+    if (!isCurrent()) return false;
+    let hostHtml = builtHost;
+    if (!hostHtml && !hasHost()) {
+      // The host went while this build ran (an error emptied the frame), so this build loads one too.
+      hostHtml = await this.previewBuilder.buildHostDocument(tech);
+      if (!isCurrent()) return false;
+    }
+    this.renderInPreviewHost(payload, hostHtml);
+    return true;
+  }
+
+  private renderInPreviewHost(payload: unknown, hostHtml: string | null): void {
+    if (this.destroy) return;
+    const frameEl = this.previewFrame?.nativeElement;
+    if (!frameEl) {
+      // iframe not ready yet; retry once
+      requestAnimationFrame(() => {
+        if (this.previewFrame?.nativeElement) this.renderInPreviewHost(payload, hostHtml);
+      });
       return;
     }
-    const kind = state === 'compile-error'
-      ? 'compilation'
-      : state === 'boot-error'
-        ? 'preview-boot'
-        : state === 'runtime-error'
-          ? 'preview-runtime'
-          : null;
-    if (!kind) return;
-    const detail = String(payload.error || '').split(/\r?\n/, 1)[0].replace(/[<>]/g, '').slice(0, 500);
-    const prefix = kind === 'compilation'
-      ? 'Preview compilation failed'
-      : kind === 'preview-boot'
-        ? 'Preview failed to boot'
-        : 'Preview failed during render';
-    this.finishPreviewLoading(this.previewNavId, {
-      kind,
-      message: `${prefix}${detail ? `: ${detail}` : ''}`,
-    });
-  };
+    const navId = ++this.previewNavId;
+    this.clearPreviewReadyFallback();
+    const token = `fa-render-${navId}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    this.hostRender = { token, payload, navId, reloaded: false };
+    this.expectedPreviewReadyToken = token;
+    this.resetPreviewConsole(token);
+    this.loadingPreview.set(true);
+    this.previewFailure.set(null);
+    this.armPreviewReadyFallback(navId);
+    if (hostHtml) this.loadPreviewHost(frameEl, hostHtml);
+    else this.postHostRender();
+  }
+
+  /** Loads a host document; it takes renders once it reports FA_PREVIEW_HOST_READY with this id. */
+  private loadPreviewHost(frameEl: HTMLIFrameElement, html: string): void {
+    const host = {
+      tech: this.tech,
+      id: `fa-host-${++this.previewHostSeq}-${Math.random().toString(36).slice(2, 10)}`,
+      ready: false,
+    };
+    this.previewHost = host;
+    const prevUrl = this.previewObjectUrl;
+    const url = URL.createObjectURL(new Blob([withPreviewHostId(html, host.id)], { type: 'text/html' }));
+    this.previewObjectUrl = url;
+    this._previewUrl.set(this.sanitizer.bypassSecurityTrustResourceUrl(url));
+    let loads = 0;
+    frameEl.onload = () => {
+      if (this.destroy) return;
+      loads += 1;
+      if (loads === 1) {
+        if (prevUrl && prevUrl !== url) {
+          try { URL.revokeObjectURL(prevUrl); } catch { }
+        }
+        return;
+      }
+      // The frame went on to another document (the code navigated it): this host is gone, the next build loads one.
+      if (this.previewHost === host) this.previewHost = null;
+    };
+    try {
+      frameEl.contentWindow?.location.replace(url);
+    } catch {
+      frameEl.src = url;
+    }
+  }
+
+  private postHostRender(): void {
+    const render = this.hostRender;
+    const frameWindow = this.previewFrame?.nativeElement?.contentWindow;
+    if (!render || !this.previewHost?.ready || !frameWindow) return;
+    frameWindow.postMessage({
+      type: PreviewHostMessage.render,
+      version: PREVIEW_HOST_PROTOCOL,
+      token: render.token,
+      payload: render.payload,
+    }, '*');
+  }
+
+  private onPreviewHostMessage(payload: Record<string, unknown>): void {
+    const host = this.previewHost;
+    if (!host) return;
+    if (payload['type'] === PreviewHostMessage.hostReady) {
+      if (payload['hostId'] !== host.id || host.ready) return;
+      host.ready = true;
+      this.postHostRender();
+      return;
+    }
+    if (payload['type'] === PreviewHostMessage.console) {
+      this.onPreviewConsole(payload);
+      return;
+    }
+    if (payload['type'] !== PreviewHostMessage.lifecycle) return;
+    const render = this.hostRender;
+    if (!render || payload['token'] !== render.token || render.token !== this.expectedPreviewReadyToken) return;
+    if (!this.loadingPreview()) return;
+    const state = typeof payload['state'] === 'string' ? payload['state'] : '';
+    // The host cannot take the last build down, or did not boot: a new host gets the same build, once.
+    if ((state === 'needs-reload' || state === 'boot-error') && !render.reloaded) {
+      render.reloaded = true;
+      this.zone.run(() => void this.reloadPreviewHost(render));
+      return;
+    }
+    const failure = previewLifecycleFailure(state, payload['error']);
+    if (failure === undefined) return;
+    this.finishPreviewLoading(render.navId, failure);
+  }
+
+  private async reloadPreviewHost(render: HostRender): Promise<void> {
+    const tech = this.tech;
+    const generation = this.previewBuildGeneration;
+    const stillWanted = () => !this.destroy && this.hostRender === render && this.tech === tech
+      && generation === this.previewBuildGeneration;
+    let html: string;
+    try {
+      html = await this.previewBuilder.buildHostDocument(tech as PreviewVendorTech);
+    } catch (e) {
+      if (!stillWanted()) return;
+      const message = e instanceof Error ? e.message : String(e || 'Preview host failed');
+      this.finishPreviewLoading(render.navId, { kind: 'preview-boot', message: `Preview failed to boot: ${message.slice(0, 500)}` });
+      return;
+    }
+    const frameEl = this.previewFrame?.nativeElement;
+    if (!stillWanted() || !frameEl) return;
+    this.loadPreviewHost(frameEl, html);
+  }
 
   toggleConsole(): void {
     this.consoleOpen.update((open) => !open);
