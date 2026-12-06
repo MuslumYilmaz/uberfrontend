@@ -37,7 +37,7 @@ export type PreviewHostMode = 'reload' | 'persistent';
  * either way. A framework moves to 'persistent' together with its host builder in PREVIEW_HOST_BUILDERS.
  */
 export const PREVIEW_HOST_MODE: Readonly<Record<PreviewVendorTech, PreviewHostMode>> = {
-  react: 'reload',
+  react: 'persistent',
   vue: 'reload',
   angular: 'reload',
 };
@@ -48,8 +48,13 @@ export interface PreviewHostBuilder {
   payload(files: Record<string, string>): unknown;
 }
 
-/** Host builders by framework, loaded on demand. None yet: each framework adds its own as it moves to 'persistent'. */
-export const PREVIEW_HOST_BUILDERS: Partial<Record<PreviewVendorTech, () => Promise<PreviewHostBuilder>>> = {};
+/** Host builders by framework, loaded on demand; each framework adds its own as it moves to 'persistent'. */
+export const PREVIEW_HOST_BUILDERS: Partial<Record<PreviewVendorTech, () => Promise<PreviewHostBuilder>>> = {
+  react: () => import('./react-preview-builder').then((builder) => ({
+    host: builder.makeReactHostHtml,
+    payload: builder.makeReactRenderPayload,
+  })),
+};
 
 /** The host document with the id the workspace knows it by; the host names it in FA_PREVIEW_HOST_READY. */
 export function withPreviewHostId(html: string, hostId: string): string {

@@ -71,6 +71,9 @@ describe('CodingFrameworkPanelComponent', () => {
     );
 
     component.tech = 'react' as any;
+    // Most tests here cover the one-shot document, which Vue, Angular and every check use. The persistent host tests
+    // below switch React back to its own mode.
+    (component as any).previewHostModes = { react: 'reload', vue: 'reload', angular: 'reload' };
     component.question = { id: 'react-case', tags: ['react', 'state'] } as any;
     component.filesMap.set({
       'src/App.tsx': 'export default function App() { return <div>User</div>; }',
@@ -1023,18 +1026,24 @@ describe('CodingFrameworkPanelComponent', () => {
       return first;
     }
 
-    it('keeps every framework on reload mode for now: each build is a new document and no build is sent', async () => {
-      expect(PREVIEW_HOST_MODE).toEqual({ react: 'reload', vue: 'reload', angular: 'reload' });
+    it('keeps React in a persistent host, and Vue and Angular on a new document for every build', async () => {
+      expect(PREVIEW_HOST_MODE).toEqual({ react: 'persistent', vue: 'reload', angular: 'reload' });
       const component = createComponent();
+      (component as any).previewHostModes = PREVIEW_HOST_MODE;
       component.previewFrame = { nativeElement: frame } as any;
+      component.tech = 'vue' as any;
 
       for (let build = 0; build < 3; build += 1) await component.rebuildFrameworkPreview();
 
       expect(previewBuilder.build).toHaveBeenCalledTimes(3);
       expect(createUrl).toHaveBeenCalledTimes(3);
       expect(previewBuilder.buildHostDocument).not.toHaveBeenCalled();
-      expect(previewBuilder.buildRenderPayload).not.toHaveBeenCalled();
       expect(renders()).toEqual([]);
+
+      component.tech = 'react' as any;
+      await component.rebuildFrameworkPreview();
+      expect(previewBuilder.buildHostDocument).toHaveBeenCalledOnceWith('react');
+      expect(previewBuilder.build).toHaveBeenCalledTimes(3);
       component.ngOnDestroy();
     });
 

@@ -100,6 +100,37 @@ test.describe('framework preview runtime cost', () => {
     expect(afterThirty - afterFive).toBeLessThan(40 * 1024 * 1024);
   });
 
+  test('a React edit renders in the open host sooner than a new document loads', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto('/react/coding/react-counter');
+    await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 60_000 });
+    await waitForPreview(page);
+
+    const fresh: number[] = [];
+    for (let build = 0; build < 3; build += 1) fresh.push(await rebuild(page));
+    const edits: number[] = [];
+    for (let edit = 1; edit <= 3; edit += 1) {
+      // From the edit to the render's ready report, timed in the page; the workspace waits 200 ms for typing to pause.
+      edits.push(await page.evaluate((count) => new Promise<number>((resolve) => {
+        const started = performance.now();
+        const onMessage = (event: MessageEvent) => {
+          if (event.data?.type !== 'FA_PREVIEW_LIFECYCLE' || event.data?.state !== 'render-ready') return;
+          window.removeEventListener('message', onMessage);
+          resolve(performance.now() - started);
+        };
+        window.addEventListener('message', onMessage);
+        const model = (window as any).monaco.editor.getModels().find((candidate: any) => String(candidate.uri).includes('src/App.tsx'));
+        model.setValue(`export default function App() {\n  return <div className="value">${count}</div>;\n}\n`);
+      }), edit));
+      await waitForPreview(page);
+    }
+
+    const freshMs = median(fresh);
+    const renderMs = median(edits) - 200;
+    test.info().annotations.push({ type: 'React rebuild ms', description: JSON.stringify({ newDocument: Math.round(freshMs), editRender: Math.round(renderMs) }) });
+    expect(renderMs).toBeLessThan(freshMs);
+  });
+
   test('a React preview with the runtimes written in starts as fast as one whose frame downloads them, and rebuilds within 400 ms of it', async ({ browser, baseURL }) => {
     test.setTimeout(300_000);
 

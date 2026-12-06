@@ -83,8 +83,10 @@ describe('PreviewBuilderService', () => {
   }
 
   describe('persistent hosts', () => {
+    const reactHost = PREVIEW_HOST_BUILDERS.react;
+
     afterEach(() => {
-      delete PREVIEW_HOST_BUILDERS.react;
+      PREVIEW_HOST_BUILDERS.react = reactHost;
     });
 
     it('has none for a framework without a host builder', async () => {

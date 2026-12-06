@@ -1,6 +1,7 @@
 /** Turn a module-style React file into plain script that runs with UMD globals */
 // core/utils/react-preview-builder.ts
 import { VENDOR_PATHS, vendorScriptTag } from './vendor-inline';
+import { PREVIEW_CSP, makePreviewHostHtml } from './preview-host-kernel';
 import { previewScopeScript } from './preview-scope';
 
 // The workspace writes the vendor scripts into the document (vendor-inline.ts). When it cannot, they load from their src
@@ -228,71 +229,85 @@ function shareModuleScope(files: Record<string, string>, path: string, order: st
   return source.replace(/\bexport\s+default\s+/, `const __faModuleDefault${index} = `);
 }
 
-export function makeReactPreviewHtml(files: Record<string, string>, assetBase?: string): string {
-  const base =
-    assetBase ||
-    (typeof window !== 'undefined' && window.location && window.location.origin
-      ? window.location.origin
-      : '');
-  const assetUrl = (path: string) =>
-    base ? new URL(path, base).toString() : path;
+const REACT_BASE_STYLE = `html,body,#root{height:100%}
+    body{margin:16px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial}`;
+const REACT_OVERLAY_STYLE = `#_fa_overlay{position:fixed;inset:0;background:#2b0000;color:#ffd6d6;padding:16px;display:none;overflow:auto;z-index:999999;border-top:4px solid #ff5555}
+    #_fa_overlay h1{margin:0 0 8px 0;font-size:16px;color:#fff}
+    #_fa_overlay pre{white-space:pre-wrap;margin:0}
+    #_fa_overlay .meta{opacity:.8;margin:6px 0 0}`;
+const REACT_BODY = `<div id="root"></div>
+  <div id="_fa_overlay">
+    <h1>Something went wrong</h1>
+    <pre id="_fa_overlay_msg"></pre>
+    <div id="_fa_overlay_meta" class="meta"></div>
+  </div>`;
 
+/** What one build of `files` gives the React preview: App and the files it imports as one script, where each starts, and the CSS. */
+export interface ReactRenderPayload {
+  source: string;
+  segments: Array<{ file: string; start: number }>;
+  css: string;
+}
+
+export function makeReactRenderPayload(files: Record<string, string>): ReactRenderPayload {
   // App and every file it imports run in one script, the imported files first. Only App's default export is the
   // component to render.
   const appPath = REACT_APP_FILES.find((path) => files[path] != null);
   const order = appPath ? relativeModuleOrder(files, appPath) : [];
-  const segments = appPath
+  const parts = appPath
     ? order.map((path) => ({ file: path.replace(/^src\//, ''), source: shareModuleScope(files, path, order) }))
     : [{ file: 'App.tsx', source: `export default function App(){ return <div>Hello React</div> }` }];
   let nextLine = 1;
-  const ranges = segments.map(({ file, source }) => {
+  const segments = parts.map(({ file, source }) => {
     const range = { file, start: nextLine };
     nextLine += source.split('\n').length;
     return range;
   });
 
-  const appModuleSrc = rewriteReactModuleToUMD(segments.map(({ source }) => source).join('\n'));
+  return {
+    source: rewriteReactModuleToUMD(parts.map(({ source }) => source).join('\n')),
+    segments,
+    css: files['src/App.css'] ?? files['src/index.css'] ?? files['public/styles.css'] ?? '',
+  };
+}
 
-  const css =
-    files['src/App.css'] ??
-    files['src/index.css'] ??
-    files['public/styles.css'] ??
-    '';
+function reactAssetUrl(assetBase?: string): (path: string) => string {
+  const base =
+    assetBase ||
+    (typeof window !== 'undefined' && window.location && window.location.origin
+      ? window.location.origin
+      : '');
+  return (path: string) => (base ? new URL(path, base).toString() : path);
+}
 
-  return `<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob: https:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https: http:; connect-src https: data: blob:; font-src data: https:; base-uri 'none'; form-action 'none';">
-  <title>Preview</title>
-  <style>
-    html,body,#root{height:100%}
-    body{margin:16px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial}
-    ${css || ''}
-    #_fa_overlay{position:fixed;inset:0;background:#2b0000;color:#ffd6d6;padding:16px;display:none;overflow:auto;z-index:999999;border-top:4px solid #ff5555}
-    #_fa_overlay h1{margin:0 0 8px 0;font-size:16px;color:#fff}
-    #_fa_overlay pre{white-space:pre-wrap;margin:0}
-    #_fa_overlay .meta{opacity:.8;margin:6px 0 0}
-  </style>
-  ${vendorScriptTag(VENDOR_PATHS.react, assetUrl(`${VENDOR_PATHS.react}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
+function reactVendorTags(assetUrl: (path: string) => string): string {
+  return `${vendorScriptTag(VENDOR_PATHS.react, assetUrl(`${VENDOR_PATHS.react}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
   ${vendorScriptTag(VENDOR_PATHS.reactDom, assetUrl(`${VENDOR_PATHS.reactDom}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
-  ${vendorScriptTag(VENDOR_PATHS.babel, assetUrl(`${VENDOR_PATHS.babel}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}
-</head>
-<body>
-  <div id="root"></div>
-  <div id="_fa_overlay">
-    <h1>Something went wrong</h1>
-    <pre id="_fa_overlay_msg"></pre>
-    <div id="_fa_overlay_meta" class="meta"></div>
-  </div>
+  ${vendorScriptTag(VENDOR_PATHS.babel, assetUrl(`${VENDOR_PATHS.babel}?${VENDOR_CORS_QUERY}`), 'crossorigin="anonymous"')}`;
+}
 
-  <!-- Keep user code as plain text; we compile & run with better error reporting -->
-  <script id="_fa_user_src" type="text/plain">
-${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
-  </script>
-
-  <script>
+/**
+ * The React preview's runtime: the network stub, the form bridge, the error overlay and boundary, and
+ * compileAndRun(src, segments, notify). A one-shot document ('document', every check and the reload mode) also counts
+ * its timers here and runs the source it carries; a persistent host ('host') registers an adapter that runs each build
+ * the workspace sends (preview-host-kernel.ts).
+ */
+function reactRuntimeScript(mode: 'document' | 'host', segments: ReactRenderPayload['segments'] = []): string {
+  const start = mode === 'document'
+    ? `      // The text starts with the line break after the script tag, which would push every line number down by one.
+      compileAndRun(
+        (document.getElementById('_fa_user_src').textContent || '').replace(/^\\r?\\n/, ''),
+        ${JSON.stringify(segments).replace(/</g, '\\u003c')},
+        notifyReady
+      );`
+    : `      window.__FA_PREVIEW_HOST.register({
+        render: function(payload, context){
+          currentNotify = context.notify;
+          context.setUserCss((payload && payload.css) || '');
+          compileAndRun(String((payload && payload.source) || ''), (payload && payload.segments) || [], context.notify);
+        }
+      });`;
+  return `
     (function(){
       // Strip common network APIs in the sandboxed preview (keep navigator for libs)
       ['fetch','XMLHttpRequest','WebSocket','EventSource'].forEach(function(k){ try { (self)[k] = undefined; } catch (e) {} });
@@ -360,12 +375,16 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
         }, true);
       })();
 
-      ${previewScopeScript({ ignoreDocumentEvents: ['selectionchange'] })}
+      ${mode === 'document' ? previewScopeScript({ ignoreDocumentEvents: ['selectionchange'] }) : ''}
 
-      const rootEl = document.getElementById('root');
-      const overlay = document.getElementById('_fa_overlay');
-      const overlayMsg = document.getElementById('_fa_overlay_msg');
-      const overlayMeta = document.getElementById('_fa_overlay_meta');
+      // Looked up on every use: a persistent host puts a fresh body in place before each render.
+      function overlayParts(){
+        return {
+          overlay: document.getElementById('_fa_overlay'),
+          msg: document.getElementById('_fa_overlay_msg'),
+          meta: document.getElementById('_fa_overlay_meta')
+        };
+      }
       function lifecycleDetail(error, fallback){
         try{
           const value = error && error.message ? error.message : String(error || fallback || 'Preview failed');
@@ -374,7 +393,7 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
           return String(fallback || 'Preview failed');
         }
       }
-      function notifyReady(reason, detail){
+      function notifyGlobal(reason, detail){
         try{
           if (typeof window.__FA_NOTIFY_PREVIEW_READY === 'function') {
             window.__FA_NOTIFY_PREVIEW_READY(reason || 'render-ready', detail || '');
@@ -393,19 +412,27 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
         }catch(_e){}
       }
 
+      // A one-shot document reports through the page's bridge; a persistent host points this at the render under way.
+      let currentNotify = notifyGlobal;
+      function notifyReady(reason, detail){
+        currentNotify(reason, detail);
+      }
+
       function showOverlay(msg, meta, lifecycleState){
         try{
-          overlayMsg.textContent = msg || 'Unknown error';
-          overlayMeta.textContent = meta || '';
-          overlay.style.display = 'block';
+          const parts = overlayParts();
+          parts.msg.textContent = msg || 'Unknown error';
+          parts.meta.textContent = meta || '';
+          parts.overlay.style.display = 'block';
         }catch{}
         notifyReady(lifecycleState || 'runtime-error', lifecycleDetail(msg, 'Preview failed'));
       }
       function hideOverlay(){
         try{
-          overlay.style.display = 'none';
-          overlayMsg.textContent = '';
-          overlayMeta.textContent = '';
+          const parts = overlayParts();
+          parts.overlay.style.display = 'none';
+          parts.msg.textContent = '';
+          parts.meta.textContent = '';
         }catch{}
       }
 
@@ -438,29 +465,29 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
       // React 18's createRoot().render() commits concurrently. Readiness must be
       // tied to the commit itself: requestAnimationFrame is not guaranteed to run
       // in the offscreen opaque iframe used by structured checks.
+      // It reports through the notify of the render that mounted it, so a build that commits late cannot speak for a newer one.
       class FACommitSentinel extends React.Component {
-        componentDidMount(){ notifyReady('render-ready'); }
+        componentDidMount(){ (this.props.notify || notifyReady)('render-ready'); }
         render(){ return this.props.children; }
       }
 
       // The workspace's files share the script, each starting on its own line; an error names the file it is in.
-      const FA_SEGMENTS = ${JSON.stringify(ranges).replace(/</g, '\\u003c')};
-      function locate(line){
-        let segment = FA_SEGMENTS[0] || { file: 'App.tsx', start: 1 };
-        for (const candidate of FA_SEGMENTS) if (candidate.start <= line) segment = candidate;
+      function locate(segments, line){
+        let segment = segments[0] || { file: 'App.tsx', start: 1 };
+        for (const candidate of segments) if (candidate.start <= line) segment = candidate;
         return { file: segment.file, start: segment.start, line: line - segment.start + 1 };
       }
 
-      function formatBabelError(err, src){
+      function formatBabelError(err, src, segments){
         try{
           const message = (err && (err.message || String(err))) || 'Compile error';
           if (!err || !err.loc) return { msg: message, meta: '' };
           // Babel numbers the lines of the whole script; the frame shows the lines of the file the error is in.
-          const where = locate(err.loc.line);
+          const where = locate(segments, err.loc.line);
           const lines = src.split('\\n');
           const frame = [];
           for (let n = Math.max(where.start, err.loc.line - 2); n <= Math.min(lines.length, err.loc.line + 2); n += 1) {
-            if (locate(n).file !== where.file) continue;
+            if (locate(segments, n).file !== where.file) continue;
             frame.push((n === err.loc.line ? '> ' : '  ') + String(n - where.start + 1).padStart(4) + ' | ' + lines[n - 1]);
             if (n === err.loc.line) frame.push('       | ' + ' '.repeat(Math.max(0, err.loc.column)) + '^');
           }
@@ -471,9 +498,8 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
         }
       }
 
-      function compileAndRun(){
-        // The text starts with the line break after the script tag, which would push every line number down by one.
-        const src = (document.getElementById('_fa_user_src').textContent || '').replace(/^\\r?\\n/, '');
+      // src: App and the files it imports as one script; segments: where each file starts; notify: the render's report.
+      function compileAndRun(src, segments, notify){
         let compiled;
 
         // 1) Compile TS/TSX -> JS with inline sourcemap + stable filename
@@ -496,7 +522,7 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
           });
           compiled = (res && res.code) ? (res.code + '\\n//# sourceURL=App.tsx') : '';
         }catch(e){
-          const { msg, meta } = formatBabelError(e, src);
+          const { msg, meta } = formatBabelError(e, src, segments);
           showOverlay(msg, meta, 'compile-error');
           return;
         }
@@ -545,7 +571,7 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
           useCallback
         );
 
-        const root = ReactDOM.createRoot(rootEl);
+        const root = ReactDOM.createRoot(document.getElementById('root'));
         window.__FA_UNMOUNT_PREVIEW = function(){
           try { root.unmount(); } catch (_e) {}
         };
@@ -555,12 +581,12 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
             React.createElement(
               FAErrorBoundary,
               null,
-              React.createElement(FACommitSentinel, null, React.createElement(AppRef))
+              React.createElement(FACommitSentinel, { notify: notify }, React.createElement(AppRef))
             )
           );
         } else {
           root.render(
-            React.createElement(FACommitSentinel, null, React.createElement('div', null, 'No App component exported'))
+            React.createElement(FACommitSentinel, { notify: notify }, React.createElement('div', null, 'No App component exported'))
           );
         }
       } catch (e) {
@@ -572,9 +598,58 @@ ${appModuleSrc.replace(/<\/script>/g, '<\\/script>')}
       }
     }
 
-      compileAndRun();
-    })();
+${start}
+    })();`;
+}
+
+export function makeReactPreviewHtml(files: Record<string, string>, assetBase?: string): string {
+  const { source, segments, css } = makeReactRenderPayload(files);
+
+  return `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}">
+  <title>Preview</title>
+  <style>
+    ${REACT_BASE_STYLE}
+    ${css || ''}
+    ${REACT_OVERLAY_STYLE}
+  </style>
+  ${reactVendorTags(reactAssetUrl(assetBase))}
+</head>
+<body>
+  ${REACT_BODY}
+
+  <!-- Keep user code as plain text; we compile & run with better error reporting -->
+  <script id="_fa_user_src" type="text/plain">
+${source.replace(/<\/script>/g, '<\\/script>')}
+  </script>
+
+  <script>${reactRuntimeScript('document', segments)}
   </script>
 </body>
 </html>`;
+}
+
+/**
+ * The persistent React host: the runtimes and the runtime above load once, and each build arrives as a
+ * ReactRenderPayload. Its styles keep the one-shot document's order: the base rules, the build's CSS, the overlay.
+ */
+export function makeReactHostHtml(assetBase?: string): string {
+  return makePreviewHostHtml({
+    title: 'Preview',
+    head: `<style>
+    ${REACT_BASE_STYLE}
+  </style>
+  ${reactVendorTags(reactAssetUrl(assetBase))}`,
+    body: REACT_BODY,
+    scripts: `<style>
+    ${REACT_OVERLAY_STYLE}
+  </style>
+  <script>${reactRuntimeScript('host')}
+  </script>`,
+    scope: { ignoreDocumentEvents: ['selectionchange'] },
+  });
 }

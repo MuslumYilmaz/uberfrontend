@@ -1437,6 +1437,52 @@ test.describe('Framework checks against the production SSR build', () => {
     });
   });
 
+  test.describe('React preview in one document', () => {
+    // React's live preview keeps one host document per task and renders every edit in it (preview-host-kernel.ts).
+    async function previewDocumentUrl(page: Page): Promise<string> {
+      const handle = await page.locator('iframe[title="Framework live preview"]').elementHandle();
+      return (await handle?.contentFrame())?.url() ?? '';
+    }
+
+    test('edits render in the same preview document, and the Rebuild button starts a new one', async ({ page }) => {
+      await page.goto('/react/coding/react-counter');
+      await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+      await waitForFrameworkPreview(page, '.value');
+      const opened = await previewDocumentUrl(page);
+      expect(opened).toMatch(/^blob:/);
+
+      for (let edit = 1; edit <= 5; edit += 1) {
+        await loadCanonicalFile(page, 'src/App.tsx', `export default function App() {\n  return <div className="value">${edit}</div>;\n}\n`);
+        await expect(livePreview(page).locator('.value')).toHaveText(String(edit), { timeout: 30_000 });
+        expect(await previewDocumentUrl(page)).toBe(opened);
+      }
+
+      await rebuildPreview(page, '.value');
+      const rebuilt = await previewDocumentUrl(page);
+      expect(rebuilt).toMatch(/^blob:/);
+      expect(rebuilt).not.toBe(opened);
+      await expect(livePreview(page).locator('.value')).toHaveText('5');
+    });
+
+    test('an edit that breaks the code shows its error, and the next edit clears it in the same document', async ({ page }) => {
+      await page.goto('/react/coding/react-counter');
+      await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+      await waitForFrameworkPreview(page, '.value');
+      const opened = await previewDocumentUrl(page);
+
+      await loadCanonicalFile(page, 'src/App.tsx', 'export default function App() {\n  return <div className="value">;\n}\n');
+      await expect(page.getByTestId('framework-preview-error')).toHaveAttribute('data-failure-kind', 'compilation', { timeout: 30_000 });
+
+      await loadCanonicalFile(page, 'src/App.tsx', COUNTER_SOLUTION);
+      await waitForFrameworkPreview(page, '.value');
+      await expect(livePreview(page).locator('.value')).toHaveText('0');
+      expect(await previewDocumentUrl(page)).toBe(opened);
+
+      const results = await runChecks(page, COUNTER_CHECKS.length);
+      await expect(results.locator('.framework-check-results__summary')).toHaveText('5/5 passed');
+    });
+  });
+
   test('Counter\'s file tabs and the splitter above its checks work from the keyboard', async ({ page }) => {
     await page.goto('/react/coding/react-counter');
     await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
