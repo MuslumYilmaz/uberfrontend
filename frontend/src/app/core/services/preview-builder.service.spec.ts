@@ -92,8 +92,8 @@ describe('PreviewBuilderService', () => {
     it('has none for a framework without a host builder', async () => {
       const service = create();
 
-      await expectAsync(service.buildHostDocument('vue')).toBeRejectedWithError('The vue preview has no persistent host');
-      await expectAsync(service.buildRenderPayload('vue', {})).toBeRejectedWithError('The vue preview has no persistent host');
+      await expectAsync(service.buildHostDocument('angular')).toBeRejectedWithError('The angular preview has no persistent host');
+      await expectAsync(service.buildRenderPayload('angular', {})).toBeRejectedWithError('The angular preview has no persistent host');
     });
 
     it('builds a host with the runtimes written in, which renders the payload of a build in a sandboxed frame', async () => {

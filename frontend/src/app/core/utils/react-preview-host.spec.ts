@@ -1,10 +1,8 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PreviewBuilderService } from '../services/preview-builder.service';
-import { withPreviewHostId } from './preview-host-protocol';
+import { SandboxedPreviewHost } from './preview-host.testing';
 import { makeReactRenderPayload } from './react-preview-builder';
-
-type Message = { type?: string; token?: string; [key: string]: unknown };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -24,64 +22,21 @@ function app(jsx: string, effect = '', imports = ''): Record<string, string> {
 const probe = (type: string, fields: string) => `parent.postMessage({ type: '${type}', ${fields} }, '*');`;
 
 /** The React host built as the workspace builds it, runtimes written in, in a frame sandboxed like the live preview. */
-class ReactHost {
-  readonly messages: Message[] = [];
-  private frame!: HTMLIFrameElement;
-  private url = '';
-  private renders = 0;
-
-  async open(): Promise<void> {
-    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }] });
-    const html = await TestBed.inject(PreviewBuilderService).buildHostDocument('react');
-    expect(html).not.toMatch(/<script\b[^>]*\ssrc="[^"]*\/assets\/vendor\//);
-    this.url = URL.createObjectURL(new Blob([withPreviewHostId(html, 'react-host')], { type: 'text/html' }));
-    this.frame = document.createElement('iframe');
-    this.frame.setAttribute('sandbox', 'allow-scripts');
-    this.frame.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px;border:0;z-index:2147483647;';
-    window.addEventListener('message', this.onMessage);
-    this.frame.src = this.url;
-    document.body.appendChild(this.frame);
-    await this.waitFor((message) => message.type === 'FA_PREVIEW_HOST_READY');
+class ReactHost extends SandboxedPreviewHost {
+  override render(files: Record<string, string>) {
+    return super.render(makeReactRenderPayload(files));
   }
-
-  close(): void {
-    window.removeEventListener('message', this.onMessage);
-    this.frame?.remove();
-    if (this.url) URL.revokeObjectURL(this.url);
-  }
-
-  async render(files: Record<string, string>): Promise<{ token: string; lifecycle: Message }> {
-    const token = `react-render-${++this.renders}`;
-    this.frame.contentWindow!.postMessage({ type: 'FA_PREVIEW_RENDER', version: 3, token, payload: makeReactRenderPayload(files) }, '*');
-    const lifecycle = await this.waitFor((message) => message.type === 'FA_PREVIEW_LIFECYCLE' && message.token === token);
-    return { token, lifecycle };
-  }
-
-  of(type: string): Message[] {
-    return this.messages.filter((message) => message.type === type);
-  }
-
-  async waitFor(predicate: (message: Message) => boolean, timeoutMs = 15_000): Promise<Message> {
-    const deadline = Date.now() + timeoutMs;
-    while (Date.now() < deadline) {
-      const found = this.messages.find(predicate);
-      if (found) return found;
-      await sleep(10);
-    }
-    throw new Error(`no such message; got ${JSON.stringify(this.messages.map((message) => message.type))}`);
-  }
-
-  private onMessage = (event: MessageEvent) => {
-    if (event.source === this.frame?.contentWindow) this.messages.push(event.data);
-  };
 }
 
 describe('React preview host', () => {
   let host: ReactHost;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: PLATFORM_ID, useValue: 'browser' }] });
+    const html = await TestBed.inject(PreviewBuilderService).buildHostDocument('react');
+    expect(html).not.toMatch(/<script\b[^>]*\ssrc="[^"]*\/assets\/vendor\//);
     host = new ReactHost();
-    await host.open();
+    await host.open(html);
   }, 30_000);
 
   afterEach(() => host.close());

@@ -38,7 +38,7 @@ export type PreviewHostMode = 'reload' | 'persistent';
  */
 export const PREVIEW_HOST_MODE: Readonly<Record<PreviewVendorTech, PreviewHostMode>> = {
   react: 'persistent',
-  vue: 'reload',
+  vue: 'persistent',
   angular: 'reload',
 };
 
@@ -53,6 +53,10 @@ export const PREVIEW_HOST_BUILDERS: Partial<Record<PreviewVendorTech, () => Prom
   react: () => import('./react-preview-builder').then((builder) => ({
     host: builder.makeReactHostHtml,
     payload: builder.makeReactRenderPayload,
+  })),
+  vue: () => import('./vue-preview-builder').then((builder) => ({
+    host: builder.makeVueHostHtml,
+    payload: builder.makeVueRenderPayload,
   })),
 };
 
