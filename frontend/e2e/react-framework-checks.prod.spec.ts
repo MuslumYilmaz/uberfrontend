@@ -69,6 +69,12 @@ const VUE_COUNTER_SOLUTION = readCanonicalFile(
   'src/App.vue',
 );
 
+// In one file, its template written in, as the React and Vue solutions come.
+const ANGULAR_COUNTER_SOLUTION = inlineAngularTemplate(
+  readCanonicalFile('../cdn/sb/angular/solution/angular-counter-solution.v2.json', 'src/app/app.component.ts'),
+  readCanonicalFile('../cdn/sb/angular/solution/angular-counter-solution.v2.json', 'src/app/app.component.html'),
+);
+
 const COUNTER_PRESSURE_SOLUTIONS = {
   react: readCanonicalFiles(
     '../cdn/sb/react/solution/react-counter-pressure-solution.v1.json',
@@ -887,6 +893,25 @@ async function waitForFrameworkPreview(page: Page, selector: string): Promise<vo
   await expect(page.getByTestId('framework-preview-error')).toHaveCount(0);
 }
 
+function inlineAngularTemplate(component: string, template: string): string {
+  const inlined = component.replace("templateUrl: './app.component.html'", `template: ${JSON.stringify(template)}`);
+  if (inlined === component) throw new Error('The Angular component no longer names its template by templateUrl');
+  return inlined;
+}
+
+/** An Angular AppComponent with an inline template, the class body `body`, and `imports` from @angular/core. */
+function angularComponent(template: string, body = '', imports = 'Component'): string {
+  return [
+    `import { ${imports} } from '@angular/core';`,
+    '',
+    `@Component({ selector: 'app-root', template: '${template}' })`,
+    'export class AppComponent {',
+    ...(body ? [body] : []),
+    '}',
+    '',
+  ].join('\n');
+}
+
 async function loadCanonicalFile(page: Page, path: string, code: string): Promise<void> {
   await setMonacoModelValue(page, path, code);
   await expect.poll(() => getMonacoModelValue(page, path)).toBe(code);
@@ -1451,6 +1476,7 @@ test.describe('Framework checks against the production SSR build', () => {
       showing: (value: number) => `export default function App() {\n  return <div className="value">${value}</div>;\n}\n`,
       broken: 'export default function App() {\n  return <div className="value">;\n}\n',
       solution: () => COUNTER_SOLUTION,
+      consoleErrors: [],
     },
     {
       framework: 'Vue',
@@ -1459,6 +1485,17 @@ test.describe('Framework checks against the production SSR build', () => {
       showing: (value: number) => `<template><div class="value">${value}</div></template>\n`,
       broken: '<template><div class="value"></template>\n',
       solution: () => VUE_COUNTER_SOLUTION,
+      consoleErrors: [],
+    },
+    {
+      framework: 'Angular',
+      route: '/angular/coding/angular-counter-starter',
+      file: 'src/app/app.component.ts',
+      showing: (value: number) => angularComponent(`<div class="value">${value}</div>`),
+      broken: angularComponent('<div class="value">0</div>').replace(/}\n$/, ''),
+      solution: () => ANGULAR_COUNTER_SOLUTION,
+      // The Angular preview writes a compile error to its console too, where it can be read in full.
+      consoleErrors: ["'}' expected"],
     },
   ] as const;
 
@@ -1469,6 +1506,8 @@ test.describe('Framework checks against the production SSR build', () => {
 
   for (const preview of ONE_DOCUMENT_CASES) {
     test.describe(`${preview.framework} preview in one document`, () => {
+      test.use({ consoleErrorAllowlist: [...preview.consoleErrors] });
+
       test('edits render in the same preview document, and the Rebuild button starts a new one', async ({ page }) => {
         await page.goto(preview.route);
         await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
@@ -1508,6 +1547,127 @@ test.describe('Framework checks against the production SSR build', () => {
       });
     });
   }
+
+  test.describe('Angular preview in one host', () => {
+    async function openAngularCounter(page: Page): Promise<string> {
+      await page.goto('/angular/coding/angular-counter-starter');
+      await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+      await waitForFrameworkPreview(page, '.value');
+      return previewDocumentUrl(page);
+    }
+
+    test('an edit takes the last build down for good: its ngOnDestroy runs, zone.js lets go of its interval, and no component id collides', async ({ page }) => {
+      const opened = await openAngularCounter(page);
+      await page.evaluate(() => {
+        const lines: string[] = [];
+        (window as unknown as { previewConsole: string[] }).previewConsole = lines;
+        window.addEventListener('message', (event) => {
+          if (event.data?.type === 'FA_PREVIEW_CONSOLE') lines.push(`${event.data.level}: ${event.data.message}`);
+        });
+      });
+
+      // Leaves an interval running, its zone where the next build can read it, and a mark from its ngOnDestroy.
+      await loadCanonicalFile(page, 'src/app/app.component.ts', angularComponent('<div class="value">ticking</div>', [
+        '  constructor() {',
+        '    (window as any).lastZone = inject(NgZone);',
+        '    setInterval(() => undefined, 50);',
+        '  }',
+        "  ngOnDestroy() { (window as any).destroyedBy = 'ticking'; }",
+      ].join('\n'), 'Component, NgZone, inject'));
+      await expect(livePreview(page).locator('.value')).toHaveText('ticking', { timeout: 30_000 });
+
+      // The same component twice, which Angular gives one id: without the preview forgetting the first, it would warn.
+      for (const pass of [1, 2]) {
+        await loadCanonicalFile(page, 'src/app/app.component.ts', angularComponent('<div class="value">{{ zone }} {{ destroyedBy }} {{ pass }}</div>', [
+          `  pass = ${pass};`,
+          "  zone = (window as any).lastZone?.hasPendingMacrotasks ? 'zone held' : 'zone released';",
+          '  destroyedBy = (window as any).destroyedBy;',
+        ].join('\n')));
+        await expect(livePreview(page).locator('.value')).toHaveText(`zone released ticking ${pass}`, { timeout: 30_000 });
+      }
+
+      expect(await previewDocumentUrl(page)).toBe(opened);
+      const lines = await page.evaluate(() => (window as unknown as { previewConsole: string[] }).previewConsole);
+      expect(lines.filter((line) => /NG0912|collision/i.test(line))).toEqual([]);
+      expect(lines.filter((line) => line.startsWith('error'))).toEqual([]);
+    });
+
+    test('an edit leaves nothing that keeps the last build\'s app alive', async ({ page }) => {
+      const opened = await openAngularCounter(page);
+
+      // Each build's component, with an interval it never clears, as code under edit often has.
+      for (let pass = 1; pass <= 4; pass += 1) {
+        await loadCanonicalFile(page, 'src/app/app.component.ts', angularComponent(`<div class="value">kept ${pass}</div>`, [
+          '  ticks = 0;',
+          '  constructor() {',
+          '    ((window as any).apps ??= []).push(new WeakRef(this));',
+          '    setInterval(() => { this.ticks += 1; }, 1000);',
+          '  }',
+        ].join('\n')));
+        await expect(livePreview(page).locator('.value')).toHaveText(`kept ${pass}`, { timeout: 30_000 });
+      }
+
+      const host = page.frames().find((frame) => frame.url() === opened)!;
+      // A sandboxed frame may run in a process of its own, with a heap of its own to collect.
+      const cdp = await page.context().newCDPSession(host).catch(() => page.context().newCDPSession(page));
+      await cdp.send('HeapProfiler.collectGarbage');
+      const alive = await host.evaluate(() => ((window as any).apps as Array<WeakRef<object>>).filter((ref) => ref.deref()).length);
+      // Only the build on screen.
+      expect(alive).toBe(1);
+    });
+
+    test('a zoneless build and a zone.js build take turns in one host, each picking up its own updates', async ({ page }) => {
+      const opened = await openAngularCounter(page);
+      const main = (zoneless: boolean) => [
+        "import { bootstrapApplication } from '@angular/platform-browser';",
+        ...(zoneless ? ["import { provideZonelessChangeDetection } from '@angular/core';"] : []),
+        "import { AppComponent } from './app/app.component';",
+        `bootstrapApplication(AppComponent${zoneless ? ', { providers: [provideZonelessChangeDetection()] }' : ''}).catch(console.error);`,
+        '',
+      ].join('\n');
+
+      // A click counted a moment later, outside the template's event: without zone.js, only a signal shows it.
+      await loadCanonicalBundle(page, {
+        'src/main.ts': main(true),
+        'src/app/app.component.ts': angularComponent('<button class="value" (click)="press()">zoneless {{ count() }}</button>', [
+          '  count = signal(0);',
+          '  press() { setTimeout(() => this.count.update((value) => value + 1)); }',
+        ].join('\n'), 'Component, signal'),
+      });
+      await expect(livePreview(page).locator('.value')).toHaveText('zoneless 0', { timeout: 30_000 });
+      await livePreview(page).locator('.value').click();
+      await expect(livePreview(page).locator('.value')).toHaveText('zoneless 1');
+
+      await loadCanonicalBundle(page, {
+        'src/main.ts': main(false),
+        'src/app/app.component.ts': angularComponent('<button class="value" (click)="press()">zone {{ count }}</button>', [
+          '  count = 0;',
+          '  press() { setTimeout(() => { this.count += 1; }); }',
+        ].join('\n')),
+      });
+      await expect(livePreview(page).locator('.value')).toHaveText('zone 0', { timeout: 30_000 });
+      await livePreview(page).locator('.value').click();
+      await expect(livePreview(page).locator('.value')).toHaveText('zone 1');
+      expect(await previewDocumentUrl(page)).toBe(opened);
+    });
+
+    test.describe('when an edit\'s template does not compile', () => {
+      // The preview logs the failure to its console on purpose.
+      test.use({ consoleErrorAllowlist: ['Errors during JIT compilation', 'Unclosed block'] });
+
+      test('shows the error, and the next edit starts the app in the same host', async ({ page }) => {
+        const opened = await openAngularCounter(page);
+
+        await loadCanonicalFile(page, 'src/app/app.component.ts', angularComponent('@if (true) { <p class="value">0</p>'));
+        await expect(page.getByTestId('framework-preview-error')).toContainText('Unclosed block', { timeout: 30_000 });
+
+        await loadCanonicalFile(page, 'src/app/app.component.ts', angularComponent('<div class="value">fixed</div>'));
+        await waitForFrameworkPreview(page, '.value');
+        await expect(livePreview(page).locator('.value')).toHaveText('fixed');
+        expect(await previewDocumentUrl(page)).toBe(opened);
+      });
+    });
+  });
 
   test('Counter\'s file tabs and the splitter above its checks work from the keyboard', async ({ page }) => {
     await page.goto('/react/coding/react-counter');

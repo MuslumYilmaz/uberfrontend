@@ -38,6 +38,11 @@ export class SandboxedPreviewHost {
     return token;
   }
 
+  /** Posts `data` to the host as it is, as any message the page could send. */
+  post(data: unknown): void {
+    this.frame!.contentWindow!.postMessage(data, '*');
+  }
+
   /** Sends a build and waits for its first lifecycle report. */
   async render(payload: unknown): Promise<{ token: string; lifecycle: HostMessage }> {
     const token = this.send(payload);

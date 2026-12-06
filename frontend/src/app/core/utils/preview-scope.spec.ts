@@ -135,6 +135,47 @@ describe('previewScopeScript', () => {
       expect(win.__FA_GET_PREVIEW_SCOPE()).toEqual({ timers: 0, documentListeners: 0, windowListeners: 0, animationFrames: 0 });
     });
 
+    it('clears through the page\'s own functions first, so a wrapper such as zone.js lets go of what it wrapped', async () => {
+      const win = await frameWith({ host: true });
+      // Installed after the scope script, as zone.js is when Angular loads: it keeps each timer and frame it wraps until
+      // its own clear runs.
+      const kept = new Set<string>();
+      for (const kind of ['Timeout', 'Interval']) {
+        const set = win[`set${kind}`];
+        const clear = win[`clear${kind}`];
+        win[`set${kind}`] = (fn: () => void, delay: number) => {
+          const id = set.call(win, fn, delay);
+          kept.add(`${kind} ${id}`);
+          return id;
+        };
+        win[`clear${kind}`] = (id: number) => {
+          kept.delete(`${kind} ${id}`);
+          return clear.call(win, id);
+        };
+      }
+      const request = win.requestAnimationFrame;
+      const cancel = win.cancelAnimationFrame;
+      win.requestAnimationFrame = (fn: FrameRequestCallback) => {
+        const id = request.call(win, fn);
+        kept.add(`Frame ${id}`);
+        return id;
+      };
+      win.cancelAnimationFrame = (id: number) => {
+        kept.delete(`Frame ${id}`);
+        return cancel.call(win, id);
+      };
+      win.__FA_BEGIN_PREVIEW_SCOPE();
+      win.setTimeout(() => undefined, 400);
+      win.setInterval(() => undefined, 10);
+      win.requestAnimationFrame(() => undefined);
+      expect(kept.size).toBe(3);
+
+      win.__FA_RESET_PREVIEW_SCOPE();
+
+      expect([...kept]).toEqual([]);
+      expect(win.__FA_GET_PREVIEW_SCOPE()).toEqual({ timers: 0, documentListeners: 0, windowListeners: 0, animationFrames: 0 });
+    });
+
     it('stops following a listener the code removes itself, and keeps the framework\'s own document events', async () => {
       const win = await frameWith({ host: true, ignoreDocumentEvents: ['selectionchange'] });
       let selection = 0;

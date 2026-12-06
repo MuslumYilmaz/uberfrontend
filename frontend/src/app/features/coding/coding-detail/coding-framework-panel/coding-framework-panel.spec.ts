@@ -1026,24 +1026,20 @@ describe('CodingFrameworkPanelComponent', () => {
       return first;
     }
 
-    it('keeps React and Vue in a persistent host, and Angular on a new document for every build', async () => {
-      expect(PREVIEW_HOST_MODE).toEqual({ react: 'persistent', vue: 'persistent', angular: 'reload' });
+    it('keeps the live preview of every framework in a persistent host', async () => {
+      expect(PREVIEW_HOST_MODE).toEqual({ react: 'persistent', vue: 'persistent', angular: 'persistent' });
       const component = createComponent();
       (component as any).previewHostModes = PREVIEW_HOST_MODE;
       component.previewFrame = { nativeElement: frame } as any;
-      component.tech = 'angular' as any;
 
-      for (let build = 0; build < 3; build += 1) await component.rebuildFrameworkPreview();
+      for (const tech of ['angular', 'vue', 'react'] as const) {
+        component.tech = tech as any;
+        await component.rebuildFrameworkPreview();
+        expect(previewBuilder.buildHostDocument).toHaveBeenCalledWith(tech);
+      }
 
-      expect(previewBuilder.build).toHaveBeenCalledTimes(3);
-      expect(createUrl).toHaveBeenCalledTimes(3);
-      expect(previewBuilder.buildHostDocument).not.toHaveBeenCalled();
-      expect(renders()).toEqual([]);
-
-      component.tech = 'vue' as any;
-      await component.rebuildFrameworkPreview();
-      expect(previewBuilder.buildHostDocument).toHaveBeenCalledOnceWith('vue');
-      expect(previewBuilder.build).toHaveBeenCalledTimes(3);
+      expect(previewBuilder.buildHostDocument).toHaveBeenCalledTimes(3);
+      expect(previewBuilder.build).not.toHaveBeenCalled();
       component.ngOnDestroy();
     });
 

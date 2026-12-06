@@ -39,7 +39,7 @@ export type PreviewHostMode = 'reload' | 'persistent';
 export const PREVIEW_HOST_MODE: Readonly<Record<PreviewVendorTech, PreviewHostMode>> = {
   react: 'persistent',
   vue: 'persistent',
-  angular: 'reload',
+  angular: 'persistent',
 };
 
 /** A framework's persistent host: its document, built once for each host, and the payload of one build. */
@@ -57,6 +57,10 @@ export const PREVIEW_HOST_BUILDERS: Partial<Record<PreviewVendorTech, () => Prom
   vue: () => import('./vue-preview-builder').then((builder) => ({
     host: builder.makeVueHostHtml,
     payload: builder.makeVueRenderPayload,
+  })),
+  angular: () => import('./angular-preview-builder').then((builder) => ({
+    host: builder.makeAngularHostHtml,
+    payload: builder.makeAngularRenderPayload,
   })),
 };
 

@@ -84,12 +84,15 @@ describe('PreviewBuilderService', () => {
 
   describe('persistent hosts', () => {
     const reactHost = PREVIEW_HOST_BUILDERS.react;
+    const angularHost = PREVIEW_HOST_BUILDERS.angular;
 
     afterEach(() => {
       PREVIEW_HOST_BUILDERS.react = reactHost;
+      PREVIEW_HOST_BUILDERS.angular = angularHost;
     });
 
     it('has none for a framework without a host builder', async () => {
+      delete PREVIEW_HOST_BUILDERS.angular;
       const service = create();
 
       await expectAsync(service.buildHostDocument('angular')).toBeRejectedWithError('The angular preview has no persistent host');

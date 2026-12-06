@@ -157,7 +157,10 @@ ${TIMER_WRAPPERS.replace(/TRACK_TIMER/g, 'if (scopeOpen) activeTimers.add(id)')}
       return originalCancelAnimationFrame(id);
     };
     cancelAnimationFrames = function(){
-      animationFrames.forEach(function(id){ originalCancelAnimationFrame(id); });
+      Array.from(animationFrames).forEach(function(id){
+        try { window.cancelAnimationFrame(id); } catch (_e) {}
+        originalCancelAnimationFrame(id);
+      });
       animationFrames.clear();
     };
   }
@@ -175,8 +178,13 @@ ${TIMER_WRAPPERS.replace(/TRACK_TIMER/g, 'if (scopeOpen) activeTimers.add(id)')}
   window.__FA_BEGIN_PREVIEW_SCOPE = function(){
     scopeOpen = true;
   };
+  // Cleared through the page's own clearTimeout, clearInterval and cancelAnimationFrame first: zone.js (Angular) keeps
+  // each timer and frame it wraps, and the code that started it, until its own clear runs. Then natively, in case a
+  // build replaced them.
   window.__FA_RESET_PREVIEW_SCOPE = function(){
-    activeTimers.forEach(function(id){
+    Array.from(activeTimers).forEach(function(id){
+      try { window.clearTimeout(id); } catch (_e) {}
+      try { window.clearInterval(id); } catch (_e) {}
       originalClearTimeout(id);
       originalClearInterval(id);
     });
