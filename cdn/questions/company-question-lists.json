@@ -7307,7 +7307,7 @@
       ]
     },
     "elevenlabs": {
-      "total": 11,
+      "total": 12,
       "rounds": [
         {
           "stage": "Coding assessment",
@@ -7315,7 +7315,7 @@
         },
         {
           "stage": "Live technical round",
-          "count": 4
+          "count": 5
         },
         {
           "stage": "Product or design round",
@@ -7467,7 +7467,7 @@
           "id": "voice-chat-product-search",
           "round": "Product or design round",
           "kind": "Product design",
-          "accounts": 2,
+          "accounts": 3,
           "banks": 0,
           "latest": "2026-11",
           "newUntil": "2027-01-29",
@@ -7492,6 +7492,22 @@
           "practice": {
             "route": "/javascript/coding/js-valid-sudoku",
             "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "text-editor-class-undo",
+          "round": "Live technical round",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-11",
+          "newUntil": "2027-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-text-editor-undo-redo",
+            "access": "premium"
           },
           "answerGuide": null
         }

@@ -897,7 +897,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 11 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 12 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [
@@ -2007,6 +2007,16 @@ test.describe('seo-ssr', () => {
     !SSR_ENABLED,
     'SSR tests require prerender/SSR output (set PLAYWRIGHT_SSR=1 to force).',
   );
+
+  test('framework coding pages prerender nothing of the live preview runtime', async ({ request }) => {
+    // The preview frame, its host document and the runtimes written into it exist only in the browser.
+    for (const path of ['/react/coding/react-counter', '/vue/coding/vue-counter', '/angular/coding/angular-counter-starter']) {
+      const html = await readRawHtml(request, path);
+      for (const marker of ['FA_PREVIEW_RENDER', 'FA_PREVIEW_LIFECYCLE', '__FA_PREVIEW_HOST', 'data-fa-vendor', 'blob:']) {
+        expect(html.includes(marker), `${path} has ${marker}`).toBe(false);
+      }
+    }
+  });
 
   test('public main schema modification dates match the served sitemap', async ({ request }) => {
     const cases = [

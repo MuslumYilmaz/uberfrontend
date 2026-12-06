@@ -497,6 +497,12 @@ function assertCounterPressureMode() {
     }
   }
 
+  // The builders share one leak instrumentation script; each writes it into the document its checks run in.
+  const scope = read('frontend/src/app/core/utils/preview-scope.ts');
+  assert.match(scope, /__FA_GET_PREVIEW_LEAKS/, 'preview-scope.ts: missing preview leak instrumentation');
+  assert.match(scope, /__FA_MARK_PREVIEW_TIMER_BASELINE/, 'preview-scope.ts: missing timer baseline hook');
+  assert.match(scope, /__FA_GET_PREVIEW_TIMER_LEAKS/, 'preview-scope.ts: missing scoped timer leak hook');
+  assert.match(scope, /setInterval/, 'preview-scope.ts: interval leaks must be instrumented');
   for (const builder of [
     'frontend/src/app/core/utils/react-preview-builder.ts',
     'frontend/src/app/core/utils/angular-preview-builder.ts',
@@ -504,10 +510,7 @@ function assertCounterPressureMode() {
   ]) {
     const source = read(builder);
     assert.match(source, /__FA_UNMOUNT_PREVIEW/, `${builder}: missing preview teardown hook`);
-    assert.match(source, /__FA_GET_PREVIEW_LEAKS/, `${builder}: missing preview leak instrumentation`);
-    assert.match(source, /__FA_MARK_PREVIEW_TIMER_BASELINE/, `${builder}: missing timer baseline hook`);
-    assert.match(source, /__FA_GET_PREVIEW_TIMER_LEAKS/, `${builder}: missing scoped timer leak hook`);
-    assert.match(source, /setInterval/, `${builder}: interval leaks must be instrumented`);
+    assert.match(source, /previewScopeScript\(/, `${builder}: missing preview leak instrumentation (preview-scope.ts)`);
   }
 }
 

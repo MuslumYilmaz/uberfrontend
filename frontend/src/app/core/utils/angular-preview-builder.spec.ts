@@ -1,4 +1,4 @@
-import { makeAngularPreviewHtmlV1 } from './angular-preview-builder';
+import { makeAngularPreviewHtmlV1, makeAngularRenderPayload } from './angular-preview-builder';
 import { ANGULAR_PREVIEW_LABEL, ANGULAR_PREVIEW_VERSION } from './angular-preview-version';
 
 describe('makeAngularPreviewHtmlV1', () => {
@@ -27,22 +27,39 @@ describe('makeAngularPreviewHtmlV1', () => {
   });
 
   it('asks for zone change detection unless the app chooses its own', () => {
-    const zoneDefault = makeAngularPreviewHtmlV1(files(starter), 'https://frontendatlas.com');
-    expect(zoneDefault).toContain('if (provide && !false)');
+    expect(makeAngularRenderPayload(files(starter)).choosesChangeDetection).toBeFalse();
 
-    const zoneless = makeAngularPreviewHtmlV1(files(
+    const zoneless = makeAngularRenderPayload(files(
       "import { provideZonelessChangeDetection } from '@angular/core';\n" + starter.replace(
         'bootstrapApplication(AppComponent)',
         'bootstrapApplication(AppComponent, { providers: [provideZonelessChangeDetection()] })',
       ),
-    ), 'https://frontendatlas.com');
-    expect(zoneless).toContain('if (provide && !true)');
+    ));
+    expect(zoneless.choosesChangeDetection).toBeTrue();
   });
 
-  it('keeps the bootstrap promise itself, so a starter’s .catch cannot hide a failed bootstrap', () => {
-    const html = makeAngularPreviewHtmlV1(files(starter), 'https://frontendatlas.com');
-    expect(html).toContain("'globalThis.__FA_bootstrap(bootstrapApplication, '");
-    expect(html).toContain('globalThis.__FA_BOOTSTRAP_PROMISE = promise;');
-    expect(html).toContain('var faSignalJitTransformer = (');
+  it('sends the files by path, without a leading slash, and starts nothing without src/main.ts', () => {
+    expect(makeAngularRenderPayload({ '/src/main.ts': starter, 'src/app/app.component.ts': { code: 'class A {}' } })).toEqual({
+      files: { 'src/main.ts': starter, 'src/app/app.component.ts': 'class A {}' },
+      choosesChangeDetection: false,
+      missingEntry: false,
+    });
+    expect(makeAngularRenderPayload({ 'src/app/app.component.ts': 'class A {}' }).missingEntry).toBeTrue();
+    expect(makeAngularPreviewHtmlV1({ 'src/app/app.component.ts': 'class A {}' }, 'https://frontendatlas.com'))
+      .toContain('No Angular entry files found');
+  });
+
+  it('writes the files into its script, so that no file can end the script early or run on past it', () => {
+    const html = makeAngularPreviewHtmlV1(
+      { ...files(starter), 'src/app/app.component.html': '<!-- <script> --></script><p>after</p>' },
+      'https://frontendatlas.com',
+    );
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    // The import map, TypeScript, and the runtime that carries the files.
+    expect(doc.scripts.length).toBe(3);
+    expect(doc.scripts[2].textContent).toContain('start(JSON.parse(');
+    expect(doc.querySelector('p')).toBeNull();
+    expect(doc.querySelector('app-root')).not.toBeNull();
   });
 });
