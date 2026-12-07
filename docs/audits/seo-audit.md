@@ -15,6 +15,7 @@ Scope:
 - Rendering strategy in code: prerendered static routes + browser hydration (`frontend/angular.json:66-69`, `frontend/angular.json:200-203`)
 - Route/meta strategy: route-level SEO data + runtime SEO service updates (`frontend/src/app/app.routes.ts:30-934`, `frontend/src/app/core/services/seo.service.ts:45-83`)
 - Sitemap/prerender generation: scripted from content sources (`frontend/scripts/generate-sitemap.mjs:64-132`, `frontend/scripts/generate-prerender-routes.mjs:71-149`)
+- Atom feeds (added 2026-12-07): `frontend/scripts/generate-feeds.mjs` runs inside `gen:seo` after the sitemap and writes `.angular/seo/feeds/feed.xml` (newest 50 free content pages, company guides excluded) and `feed-career.xml` (guides, company guides, research, tools, question hubs). Dates come from the sitemap's `content-dates.json`, titles and summaries from the catalogs, `guide.registry.ts`, `research-reports.ts`, `company-branding.ts` and route `data.seo`; entries carry summaries and links, never full text. Served at `/feed.xml` and `/feed-career.xml` through the `angular.json` asset glob; `src/index.html` carries the two `rel="alternate"` autodiscovery links; `--check` mode and `scripts/generate-feeds.test.mjs` (in `test:seo-dates`) guard the output.
 - Deployment signal: static output with SPA fallback expectation on Vercel (`frontend/README.md:115-121`)
 - Canonical host enforcement: client-side redirect in production JS (`frontend/src/main.ts:8-20`)
 
