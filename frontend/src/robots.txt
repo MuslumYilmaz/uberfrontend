@@ -21,5 +21,10 @@ Disallow: /polyfills-
 Disallow: /assets/
 Crawl-delay: 10
 
+# Baidu indexes for Chinese-language search, which this English site does not serve.
+User-agent: Baiduspider
+User-agent: Baiduspider-render
+Disallow: /
+
 Sitemap: https://frontendatlas.com/sitemap.xml
 Sitemap: https://frontendatlas.com/sitemap-index.xml
