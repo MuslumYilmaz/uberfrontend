@@ -41,6 +41,11 @@
                 "output": "/"
               },
               {
+                "glob": "feed*.xml",
+                "input": ".angular/seo/feeds",
+                "output": "/"
+              },
+              {
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets",
@@ -231,6 +236,11 @@
                 "output": "/"
               },
               {
+                "glob": "feed*.xml",
+                "input": ".angular/seo/feeds",
+                "output": "/"
+              },
+              {
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets",
@@ -348,6 +358,11 @@
               {
                 "glob": "sitemap*.xml",
                 "input": ".angular/seo/sitemaps",
+                "output": "/"
+              },
+              {
+                "glob": "feed*.xml",
+                "input": ".angular/seo/feeds",
                 "output": "/"
               },
               {

@@ -32,6 +32,7 @@ export const cdnPracticeRegistryPath = path.join(cdnPracticeDir, 'registry.json'
 // Only sitemap XML is copied to the public build; provenance stays build-local.
 export const seoOutputDir = path.join(frontendRoot, '.angular', 'seo');
 export const sitemapDir = path.join(seoOutputDir, 'sitemaps');
+export const feedsDir = path.join(seoOutputDir, 'feeds');
 export const seoDatesReportPath = path.join(seoOutputDir, 'content-dates.json');
 export const seoDatesModulePath = path.join(generatedAppDir, 'seo-content-dates.ts');
 export const srcSitemapPath = path.join(sitemapDir, 'sitemap.xml');
