@@ -9,5 +9,17 @@ Allow: /auth/signup?
 Disallow: /profile
 Disallow: /admin
 
+# ShapBot (Parallel) re-downloads every bundle on each page; the prerendered HTML is enough for its index.
+User-agent: ShapBot
+Disallow: /api/
+Disallow: /auth/
+Disallow: /profile
+Disallow: /admin
+Disallow: /chunk-
+Disallow: /main-
+Disallow: /polyfills-
+Disallow: /assets/
+Crawl-delay: 10
+
 Sitemap: https://frontendatlas.com/sitemap.xml
 Sitemap: https://frontendatlas.com/sitemap-index.xml
