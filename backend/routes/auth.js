@@ -38,6 +38,7 @@ const {
     createAuthSession,
     buildReplayableRefreshTokenForSession,
     findRefreshSession,
+    recordRefreshGrace,
     revokeAllSessionsForUser,
     revokeOtherSessionsForUser,
     revokeSessionById,
@@ -101,11 +102,27 @@ async function issueAuthSessionCookies(req, res, user, replayContext = null) {
     return { accessToken, refreshToken, session };
 }
 
+// Returns null when another request rotated the session first; no cookies are set then.
 async function rotateAuthSessionCookies(req, res, user, session) {
     const rotated = await rotateAuthSession(AuthSession, session, user, req);
+    if (rotated.conflict) return null;
     const accessToken = signAccessToken(user, rotated.session);
     setAuthCookies(req, res, { accessToken, refreshToken: rotated.refreshToken });
     return { accessToken, refreshToken: rotated.refreshToken, session: rotated.session };
+}
+
+// For a refresh that presented the secret the session held just before its latest rotation, within
+// the grace window. It gets a fresh access token, and the refresh cookie is left alone: the request
+// that rotated the session sets the current one, and a second rotation would fork the token.
+async function issueRefreshGraceCookies(req, res, user, session) {
+    const accessToken = signAccessToken(user, session);
+    setAuthCookies(req, res, { accessToken });
+    try {
+        await recordRefreshGrace(AuthSession, session._id);
+    } catch (error) {
+        console.error('Failed to record a refresh grace use:', error);
+    }
+    return { accessToken };
 }
 
 async function finalizeEmailChangeSession(req, res, user, verification) {
@@ -178,7 +195,7 @@ async function resolveLogoutUserIdFromRequest(req) {
     const refreshToken = getRefreshTokenFromRequest(req);
     if (refreshToken) {
         const lookup = await findRefreshSession(AuthSession, refreshToken);
-        if (lookup.status === 'active' && lookup.session?.userId) {
+        if ((lookup.status === 'active' || lookup.status === 'grace') && lookup.session?.userId) {
             return String(lookup.session.userId);
         }
     }
@@ -1585,8 +1602,8 @@ router.post('/refresh', refreshRateLimit, async (req, res) => {
             return res.status(401).json({ code: REFRESH_CODES.missing, error: 'Missing refresh token' });
         }
 
-        const lookup = await findRefreshSession(AuthSession, refreshToken);
-        if (lookup.status !== 'active' || !lookup.session) {
+        let lookup = await findRefreshSession(AuthSession, refreshToken);
+        if ((lookup.status !== 'active' && lookup.status !== 'grace') || !lookup.session) {
             clearAuthCookies(res);
             return res.status(401).json({ code: REFRESH_CODES.invalid, error: 'Invalid or expired refresh session' });
         }
@@ -1604,7 +1621,20 @@ router.post('/refresh', refreshRateLimit, async (req, res) => {
             return res.status(401).json({ code: REFRESH_CODES.invalid, error: 'Invalid or expired refresh session' });
         }
 
-        const { accessToken } = await rotateAuthSessionCookies(req, res, user, lookup.session);
+        if (lookup.status === 'active') {
+            const rotated = await rotateAuthSessionCookies(req, res, user, lookup.session);
+            if (rotated) return res.json({ ok: true, token: rotated.accessToken });
+
+            // Another request with the same refresh token rotated the session between this
+            // request's read and its write, so this token is now the previous one.
+            lookup = await findRefreshSession(AuthSession, refreshToken);
+            if (lookup.status !== 'grace' || !lookup.session) {
+                clearAuthCookies(res);
+                return res.status(401).json({ code: REFRESH_CODES.invalid, error: 'Invalid or expired refresh session' });
+            }
+        }
+
+        const { accessToken } = await issueRefreshGraceCookies(req, res, user, lookup.session);
         return res.json({ ok: true, token: accessToken });
     } catch (e) {
         clearAuthCookies(res);
