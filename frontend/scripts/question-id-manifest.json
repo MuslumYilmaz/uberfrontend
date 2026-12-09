@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T06:17:25.598Z",
+  "generatedAt": "2026-12-09T12:51:53.899Z",
   "entries": [
     {
       "tech": "angular",
@@ -348,6 +348,12 @@
       "tech": "angular",
       "kind": "trivia",
       "id": "angular-prevent-memory-leaks-unsubscribe-patterns",
+      "file": "angular/trivia.json"
+    },
+    {
+      "tech": "angular",
+      "kind": "trivia",
+      "id": "angular-prism-syntax-highlighting-ssr-hydration",
       "file": "angular/trivia.json"
     },
     {
@@ -2117,6 +2123,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-graphql-client-cache-normalization",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-higher-order-function",
       "file": "javascript/trivia.json"
     },
@@ -2208,6 +2220,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-mock-vs-stub-vs-spy",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-mocked-api-vs-contract-test-vs-e2e",
       "file": "javascript/trivia.json"
     },
     {
@@ -2352,6 +2370,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-structure-new-repository",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-svelte-runes-vs-react-hooks-vs-vue-refs",
       "file": "javascript/trivia.json"
     },
     {

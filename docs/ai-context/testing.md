@@ -60,7 +60,7 @@ A push to `dev` runs no workflow; `dev` is first tested in CI by the open dev→
 | Playwright Extended | PR, main | `test:e2e:extended:prod` (SEO SSR, editorial copy, labs, premium exposure) and `test:e2e:extended` (mobile layout, accessibility, offline replay) |
 | UI Regression | PR only | Linux screenshots (`ui-visual.spec.ts`, 138 images) and three-browser SSR style/keyboard checks |
 | Interview mocked / production full-stack, Cross-browser Gate | PR, main, when backend or shared paths change | `interview-mode.spec.ts` and the production-config lifecycle in Chromium, Firefox and WebKit |
-| Full-stack Smoke | PR, main | real signup/session (`auth.real.spec.ts`), the progress loop against the real API (`gamification.real.spec.ts`), a test-mode checkout attempt that never opens a hosted checkout |
+| Full-stack Smoke | PR, main | real signup/session (`auth.real.spec.ts`), tabs refreshing one session at the same time, with and without Web Locks (`auth-multitab.real.spec.ts`), the progress loop against the real API (`gamification.real.spec.ts`), a test-mode checkout attempt that never opens a hosted checkout |
 | SEO Prerender Guard | PR only | same `verify:seo-prerender-guard` as pre-push |
 | Security Verify | PR, main, Mondays | backend `npm audit --omit=dev --audit-level=high`; frontend audit against `docs/security/npm-audit-allowlist.json` (entries expire, criticals cannot be allowlisted); secret scan; CodeQL |
 | Action Policy | PR, main | every GitHub Action pinned to a full SHA |

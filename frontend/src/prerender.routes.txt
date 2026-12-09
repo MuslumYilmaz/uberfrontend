@@ -60,6 +60,7 @@
 /angular/trivia/angular-performance-optimization
 /angular/trivia/angular-pipes
 /angular/trivia/angular-prevent-memory-leaks-unsubscribe-patterns
+/angular/trivia/angular-prism-syntax-highlighting-ssr-hydration
 /angular/trivia/angular-routing
 /angular/trivia/angular-services
 /angular/trivia/angular-structural-vs-attribute-directives
@@ -459,6 +460,7 @@
 /javascript/trivia/js-event-loop-nested-microtask-output
 /javascript/trivia/js-foreach-vs-map
 /javascript/trivia/js-garbage-collection-and-gc-pauses
+/javascript/trivia/js-graphql-client-cache-normalization
 /javascript/trivia/js-higher-order-function
 /javascript/trivia/js-hoisting
 /javascript/trivia/js-html2canvas-how-it-works
@@ -475,6 +477,7 @@
 /javascript/trivia/js-memory-leaks-common-sources
 /javascript/trivia/js-microtasks-vs-macrotasks
 /javascript/trivia/js-mock-vs-stub-vs-spy
+/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e
 /javascript/trivia/js-mutability-vs-immutability
 /javascript/trivia/js-null-coalescing-operator
 /javascript/trivia/js-null-undefined-undeclared
@@ -499,6 +502,7 @@
 /javascript/trivia/js-spread-vs-rest-parameters
 /javascript/trivia/js-static-vs-dynamic-typing
 /javascript/trivia/js-structure-new-repository
+/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs
 /javascript/trivia/js-testing-edge-cases-strategy
 /javascript/trivia/js-this-keyword
 /javascript/trivia/js-tree-shaking

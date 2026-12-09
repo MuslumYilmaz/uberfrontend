@@ -1,0 +1,155 @@
+{
+  "contentId": "angular-prism-syntax-highlighting-ssr-hydration",
+  "tech": "angular",
+  "query": "angular prismjs ssr hydration",
+  "reviewedAt": "2026-12-09",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "manual",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A web search on 2026-12-09 and the offline GreatFrontEnd sitemap list (docs/audits/greatfrontend-sitemap-2026-10-11.md) show no greatfrontend.com page about Prism, syntax highlighting or DOM-mutating libraries under Angular hydration. Its Angular interview blog posts only list SSR and hydration as general topics, which is a different interview intent from this page, so they would be weaker comparators than the three chosen. The site also refuses automated fetches from this machine, so its text could not be read."
+  },
+  "competitors": [
+    {
+      "label": "Angular docs: Hydration",
+      "url": "https://angular.dev/guide/hydration",
+      "category": "canonical_docs",
+      "selectionReason": "The first result for the natural query and the source every Prism-and-hydration answer ends up citing; its sections on direct DOM manipulation, third-party libraries and ngSkipHydration are the official rule this page has to apply to Prism.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The guide is the authority on the rule, but it never mentions Prism or syntax highlighting and names D3 as its only library. Ours applies the rule to the Prism case with a reproduced failure table and a complete working directive, while the guide's own follow-up coverage (invalid HTML, CDN rewrites, what ngSkipHydration does) is as good as ours on the points it covers.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Whether it lands before or after hydration depends on timing.",
+          "which is why this bug \"works\" in production and fails in development.",
+          "If the parent writes a plain field from a subscription, neither the text nor the colors update."
+        ],
+        "actionableExamples": [
+          "Tested on Angular 21.2.25 with Prism 1.30.0, the current npm release, and checked against the Angular 22.3.2 source.",
+          "Two small modules decide when and what Prism loads:",
+          "Inside the app, a pure pipe produces the same string on the server and in the browser:"
+        ]
+      },
+      "theirStrengths": [
+        "Authoritative statement of why direct DOM writes, innerHTML and moved nodes break hydration, and a precise account of ngSkipHydration: component hosts only, children destroyed and re-rendered, a last resort.",
+        "Covers causes outside the app that a Prism page does not: invalid HTML nesting, CDN features and browser extensions that alter server HTML before hydration."
+      ],
+      "theirGaps": [
+        "Never mentions Prism or syntax highlighting; D3 is the only named library, and the only prescribed fixes are refactoring to Angular constructs, ngSkipHydration or deferring scripts with AfterNextRender, with no worked example for either.",
+        "Does not name NG0500 on this page and does not explain why the mismatch appears in development but is silent in production."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The third-party section uses a D3 chart as its single example and the scripts section lists ad trackers, analytics, CDN rewrites and browser extensions; nothing about a code block, a highlighter racing hydration, flashes of plain text or layout shift."
+        ],
+        "actionableExamples": [
+          "Only two tiny snippets, the ngSkipHydration attribute and its host-binding form; the DOM-manipulation and third-party sections contain no code, and AfterNextRender is named without a usage example."
+        ],
+        "followUpConfusion": [
+          "Answers the obvious follow-ups on ngSkipHydration well (host nodes only, whole subtree re-rendered, root use disables hydration) and lists CDN, extension and invalid-HTML causes; it does not cover why development and production behave differently or what the fix costs."
+        ]
+      },
+      "nextActions": {
+        "followUpConfusion": [
+          "Add a Follow-Up entry for a mismatch that appears only in production: check whether a CDN feature (HTML minification, email obfuscation) or invalid nesting such as a div inside a p rewrites the server HTML before hydration, because Prism's early pass is not the only possible cause."
+        ]
+      }
+    },
+    {
+      "label": "Scully docs: Syntax Highlighting with PrismJS",
+      "url": "https://scully.io/docs/Reference/utilities/prism-js/",
+      "category": "tutorial_reference",
+      "selectionReason": "The most direct Angular plus Prism recipe a developer finds for this query: a short copy-paste service with an isPlatformBrowser guard, written for Markdown blog posts in a static-site generator.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Scully gives a short, copyable recipe for one real case, Markdown blog posts, so use cases stay close. The recipe runs highlightAll after every change detection pass and has no troubleshooting at all, while ours supplies a directive that highlights once per change, the build-time alternative, and a walk-through of why the highlightAll-in-a-hook answer fails.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Two small modules decide when and what Prism loads:",
+          "Inside the app, a pure pipe produces the same string on the server and in the browser:"
+        ],
+        "followUpConfusion": [
+          "It scans the whole document, rewrites code elements other components own, and repeats for every component that does it.",
+          "The check keeps Prism off the server. It does not stop NG0500.",
+          "Production skips the check and binds to whatever node is there, so later updates to that text never appear."
+        ]
+      },
+      "theirStrengths": [
+        "A complete, short recipe for the common Markdown blog case: install, a HighlightService with an isPlatformBrowser guard, language imports, toolbar and copy-to-clipboard plugins and theme CSS in styles.",
+        "Tells the reader that Scully's Markdown pipeline now supports Prism natively."
+      ],
+      "theirGaps": [
+        "Calls highlightAll from ngAfterViewChecked, which runs after every change detection pass, types Prism as any, and never explains hydration, NG0500 or stale text.",
+        "No troubleshooting section, nothing on signals, OnPush or zoneless, the XSS boundary, the autoloader or bundle size."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "One scenario only: highlighting code blocks in Markdown blog posts rendered by Scully, with marked adding language classes; it is a realistic case, but it states no production symptom, trade-off or performance concern."
+        ],
+        "actionableExamples": [
+          "Covers the whole setup in order: npm install, an ng generate service step, the HighlightService, the call in the blog component, and global CSS imports for a theme and the toolbar; it is easy to copy but is the pattern whose cost the page never discusses."
+        ],
+        "followUpConfusion": [
+          "The page ends after the setup steps and the language caveat; it answers no likely next question such as why highlighting runs repeatedly, what happens with SSR hydration, or how to avoid rescanning the document."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one short paragraph for Markdown or CMS-rendered posts: the HTML already carries language-* classes, so say whether to highlight a rendered container's child code elements after render or to highlight at build time, and which of the two keeps Angular's hydration intact."
+        ]
+      }
+    },
+    {
+      "label": "DEV Community: If Possible, Don't Run Prism.js in the Browser",
+      "url": "https://dev.to/alexmacarthur/if-possible-dont-run-prismjs-in-the-browser-2fm0",
+      "category": "tutorial_reference",
+      "selectionReason": "The clearest write-up of the server-or-build-time alternative to browser Prism, with the bundle-size and flash-of-unformatted-code arguments; it covers the Prism half of the query, not Angular.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article is generic Node and not about Angular, so it never meets hydration at all. Ours ties its build-time HTML example but adds the Angular failure modes it lacks, the cost of each fix and the follow-up answers; it is stronger on actual hydration questions, while the article is stronger on transforming existing HTML.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The server sends plain text and the colors arrive after hydration.",
+          "which is why this bug \"works\" in production and fails in development."
+        ],
+        "followUpConfusion": [
+          "The block is still server-rendered, but Angular discards that DOM and renders it again, trading the mismatch for a re-render.",
+          "Production skips the check and binds to whatever node is there, so later updates to that text never appear."
+        ]
+      },
+      "theirStrengths": [
+        "Makes the case for build-time highlighting clearly: about 7 kB gzipped for the default Prism bundle, autoloader requests per language, and a flash of unformatted code that grows with snippet count.",
+        "Shows how to highlight HTML that already exists, with a regex replacement and a JSDOM pass over pre and code blocks, and admits both are brittle."
+      ],
+      "theirGaps": [
+        "Not about Angular: no hydration, NG0500, signals, directives or lifecycle hooks, so a reader still has to work out how client and server paths fit together.",
+        "No security discussion, and no measurement of the layout shift or the size of highlighted HTML."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Starts from one site migration to a headless CMS that returns raw HTML and argues from bundle size and slow-connection flashes; it is a real situation but is limited to a static site and has no framework hydration, update or XSS scenarios."
+        ],
+        "actionableExamples": [
+          "Gives a Node highlight call plus two ways to transform existing HTML (regex callback and JSDOM) with the language class copied to the pre element; this covers highlighting CMS-style HTML, which our build script, built around a code string, does not show."
+        ],
+        "followUpConfusion": [
+          "Notes that server-side highlighting needs a Node-capable build and that the regex and JSDOM versions break on varied markup, but there is no FAQ and nothing about the client path, hydration or dynamic updates."
+        ]
+      },
+      "nextActions": {
+        "actionableExamples": [
+          "Extend the build-time section with a short example that processes HTML that already exists: for each pre code element with a language class, read its text, call Prism.highlight and write the result back, noting that Markdown or CMS output needs this shape."
+        ]
+      }
+    }
+  ]
+}

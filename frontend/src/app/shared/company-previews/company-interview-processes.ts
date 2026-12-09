@@ -3795,6 +3795,24 @@ const VERKADA_PS3_ONSITE: InterviewProcessSource = {
   ...report('PracHub story', 'https://prachub.com/interview-experiences/verkada-software-engineer-interview-experience-phone-screen-plus-a-four-round-onsite-no-feedback-after-two-weeks', '2026-11'),
   reportForm: 'question-bank',
 }; // PS3, general onsite, January 2026
+// Added 2026-12-09 from the eight-company round (reports/sirket-sorulari-8-sirket-turu-2026-12-09.md). 1point3acres
+// threads were read logged out: the header line, the visible opening lines and the replies. The middle sits behind a
+// points threshold and was not opened, so the rows say only what is visible. Dates are the post month when it falls in
+// the interview quarter the header gives, else that quarter's first month.
+const VERKADA_1P3A_FE_SCREEN_2025: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1136969-1-1.html', '2025-07'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const VERKADA_1P3A_FE_PHONE_2021: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-865408-1-1.html', '2021-10'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const VERKADA_1P3A_NEWGRAD_PHONE_2021: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-825446-1-1.html', '2021-12'),
+  role: 'Frontend engineer (new graduate)',
+};
 const VERKADA_FE_ROLE = 'Frontend engineers in the accounts';
 
 // Notion, added 2026-11-26 from docs/references/notion-questions-and-process-2026-11.md (ids in the trailing comments).
@@ -3887,6 +3905,23 @@ const NOTION_B18_2025 = report('Blind', 'https://www.teamblind.com/post/notion-c
 const NOTION_B27_2022 = report('Blind', 'https://www.teamblind.com/post/notion-interview-experience-7ruuqqkg', '2022-12'); // B27
 const NOTION_B28_2022: InterviewProcessSource = { ...report('Blind', 'https://www.teamblind.com/post/interview-summary-euo4pyrz', '2022-09'), outcome: 'no offer' }; // B28
 const NOTION_B31_2022: InterviewProcessSource = { ...report('Blind', 'https://www.teamblind.com/post/notion-phone-screen-swe-gwhweya7', '2022-04'), role: 'Software engineer' }; // B31
+// Added 2026-12-09 from the eight-company round (reports/sirket-sorulari-8-sirket-turu-2026-12-09.md). 1point3acres
+// threads were read logged out: the header line and the visible lines; the middle sits behind a points threshold and
+// was not opened, so the rows say only what is visible. A thread is dated by the interview month its post names, else
+// by its post month when that falls in the quarter the header gives.
+const NOTION_1P3A_FE_SCREEN_2025: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1137344-1-1.html', '2025-03'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const NOTION_1P3A_SCREEN_2025: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1141145-1-1.html', '2025-08'),
+  role: 'Software engineer',
+};
+const NOTION_1P3A_NEWGRAD_DEBUGGING_2026: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1198832-1-1.html', '2026-11'),
+  role: 'Software engineer (new graduate)',
+};
 const NOTION_FE_ROLE = 'Frontend and software engineers in the accounts';
 const NOTION_EARLY_CAREER = 'Interns and new grads';
 
@@ -19400,8 +19435,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Frame player controller',
         question:
-          'Implement the controller of a frame-by-frame player: jump to any frame, play automatically and pause. A senior candidate with ten years of experience was set it on CodeSignal in a 2025 phone screen and was expected to be comfortable with timers and closures; whether React was allowed is not known.',
-        sources: [VERKADA_FL4_2025],
+          'Implement the controller of a frame-by-frame player: jump to any frame, play automatically and pause. A senior candidate with ten years of experience was set it on CodeSignal in a 2025 phone screen and was expected to be comfortable with timers and closures; whether React was allowed is not known. A frontend engineer the same year was given a scaffold of the frame-by-frame player on CodeSignal in a video interview.',
+        sources: [VERKADA_1P3A_FE_SCREEN_2025, VERKADA_FL4_2025],
         practice: { label: 'Frame player controller: play, seek and change speed on a clock', path: '/javascript/coding/js-frame-player-controller' },
         answerGuide: 'frame-controller-state',
       },
@@ -19411,8 +19446,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'UI from a design file',
         question:
-          'Build a small UI from a design file, in React or a framework of your choice, where styling counts and the interactions are basic, such as click handlers. A senior candidate in 2023 had the layout but not all of the styling details and heard nothing back; a 2024 candidate advises practising CSS and styling. Solutions candidates published show two such tasks from 2023 and 2024: a large preview with a list of events under it, and a landing page built around an autoplaying carousel, with an accordion in some solutions.',
-        sources: [VERKADA_TA9_2023, VERKADA_TA4_2024, VERKADA_TA1_2025],
+          'Build a small UI from a design file, in React or a framework of your choice, where styling counts and the interactions are basic, such as click handlers. Two 2021 phone screens, one of them a new graduate\'s, had the same shape: a widget or page built from their mockup, with data from a given API or array; the new graduate called it mostly a CSS test. A senior candidate in 2023 had the layout but not all of the styling details and heard nothing back; a 2024 candidate advises practising CSS and styling. Solutions candidates published show two such tasks from 2023 and 2024: a large preview with a list of events under it, and a landing page built around an autoplaying carousel, with an accordion in some solutions.',
+        sources: [VERKADA_1P3A_FE_PHONE_2021, VERKADA_1P3A_NEWGRAD_PHONE_2021, VERKADA_TA9_2023, VERKADA_TA4_2024, VERKADA_TA1_2025],
         practice: { label: 'Event log from a design spec', path: '/react/coding/react-event-log-design-spec' },
         answerGuide: 'design-file-to-ui',
       },
@@ -19742,8 +19777,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'React build',
         topic: 'JSON viewer in React',
         question:
-          'Render a JSON value as a collapsible tree in React, built in stages: an object of strings, numbers and booleans with an expand and collapse state; values that are objects, each with its own toggle; deep nesting; then arrays. A 2024 screen was an hour of live React in mini-challenges after a 30-minute recruiter call, and a senior candidate with six and a half years of experience was asked to visualise JSON in React in a phone screen reported in 2026.',
-        sources: [NOTION_TA_30F811C0_2024, NOTION_FL2_2026],
+          'Render a JSON value as a collapsible tree in React, built in stages: an object of strings, numbers and booleans with an expand and collapse state; values that are objects, each with its own toggle; deep nesting; then arrays. A 2024 screen was an hour of live React in mini-challenges after a 30-minute recruiter call; a frontend candidate in 2025 had an hour with an engineer to pretty-print a JSON string with a collapse and expand button on every nested object; and a senior candidate with six and a half years of experience was asked to visualise JSON in React in a phone screen reported in 2026.',
+        sources: [NOTION_TA_30F811C0_2024, NOTION_1P3A_FE_SCREEN_2025, NOTION_FL2_2026],
         practice: { label: 'JSON viewer in stages', path: '/react/coding/react-json-tree-viewer' },
         answerGuide: 'json-viewer-stages',
       },
@@ -19764,8 +19799,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Practical coding',
         topic: 'Undo and redo for text',
         question:
-          'Implement undo and redo for text edits, then discuss the low-level design. The accounts do not list the topics; how edits are recorded, what undo restores and when the redo history is dropped are the ones to prepare. A 2025 candidate solved it in about 35 minutes of a 40 to 45 minute screen, a phone screen reported in 2026, for a software engineer with three years of experience, asked to implement it and discuss the design, and a 2024 account was given a text editor class to add undo and redo to.',
-        sources: [NOTION_FL1_2026, NOTION_S1_2025, NOTION_TA_B1CA7BA6_2024],
+          'Implement undo and redo for text edits, then discuss the low-level design. A 2025 phone screen listed the operations as insert, delete, undo and redo; how edits are recorded, what undo restores and when the redo history is dropped are the parts to prepare. A 2025 candidate solved it in about 35 minutes of a 40 to 45 minute screen, a phone screen reported in 2026, for a software engineer with three years of experience, asked to implement it and discuss the design, and a 2024 account was given a text editor class to add undo and redo to.',
+        sources: [NOTION_FL1_2026, NOTION_1P3A_SCREEN_2025, NOTION_S1_2025, NOTION_TA_B1CA7BA6_2024],
         practice: { label: 'Text editor with undo and redo', path: '/javascript/coding/js-text-editor-undo-redo' },
         answerGuide: 'undo-redo-history',
       },
@@ -19860,9 +19895,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'React debugging',
         topic: 'Debugging round',
         question:
-          'Find, diagnose and fix bugs in a small, Notion-like TypeScript codebase (React in at least one account). Accounts from 2024 to 2026, four of them from interns, describe it: TypeScript only in 2024, React and TypeScript in 2025, a mini Notion and a codebase to diagnose in 2026. CodeSignal is the default, and you can ask to use your own editor.',
+          'Find, diagnose and fix bugs in a small, Notion-like TypeScript codebase (React in at least two accounts). Accounts from 2024 to 2026, four of them from interns and one from a new graduate, describe it: TypeScript only in 2024, React and TypeScript in 2025, a mini Notion, a codebase to diagnose and a TypeScript repository with a React front end in 2026. CodeSignal is the default, and you can ask to use your own editor.',
         audience: 'early-career',
-        sources: [NOTION_TA_CD9C6479_2024, NOTION_TA_C084FED3_2025, NOTION_TA_08D8CEC1_2026, NOTION_TA_614A76ED_2026, NOTION_TA_EFF6EDEC_2026],
+        sources: [NOTION_TA_CD9C6479_2024, NOTION_TA_C084FED3_2025, NOTION_TA_08D8CEC1_2026, NOTION_TA_614A76ED_2026, NOTION_TA_EFF6EDEC_2026, NOTION_1P3A_NEWGRAD_DEBUGGING_2026],
         practice: { label: 'Debug a product search that misuses its API', path: '/react/coding/react-debug-api-misuse' },
         answerGuide: 'debugging-method',
       },

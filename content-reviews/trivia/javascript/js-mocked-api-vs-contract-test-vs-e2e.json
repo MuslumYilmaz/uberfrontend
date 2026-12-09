@@ -1,0 +1,161 @@
+{
+  "contentId": "js-mocked-api-vs-contract-test-vs-e2e",
+  "tech": "javascript",
+  "query": "contract testing vs e2e testing",
+  "reviewedAt": "2026-12-09",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "The only nearby greatfrontend.com page in the 2026-10-11 sitemap audit is the quiz what-are-mocks-and-stubs-and-how-are-they-used-in-testing, which asks for definitions of mocks and stubs. Our page answers a different interview question: which test layer stops a breaking API change before production, and what job the other layers keep. We already link the mocks, stubs and spies topic from the page, so the quiz is not the same intent. A search found no greatfrontend.com page on contract testing or API drift. The site refuses automated fetches from this machine (HTTP 429), so its text could not be read."
+  },
+  "competitors": [
+    {
+      "label": "Pact Docs: What is Pact good for?",
+      "url": "https://docs.pact.io/getting_started/what_is_pact_good_for",
+      "category": "canonical_docs",
+      "selectionReason": "The tool vendor's own page on when contract tests fit and when they do not; it is the page interview answers and forum threads cite for the fit question, and it mentions the integration-test cost Pact is meant to replace.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Pact's page is the authority on fit and its poor-use-case list is broader than ours, so realWorldUseCases stays a tie. It contains no code and no worked scenario, while ours traces one rename and one nullable change through mocks, Pact and E2E with runnable-style code, and ours answers the nullable-field and open-tab follow-ups that this page does not reach.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "After the rename this test still passes, because the handler returns the shape the frontend wrote.",
+          "Use exact values only where the consumer branches on them."
+        ],
+        "followUpConfusion": [
+          "The matchers reject null, but only if a provider state produces one; a handler that seeds a scanned order returns a date and passes.",
+          "a pact the provider has never verified successfully cannot fail its build; once it has passed, a failure means the provider broke it."
+        ]
+      },
+      "theirStrengths": [
+        "Authoritative list of good and poor fits: both sides under your control, a provider that can control its response data, few consumers per provider, and not a public API, an OAuth provider or a pass-through endpoint.",
+        "Honest limits: Pact checks the format of requests and responses, not provider functionality, performance or load."
+      ],
+      "theirGaps": [
+        "No code and no worked scenario; the page never shows a field being renamed or what the failing output looks like.",
+        "Barely compares against E2E tests (one line about not waiting for slow E2E tests) and does not say what a mocked frontend test still misses.",
+        "Does not reach the nullable-field trap, pending pacts or the open-tab problem on this page."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists situations where Pact fits (intra-organization microservices, provider team controls its data, consumer needs drive provider features) and where it does not (public APIs, consumers that cannot be identified, no way to load provider data without calling the API under test, no team communication); the poor-fit list includes cases we do not name, such as no control over provider test data and load testing."
+        ],
+        "actionableExamples": [
+          "Contains only bullet lists and prose; there is no request, test, config or command example, and no scenario tied to a frontend."
+        ],
+        "followUpConfusion": [
+          "Warns about public-API state setup, shared state between interactions, unreliable interaction ordering and pass-through APIs, whose 200 response says little about the downstream system; it does not discuss a field turning nullable, versions in the broker or single-page apps with open tabs."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one sentence to the When Contract Tests Are Not Worth It list for a provider whose test data cannot be set up without calling the API under test (for example an auth provider or a third-party service), and one for performance or load checks, which belong outside contract tests."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Martin Fowler's site: The Practical Test Pyramid",
+      "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "category": "tutorial_reference",
+      "selectionReason": "The most cited long-form article on where contract tests and end-to-end tests sit in a test strategy; its Contract Tests and End-To-End Tests sections are the closest neutral treatment of the same question.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The article is stronger on test-suite strategy and has a Selenium example that our page lacks, so realWorldUseCases stays a tie. Its examples are Java with Spring, Wiremock and Pact JVM and are not tied to one scenario, while ours gives a frontend reader TypeScript for the consumer test, the provider verifier and the broker gate on one drift, and answers the nullable and open-tab follow-ups that the article does not.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "After the rename this test still passes, because the handler returns the shape the frontend wrote.",
+          "The safe path is expand and contract: add the new field beside the old one (extra response fields never break a pact), move the frontend over"
+        ],
+        "followUpConfusion": [
+          "The matchers reject null, but only if a provider state produces one; a handler that seeds a scanned order returns a date and passes.",
+          "Then shared types catch it sooner, but open tabs still run the old bundle, so renames still need expand and contract."
+        ]
+      },
+      "theirStrengths": [
+        "Places contract tests inside a whole test pyramid, and spells out why end-to-end tests are flaky, slow, unowned in a microservices setup and costly to maintain.",
+        "Advises keeping a few high-value journeys (search, add to basket, check out) and not repeating lower-level edge cases.",
+        "Shows consumer and provider Pact tests and a Selenium test in code, so a reader sees each layer."
+      ],
+      "theirGaps": [
+        "All code is Java with Spring Boot, Wiremock and Pact JVM, which is of limited use to a JavaScript frontend engineer, and the examples are separate rather than one drift traced through the layers.",
+        "Does not discuss matchers versus exact values, a field becoming nullable, the broker release gate, pending pacts or deployed single-page app bundles."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The end-to-end section names real problems: flaky browser timing, slow suites that are hard to run locally across many services, no clear owner, heavy maintenance; the contract section explains consumer-driven contracts between autonomous teams and notes that fake stubs drift from the real service. The suite-level advice (a few journeys, no duplicated edge cases) matches what our decision table implies, so the criterion stays close."
+        ],
+        "actionableExamples": [
+          "Short Java snippets (roughly 15 to 30 lines each) for a Pact consumer test, a provider test, a Selenium test and a REST-assured test, with Gradle lines; useful as patterns but not one scenario and not JavaScript."
+        ],
+        "followUpConfusion": [
+          "Warns that Pact only helps if the other team uses it, that public providers cannot serve every consumer, and that E2E suites grow brittle; it does not cover nullable fields, matcher brittleness, or what a green stubbed test hides after the provider ships."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Name which two or three E2E journeys the order-tracking app keeps (for example opening an order in transit and reading its delivery date, and signing in to reach the order list) and say in one sentence that edge cases the mocked tests already cover are not repeated in E2E."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "PactFlow Blog: Contract testing vs integration testing",
+      "url": "https://pactflow.io/blog/contract-testing-vs-integration-testing/",
+      "category": "tutorial_reference",
+      "selectionReason": "A vendor explainer that ranks high for the natural query and compares contract tests with integration and E2E tests directly; it is the closest page in framing to our question.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The post compares the three kinds of test clearly but contains no code, and its only worked example is a short prose note about an orders endpoint. Ours supplies the full traced scenario and the broker commands, so the examples are ours; its caveats stop at one-pair and functional-test limits, while ours covers the nullable trap and pending pacts. Real-world use stays a tie because the post cites customer outcomes and cost claims we do not.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "After the rename this test still passes, because the handler returns the shape the frontend wrote.",
+          "Keep examples fixed, not random: the broker reuses a verification when the pact content is unchanged."
+        ],
+        "followUpConfusion": [
+          "The matchers reject null, but only if a provider state produces one; a handler that seeds a scanned order returns a date and passes.",
+          "Keep old fields through a grace window, prompt stale tabs to reload, or record the app with"
+        ]
+      },
+      "theirStrengths": [
+        "Clear three-way definition of contract, integration and E2E tests and how they differ in scope, environment needs and maintenance cost.",
+        "Notes that the term integration testing is vague, and that contract tests need no dedicated deployed environment, which our page leaves implicit.",
+        "Names customer outcomes and cost claims, though the figures come from vendor and partner sources."
+      ],
+      "theirGaps": [
+        "No code or configuration anywhere on the page; the single orders example is two or three sentences of prose.",
+        "Caveats stop at the single consumer-provider pair, no side-effect checking and the need for a provider functional test; nothing on matchers, nullable fields, pending pacts or open tabs."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Cites a fintech customer that proceeds with confidence after validation passes and a mortgage lender reported to have cut manual testing cost by 70 percent (a partner webinar claim), and compares compute cost against E2E; these are marketing-sourced figures, but they are real-world evidence we do not offer, and our single scenario is one team's rename."
+        ],
+        "actionableExamples": [
+          "Only a prose example: contract test the order creation request and response shape, and use a provider functional test to check the order is persisted; no request, test, config or command appears."
+        ],
+        "followUpConfusion": [
+          "States that contract tests do not check side effects or system behaviour and cover one consumer-provider pair at a time, and that E2E tests are fragile and hard to debug; it does not discuss what a mocked frontend test misses or how a field turning nullable slips past a contract."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one sentence to the Release Gate or Option B text saying a contract test runs in the consumer and provider builds with no shared deployed environment, which is why it can gate every pull request while E2E waits for staging."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

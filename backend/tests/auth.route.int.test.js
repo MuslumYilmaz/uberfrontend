@@ -1,5 +1,6 @@
 'use strict';
 
+const http = require('http');
 const request = require('supertest');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const { CookieAccessInfo } = require('cookiejar');
@@ -109,6 +110,8 @@ beforeAll(async () => {
   process.env.RATE_LIMIT_STORE = 'memory';
   process.env.API_RATE_LIMIT_MAX = '10000';
   process.env.WEBHOOK_RATE_LIMIT_MAX = '10000';
+  // The refresh concurrency tests send more than the default 30 refreshes a minute from one IP.
+  process.env.AUTH_REFRESH_MAX = '10000';
   process.env.SMTP_USER = 'noreply@example.com';
   process.env.SMTP_PASS = 'test-password';
 
@@ -432,6 +435,193 @@ describe('POST /api/auth/signup and /api/auth/login', () => {
 
     expect(me.status).toBe(200);
     expect(me.body?.email).toBe('refresh@example.com');
+  });
+
+  describe('refresh token rotation under concurrent use', () => {
+    // Several tabs of one browser can send the same refresh cookie before the first response
+    // lands. That is a race, not a replayed stolen token, and it must not end the session.
+    // This block sends many requests, so it shares one server instead of request(app), which
+    // starts and stops a server per request; on macOS those servers sometimes collide with the
+    // ports of parallel Jest workers. It listens on all interfaces, as supertest's servers do.
+    let server;
+
+    beforeAll((done) => {
+      server = http.createServer(app).listen(0, done);
+    });
+
+    afterAll((done) => {
+      server.close(done);
+    });
+
+    async function signUpWithRefreshCookie(username) {
+      const signup = await request(server)
+        .post('/api/auth/signup')
+        .send({ email: `${username}@example.com`, username, password: 'secret123' });
+      expect(signup.status).toBe(201);
+      const refreshCookie = refreshCookieValueFromResponse(signup);
+      const csrfCookie = csrfCookieValueFromResponse(signup);
+      expect(refreshCookie).toBeTruthy();
+      expect(csrfCookie).toBeTruthy();
+      return { refreshCookie, csrfCookie, sessionId: refreshCookie.split('.')[0] };
+    }
+
+    function refreshWith(refreshCookie, csrfCookie) {
+      return request(server)
+        .post('/api/auth/refresh')
+        .set('Cookie', [`refresh_token=${refreshCookie}`, `csrf_token=${csrfCookie}`])
+        .set('X-CSRF-Token', csrfCookie);
+    }
+
+    function setsRefreshCookie(res) {
+      return getSetCookies(res).some((cookie) => cookie.startsWith('refresh_token='));
+    }
+
+    test('concurrent refreshes with the same cookie rotate the session once and keep it alive', async () => {
+      const { refreshCookie, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_race');
+      let current = refreshCookie;
+      let graceAccessCookie = null;
+
+      for (let round = 0; round < 20; round += 1) {
+        const responses = await Promise.all([
+          refreshWith(current, csrfCookie),
+          refreshWith(current, csrfCookie),
+        ]);
+        expect(responses.map((res) => res.status)).toEqual([200, 200]);
+        responses.forEach((res) => expectAuthCookieSet(res));
+
+        const rotated = responses.filter(setsRefreshCookie);
+        expect(rotated).toHaveLength(1);
+        current = refreshCookieValueFromResponse(rotated[0]);
+        graceAccessCookie = authCookieValueFromResponse(responses.find((res) => !setsRefreshCookie(res)));
+      }
+
+      const session = await AuthSession.findById(sessionId).lean();
+      expect(session.revokedAt).toBeNull();
+      expect(session.graceRefreshCount).toBe(20);
+
+      const me = await request(server)
+        .get('/api/auth/me')
+        .set('Cookie', [`access_token=${graceAccessCookie}`]);
+      expect(me.status).toBe(200);
+
+      const next = await refreshWith(current, csrfCookie);
+      expect(next.status).toBe(200);
+      expectRefreshCookieSet(next);
+    });
+
+    test('the previous refresh token inside the grace window gets access cookies without another rotation', async () => {
+      const { refreshCookie: first, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_grace');
+      const rotation = await refreshWith(first, csrfCookie);
+      expect(rotation.status).toBe(200);
+      const second = refreshCookieValueFromResponse(rotation);
+      expect(second).toBeTruthy();
+      expect(second).not.toBe(first);
+
+      const late = await refreshWith(first, csrfCookie);
+      expect(late.status).toBe(200);
+      expect(late.body?.ok).toBe(true);
+      expectAuthCookieSet(late);
+      expect(setsRefreshCookie(late)).toBe(false);
+
+      const me = await request(server)
+        .get('/api/auth/me')
+        .set('Cookie', [`access_token=${authCookieValueFromResponse(late)}`]);
+      expect(me.status).toBe(200);
+
+      const session = await AuthSession.findById(sessionId).lean();
+      expect(session.revokedAt).toBeNull();
+      expect(session.graceRefreshCount).toBe(1);
+      expect(session.lastGraceRefreshAt).toBeInstanceOf(Date);
+
+      const next = await refreshWith(second, csrfCookie);
+      expect(next.status).toBe(200);
+      expectRefreshCookieSet(next);
+    });
+
+    test('the previous refresh token after the grace window counts as reuse and revokes the session', async () => {
+      const { refreshCookie: first, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_reuse');
+      const second = refreshCookieValueFromResponse(await refreshWith(first, csrfCookie));
+      expect(second).toBeTruthy();
+
+      await AuthSession.updateOne(
+        { _id: sessionId },
+        { $set: { rotatedAt: new Date(Date.now() - 10 * 60 * 1000) } }
+      );
+
+      const reused = await refreshWith(first, csrfCookie);
+      expect(reused.status).toBe(401);
+      expect(reused.body?.code).toBe('REFRESH_INVALID');
+      expect((await AuthSession.findById(sessionId).lean()).revokedReason).toBe('refresh_token_mismatch');
+
+      const current = await refreshWith(second, csrfCookie);
+      expect(current.status).toBe(401);
+    });
+
+    test('a refresh token two rotations old, or one never issued, revokes the session', async () => {
+      const { refreshCookie: first, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_stale');
+      const second = refreshCookieValueFromResponse(await refreshWith(first, csrfCookie));
+      const third = refreshCookieValueFromResponse(await refreshWith(second, csrfCookie));
+      expect(third).toBeTruthy();
+
+      const stale = await refreshWith(first, csrfCookie);
+      expect(stale.status).toBe(401);
+      expect((await AuthSession.findById(sessionId).lean()).revokedReason).toBe('refresh_token_mismatch');
+
+      const other = await signUpWithRefreshCookie('refresh_forged');
+      const forged = await refreshWith(`${other.sessionId}.never-issued-secret`, other.csrfCookie);
+      expect(forged.status).toBe(401);
+      expect((await AuthSession.findById(other.sessionId).lean()).revokedReason).toBe('refresh_token_mismatch');
+    });
+
+    test('the previous refresh token cannot revive a session that was signed out', async () => {
+      const { refreshCookie: first, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_revoked');
+      const second = refreshCookieValueFromResponse(await refreshWith(first, csrfCookie));
+      expect(second).toBeTruthy();
+
+      const logout = await request(server)
+        .post('/api/auth/logout')
+        .set('Cookie', [`refresh_token=${second}`, `csrf_token=${csrfCookie}`])
+        .set('X-CSRF-Token', csrfCookie);
+      expect(logout.status).toBe(200);
+
+      const revived = await refreshWith(first, csrfCookie);
+      expect(revived.status).toBe(401);
+      expect((await AuthSession.findById(sessionId).lean()).revokedReason).toBe('logout');
+    });
+
+    test('logout with the previous refresh token inside the grace window still signs the user out everywhere', async () => {
+      const { refreshCookie: first, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_logout');
+      const otherDevice = await request(server)
+        .post('/api/auth/login')
+        .send({ emailOrUsername: 'refresh_logout@example.com', password: 'secret123' });
+      expect(otherDevice.status).toBe(200);
+      const otherSessionId = refreshCookieValueFromResponse(otherDevice).split('.')[0];
+
+      const rotation = await refreshWith(first, csrfCookie);
+      expect(rotation.status).toBe(200);
+
+      const logout = await request(server)
+        .post('/api/auth/logout')
+        .set('Cookie', [`refresh_token=${first}`, `csrf_token=${csrfCookie}`])
+        .set('X-CSRF-Token', csrfCookie);
+      expect(logout.status).toBe(200);
+
+      const sessions = await AuthSession.find({ _id: { $in: [sessionId, otherSessionId] } }).lean();
+      expect(sessions).toHaveLength(2);
+      expect(sessions.map((session) => session.revokedReason)).toEqual(['logout', 'logout']);
+    });
+
+    test('the grace window does not skip the password-change check', async () => {
+      const { refreshCookie: first, csrfCookie, sessionId } = await signUpWithRefreshCookie('refresh_password');
+      const rotation = await refreshWith(first, csrfCookie);
+      expect(rotation.status).toBe(200);
+
+      await User.updateOne({ username: 'refresh_password' }, { $set: { passwordUpdatedAt: new Date() } });
+
+      const late = await refreshWith(first, csrfCookie);
+      expect(late.status).toBe(401);
+      expect((await AuthSession.findById(sessionId).lean()).revokedReason).toBe('password_changed');
+    });
   });
 
   test('duplicate login request with the same auth request id replays success without creating a second session', async () => {

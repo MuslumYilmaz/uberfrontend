@@ -53,6 +53,17 @@ const REFRESH_SESSION_TTL_DAYS = parseRefreshTtlDays(
 );
 const REFRESH_SESSION_TTL_MS = Math.round(REFRESH_SESSION_TTL_DAYS * 24 * 60 * 60 * 1000);
 
+function parseRefreshReuseGraceMs(raw, fallbackMs) {
+  const value = String(raw ?? '').trim();
+  if (!/^\d+$/.test(value)) return fallbackMs;
+  return Number(value);
+}
+
+// A refresh that presents the secret a session held just before its latest rotation, within this
+// window, is a concurrent refresh (several tabs, a retried request), not reuse of a stolen token.
+// 0 turns the window off.
+const REFRESH_REUSE_GRACE_MS = parseRefreshReuseGraceMs(process.env.AUTH_REFRESH_REUSE_GRACE_MS, 30 * 1000);
+
 function getAccessTokenExpiresIn() {
   return ACCESS_TOKEN_EXPIRES_IN;
 }
@@ -159,21 +170,45 @@ async function createAuthSession(AuthSession, user, req) {
   return { session, refreshToken: formatRefreshToken(session._id.toString(), secret) };
 }
 
+// Rotates only while the session still holds the secret that was read, so two requests carrying
+// the same refresh token cannot both rotate it. The one that loses gets { conflict: true }.
 async function rotateAuthSession(AuthSession, session, user, req) {
   const secret = createRefreshSecret();
   const now = Date.now();
   const { ip, userAgent } = getSessionClientContext(req);
 
-  session.secretHash = hashRefreshSecret(secret);
-  session.passwordVersion = resolvePasswordVersion(user);
-  session.expiresAt = new Date(now + REFRESH_SESSION_TTL_MS);
-  session.lastUsedAt = new Date(now);
-  session.ip = ip;
-  session.userAgent = userAgent;
-  await session.save();
-  clearAuthValidationCacheForSession(session._id);
+  const rotated = await AuthSession.findOneAndUpdate(
+    { _id: session._id, secretHash: session.secretHash, revokedAt: null },
+    {
+      $set: {
+        secretHash: hashRefreshSecret(secret),
+        previousSecretHash: session.secretHash,
+        rotatedAt: new Date(now),
+        passwordVersion: resolvePasswordVersion(user),
+        expiresAt: new Date(now + REFRESH_SESSION_TTL_MS),
+        lastUsedAt: new Date(now),
+        ip,
+        userAgent,
+      },
+    },
+    { new: true }
+  );
+  if (!rotated) return { session: null, refreshToken: null, conflict: true };
 
-  return { session, refreshToken: formatRefreshToken(session._id.toString(), secret) };
+  clearAuthValidationCacheForSession(rotated._id);
+  return {
+    session: rotated,
+    refreshToken: formatRefreshToken(rotated._id.toString(), secret),
+    conflict: false,
+  };
+}
+
+async function recordRefreshGrace(AuthSession, sessionId) {
+  if (!sessionId) return;
+  await AuthSession.updateOne(
+    { _id: sessionId },
+    { $inc: { graceRefreshCount: 1 }, $set: { lastGraceRefreshAt: new Date() } }
+  );
 }
 
 async function revokeSessionById(AuthSession, sessionId, reason) {
@@ -203,6 +238,15 @@ async function revokeOtherSessionsForUser(AuthSession, userId, keepSessionId, re
   clearAuthValidationCacheForUser(userId);
 }
 
+function isPreviousSecretWithinGrace(session, providedHash, now) {
+  if (!REFRESH_REUSE_GRACE_MS || !session.previousSecretHash) return false;
+  if (session.previousSecretHash !== providedHash) return false;
+  const rotatedAtMs = session.rotatedAt ? new Date(session.rotatedAt).getTime() : NaN;
+  return Number.isFinite(rotatedAtMs) && now - rotatedAtMs <= REFRESH_REUSE_GRACE_MS;
+}
+
+// Statuses: active (current secret), grace (the secret replaced within the grace window),
+// invalid, revoked, expired, mismatch (any other secret: treated as reuse, the session is revoked).
 async function findRefreshSession(AuthSession, rawToken) {
   const parsed = parseRefreshToken(rawToken);
   if (!parsed) return { session: null, status: 'invalid' };
@@ -210,18 +254,18 @@ async function findRefreshSession(AuthSession, rawToken) {
   const session = await AuthSession.findById(parsed.sessionId);
   if (!session) return { session: null, status: 'invalid' };
   if (session.revokedAt) return { session, status: 'revoked' };
-  if (session.expiresAt && session.expiresAt.getTime() <= Date.now()) return { session, status: 'expired' };
+  const now = Date.now();
+  if (session.expiresAt && session.expiresAt.getTime() <= now) return { session, status: 'expired' };
 
   const providedHash = hashRefreshSecret(parsed.secret);
-  if (session.secretHash !== providedHash) {
-    session.revokedAt = new Date();
-    session.revokedReason = 'refresh_token_mismatch';
-    await session.save();
-    clearAuthValidationCacheForSession(session._id);
-    return { session, status: 'mismatch' };
-  }
+  if (session.secretHash === providedHash) return { session, status: 'active' };
+  if (isPreviousSecretWithinGrace(session, providedHash, now)) return { session, status: 'grace' };
 
-  return { session, status: 'active' };
+  session.revokedAt = new Date();
+  session.revokedReason = 'refresh_token_mismatch';
+  await session.save();
+  clearAuthValidationCacheForSession(session._id);
+  return { session, status: 'mismatch' };
 }
 
 function verifyAccessToken(token, verifyOptions) {
@@ -247,6 +291,7 @@ module.exports = {
   getRefreshSessionTtlMs,
   parseDurationToMs,
   parseRefreshToken,
+  recordRefreshGrace,
   revokeAllSessionsForUser,
   revokeOtherSessionsForUser,
   revokeSessionById,

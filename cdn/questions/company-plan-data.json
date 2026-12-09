@@ -14343,7 +14343,7 @@
       "signature": "AI-enabled coding",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 48,
+      "sourceCount": 51,
       "promptCount": 10,
       "questionCount": 12,
       "variants": [
@@ -17928,7 +17928,7 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 26,
+      "sourceCount": 29,
       "promptCount": 6,
       "questionCount": 10,
       "variants": [

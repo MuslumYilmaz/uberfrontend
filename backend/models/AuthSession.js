@@ -44,6 +44,24 @@ const AuthSessionSchema = new mongoose.Schema(
       default: '',
       maxlength: 128,
     },
+    // The secret the session held before its last rotation. It is still accepted for a short
+    // grace window, so tabs that refresh at the same time do not look like a stolen token.
+    previousSecretHash: {
+      type: String,
+      default: null,
+    },
+    rotatedAt: {
+      type: Date,
+      default: null,
+    },
+    graceRefreshCount: {
+      type: Number,
+      default: 0,
+    },
+    lastGraceRefreshAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );

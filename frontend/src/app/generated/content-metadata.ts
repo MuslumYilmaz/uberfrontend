@@ -1116,6 +1116,7 @@ export const TAG_REGISTRY = {
     "const",
     "constructors",
     "context",
+    "contract-testing",
     "control-flow",
     "controlled-inputs",
     "controlvalueaccessor",
@@ -1164,6 +1165,7 @@ export const TAG_REGISTRY = {
     "drag-drop",
     "dynamic-typing",
     "dynamic-ui",
+    "e2e",
     "ecommerce",
     "ecosystem",
     "edge-cases",
@@ -1216,6 +1218,7 @@ export const TAG_REGISTRY = {
     "get",
     "global-object",
     "global-state",
+    "graphql",
     "grid",
     "grouping",
     "guards",
@@ -1232,6 +1235,7 @@ export const TAG_REGISTRY = {
     "html",
     "http",
     "http-cache",
+    "hydration",
     "id",
     "iframe",
     "images",
@@ -1289,6 +1293,7 @@ export const TAG_REGISTRY = {
     "microtasks",
     "migration",
     "mixins",
+    "mocking",
     "modals",
     "modules",
     "multi-step",
@@ -1405,6 +1410,7 @@ export const TAG_REGISTRY = {
     "specificity",
     "spread-operator",
     "srcset",
+    "ssr",
     "stacking",
     "stacking-context",
     "standalone",
@@ -1428,6 +1434,7 @@ export const TAG_REGISTRY = {
     "stylesheets",
     "styling",
     "subscriptions",
+    "svelte",
     "switchmap",
     "syntax",
     "system-design",
@@ -1533,7 +1540,7 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 656,
+  "totalQuestions": 660,
   "premiumPracticeCount": 256,
   "companyCounts": {
     "agoda": {

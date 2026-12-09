@@ -15564,5 +15564,794 @@
       "factCheckedAt": "2026-12-04",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "js-mocked-api-vs-contract-test-vs-e2e",
+    "title": "Mocked API, contract test or E2E: which catches a breaking API change?",
+    "description": "When another team deploys the API on its own schedule, a renamed or newly nullable field passes every mocked test, because the fixture is the frontend's own belief. Strong answers make the consumer-driven contract test the gate for drift, keep MSW for UI states and a few E2E journeys for configuration and deploy mistakes, and know when a schema diff is the better tool. Samples assume Pact 17.1.4 and MSW 3.0.10.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "hard",
+    "tags": [
+      "testing",
+      "api-calls",
+      "contract-testing",
+      "mocking",
+      "e2e",
+      "best-practices"
+    ],
+    "importance": 3,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>The scenario</strong>\n\nYou own the order-tracking page of a retail web app. It calls `GET /orders/:id` on an Orders API that another team builds in its own repository and deploys several times a day. Your tests fake that API with Mock Service Worker (MSW), and a nightly Playwright suite runs the main journeys on shared staging. Last month the Orders team renamed `estimatedDelivery` to `estimatedDeliveryDate`. Every frontend test stayed green, and the tracking page broke in production.\n\nWhich test would you rely on to stop a breaking API change before production: a mocked API test, a consumer-driven contract test, or an end-to-end test? What job do the other two keep?"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\n**Lean on the contract test for drift, and keep the other two in their lanes.** With independent deploys, only the contract fails in the provider's build, before the merge, naming the consumer and the field.\n\n- MSW checks my UI against my own fixture: right for UI states, blind to drift.\n- The pact binds that fixture to the provider, and `can-i-deploy` blocks incompatible pairs.\n- E2E keeps a few journeys for configuration and deploy mistakes; as a drift gate it is late and vague.\n\nRecommendation: Pact on the orders client, MSW handlers fed from the same fixtures (as the Pact docs suggest), a handful of E2E journeys, and a schema diff instead if the API is schema-first."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Option A: mocked API test</strong>\n\n**Mocked API test (MSW or a stubbed fetch).** The frontend fakes the network and checks how its code handles the responses it expects.\n\n- Wins: fast, deterministic tests of loading, error and empty states, owned by the frontend alone.\n- Watch out: the fixture is the frontend's belief about the API. Nothing on the provider side reads it, so it stays green when the API changes.\n\nSee also [unit vs integration tests](/javascript/trivia/js-unit-vs-integration-testing) and [mocks vs stubs vs spies](/javascript/trivia/js-mock-vs-stub-vs-spy)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Option B: consumer-driven contract test</strong>\n\n**Consumer-driven contract test (Pact).** The frontend runs its real API client against a Pact mock server, declaring the request and the response fields it relies on. Passing tests produce a contract, the pact, which the provider replays against its real API in its own build; a broker decides which versions may deploy together.\n\n- Wins: separate teams, independent deploys, a few known consumers. Failures name the consumer, request and field, in the provider's build, before the change merges.\n- Watch out: it needs the provider team, a broker and CI wiring, and checks only the examples you wrote."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Option C: end-to-end test</strong>\n\n**End-to-end test.** The built app runs in a real browser against deployed services.\n\n- Wins: it sees what lower layers cannot: configuration, routing, auth and deploy mistakes.\n- Watch out: it runs only after both sides deploy, depends on shared data and timing, and reports a symptom, not a cause.\n\nMost contract testing vs E2E testing comparisons stop at speed; the sharper difference is what a failure tells you, and who sees it first."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: one drift traced through all three</strong>\n\nThe samples assume @pact-foundation/pact 17.1.4 (Node 22 or later) and msw 3.0.10 (Node 22.12 or later, ESM only). The client:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// orders-client.ts: the one module that knows the shape of the Orders API\nexport interface Order {\n  id: number;\n  status: string;\n  estimatedDelivery: string; // \"2026-12-10\"\n  items: { sku: string; quantity: number }[];\n}\n\nexport async function getOrder(baseUrl: string, id: number): Promise<Order> {\n  const res = await fetch(`${baseUrl}/orders/${id}`, {\n    headers: { Accept: 'application/json' },\n  });\n  if (!res.ok) throw new Error(`GET /orders/${id} failed: ${res.status}`);\n  return (await res.json()) as Order; // a cast records a belief; it checks nothing\n}\n\nconst dayFormat = new Intl.DateTimeFormat('en-US', {\n  weekday: 'long',\n  month: 'short',\n  day: 'numeric',\n  timeZone: 'UTC',\n});\n\nexport function deliveryLabel(order: Order): string {\n  return `Arrives ${dayFormat.format(new Date(order.estimatedDelivery))}`;\n}"
+        },
+        {
+          "type": "text",
+          "text": "**The mocked test passes, wrongly.**"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// orders-client.msw.test.ts (msw 3.0.10, Vitest)\nimport { http, HttpResponse } from 'msw';\nimport { setupServer } from 'msw/node';\nimport { afterAll, afterEach, beforeAll, expect, it } from 'vitest';\nimport { deliveryLabel, getOrder } from './orders-client';\n\nconst API = 'https://orders.example.com';\n\nconst server = setupServer(\n  http.get(`${API}/orders/:id`, ({ params }) =>\n    HttpResponse.json({\n      id: Number(params.id),\n      status: 'shipped',\n      estimatedDelivery: '2026-12-10', // the frontend's belief; no one else checks it\n      items: [{ sku: 'LAMP-01', quantity: 2 }],\n    }),\n  ),\n);\n\nbeforeAll(() => server.listen({ onUnhandledFrame: 'error' })); // onUnhandledRequest before MSW 3\nafterEach(() => server.resetHandlers());\nafterAll(() => server.close());\n\nit('shows the delivery day', async () => {\n  const order = await getOrder(API, 1001);\n  expect(deliveryLabel(order)).toBe('Arrives Thursday, Dec 10');\n});"
+        },
+        {
+          "type": "text",
+          "text": "After the rename this test still passes, because the handler returns the shape the frontend wrote. In production `order.estimatedDelivery` is `undefined`, `new Date(undefined)` is an invalid date, and `format` throws a `RangeError`. Typing the fixture changes nothing: the interface and the cast hold the same belief.\n\n**The contract test fails in the provider's build.**"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// orders-client.pact.test.ts (@pact-foundation/pact 17.1.4, Vitest)\n// Since Pact JS 16, Pact and Matchers are aliases of PactV4 and MatchersV3;\n// the object-style API from older tutorials is now PactV2.\nimport { MatchersV3, PactV4 } from '@pact-foundation/pact';\nimport { expect, it } from 'vitest';\nimport { deliveryLabel, getOrder } from './orders-client';\n\nconst { like, eachLike, integer, date } = MatchersV3;\n\nconst pact = new PactV4({ consumer: 'order-tracking-web', provider: 'orders-api' });\n\nit('gets an order that is in transit', () =>\n  pact\n    .addInteraction()\n    .given('order 1001 is in transit')\n    .uponReceiving('a request for order 1001')\n    .withRequest('GET', '/orders/1001', (req) => {\n      req.headers({ Accept: 'application/json' });\n    })\n    .willRespondWith(200, (res) => {\n      res.jsonBody({\n        id: integer(1001),\n        status: like('shipped'),\n        estimatedDelivery: date('yyyy-MM-dd', '2026-12-10'),\n        items: eachLike({ sku: like('LAMP-01'), quantity: integer(2) }),\n      });\n    })\n    .executeTest(async (mockServer) => {\n      const order = await getOrder(mockServer.url, 1001); // the real client, not a bare fetch\n      expect(deliveryLabel(order)).toBe('Arrives Thursday, Dec 10');\n    }));"
+        },
+        {
+          "type": "text",
+          "text": "A passing test writes the pact under `./pacts`. CI publishes it to the broker, and the Orders build verifies it against the real API:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// In the orders-api repository (a Node provider in this sketch)\nimport { Verifier } from '@pact-foundation/pact';\nimport { it } from 'vitest';\nimport { seedOrder, startApp } from './test-support'; // the provider's own helpers\n\nit('honors the contracts of its consumers', async () => {\n  const app = await startApp(); // the real HTTP layer on a free port, test database\n  try {\n    await new Verifier({\n      provider: 'orders-api',\n      providerBaseUrl: app.url,\n      pactBrokerUrl: process.env.PACT_BROKER_BASE_URL,\n      pactBrokerToken: process.env.PACT_BROKER_TOKEN,\n      providerVersion: process.env.GIT_SHA,\n      providerVersionBranch: process.env.GIT_BRANCH,\n      publishVerificationResult: process.env.CI === 'true',\n      consumerVersionSelectors: [{ mainBranch: true }, { deployedOrReleased: true }],\n      enablePending: true,\n      includeWipPactsSince: '2026-11-01',\n      stateHandlers: {\n        'order 1001 is in transit': () =>\n          seedOrder({ id: 1001, status: 'shipped', shippedAt: new Date() }),\n      },\n    }).verifyProvider();\n  } finally {\n    await app.close();\n  }\n});"
+        },
+        {
+          "type": "text",
+          "text": "On the rename branch, the verifier seeds the state, replays `GET /orders/1001` and reports the missing key `estimatedDelivery`. This pact was verified long ago, so it is not pending: the build fails before the rename merges. The safe path is expand and contract: add the new field beside the old one (extra response fields never break a pact), move the frontend over, and remove the old field once `can-i-deploy` agrees.\n\n**E2E catches it late and noisily.** It fails only after both sides reach staging, only if a journey opens an order in transit and asserts the delivery text, and only when shared data cooperates. It reports a missing element, perhaps after the rename shipped.\n\n**The twist: the field becomes nullable.** The old client now shows \"Arrives Thursday, Jan 1\", because `new Date(null)` is the Unix epoch: wrong data, no error. The mocked test still passes. The matchers reject null, but only if a provider state produces one; a handler that seeds a scanned order returns a date and passes. Pact is contract by example, with no \"string or null\" matcher by design, so give the variant its own interaction:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// The same test file, after the change: Order.estimatedDelivery is now string | null,\n// and deliveryLabel returns 'Delivery date pending' for null.\nconst { nullValue } = MatchersV3;\n\nit('gets an order the carrier has not scanned yet', () =>\n  pact\n    .addInteraction()\n    .given('order 1002 is awaiting carrier pickup')\n    .uponReceiving('a request for order 1002')\n    .withRequest('GET', '/orders/1002', (req) => {\n      req.headers({ Accept: 'application/json' });\n    })\n    .willRespondWith(200, (res) => {\n      res.jsonBody({\n        id: integer(1002),\n        status: like('processing'),\n        estimatedDelivery: nullValue(),\n        items: eachLike({ sku: like('LAMP-01'), quantity: integer(1) }),\n      });\n    })\n    .executeTest(async (mockServer) => {\n      const order = await getOrder(mockServer.url, 1002);\n      expect(deliveryLabel(order)).toBe('Delivery date pending');\n    }));"
+        },
+        {
+          "type": "text",
+          "text": "The UI must now render that state too: [edge-case testing](/javascript/trivia/js-testing-edge-cases-strategy) at a boundary the other team can see."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>Matchers instead of exact values</strong>\n\nA matcher states what the consumer relies on, and verification accepts any value that fits: here `like` takes any string, `integer` any integer, `date` any `yyyy-MM-dd` string, and `eachLike` one or more matching items. With a bare `'2026-12-10'`, the provider must return exactly that date; its handler seeds an order shipped today, so verification fails tomorrow with nothing broken, and the provider team learns to ignore the contract. Use exact values only where the consumer branches on them. Keep examples fixed, not random: the broker reuses a verification when the pact content is unchanged. Requests are the exception: match them exactly, since the consumer controls them."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>The release gate</strong>\n\nThe broker (for example the open-source Pact Broker) stores pacts and verification results by application version.\n\n1. Consumer CI publishes the pact with its commit and branch.\n2. A `contract_requiring_verification_published` webhook triggers provider verification when a pact changes.\n3. Provider CI verifies each consumer's main-branch and deployed or released pacts, seeding state before each interaction.\n4. Every pipeline runs `can-i-deploy` before deploying and `record-deployment` after.\n\nWith pact-broker-cli 1.0.1 (the legacy Ruby `pact-broker` takes the same subcommands) and the broker URL and token in `PACT_BROKER_BASE_URL` and `PACT_BROKER_TOKEN`:"
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "code": "pact-broker-cli publish ./pacts --consumer-app-version \"$GIT_SHA\" --branch \"$GIT_BRANCH\"\npact-broker-cli can-i-deploy --pacticipant order-tracking-web --version \"$GIT_SHA\" --to-environment production\npact-broker-cli record-deployment --pacticipant order-tracking-web --version \"$GIT_SHA\" --environment production"
+        },
+        {
+          "type": "text",
+          "text": "`can-i-deploy` fails unless the version has a successful verification with every integrated version already in the environment. Two settings keep the gate livable:\n\n- Pending pacts (`enablePending`): a pact the provider has never verified successfully cannot fail its build; once it has passed, a failure means the provider broke it.\n- WIP pacts (`includeWipPactsSince`): consumer feature-branch pacts get verified automatically, as pending.\n\nSingle-page apps add a gap: `record-deployment` marks the old frontend version as gone while open tabs still run it. Keep old fields through a grace window, prompt stale tabs to reload, or record the app with `record-release`, which keeps old bundles' pacts in verification until `record-support-ended`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>When contract tests are not worth it</strong>\n\n- **One team, one repository, one pipeline.** Shared or generated response types plus an integration test against the real handler catch the rename first.\n- **A frontend-owned BFF.** It changes in lockstep with the UI, so put the contract one hop down, with the BFF as the consumer; the Pact docs also advise against pact-testing pass-through endpoints.\n- **Schema-first APIs whose server is checked against the schema.** Diff the schema in CI: oasdiff 1.42.0 flags a removed required response property or a newly nullable one as errors, and GraphQL Inspector 9.0.0 marks a removed field or a non-null field turning nullable as breaking. Caveats: oasdiff reports a removed optional property only as info, and an unchecked schema is documentation, not a gate.\n- **Public APIs, or a provider that will not run verification.** Use versioning, schema diffs and a few E2E checks."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Evaluation dimensions</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Dimension",
+            "Mocked API",
+            "Contract test",
+            "E2E"
+          ],
+          "rows": [
+            [
+              "Feedback time",
+              "Seconds, in the frontend PR",
+              "Seconds for the consumer test, minutes for provider verification",
+              "Hours, after both sides reach staging"
+            ],
+            [
+              "Ownership",
+              "Frontend alone",
+              "Frontend writes, provider verifies",
+              "Shared suite; failures land on whoever looks first"
+            ],
+            [
+              "Flakiness",
+              "Very low",
+              "Low: each interaction gets freshly seeded state",
+              "Highest: shared data, timing, unrelated deploys"
+            ],
+            [
+              "Setup cost",
+              "Low",
+              "Highest at the start: broker, CI wiring, state handlers",
+              "Medium to high: environments and test data"
+            ],
+            [
+              "What it catches",
+              "UI behavior for the responses you imagined",
+              "Drift in the fields and states the consumer relies on",
+              "Broken journeys from any cause, as symptoms"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>Decision matrix</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Case",
+            "Mocked API",
+            "Contract test",
+            "E2E"
+          ],
+          "rows": [
+            [
+              "One team, one repository, one pipeline, or a frontend-owned BFF",
+              "Best fit, with types shared with the API",
+              "Stretch: no independent deploy to protect",
+              "Reasonable for a few journeys"
+            ],
+            [
+              "The exact prompt: separate teams, independent deploys, few known consumers",
+              "Reasonable for UI states; blind to drift",
+              "Best fit: fails in the provider build and gates both deploys",
+              "Stretch as the drift gate"
+            ],
+            [
+              "Schema-first API with schema diffs in CI",
+              "Reasonable, with fixtures generated from the schema",
+              "Reasonable: adds which consumer uses which field",
+              "Stretch as the drift gate"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>How to answer it</strong>\n\n1. Name the failure: an assumption only one side sees.\n2. Ask about ownership, deploy coupling, schemas and consumers.\n3. Pick the gate: verification plus `can-i-deploy`, or a schema diff.\n4. Give mocks the UI states and E2E a few journeys.\n5. Close with expand and contract, one interaction per state.\n\nThree answers to the same prompt:\n\n- **Weak:** \"E2E tests, because they test the real system.\" It makes the slowest, flakiest layer the gate.\n- **Decent:** \"Pact, because mocks drift.\" The direction is right, but it names no verifier, no deploy gate and no limits.\n- **Strong:** \"My fixtures encode assumptions the Orders team never sees. With independent deploys, I would add Pact consumer tests with type matchers, verify them in the Orders build with pending pacts on, and gate both deploys with can-i-deploy. MSW stays for UI states, E2E for a few journeys; a schema-first API gets a schema diff instead.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common pitfalls</strong>\n\n- Reading green MSW tests as proof that the API still matches.\n- Recording pacts from UI tests; the Pact docs warn of brittle tests and near-duplicate interactions.\n- Exact values everywhere in the response expectations.\n- Calling `fetch` directly in the Pact test instead of the real client.\n- Asserting the provider's business rules, like validation messages, in the contract.\n- Letting a nightly E2E run be the only drift gate."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n- **\"Why not generate MSW fixtures from the OpenAPI document?\"** That fixes drift between fixtures and spec, not between spec and server. If CI both checks the server against the spec and diffs the spec, I would skip Pact.\n- **\"The Orders team will not run verification.\"** Then Pact is the wrong tool. I would diff their schema if published, validate responses at the client boundary (for example with zod) so drift becomes a logged error, and keep E2E on critical journeys.\n- **\"Would the contract catch the nullable field?\"** Only if a provider state produces the null, so I would add that interaction.\n- **\"We deploy frontend and API together.\"** Then shared types catch it sooner, but open tabs still run the old bundle, so renames still need expand and contract."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-09",
+    "publishedAt": "2026-12-09",
+    "seo": {
+      "title": "Mocked API vs contract test vs E2E: interview answer",
+      "description": "Interview answer: which test stops a breaking API change, a mocked API test, a Pact contract test or E2E, traced through one renamed field."
+    },
+    "incidentCard": {
+      "title": "API Drift Gate Check",
+      "scenario": "The Orders team renames estimatedDelivery in GET /orders/:id and deploys several times a day from its own repository. The order page's MSW tests stay green, and a nightly E2E suite runs the main journeys on shared staging. Which check stops the rename before it merges?",
+      "options": [
+        {
+          "id": "type-the-msw-fixture",
+          "label": "Type the MSW fixture with the shared Order interface, so the compiler flags the missing field in the frontend build before the rename ships."
+        },
+        {
+          "id": "consumer-driven-contract-test",
+          "label": "A consumer-driven contract test: the pact records that the page reads estimatedDelivery, and verification in the Orders build fails before the rename merges."
+        },
+        {
+          "id": "add-an-e2e-journey",
+          "label": "Add an E2E journey that opens an order in transit and asserts the delivery text, so the nightly run fails as soon as the field disappears."
+        }
+      ],
+      "correctOptionId": "consumer-driven-contract-test",
+      "rereadPrompt": "Not quite. A typed fixture holds the same belief as the cast, so it stays green, and E2E fails only after both sides reach staging, and only if a journey and its data cover the field. Reread Example: one drift traced through all three."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can say which test layer catches API drift between teams that deploy independently, and keep mocked tests, contract tests and E2E in their own lanes.",
+      "tests": [
+        "Why a mocked or typed fixture is the frontend's own belief and stays green after a rename",
+        "How a pact, provider states and can-i-deploy fail the provider's build before the change merges",
+        "When a schema diff or shared types are the better tool, and what E2E is still for"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-mocked-api-vs-contract-test-vs-e2e.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-mocked-api-vs-contract-test-vs-e2e.json",
+      "primaryKeyword": "contract testing vs e2e testing",
+      "searchIntent": "A frontend engineer or interview candidate wants to know which kind of test actually stops a renamed or newly nullable API field from reaching production: mocked API tests, consumer-driven contract tests such as Pact, or end-to-end tests.",
+      "readerPromise": "You can trace one API drift through all three test layers, write a Pact consumer test with matchers that will not turn brittle, explain the broker release gate, and say when contract tests are not worth it.",
+      "uniqueAngle": "One frontend-side drift (a renamed field, then a field that becomes nullable) traced through MSW, Pact and E2E, with the exact point where each one passes, fails or stays silent.",
+      "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-svelte-runes-vs-react-hooks-vs-vue-refs",
+    "title": "Svelte 5 runes vs React hooks vs Vue refs: derived state, effects and stale async results",
+    "description": "All three fix the classic search-widget bugs the same way: derive instead of syncing, then abort the superseded request and guard the write. The differences are how dependencies are found (the compiler, dependency arrays, runtime proxies), when cleanup runs and which tracking traps bite. Samples assume Svelte 5.60.2, React 19.3.1 and Vue 3.5.47.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "svelte",
+      "react",
+      "vue",
+      "reactivity",
+      "hooks",
+      "signals",
+      "derived-state",
+      "effects",
+      "async",
+      "frameworks"
+    ],
+    "importance": 3,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>The scenario</strong>\n\nYou are rebuilding a product-search widget that partner storefronts embed on their own pages. It ships as its own bundle and shares no components with the main app: a text box, one request per query to `/api/products`, an \"In stock only\" toggle applied on the client, and a results list. The prototype had two bugs. The filtered list was copied into state by an effect and drifted out of sync, and after fast typing, an older response replaced newer results. The team knows React and Vue, and two of its four engineers have used Svelte. The panel turns this into a Svelte runes vs React hooks vs Vue refs question.\n\nThe samples assume Svelte 5.60.2, React 19.3.1 and Vue 3.5.47 (npm, 2026-12-08) and share one helper:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// api.js\nexport async function searchProducts(term, signal) {\n  const res = await fetch(`/api/products?q=${encodeURIComponent(term)}`, { signal });\n  if (!res.ok) throw new Error(`Search failed: ${res.status}`);\n  return (await res.json()).items; // [{ id, name, inStock }]\n}"
+        },
+        {
+          "type": "text",
+          "text": "Which reactivity model would you defend for this widget, and how would you keep derived state and async results correct in each, so the answer sounds like engineering rather than framework loyalty?"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\nFor this prompt I would lean Svelte 5, with Vue a close second. The widget is standalone, so the usual reason to pick React, sharing code with a React app, does not apply.\n\n- The term and the filtered list are `$derived` values, so the first bug has no copied state to drift.\n- The compiler finds dependencies, and a keystroke runs only the code that reads the changed state.\n- `$effect` stays the one escape hatch: capture the term before async work, abort in the teardown, check the signal before writing.\n\nIf the widget had to live inside the React app, I would pick React with the same three-part race fix; for a Vue team, Vue, where `computed`, `watchEffect` and `onWatcherCleanup` map one to one."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Svelte 5 runes: compiled signals</strong>\n\nThe compiler turns each `$state` variable into a signal and every read into a tracked get, and each template expression into a small effect that writes to the DOM directly. The component script runs once. After that, only the deriveds, effects and template expressions that read a changed signal run again. A `$derived` is recomputed lazily, on its next read, and stops propagation when its new value is identical to the old one."
+        },
+        {
+          "type": "code",
+          "language": "svelte",
+          "code": "<script>\n  import { searchProducts } from './api.js';\n\n  let query = $state('');\n  let inStockOnly = $state(false);\n  // API data is replaced, never mutated, so skip the deep proxy\n  let response = $state.raw({ term: '', items: [] });\n\n  const term = $derived(query.trim().toLowerCase());\n  const visible = $derived.by(() => {\n    if (response.term !== term) return [];\n    return inStockOnly ? response.items.filter((p) => p.inStock) : response.items;\n  });\n\n  $effect(() => {\n    const current = term; // read synchronously, so it is tracked\n    if (!current) return;\n    const controller = new AbortController();\n    searchProducts(current, controller.signal)\n      .then((items) => {\n        if (!controller.signal.aborted) response = { term: current, items };\n      })\n      .catch((err) => {\n        if (!controller.signal.aborted) console.error(err);\n      });\n    return () => controller.abort(); // before the next run and on destroy\n  });\n</script>\n\n<input bind:value={query} placeholder=\"Search products\" />\n<label><input type=\"checkbox\" bind:checked={inStockOnly} /> In stock only</label>\n<ul>\n  {#each visible as p (p.id)}<li>{p.name}</li>{/each}\n</ul>"
+        },
+        {
+          "type": "text",
+          "text": "- Wins when: you want derived values by default, dependencies found for you, and each keystroke to run only the code that reads the changed state.\n- Watch out for: `$effect` tracks only synchronous reads, and a read in a later callback returns the current value, not the one the request started with. The ecosystem is smaller than React's or Vue's."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>React hooks: re-render with dependency arrays</strong>\n\nEach `setQuery` with a new value schedules a render. React calls `ProductSearch` again, and every value in it, `term` included, is a constant for that render. Nothing is tracked: `useMemo` and `useEffect` compare their dependency arrays with `Object.is` and skip work when nothing changed. You write the arrays by hand and the hooks lint rule checks them; React Compiler 1.0 can insert the memoization for you."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { useEffect, useMemo, useState } from 'react';\nimport { searchProducts } from './api.js';\n\nexport function ProductSearch() {\n  const [query, setQuery] = useState('');\n  const [inStockOnly, setInStockOnly] = useState(false);\n  const [response, setResponse] = useState({ term: '', items: [] });\n\n  const term = query.trim().toLowerCase(); // derived during render\n  const visible = useMemo(() => {\n    if (response.term !== term) return [];\n    return inStockOnly ? response.items.filter((p) => p.inStock) : response.items;\n  }, [response, term, inStockOnly]);\n\n  useEffect(() => {\n    if (!term) return;\n    const controller = new AbortController();\n    searchProducts(term, controller.signal)\n      .then((items) => {\n        if (!controller.signal.aborted) setResponse({ term, items });\n      })\n      .catch((err) => {\n        if (!controller.signal.aborted) console.error(err);\n      });\n    return () => controller.abort(); // before the next run and on unmount\n  }, [term]);\n\n  return (\n    <>\n      <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder=\"Search products\" />\n      <label>\n        <input type=\"checkbox\" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />\n        In stock only\n      </label>\n      <ul>{visible.map((p) => <li key={p.id}>{p.name}</li>)}</ul>\n    </>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "- Wins when: the widget lives in a React codebase, or the team wants every dependency visible in review. Snapshots also mean the `.then` callback sees the `term` its request was made for.\n- Watch out for: missing or extra dependencies, effects that copy derived data, and callbacks that outlive their render and keep its values."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Vue refs: runtime proxies and tracked effects</strong>\n\nA `ref` keeps its value behind a `.value` getter and setter, and objects inside it become Proxies. Vue records reads at runtime inside `computed`, watchers and each component's render effect, so a keystroke re-runs this component's render function and patches its virtual DOM. A `computed` is cached and notifies dependents only when its value changes. `watchEffect` tracks what it reads, like `$effect`; `watch` tracks only an explicit source, the closest thing to a dependency array."
+        },
+        {
+          "type": "code",
+          "language": "vue",
+          "code": "<script setup>\nimport { computed, onWatcherCleanup, ref, shallowRef, watchEffect } from 'vue';\nimport { searchProducts } from './api.js';\n\nconst query = ref('');\nconst inStockOnly = ref(false);\n// API data is replaced, never mutated, so skip deep reactivity\nconst response = shallowRef({ term: '', items: [] });\n\nconst term = computed(() => query.value.trim().toLowerCase());\nconst visible = computed(() => {\n  if (response.value.term !== term.value) return [];\n  return inStockOnly.value ? response.value.items.filter((p) => p.inStock) : response.value.items;\n});\n\nwatchEffect(() => {\n  const current = term.value; // read synchronously, so it is tracked\n  if (!current) return;\n  const controller = new AbortController();\n  onWatcherCleanup(() => controller.abort()); // before the next run and on unmount\n  searchProducts(current, controller.signal)\n    .then((items) => {\n      if (!controller.signal.aborted) response.value = { term: current, items };\n    })\n    .catch((err) => {\n      if (!controller.signal.aborted) console.error(err);\n    });\n});\n</script>\n\n<template>\n  <input v-model=\"query\" placeholder=\"Search products\" />\n  <label><input type=\"checkbox\" v-model=\"inStockOnly\" /> In stock only</label>\n  <ul>\n    <li v-for=\"p in visible\" :key=\"p.id\">{{ p.name }}</li>\n  </ul>\n</template>"
+        },
+        {
+          "type": "text",
+          "text": "- Wins when: the team already runs Vue, wants Pinia and mature devtools, or edits deeply nested state in place.\n- Watch out for: `onWatcherCleanup` must run before the first `await`, destructuring primitive fields of a `reactive` object disconnects them, and a deep `ref` wraps a large payload in proxies you do not need."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Derive, don't sync</strong>\n\nThe first bug is the same anti-pattern in all three: keeping `visible` in state and refreshing it from an effect. A derived value is correct whenever it is read. A synced copy is wrong until the effect catches up: for one render in React, for one DOM update in Svelte (effects run after it), and until the scheduler runs the watcher in Vue. It is also a second source of truth.\n\n- Svelte: `$derived` or `$derived.by`, not `$effect(() => { visible = ... })`; the docs call effects an escape hatch. Since 5.25 a derived can also be reassigned for optimistic UI.\n- React: compute during render, and add `useMemo` only for expensive work, since React may drop the cache. See [why derived state is an anti-pattern](/react/trivia/react-derived-state-anti-pattern).\n- Vue: `computed` for values, watchers for side effects. See [computed vs watch](/vue/trivia/vue-computed-vs-watchers)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>Async races and cleanup</strong>\n\nThe second bug is a race: responses arrive out of order, and the older one lands last. Each sample fixes it in three parts: abort the superseded request in cleanup, check `signal.aborted` before writing, and store each result with the term it answers.\n\n- Svelte: the function returned from `$effect` runs before the next run and on destroy. `getAbortSignal()` (5.35+) gives a signal that aborts when the current effect or derived re-runs or is destroyed; call it before any `await`.\n- React: the cleanup runs before the next run, with the old values, and on unmount; in development, Strict Mode adds one setup and cleanup cycle to expose a missing cleanup. The React docs warn that aborting alone is not enough when more async steps follow the fetch, hence the flag check.\n- Vue: `onWatcherCleanup` (3.5+) runs before the next run and when the watcher stops on unmount. Call it synchronously; the `onCleanup` argument of `watchEffect` and `watch` callbacks also works after an `await`.\n\nCheck `signal.aborted`, not `err.name === 'AbortError'`: fetch rejects with the abort reason, and `getAbortSignal()` uses Svelte's own `StaleReactionError`. Practice the race without a framework in the [stale search race incident](/incidents/stale-search-race) and the [fetchWithCache race fix](/javascript/debug/js-debug-async-race); [watch vs watchEffect](/tradeoffs/watch-vs-watcheffect-vue-reactive-effects) covers the Vue side."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Tracking traps</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Trap",
+            "Svelte 5",
+            "React 19",
+            "Vue 3.5"
+          ],
+          "rows": [
+            [
+              "A read after `await` or in a later callback",
+              "Not tracked by `$effect`; returns the current value, so capture it first",
+              "Returns the value from the render that created the callback, a stale closure if the callback outlives it",
+              "Not tracked by `watchEffect`; `.value` returns the current value"
+            ],
+            [
+              "Reading without subscribing",
+              "`untrack(() => value)`",
+              "`useEffectEvent` (19.2+) reads the latest props and state without re-running the effect",
+              "`watch(source, callback)`: the callback is not tracked"
+            ],
+            [
+              "Large API payloads",
+              "`$state` deep-proxies arrays and plain objects; `$state.raw` tracks reassignment only",
+              "Plain values: replace objects, never mutate them",
+              "`ref` is deep; `shallowRef` tracks `.value` only"
+            ],
+            [
+              "Losing the reactive link",
+              "Destructuring a `$state` object copies values; destructuring a `$derived` stays reactive",
+              "Nothing to lose: every value is a snapshot",
+              "Destructuring `reactive()` copies primitives; use `toRefs`, and pass `() => foo` for a destructured prop"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Two details interviewers probe. An `await` written inside a `$derived` expression (experimental async mode, 5.36+) tracks the reads after it; an `await` inside a function the expression calls does not. And React's snapshot is why `setResponse({ term, items })` needs no capture; in Svelte or Vue the same line would read the newest term. More on [stale state in React closures](/react/trivia/react-stale-state-closures) and [why destructuring breaks Vue reactivity](/vue/trivia/vue-destructuring-breaks-reactivity-torefs-toref)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Evaluation dimensions</strong>\n\n- Derived state: can every derived value be read fresh, with no syncing effect?\n- Dependency discovery: tracked for you (Svelte, Vue) or listed by hand (React)?\n- What async callbacks see: the live value (Svelte, Vue) or the render's snapshot (React)?\n- Cancellation: where cleanup lives, and whether the framework hands you a signal.\n- Context: the existing codebase, the team's experience and how the widget ships."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>Decision matrix</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Case",
+            "Svelte 5 runes",
+            "React hooks",
+            "Vue refs"
+          ],
+          "rows": [
+            [
+              "Inside an existing React app, sharing its components",
+              "Stretch: a second runtime and build setup",
+              "Best fit: one model, shared hooks and tooling",
+              "Stretch: the same cost as Svelte"
+            ],
+            [
+              "The exact prompt: standalone embed, typing-heavy search, nothing shared",
+              "Best fit: derived by default, automatic tracking, updates limited to what changed",
+              "Reasonable: correct with discipline; dependency lists are manual and each keystroke re-renders",
+              "Reasonable: the same tracking model, with a virtual DOM and a larger ecosystem"
+            ],
+            [
+              "Grows into a product with large nested forms edited in place",
+              "Reasonable: deep `$state` proxies fit, but the ecosystem is smaller",
+              "Reasonable: immutable updates need reducers or a helper",
+              "Best fit: deep reactivity, Pinia and mature devtools"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>How to answer it</strong>\n\n- Name the two bugs and show each framework fixes them the same way: derive, then abort and guard.\n- Explain the model difference that matters here: tracked reads versus render snapshots.\n- Make a call for this scenario with one concrete reason.\n- Say what would move the answer to each of the other two.\n\nThree answers to the same prompt:\n\n- Weak: \"Svelte, because it has no virtual DOM and is faster.\" A slogan that ignores both bugs in the prompt.\n- Decent: \"Svelte or Vue, because derived values are tracked for you.\" True, but silent on stale responses.\n- Strong: \"For a standalone embed I would pick Svelte 5: the list and filter are `$derived`, and the one `$effect` captures the term, aborts in its teardown and checks the signal before writing. The race fix is the same in all three, so inside the React app I would pick React, and Vue for a Vue team.\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common pitfalls</strong>\n\n- Copying derived data into state from `$effect`, `useEffect` or a watcher.\n- Fixing the race with a longer debounce instead of cancellation and a guard.\n- Expecting a read after `await` to be tracked in `$effect` or `watchEffect`, or to still hold the value the request started with.\n- Wrapping large API payloads you only replace in deep proxies with `$state` or `ref`.\n- Claiming one model \"never re-renders\" or is \"faster\" without saying what work a keystroke triggers."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n**\"Isn't an `$effect` that fetches what the Svelte docs warn against?\"** The docs warn against syncing state in effects and list network requests as a valid use. To drop the effect, derive the promise and render it with `{#await}`, which ignores a promise that has been replaced:"
+        },
+        {
+          "type": "code",
+          "language": "svelte",
+          "code": "<script>\n  import { getAbortSignal } from 'svelte';\n  import { searchProducts } from './api.js';\n\n  let query = $state('');\n  let inStockOnly = $state(false);\n  const term = $derived(query.trim().toLowerCase());\n  // re-created when term changes; the previous signal aborts at that moment\n  const request = $derived(term ? searchProducts(term, getAbortSignal()) : []);\n</script>\n\n<input bind:value={query} placeholder=\"Search products\" />\n<label><input type=\"checkbox\" bind:checked={inStockOnly} /> In stock only</label>\n{#await request then items}\n  <ul>\n    {#each (inStockOnly ? items.filter((p) => p.inStock) : items) as p (p.id)}<li>{p.name}</li>{/each}\n  </ul>\n{:catch error}\n  <p>Search failed: {error.message}</p>\n{/await}"
+        },
+        {
+          "type": "text",
+          "text": "With `experimental.async` (5.36+, still experimental in 5.60), `$derived` can contain the `await` itself.\n\n**\"React's snapshots avoid the live-read trap. Why not React?\"** That is a real advantage. With nothing shared with a React app, it weighs less than hand-written dependency lists and a re-render on every keystroke.\n\n**\"Vue tracks dependencies too. Why not Vue?\"** It is my second choice and wins for a Vue team. I lean Svelte because compiled output updates the affected DOM directly instead of re-rendering and patching the component.\n\n**\"What would change your answer?\"** Shipping inside the React app (React), a Vue platform team (Vue), or nobody willing to own a third framework (whichever the team knows best)."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-09",
+    "publishedAt": "2026-12-09",
+    "seo": {
+      "title": "Svelte runes vs React hooks vs Vue: interview answer",
+      "description": "Interview answer comparing Svelte 5 runes, React hooks and Vue refs on derived state, effect cleanup and stale async results, with code for each."
+    },
+    "incidentCard": {
+      "title": "Derived List Check",
+      "scenario": "In the product-search widget, a teammate keeps the visible list in state and refreshes it from an effect whenever the results or the In stock only toggle change. Users sometimes see a list that ignores the toggle for a moment. What is the fix?",
+      "options": [
+        {
+          "id": "derive-do-not-sync",
+          "label": "Stop copying: derive the list from the results and the toggle with $derived, a value computed during render, or computed, so it is correct whenever it is read."
+        },
+        {
+          "id": "defer-the-copy-to-a-microtask",
+          "label": "Keep the copy, but write it from a microtask or nextTick inside the effect, so it lands in the same update as the toggle change and stops lagging."
+        },
+        {
+          "id": "debounce-the-toggle",
+          "label": "Debounce the toggle and the results, so the effect has time to catch up before the list renders and the copy stops lagging behind."
+        }
+      ],
+      "correctOptionId": "derive-do-not-sync",
+      "rereadPrompt": "Not quite. A copy written later, or in another tick, is still a second source of truth that is wrong until it runs, and debouncing only makes the lag longer. Reread Derive, don't sync."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can compare Svelte runes, React hooks and Vue refs on one feature: derived state without syncing effects, effect cleanup, and stale async results.",
+      "tests": [
+        "Why $derived, a value computed during render and computed beat copying derived data into state",
+        "How each framework aborts a superseded request and guards the write: cleanup, a signal check and the term stored with each result",
+        "Which tracking traps each model has, and when the team and the host app decide the choice"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-svelte-runes-vs-react-hooks-vs-vue-refs.json",
+      "primaryKeyword": "svelte runes vs react hooks",
+      "searchIntent": "A developer or candidate who knows one of Svelte 5, React or Vue wants to compare runes, hooks and refs on a real feature: how each keeps derived state correct, how effects clean up, and how stale async results are prevented.",
+      "readerPromise": "You can write the same search feature with $state/$derived/$effect, useState/useMemo/useEffect and ref/computed/watchEffect, name the trap each model sets, and defend a framework pick for a stated scenario.",
+      "uniqueAngle": "One feature built three ways with the same three-part race fix, plus the snapshot versus live-read difference: the line that is correct inside a React callback reads a newer value in Svelte and Vue.",
+      "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-graphql-client-cache-normalization",
+    "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
+    "description": "A normalized cache stores each entity once under a key such as `Project:7` and keeps lists as references keyed by their arguments. That is why an edit reaches every view while a created item stays out of a list until you refetch it, write the reference or use a connection directive. Checked against Apollo Client 4.3.9, urql Graphcache 9.0.3 and Relay 21.0.1.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "graphql",
+      "caching",
+      "state-management",
+      "pagination",
+      "loading-states",
+      "api-calls",
+      "async"
+    ],
+    "importance": 3,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\nA normalized cache does not store responses. It walks each response with the query, stores every object that has a type and an identity once, under a key such as `Project:7` (`__typename` plus `id`), and replaces nested objects with references. Root fields are keyed by name plus arguments, such as `projects({\"status\":\"ACTIVE\"})`. That is GraphQL cache normalization, and it is why the rename works: the detail page and the sidebar read the same `Project:7` record.\n\nA list is different. `projects({\"status\":\"ACTIVE\"})` holds references that the server chose with filters, sort order, permissions and page size the client never sees. The create mutation adds a `Project:12` record, but nothing tells the cache which lists should contain it. The cache knows what a project is, not where it belongs.\n\nThe 30-second version: \"The cache keeps one record per entity and stores lists as arrays of references keyed by arguments. An entity update reaches every view. A new item is a membership decision, so I refetch the affected lists, write the reference into the right ones, or use a connection directive.\""
+        },
+        {
+          "type": "text",
+          "text": "Versions checked on 2026-12-08: Apollo Client 4.3.9, urql 5.0.5 (@urql/core 6.0.4) with Graphcache 9.0.3, and Relay 21.0.1."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>How a response becomes records</strong>\n\nThe sidebar sends this query:"
+        },
+        {
+          "type": "code",
+          "language": "graphql",
+          "code": "query Sidebar($status: Status!) {\n  projects(status: $status) {\n    id\n    name\n    owner { id name }\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The server returns two active projects with one owner. Apollo Client and urql add `__typename`, a meta-field every GraphQL server supports, to each nested selection set. The store then holds four entries (built in the Example section):"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "{\n  ROOT_QUERY: {\n    'projects({\"status\":\"ACTIVE\"})': [ { __ref: 'Project:7' }, { __ref: 'Project:9' } ]\n  },\n  'User:u1': { __typename: 'User', id: 'u1', name: 'Ada' },\n  'Project:7': { __typename: 'Project', id: '7', name: 'Checkout v2', owner: { __ref: 'User:u1' } },\n  'Project:9': { __typename: 'Project', id: '9', name: 'Search revamp', owner: { __ref: 'User:u1' } }\n}"
+        },
+        {
+          "type": "text",
+          "text": "Four rules produce that shape:\n\n1. **Identify.** An object with a type and a key field becomes a record. The key uses both because ids are often unique only per table: `User:7` and `Project:7` can coexist. GraphQL has no URL to name an object, so [graphql.org's caching guide](https://graphql.org/learn/caching/) asks APIs for a stable identifier that clients can join with `__typename`. Apollo Client and Graphcache do that with `id` or `_id`. Relay keys records by `id` alone and expects it to be globally unique, as in [global object identification](https://graphql.org/learn/global-object-identification/); Graphcache's `globalIDs` option does the same.\n2. **Reference.** A nested object with a key becomes a pointer. Ada appears twice in the response and once in the store, just as one message in an [offline email client](/system-design/offline-email-client) can sit in the inbox, a search and its thread.\n3. **Key fields by arguments.** `projects(status: ACTIVE)` and `projects(status: ARCHIVED)` are separate arrays, and `project(id: \"7\")` is another entry pointing at the same record. Apollo writes `projects({\"status\":\"ACTIVE\"})` under `ROOT_QUERY`, Graphcache the same key under `Query`, and Relay `projects(status:\"ACTIVE\")` under `client:root`.\n4. **Merge.** Writing an existing record merges field by field: incoming fields win, omitted fields stay.\n\nReads run the other way: the client walks the query's selection from the root and follows references. A missing field makes the read a cache miss, and the fetch policy decides whether a request goes out."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Bug 1: records that never merge</strong>\n\nA feed query selects `actor { name }` without `id`. The actor gets no key, so it is stored as a copy inside its event. When `updateUser` renames `User:u1`, the sidebar updates and the feed keeps the old name; no entity write will ever reach that copy.\n\nApollo Client and urql add `__typename` for you, and the Relay compiler adds `id` to any selection whose type has one, so the missing half is usually `id`, or either half in a hand-written cache. The fixes:\n\n- Select `id` everywhere. A shared fragment per type makes it hard to forget.\n- Declare another key: `keyFields: ['slug']` in an Apollo type policy, or `keys: { Label: (data) => data.slug }` in Graphcache.\n- Mark value types without identity, such as a money amount, as embedded: `keyFields: false` in Apollo, a `keys` function that returns `null` in Graphcache, which also silences its \"Invalid key\" warning."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Bug 2: a new item missing from a list</strong>\n\nThe `createProject` result is stored as `Project:12`, and the sidebar array still holds 7 and 9. Appending automatically would often be wrong: the project might be archived, sort last, or belong on page three. Pick a fix:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Fix",
+            "API",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Refetch the lists",
+              "Apollo `refetchQueries: ['Sidebar']`; Graphcache `cache.invalidate('Query', field.fieldKey)` for each `projects` field from `cache.inspectFields('Query')`; Relay `invalidateRecord()` on the list's parent (refetched on next evaluation)",
+              "A round trip, always correct"
+            ],
+            [
+              "Write the reference yourself",
+              "Apollo `update` with `cache.updateQuery`; Graphcache `updates.Mutation.createProject`; Relay an `updater` with `ConnectionHandler`",
+              "Instant, but repeats the server's filter and sort rules"
+            ],
+            [
+              "Declare it",
+              "Relay `@prependEdge`, `@appendEdge`, `@prependNode` or `@appendNode` with the target `connections`",
+              "Declarative; you still choose the connections"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The Apollo version writes the project into the one list it belongs to:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Apollo Client 4.3. CREATE_PROJECT selects the Sidebar fields plus status.\nimport { useMutation } from '@apollo/client/react';\n\nconst [createProject] = useMutation(CREATE_PROJECT, {\n  update(cache, { data }) {\n    const created = data?.createProject;\n    if (!created || created.status !== 'ACTIVE') return;\n    cache.updateQuery({ query: SIDEBAR_QUERY, variables: { status: 'ACTIVE' } }, (current) =>\n      current && !current.projects.some((p) => p.id === created.id)\n        ? { ...current, projects: [created, ...current.projects] }\n        : undefined, // undefined leaves the cache as it is\n    );\n  },\n});"
+        },
+        {
+          "type": "text",
+          "text": "Relay declares it on the mutation's edge field:"
+        },
+        {
+          "type": "code",
+          "language": "graphql",
+          "code": "mutation CreateProjectMutation($input: CreateProjectInput!, $connections: [ID!]!) {\n  createProject(input: $input) {\n    projectEdge @prependEdge(connections: $connections) {\n      cursor\n      node { id name }\n    }\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "urql's default document cache avoids the bug by over-invalidating: a mutation result containing a `Project` drops every cached result containing one, and active queries refetch. Its blind spot is an empty list, which carries no typename; give that query a memoized `context` with `additionalTypenames: ['Project']`. Graphcache 7 and later invalidates cached entities of the returned type when a mutation without an updater returns one it has not cached yet, with the same blind spot: it finds lists only through their entities."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Bug 3: pages that overwrite each other</strong>\n\nPaging arguments are arguments, so by default each page gets its own key and the list on screen never grows. The usual first fix, dropping paging arguments from the key, makes it worse without a merge function: page 2 writes the same field and replaces page 1.\n\nThe real fix separates two jobs. Key arguments say which list (status, sort, search text); paging arguments say where in it (offset and limit, or first and after). A merge function places each page by its paging arguments, so a repeated or late page adds no duplicates. Drop a real filter from the key and the reverse happens: archived and active pages share one array. The Example reproduces all four cases."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Apollo Client 4.3\nimport { InMemoryCache } from '@apollo/client';\nimport { offsetLimitPagination } from '@apollo/client/utilities';\n\nconst cache = new InMemoryCache({\n  typePolicies: { Query: { fields: { projects: offsetLimitPagination(['status']) } } },\n});"
+        },
+        {
+          "type": "text",
+          "text": "- Apollo Client: `keyArgs` plus `merge` in a field policy, or helpers such as `offsetLimitPagination` and `relayStylePagination`.\n- Graphcache: pages stay in separate fields, and a resolver joins them on read: `simplePagination({ offsetArgument: 'offset' })` (the default name is `skip`) or `relayPagination()`, both from `@urql/exchange-graphcache/extras`.\n- Relay: `@connection(key: \"ProjectList_projects\")` with `usePaginationFragment`. The connection record accumulates edges; `first`, `last`, `before` and `after` never count toward its identity, and other arguments do unless narrowed with `filters`.\n- urql's document cache keeps each page as its own result, so render one component per page.\n\nThe [graphql.org pagination guide](https://graphql.org/learn/pagination/) describes the cursor connections these helpers expect, and the [infinite scroll design](/system-design/infinite-scroll-list) applies the same split to a feed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Normalized or document cache</strong>\n\nA document cache stores one result per query and variables, like an HTTP cache keyed by request, and invalidates instead of updating in place. It is the model of the query cache that [When does a React app need Redux?](/react/trivia/react-state-management-redux) recommends for server data."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Cache",
+            "Stores",
+            "After a mutation",
+            "Choose it when"
+          ],
+          "rows": [
+            [
+              "Document: urql's default `cacheExchange`",
+              "One result per query and variables",
+              "Drops results that contain a returned typename; active queries refetch",
+              "Content pages, few shared entities, rare mutations"
+            ],
+            [
+              "Normalized: Apollo `InMemoryCache`, urql Graphcache",
+              "One record per entity, fields keyed by arguments",
+              "Entities update in place; lists need a refetch, an updater or invalidation",
+              "Shared entities on many screens; edits must show everywhere"
+            ],
+            [
+              "Relay store",
+              "One record per global id, connections as records",
+              "Records update; directives or updaters change connections",
+              "You can adopt its conventions: global ids, a `node` field, connections and a compiler step"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>Fetch policies are loading states</strong>\n\nA fetch policy answers two questions: may the first render use the cache, and does a request go out anyway?"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "UI state",
+            "Apollo `fetchPolicy`",
+            "urql `requestPolicy`",
+            "Relay `fetchPolicy`"
+          ],
+          "rows": [
+            [
+              "Cache if complete, else spinner and request (default)",
+              "`cache-first`",
+              "`cache-first`",
+              "`store-or-network`"
+            ],
+            [
+              "Cached data now, refreshed in the background",
+              "`cache-and-network`",
+              "`cache-and-network`",
+              "`store-and-network`"
+            ],
+            [
+              "Always wait for the server",
+              "`network-only`",
+              "`network-only`",
+              "`network-only`"
+            ],
+            [
+              "Cache only, never a request",
+              "`cache-only`",
+              "`cache-only`",
+              "`store-only`"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The background-refresh row hides most bugs. Apollo returns cached `data` with `loading: true` (`networkStatus` 1), so `if (loading) return <Spinner />` throws away data you already have: render `data` first with a small refreshing hint. urql reports that moment as `fetching: false` with `stale: true`, and Relay renders from the store without suspending. Apollo's `network-only` still writes to the cache; `no-cache` does not.\n\n\"Stale\" is a decision, not a clock. Apollo Client and Graphcache keep data until it is overwritten, evicted or invalidated, and Relay treats it as fresh unless it was invalidated or is older than an optional expiration time. A cached and a network result racing for one list is a separate bug: see [the stale search race](/incidents/stale-search-race) and [async race conditions](/javascript/trivia/js-async-race-conditions)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bolt'></i> <strong>Optimistic updates and rollback</strong>\n\nAn optimistic update writes a guessed result before the server answers, and all three clients keep it in a layer above confirmed data:\n\n1. On mutate, the guess goes into a new layer and every view reading those records re-renders.\n2. When the server answers, the layer is removed and the real result is written.\n3. When it fails, the layer is removed and nothing replaces it, so views fall back to confirmed data: that is the rollback.\n\nApollo Client and Relay replay pending layers over new data; Graphcache pauses queries that could overwrite optimistic data and reverts its layers together. For a create, give the guess a temporary id (`Project:temp-1`) and let the list update run for it: Apollo calls `update` for the guess and again for the real result, Graphcache runs your updater on the guess, and Relay applies connection directives to it.\n\nTwo traps: a temporary id must never leave the cache (a link to `/projects/temp-1` breaks once the layer is gone), and a value computed from the store, like `likes + 1`, can overcount while two optimistic mutations overlap. Relay's docs suggest an optimistic updater there. The [data model guide](/guides/system-design-blueprint/state-data) covers rollback at system design level."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a normalizer you can run in Node</strong>\n\nThe module below applies the four rules. It walks the response rather than the query document and takes root-field arguments from a plain object, enough to reproduce every bug above. Each comment shows what Node 22 printed."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// normalize.mjs: a teaching normalizer, not a library. Node 18 or later.\nconst sortKeys = (args) =>\n  Object.fromEntries(Object.entries(args).sort(([a], [b]) => (a < b ? -1 : 1)));\n\n// A root field is stored under its name plus its arguments: projects({\"status\":\"ACTIVE\"}).\n// A policy with keyArgs keeps only the arguments that pick a different list.\nexport function fieldKey(name, args = {}, policy) {\n  const kept = policy?.keyArgs\n    ? Object.fromEntries(Object.entries(args).filter(([arg]) => policy.keyArgs.includes(arg)))\n    : args;\n  return Object.keys(kept).length ? `${name}(${JSON.stringify(sortKeys(kept))})` : name;\n}\n\nconst identify = (obj) =>\n  typeof obj.__typename === 'string' && obj.id != null ? `${obj.__typename}:${obj.id}` : null;\n\nfunction writeValue(store, value) {\n  if (Array.isArray(value)) return value.map((item) => writeValue(store, item));\n  if (value === null || typeof value !== 'object') return value;\n  const fields = {};\n  for (const [name, child] of Object.entries(value)) fields[name] = writeValue(store, child);\n  const key = identify(value);\n  if (key === null) return fields; // no identity: a copy embedded in the parent\n  store[key] = { ...store[key], ...fields }; // same key: merge, incoming fields win\n  return { __ref: key };\n}\n\nexport function writeResult(store, data, { args = {}, policies = {}, root = 'ROOT_QUERY' } = {}) {\n  const parent = (store[root] ??= {});\n  for (const [name, value] of Object.entries(data)) {\n    const policy = policies[name];\n    const key = fieldKey(name, args[name], policy);\n    const incoming = writeValue(store, value);\n    parent[key] = policy?.merge ? policy.merge(parent[key], incoming, args[name] ?? {}) : incoming;\n  }\n  return store;\n}\n\n// A read follows a selection: true for a scalar, an object for a sub-selection.\n// Any missing field makes the read incomplete, which is a cache miss.\nexport function read(store, selection, { args = {}, policies = {} } = {}) {\n  let complete = true;\n  const pick = (value, sel) => {\n    if (value === undefined) {\n      complete = false;\n      return undefined;\n    }\n    if (value === null || sel === true) return value;\n    if (Array.isArray(value)) return value.map((item) => pick(item, sel));\n    const record = value.__ref ? store[value.__ref] : value;\n    if (record === undefined) {\n      complete = false;\n      return undefined;\n    }\n    return Object.fromEntries(Object.entries(sel).map(([name, sub]) => [name, pick(record[name], sub)]));\n  };\n  const data = {};\n  for (const [name, sub] of Object.entries(selection)) {\n    data[name] = pick(store.ROOT_QUERY?.[fieldKey(name, args[name], policies[name])], sub);\n  }\n  return { data, complete };\n}"
+        },
+        {
+          "type": "text",
+          "text": "Write the sidebar result and a rename. Both views read one record, and a never-fetched field makes a read incomplete:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import { read, writeResult } from './normalize.mjs';\n\nconst store = {};\nconst SIDEBAR = { projects: { id: true, name: true, owner: { id: true, name: true } } };\nconst active = { args: { projects: { status: 'ACTIVE' } } };\nconst ada = { __typename: 'User', id: 'u1', name: 'Ada' };\nwriteResult(store, {\n  projects: [\n    { __typename: 'Project', id: '7', name: 'Checkout v2', owner: ada },\n    { __typename: 'Project', id: '9', name: 'Search revamp', owner: ada },\n  ],\n}, active); // the store shown in Deeper Explanation\n\nconst DETAIL = { project: { id: true, name: true } };\nconst detail = { args: { project: { id: '7' } } };\nwriteResult(store, { project: { __typename: 'Project', id: '7', name: 'Checkout v2' } }, detail);\nwriteResult(store, { renameProject: { __typename: 'Project', id: '7', name: 'Checkout v3' } }, { root: 'ROOT_MUTATION' });\nread(store, SIDEBAR, active).data.projects[0].name; // 'Checkout v3'\nread(store, DETAIL, detail).data.project.name; // 'Checkout v3'\nread(store, { projects: { id: true, dueDate: true } }, active).complete; // false"
+        },
+        {
+          "type": "text",
+          "text": "Bug 1, a selection without `id`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const FEED = { activity: { id: true, text: true, actor: { name: true } } };\nwriteResult(store, {\n  activity: [{ __typename: 'Event', id: 'e1', text: 'renamed Checkout', actor: { __typename: 'User', name: 'Ada' } }],\n});\nwriteResult(store, { updateUser: { __typename: 'User', id: 'u1', name: 'Ada L.' } }, { root: 'ROOT_MUTATION' });\nread(store, SIDEBAR, active).data.projects[0].owner.name; // 'Ada L.'\nread(store, FEED).data.activity[0].actor.name; // 'Ada'\nstore['Event:e1'].actor; // { __typename: 'User', name: 'Ada' }"
+        },
+        {
+          "type": "text",
+          "text": "Bug 2, a created project. The partial `owner` merges into `User:u1` and keeps its name:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "writeResult(store, {\n  createProject: { __typename: 'Project', id: '12', name: 'Billing', owner: { __typename: 'User', id: 'u1' } },\n}, { root: 'ROOT_MUTATION' });\n'Project:12' in store; // true\nread(store, SIDEBAR, active).data.projects.map((p) => p.id); // ['7', '9']\nstore['User:u1'].name; // 'Ada L.'"
+        },
+        {
+          "type": "text",
+          "text": "Bug 3, pages: default keys, `keyArgs` alone, `keyArgs` with a merge function, and a key that is too narrow:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const project = (id, name) => ({ __typename: 'Project', id, name });\nconst page1 = { projects: [project('7', 'Checkout v3'), project('9', 'Search revamp')] };\nconst page2 = { projects: [project('12', 'Billing'), project('15', 'Audit log')] };\nconst at = (offset, status = 'ACTIVE') => ({ projects: { status, offset, limit: 2 } });\n\nconst a = {};\nwriteResult(a, page1, { args: at(0) });\nwriteResult(a, page2, { args: at(2) });\nObject.keys(a.ROOT_QUERY);\n// ['projects({\"limit\":2,\"offset\":0,\"status\":\"ACTIVE\"})', 'projects({\"limit\":2,\"offset\":2,\"status\":\"ACTIVE\"})']\n\nconst keyOnly = { projects: { keyArgs: ['status'] } };\nconst b = {};\nwriteResult(b, page1, { args: at(0), policies: keyOnly });\nwriteResult(b, page2, { args: at(2), policies: keyOnly });\nb.ROOT_QUERY; // { 'projects({\"status\":\"ACTIVE\"})': [{ __ref: 'Project:12' }, { __ref: 'Project:15' }] }\n\nconst paged = {\n  projects: {\n    keyArgs: ['status'], // which list\n    merge(existing = [], incoming, { offset = 0 }) { // where in that list\n      const merged = existing.slice();\n      incoming.forEach((item, i) => {\n        merged[offset + i] = item;\n      });\n      return merged;\n    },\n  },\n};\nconst c = {};\nwriteResult(c, page1, { args: at(0), policies: paged });\nwriteResult(c, page2, { args: at(2), policies: paged });\nwriteResult(c, page2, { args: at(2), policies: paged }); // a repeated page changes nothing\nread(c, { projects: { id: true } }, { args: at(0), policies: paged }).data.projects.map((p) => p.id);\n// ['7', '9', '12', '15']\n\nconst tooNarrow = { projects: { keyArgs: [], merge: paged.projects.merge } };\nconst d = {};\nwriteResult(d, page1, { args: at(0), policies: tooNarrow });\nwriteResult(d, { projects: [project('3', 'Old site')] }, { args: at(0, 'ARCHIVED'), policies: tooNarrow });\nd.ROOT_QUERY; // { projects: [{ __ref: 'Project:3' }, { __ref: 'Project:9' }] }"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common pitfalls</strong>\n\nWeak answers to avoid:\n\n- \"The cache stores each query's response.\" That describes a document cache. A normalized cache stores entities and uses the query only to read them.\n- \"`keyArgs: false` fixes pagination.\" Not without a merge function, and dropping a real filter from the key mixes different lists.\n- \"Use `network-only` everywhere.\" It pays a spinner on every visit and still leaves a mounted list stale after a create.\n- \"Optimistic UI is a cache write plus a manual undo.\" The client keeps the guess in a removable layer; writing it into confirmed data yourself is what makes rollback hard.\n- `if (loading) return <Spinner />` with `cache-and-network`, which hides cached data."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Follow-up questions</strong>\n\nLikely follow-ups, with the answer to give:\n\n- \"How do you delete an item?\" Remove the record and its references. Apollo: `cache.evict({ id: cache.identify(project) })`, then `cache.gc()`; list fields skip the dangling reference when read. Graphcache: `cache.invalidate({ __typename: 'Project', id })`. Relay: `@deleteRecord` on the returned id, or `@deleteEdge` for chosen connections.\n- \"Two components run the same query at once: how many requests?\" One. Apollo Client (`queryDeduplication`, on by default) and urql share an in-flight request between identical operations, the idea behind the [fetchWithCache debug lab](/javascript/debug/js-debug-async-race).\n- \"Is a stale list the same as a stale closure?\" No. A [stale closure](/react/trivia/react-stale-state-closures) reads an old render's variables, a stale list is old data in the store, and a race is an older response arriving last, which [useEffect data fetching](/react/trivia/react-useeffect-purpose) guards against."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-09",
+    "publishedAt": "2026-12-09",
+    "seo": {
+      "title": "GraphQL cache normalization: interview answer",
+      "description": "Interview answer on GraphQL cache normalization: entity keys, why new items miss lists, pagination merges, fetch policies and optimistic rollback."
+    },
+    "incidentCard": {
+      "title": "Infinite Scroll Cache Check",
+      "scenario": "An infinite-scroll project table uses Apollo Client with keyArgs: ['status'] on Query.projects. When page 2 loads, the rows of page 1 vanish. What is the fix?",
+      "options": [
+        {
+          "id": "keep-keyargs-add-offset-merge",
+          "label": "Keep status as the only key argument and add a merge function that places incoming items by offset, for example offsetLimitPagination(['status'])."
+        },
+        {
+          "id": "switch-to-network-only",
+          "label": "Switch the query to the network-only fetch policy, so every page comes fresh from the server and the cache no longer drops rows."
+        },
+        {
+          "id": "remove-keyargs-per-page",
+          "label": "Remove keyArgs, so Apollo caches each page under its own offset and limit and the earlier pages stay in the cache."
+        }
+      ],
+      "correctOptionId": "keep-keyargs-add-offset-merge",
+      "rereadPrompt": "Not quite. network-only still writes every page into the same field, so page 2 still replaces page 1, and without keyArgs each page is stored separately, so the table never grows. Reread Bug 3: pages that overwrite each other."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can describe how a GraphQL client stores entities and lists, and explain the three classic stale-UI bugs: records that never merge, a created item missing from a list, and pages that overwrite each other.",
+      "tests": [
+        "How __typename plus id, references and argument-keyed root fields turn a response into records",
+        "Why an entity update reaches every view while list membership needs a refetch, a cache write or a connection directive",
+        "How keyArgs, merge functions, fetch policies and optimistic layers change what the user sees"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-graphql-client-cache-normalization.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-graphql-client-cache-normalization.json",
+      "primaryKeyword": "graphql cache normalization",
+      "searchIntent": "A developer or candidate wants to know how a GraphQL client cache such as Apollo Client, urql or Relay stores data, and why created items, pagination and partial selections leave the UI stale.",
+      "readerPromise": "You can explain how a normalized cache turns a response into records, references and argument-keyed fields, reproduce the three common cache bugs with a small normalizer, and pick a fix, a cache type and a fetch policy for each case.",
+      "uniqueAngle": "Vendor-neutral and built on a normalizer of about 60 lines that runs in Node: each bug is reproduced in plain JavaScript first, then mapped to the matching Apollo Client 4.3, urql 5 with Graphcache 9, and Relay 21 API.",
+      "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

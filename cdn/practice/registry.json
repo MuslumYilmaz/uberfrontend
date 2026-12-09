@@ -1217,6 +1217,30 @@
     "assetRef": "questions/angular/trivia.json#angular-observables-rxjs"
   },
   {
+    "id": "angular-prism-syntax-highlighting-ssr-hydration",
+    "family": "question",
+    "title": "Prism.js in Angular with SSR: how do you highlight code without hydration mismatches?",
+    "route": "/angular/trivia/angular-prism-syntax-highlighting-ssr-hydration",
+    "tech": "angular",
+    "difficulty": "intermediate",
+    "summary": "Prism rewrites the DOM that hydration expects to find untouched. manual` before Prism's core loads, and weigh a brief flash of plain code against heavier pre-highlighted HTML. 0.",
+    "tags": [
+      "ssr",
+      "hydration",
+      "directives",
+      "signals",
+      "change-detection",
+      "security",
+      "xss",
+      "performance"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-09",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/angular/trivia.json#angular-prism-syntax-highlighting-ssr-hydration"
+  },
+  {
     "id": "angular-control-value-accessor-stepper",
     "family": "question",
     "title": "Quantity Stepper Form Control (ControlValueAccessor)",
@@ -5355,6 +5379,29 @@
     "assetRef": "questions/javascript/trivia.json#web-performance-optimize-load-time"
   },
   {
+    "id": "js-graphql-client-cache-normalization",
+    "family": "question",
+    "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
+    "route": "/javascript/trivia/js-graphql-client-cache-normalization",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A normalized cache stores each entity once under a key such as `Project:7` and keeps lists as references keyed by their arguments.",
+    "tags": [
+      "graphql",
+      "caching",
+      "state-management",
+      "pagination",
+      "loading-states",
+      "api-calls",
+      "async"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-09",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-graphql-client-cache-normalization"
+  },
+  {
     "id": "js-html2canvas-how-it-works",
     "family": "question",
     "title": "How does html2canvas work, and why isn't its output a real screenshot?",
@@ -6380,6 +6427,28 @@
     "updatedAt": "2026-12-03",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-min-stack-and-sort-a-stack"
+  },
+  {
+    "id": "js-mocked-api-vs-contract-test-vs-e2e",
+    "family": "question",
+    "title": "Mocked API, contract test or E2E: which catches a breaking API change?",
+    "route": "/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "When another team deploys the API on its own schedule, a renamed or newly nullable field passes every mocked test, because the fixture is the frontend's own belief.",
+    "tags": [
+      "testing",
+      "api-calls",
+      "contract-testing",
+      "mocking",
+      "e2e",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-09",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-mocked-api-vs-contract-test-vs-e2e"
   },
   {
     "id": "js-mock-vs-stub-vs-spy",
@@ -7578,6 +7647,32 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-sum-tree-values"
+  },
+  {
+    "id": "js-svelte-runes-vs-react-hooks-vs-vue-refs",
+    "family": "question",
+    "title": "Svelte 5 runes vs React hooks vs Vue refs: derived state, effects and stale async results",
+    "route": "/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "All three fix the classic search-widget bugs the same way: derive instead of syncing, then abort the superseded request and guard the write.",
+    "tags": [
+      "svelte",
+      "react",
+      "vue",
+      "reactivity",
+      "hooks",
+      "signals",
+      "derived-state",
+      "effects",
+      "async",
+      "frameworks"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-09",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-svelte-runes-vs-react-hooks-vs-vue-refs"
   },
   {
     "id": "js-take-latest",
