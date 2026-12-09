@@ -74,8 +74,8 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 14
     },
     "trivia": {
-      "total": 279,
-      "free": 276,
+      "total": 280,
+      "free": 277,
       "premium": 3,
       "premiumHard": 1
     },

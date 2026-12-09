@@ -1218,6 +1218,7 @@ export const TAG_REGISTRY = {
     "get",
     "global-object",
     "global-state",
+    "graphql",
     "grid",
     "grouping",
     "guards",
@@ -1539,7 +1540,7 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 659,
+  "totalQuestions": 660,
   "premiumPracticeCount": 256,
   "companyCounts": {
     "agoda": {

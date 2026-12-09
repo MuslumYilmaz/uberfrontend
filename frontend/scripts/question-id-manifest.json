@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T07:54:06.974Z",
+  "generatedAt": "2026-12-09T12:51:53.899Z",
   "entries": [
     {
       "tech": "angular",
@@ -2118,6 +2118,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "js-garbage-collection-and-gc-pauses",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-graphql-client-cache-normalization",
       "file": "javascript/trivia.json"
     },
     {

@@ -5379,6 +5379,29 @@
     "assetRef": "questions/javascript/trivia.json#web-performance-optimize-load-time"
   },
   {
+    "id": "js-graphql-client-cache-normalization",
+    "family": "question",
+    "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
+    "route": "/javascript/trivia/js-graphql-client-cache-normalization",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "A normalized cache stores each entity once under a key such as `Project:7` and keeps lists as references keyed by their arguments.",
+    "tags": [
+      "graphql",
+      "caching",
+      "state-management",
+      "pagination",
+      "loading-states",
+      "api-calls",
+      "async"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-09",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-graphql-client-cache-normalization"
+  },
+  {
     "id": "js-html2canvas-how-it-works",
     "family": "question",
     "title": "How does html2canvas work, and why isn't its output a real screenshot?",

@@ -171,3 +171,8 @@ deriveds
 oasdiff
 prismjs
 Tsonga
+Graphcache
+refetched
+Typenames
+urql
+useeffect

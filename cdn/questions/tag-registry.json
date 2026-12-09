@@ -185,6 +185,7 @@
     "get",
     "global-object",
     "global-state",
+    "graphql",
     "grid",
     "grouping",
     "guards",

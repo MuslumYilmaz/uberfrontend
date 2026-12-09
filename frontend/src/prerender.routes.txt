@@ -460,6 +460,7 @@
 /javascript/trivia/js-event-loop-nested-microtask-output
 /javascript/trivia/js-foreach-vs-map
 /javascript/trivia/js-garbage-collection-and-gc-pauses
+/javascript/trivia/js-graphql-client-cache-normalization
 /javascript/trivia/js-higher-order-function
 /javascript/trivia/js-hoisting
 /javascript/trivia/js-html2canvas-how-it-works

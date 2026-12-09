@@ -16051,5 +16051,307 @@
       "factCheckedAt": "2026-12-08",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "js-graphql-client-cache-normalization",
+    "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
+    "description": "A normalized cache stores each entity once under a key such as `Project:7` and keeps lists as references keyed by their arguments. That is why an edit reaches every view while a created item stays out of a list until you refetch it, write the reference or use a connection directive. Checked against Apollo Client 4.3.9, urql Graphcache 9.0.3 and Relay 21.0.1.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "graphql",
+      "caching",
+      "state-management",
+      "pagination",
+      "loading-states",
+      "api-calls",
+      "async"
+    ],
+    "importance": 3,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\nA normalized cache does not store responses. It walks each response with the query, stores every object that has a type and an identity once, under a key such as `Project:7` (`__typename` plus `id`), and replaces nested objects with references. Root fields are keyed by name plus arguments, such as `projects({\"status\":\"ACTIVE\"})`. That is GraphQL cache normalization, and it is why the rename works: the detail page and the sidebar read the same `Project:7` record.\n\nA list is different. `projects({\"status\":\"ACTIVE\"})` holds references that the server chose with filters, sort order, permissions and page size the client never sees. The create mutation adds a `Project:12` record, but nothing tells the cache which lists should contain it. The cache knows what a project is, not where it belongs.\n\nThe 30-second version: \"The cache keeps one record per entity and stores lists as arrays of references keyed by arguments. An entity update reaches every view. A new item is a membership decision, so I refetch the affected lists, write the reference into the right ones, or use a connection directive.\""
+        },
+        {
+          "type": "text",
+          "text": "Versions checked on 2026-12-08: Apollo Client 4.3.9, urql 5.0.5 (@urql/core 6.0.4) with Graphcache 9.0.3, and Relay 21.0.1."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>How a response becomes records</strong>\n\nThe sidebar sends this query:"
+        },
+        {
+          "type": "code",
+          "language": "graphql",
+          "code": "query Sidebar($status: Status!) {\n  projects(status: $status) {\n    id\n    name\n    owner { id name }\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "The server returns two active projects with one owner. Apollo Client and urql add `__typename`, a meta-field every GraphQL server supports, to each nested selection set. The store then holds four entries (built in the Example section):"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "{\n  ROOT_QUERY: {\n    'projects({\"status\":\"ACTIVE\"})': [ { __ref: 'Project:7' }, { __ref: 'Project:9' } ]\n  },\n  'User:u1': { __typename: 'User', id: 'u1', name: 'Ada' },\n  'Project:7': { __typename: 'Project', id: '7', name: 'Checkout v2', owner: { __ref: 'User:u1' } },\n  'Project:9': { __typename: 'Project', id: '9', name: 'Search revamp', owner: { __ref: 'User:u1' } }\n}"
+        },
+        {
+          "type": "text",
+          "text": "Four rules produce that shape:\n\n1. **Identify.** An object with a type and a key field becomes a record. The key uses both because ids are often unique only per table: `User:7` and `Project:7` can coexist. GraphQL has no URL to name an object, so [graphql.org's caching guide](https://graphql.org/learn/caching/) asks APIs for a stable identifier that clients can join with `__typename`. Apollo Client and Graphcache do that with `id` or `_id`. Relay keys records by `id` alone and expects it to be globally unique, as in [global object identification](https://graphql.org/learn/global-object-identification/); Graphcache's `globalIDs` option does the same.\n2. **Reference.** A nested object with a key becomes a pointer. Ada appears twice in the response and once in the store, just as one message in an [offline email client](/system-design/offline-email-client) can sit in the inbox, a search and its thread.\n3. **Key fields by arguments.** `projects(status: ACTIVE)` and `projects(status: ARCHIVED)` are separate arrays, and `project(id: \"7\")` is another entry pointing at the same record. Apollo writes `projects({\"status\":\"ACTIVE\"})` under `ROOT_QUERY`, Graphcache the same key under `Query`, and Relay `projects(status:\"ACTIVE\")` under `client:root`.\n4. **Merge.** Writing an existing record merges field by field: incoming fields win, omitted fields stay.\n\nReads run the other way: the client walks the query's selection from the root and follows references. A missing field makes the read a cache miss, and the fetch policy decides whether a request goes out."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Bug 1: records that never merge</strong>\n\nA feed query selects `actor { name }` without `id`. The actor gets no key, so it is stored as a copy inside its event. When `updateUser` renames `User:u1`, the sidebar updates and the feed keeps the old name; no entity write will ever reach that copy.\n\nApollo Client and urql add `__typename` for you, and the Relay compiler adds `id` to any selection whose type has one, so the missing half is usually `id`, or either half in a hand-written cache. The fixes:\n\n- Select `id` everywhere. A shared fragment per type makes it hard to forget.\n- Declare another key: `keyFields: ['slug']` in an Apollo type policy, or `keys: { Label: (data) => data.slug }` in Graphcache.\n- Mark value types without identity, such as a money amount, as embedded: `keyFields: false` in Apollo, a `keys` function that returns `null` in Graphcache, which also silences its \"Invalid key\" warning."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Bug 2: a new item missing from a list</strong>\n\nThe `createProject` result is stored as `Project:12`, and the sidebar array still holds 7 and 9. Appending automatically would often be wrong: the project might be archived, sort last, or belong on page three. Pick a fix:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Fix",
+            "API",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Refetch the lists",
+              "Apollo `refetchQueries: ['Sidebar']`; Graphcache `cache.invalidate('Query', field.fieldKey)` for each `projects` field from `cache.inspectFields('Query')`; Relay `invalidateRecord()` on the list's parent (refetched on next evaluation)",
+              "A round trip, always correct"
+            ],
+            [
+              "Write the reference yourself",
+              "Apollo `update` with `cache.updateQuery`; Graphcache `updates.Mutation.createProject`; Relay an `updater` with `ConnectionHandler`",
+              "Instant, but repeats the server's filter and sort rules"
+            ],
+            [
+              "Declare it",
+              "Relay `@prependEdge`, `@appendEdge`, `@prependNode` or `@appendNode` with the target `connections`",
+              "Declarative; you still choose the connections"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The Apollo version writes the project into the one list it belongs to:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Apollo Client 4.3. CREATE_PROJECT selects the Sidebar fields plus status.\nimport { useMutation } from '@apollo/client/react';\n\nconst [createProject] = useMutation(CREATE_PROJECT, {\n  update(cache, { data }) {\n    const created = data?.createProject;\n    if (!created || created.status !== 'ACTIVE') return;\n    cache.updateQuery({ query: SIDEBAR_QUERY, variables: { status: 'ACTIVE' } }, (current) =>\n      current && !current.projects.some((p) => p.id === created.id)\n        ? { ...current, projects: [created, ...current.projects] }\n        : undefined, // undefined leaves the cache as it is\n    );\n  },\n});"
+        },
+        {
+          "type": "text",
+          "text": "Relay declares it on the mutation's edge field:"
+        },
+        {
+          "type": "code",
+          "language": "graphql",
+          "code": "mutation CreateProjectMutation($input: CreateProjectInput!, $connections: [ID!]!) {\n  createProject(input: $input) {\n    projectEdge @prependEdge(connections: $connections) {\n      cursor\n      node { id name }\n    }\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "urql's default document cache avoids the bug by over-invalidating: a mutation result containing a `Project` drops every cached result containing one, and active queries refetch. Its blind spot is an empty list, which carries no typename; give that query a memoized `context` with `additionalTypenames: ['Project']`. Graphcache 7 and later invalidates cached entities of the returned type when a mutation without an updater returns one it has not cached yet, with the same blind spot: it finds lists only through their entities."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Bug 3: pages that overwrite each other</strong>\n\nPaging arguments are arguments, so by default each page gets its own key and the list on screen never grows. The usual first fix, dropping paging arguments from the key, makes it worse without a merge function: page 2 writes the same field and replaces page 1.\n\nThe real fix separates two jobs. Key arguments say which list (status, sort, search text); paging arguments say where in it (offset and limit, or first and after). A merge function places each page by its paging arguments, so a repeated or late page adds no duplicates. Drop a real filter from the key and the reverse happens: archived and active pages share one array. The Example reproduces all four cases."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Apollo Client 4.3\nimport { InMemoryCache } from '@apollo/client';\nimport { offsetLimitPagination } from '@apollo/client/utilities';\n\nconst cache = new InMemoryCache({\n  typePolicies: { Query: { fields: { projects: offsetLimitPagination(['status']) } } },\n});"
+        },
+        {
+          "type": "text",
+          "text": "- Apollo Client: `keyArgs` plus `merge` in a field policy, or helpers such as `offsetLimitPagination` and `relayStylePagination`.\n- Graphcache: pages stay in separate fields, and a resolver joins them on read: `simplePagination({ offsetArgument: 'offset' })` (the default name is `skip`) or `relayPagination()`, both from `@urql/exchange-graphcache/extras`.\n- Relay: `@connection(key: \"ProjectList_projects\")` with `usePaginationFragment`. The connection record accumulates edges; `first`, `last`, `before` and `after` never count toward its identity, and other arguments do unless narrowed with `filters`.\n- urql's document cache keeps each page as its own result, so render one component per page.\n\nThe [graphql.org pagination guide](https://graphql.org/learn/pagination/) describes the cursor connections these helpers expect, and the [infinite scroll design](/system-design/infinite-scroll-list) applies the same split to a feed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Normalized or document cache</strong>\n\nA document cache stores one result per query and variables, like an HTTP cache keyed by request, and invalidates instead of updating in place. It is the model of the query cache that [When does a React app need Redux?](/react/trivia/react-state-management-redux) recommends for server data."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Cache",
+            "Stores",
+            "After a mutation",
+            "Choose it when"
+          ],
+          "rows": [
+            [
+              "Document: urql's default `cacheExchange`",
+              "One result per query and variables",
+              "Drops results that contain a returned typename; active queries refetch",
+              "Content pages, few shared entities, rare mutations"
+            ],
+            [
+              "Normalized: Apollo `InMemoryCache`, urql Graphcache",
+              "One record per entity, fields keyed by arguments",
+              "Entities update in place; lists need a refetch, an updater or invalidation",
+              "Shared entities on many screens; edits must show everywhere"
+            ],
+            [
+              "Relay store",
+              "One record per global id, connections as records",
+              "Records update; directives or updaters change connections",
+              "You can adopt its conventions: global ids, a `node` field, connections and a compiler step"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hourglass-half'></i> <strong>Fetch policies are loading states</strong>\n\nA fetch policy answers two questions: may the first render use the cache, and does a request go out anyway?"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "UI state",
+            "Apollo `fetchPolicy`",
+            "urql `requestPolicy`",
+            "Relay `fetchPolicy`"
+          ],
+          "rows": [
+            [
+              "Cache if complete, else spinner and request (default)",
+              "`cache-first`",
+              "`cache-first`",
+              "`store-or-network`"
+            ],
+            [
+              "Cached data now, refreshed in the background",
+              "`cache-and-network`",
+              "`cache-and-network`",
+              "`store-and-network`"
+            ],
+            [
+              "Always wait for the server",
+              "`network-only`",
+              "`network-only`",
+              "`network-only`"
+            ],
+            [
+              "Cache only, never a request",
+              "`cache-only`",
+              "`cache-only`",
+              "`store-only`"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The background-refresh row hides most bugs. Apollo returns cached `data` with `loading: true` (`networkStatus` 1), so `if (loading) return <Spinner />` throws away data you already have: render `data` first with a small refreshing hint. urql reports that moment as `fetching: false` with `stale: true`, and Relay renders from the store without suspending. Apollo's `network-only` still writes to the cache; `no-cache` does not.\n\n\"Stale\" is a decision, not a clock. Apollo Client and Graphcache keep data until it is overwritten, evicted or invalidated, and Relay treats it as fresh unless it was invalidated or is older than an optional expiration time. A cached and a network result racing for one list is a separate bug: see [the stale search race](/incidents/stale-search-race) and [async race conditions](/javascript/trivia/js-async-race-conditions)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bolt'></i> <strong>Optimistic updates and rollback</strong>\n\nAn optimistic update writes a guessed result before the server answers, and all three clients keep it in a layer above confirmed data:\n\n1. On mutate, the guess goes into a new layer and every view reading those records re-renders.\n2. When the server answers, the layer is removed and the real result is written.\n3. When it fails, the layer is removed and nothing replaces it, so views fall back to confirmed data: that is the rollback.\n\nApollo Client and Relay replay pending layers over new data; Graphcache pauses queries that could overwrite optimistic data and reverts its layers together. For a create, give the guess a temporary id (`Project:temp-1`) and let the list update run for it: Apollo calls `update` for the guess and again for the real result, Graphcache runs your updater on the guess, and Relay applies connection directives to it.\n\nTwo traps: a temporary id must never leave the cache (a link to `/projects/temp-1` breaks once the layer is gone), and a value computed from the store, like `likes + 1`, can overcount while two optimistic mutations overlap. Relay's docs suggest an optimistic updater there. The [data model guide](/guides/system-design-blueprint/state-data) covers rollback at system design level."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a normalizer you can run in Node</strong>\n\nThe module below applies the four rules. It walks the response rather than the query document and takes root-field arguments from a plain object, enough to reproduce every bug above. Each comment shows what Node 22 printed."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// normalize.mjs: a teaching normalizer, not a library. Node 18 or later.\nconst sortKeys = (args) =>\n  Object.fromEntries(Object.entries(args).sort(([a], [b]) => (a < b ? -1 : 1)));\n\n// A root field is stored under its name plus its arguments: projects({\"status\":\"ACTIVE\"}).\n// A policy with keyArgs keeps only the arguments that pick a different list.\nexport function fieldKey(name, args = {}, policy) {\n  const kept = policy?.keyArgs\n    ? Object.fromEntries(Object.entries(args).filter(([arg]) => policy.keyArgs.includes(arg)))\n    : args;\n  return Object.keys(kept).length ? `${name}(${JSON.stringify(sortKeys(kept))})` : name;\n}\n\nconst identify = (obj) =>\n  typeof obj.__typename === 'string' && obj.id != null ? `${obj.__typename}:${obj.id}` : null;\n\nfunction writeValue(store, value) {\n  if (Array.isArray(value)) return value.map((item) => writeValue(store, item));\n  if (value === null || typeof value !== 'object') return value;\n  const fields = {};\n  for (const [name, child] of Object.entries(value)) fields[name] = writeValue(store, child);\n  const key = identify(value);\n  if (key === null) return fields; // no identity: a copy embedded in the parent\n  store[key] = { ...store[key], ...fields }; // same key: merge, incoming fields win\n  return { __ref: key };\n}\n\nexport function writeResult(store, data, { args = {}, policies = {}, root = 'ROOT_QUERY' } = {}) {\n  const parent = (store[root] ??= {});\n  for (const [name, value] of Object.entries(data)) {\n    const policy = policies[name];\n    const key = fieldKey(name, args[name], policy);\n    const incoming = writeValue(store, value);\n    parent[key] = policy?.merge ? policy.merge(parent[key], incoming, args[name] ?? {}) : incoming;\n  }\n  return store;\n}\n\n// A read follows a selection: true for a scalar, an object for a sub-selection.\n// Any missing field makes the read incomplete, which is a cache miss.\nexport function read(store, selection, { args = {}, policies = {} } = {}) {\n  let complete = true;\n  const pick = (value, sel) => {\n    if (value === undefined) {\n      complete = false;\n      return undefined;\n    }\n    if (value === null || sel === true) return value;\n    if (Array.isArray(value)) return value.map((item) => pick(item, sel));\n    const record = value.__ref ? store[value.__ref] : value;\n    if (record === undefined) {\n      complete = false;\n      return undefined;\n    }\n    return Object.fromEntries(Object.entries(sel).map(([name, sub]) => [name, pick(record[name], sub)]));\n  };\n  const data = {};\n  for (const [name, sub] of Object.entries(selection)) {\n    data[name] = pick(store.ROOT_QUERY?.[fieldKey(name, args[name], policies[name])], sub);\n  }\n  return { data, complete };\n}"
+        },
+        {
+          "type": "text",
+          "text": "Write the sidebar result and a rename. Both views read one record, and a never-fetched field makes a read incomplete:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "import { read, writeResult } from './normalize.mjs';\n\nconst store = {};\nconst SIDEBAR = { projects: { id: true, name: true, owner: { id: true, name: true } } };\nconst active = { args: { projects: { status: 'ACTIVE' } } };\nconst ada = { __typename: 'User', id: 'u1', name: 'Ada' };\nwriteResult(store, {\n  projects: [\n    { __typename: 'Project', id: '7', name: 'Checkout v2', owner: ada },\n    { __typename: 'Project', id: '9', name: 'Search revamp', owner: ada },\n  ],\n}, active); // the store shown in Deeper Explanation\n\nconst DETAIL = { project: { id: true, name: true } };\nconst detail = { args: { project: { id: '7' } } };\nwriteResult(store, { project: { __typename: 'Project', id: '7', name: 'Checkout v2' } }, detail);\nwriteResult(store, { renameProject: { __typename: 'Project', id: '7', name: 'Checkout v3' } }, { root: 'ROOT_MUTATION' });\nread(store, SIDEBAR, active).data.projects[0].name; // 'Checkout v3'\nread(store, DETAIL, detail).data.project.name; // 'Checkout v3'\nread(store, { projects: { id: true, dueDate: true } }, active).complete; // false"
+        },
+        {
+          "type": "text",
+          "text": "Bug 1, a selection without `id`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const FEED = { activity: { id: true, text: true, actor: { name: true } } };\nwriteResult(store, {\n  activity: [{ __typename: 'Event', id: 'e1', text: 'renamed Checkout', actor: { __typename: 'User', name: 'Ada' } }],\n});\nwriteResult(store, { updateUser: { __typename: 'User', id: 'u1', name: 'Ada L.' } }, { root: 'ROOT_MUTATION' });\nread(store, SIDEBAR, active).data.projects[0].owner.name; // 'Ada L.'\nread(store, FEED).data.activity[0].actor.name; // 'Ada'\nstore['Event:e1'].actor; // { __typename: 'User', name: 'Ada' }"
+        },
+        {
+          "type": "text",
+          "text": "Bug 2, a created project. The partial `owner` merges into `User:u1` and keeps its name:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "writeResult(store, {\n  createProject: { __typename: 'Project', id: '12', name: 'Billing', owner: { __typename: 'User', id: 'u1' } },\n}, { root: 'ROOT_MUTATION' });\n'Project:12' in store; // true\nread(store, SIDEBAR, active).data.projects.map((p) => p.id); // ['7', '9']\nstore['User:u1'].name; // 'Ada L.'"
+        },
+        {
+          "type": "text",
+          "text": "Bug 3, pages: default keys, `keyArgs` alone, `keyArgs` with a merge function, and a key that is too narrow:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const project = (id, name) => ({ __typename: 'Project', id, name });\nconst page1 = { projects: [project('7', 'Checkout v3'), project('9', 'Search revamp')] };\nconst page2 = { projects: [project('12', 'Billing'), project('15', 'Audit log')] };\nconst at = (offset, status = 'ACTIVE') => ({ projects: { status, offset, limit: 2 } });\n\nconst a = {};\nwriteResult(a, page1, { args: at(0) });\nwriteResult(a, page2, { args: at(2) });\nObject.keys(a.ROOT_QUERY);\n// ['projects({\"limit\":2,\"offset\":0,\"status\":\"ACTIVE\"})', 'projects({\"limit\":2,\"offset\":2,\"status\":\"ACTIVE\"})']\n\nconst keyOnly = { projects: { keyArgs: ['status'] } };\nconst b = {};\nwriteResult(b, page1, { args: at(0), policies: keyOnly });\nwriteResult(b, page2, { args: at(2), policies: keyOnly });\nb.ROOT_QUERY; // { 'projects({\"status\":\"ACTIVE\"})': [{ __ref: 'Project:12' }, { __ref: 'Project:15' }] }\n\nconst paged = {\n  projects: {\n    keyArgs: ['status'], // which list\n    merge(existing = [], incoming, { offset = 0 }) { // where in that list\n      const merged = existing.slice();\n      incoming.forEach((item, i) => {\n        merged[offset + i] = item;\n      });\n      return merged;\n    },\n  },\n};\nconst c = {};\nwriteResult(c, page1, { args: at(0), policies: paged });\nwriteResult(c, page2, { args: at(2), policies: paged });\nwriteResult(c, page2, { args: at(2), policies: paged }); // a repeated page changes nothing\nread(c, { projects: { id: true } }, { args: at(0), policies: paged }).data.projects.map((p) => p.id);\n// ['7', '9', '12', '15']\n\nconst tooNarrow = { projects: { keyArgs: [], merge: paged.projects.merge } };\nconst d = {};\nwriteResult(d, page1, { args: at(0), policies: tooNarrow });\nwriteResult(d, { projects: [project('3', 'Old site')] }, { args: at(0, 'ARCHIVED'), policies: tooNarrow });\nd.ROOT_QUERY; // { projects: [{ __ref: 'Project:3' }, { __ref: 'Project:9' }] }"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Common pitfalls</strong>\n\nWeak answers to avoid:\n\n- \"The cache stores each query's response.\" That describes a document cache. A normalized cache stores entities and uses the query only to read them.\n- \"`keyArgs: false` fixes pagination.\" Not without a merge function, and dropping a real filter from the key mixes different lists.\n- \"Use `network-only` everywhere.\" It pays a spinner on every visit and still leaves a mounted list stale after a create.\n- \"Optimistic UI is a cache write plus a manual undo.\" The client keeps the guess in a removable layer; writing it into confirmed data yourself is what makes rollback hard.\n- `if (loading) return <Spinner />` with `cache-and-network`, which hides cached data."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Follow-up questions</strong>\n\nLikely follow-ups, with the answer to give:\n\n- \"How do you delete an item?\" Remove the record and its references. Apollo: `cache.evict({ id: cache.identify(project) })`, then `cache.gc()`; list fields skip the dangling reference when read. Graphcache: `cache.invalidate({ __typename: 'Project', id })`. Relay: `@deleteRecord` on the returned id, or `@deleteEdge` for chosen connections.\n- \"Two components run the same query at once: how many requests?\" One. Apollo Client (`queryDeduplication`, on by default) and urql share an in-flight request between identical operations, the idea behind the [fetchWithCache debug lab](/javascript/debug/js-debug-async-race).\n- \"Is a stale list the same as a stale closure?\" No. A [stale closure](/react/trivia/react-stale-state-closures) reads an old render's variables, a stale list is old data in the store, and a race is an older response arriving last, which [useEffect data fetching](/react/trivia/react-useeffect-purpose) guards against."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-09",
+    "publishedAt": "2026-12-09",
+    "seo": {
+      "title": "GraphQL cache normalization: interview answer",
+      "description": "Interview answer on GraphQL cache normalization: entity keys, why new items miss lists, pagination merges, fetch policies and optimistic rollback."
+    },
+    "incidentCard": {
+      "title": "Infinite Scroll Cache Check",
+      "scenario": "An infinite-scroll project table uses Apollo Client with keyArgs: ['status'] on Query.projects. When page 2 loads, the rows of page 1 vanish. What is the fix?",
+      "options": [
+        {
+          "id": "keep-keyargs-add-offset-merge",
+          "label": "Keep status as the only key argument and add a merge function that places incoming items by offset, for example offsetLimitPagination(['status'])."
+        },
+        {
+          "id": "switch-to-network-only",
+          "label": "Switch the query to the network-only fetch policy, so every page comes fresh from the server and the cache no longer drops rows."
+        },
+        {
+          "id": "remove-keyargs-per-page",
+          "label": "Remove keyArgs, so Apollo caches each page under its own offset and limit and the earlier pages stay in the cache."
+        }
+      ],
+      "correctOptionId": "keep-keyargs-add-offset-merge",
+      "rereadPrompt": "Not quite. network-only still writes every page into the same field, so page 2 still replaces page 1, and without keyArgs each page is stored separately, so the table never grows. Reread Bug 3: pages that overwrite each other."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can describe how a GraphQL client stores entities and lists, and explain the three classic stale-UI bugs: records that never merge, a created item missing from a list, and pages that overwrite each other.",
+      "tests": [
+        "How __typename plus id, references and argument-keyed root fields turn a response into records",
+        "Why an entity update reaches every view while list membership needs a refetch, a cache write or a connection directive",
+        "How keyArgs, merge functions, fetch policies and optimistic layers change what the user sees"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-graphql-client-cache-normalization.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-graphql-client-cache-normalization.json",
+      "primaryKeyword": "graphql cache normalization",
+      "searchIntent": "A developer or candidate wants to know how a GraphQL client cache such as Apollo Client, urql or Relay stores data, and why created items, pagination and partial selections leave the UI stale.",
+      "readerPromise": "You can explain how a normalized cache turns a response into records, references and argument-keyed fields, reproduce the three common cache bugs with a small normalizer, and pick a fix, a cache type and a fetch policy for each case.",
+      "uniqueAngle": "Vendor-neutral and built on a normalizer of about 60 lines that runs in Node: each bug is reproduced in plain JavaScript first, then mapped to the matching Apollo Client 4.3, urql 5 with Graphcache 9, and Relay 21 API.",
+      "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

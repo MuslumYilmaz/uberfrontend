@@ -1,0 +1,156 @@
+{
+  "contentId": "js-graphql-client-cache-normalization",
+  "tech": "javascript",
+  "query": "how GraphQL client cache normalization works",
+  "reviewedAt": "2026-12-09",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "manual",
+    "greatFrontendRelevant": true
+  },
+  "competitors": [
+    {
+      "label": "Apollo Client Docs: Caching in Apollo Client",
+      "url": "https://www.apollographql.com/docs/react/caching/overview",
+      "category": "canonical_docs",
+      "selectionReason": "The official overview of the most widely used normalized GraphQL cache; it is the page the natural query and most interview answers point to for how entities, cache ids and references work.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "This is a short overview page, and Apollo covers lists, mutations and pagination on separate pages that this review does not count. Against the page itself the wins are fair and come from three different things: our page ties normalization to the create-then-stale-list and paging bugs candidates meet, ships a runnable normalizer with printed results, and answers the next questions (keyArgs without merge, too-narrow keys) that the overview never reaches.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Appending automatically would often be wrong: the project might be archived, sort last, or belong on page three.",
+          "The cache knows what a project is, not where it belongs."
+        ],
+        "actionableExamples": [
+          "Each comment shows what Node 22 printed.",
+          "Both views read one record, and a never-fetched field makes a read incomplete"
+        ],
+        "followUpConfusion": [
+          "Key arguments say which list (status, sort, search text); paging arguments say where in it (offset and limit, or first and after).",
+          "Drop a real filter from the key and the reverse happens: archived and active pages share one array."
+        ]
+      },
+      "theirStrengths": [
+        "Clear four-step account of normalization (identify, generate a cache id, replace with references, store) with sequence diagrams for a cache miss and a cache hit, and an official, versioned source of truth for Apollo's default id rule."
+      ],
+      "theirGaps": [
+        "Says nothing about lists after a mutation, pagination, optimistic updates or fetch policies; the reader learns how data is stored but not why a created item or a second page leaves the UI wrong."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The scenarios are a Star Wars query (people sharing a homeworld) and a book query shown as a miss then a hit, plus a note about local state and Devtools; there is no create, delete, paging or loading-state situation a developer would debug in production."
+        ],
+        "actionableExamples": [
+          "Gives a worked count (three people and two planets become five stored objects) and diagrams, but no runnable code and no write or update example; the reader cannot reproduce a bug from the page."
+        ],
+        "followUpConfusion": [
+          "Notes that an object without an id or _id stays nested in its parent and that matching ids merge field by field; it does not mention the stale copy this leaves behind, key arguments, or merge functions."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "urql Docs: Graphcache Normalized Caching",
+      "url": "https://urql.dev/docs/graphcache/normalized-caching/",
+      "category": "canonical_docs",
+      "selectionReason": "The official explanation of the second major normalized cache; it covers links and records tables, embedded keys and the cases that need an updater, which the draft maps to Graphcache. Text read from the page's source file in the urql repository because the site fetch returned only the title.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "urql's page is strong on how Graphcache stores data and on the mutation-updates-a-list case, so the use-case criterion stays a tie. Ours wins examples because it gives a runnable normalizer and each bug reproduced with printed values, where urql shows configuration snippets. It wins follow-ups because it walks the wrong answers (the missing id copy, pages that overwrite each other, the temporary id leak, cached data hidden by a spinner) that urql's page does not reach.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Each comment shows what Node 22 printed.",
+          "Both views read one record, and a never-fetched field makes a read incomplete"
+        ],
+        "followUpConfusion": [
+          "The background-refresh row hides most bugs.",
+          "a temporary id must never leave the cache"
+        ]
+      },
+      "theirStrengths": [
+        "Explains Graphcache's links and records tables, sorted-argument field keys and embedded keys such as Todo:1.image precisely, and also covers deterministic updates (layers and commutativity) for optimistic data and out-of-order results."
+      ],
+      "theirGaps": [
+        "Pagination, fetch policies and empty lists are absent or deferred to other pages; the addTodo updater implies why a created item is not added to a list but never says so, and there is no comparison with other clients."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Grounds the model in real situations: entities shared across queries, a mutation that must update a list in another query (the addTodo updater with updateQuery), optimistic updates, flicker when optimistic data flips back, and results that arrive out of order; this is close to our scope, and its out-of-order and flicker material is more specific than ours."
+        ],
+        "actionableExamples": [
+          "Shows config-style snippets (a uuid key function, a Proxy key generator, a Query.todo resolver, an addTodo updater) with no runnable harness or printed results, so a reader cannot reproduce a stale list or a lost page from the page."
+        ],
+        "followUpConfusion": [
+          "Warns about missing key fields, unintended embedded entities and optimistic flicker, but does not walk through the wrong answers a candidate would give: no pages overwriting each other, no keys that are too narrow, no temporary id or loading-state trap."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a short paragraph in the optimistic updates section on out-of-order results and flicker: a query result sent before a mutation can land after it and briefly show old data, Graphcache orders results in layers by the order operations started so a late result cannot overwrite newer data, and the practical rule for any client is to treat response order as unreliable and refetch the affected queries once the mutation settles. Verify the Graphcache layer behavior at version 9.0.3 before shipping."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "GreatFrontEnd: GraphQL Interview Questions: From Queries to Caching (2026)",
+      "url": "https://www.greatfrontend.com/blog/graphql-interview-questions",
+      "category": "interview_prep",
+      "selectionReason": "A GreatFrontEnd interview guide with the same interview intent. Its caching answer (question 13) covers normalization by type name and id, Apollo's default keys and a mutation response that omits an id; questions 14 to 16 cover mutation payloads, optimistic UI and cursor pagination. Fetches return HTTP 429, so it was read in the browser on 2026-12-09.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The guide answers 30 GraphQL questions, and caching is one short answer among them. Use cases stay a tie: its cart, product listing and multi-screen mutation scenarios are as realistic as our project tracker. The two wins come from different things: our page ships a runnable normalizer and client code for each bug where the guide has no cache code, and it explains the cache traps (keys without a merge function, the empty-list blind spot, background refresh hiding data) that the guide names in a clause or not at all.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The Apollo version writes the project into the one list it belongs to",
+          "It walks the response rather than the query document and takes root-field arguments from a plain object, enough to reproduce every bug above."
+        ],
+        "followUpConfusion": [
+          "The usual first fix, dropping paging arguments from the key, makes it worse without a merge function: page 2 writes the same field and replaces page 1.",
+          "Its blind spot is an empty list, which carries no typename",
+          "The background-refresh row hides most bugs."
+        ]
+      },
+      "theirStrengths": [
+        "Puts the client contract around the cache in one place: what a mutation should return (the changed entity, list metadata and user errors), the visible states of an optimistic update, and cursor pagination that dedupes by id, each tied to a product screen.",
+        "States plainly that GraphQL defines no client caching and that correctness depends on stable ids, selected fields, field arguments, the pagination merge policy and the mutation response."
+      ],
+      "theirGaps": [
+        "The caching answer is three short paragraphs with no code: no cache configuration, update function, key arguments or merge function, and no reason why a created item does not reach a list.",
+        "Nothing on document versus normalized caches, fetch policies as loading states, or how an optimistic layer rolls back inside the cache."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Frames caching through product screens: a product loaded by a list query and by a detail query shares one cache entity, a cart quantity is shown at once and rolled back when stock, price or permission rules reject it, and a scenario prompt has one mutation update several screens."
+        ],
+        "actionableExamples": [
+          "Gives GraphQL operation samples, including a mutation payload that returns the changed product, its saved count and user errors so cards, the detail page and a counter can update, but no client cache code a reader could run or adapt."
+        ],
+        "followUpConfusion": [
+          "Lists what cache correctness depends on and names one trap, a mutation response without the id; it does not explain why a created item is missing from a list, why pages overwrite each other under shared keys, or how a fetch policy shows cached data while it refreshes."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a follow-up on what a mutation should return: the changed entity with its id, any affected counts and user errors, so every screen updates without a refetch; the guide shows this with a saved counter, and our page only implies it in the CREATE_PROJECT comment."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

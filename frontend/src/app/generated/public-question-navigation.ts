@@ -1300,6 +1300,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
+    "route": "/javascript/trivia/js-graphql-client-cache-normalization"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How does html2canvas work, and why isn't its output a real screenshot?",
     "route": "/javascript/trivia/js-html2canvas-how-it-works"
   },
