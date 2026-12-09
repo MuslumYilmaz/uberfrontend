@@ -166,3 +166,8 @@ PKCE
 exfiltrate
 exfiltrated
 exfiltrates
+autolinker
+deriveds
+oasdiff
+prismjs
+Tsonga

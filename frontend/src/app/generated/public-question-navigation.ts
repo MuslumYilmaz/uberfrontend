@@ -184,6 +184,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "angular",
     "kind": "trivia",
+    "title": "Prism.js in Angular with SSR: how do you highlight code without hydration mismatches?",
+    "route": "/angular/trivia/angular-prism-syntax-highlighting-ssr-hydration"
+  },
+  {
+    "tech": "angular",
+    "kind": "trivia",
     "title": "RxJS tap vs map in Angular: side effects vs transformation (with real examples)",
     "route": "/angular/trivia/rxjs-tap-vs-map-angular-when-to-use"
   },
@@ -1408,6 +1414,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Mocked API, contract test or E2E: which catches a breaking API change?",
+    "route": "/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Mocks vs Stubs vs Spies (Test Doubles) in JavaScript",
     "route": "/javascript/trivia/js-mock-vs-stub-vs-spy"
   },
@@ -1494,6 +1506,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Streaming Platform Caching Architecture: CDN, HTTP Cache, and Frontend Delivery",
     "route": "/javascript/trivia/content-delivery-caching-strategies-streaming"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Svelte 5 runes vs React hooks vs Vue refs: derived state, effects and stale async results",
+    "route": "/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs"
   },
   {
     "tech": "javascript",

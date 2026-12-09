@@ -1,0 +1,155 @@
+{
+  "contentId": "js-svelte-runes-vs-react-hooks-vs-vue-refs",
+  "tech": "javascript",
+  "query": "svelte runes vs react hooks",
+  "reviewedAt": "2026-12-09",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A web search on 2026-12-09 found no greatfrontend.com page that compares Svelte runes, React hooks and Vue refs. The nearest pages are its Svelte question list (stores, bindings, reactivity basics) and its React interview playbook (hooks, dependency arrays, stale closures), each covering one framework, and the offline sitemap audit (docs/audits/greatfrontend-sitemap-2026-10-11.md) lists no cross-framework reactivity page and says the site canonicalises its Vue and Svelte variants away. The site also refuses automated fetches, so its text could not be read; the three chosen pages are the closer matches for the intent."
+  },
+  "competitors": [
+    {
+      "label": "Svelte Docs: $effect",
+      "url": "https://svelte.dev/docs/svelte/$effect",
+      "category": "canonical_docs",
+      "selectionReason": "The official reference for the rune this page is built around; it states what an effect tracks, how teardown works and when to use $derived instead.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "The docs are the authority on Svelte-only behavior and keep the follow-up criterion tied. The page here is stronger on the other two because it takes one search widget with two named bugs through all three frameworks and ends in a pick, while the $effect page has no fetch, cancellation or cross-framework example at all.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The filtered list was copied into state by an effect and drifted out of sync, and after fast typing, an older response replaced newer results.",
+          "Shipping inside the React app (React), a Vue platform team (Vue), or nobody willing to own a third framework (whichever the team knows best)."
+        ],
+        "actionableExamples": [
+          "Each sample fixes it in three parts: abort the superseded request in cleanup",
+          "Name the two bugs and show each framework fixes them the same way: derive, then abort and guard."
+        ]
+      },
+      "theirStrengths": [
+        "Authoritative and precise on effect semantics: synchronous-only tracking, batching after the DOM update, dependencies re-evaluated on every run, and the rule to prefer $derived for computed values, with a linked-inputs example that removes two syncing effects."
+      ],
+      "theirGaps": [
+        "Single-framework reference with no React or Vue mapping; its examples (canvas repaint, interval, chat autoscroll, pending counter) include no network request, and the page gives no guidance on cancelling or ignoring a superseded fetch."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Lists effects for third-party libraries, canvas drawing and network requests, and shows canvas repaint, an interval timer and a chat autoscroll; these are realistic UI cases, but none is framed as a bug to diagnose or a framework decision."
+        ],
+        "actionableExamples": [
+          "Small isolated snippets per feature (teardown with setInterval, effect.pre, effect.root, the spent and left inputs rewritten with function bindings); no fetch example and no stale-response fix."
+        ],
+        "followUpConfusion": [
+          "Strong Svelte-specific traps: reads after await or inside setTimeout are not tracked, mutating an object property does not re-run an effect that reads only the object, conditional reads change the dependency set, and teardowns can see outdated values. It does not map any of them to React or Vue."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one sentence to the Svelte side of the race section saying a teardown runs with the values from its own run, so a teardown that must read the latest state needs an explicit read of it (check the wording against the $effect docs at the pinned Svelte version).",
+          "Add one sentence that an effect reading a $state object re-runs on reassignment but not on a property mutation, next to the $state.raw row of the Tracking Traps table."
+        ]
+      }
+    },
+    {
+      "label": "Minh Vo: Svelte 5 Runes vs React Hooks, A Comparison",
+      "url": "https://minhvo.is-a.dev/blogs/svelte-5-runes-vs-react-hooks-a-comparison",
+      "category": "tutorial_reference",
+      "selectionReason": "A search for the natural query returns this long article, which builds a searchable product list in React and Svelte 5 and covers data fetching, pitfalls and testing.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Their article is broader (form validation, data fetching with a query library, real-time cursors, testing), which keeps the use-case criterion level. On the shared product-list feature the page here is more correct: their fetch examples never cancel or order requests, and they claim Svelte has no stale-closure problem, while this page shows that an async callback in Svelte or Vue reads the live value and React's snapshot is the reason the same line needs no capture.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The second bug is a race: responses arrive out of order, and the older one lands last.",
+          "Each sample fixes it in three parts: abort the superseded request in cleanup"
+        ],
+        "followUpConfusion": [
+          "What async callbacks see: the live value (Svelte, Vue) or the render's snapshot (React)?",
+          "Returns the value from the render that created the callback, a stale closure if the callback outlives it"
+        ]
+      },
+      "theirStrengths": [
+        "Wider real-world spread: form validation, data fetching with a 5-minute stale time and dependent queries, real-time cursor sharing over WebSocket, debounce hooks versus composable runes, and Vitest and Jest tests for each framework."
+      ],
+      "theirGaps": [
+        "Compares only React and Svelte, with no Vue; published June 2024, before Svelte 5 was stable. The Svelte fetch effects return no cleanup, so an in-flight request is not aborted and out-of-order responses can overwrite newer data. It says Svelte avoids stale closures entirely, which ignores the read-after-await trap in $effect."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Frames form validation, a cached user-then-posts fetch, WebSocket collaboration and a product filter, and ends with when to choose each (React for ecosystem and hiring, Svelte for dashboards and real-time UIs); more varied cases than our single search widget, though shallower on each."
+        ],
+        "actionableExamples": [
+          "Many complete snippets (counter, context, product list, validation, fetch, debounce, tests), but the fetch example has no abort, no response ordering and no error handling, so the code does not fix the race it would meet in production."
+        ],
+        "followUpConfusion": [
+          "Pitfall table covers the missing useEffect dependency (stale closure, exhaustive-deps), context re-renders, objects recreated in render, an effect used for derived values and a forgotten $state; nothing on reads after await, on cleanup that ignores stale responses, or on the live-versus-snapshot difference."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a short paragraph on two realistic neighbours of the search widget: a WebSocket or timer subscription that reuses the same cleanup slot in all three frameworks, and shared state in a module (.svelte.js) versus a custom hook or composable; also say when a query library replaces the hand-written race fix."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "OpenReplay: Reactivity in React, Vue, Angular and Svelte",
+      "url": "https://blog.openreplay.com/reactivity-react-vue-angular-svelte/",
+      "category": "tutorial_reference",
+      "selectionReason": "March 2026 comparison that covers React, Vue and Svelte 5 reactivity models side by side and ranks for runes-versus-hooks style queries; the closest cross-framework overview that includes Vue.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The OpenReplay piece is a clear concept overview with a comparison table, but it has no scenario, one Svelte snippet (a counter with a derived value and an effect) and no coverage of cleanup, async reads or races. The page here wins each criterion on different grounds: a concrete widget with two bugs, a full sample per framework, and named weak answers and traps.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "You are rebuilding a product-search widget that partner storefronts embed on their own pages.",
+          "The team knows React and Vue, and two of its four engineers have used Svelte."
+        ],
+        "actionableExamples": [
+          "Name the two bugs and show each framework fixes them the same way: derive, then abort and guard.",
+          "Fixing the race with a longer debounce instead of cancellation and a guard."
+        ],
+        "followUpConfusion": [
+          "Weak: \"Svelte, because it has no virtual DOM and is faster.\" A slogan that ignores both bugs in the prompt.",
+          "Claiming one model \"never re-renders\" or is \"faster\" without saying what work a keystroke triggers."
+        ]
+      },
+      "theirStrengths": [
+        "Clear explanation of coarse- versus fine-grained reactivity, a quick comparison table across four frameworks, and an honest trade-off section: coarse systems are harder to break, fine-grained ones fail silently when you destructure a reactive proxy or signal."
+      ],
+      "theirGaps": [
+        "Overview level: no cleanup, stale closure, async or race coverage; code limited to a Svelte counter and an Angular signals snippet, with none for React or Vue."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Only broad guidance by framework (React for flexibility and ecosystem, Vue for a gentle curve, Angular for enterprise apps, Svelte for the smallest output); no concrete application or debugging situation."
+        ],
+        "actionableExamples": [
+          "One Svelte example with a state, a derived double and an effect that logs on change, plus a short Angular signals snippet; nothing reusable for a real feature in React or Vue."
+        ],
+        "followUpConfusion": [
+          "FAQ answers whether fine-grained always performs better, whether models can be mixed, Zone.js and rune versus the old reactive syntax; the destructuring warning is the only trap, and it says nothing about async behavior or stale values."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

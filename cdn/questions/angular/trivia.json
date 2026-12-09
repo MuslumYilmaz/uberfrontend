@@ -8312,5 +8312,268 @@
       "correctOptionId": "memoized-selectors-should-own-derived-read-models",
       "rereadPrompt": "Not quite. The important idea is that selectors are the memoized read-model layer. When you push filtering, sorting, and VM construction into selectors, components stay simpler and Angular avoids extra recalculation when the selector inputs did not actually change."
     }
+  },
+  {
+    "id": "angular-prism-syntax-highlighting-ssr-hydration",
+    "title": "Prism.js in Angular with SSR: how do you highlight code without hydration mismatches?",
+    "description": "Prism rewrites the DOM that hydration expects to find untouched. Strong answers give Prism an element Angular does not own, highlight after render in the browser only, set `Prism.manual` before Prism's core loads, and weigh a brief flash of plain code against heavier pre-highlighted HTML. Tested on Angular 21.2.25 with Prism 1.30.0.",
+    "type": "trivia",
+    "technology": "angular",
+    "difficulty": "intermediate",
+    "tags": [
+      "ssr",
+      "hydration",
+      "directives",
+      "signals",
+      "change-detection",
+      "security",
+      "xss",
+      "performance"
+    ],
+    "importance": 3,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\nSyntax highlighting in Angular with Prism.js survives SSR and hydration when three rules hold:\n\n1. The server sends the code as plain, escaped text inside an element that has no children in the template, so Angular never owns the nodes Prism replaces.\n2. Prism runs only in the browser, after Angular renders: from `afterRenderEffect`, or `afterNextRender` for code that never changes. Neither runs on the server or during prerendering.\n3. `Prism.manual` is `true` before Prism's core loads, so Prism's automatic pass cannot rewrite server HTML before hydration claims it.\n\nThe interview version: \"Prism rewrites the DOM; hydration expects the server DOM untouched. I give Prism an element Angular does not own, run it after render in the browser only, and choose between a brief flash of plain code and heavier pre-highlighted HTML.\"\n\nTested on Angular 21.2.25 with Prism 1.30.0, the current npm release, and checked against the Angular 22.3.2 source. The APIs used are stable since Angular 20."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bolt'></i> <strong>Why Prism and hydration collide</strong>\n\nHydration walks the server DOM in template order and claims nodes instead of creating them. The text of `{{ snippet }}` becomes a node Angular keeps and updates later. `Prism.highlightElement()` reads the element's `textContent`, builds `<span class=\"token ...\">` markup and assigns it through `innerHTML`, discarding those nodes.\n\nPrism can also strike first. When a browser bundle loads Prism without `Prism.manual`, Prism schedules `Prism.highlightAll()` for the next animation frame: the \"third-party script that changes the DOM before hydration\" from the Angular hydration guide. Whether it lands before or after hydration depends on timing. We ran each variant through a server render and hydration in Chromium:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What touched the code",
+            "Dev build",
+            "Production build"
+          ],
+          "rows": [
+            [
+              "Prism's automatic pass ran first, because a 100 ms async app initializer delayed bootstrap",
+              "NG0500 \"expected a text node but found `<span>`\", bootstrap fails",
+              "No error. The binding points at a node Prism created, and later updates never show"
+            ],
+            [
+              "`highlightElement` in a directive constructor in the browser, before hydration claimed the text",
+              "NG0500, bootstrap fails",
+              "The same silent failure"
+            ],
+            [
+              "Prism after hydration on interpolated text (`afterNextRender`, or the automatic pass when bootstrap won the race)",
+              "No error",
+              "First render looks right; updates go to a detached text node"
+            ],
+            [
+              "Prism after hydration on an element whose children the directive writes",
+              "No error, server nodes reused, updates re-highlighted",
+              "The same"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Production builds skip the node check (it sits behind `ngDevMode` in 21.2.25 and in 22.3.2), which is why this bug \"works\" in production and fails in development."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>Three fixes and what each costs</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Fix",
+            "What you write",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Highlight after render, browser only",
+              "The directive in the Example section",
+              "Plain code is visible until hydration finishes, then the colors appear. Prism and its grammars ship in the client bundle."
+            ],
+            [
+              "Skip hydration for one component",
+              "`host: { ngSkipHydration: 'true' }` on the component that renders the block",
+              "Only component hosts accept it (NG0504 elsewhere). Angular discards that component's server DOM and renders it again (in our run every node inside was new), so DOM reuse is lost, and interpolated text that Prism replaces still goes stale. The docs call it a last resort."
+            ],
+            [
+              "Highlight on the server or at build time",
+              "`Prism.highlight()` in a pure pipe bound with `[innerHTML]`, or HTML from a build script",
+              "No flash. The HTML was about 6 times the escaped text in our samples (1.5 times gzipped). The sanitizer runs on every binding, and hydration rebuilt the element's children once. A pipe that also runs in the browser still ships Prism; only build-time HTML keeps it out. DOM plugins such as line numbers never run."
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "One cost hides in the first row. Prism's themes style `pre[class*=\"language-\"]` (padding, margin, background), and `highlightElement` adds that class to the parent `<pre>` in the browser. With the Tomorrow theme, a `<pre>` without the class grew from 48 to 80 px when Prism ran. Put the class on the `<pre>` in your template and the server HTML is already laid out as Prism leaves it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-shield-halved'></i> <strong>The XSS boundary</strong>\n\n- `textContent` never parses markup. The server serializes the code as escaped text, so a `</code>` inside a sample arrives as characters, not as a closing tag, and Prism reads it back as text.\n- `Prism.highlight()` escapes `&` and `<` in and between tokens. It leaves `>` and quotes, which is safe in element content, and attributes that `wrap` hooks add get only `\"` escaped. It escapes; it never sanitizes.\n- `highlightElement()` assigns `innerHTML` itself, so Angular's sanitizer never sees that string and Prism's escaping is the whole defense. Plugins that turn code into markup move the line: autolinker turns URLs and Markdown links in comments into `<a>` elements, and keep-markup preserves elements already inside the code. Keep them off for code you do not control.\n- `[innerHTML]` is sanitized by Angular. Prism's core output (spans with classes) passed unchanged with no dev-mode warning; `style` attributes would be stripped. Reserve `bypassSecurityTrustHtml` for HTML your own build produced.\n\nDOMPurify still has three jobs: code that arrives as HTML (Markdown or CMS output), which you sanitize before inserting and then highlight; pre-highlighted HTML from a pipeline you do not control; and Trusted Types. Under `require-trusted-types-for 'script'`, Prism's own `innerHTML` assignment throws a TypeError; in our test a default policy that runs DOMPurify let it through (your `trusted-types` directive must allow `default`). Background: [escaping vs sanitizing](/javascript/trivia/js-escape-vs-sanitize) and [DOM XSS sinks](/javascript/trivia/js-xss-dom-sinks)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>Re-highlighting under OnPush and zoneless, without loops</strong>\n\n`afterRenderEffect` tracks the signals it reads. The directive reads `code()` and `language()`, so the effect runs after the first render and then only after renders in which one of them changed. DOM writes do not notify Angular, so highlighting never schedules another pass: in our run, one change meant one highlight.\n\nThis holds under OnPush (the default since Angular 22) and zoneless change detection (the default since Angular 21), because new values arrive through the parent's template binding. If the parent writes a plain field from a subscription, neither the text nor the colors update. That is an [OnPush staleness bug](/angular/trivia/angular-onpush-change-detection-debugging-real-bug), not a Prism bug; asynchronous writes to plain fields were the most common blocker in the [OnPush readiness report](/research/angular-onpush-readiness).\n\nThree ways to build a loop:\n\n- An `afterRenderEffect` that writes a signal it also reads. Angular reran ours ten times in one tick, then threw NG0103 in dev; production stops at the same cap silently.\n- A `MutationObserver` that re-highlights the element on `childList` changes. Prism's own write triggers it again; ours ran until a guard stopped it at 50.\n- `afterEveryRender` with an unconditional highlight: it runs after every render of the whole app.\n\nPlain `effect()` is the wrong tool too: the docs say it runs before Angular updates the DOM; `afterRenderEffect` runs after."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gauge-high'></i> <strong>Grammar imports, the autoloader and bundle size</strong>\n\n- `import Prism from 'prismjs'` loads the core plus markup, CSS, C-like and JavaScript. Other grammars are separate imports that must follow the grammars they extend (`components.json` lists them); loading `prism-tsx` before `prism-jsx` and `prism-typescript` threw.\n- Prism 1.x is CommonJS with a global. The Angular CLI warns that `prismjs` \"is not ESM\" until you list it in `allowedCommonJsDependencies`, which also covers `prismjs/components/...`.\n- `Prism.manual` needs its own module, imported first: imports are hoisted, so an assignment in the same file runs after Prism has scheduled its pass. The `data-manual` attribute does not help, because inside a bundle Prism cannot see which `<script>` loaded it.\n- The autoloader plugin fetches a missing grammar as a `<script>` when a block first needs it, then highlights the block again. Inside a bundle its path stays relative: a page under `/docs/` requested `/docs/components/prism-rust.min.js` and got a 404. Set `Prism.plugins.autoloader.languages_path` to an absolute URL you serve. It costs a request per language, a `script-src` CSP entry and a second repaint, and it does nothing on the server.\n- To keep Prism out of the initial bundle without losing server HTML, wrap below-the-fold blocks in `@defer (hydrate on viewport)`. Incremental hydration is on by default in Angular 22 and needs `withIncrementalHydration()` in 21. In our 21.2.25 build, the server HTML kept the plain code and Prism arrived as its own chunk when the block scrolled into view. A `@defer` without a hydrate trigger renders only its placeholder on the server.\n\nSizes for Prism 1.30.0, minified and then gzipped:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What",
+            "Gzipped"
+          ],
+          "rows": [
+            [
+              "`prismjs` main entry: core, markup, CSS, C-like, JavaScript",
+              "7.1 KB"
+            ],
+            [
+              "Core only",
+              "3.1 KB"
+            ],
+            [
+              "TypeScript, JSON, Bash grammars",
+              "0.6, 0.3 and 3.0 KB"
+            ],
+            [
+              "Autoloader plugin",
+              "2.4 KB"
+            ],
+            [
+              "Every grammar file in the package",
+              "201 KB"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a directive that hydrates cleanly</strong>\n\nInstall `prismjs` and `@types/prismjs`, then add a theme and the CommonJS allowance to the build options in `angular.json`:"
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "\"styles\": [\"node_modules/prismjs/themes/prism-tomorrow.css\", \"src/styles.css\"],\n\"allowedCommonJsDependencies\": [\"prismjs\"]"
+        },
+        {
+          "type": "text",
+          "text": "Two small modules decide when and what Prism loads:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// prism-manual.ts: Prism reads window.Prism.manual once, when its core first runs.\n// It has to be a separate module: imports are hoisted, so an assignment written\n// in prism.ts itself would run after Prism had already scheduled its automatic pass.\nObject.assign(globalThis, { Prism: { manual: true } });"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// prism.ts: the only module that imports Prism; it decides which grammars ship.\nimport './prism-manual';\nimport Prism from 'prismjs'; // core plus markup, css, clike and javascript\nimport 'prismjs/components/prism-typescript'; // extends javascript, so it comes after the core\nimport 'prismjs/components/prism-json';\nimport 'prismjs/components/prism-bash';\n\nexport type PrismLanguage = 'markup' | 'css' | 'javascript' | 'typescript' | 'json' | 'bash';\nexport { Prism };"
+        },
+        {
+          "type": "text",
+          "text": "The directive writes the children of `<code>` through host bindings and highlights after render:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// prism-highlight.directive.ts\nimport { Directive, ElementRef, afterRenderEffect, computed, inject, input } from '@angular/core';\nimport { Prism, type PrismLanguage } from './prism';\n\n@Directive({\n  selector: 'code[prism]',\n  host: {\n    '[class]': 'languageClass()', // Prism reads the grammar from this class\n    '[textContent]': 'code()', // escaped plain text: what the server sends and crawlers read\n  },\n})\nexport class PrismHighlight {\n  readonly code = input.required<string>();\n  readonly language = input<PrismLanguage>('typescript');\n\n  protected readonly languageClass = computed(() => `language-${this.language()}`);\n  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);\n\n  constructor() {\n    // Never runs on the server or during prerendering. In the browser it runs after\n    // the first render, then only after a render in which code or language changed.\n    afterRenderEffect({\n      write: () => {\n        this.code(); // read both inputs so the effect tracks them\n        this.language();\n        Prism.highlightElement(this.host.nativeElement);\n      },\n    });\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "Use it with the language class on the `<pre>` too:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// snippet-demo.component.ts\nimport { ChangeDetectionStrategy, Component, signal } from '@angular/core';\nimport { PrismHighlight } from './prism-highlight.directive';\n\n@Component({\n  selector: 'app-snippet-demo',\n  imports: [PrismHighlight],\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <pre class=\"language-typescript\"><code prism [code]=\"snippet()\" language=\"typescript\"></code></pre>\n    <button type=\"button\" (click)=\"next()\">Next sample</button>\n  `,\n})\nexport class SnippetDemo {\n  protected readonly snippet = signal(`const total: number = items.length;`);\n\n  protected next(): void {\n    // Rendered as text, never parsed as HTML.\n    this.snippet.set(`const html = '<img src=x onerror=\"alert(1)\">';`);\n  }\n}"
+        },
+        {
+          "type": "text",
+          "text": "In this setup the server HTML carried `<code prism=\"\" language=\"typescript\" class=\"language-typescript\">` with escaped text, hydration reused the server nodes, and each change caused exactly one highlight with no change in the size of the `<pre>`. Three notes:\n\n- The directive is standalone by default. For code that never changes, `afterNextRender({ write: ... })` does the job once.\n- The line-numbers plugin reads computed styles, and line heights when lines wrap, right after it inserts its markup. If you enable it, use the `mixedReadWrite` phase instead of `write`.\n- With decorator inputs, the same split works in `ngOnChanges` behind an `isPlatformBrowser` check. Do not highlight in `ngAfterViewInit` too: in our run that highlighted every block twice on first render.\n\nFor build-time HTML, the same call runs in Node, where `loadLanguages` resolves dependencies (Prism's docs warn against it inside a bundler):"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// highlight-content.mjs: a build step that stores highlighted HTML next to the source text.\nimport Prism from 'prismjs';\nimport loadLanguages from 'prismjs/components/index.js';\n\nloadLanguages(['typescript', 'tsx']); // tsx pulls in jsx in the right order\n\nexport function toHtml(code, language) {\n  return Prism.highlight(code, Prism.languages[language], language);\n}"
+        },
+        {
+          "type": "text",
+          "text": "Inside the app, a pure pipe produces the same string on the server and in the browser:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// prism-html.pipe.ts\nimport { Pipe, type PipeTransform } from '@angular/core';\nimport { Prism, type PrismLanguage } from './prism';\n\n@Pipe({ name: 'prismHtml' })\nexport class PrismHtmlPipe implements PipeTransform {\n  transform(code: string, language: PrismLanguage): string {\n    return Prism.highlight(code, Prism.languages[language], language);\n  }\n}\n// <pre class=\"language-typescript\"><code class=\"language-typescript\" [innerHTML]=\"snippet() | prismHtml: 'typescript'\"></code></pre>"
+        },
+        {
+          "type": "text",
+          "text": "Prism's escaping, run in Node against 1.30.0:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "Prism.highlight(`'</code><img src=x onerror=\"alert(1)\">' // a & b > c`, Prism.languages.javascript, 'javascript');\n// <span class=\"token string\">'&lt;/code>&lt;img src=x onerror=\"alert(1)\">'</span> <span class=\"token comment\">// a &amp; b > c</span>"
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common pitfalls</strong>\n\nWeak answers interviewers hear, and why they fail:\n\n- \"Call `Prism.highlightAll()` in `ngAfterViewInit` behind `isPlatformBrowser`.\" It scans the whole document, rewrites code elements other components own, and repeats for every component that does it.\n- \"Interpolate the code inside `<code>` and let Prism color it.\" The first render looks right; every later update is lost.\n- \"Highlight in the constructor; the browser check makes it SSR-safe.\" The check keeps Prism off the server. It does not stop NG0500.\n- \"Put `ngSkipHydration` on the `<code>` element.\" That throws NG0504: only component hosts accept it.\n- \"Pass Prism's output through `bypassSecurityTrustHtml` to quiet the sanitizer.\" That removes the only check on whatever reaches the pipe.\n- \"Name the input `lang`.\" A static `lang=\"ts\"` also lands in the DOM as the global `lang` attribute, which screen readers use to choose pronunciation, and `ts` is the language code for Tsonga. That is why the directive's input is `language`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n**\"Why does the code block flash or jump right after hydration?\"** The server sends plain text and the colors arrive after hydration. If the `<pre>` lacks the language class, the theme's padding and background arrive then too, so the block jumps. Put the class on the `<pre>`; to remove the flash entirely, pre-highlight on the server or at build time.\n\n**\"It throws NG0500 in development, but production looks fine. Is it?\"** No. Production skips the check and binds to whatever node is there, so later updates to that text never appear. Find the early writer, usually Prism's automatic pass or a constructor, set `Prism.manual`, and give Prism an element Angular does not own.\n\n**\"Where does `ngSkipHydration` go, and what does it cost?\"** On the component that renders the block, never on a plain element. The block is still server-rendered, but Angular discards that DOM and renders it again, trading the mismatch for a re-render.\n\n**\"Is binding Prism's output with `[innerHTML]` safe?\"** With Angular's sanitizer on, yes: the spans and classes survive, and anything a plugin adds still goes through the sanitizer. The risk starts when you bypass it.\n\n**\"Your highlight effect runs ten times and Angular reports NG0103. Why?\"** It writes a signal it also reads, so each run dirties it again. Keep render effects to DOM writes and derive state with `computed()`. Background: [lifecycle hooks and DOM work](/angular/trivia/angular-lifecycle-constructor-oninit-afterviewinit-dom) and [change detection strategies](/angular/trivia/angular-change-detection-strategies).\n\n**\"How do you keep Prism off the critical path?\"** Import only the grammars you render, put below-the-fold blocks behind `@defer (hydrate on viewport)`, and pre-highlight static content at build time so the browser gets CSS and no Prism code."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-09",
+    "publishedAt": "2026-12-09",
+    "seo": {
+      "title": "Prism.js, Angular SSR and hydration: interview answer",
+      "description": "Interview answer: highlight code with Prism.js in Angular SSR without NG0500 or stale text, with a tested directive, the XSS boundary and each fix's cost."
+    },
+    "incidentCard": {
+      "title": "Prism Hydration Check",
+      "scenario": "A docs page interpolates the sample into the code element and calls Prism.highlightElement() from afterNextRender. Development builds show no error and the first render looks right, but in production, picking another sample leaves the old code on screen. What is the fix?",
+      "options": [
+        {
+          "id": "skip-hydration-on-code-element",
+          "label": "Add ngSkipHydration to the code element, so hydration leaves Prism's markup alone and later updates reach the block again."
+        },
+        {
+          "id": "directive-owns-children-rehighlight",
+          "label": "Stop interpolating inside the code element. Let a directive write the text through a textContent host binding, so Prism replaces nodes Angular does not track, and re-highlight in afterRenderEffect when the code changes."
+        },
+        {
+          "id": "detect-changes-then-highlight-all",
+          "label": "Call detectChanges() after the sample changes and then Prism.highlightAll(), so Angular writes the new text first and Prism colors it again."
+        }
+      ],
+      "correctOptionId": "directive-owns-children-rehighlight",
+      "rereadPrompt": "Not quite. Hydration keeps the interpolated text node, Prism replaces it, and every later update goes to the detached node. ngSkipHydration on a plain element throws NG0504, and highlightAll rescans the whole page. Reread the table in Why Prism and hydration collide and the Example."
+    },
+    "interviewFocus": {
+      "summary": "This Angular interview question tests whether you can explain why a DOM-mutating library clashes with hydration, choose a fix by what it costs, and keep the highlighter XSS-safe and free of render loops under OnPush and zoneless.",
+      "tests": [
+        "Why Prism's automatic pass or a constructor highlight causes NG0500 in development and silent stale text in production",
+        "What highlighting after render, ngSkipHydration and pre-highlighted HTML each cost",
+        "Where Prism's own innerHTML write bypasses Angular's sanitizer, and how a render effect avoids NG0103 loops"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/angular-prism-syntax-highlighting-ssr-hydration.md",
+      "competitorReview": "content-reviews/trivia/angular/angular-prism-syntax-highlighting-ssr-hydration.json",
+      "primaryKeyword": "syntax highlighting in Angular with Prism.js",
+      "searchIntent": "A developer wants Prism.js highlighting in an Angular app that uses SSR or prerendering, sees NG0500, stale code after updates, or a flash of plain code, and wants a correct directive plus the trade-offs between the fixes.",
+      "readerPromise": "You can ship a Prism directive that hydrates cleanly and stays XSS-safe, explain why the naive versions break, and choose between client, skip-hydration and build-time highlighting by their measured costs.",
+      "uniqueAngle": "Every failure mode on the page was reproduced with Angular 21.2.25 and Prism 1.30.0 in a real server render followed by hydration in Chromium, including dev NG0500 versus silent production staleness, Prism's automatic pass racing hydration, and the layout shift from the pre class.",
+      "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]
