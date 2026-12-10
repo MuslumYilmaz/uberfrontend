@@ -832,7 +832,7 @@
   },
   {
     "id": "css-box-model",
-    "title": "Why is this element wider than its width? box-sizing and the box model",
+    "title": "What does box-sizing: border-box do? The CSS box model, explained",
     "technology": "css",
     "companies": [
       "amazon",
@@ -845,7 +845,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 5,
-    "description": "Debug CSS sizing through the overflow bug: under content-box, width sizes the content and padding plus border are added outside it, so a 300px box renders 344px. border-box fixes it, margins stay outside either way and collapse vertically. The box model as a debugging tool, not a definition.",
+    "description": "The box model is content, padding, border and margin. box-sizing decides what width means: content-box, the default, sizes the content only; border-box includes padding and border. Debug CSS sizing through the overflow bug: under content-box, width sizes the content and padding plus border are added outside it, so a 300px box renders 344px. border-box fixes it, margins stay outside either way and collapse vertically. The box model as a debugging tool, not a definition.",
     "answer": {
       "blocks": [
         {
@@ -933,8 +933,8 @@
     ],
     "updatedAt": "2026-10-12",
     "seo": {
-      "title": "Why an Element Is Wider Than Its Width: box-sizing",
-      "description": "Debug CSS sizing: width plus padding and border overflow under content-box, border-box fixes it, margins collapse. The box model as an overflow debugging tool."
+      "title": "box-sizing: border-box vs content-box (CSS Box Model)",
+      "description": "content-box sizes the content only and adds padding plus border outside it; border-box includes them. The CSS box model, with a 300px overflow bug."
     },
     "incidentCard": {
       "title": "Box Model Overflow Check",

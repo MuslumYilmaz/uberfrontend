@@ -721,7 +721,7 @@
     },
     "css-box-model": {
       "id": "css-box-model",
-      "title": "Why is this element wider than its width? box-sizing and the box model",
+      "title": "What does box-sizing: border-box do? The CSS box model, explained",
       "route": "/css/trivia/css-box-model",
       "kind": "trivia",
       "tech": "css",
@@ -1185,7 +1185,7 @@
     },
     "js-block-scoped-or-function-scoped": {
       "id": "js-block-scoped-or-function-scoped",
-      "title": "Is JavaScript block-scoped or function-scoped?",
+      "title": "What is the difference between var, let and const in JavaScript?",
       "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
       "kind": "trivia",
       "tech": "javascript",

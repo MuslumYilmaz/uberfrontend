@@ -3976,8 +3976,8 @@
     "access": "free",
     "updatedAt": "2026-01-30",
     "seo": {
-      "title": "Check Empty Object or Array in JavaScript",
-      "description": "Given a value, determine whether it is an empty object or array with clear handling for unsupported input types."
+      "title": "Check if an Object Is Empty in JavaScript (isEmpty)",
+      "description": "Check if an object or array is empty in JavaScript: Object.keys(obj).length === 0, Map and Set .size, and the traps. Then implement isEmpty() with tests."
     },
     "decisionGraphAsset": "assets/questions/javascript/decision-graphs/js-is-object-empty.v1.json"
   },

@@ -486,7 +486,7 @@ const DETAIL_CTA_OWNERSHIP_CASES = [
   {
     path: '/css/trivia/css-box-model',
     prepTestId: 'trivia-prep-entry',
-    h1: 'Why is this element wider than its width? box-sizing and the box model',
+    h1: 'What does box-sizing: border-box do? The CSS box model, explained',
     techHub: '/css/interview-questions',
     keepsCombinedHub: false,
   },

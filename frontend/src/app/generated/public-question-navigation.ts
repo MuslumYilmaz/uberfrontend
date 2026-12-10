@@ -448,6 +448,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "trivia",
+    "title": "What does box-sizing: border-box do? The CSS box model, explained",
+    "route": "/css/trivia/css-box-model"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
     "title": "What does display: flex do?",
     "route": "/css/trivia/css-display-flex"
   },
@@ -510,12 +516,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why is CSS position: sticky not working?",
     "route": "/css/trivia/css-position-sticky-not-working"
-  },
-  {
-    "tech": "css",
-    "kind": "trivia",
-    "title": "Why is this element wider than its width? box-sizing and the box model",
-    "route": "/css/trivia/css-box-model"
   },
   {
     "tech": "html",
@@ -1378,12 +1378,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "Is JavaScript block-scoped or function-scoped?",
-    "route": "/javascript/trivia/js-block-scoped-or-function-scoped"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "Is JavaScript static or dynamically typed?",
     "route": "/javascript/trivia/js-static-vs-dynamic-typing"
   },
@@ -1470,12 +1464,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Predict var Hoisting and Function Shadowing",
     "route": "/javascript/trivia/js-var-hoisting-shadowing-output"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)",
-    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any"
   },
   {
     "tech": "javascript",
@@ -1624,6 +1612,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is Promise.all, and how is it different from allSettled, race and any?",
+    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is prompt engineering, and how does it relate to frontend features?",
     "route": "/javascript/trivia/prompt-engineering-frontend"
   },
@@ -1680,6 +1674,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the difference between unit testing and integration testing?",
     "route": "/javascript/trivia/js-unit-vs-integration-testing"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between var, let and const in JavaScript?",
+    "route": "/javascript/trivia/js-block-scoped-or-function-scoped"
   },
   {
     "tech": "javascript",
@@ -1930,12 +1930,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "How does JSX get transformed, and why doesn’t React require it?",
-    "route": "/react/trivia/react-jsx-transform-and-why-not-required"
-  },
-  {
-    "tech": "react",
-    "kind": "trivia",
     "title": "How does Material UI's design system use the theme to decide the colors of its components?",
     "route": "/react/trivia/react-component-library-theming"
   },
@@ -1984,6 +1978,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
+    "title": "What are error boundaries in React, and what do they not catch?",
+    "route": "/react/trivia/react-error-boundaries-what-they-solve"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
     "title": "What are render props and how do they differ from HOCs?",
     "route": "/react/trivia/react-render-props-vs-hocs"
   },
@@ -1998,6 +1998,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What core problem does React solve, and what does it deliberately NOT solve?",
     "route": "/react/trivia/react-core-problem-and-non-goals"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What is JSX, and how does React transform it?",
+    "route": "/react/trivia/react-jsx-transform-and-why-not-required"
   },
   {
     "tech": "react",
@@ -2064,12 +2070,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
     "route": "/react/trivia/react-diffing-algorithm"
-  },
-  {
-    "tech": "react",
-    "kind": "trivia",
-    "title": "Why didn't my Error Boundary catch the error? Async, event handlers, and SSR",
-    "route": "/react/trivia/react-error-boundaries-what-they-solve"
   },
   {
     "tech": "react",

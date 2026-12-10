@@ -465,13 +465,17 @@
   },
   {
     "id": "react-jsx-transform-and-why-not-required",
-    "title": "How does JSX get transformed, and why doesn’t React require it?",
+    "title": "What is JSX, and how does React transform it?",
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 2,
-    "description": "JSX is syntax sugar, not something React runs. Babel or TypeScript compiles each JSX tag into a call to createElement, or to jsx and jsxs from react/jsx-runtime with the automatic runtime. React only needs the resulting element objects, so you can skip JSX and call those functions yourself. The production trade-off is tooling: the JSX setting must match across packages, and lint rules must not still expect React in scope.",
+    "description": "JSX is the HTML-like syntax inside React components, and a JSX file is a JavaScript file that contains it. JSX is syntax sugar, not something React runs. Babel or TypeScript compiles each JSX tag into a call to createElement, or to jsx and jsxs from react/jsx-runtime with the automatic runtime. React only needs the resulting element objects, so you can skip JSX and call those functions yourself. The production trade-off is tooling: the JSX setting must match across packages, and lint rules must not still expect React in scope.",
     "answer": {
       "blocks": [
+        {
+          "type": "text",
+          "text": "## What is JSX, and what is a .jsx file?\n\nJSX (JavaScript XML) is the HTML-like syntax you write inside React components: a <code>main</code> tag with a <code>className</code> attribute and <code>{user.name}</code> between the tags. Browsers cannot run it. A <code>.jsx</code> file is a plain JavaScript file that contains JSX, named that way so the build tool knows to compile it; TypeScript projects use <code>.tsx</code> for the same reason. Compiling turns each tag into a function call that returns a React element, a plain object that describes what to render. The rest of this answer follows that transform step by step and explains why React itself never needs JSX."
+        },
         {
           "type": "text",
           "text": "<strong>Core idea</strong><br><br>JSX is <em>not</em> something React executes. JSX is syntax that your build tool (Babel or TypeScript) compiles into plain JavaScript function calls that create React elements. React doesn’t require JSX because React only needs the <em>result</em>: a React element tree (plain JS objects) — and you can create those objects without JSX."
@@ -584,10 +588,10 @@
       "build",
       "basics"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-10",
     "seo": {
-      "title": "How is JSX transformed in React and do you need it?",
-      "description": "In React 17+, use the automatic JSX runtime: Babel or TypeScript compiles JSX into jsx and jsxs calls from react/jsx-runtime, so React never needs JSX."
+      "title": "What Is JSX? How React Transforms .jsx Files",
+      "description": "JSX is HTML-like syntax Babel or TypeScript compiles into jsx and jsxs calls from react/jsx-runtime. What a .jsx file is, and why React never needs it."
     },
     "incidentCard": {
       "title": "JSX Runtime Config Check",
@@ -4943,14 +4947,14 @@
   },
   {
     "id": "react-error-boundaries-what-they-solve",
-    "title": "Why didn't my Error Boundary catch the error? Async, event handlers, and SSR",
+    "title": "What are error boundaries in React, and what do they not catch?",
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
     "companies": [
       "walmart"
     ],
-    "description": "Error Boundaries isolate render-time crashes only. Explain why errors in event handlers, async callbacks, server-side rendering, and the boundary itself slip past them, what to do for each case, and how fallback UI plus monitoring fit together.",
+    "description": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. Error Boundaries isolate render-time crashes only. Explain why errors in event handlers, async callbacks, server-side rendering, and the boundary itself slip past them, what to do for each case, and how fallback UI plus monitoring fit together.",
     "answer": {
       "blocks": [
         {
@@ -5073,8 +5077,8 @@
     ],
     "updatedAt": "2026-10-12",
     "seo": {
-      "title": "Why Error Boundaries Miss Async and Event Errors",
-      "description": "Error Boundaries isolate render crashes only. Learn why async code, event handlers, SSR, and the boundary's own errors slip past them, and what to do instead."
+      "title": "React Error Boundaries: What They Catch and Miss",
+      "description": "An error boundary catches render, lifecycle and constructor errors below it and shows a fallback UI. It misses event handlers, async code, SSR and itself."
     },
     "incidentCard": {
       "title": "Error Boundary Coverage Root Cause Check",

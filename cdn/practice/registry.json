@@ -2268,6 +2268,27 @@
     "assetRef": "questions/css/trivia.json#css-pseudo-classes-elements"
   },
   {
+    "id": "css-box-model",
+    "family": "question",
+    "title": "What does box-sizing: border-box do? The CSS box model, explained",
+    "route": "/css/trivia/css-box-model",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "The box model is content, padding, border and margin. box-sizing decides what width means: content-box, the default, sizes the content only; border-box includes padding and border.",
+    "tags": [
+      "css",
+      "box-model",
+      "layout",
+      "basics",
+      "spacing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-10-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-box-model"
+  },
+  {
     "id": "css-display-flex",
     "family": "question",
     "title": "What does display: flex do?",
@@ -2509,27 +2530,6 @@
     "updatedAt": "2026-08-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-position-sticky-not-working"
-  },
-  {
-    "id": "css-box-model",
-    "family": "question",
-    "title": "Why is this element wider than its width? box-sizing and the box model",
-    "route": "/css/trivia/css-box-model",
-    "tech": "css",
-    "difficulty": "intermediate",
-    "summary": "Debug CSS sizing through the overflow bug: under content-box, width sizes the content and padding plus border are added outside it, so a 300px box renders 344px.",
-    "tags": [
-      "css",
-      "box-model",
-      "layout",
-      "basics",
-      "spacing"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/css/trivia.json#css-box-model"
   },
   {
     "id": "html-contact-form-labeled",
@@ -5986,29 +5986,6 @@
     "assetRef": "questions/javascript/trivia.json#js-browser-tabs-processes-threads"
   },
   {
-    "id": "js-block-scoped-or-function-scoped",
-    "family": "question",
-    "title": "Is JavaScript block-scoped or function-scoped?",
-    "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "JavaScript is both block-scoped and function-scoped depending on the declaration keyword.",
-    "tags": [
-      "scope",
-      "block-scope",
-      "function-scope",
-      "var",
-      "let",
-      "const",
-      "closures"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-block-scoped-or-function-scoped"
-  },
-  {
     "id": "js-static-vs-dynamic-typing",
     "family": "question",
     "title": "Is JavaScript static or dynamically typed?",
@@ -6850,26 +6827,6 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-product-of-others-and-rotate"
-  },
-  {
-    "id": "js-promise-combinators-all-allsettled-race-any",
-    "family": "question",
-    "title": "Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)",
-    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Promise combinators coordinate multiple async operations.",
-    "tags": [
-      "promise",
-      "async",
-      "concurrency",
-      "error-handling"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-promise-combinators-all-allsettled-race-any"
   },
   {
     "id": "js-promise-any",
@@ -8345,6 +8302,26 @@
     "assetRef": "questions/javascript/trivia.json#js-object-destructuring"
   },
   {
+    "id": "js-promise-combinators-all-allsettled-race-any",
+    "family": "question",
+    "title": "What is Promise.all, and how is it different from allSettled, race and any?",
+    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Promise combinators coordinate multiple async operations.",
+    "tags": [
+      "promise",
+      "async",
+      "concurrency",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-04-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-promise-combinators-all-allsettled-race-any"
+  },
+  {
     "id": "prompt-engineering-frontend",
     "family": "question",
     "title": "What is prompt engineering, and how does it relate to frontend features?",
@@ -8562,6 +8539,29 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-unit-vs-integration-testing"
+  },
+  {
+    "id": "js-block-scoped-or-function-scoped",
+    "family": "question",
+    "title": "What is the difference between var, let and const in JavaScript?",
+    "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "`var` is function-scoped and reads as `undefined` before its line; `let` and `const` are block-scoped and throw inside the temporal dead zone, and `const` cannot be reassigned.",
+    "tags": [
+      "scope",
+      "block-scope",
+      "function-scope",
+      "var",
+      "let",
+      "const",
+      "closures"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-block-scoped-or-function-scoped"
   },
   {
     "id": "js-null-coalescing-operator",
@@ -9850,27 +9850,6 @@
     "assetRef": "questions/react/trivia.json#react-phone-screen-search-bar-rehearsal"
   },
   {
-    "id": "react-jsx-transform-and-why-not-required",
-    "family": "question",
-    "title": "How does JSX get transformed, and why doesn’t React require it?",
-    "route": "/react/trivia/react-jsx-transform-and-why-not-required",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "JSX is syntax sugar, not something React runs. Babel or TypeScript compiles each JSX tag into a call to createElement, or to jsx and jsxs from react/jsx-runtime with the automatic runtime.",
-    "tags": [
-      "react",
-      "jsx",
-      "tooling",
-      "build",
-      "basics"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-jsx-transform-and-why-not-required"
-  },
-  {
     "id": "react-component-library-theming",
     "family": "question",
     "title": "How does Material UI's design system use the theme to decide the colors of its components?",
@@ -11083,6 +11062,26 @@
     "assetRef": "questions/react/coding.json#react-weekly-calendar"
   },
   {
+    "id": "react-error-boundaries-what-they-solve",
+    "family": "question",
+    "title": "What are error boundaries in React, and what do they not catch?",
+    "route": "/react/trivia/react-error-boundaries-what-they-solve",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. Error Boundaries isolate render-time crashes only.",
+    "tags": [
+      "react",
+      "error-handling",
+      "components",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-10-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-error-boundaries-what-they-solve"
+  },
+  {
     "id": "react-render-props-vs-hocs",
     "family": "question",
     "title": "What are render props and how do they differ from HOCs?",
@@ -11144,6 +11143,27 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-core-problem-and-non-goals"
+  },
+  {
+    "id": "react-jsx-transform-and-why-not-required",
+    "family": "question",
+    "title": "What is JSX, and how does React transform it?",
+    "route": "/react/trivia/react-jsx-transform-and-why-not-required",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "JSX is the HTML-like syntax inside React components, and a JSX file is a JavaScript file that contains it. JSX is syntax sugar, not something React runs.",
+    "tags": [
+      "react",
+      "jsx",
+      "tooling",
+      "build",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-jsx-transform-and-why-not-required"
   },
   {
     "id": "react-fiber-scheduling",
@@ -11381,26 +11401,6 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-diffing-algorithm"
-  },
-  {
-    "id": "react-error-boundaries-what-they-solve",
-    "family": "question",
-    "title": "Why didn't my Error Boundary catch the error? Async, event handlers, and SSR",
-    "route": "/react/trivia/react-error-boundaries-what-they-solve",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "Error Boundaries isolate render-time crashes only.",
-    "tags": [
-      "react",
-      "error-handling",
-      "components",
-      "best-practices"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-error-boundaries-what-they-solve"
   },
   {
     "id": "react-portals",

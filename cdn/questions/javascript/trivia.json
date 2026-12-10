@@ -876,8 +876,8 @@
   },
   {
     "id": "js-block-scoped-or-function-scoped",
-    "title": "Is JavaScript block-scoped or function-scoped?",
-    "description": "JavaScript is both block-scoped and function-scoped depending on the declaration keyword. Strong answers compare `var`, `let`, and `const` side by side, show loop-capture and switch-case pitfalls, and explain how TDZ fits into block scope.",
+    "title": "What is the difference between var, let and const in JavaScript?",
+    "description": "`var` is function-scoped and reads as `undefined` before its line; `let` and `const` are block-scoped and throw inside the temporal dead zone, and `const` cannot be reassigned. Strong answers compare `var`, `let`, and `const` side by side, show loop-capture and switch-case pitfalls, and explain how TDZ fits into block scope.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -904,7 +904,7 @@
       "blocks": [
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer first</strong>\n\nJavaScript is <strong>both</strong>, depending on what you declare with. That is the short answer. The real interview follow-up is which keyword created the binding, when <code>var</code> leaks across blocks, and why <code>let</code>/<code>const</code> can still throw before the declaration line because of the TDZ.\n\nSo the right interview answer is not one word. It is: <strong>'Both, depending on declaration keyword.'</strong>"
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer first</strong>\n\n<code>var</code> is function-scoped: it is visible across the whole function, ignores inner blocks, and reads as <code>undefined</code> before its line. <code>let</code> and <code>const</code> are block-scoped: they exist only inside the nearest braces and throw a <code>ReferenceError</code> before their line because of the temporal dead zone (TDZ). <code>const</code> also cannot be reassigned. So is JavaScript block-scoped or function-scoped? <strong>Both</strong>, depending on what you declare with. The real interview follow-up is which keyword created the binding, when <code>var</code> leaks across blocks, and why <code>let</code>/<code>const</code> can still throw before the declaration line because of the TDZ.\n\nSo the right interview answer is not one word. It is: <strong>'Both, depending on declaration keyword.'</strong>"
         },
         {
           "type": "list",
@@ -1004,10 +1004,10 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-04-10",
+    "updatedAt": "2026-12-10",
     "seo": {
-      "title": "JavaScript scope: var vs let vs const, TDZ, and loop bug pitfalls",
-      "description": "Learn whether JavaScript is block-scoped or function-scoped with var, let, const, TDZ follow-ups, switch-case pitfalls, and loop callback bugs."
+      "title": "var vs let vs const in JavaScript: Scope, Hoisting, TDZ",
+      "description": "var is function-scoped; let and const are block-scoped with a temporal dead zone. The differences, the loop callback trap and the switch pitfall."
     },
     "incidentCard": {
       "title": "Scope Bug Root-Cause Check",
@@ -6628,7 +6628,7 @@
   },
   {
     "id": "js-promise-combinators-all-allsettled-race-any",
-    "title": "Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)",
+    "title": "What is Promise.all, and how is it different from allSettled, race and any?",
     "description": "Promise combinators coordinate multiple async operations. all fails fast, allSettled always returns results, race resolves/rejects with the first settled promise, and any resolves with the first fulfilled promise (or rejects with AggregateError if all reject). Production answers map each one to partial-failure UIs, timeout guards, and fallback endpoints.",
     "type": "trivia",
     "technology": "javascript",
@@ -6737,8 +6737,8 @@
     "access": "free",
     "updatedAt": "2026-04-10",
     "seo": {
-      "title": "Promise combinators: all vs allSettled vs race vs any in production",
-      "description": "Choose Promise combinators by product behavior: fail-fast dependencies, partial-failure UIs, timeout guards, fallback mirrors, and AggregateError handling."
+      "title": "Promise.all vs allSettled vs race vs any in JavaScript",
+      "description": "Promise.all fails fast, allSettled reports every result, race takes the first settled, any the first fulfilled. Result shapes and when to use each."
     },
     "incidentCard": {
       "title": "Promise Combinator Choice Check",
