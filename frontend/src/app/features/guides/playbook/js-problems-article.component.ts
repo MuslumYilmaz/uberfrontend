@@ -177,6 +177,47 @@ import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-f
       color: var(--uf-text-primary);
       background: color-mix(in srgb, var(--uf-surface-alt) 86%, transparent);
     }
+    /* A phone reads each cheat sheet row as a card, with its column's name over the answer, rather than scrolling sideways. */
+    @media (max-width: 640px) {
+      .mini-table--cards thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      .mini-table--cards table,
+      .mini-table--cards tbody,
+      .mini-table--cards tr,
+      .mini-table--cards td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      .mini-table--cards tr {
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--uf-border-subtle);
+        border-radius: 8px;
+      }
+      .mini-table--cards td {
+        padding: 4px 0;
+        border: 0;
+      }
+      .mini-table--cards td:first-child {
+        font-weight: 600;
+      }
+      .mini-table--cards td:not(:first-child)::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--uf-text-secondary) 80%, transparent);
+      }
+    }
   `,
     template: `
   <fa-guide-shell
@@ -190,7 +231,7 @@ import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-f
     [readerPromise]="readerPromise || undefined"
   >
     <div class="freshness" data-testid="js-guide-freshness">
-      Last updated: June 2026 | Author: {{ editorialAuthor }}
+      Last updated: December 2026 | Author: {{ editorialAuthor }}
     </div>
 
     <p>
@@ -355,6 +396,86 @@ import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-f
       <li id="question-24"><a [routerLink]="['/javascript','coding','js-memoize-function']">Implement memoize with a clear cache-key policy.</a></li>
       <li id="question-25"><a [routerLink]="['/javascript','coding','js-create-lru-cache']">Build an LRU cache with bounded memory.</a></li>
     </ol>
+
+    <h2 id="javascript-interview-cheat-sheet">JavaScript interview cheat sheet</h2>
+    <p>
+      The short answers behind the questions above, one row per concept, for a last review before
+      the interview. Each topic links to a full explanation with examples and follow-up questions.
+    </p>
+    <div class="mini-table mini-table--cards" data-testid="js-guide-cheat-sheet">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="JavaScript interview cheat sheet">
+        <table>
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Short answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-equality-vs-strict-equality']"><code>==</code> vs <code>===</code></a></td>
+              <td data-label="Short answer"><code>===</code> compares value and type with no conversion. <code>==</code> converts types first, so <code>'1' == 1</code> is true, and <code>null == undefined</code> is true while neither equals <code>0</code>. Use <code>===</code> unless you mean <code>x == null</code>, which catches both.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-type-coercion']">Type coercion and falsy values</a></td>
+              <td data-label="Short answer">The falsy values are <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>''</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code>; everything else is truthy, <code>[]</code> and <code>&#123;&#125;</code> included. <code>+</code> with a string concatenates, so <code>1 + '2'</code> is <code>'12'</code>, while <code>'3' * 2</code> is <code>6</code>.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-check-data-type-with-typeof']"><code>typeof</code> checks</a></td>
+              <td data-label="Short answer"><code>typeof null</code> is <code>'object'</code>, a bug kept for compatibility, and arrays are objects too, so test <code>value === null</code> and <code>Array.isArray(value)</code>. <code>NaN</code> is the only value not equal to itself; test it with <code>Number.isNaN</code>.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-hoisting']"><code>var</code>, <code>let</code>, <code>const</code> and hoisting</a></td>
+              <td data-label="Short answer"><code>var</code> is function-scoped and reads as <code>undefined</code> before its line runs. <code>let</code> and <code>const</code> are block-scoped and throw a <code>ReferenceError</code> before their line: the temporal dead zone. <code>const</code> blocks reassignment, not changes to the object it holds.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-closures']">Closures</a></td>
+              <td data-label="Short answer">A function keeps access to the variables of the scope it was created in, even after that scope has returned. That gives you private state, factories and memoization; the classic trap is <code>var</code> in a loop, where every callback shares one variable.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-this-keyword']"><code>this</code></a></td>
+              <td data-label="Short answer">Set by the call: <code>obj.method()</code> gives <code>obj</code>, a plain call gives <code>undefined</code> in strict mode and the global object otherwise, <code>new</code> gives the new object, and <code>call</code>, <code>apply</code> and <code>bind</code> set it explicitly. Arrow functions have no <code>this</code> of their own and use the enclosing one.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-call-apply-bind']"><code>call</code>, <code>apply</code>, <code>bind</code></a></td>
+              <td data-label="Short answer"><code>fn.call(ctx, a, b)</code> and <code>fn.apply(ctx, [a, b])</code> run the function at once with <code>this</code> set to <code>ctx</code>. <code>fn.bind(ctx, a)</code> returns a new function with <code>this</code> and the leading arguments fixed, ready to pass as a callback.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-prototype-vs-proto']">Prototypes and <code>new</code></a></td>
+              <td data-label="Short answer">A property lookup that misses on an object continues up its prototype chain. <code>new F()</code> creates an object whose prototype is <code>F.prototype</code>, runs <code>F</code> with <code>this</code> bound to it and returns it, unless <code>F</code> returns another object.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-event-loop']">Event loop</a></td>
+              <td data-label="Short answer">Run the synchronous code, then empty the microtask queue (promise callbacks, <code>await</code> continuations, <code>queueMicrotask</code>), then take the next task, such as a timer or an event, and repeat. That is why a <code>setTimeout(fn, 0)</code> callback runs after promise callbacks queued in the same turn.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-promise-combinators-all-allsettled-race-any']">Promise combinators</a></td>
+              <td data-label="Short answer"><code>Promise.all</code> fulfils with every result in input order and rejects on the first rejection. <code>allSettled</code> waits for all of them and never rejects; <code>race</code> settles like the first one to settle; <code>any</code> fulfils with the first success and rejects with an <code>AggregateError</code> only when all of them reject.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-promises-async-await']"><code>async</code> and <code>await</code></a></td>
+              <td data-label="Short answer">An <code>async</code> function always returns a promise. <code>await</code> pauses only that function and resumes it as a microtask. Catch failures with <code>try</code>/<code>catch</code>, and start independent requests together with <code>Promise.all</code> instead of awaiting them one by one.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-map-filter-reduce']"><code>map</code>, <code>filter</code>, <code>reduce</code></a></td>
+              <td data-label="Short answer"><code>map</code> returns a new array of the same length, <code>filter</code> a new array of the items that pass a test, and <code>reduce</code> folds the array into one value. None of them changes the original array; pass <code>reduce</code> an initial value, because on an empty array without one it throws.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-shallow-vs-deep-copy']">Shallow vs deep copy</a></td>
+              <td data-label="Short answer">Spread, <code>Object.assign</code> and <code>slice</code> copy one level, so nested objects stay shared. <code>structuredClone</code> copies deeply, including <code>Map</code>, <code>Set</code>, <code>Date</code> and cycles, but throws on functions and DOM nodes; <code>JSON.parse(JSON.stringify(x))</code> drops functions and <code>undefined</code> and turns dates into strings.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','js-event-delegation']">Event delegation</a></td>
+              <td data-label="Short answer">One listener on a parent handles events that bubble up from its children, including children added later. Find the item with <code>event.target.closest(selector)</code> and check that the parent contains it; <code>focus</code> and <code>blur</code> do not bubble, so delegate <code>focusin</code> and <code>focusout</code>.</td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><a [routerLink]="['/javascript','trivia','debounce-vs-throttle-search-input']">Debounce vs throttle</a></td>
+              <td data-label="Short answer">Debounce waits until calls stop for a quiet period, then runs once: search inputs and autosave. Throttle runs at most once per interval while calls keep coming: scroll, resize and pointer moves.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <h2 id="worked-examples">Worked examples: how to narrate the hard parts</h2>
     <p>
