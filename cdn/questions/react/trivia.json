@@ -2875,7 +2875,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Props are inputs a component receives from its parent and does not change; state is data the component owns and updates itself. Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth). Cover common symptoms (stale UI, input jumps, infinite loops, memo bugs) and the correct patterns (single source of truth, controlled vs uncontrolled, derived state). Confusing state vs props leads to bugs and re-render issues. Test with prop changes and derived state updates.",
+    "description": "Props are inputs a component receives from its parent and must not modify; state is data the component owns and updates itself. Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth). Cover common symptoms (stale UI, input jumps, infinite loops, memo bugs) and the correct patterns (single source of truth, controlled vs uncontrolled, derived state). Confusing state vs props leads to bugs and re-render issues. Test with prop changes and derived state updates.",
     "answer": {
       "blocks": [
         {

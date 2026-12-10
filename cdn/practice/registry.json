@@ -8065,7 +8065,7 @@
     "route": "/javascript/trivia/sse-vs-websocket-real-time",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Server-Sent Events (SSE) let a server push a one-way stream of text events to the browser over a plain HTTP response, which the EventSource API reads and reconnects automatically.",
+    "summary": "Server-Sent Events (SSE) let a server push a one-way stream of text events to the browser over a plain HTTP response; the EventSource API reads it and reconnects automatically.",
     "tags": [
       "javascript",
       "real-time",
@@ -11217,7 +11217,7 @@
     "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
     "tech": "react",
     "difficulty": "intermediate",
-    "summary": "Props are inputs a component receives from its parent and does not change; state is data the component owns and updates itself.",
+    "summary": "Props are inputs a component receives from its parent and must not modify; state is data the component owns and updates itself.",
     "tags": [
       "react",
       "state",

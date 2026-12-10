@@ -325,7 +325,7 @@ const CRASH_7D_FALLBACKS: Record<string, Omit<PreviewQuestion, 'kind' | 'tech'>>
   },
   'js-promise-combinators-all-allsettled-race-any': {
     id: 'js-promise-combinators-all-allsettled-race-any',
-    title: 'Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)',
+    title: 'What is Promise.all, and how is it different from allSettled, race and any?',
     difficulty: 'intermediate',
     access: 'free',
   },
