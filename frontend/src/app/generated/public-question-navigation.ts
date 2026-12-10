@@ -610,7 +610,7 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "html",
     "kind": "trivia",
-    "title": "What are ARIA roles and why are they important in modern HTML?",
+    "title": "What are ARIA roles, and when should you use them?",
     "route": "/html/trivia/html-aria-roles"
   },
   {
@@ -1486,12 +1486,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
-    "route": "/javascript/trivia/sse-vs-websocket-real-time"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "Stack vs Queue in JavaScript (Differences + Implementation)",
     "route": "/javascript/trivia/js-queue-vs-stack"
   },
@@ -1552,6 +1546,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
+    "route": "/javascript/trivia/sse-vs-websocket-real-time"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What are the options (attributes) in a cookie?",
     "route": "/javascript/trivia/js-cookie-options"
   },
@@ -1588,8 +1588,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is a higher-order function in JavaScript?",
+    "route": "/javascript/trivia/js-higher-order-function"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is currying in JavaScript?",
     "route": "/javascript/trivia/js-currying"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is hoisting in JavaScript?",
+    "route": "/javascript/trivia/js-hoisting"
   },
   {
     "tech": "javascript",
@@ -1626,12 +1638,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the BigInt data type in JavaScript?",
     "route": "/javascript/trivia/js-bigint-data-type"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "What is the definition of a higher-order function?",
-    "route": "/javascript/trivia/js-higher-order-function"
   },
   {
     "tech": "javascript",
@@ -1776,12 +1782,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why does the spread copy still share nested objects? Spread vs rest",
     "route": "/javascript/trivia/js-spread-vs-rest-parameters"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "Why does var log undefined while let throws? Hoisting and the TDZ",
-    "route": "/javascript/trivia/js-hoisting"
   },
   {
     "tech": "javascript",
@@ -1984,14 +1984,14 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What are render props and how do they differ from HOCs?",
-    "route": "/react/trivia/react-render-props-vs-hocs"
+    "title": "What are forwardRef and useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref"
   },
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What bugs appear when state and props responsibilities are mixed?",
-    "route": "/react/trivia/react-mixing-state-and-props-responsibilities"
+    "title": "What are render props and how do they differ from HOCs?",
+    "route": "/react/trivia/react-render-props-vs-hocs"
   },
   {
     "tech": "react",
@@ -2014,14 +2014,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What is the significance of keys in lists in React?",
-    "route": "/react/trivia/react-keys-in-lists"
+    "title": "What is reconciliation in React, and how does the diffing algorithm work?",
+    "route": "/react/trivia/react-diffing-algorithm"
   },
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What is useImperativeHandle in React?",
-    "route": "/react/trivia/react-useimperativehandle-forwardref"
+    "title": "What is the difference between state and props in React?",
+    "route": "/react/trivia/react-mixing-state-and-props-responsibilities"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What is the significance of keys in lists in React?",
+    "route": "/react/trivia/react-keys-in-lists"
   },
   {
     "tech": "react",
@@ -2064,12 +2070,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why are React components expected to be pure functions of props and state?",
     "route": "/react/trivia/react-pure-function-of-props-and-state"
-  },
-  {
-    "tech": "react",
-    "kind": "trivia",
-    "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
-    "route": "/react/trivia/react-diffing-algorithm"
   },
   {
     "tech": "react",

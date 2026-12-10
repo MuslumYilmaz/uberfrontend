@@ -373,7 +373,7 @@ const CRASH_7D_FALLBACKS: Record<string, Omit<PreviewQuestion, 'kind' | 'tech'>>
   },
   'js-hoisting': {
     id: 'js-hoisting',
-    title: 'Why does var log undefined while let throws? Hoisting and the TDZ',
+    title: 'What is hoisting in JavaScript?',
     difficulty: 'intermediate',
     access: 'free',
   },

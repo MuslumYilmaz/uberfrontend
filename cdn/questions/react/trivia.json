@@ -2871,11 +2871,11 @@
   },
   {
     "id": "react-mixing-state-and-props-responsibilities",
-    "title": "What bugs appear when state and props responsibilities are mixed?",
+    "title": "What is the difference between state and props in React?",
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth). Cover common symptoms (stale UI, input jumps, infinite loops, memo bugs) and the correct patterns (single source of truth, controlled vs uncontrolled, derived state). Confusing state vs props leads to bugs and re-render issues. Test with prop changes and derived state updates.",
+    "description": "Props are inputs a component receives from its parent and does not change; state is data the component owns and updates itself. Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth). Cover common symptoms (stale UI, input jumps, infinite loops, memo bugs) and the correct patterns (single source of truth, controlled vs uncontrolled, derived state). Confusing state vs props leads to bugs and re-render issues. Test with prop changes and derived state updates.",
     "answer": {
       "blocks": [
         {
@@ -3010,8 +3010,8 @@
     ],
     "updatedAt": "2026-01-30",
     "seo": {
-      "title": "What happens when state and props responsibilities are mixed?",
-      "description": "Mixing state and props ownership creates multiple sources of truth, which leads to stale UI, reset bugs, and harder debugging."
+      "title": "Props vs State in React: Difference and Ownership Bugs",
+      "description": "Props are inputs owned by the parent; state is memory owned by the component. The difference, and the stale UI, input jump and loop bugs when they mix."
     }
   },
   {
@@ -3463,11 +3463,11 @@
   },
   {
     "id": "react-diffing-algorithm",
-    "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
+    "title": "What is reconciliation in React, and how does the diffing algorithm work?",
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Explain reconciliation through the remount bug: a changed element type, an unstable key, or a shifted position makes React discard a subtree and its state. Covers the Virtual DOM, the O(n) diffing heuristics, render vs commit, and the key mistakes behind form resets and wrong-row state.",
+    "description": "Reconciliation is how React decides, after a render, which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision. Explain reconciliation through the remount bug: a changed element type, an unstable key, or a shifted position makes React discard a subtree and its state. Covers the Virtual DOM, the O(n) diffing heuristics, render vs commit, and the key mistakes behind form resets and wrong-row state.",
     "answer": {
       "blocks": [
         {
@@ -3629,8 +3629,8 @@
       "shopee"
     ],
     "seo": {
-      "title": "Why React Remounts Instead of Updating: Keys and Type",
-      "description": "Explain reconciliation through the remount bug: changed element type, unstable keys, or position shifts make React discard state. Virtual DOM, diffing, commit."
+      "title": "React Reconciliation: How the Diffing Algorithm Works",
+      "description": "Reconciliation is how React decides what to keep, update or remount, using the diffing algorithm's O(n) heuristics. Keys, element type, render vs commit."
     },
     "incidentCard": {
       "title": "Diffing Identity Root Cause Check",
@@ -7088,7 +7088,7 @@
   },
   {
     "id": "react-useimperativehandle-forwardref",
-    "title": "What is useImperativeHandle in React?",
+    "title": "What are forwardRef and useImperativeHandle in React?",
     "description": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node. Before React 19 the ref arrived through forwardRef, React 19 passes it as a prop, and props stay the first choice for anything the parent should control.",
     "type": "trivia",
     "technology": "react",
@@ -7154,8 +7154,8 @@
     "access": "free",
     "updatedAt": "2026-12-01",
     "seo": {
-      "title": "useImperativeHandle in React: Expose Methods, Not DOM",
-      "description": "useImperativeHandle swaps the DOM node a parent ref gets for methods you choose, such as focus. forwardRef vs React 19 ref props, and when props win."
+      "title": "forwardRef and useImperativeHandle in React, Explained",
+      "description": "forwardRef passes a parent's ref into a component; useImperativeHandle decides what it receives, such as focus(). React 19 ref props, and when props win."
     },
     "incidentCard": {
       "title": "Imperative Handle Check",

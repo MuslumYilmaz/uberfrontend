@@ -2873,7 +2873,7 @@
   {
     "id": "html-aria-roles",
     "family": "question",
-    "title": "What are ARIA roles and why are they important in modern HTML?",
+    "title": "What are ARIA roles, and when should you use them?",
     "route": "/html/trivia/html-aria-roles",
     "tech": "html",
     "difficulty": "intermediate",
@@ -2887,7 +2887,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-aria-roles"
   },
@@ -7379,30 +7379,6 @@
     "assetRef": "questions/javascript/coding.json#js-array-sort"
   },
   {
-    "id": "sse-vs-websocket-real-time",
-    "family": "question",
-    "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
-    "route": "/javascript/trivia/sse-vs-websocket-real-time",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Practical SSE vs WebSocket comparison for frontend interviews: protocol behavior, reconnect strategy, infrastructure trade-offs, and architecture decisions for AI streaming, notifications, chat, and collaboration.",
-    "tags": [
-      "javascript",
-      "real-time",
-      "streaming",
-      "streams",
-      "architecture",
-      "http",
-      "api-calls",
-      "frontend-interview"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-02-16",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#sse-vs-websocket-real-time"
-  },
-  {
     "id": "js-queue-vs-stack",
     "family": "question",
     "title": "Stack vs Queue in JavaScript (Differences + Implementation)",
@@ -8083,6 +8059,30 @@
     "assetRef": "questions/javascript/trivia.json#js-classes"
   },
   {
+    "id": "sse-vs-websocket-real-time",
+    "family": "question",
+    "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
+    "route": "/javascript/trivia/sse-vs-websocket-real-time",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Server-Sent Events (SSE) let a server push a one-way stream of text events to the browser over a plain HTTP response, which the EventSource API reads and reconnects automatically.",
+    "tags": [
+      "javascript",
+      "real-time",
+      "streaming",
+      "streams",
+      "architecture",
+      "http",
+      "api-calls",
+      "frontend-interview"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#sse-vs-websocket-real-time"
+  },
+  {
     "id": "js-cookie-options",
     "family": "question",
     "title": "What are the options (attributes) in a cookie?",
@@ -8221,6 +8221,26 @@
     "assetRef": "questions/javascript/trivia.json#js-what-happens-when-you-type-a-url"
   },
   {
+    "id": "js-higher-order-function",
+    "family": "question",
+    "title": "What is a higher-order function in JavaScript?",
+    "route": "/javascript/trivia/js-higher-order-function",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A higher-order function accepts or returns functions, but the interview-level value is understanding why callbacks and composition depend on it and when extra abstraction becomes a pitfall.",
+    "tags": [
+      "callbacks",
+      "closure",
+      "functional-programming",
+      "functions"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-04-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
+  },
+  {
     "id": "js-currying",
     "family": "question",
     "title": "What is currying in JavaScript?",
@@ -8239,6 +8259,29 @@
     "updatedAt": "2026-04-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-currying"
+  },
+  {
+    "id": "js-hoisting",
+    "family": "question",
+    "title": "What is hoisting in JavaScript?",
+    "route": "/javascript/trivia/js-hoisting",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Hoisting is the engine registering declarations before it runs the code, so var, let, const, function and class names exist from the start of their scope.",
+    "tags": [
+      "hoisting",
+      "scope",
+      "variables",
+      "functions",
+      "temporal-dead-zone",
+      "let",
+      "const"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-hoisting"
   },
   {
     "id": "js-memoization",
@@ -8368,26 +8411,6 @@
     "updatedAt": "2026-04-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-bigint-data-type"
-  },
-  {
-    "id": "js-higher-order-function",
-    "family": "question",
-    "title": "What is the definition of a higher-order function?",
-    "route": "/javascript/trivia/js-higher-order-function",
-    "tech": "javascript",
-    "difficulty": "easy",
-    "summary": "A higher-order function accepts or returns functions, but the interview-level value is understanding why callbacks and composition depend on it and when extra abstraction becomes a pitfall.",
-    "tags": [
-      "callbacks",
-      "closure",
-      "functional-programming",
-      "functions"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
   },
   {
     "id": "js-equality-vs-strict-equality",
@@ -8933,29 +8956,6 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-spread-vs-rest-parameters"
-  },
-  {
-    "id": "js-hoisting",
-    "family": "question",
-    "title": "Why does var log undefined while let throws? Hoisting and the TDZ",
-    "route": "/javascript/trivia/js-hoisting",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Debug the three hoisting symptoms interviewers probe: var reads as undefined, let and const throw a ReferenceError inside the temporal dead zone, and function declarations run before their line.",
-    "tags": [
-      "hoisting",
-      "scope",
-      "variables",
-      "functions",
-      "temporal-dead-zone",
-      "let",
-      "const"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-hoisting"
   },
   {
     "id": "js-why-eval-function-considered-dangerous",
@@ -11082,6 +11082,28 @@
     "assetRef": "questions/react/trivia.json#react-error-boundaries-what-they-solve"
   },
   {
+    "id": "react-useimperativehandle-forwardref",
+    "family": "question",
+    "title": "What are forwardRef and useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node.",
+    "tags": [
+      "react",
+      "hooks",
+      "dom",
+      "focus",
+      "encapsulation",
+      "components"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-useimperativehandle-forwardref"
+  },
+  {
     "id": "react-render-props-vs-hocs",
     "family": "question",
     "title": "What are render props and how do they differ from HOCs?",
@@ -11101,27 +11123,6 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-props-vs-hocs"
-  },
-  {
-    "id": "react-mixing-state-and-props-responsibilities",
-    "family": "question",
-    "title": "What bugs appear when state and props responsibilities are mixed?",
-    "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth).",
-    "tags": [
-      "react",
-      "state",
-      "props",
-      "architecture",
-      "basics"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-mixing-state-and-props-responsibilities"
   },
   {
     "id": "react-core-problem-and-non-goals",
@@ -11187,6 +11188,50 @@
     "assetRef": "questions/react/trivia.json#react-fiber-scheduling"
   },
   {
+    "id": "react-diffing-algorithm",
+    "family": "question",
+    "title": "What is reconciliation in React, and how does the diffing algorithm work?",
+    "route": "/react/trivia/react-diffing-algorithm",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Reconciliation is how React decides, after a render, which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision.",
+    "tags": [
+      "react",
+      "rendering",
+      "diffing",
+      "performance",
+      "basics",
+      "reconciliation",
+      "virtual-dom"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-10-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-diffing-algorithm"
+  },
+  {
+    "id": "react-mixing-state-and-props-responsibilities",
+    "family": "question",
+    "title": "What is the difference between state and props in React?",
+    "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Props are inputs a component receives from its parent and does not change; state is data the component owns and updates itself.",
+    "tags": [
+      "react",
+      "state",
+      "props",
+      "architecture",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-01-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-mixing-state-and-props-responsibilities"
+  },
+  {
     "id": "react-keys-in-lists",
     "family": "question",
     "title": "What is the significance of keys in lists in React?",
@@ -11206,28 +11251,6 @@
     "updatedAt": "2026-10-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-keys-in-lists"
-  },
-  {
-    "id": "react-useimperativehandle-forwardref",
-    "family": "question",
-    "title": "What is useImperativeHandle in React?",
-    "route": "/react/trivia/react-useimperativehandle-forwardref",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node.",
-    "tags": [
-      "react",
-      "hooks",
-      "dom",
-      "focus",
-      "encapsulation",
-      "components"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-12-01",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-useimperativehandle-forwardref"
   },
   {
     "id": "react-function-treated-as-component-rules",
@@ -11378,29 +11401,6 @@
     "updatedAt": "2026-10-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-pure-function-of-props-and-state"
-  },
-  {
-    "id": "react-diffing-algorithm",
-    "family": "question",
-    "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
-    "route": "/react/trivia/react-diffing-algorithm",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "Explain reconciliation through the remount bug: a changed element type, an unstable key, or a shifted position makes React discard a subtree and its state.",
-    "tags": [
-      "react",
-      "rendering",
-      "diffing",
-      "performance",
-      "basics",
-      "reconciliation",
-      "virtual-dom"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-diffing-algorithm"
   },
   {
     "id": "react-portals",

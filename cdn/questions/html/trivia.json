@@ -2973,7 +2973,7 @@
   },
   {
     "id": "html-aria-roles",
-    "title": "What are ARIA roles and why are they important in modern HTML?",
+    "title": "What are ARIA roles, and when should you use them?",
     "technology": "html",
     "difficulty": "intermediate",
     "importance": 5,
@@ -2982,8 +2982,8 @@
     ],
     "description": "ARIA roles describe element purpose for assistive technologies. They improve accessibility when native semantics aren't available, but should not replace proper HTML tags. The common mistake is treating ARIA like a shortcut: roles can label a custom widget, but they do not add keyboard support, focus management, or state updates for you.",
     "seo": {
-      "title": "ARIA Roles in HTML: When They Help and When They Hurt",
-      "description": "Use ARIA roles only when native semantics are missing, compare native buttons with custom role-based controls, and avoid forgetting keyboard or state behavior."
+      "title": "ARIA Roles Explained: Role List and When to Use Them",
+      "description": "ARIA roles tell assistive technology what a custom element is. The role list by category, when a role is justified, and why native HTML comes first."
     },
     "answer": {
       "blocks": [
@@ -3016,6 +3016,56 @@
             ]
           ],
           "caption": "Core ARIA concepts"
+        },
+        {
+          "type": "text",
+          "text": "## The ARIA role list, by category\n\nWAI-ARIA 1.2 sorts its roles into five categories plus abstract roles; the table below splits the widget category into simple and composite widgets, because composite ones also need arrow-key navigation. Most roles duplicate a native HTML element, which is the point of the native-first rule: when the element in the last column exists, use it and the role comes for free, together with its keyboard behavior and states. The roles with no native equivalent, such as <code>tab</code>, <code>menuitem</code>, <code>tree</code> and <code>switch</code>, are the ones custom widgets actually need."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Category",
+            "Roles you will meet",
+            "Native HTML to reach for first"
+          ],
+          "rows": [
+            [
+              "<strong>Landmark</strong>",
+              "<code>banner</code>, <code>navigation</code>, <code>main</code>, <code>complementary</code>, <code>contentinfo</code>, <code>search</code>, <code>form</code>, <code>region</code>",
+              "Page-level <code>&lt;header&gt;</code> and <code>&lt;footer&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;search&gt;</code>, <code>&lt;form&gt;</code> and <code>&lt;section&gt;</code> with an accessible name"
+            ],
+            [
+              "<strong>Widget</strong>",
+              "<code>button</code>, <code>link</code>, <code>checkbox</code>, <code>radio</code>, <code>switch</code>, <code>textbox</code>, <code>searchbox</code>, <code>slider</code>, <code>spinbutton</code>, <code>option</code>, <code>tab</code>, <code>menuitem</code>, <code>progressbar</code>",
+              "<code>&lt;button&gt;</code>, <code>&lt;a href&gt;</code>, <code>&lt;input&gt;</code> with the right <code>type</code>, <code>&lt;option&gt;</code>, <code>&lt;progress&gt;</code>; <code>switch</code>, <code>tab</code> and <code>menuitem</code> have no native element"
+            ],
+            [
+              "<strong>Composite widget</strong> (contains other widgets)",
+              "<code>combobox</code>, <code>listbox</code>, <code>radiogroup</code>, <code>menu</code>, <code>menubar</code>, <code>tablist</code>, <code>tree</code>, <code>grid</code>, <code>treegrid</code>",
+              "<code>&lt;select&gt;</code>, a <code>&lt;fieldset&gt;</code> of radio inputs, <code>&lt;table&gt;</code> for static data; menus, tabs and trees are custom widgets with full keyboard patterns"
+            ],
+            [
+              "<strong>Document structure</strong>",
+              "<code>heading</code>, <code>list</code>, <code>listitem</code>, <code>table</code>, <code>row</code>, <code>cell</code>, <code>columnheader</code>, <code>article</code>, <code>figure</code>, <code>img</code>, <code>group</code>, <code>separator</code>, <code>toolbar</code>, <code>tooltip</code>, <code>presentation</code>/<code>none</code>",
+              "<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code>/<code>&lt;li&gt;</code>, <code>&lt;table&gt;</code>/<code>&lt;tr&gt;</code>/<code>&lt;td&gt;</code>/<code>&lt;th&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;img alt&gt;</code>, <code>&lt;hr&gt;</code>; <code>presentation</code> strips semantics, for example from a layout table"
+            ],
+            [
+              "<strong>Live region</strong>",
+              "<code>alert</code>, <code>status</code>, <code>log</code>, <code>timer</code>, <code>marquee</code>",
+              "<code>&lt;output&gt;</code> maps to <code>status</code>; the rest are ARIA-only: <code>role=\"status\"</code> implies <code>aria-live=\"polite\"</code>, <code>role=\"alert\"</code> implies <code>assertive</code>"
+            ],
+            [
+              "<strong>Window</strong>",
+              "<code>dialog</code>, <code>alertdialog</code>",
+              "<code>&lt;dialog&gt;</code> opened with <code>showModal()</code>"
+            ],
+            [
+              "<strong>Abstract</strong>",
+              "<code>widget</code>, <code>composite</code>, <code>input</code>, <code>landmark</code>, <code>section</code>, <code>structure</code>, <code>window</code> and five more",
+              "Never written in HTML; they only organize the specification"
+            ]
+          ],
+          "caption": "WAI-ARIA 1.2 role categories, with the native element that already carries the role"
         },
         {
           "type": "text",
@@ -3065,7 +3115,7 @@
       "roles",
       "a11y"
     ],
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-10",
     "incidentCard": {
       "title": "ARIA Reality Check",
       "scenario": "A teammate says, \"We can make any custom UI accessible just by sprinkling ARIA roles everywhere. It is basically a shortcut, so using a `<div role='button'>` is always as good as a real `<button>` even if we skip keyboard handling.\" Another teammate says, \"ARIA helps assistive technologies understand custom UI, but it does not replace native semantics or interaction behavior. If a native element already fits, use it first, and if you add ARIA to a custom control, the keyboard behavior and state updates have to match.\" Which explanation is better?",

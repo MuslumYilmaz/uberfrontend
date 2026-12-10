@@ -3043,8 +3043,8 @@
   },
   {
     "id": "js-hoisting",
-    "title": "Why does var log undefined while let throws? Hoisting and the TDZ",
-    "description": "Debug the three hoisting symptoms interviewers probe: var reads as undefined, let and const throw a ReferenceError inside the temporal dead zone, and function declarations run before their line. Covers scope boundaries, redeclaration rules, and the loop-closure trap.",
+    "title": "What is hoisting in JavaScript?",
+    "description": "Hoisting is the engine registering declarations before it runs the code, so var, let, const, function and class names exist from the start of their scope. Debug the three hoisting symptoms interviewers probe: var reads as undefined, let and const throw a ReferenceError inside the temporal dead zone, and function declarations run before their line. Covers scope boundaries, redeclaration rules, and the loop-closure trap.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -3069,16 +3069,16 @@
       "blocks": [
         {
           "type": "text",
+          "text": "<strong>Big-picture definition</strong><br><br>Hoisting is not code movement. It is how the engine prepares scope before running the script, registering declarations first. That under-the-hood setup explains several debug traps: <code>var</code> reads as <code>undefined</code>, function declarations work early, and function expressions or classes fail for different reasons."
+        },
+        {
+          "type": "text",
           "text": "<strong>The bug to explain</strong><br><br>Two reads above the declaration line, two different results: <code>console.log(a)</code> logs <code>undefined</code> when <code>a</code> is a <code>var</code>, but throws <code>ReferenceError: Cannot access 'b' before initialization</code> when <code>b</code> is a <code>let</code>. Both bindings were hoisted. The difference is initialization: <code>var</code> is initialized to <code>undefined</code> during setup, while <code>let</code>, <code>const</code>, and <code>class</code> stay in the temporal dead zone (TDZ) until execution reaches their line. Function declarations are the third case: fully initialized early, so calling one above its line works."
         },
         {
           "type": "code",
           "language": "javascript",
           "code": "console.log(a); // undefined\nvar a = 1;\n\nconsole.log(b); // ReferenceError: Cannot access 'b' before initialization\nlet b = 2;\n\nsayHi(); // works\nfunction sayHi() { console.log('hi'); }\n\nsayBye(); // ReferenceError (TDZ, because const)\nconst sayBye = () => console.log('bye');"
-        },
-        {
-          "type": "text",
-          "text": "<strong>Big-picture definition</strong><br><br>Hoisting is not code movement. It is how the engine prepares scope before running the script, registering declarations first. That under-the-hood setup explains several debug traps: <code>var</code> reads as <code>undefined</code>, function declarations work early, and function expressions or classes fail for different reasons."
         },
         {
           "type": "list",
@@ -3225,10 +3225,10 @@
       ]
     },
     "access": "free",
-    "updatedAt": "2026-10-12",
+    "updatedAt": "2026-12-10",
     "seo": {
-      "title": "var undefined vs let ReferenceError: Hoisting and TDZ",
-      "description": "Debug why var reads as undefined, let and const throw before their line, and function declarations run early: hoisting, TDZ, scope, and the loop trap."
+      "title": "Hoisting in JavaScript: var, let, const and the TDZ",
+      "description": "Hoisting in JavaScript explained: var reads as undefined, let and const throw in the temporal dead zone, function declarations run early. With examples."
     },
     "incidentCard": {
       "title": "Hoisting Symptom Check",
@@ -3253,7 +3253,7 @@
   },
   {
     "id": "js-higher-order-function",
-    "title": "What is the definition of a higher-order function?",
+    "title": "What is a higher-order function in JavaScript?",
     "description": "A higher-order function accepts or returns functions, but the interview-level value is understanding why callbacks and composition depend on it and when extra abstraction becomes a pitfall.",
     "type": "trivia",
     "technology": "javascript",
@@ -3328,8 +3328,8 @@
     "access": "free",
     "updatedAt": "2026-04-04",
     "seo": {
-      "title": "Higher-order functions in JavaScript: callbacks and composition",
-      "description": "Learn what higher-order functions are, why callbacks and composition depend on them, and which abstraction pitfalls to avoid."
+      "title": "Higher-Order Functions in JavaScript, With Examples",
+      "description": "A higher-order function takes a function as an argument or returns one. What that enables in JavaScript: callbacks, map and filter, and composition."
     },
     "incidentCard": {
       "title": "Higher-Order Function Check",
@@ -9218,7 +9218,7 @@
   },
   {
     "id": "sse-vs-websocket-real-time",
-    "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
+    "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
     "technology": "javascript",
     "companies": [
       "openai",
@@ -9227,7 +9227,7 @@
     ],
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "Practical SSE vs WebSocket comparison for frontend interviews: protocol behavior, reconnect strategy, infrastructure trade-offs, and architecture decisions for AI streaming, notifications, chat, and collaboration.",
+    "description": "Server-Sent Events (SSE) let a server push a one-way stream of text events to the browser over a plain HTTP response, which the EventSource API reads and reconnects automatically. Practical SSE vs WebSocket comparison for frontend interviews: protocol behavior, reconnect strategy, infrastructure trade-offs, and architecture decisions for AI streaming, notifications, chat, and collaboration.",
     "type": "trivia",
     "tags": [
       "javascript",
@@ -9241,6 +9241,10 @@
     ],
     "answer": {
       "blocks": [
+        {
+          "type": "text",
+          "text": "## What are Server-Sent Events?\n\nServer-Sent Events (SSE) are a web standard for pushing updates from a server to the browser over one long-lived HTTP response. The server replies with <code>Content-Type: text/event-stream</code>, keeps the connection open, and writes each event as plain text: a <code>data:</code> line, optionally <code>event:</code>, <code>id:</code> and <code>retry:</code> lines, then a blank line. In the browser, <code>new EventSource(url)</code> opens the stream, fires a <code>message</code> event (or a named event) per chunk, and reconnects by itself after a drop, sending the <code>Last-Event-ID</code> header so the server can resume where it stopped. The limits are built in: data flows one way, from server to client; the payload is UTF-8 text, so binary has to be encoded; <code>EventSource</code> cannot set custom request headers, so authentication rides on cookies or the URL; and over HTTP/1.1 a browser keeps only about six connections per origin open, a cap HTTP/2 removes by multiplexing. A WebSocket, by contrast, upgrades the HTTP connection to its own protocol and then carries text or binary frames in both directions, with no built-in reconnect, so clients add heartbeats and backoff themselves."
+        },
         {
           "type": "text",
           "text": "<i class='fa-solid fa-wave-square'></i> <strong>Definition (above the fold)</strong>\n\nUse <strong>SSE (Server-Sent Events)</strong> when updates are mostly server -> client and you want a simple HTTP-based stream with automatic reconnect. Use <strong>WebSocket</strong> when you need true bidirectional, low-latency messaging (client and server both sending frequently). The choice should follow interaction shape, not preference."
@@ -9383,10 +9387,10 @@
       "rereadPrompt": "Not quite. The choice should follow interaction shape, not preference. SSE is usually the simpler fit for one-way server to client streams, while WebSocket earns its extra complexity when the browser and server both need frequent low-latency messaging."
     },
     "access": "free",
-    "updatedAt": "2026-02-16",
+    "updatedAt": "2026-12-10",
     "seo": {
-      "title": "SSE vs WebSocket: which should you use?",
-      "description": "Use SSE for one-way server-to-client streaming, and use WebSocket for full-duplex real-time communication."
+      "title": "Server-Sent Events (SSE) Explained: SSE vs WebSocket",
+      "description": "Server-Sent Events push a one-way stream from server to browser over HTTP; EventSource reconnects for you. How SSE works, and when to pick WebSocket."
     }
   },
   {
@@ -14502,8 +14506,8 @@
     "access": "free",
     "updatedAt": "2026-12-01",
     "seo": {
-      "title": "Unit vs integration tests: what to mock, with examples",
-      "description": "Unit vs integration testing for frontend interviews: scope, speed, what to mock, three code examples, pyramid vs trophy, and where end-to-end tests fit."
+      "title": "Unit vs Integration vs End-to-End Testing: Differences",
+      "description": "The difference between unit, integration and end-to-end tests: scope, speed, what to mock, three code examples, and test pyramid vs testing trophy."
     },
     "incidentCard": {
       "title": "Checkout Test Gap Check",
