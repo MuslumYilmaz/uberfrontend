@@ -61,7 +61,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           { label: '2026 frontend assessment', value: 'Two sections on HackerRank: a language-agnostic coding problem, and debugging a React or Angular app with AI assistance for UI navigation, syntax and clarification. It comes from one pre-interview post quoting the invitation email (May 2026), which gives no length.' },
           { label: '2026 full-stack assessment', value: 'Three sections: one language-agnostic coding question, front-end bug fixing or features in React or Angular with AI assist, and a back-end task in Node, Spring or Django with AI assist. One commenter who took it reports 140 minutes, a medium DSA question, an Angular section and a simpler Java task (September 2026).' },
           { label: '2024 assessment (India)', value: 'An older shape in one account: 20 multiple-choice questions on HTML, CSS and JavaScript, two easy coding questions in JavaScript only, and 10 multiple-choice questions on React or Angular.' },
-          { label: 'Karat interview', value: 'About ten minutes of short answers, then coding; reported for software engineer to senior roles.' },
+          { label: 'Karat interview', value: 'Reported for software engineer to senior roles. A Walmart-badged commenter on Blind in 2024 gave its shape as ten minutes of questions on the role’s area (frontend, backend or QA) that take one-line answers, then two coding questions; a 2022 Software Engineer (React) candidate in the US had frontend questions in the short-answer part, then 45 minutes of coding challenges.' },
           { label: 'Other screens', value: 'A one-hour HackerRank interview (on CodePair for one React Native team), two React tasks on HackerRank, or a 45-minute JavaScript coding round.' },
           { label: 'After the screen', value: 'One or two coding rounds (React coding, a debugging session, two medium DSA problems, a UI and JavaScript round), one or two design rounds, and a behavioural or hiring-manager round.' },
           { label: 'Sources', value: 'LeetCode, May and September 2026 and October 2024; Taro and Blind accounts from 2022 to 2025, all in the sources list that closes the page.' },
@@ -670,7 +670,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     slug: 'stripe',
     title: 'Stripe Frontend Engineer Interview: Process and Questions',
     h1: 'Stripe Frontend Engineer Interview Questions and Process',
-    description: 'How public reports describe Stripe frontend interviews: a 60-minute coding screen, then an onsite with a bug squash, integration and frontend design.',
+    description: 'The Stripe interview process for frontend engineers, from public reports: a 60-minute coding screen, then an onsite with a bug squash, integration and design.',
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
@@ -681,7 +681,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
-      title: 'A multi-part screen, then an onsite of four or five rounds',
+      title: 'The Stripe interview process: a coding screen, then four or five onsite rounds',
       paragraphs: [
         'The recruiter call runs about 30 minutes. The screen is about an hour with an engineer, in CoderPad or in your own editor, on one exercise in parts or two to four short ones, and several accounts let the candidate pick the language. The onsite, virtual in the 2022 and 2024 accounts, held four or five interviews: a bug squash, an integration exercise, one or more programming exercises, a frontend design discussion and a conversation with the hiring manager.',
       ],

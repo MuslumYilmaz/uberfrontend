@@ -49,7 +49,7 @@ describe('JsProblemsArticle', () => {
     expect(h1?.textContent?.trim()).toBe('JavaScript Coding Interview Questions and Patterns for Frontend Engineers (2026)');
     expect(h1?.textContent || '').toContain('JavaScript Coding Interview Questions');
     expect(hostText).toContain('frontend JavaScript coding interview questions');
-    expect(freshness?.textContent || '').toContain('Last updated: June 2026');
+    expect(freshness?.textContent || '').toContain('Last updated: December 2026');
     expect(freshness?.textContent || '').toContain('Author: FrontendAtlas Editorial');
     expect(hostText).toContain('Custom JavaScript guide promise.');
   });
@@ -113,6 +113,19 @@ describe('JsProblemsArticle', () => {
     expect(linkTargets).toContain('/javascript/coding/js-take-latest');
     expect(linkTargets).toContain('/javascript/coding/js-shallow-clone');
     expect(linkTargets).toContain('/javascript/coding/js-create-lru-cache');
+  });
+
+  it('labels every cheat sheet cell with its column, so a phone can show each row as a card, and links each topic to its concept page', () => {
+    const table = (fixture.nativeElement as HTMLElement).querySelector<HTMLTableElement>('[data-testid="js-guide-cheat-sheet"] table');
+    expect(table).toBeTruthy();
+    const columns = Array.from(table!.querySelectorAll('thead th')).map((cell) => cell.textContent?.trim());
+    const rows = Array.from(table!.querySelectorAll('tbody tr'));
+    expect(columns).toEqual(['Topic', 'Short answer']);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(Array.from(row.querySelectorAll('td')).map((cell) => cell.getAttribute('data-label'))).toEqual(columns);
+      expect(row.querySelector('td a')?.getAttribute('href') || '').toMatch(/^\/javascript\/trivia\/[a-z0-9-]+$/);
+    }
   });
 
   it('renders practical debounce, Promise.all, and event loop worked examples', () => {

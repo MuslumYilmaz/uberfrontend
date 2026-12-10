@@ -486,7 +486,7 @@ const DETAIL_CTA_OWNERSHIP_CASES = [
   {
     path: '/css/trivia/css-box-model',
     prepTestId: 'trivia-prep-entry',
-    h1: 'Why is this element wider than its width? box-sizing and the box model',
+    h1: 'What does box-sizing: border-box do? The CSS box model, explained',
     techHub: '/css/interview-questions',
     keepsCombinedHub: false,
   },
@@ -788,7 +788,7 @@ const EDITORIAL_NOTE_CASES = [
     title: 'Stripe Frontend Engineer Interview: Process and Questions',
     h1: 'Stripe Frontend Engineer Interview Questions and Process',
     headings: [
-      'A multi-part screen, then an onsite of four or five rounds',
+      'The Stripe interview process: a coding screen, then four or five onsite rounds',
       'Start with the bug squash',
       'Common questions about Stripe frontend interviews',
     ],

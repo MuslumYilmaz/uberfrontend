@@ -804,7 +804,7 @@ const EDITORIAL_NOTE_SMOKE = [
     title: 'Stripe Frontend Engineer Interview: Process and Questions',
     h1: 'Stripe Frontend Engineer Interview Questions and Process',
     headings: [
-      'A multi-part screen, then an onsite of four or five rounds',
+      'The Stripe interview process: a coding screen, then four or five onsite rounds',
       'Start with the bug squash',
       'Common questions about Stripe frontend interviews',
     ],

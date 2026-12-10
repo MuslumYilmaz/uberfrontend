@@ -721,7 +721,7 @@
     },
     "css-box-model": {
       "id": "css-box-model",
-      "title": "Why is this element wider than its width? box-sizing and the box model",
+      "title": "What does box-sizing: border-box do? The CSS box model, explained",
       "route": "/css/trivia/css-box-model",
       "kind": "trivia",
       "tech": "css",
@@ -870,7 +870,7 @@
     },
     "html-aria-roles": {
       "id": "html-aria-roles",
-      "title": "What are ARIA roles and why are they important in modern HTML?",
+      "title": "What are ARIA roles, and when should you use them?",
       "route": "/html/trivia/html-aria-roles",
       "kind": "trivia",
       "tech": "html",
@@ -1185,7 +1185,7 @@
     },
     "js-block-scoped-or-function-scoped": {
       "id": "js-block-scoped-or-function-scoped",
-      "title": "Is JavaScript block-scoped or function-scoped?",
+      "title": "What is the difference between var, let and const in JavaScript?",
       "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
       "kind": "trivia",
       "tech": "javascript",
@@ -1341,7 +1341,7 @@
     },
     "js-cookie-sessionstorage-localstorage": {
       "id": "js-cookie-sessionstorage-localstorage",
-      "title": "Describe the difference between a cookie, sessionStorage and localStorage in browsers",
+      "title": "What is the difference between localStorage, sessionStorage and cookies?",
       "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
       "kind": "trivia",
       "tech": "javascript",
@@ -4253,7 +4253,7 @@
     },
     "sse-vs-websocket-real-time": {
       "id": "sse-vs-websocket-real-time",
-      "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
+      "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
       "route": "/javascript/trivia/sse-vs-websocket-real-time",
       "kind": "trivia",
       "tech": "javascript",

@@ -2268,6 +2268,27 @@
     "assetRef": "questions/css/trivia.json#css-pseudo-classes-elements"
   },
   {
+    "id": "css-box-model",
+    "family": "question",
+    "title": "What does box-sizing: border-box do? The CSS box model, explained",
+    "route": "/css/trivia/css-box-model",
+    "tech": "css",
+    "difficulty": "intermediate",
+    "summary": "The box model is content, padding, border and margin. box-sizing decides what width means: content-box, the default, sizes the content only; border-box includes padding and border.",
+    "tags": [
+      "css",
+      "box-model",
+      "layout",
+      "basics",
+      "spacing"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-10-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/trivia.json#css-box-model"
+  },
+  {
     "id": "css-display-flex",
     "family": "question",
     "title": "What does display: flex do?",
@@ -2509,27 +2530,6 @@
     "updatedAt": "2026-08-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-position-sticky-not-working"
-  },
-  {
-    "id": "css-box-model",
-    "family": "question",
-    "title": "Why is this element wider than its width? box-sizing and the box model",
-    "route": "/css/trivia/css-box-model",
-    "tech": "css",
-    "difficulty": "intermediate",
-    "summary": "Debug CSS sizing through the overflow bug: under content-box, width sizes the content and padding plus border are added outside it, so a 300px box renders 344px.",
-    "tags": [
-      "css",
-      "box-model",
-      "layout",
-      "basics",
-      "spacing"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/css/trivia.json#css-box-model"
   },
   {
     "id": "html-contact-form-labeled",
@@ -2873,7 +2873,7 @@
   {
     "id": "html-aria-roles",
     "family": "question",
-    "title": "What are ARIA roles and why are they important in modern HTML?",
+    "title": "What are ARIA roles, and when should you use them?",
     "route": "/html/trivia/html-aria-roles",
     "tech": "html",
     "difficulty": "intermediate",
@@ -2887,7 +2887,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-aria-roles"
   },
@@ -4490,27 +4490,6 @@
     "assetRef": "questions/javascript/coding.json#js-dependency-task-runner"
   },
   {
-    "id": "js-cookie-sessionstorage-localstorage",
-    "family": "question",
-    "title": "Describe the difference between a cookie, sessionStorage and localStorage in browsers",
-    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Cookies, sessionStorage, and localStorage all store data in the browser, but they differ in size limits, expiration, and how they are sent to the server.",
-    "tags": [
-      "cookies",
-      "local-storage",
-      "sessionstorage",
-      "storage",
-      "web-apis"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
-  },
-  {
     "id": "js-matrix-diagonals-and-most-ones",
     "family": "question",
     "title": "Diagonal Order and the Row with the Most 1s",
@@ -4758,26 +4737,6 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-closures"
-  },
-  {
-    "id": "js-prototypal-inheritance",
-    "family": "question",
-    "title": "Explain how prototypal inheritance works in JavaScript",
-    "route": "/javascript/trivia/js-prototypal-inheritance",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Prototypal inheritance is about linked lookup, not copied members. The debug value is understanding method sharing, property shadowing, and prototype-chain behavior under the hood.",
-    "tags": [
-      "prototypes",
-      "inheritance",
-      "oop",
-      "objects"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-prototypal-inheritance"
   },
   {
     "id": "js-compact",
@@ -5330,6 +5289,30 @@
     "assetRef": "questions/javascript/trivia.json#js-webpack-5-vs-4-and-vite"
   },
   {
+    "id": "js-check-data-type-with-typeof",
+    "family": "question",
+    "title": "How do you check the data type of a variable in JavaScript?",
+    "route": "/javascript/trivia/js-check-data-type-with-typeof",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Use typeof for a quick runtime type check: it returns 'string', 'number', 'boolean', 'undefined', 'object', 'function', 'symbol' or 'bigint'.",
+    "tags": [
+      "typeof",
+      "data-types",
+      "runtime-checks",
+      "debugging",
+      "validation",
+      "primitives",
+      "nan",
+      "type-coercion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-check-data-type-with-typeof"
+  },
+  {
     "id": "js-current-trends",
     "family": "question",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
@@ -5426,6 +5409,26 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-html2canvas-how-it-works"
+  },
+  {
+    "id": "js-prototypal-inheritance",
+    "family": "question",
+    "title": "How does prototypal inheritance work in JavaScript?",
+    "route": "/javascript/trivia/js-prototypal-inheritance",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Prototypal inheritance is about linked lookup, not copied members. The debug value is understanding method sharing, property shadowing, and prototype-chain behavior under the hood.",
+    "tags": [
+      "prototypes",
+      "inheritance",
+      "oop",
+      "objects"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-04-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-prototypal-inheritance"
   },
   {
     "id": "ai-streaming-data-handling",
@@ -5984,29 +5987,6 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-browser-tabs-processes-threads"
-  },
-  {
-    "id": "js-block-scoped-or-function-scoped",
-    "family": "question",
-    "title": "Is JavaScript block-scoped or function-scoped?",
-    "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "JavaScript is both block-scoped and function-scoped depending on the declaration keyword.",
-    "tags": [
-      "scope",
-      "block-scope",
-      "function-scope",
-      "var",
-      "let",
-      "const",
-      "closures"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-block-scoped-or-function-scoped"
   },
   {
     "id": "js-static-vs-dynamic-typing",
@@ -6852,26 +6832,6 @@
     "assetRef": "questions/javascript/coding.json#js-product-of-others-and-rotate"
   },
   {
-    "id": "js-promise-combinators-all-allsettled-race-any",
-    "family": "question",
-    "title": "Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)",
-    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Promise combinators coordinate multiple async operations.",
-    "tags": [
-      "promise",
-      "async",
-      "concurrency",
-      "error-handling"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-10",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-promise-combinators-all-allsettled-race-any"
-  },
-  {
     "id": "js-promise-any",
     "family": "question",
     "title": "Promise.any (First Fulfilled)",
@@ -7417,30 +7377,6 @@
     "updatedAt": "2026-02-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-array-sort"
-  },
-  {
-    "id": "sse-vs-websocket-real-time",
-    "family": "question",
-    "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
-    "route": "/javascript/trivia/sse-vs-websocket-real-time",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Practical SSE vs WebSocket comparison for frontend interviews: protocol behavior, reconnect strategy, infrastructure trade-offs, and architecture decisions for AI streaming, notifications, chat, and collaboration.",
-    "tags": [
-      "javascript",
-      "real-time",
-      "streaming",
-      "streams",
-      "architecture",
-      "http",
-      "api-calls",
-      "frontend-interview"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-02-16",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#sse-vs-websocket-real-time"
   },
   {
     "id": "js-queue-vs-stack",
@@ -8123,26 +8059,28 @@
     "assetRef": "questions/javascript/trivia.json#js-classes"
   },
   {
-    "id": "js-map-set-get",
+    "id": "sse-vs-websocket-real-time",
     "family": "question",
-    "title": "What are Map and Set in JavaScript, and how does get() work?",
-    "route": "/javascript/trivia/js-map-set-get",
+    "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
+    "route": "/javascript/trivia/sse-vs-websocket-real-time",
     "tech": "javascript",
-    "difficulty": "easy",
-    "summary": "Map and Set are ES6 collections designed for fast key/value lookups and unique-value membership checks. get(undefined) with missing keys.",
+    "difficulty": "intermediate",
+    "summary": "Server-Sent Events (SSE) let a server push a one-way stream of text events to the browser over a plain HTTP response; the EventSource API reads it and reconnects automatically.",
     "tags": [
       "javascript",
-      "map",
-      "set",
-      "collections",
-      "data-structures",
-      "interview-question"
+      "real-time",
+      "streaming",
+      "streams",
+      "architecture",
+      "http",
+      "api-calls",
+      "frontend-interview"
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-03-02",
+    "updatedAt": "2026-12-10",
     "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-map-set-get"
+    "assetRef": "questions/javascript/trivia.json#sse-vs-websocket-real-time"
   },
   {
     "id": "js-cookie-options",
@@ -8283,13 +8221,33 @@
     "assetRef": "questions/javascript/trivia.json#js-what-happens-when-you-type-a-url"
   },
   {
+    "id": "js-higher-order-function",
+    "family": "question",
+    "title": "What is a higher-order function in JavaScript?",
+    "route": "/javascript/trivia/js-higher-order-function",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "A higher-order function accepts or returns functions, but the interview-level value is understanding why callbacks and composition depend on it and when extra abstraction becomes a pitfall.",
+    "tags": [
+      "callbacks",
+      "closure",
+      "functional-programming",
+      "functions"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-04-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
+  },
+  {
     "id": "js-currying",
     "family": "question",
     "title": "What is currying in JavaScript?",
     "route": "/javascript/trivia/js-currying",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Currying is useful when you want to lock in one argument at a time and reuse the partially configured result later.",
+    "summary": "Currying turns a function that takes several arguments into a chain of functions that each take one: `add(1, 2, 3)` becomes `add(1)(2)(3)`.",
     "tags": [
       "currying",
       "functional-programming",
@@ -8301,6 +8259,29 @@
     "updatedAt": "2026-04-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-currying"
+  },
+  {
+    "id": "js-hoisting",
+    "family": "question",
+    "title": "What is hoisting in JavaScript?",
+    "route": "/javascript/trivia/js-hoisting",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Hoisting is the engine registering declarations before it runs the code, so var, let, const, function and class names exist from the start of their scope.",
+    "tags": [
+      "hoisting",
+      "scope",
+      "variables",
+      "functions",
+      "temporal-dead-zone",
+      "let",
+      "const"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-hoisting"
   },
   {
     "id": "js-memoization",
@@ -8343,6 +8324,26 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-object-destructuring"
+  },
+  {
+    "id": "js-promise-combinators-all-allsettled-race-any",
+    "family": "question",
+    "title": "What is Promise.all, and how is it different from allSettled, race and any?",
+    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Promise combinators coordinate multiple async operations.",
+    "tags": [
+      "promise",
+      "async",
+      "concurrency",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-04-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-promise-combinators-all-allsettled-race-any"
   },
   {
     "id": "prompt-engineering-frontend",
@@ -8410,26 +8411,6 @@
     "updatedAt": "2026-04-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-bigint-data-type"
-  },
-  {
-    "id": "js-higher-order-function",
-    "family": "question",
-    "title": "What is the definition of a higher-order function?",
-    "route": "/javascript/trivia/js-higher-order-function",
-    "tech": "javascript",
-    "difficulty": "easy",
-    "summary": "A higher-order function accepts or returns functions, but the interview-level value is understanding why callbacks and composition depend on it and when extra abstraction becomes a pitfall.",
-    "tags": [
-      "callbacks",
-      "closure",
-      "functional-programming",
-      "functions"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-higher-order-function"
   },
   {
     "id": "js-equality-vs-strict-equality",
@@ -8519,6 +8500,49 @@
     "assetRef": "questions/javascript/trivia.json#js-iteration-vs-recursion"
   },
   {
+    "id": "js-cookie-sessionstorage-localstorage",
+    "family": "question",
+    "title": "What is the difference between localStorage, sessionStorage and cookies?",
+    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Cookies, sessionStorage, and localStorage all store data in the browser, but they differ in size limits, expiration, and how they are sent to the server.",
+    "tags": [
+      "cookies",
+      "local-storage",
+      "sessionstorage",
+      "storage",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-01-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
+  },
+  {
+    "id": "js-map-set-get",
+    "family": "question",
+    "title": "What is the difference between Map and Set in JavaScript?",
+    "route": "/javascript/trivia/js-map-set-get",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Map and Set are ES6 collections designed for fast key/value lookups and unique-value membership checks.",
+    "tags": [
+      "javascript",
+      "map",
+      "set",
+      "collections",
+      "data-structures",
+      "interview-question"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-03-02",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-map-set-get"
+  },
+  {
     "id": "js-repaint-reflow",
     "family": "question",
     "title": "What is the difference between reflow and repaint in browsers?",
@@ -8562,6 +8586,29 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-unit-vs-integration-testing"
+  },
+  {
+    "id": "js-block-scoped-or-function-scoped",
+    "family": "question",
+    "title": "What is the difference between var, let and const in JavaScript?",
+    "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "`var` is function-scoped and reads as `undefined` before its line; `let` and `const` are block-scoped and throw inside the temporal dead zone, and `const` cannot be reassigned.",
+    "tags": [
+      "scope",
+      "block-scope",
+      "function-scope",
+      "var",
+      "let",
+      "const",
+      "closures"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-block-scoped-or-function-scoped"
   },
   {
     "id": "js-null-coalescing-operator",
@@ -8909,53 +8956,6 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-spread-vs-rest-parameters"
-  },
-  {
-    "id": "js-check-data-type-with-typeof",
-    "family": "question",
-    "title": "Why does typeof null return 'object'? Data types, typeof, and NaN checks",
-    "route": "/javascript/trivia/js-check-data-type-with-typeof",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Explain the eight JavaScript data types through the runtime checks that go wrong: typeof null is 'object', arrays are objects, NaN is a number that is not equal to itself, and global isNaN coerces its input.",
-    "tags": [
-      "typeof",
-      "data-types",
-      "runtime-checks",
-      "debugging",
-      "validation",
-      "primitives",
-      "nan",
-      "type-coercion"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-check-data-type-with-typeof"
-  },
-  {
-    "id": "js-hoisting",
-    "family": "question",
-    "title": "Why does var log undefined while let throws? Hoisting and the TDZ",
-    "route": "/javascript/trivia/js-hoisting",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Debug the three hoisting symptoms interviewers probe: var reads as undefined, let and const throw a ReferenceError inside the temporal dead zone, and function declarations run before their line.",
-    "tags": [
-      "hoisting",
-      "scope",
-      "variables",
-      "functions",
-      "temporal-dead-zone",
-      "let",
-      "const"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-hoisting"
   },
   {
     "id": "js-why-eval-function-considered-dangerous",
@@ -9848,27 +9848,6 @@
     "updatedAt": "2026-11-06",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-phone-screen-search-bar-rehearsal"
-  },
-  {
-    "id": "react-jsx-transform-and-why-not-required",
-    "family": "question",
-    "title": "How does JSX get transformed, and why doesn’t React require it?",
-    "route": "/react/trivia/react-jsx-transform-and-why-not-required",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "JSX is syntax sugar, not something React runs. Babel or TypeScript compiles each JSX tag into a call to createElement, or to jsx and jsxs from react/jsx-runtime with the automatic runtime.",
-    "tags": [
-      "react",
-      "jsx",
-      "tooling",
-      "build",
-      "basics"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-jsx-transform-and-why-not-required"
   },
   {
     "id": "react-component-library-theming",
@@ -11083,6 +11062,48 @@
     "assetRef": "questions/react/coding.json#react-weekly-calendar"
   },
   {
+    "id": "react-error-boundaries-what-they-solve",
+    "family": "question",
+    "title": "What are error boundaries in React, and what do they not catch?",
+    "route": "/react/trivia/react-error-boundaries-what-they-solve",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "An error boundary is a component that catches errors thrown while React renders its subtree and shows a fallback UI instead of unmounting the whole tree. Error Boundaries isolate render-time crashes only.",
+    "tags": [
+      "react",
+      "error-handling",
+      "components",
+      "best-practices"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-10-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-error-boundaries-what-they-solve"
+  },
+  {
+    "id": "react-useimperativehandle-forwardref",
+    "family": "question",
+    "title": "What are forwardRef and useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node.",
+    "tags": [
+      "react",
+      "hooks",
+      "dom",
+      "focus",
+      "encapsulation",
+      "components"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-01",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-useimperativehandle-forwardref"
+  },
+  {
     "id": "react-render-props-vs-hocs",
     "family": "question",
     "title": "What are render props and how do they differ from HOCs?",
@@ -11102,27 +11123,6 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-props-vs-hocs"
-  },
-  {
-    "id": "react-mixing-state-and-props-responsibilities",
-    "family": "question",
-    "title": "What bugs appear when state and props responsibilities are mixed?",
-    "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "Explain what typically breaks when a component treats the same piece of data as both “props-owned” and “state-owned” (multiple sources of truth).",
-    "tags": [
-      "react",
-      "state",
-      "props",
-      "architecture",
-      "basics"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-mixing-state-and-props-responsibilities"
   },
   {
     "id": "react-core-problem-and-non-goals",
@@ -11146,6 +11146,27 @@
     "assetRef": "questions/react/trivia.json#react-core-problem-and-non-goals"
   },
   {
+    "id": "react-jsx-transform-and-why-not-required",
+    "family": "question",
+    "title": "What is JSX, and how does React transform it?",
+    "route": "/react/trivia/react-jsx-transform-and-why-not-required",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "JSX is the HTML-like syntax inside React components, and a JSX file is a JavaScript file that contains it. JSX is syntax sugar, not something React runs.",
+    "tags": [
+      "react",
+      "jsx",
+      "tooling",
+      "build",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-jsx-transform-and-why-not-required"
+  },
+  {
     "id": "react-fiber-scheduling",
     "family": "question",
     "title": "What is React Fiber, and how does it decide which work to do first?",
@@ -11167,6 +11188,50 @@
     "assetRef": "questions/react/trivia.json#react-fiber-scheduling"
   },
   {
+    "id": "react-diffing-algorithm",
+    "family": "question",
+    "title": "What is reconciliation in React, and how does the diffing algorithm work?",
+    "route": "/react/trivia/react-diffing-algorithm",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Reconciliation is how React decides, after a render, which parts of the previous tree to keep, update in place or replace; the diffing algorithm is the set of O(n) heuristics behind that decision.",
+    "tags": [
+      "react",
+      "rendering",
+      "diffing",
+      "performance",
+      "basics",
+      "reconciliation",
+      "virtual-dom"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-10-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-diffing-algorithm"
+  },
+  {
+    "id": "react-mixing-state-and-props-responsibilities",
+    "family": "question",
+    "title": "What is the difference between state and props in React?",
+    "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Props are inputs a component receives from its parent and must not modify; state is data the component owns and updates itself.",
+    "tags": [
+      "react",
+      "state",
+      "props",
+      "architecture",
+      "basics"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-01-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-mixing-state-and-props-responsibilities"
+  },
+  {
     "id": "react-keys-in-lists",
     "family": "question",
     "title": "What is the significance of keys in lists in React?",
@@ -11186,28 +11251,6 @@
     "updatedAt": "2026-10-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-keys-in-lists"
-  },
-  {
-    "id": "react-useimperativehandle-forwardref",
-    "family": "question",
-    "title": "What is useImperativeHandle in React?",
-    "route": "/react/trivia/react-useimperativehandle-forwardref",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "useImperativeHandle lets a component decide what a parent's ref receives: a small object of methods such as focus() instead of the DOM node.",
-    "tags": [
-      "react",
-      "hooks",
-      "dom",
-      "focus",
-      "encapsulation",
-      "components"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-12-01",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-useimperativehandle-forwardref"
   },
   {
     "id": "react-function-treated-as-component-rules",
@@ -11358,49 +11401,6 @@
     "updatedAt": "2026-10-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-pure-function-of-props-and-state"
-  },
-  {
-    "id": "react-diffing-algorithm",
-    "family": "question",
-    "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
-    "route": "/react/trivia/react-diffing-algorithm",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "Explain reconciliation through the remount bug: a changed element type, an unstable key, or a shifted position makes React discard a subtree and its state.",
-    "tags": [
-      "react",
-      "rendering",
-      "diffing",
-      "performance",
-      "basics",
-      "reconciliation",
-      "virtual-dom"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-diffing-algorithm"
-  },
-  {
-    "id": "react-error-boundaries-what-they-solve",
-    "family": "question",
-    "title": "Why didn't my Error Boundary catch the error? Async, event handlers, and SSR",
-    "route": "/react/trivia/react-error-boundaries-what-they-solve",
-    "tech": "react",
-    "difficulty": "intermediate",
-    "summary": "Error Boundaries isolate render-time crashes only.",
-    "tags": [
-      "react",
-      "error-handling",
-      "components",
-      "best-practices"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/react/trivia.json#react-error-boundaries-what-they-solve"
   },
   {
     "id": "react-portals",

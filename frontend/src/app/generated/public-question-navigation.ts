@@ -448,6 +448,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "trivia",
+    "title": "What does box-sizing: border-box do? The CSS box model, explained",
+    "route": "/css/trivia/css-box-model"
+  },
+  {
+    "tech": "css",
+    "kind": "trivia",
     "title": "What does display: flex do?",
     "route": "/css/trivia/css-display-flex"
   },
@@ -510,12 +516,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why is CSS position: sticky not working?",
     "route": "/css/trivia/css-position-sticky-not-working"
-  },
-  {
-    "tech": "css",
-    "kind": "trivia",
-    "title": "Why is this element wider than its width? box-sizing and the box model",
-    "route": "/css/trivia/css-box-model"
   },
   {
     "tech": "html",
@@ -610,7 +610,7 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "html",
     "kind": "trivia",
-    "title": "What are ARIA roles and why are they important in modern HTML?",
+    "title": "What are ARIA roles, and when should you use them?",
     "route": "/html/trivia/html-aria-roles"
   },
   {
@@ -1240,12 +1240,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "Describe the difference between a cookie, sessionStorage and localStorage in browsers",
-    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "DOM XSS Prevention in JavaScript: Dangerous Sinks, Safe APIs, and Trusted Types",
     "route": "/javascript/trivia/js-xss-dom-sinks"
   },
@@ -1270,12 +1264,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "Explain how prototypal inheritance works in JavaScript",
-    "route": "/javascript/trivia/js-prototypal-inheritance"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "Garbage Collection (GC) in JavaScript: Memory Pressure and Jank",
     "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses"
   },
@@ -1284,6 +1272,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?",
     "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How do you check the data type of a variable in JavaScript?",
+    "route": "/javascript/trivia/js-check-data-type-with-typeof"
   },
   {
     "tech": "javascript",
@@ -1308,6 +1302,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How does html2canvas work, and why isn't its output a real screenshot?",
     "route": "/javascript/trivia/js-html2canvas-how-it-works"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How does prototypal inheritance work in JavaScript?",
+    "route": "/javascript/trivia/js-prototypal-inheritance"
   },
   {
     "tech": "javascript",
@@ -1374,12 +1374,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
     "route": "/javascript/trivia/js-browser-tabs-processes-threads"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "Is JavaScript block-scoped or function-scoped?",
-    "route": "/javascript/trivia/js-block-scoped-or-function-scoped"
   },
   {
     "tech": "javascript",
@@ -1474,12 +1468,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "Promise.all vs allSettled vs race vs any (JavaScript Promise Combinators)",
-    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "prototype vs __proto__ in JavaScript (Prototype Chain, new, and Object.getPrototypeOf)",
     "route": "/javascript/trivia/js-prototype-vs-proto"
   },
@@ -1494,12 +1482,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Should computing load sit on the frontend or the backend?",
     "route": "/javascript/trivia/js-compute-on-frontend-or-backend"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "SSE vs WebSocket in JavaScript: which real-time transport should you choose?",
-    "route": "/javascript/trivia/sse-vs-websocket-real-time"
   },
   {
     "tech": "javascript",
@@ -1564,8 +1546,8 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "What are Map and Set in JavaScript, and how does get() work?",
-    "route": "/javascript/trivia/js-map-set-get"
+    "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
+    "route": "/javascript/trivia/sse-vs-websocket-real-time"
   },
   {
     "tech": "javascript",
@@ -1606,8 +1588,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is a higher-order function in JavaScript?",
+    "route": "/javascript/trivia/js-higher-order-function"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is currying in JavaScript?",
     "route": "/javascript/trivia/js-currying"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is hoisting in JavaScript?",
+    "route": "/javascript/trivia/js-hoisting"
   },
   {
     "tech": "javascript",
@@ -1620,6 +1614,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is Object Destructuring in JavaScript?",
     "route": "/javascript/trivia/js-object-destructuring"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is Promise.all, and how is it different from allSettled, race and any?",
+    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any"
   },
   {
     "tech": "javascript",
@@ -1638,12 +1638,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the BigInt data type in JavaScript?",
     "route": "/javascript/trivia/js-bigint-data-type"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "What is the definition of a higher-order function?",
-    "route": "/javascript/trivia/js-higher-order-function"
   },
   {
     "tech": "javascript",
@@ -1672,6 +1666,18 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is the difference between localStorage, sessionStorage and cookies?",
+    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between Map and Set in JavaScript?",
+    "route": "/javascript/trivia/js-map-set-get"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is the difference between reflow and repaint in browsers?",
     "route": "/javascript/trivia/js-repaint-reflow"
   },
@@ -1680,6 +1686,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What is the difference between unit testing and integration testing?",
     "route": "/javascript/trivia/js-unit-vs-integration-testing"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between var, let and const in JavaScript?",
+    "route": "/javascript/trivia/js-block-scoped-or-function-scoped"
   },
   {
     "tech": "javascript",
@@ -1770,18 +1782,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why does the spread copy still share nested objects? Spread vs rest",
     "route": "/javascript/trivia/js-spread-vs-rest-parameters"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "Why does typeof null return 'object'? Data types, typeof, and NaN checks",
-    "route": "/javascript/trivia/js-check-data-type-with-typeof"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "Why does var log undefined while let throws? Hoisting and the TDZ",
-    "route": "/javascript/trivia/js-hoisting"
   },
   {
     "tech": "javascript",
@@ -1930,12 +1930,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "How does JSX get transformed, and why doesn’t React require it?",
-    "route": "/react/trivia/react-jsx-transform-and-why-not-required"
-  },
-  {
-    "tech": "react",
-    "kind": "trivia",
     "title": "How does Material UI's design system use the theme to decide the colors of its components?",
     "route": "/react/trivia/react-component-library-theming"
   },
@@ -1984,14 +1978,20 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What are render props and how do they differ from HOCs?",
-    "route": "/react/trivia/react-render-props-vs-hocs"
+    "title": "What are error boundaries in React, and what do they not catch?",
+    "route": "/react/trivia/react-error-boundaries-what-they-solve"
   },
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What bugs appear when state and props responsibilities are mixed?",
-    "route": "/react/trivia/react-mixing-state-and-props-responsibilities"
+    "title": "What are forwardRef and useImperativeHandle in React?",
+    "route": "/react/trivia/react-useimperativehandle-forwardref"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What are render props and how do they differ from HOCs?",
+    "route": "/react/trivia/react-render-props-vs-hocs"
   },
   {
     "tech": "react",
@@ -2002,20 +2002,32 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "react",
     "kind": "trivia",
+    "title": "What is JSX, and how does React transform it?",
+    "route": "/react/trivia/react-jsx-transform-and-why-not-required"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
     "title": "What is React Fiber, and how does it decide which work to do first?",
     "route": "/react/trivia/react-fiber-scheduling"
   },
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What is the significance of keys in lists in React?",
-    "route": "/react/trivia/react-keys-in-lists"
+    "title": "What is reconciliation in React, and how does the diffing algorithm work?",
+    "route": "/react/trivia/react-diffing-algorithm"
   },
   {
     "tech": "react",
     "kind": "trivia",
-    "title": "What is useImperativeHandle in React?",
-    "route": "/react/trivia/react-useimperativehandle-forwardref"
+    "title": "What is the difference between state and props in React?",
+    "route": "/react/trivia/react-mixing-state-and-props-responsibilities"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What is the significance of keys in lists in React?",
+    "route": "/react/trivia/react-keys-in-lists"
   },
   {
     "tech": "react",
@@ -2058,18 +2070,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why are React components expected to be pure functions of props and state?",
     "route": "/react/trivia/react-pure-function-of-props-and-state"
-  },
-  {
-    "tech": "react",
-    "kind": "trivia",
-    "title": "Why did React remount my component instead of updating it? Reconciliation, keys, and element type",
-    "route": "/react/trivia/react-diffing-algorithm"
-  },
-  {
-    "tech": "react",
-    "kind": "trivia",
-    "title": "Why didn't my Error Boundary catch the error? Async, event handlers, and SSR",
-    "route": "/react/trivia/react-error-boundaries-what-they-solve"
   },
   {
     "tech": "react",
