@@ -4490,27 +4490,6 @@
     "assetRef": "questions/javascript/coding.json#js-dependency-task-runner"
   },
   {
-    "id": "js-cookie-sessionstorage-localstorage",
-    "family": "question",
-    "title": "Describe the difference between a cookie, sessionStorage and localStorage in browsers",
-    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Cookies, sessionStorage, and localStorage all store data in the browser, but they differ in size limits, expiration, and how they are sent to the server.",
-    "tags": [
-      "cookies",
-      "local-storage",
-      "sessionstorage",
-      "storage",
-      "web-apis"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
-  },
-  {
     "id": "js-matrix-diagonals-and-most-ones",
     "family": "question",
     "title": "Diagonal Order and the Row with the Most 1s",
@@ -4758,26 +4737,6 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-closures"
-  },
-  {
-    "id": "js-prototypal-inheritance",
-    "family": "question",
-    "title": "Explain how prototypal inheritance works in JavaScript",
-    "route": "/javascript/trivia/js-prototypal-inheritance",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Prototypal inheritance is about linked lookup, not copied members. The debug value is understanding method sharing, property shadowing, and prototype-chain behavior under the hood.",
-    "tags": [
-      "prototypes",
-      "inheritance",
-      "oop",
-      "objects"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-04-04",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-prototypal-inheritance"
   },
   {
     "id": "js-compact",
@@ -5330,6 +5289,30 @@
     "assetRef": "questions/javascript/trivia.json#js-webpack-5-vs-4-and-vite"
   },
   {
+    "id": "js-check-data-type-with-typeof",
+    "family": "question",
+    "title": "How do you check the data type of a variable in JavaScript?",
+    "route": "/javascript/trivia/js-check-data-type-with-typeof",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Use typeof for a quick runtime type check: it returns 'string', 'number', 'boolean', 'undefined', 'object', 'function', 'symbol' or 'bigint'.",
+    "tags": [
+      "typeof",
+      "data-types",
+      "runtime-checks",
+      "debugging",
+      "validation",
+      "primitives",
+      "nan",
+      "type-coercion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-10",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-check-data-type-with-typeof"
+  },
+  {
     "id": "js-current-trends",
     "family": "question",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
@@ -5426,6 +5409,26 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-html2canvas-how-it-works"
+  },
+  {
+    "id": "js-prototypal-inheritance",
+    "family": "question",
+    "title": "How does prototypal inheritance work in JavaScript?",
+    "route": "/javascript/trivia/js-prototypal-inheritance",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Prototypal inheritance is about linked lookup, not copied members. The debug value is understanding method sharing, property shadowing, and prototype-chain behavior under the hood.",
+    "tags": [
+      "prototypes",
+      "inheritance",
+      "oop",
+      "objects"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-04-04",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-prototypal-inheritance"
   },
   {
     "id": "ai-streaming-data-handling",
@@ -8080,28 +8083,6 @@
     "assetRef": "questions/javascript/trivia.json#js-classes"
   },
   {
-    "id": "js-map-set-get",
-    "family": "question",
-    "title": "What are Map and Set in JavaScript, and how does get() work?",
-    "route": "/javascript/trivia/js-map-set-get",
-    "tech": "javascript",
-    "difficulty": "easy",
-    "summary": "Map and Set are ES6 collections designed for fast key/value lookups and unique-value membership checks. get(undefined) with missing keys.",
-    "tags": [
-      "javascript",
-      "map",
-      "set",
-      "collections",
-      "data-structures",
-      "interview-question"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-03-02",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-map-set-get"
-  },
-  {
     "id": "js-cookie-options",
     "family": "question",
     "title": "What are the options (attributes) in a cookie?",
@@ -8246,7 +8227,7 @@
     "route": "/javascript/trivia/js-currying",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "Currying is useful when you want to lock in one argument at a time and reuse the partially configured result later.",
+    "summary": "Currying turns a function that takes several arguments into a chain of functions that each take one: `add(1, 2, 3)` becomes `add(1)(2)(3)`.",
     "tags": [
       "currying",
       "functional-programming",
@@ -8494,6 +8475,49 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-iteration-vs-recursion"
+  },
+  {
+    "id": "js-cookie-sessionstorage-localstorage",
+    "family": "question",
+    "title": "What is the difference between localStorage, sessionStorage and cookies?",
+    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Cookies, sessionStorage, and localStorage all store data in the browser, but they differ in size limits, expiration, and how they are sent to the server.",
+    "tags": [
+      "cookies",
+      "local-storage",
+      "sessionstorage",
+      "storage",
+      "web-apis"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-01-30",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-cookie-sessionstorage-localstorage"
+  },
+  {
+    "id": "js-map-set-get",
+    "family": "question",
+    "title": "What is the difference between Map and Set in JavaScript?",
+    "route": "/javascript/trivia/js-map-set-get",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Map and Set are ES6 collections designed for fast key/value lookups and unique-value membership checks.",
+    "tags": [
+      "javascript",
+      "map",
+      "set",
+      "collections",
+      "data-structures",
+      "interview-question"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-03-02",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-map-set-get"
   },
   {
     "id": "js-repaint-reflow",
@@ -8909,30 +8933,6 @@
     "updatedAt": "2026-10-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-spread-vs-rest-parameters"
-  },
-  {
-    "id": "js-check-data-type-with-typeof",
-    "family": "question",
-    "title": "Why does typeof null return 'object'? Data types, typeof, and NaN checks",
-    "route": "/javascript/trivia/js-check-data-type-with-typeof",
-    "tech": "javascript",
-    "difficulty": "intermediate",
-    "summary": "Explain the eight JavaScript data types through the runtime checks that go wrong: typeof null is 'object', arrays are objects, NaN is a number that is not equal to itself, and global isNaN coerces its input.",
-    "tags": [
-      "typeof",
-      "data-types",
-      "runtime-checks",
-      "debugging",
-      "validation",
-      "primitives",
-      "nan",
-      "type-coercion"
-    ],
-    "access": "free",
-    "estimatedMinutes": 7,
-    "updatedAt": "2026-10-12",
-    "schemaVersion": "question.v1",
-    "assetRef": "questions/javascript/trivia.json#js-check-data-type-with-typeof"
   },
   {
     "id": "js-hoisting",

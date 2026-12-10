@@ -1240,12 +1240,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "Describe the difference between a cookie, sessionStorage and localStorage in browsers",
-    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "DOM XSS Prevention in JavaScript: Dangerous Sinks, Safe APIs, and Trusted Types",
     "route": "/javascript/trivia/js-xss-dom-sinks"
   },
@@ -1270,12 +1264,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "Explain how prototypal inheritance works in JavaScript",
-    "route": "/javascript/trivia/js-prototypal-inheritance"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "Garbage Collection (GC) in JavaScript: Memory Pressure and Jank",
     "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses"
   },
@@ -1284,6 +1272,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?",
     "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How do you check the data type of a variable in JavaScript?",
+    "route": "/javascript/trivia/js-check-data-type-with-typeof"
   },
   {
     "tech": "javascript",
@@ -1308,6 +1302,12 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "How does html2canvas work, and why isn't its output a real screenshot?",
     "route": "/javascript/trivia/js-html2canvas-how-it-works"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "How does prototypal inheritance work in JavaScript?",
+    "route": "/javascript/trivia/js-prototypal-inheritance"
   },
   {
     "tech": "javascript",
@@ -1552,12 +1552,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
-    "title": "What are Map and Set in JavaScript, and how does get() work?",
-    "route": "/javascript/trivia/js-map-set-get"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
     "title": "What are the options (attributes) in a cookie?",
     "route": "/javascript/trivia/js-cookie-options"
   },
@@ -1666,6 +1660,18 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "What is the difference between localStorage, sessionStorage and cookies?",
+    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "What is the difference between Map and Set in JavaScript?",
+    "route": "/javascript/trivia/js-map-set-get"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "What is the difference between reflow and repaint in browsers?",
     "route": "/javascript/trivia/js-repaint-reflow"
   },
@@ -1770,12 +1776,6 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "Why does the spread copy still share nested objects? Spread vs rest",
     "route": "/javascript/trivia/js-spread-vs-rest-parameters"
-  },
-  {
-    "tech": "javascript",
-    "kind": "trivia",
-    "title": "Why does typeof null return 'object'? Data types, typeof, and NaN checks",
-    "route": "/javascript/trivia/js-check-data-type-with-typeof"
   },
   {
     "tech": "javascript",
