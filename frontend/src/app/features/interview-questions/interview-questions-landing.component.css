@@ -1053,3 +1053,11 @@
     padding: 12px;
   }
 }
+
+/* Premium questions open to search sit in the directory with a quiet marker. */
+.iq-public-directory__premium {
+  margin-left: var(--uf-space-2);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: var(--uf-text-tertiary);
+}

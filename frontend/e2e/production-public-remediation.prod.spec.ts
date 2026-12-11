@@ -83,14 +83,15 @@ const PREMIUM_PREVIEWS: readonly PremiumPreviewCase[] = [
  * Coding tasks behind the Premium lock page: the task's facts, the companies behind it and what Premium opens, never
  * the solution. `checks` is how many checks the task runs; `openCompany` the company a visitor sees open in the strip.
  */
-type LockedCodingCase = { path: string; h1: string; checks: number; openCompany: RegExp };
+/** `robots` of the raw HTML: JavaScript Premium coding pages are open to search (K1, 2026-12-11); the rest stay noindex,follow. */
+type LockedCodingCase = { path: string; h1: string; checks: number; openCompany: RegExp; robots: string };
 
 const LOCKED_CODING_PAGES: readonly LockedCodingCase[] = [
-  { path: '/react/coding/react-contact-form-starter', h1: 'Contact Form (Component + HTTP)', checks: 8, openCompany: /Netflix/ },
-  { path: '/javascript/coding/js-throttle', h1: 'Throttle Function', checks: 5, openCompany: /Google/ },
-  { path: '/javascript/coding/js-promise-all', h1: 'Implement Promise.all', checks: 4, openCompany: /Waymo/ },
-  { path: '/react/coding/react-use-effect-once', h1: 'StrictMode-safe Effect Setup and Cleanup', checks: 3, openCompany: /Netflix/ },
-  { path: '/angular/coding/angular-tabs-switcher', h1: 'Angular Tabs / Multi-View Switcher', checks: 3, openCompany: /Amazon/ },
+  { path: '/react/coding/react-contact-form-starter', h1: 'Contact Form (Component + HTTP)', checks: 8, openCompany: /Netflix/, robots: 'noindex,follow' },
+  { path: '/javascript/coding/js-throttle', h1: 'Throttle Function', checks: 5, openCompany: /Google/, robots: 'index,follow' },
+  { path: '/javascript/coding/js-promise-all', h1: 'Implement Promise.all', checks: 4, openCompany: /Waymo/, robots: 'index,follow' },
+  { path: '/react/coding/react-use-effect-once', h1: 'StrictMode-safe Effect Setup and Cleanup', checks: 3, openCompany: /Netflix/, robots: 'noindex,follow' },
+  { path: '/angular/coding/angular-tabs-switcher', h1: 'Angular Tabs / Multi-View Switcher', checks: 3, openCompany: /Amazon/, robots: 'noindex,follow' },
 ];
 
 
@@ -730,7 +731,8 @@ test.describe('production/SSR public remediation smoke', () => {
       expect(extractCanonical(html), `canonical URL for ${previewCase.path}`).toBe(
         expectedCanonical(previewCase.path),
       );
-      expect(robots, `robots for ${previewCase.path}`).toBe('noindex,follow');
+      // Guide/system-design previews stay noindex,follow; the coding cases carry their own expectation.
+      expect(robots, `robots for ${previewCase.path}`).toBe('robots' in previewCase ? previewCase.robots : 'noindex,follow');
       expect(body, `locked shell for ${previewCase.path}`).toMatch(/\blocked-shell\b/i);
       if ('checks' in previewCase) {
         expect(body, `Premium task card prerendered on ${previewCase.path}`).toMatch(/What Premium opens on this task/);

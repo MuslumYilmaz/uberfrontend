@@ -17,15 +17,17 @@ test('public navigation includes each free technology question and preserves deb
   assert.equal(fs.readFileSync(`${generatedAppDir}/public-question-navigation.ts`, 'utf8'), publicQuestionNavigationText(entries));
 });
 
-test('premium questions and non-question families never enter public directories', () => {
+test('premium questions enter public directories only when their technology is open to search; other families never do', () => {
   const entry = { family: 'question', route: '/react/trivia/example', title: 'Example', access: 'free' };
   assert.deepEqual(buildPublicQuestionNavigation([
     { ...entry, access: 'premium' },
+    { ...entry, route: '/react/coding/example', access: 'premium' },
     { ...entry, family: 'incident' },
     { ...entry, route: '/system-design/example' },
   ]), []);
-  assert.deepEqual(buildPublicQuestionNavigation([entry]), [
-    { tech: 'react', kind: 'trivia', title: 'Example', route: '/react/trivia/example' },
+  assert.deepEqual(buildPublicQuestionNavigation([entry, { ...entry, route: '/javascript/coding/open', title: 'Open', access: 'premium' }]), [
+    { tech: 'javascript', kind: 'coding', title: 'Open', route: '/javascript/coding/open', access: 'premium' },
+    { tech: 'react', kind: 'trivia', title: 'Example', route: '/react/trivia/example', access: 'free' },
   ]);
 });
 

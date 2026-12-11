@@ -8,6 +8,7 @@ import {
   cdnQuestionTrackRegistryPath as TRACK_REGISTRY_PATH,
 } from './content-paths.mjs';
 import {
+  isIndexablePremiumDetailRoute,
   isScopedRegistryDetailRoute,
   normalizeAccess,
   normalizeRoutePath,
@@ -314,12 +315,24 @@ function assertRegistryDetailAccessPolicy(paths) {
   const detailRoutes = readPracticeRegistryDetailRoutes();
   const premium = detailRoutes.filter((item) => item.access === 'premium');
   const free = detailRoutes.filter((item) => item.access === 'free');
+  // Premium coding routes of a technology open to search (JavaScript first) belong in the sitemap; the rest stay out.
+  const premiumOpen = premium.filter((item) => isIndexablePremiumDetailRoute(item.route));
+  const premiumLocked = premium.filter((item) => !isIndexablePremiumDetailRoute(item.route));
 
-  const premiumIncluded = premium.filter((item) => paths.has(item.route));
+  const premiumIncluded = premiumLocked.filter((item) => paths.has(item.route));
   if (premiumIncluded.length) {
     throw new Error(
-      `Sitemap must exclude premium locked detail routes. Examples: ${
+      `Sitemap must exclude premium detail routes that are not open to search. Examples: ${
         premiumIncluded.slice(0, 10).map((item) => item.route).join(', ')
+      }`,
+    );
+  }
+
+  const premiumOpenMissing = premiumOpen.filter((item) => !paths.has(item.route));
+  if (premiumOpenMissing.length) {
+    throw new Error(
+      `Sitemap missing premium detail routes that are open to search. Examples: ${
+        premiumOpenMissing.slice(0, 10).map((item) => item.route).join(', ')
       }`,
     );
   }
@@ -333,12 +346,12 @@ function assertRegistryDetailAccessPolicy(paths) {
     );
   }
 
-  const premiumByFamily = premium.reduce((acc, item) => {
+  const premiumByFamily = premiumLocked.reduce((acc, item) => {
     acc[item.family] = (acc[item.family] || 0) + 1;
     return acc;
   }, {});
   console.log(
-    `[sitemap:test] registry detail access policy checked: free=${free.length} premium_excluded=${premium.length} ${JSON.stringify(premiumByFamily)}`,
+    `[sitemap:test] registry detail access policy checked: free=${free.length} premium_open=${premiumOpen.length} premium_excluded=${premiumLocked.length} ${JSON.stringify(premiumByFamily)}`,
   );
 }
 

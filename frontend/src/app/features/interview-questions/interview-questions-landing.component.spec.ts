@@ -834,6 +834,12 @@ describe('InterviewQuestionsLandingComponent', () => {
       expect(links.map((link) => link.getAttribute('href')).sort()).toEqual(expected.map((entry) => entry.route).sort());
       expect(new Set(links.map((link) => link.getAttribute('href'))).size).toBe(expected.length);
       expect(directory.querySelectorAll('section').length).toBe(new Set(expected.map((entry) => entry.kind)).size);
+      // Premium questions open to search sit in the directory with a quiet marker, and the heading stops saying "free".
+      const premium = expected.filter((entry) => entry.access === 'premium');
+      expect(directory.querySelectorAll('.iq-public-directory__premium').length).toBe(premium.length);
+      const label = (fixture.componentInstance as any).techLabel(tech);
+      expect(directory.querySelector('h2')?.textContent?.trim())
+        .toBe(premium.length ? `All ${label} practice questions` : `All free ${label} practice questions`);
     });
   }
 

@@ -25,7 +25,7 @@ Load this before adding a coding or debug item, before changing an item's starte
 - **E. The surface the visitor sees**
   - E1 The starter runs: preview not blank, no console errors, a `TODO` marker.
   - E2 The solution's preview does not overflow at 375 and 320 px.
-  - E3 A premium item stays premium. It is `noindex` and carries no solution code, and the free neighbors' footer still works.
+  - E3 A premium item stays premium. It carries no solution code, its robots follow the staged index policy in `content-access-policy.util.ts` (`noindex,follow` unless its technology is open to search; JavaScript coding since 2026-12-11), and the free neighbors' footer still works.
 - **F.** Generated files and pipeline steps are listed under "Pipeline".
 - **G.** `npm run review:coding-item -- <tech>/<id>` checks A–C and writes the review record that the pre-push gate requires; see "Review record and push gate".
 

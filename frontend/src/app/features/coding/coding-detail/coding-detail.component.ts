@@ -203,6 +203,8 @@ const LOCKED_TECH_LABELS: Record<string, string> = {
 };
 /** From this width the lock page shows the workspace skeleton beside the description; the CSS grid agrees. */
 const LOCKED_TWO_PANE_MIN_WIDTH = 1024;
+/** Paywall markup for a Premium task page: its locked parts are the elements under .premium-locked. */
+const PREMIUM_LOCKED_PART = { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.premium-locked' };
 const capitalizeWord = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const SEO_TITLE_MAX_LEN = 80;
@@ -1916,7 +1918,8 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       ? this.seo.buildCanonicalUrl(this.frameworkPrepPath())
       : null;
     const accessibleForFree = isContentAccessibleForFree(q.access);
-    const robots = robotsForContentAccess(q.access);
+    // Premium coding pages of a technology open to search take the default robots; the rest stay noindex,follow.
+    const robots = robotsForContentAccess(q.access, { kind: this.kind, technology: q.technology || this.tech });
 
     const structuredName = this.structuredDataQuestionName(q);
     const breadcrumb = {
@@ -1988,6 +1991,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
           : []),
       ],
       isAccessibleForFree: accessibleForFree,
+      ...(accessibleForFree ? {} : { hasPart: [PREMIUM_LOCKED_PART] }),
       keywords: keywords.join(', '),
       ...(dateModified ? { dateModified } : {}),
       ...(citation.length ? { citation } : {}),

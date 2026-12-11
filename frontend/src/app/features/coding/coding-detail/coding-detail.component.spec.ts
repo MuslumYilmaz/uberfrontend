@@ -3730,6 +3730,36 @@ describe('CodingDetailComponent', () => {
     expect(payload.robots).toBeUndefined();
   });
 
+  it('opens a Premium JavaScript coding page to search with paywall markup and keeps a React one noindex', () => {
+    const fixture = TestBed.createComponent(CodingDetailComponent);
+    const component = fixture.componentInstance;
+    component.kind = 'coding';
+    const paywall = [{ '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.premium-locked' }];
+
+    for (const [tech, robots] of [['javascript', undefined], ['react', 'noindex,follow']] as const) {
+      component.tech = tech;
+      const question = {
+        id: `${tech}-premium-task`,
+        title: 'Premium task',
+        technology: tech,
+        access: 'premium',
+        description: 'Build the thing.',
+        get solution() { throw new Error('SEO must not read solution'); },
+        get solutionBlock() { throw new Error('SEO must not read solutionBlock'); },
+      } as any;
+      (component as any).updateSeoForQuestion(question);
+
+      const payload = seo.updateTags.calls.mostRecent().args[0] as any;
+      const graph = Array.isArray(payload?.jsonLd) ? payload.jsonLd : [];
+      const article = graph.find((entry: any) => entry?.['@type'] === 'TechArticle');
+      expect(payload.robots).withContext(tech).toBe(robots);
+      expect(payload.canonical).toBe(`https://frontendatlas.com/${tech}/coding/${tech}-premium-task`);
+      expect(article?.isAccessibleForFree).toBeFalse();
+      expect(article?.hasPart).withContext(tech).toEqual(paywall);
+      expect(graph.map((entry: any) => entry?.['@type'])).not.toContain('HowTo');
+    }
+  });
+
   it('marks premium coding content noindex without exposing solution-style schema, even for premium users', () => {
     const fixture = TestBed.createComponent(CodingDetailComponent);
     const component = fixture.componentInstance;
