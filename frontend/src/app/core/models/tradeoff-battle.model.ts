@@ -10,6 +10,10 @@ export interface TradeoffBattleListItem {
   access: PracticeAccess;
   estimatedMinutes: number;
   updatedAt: string;
+  seo?: {
+    title?: string;
+    description?: string;
+  };
 }
 
 export interface TradeoffBattleOption {

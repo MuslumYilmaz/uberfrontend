@@ -51,11 +51,12 @@ function tradeoffTechLabel(tech: string): string {
   }
 }
 function expectedTitle(scenario: TradeoffBattleScenario): string {
-  return labelledSeoTitle(scenario.meta.title, `${tradeoffTechLabel(scenario.meta.tech)} Tradeoff Question`);
+  return scenario.meta.seo?.title?.trim() || labelledSeoTitle(scenario.meta.title, `${tradeoffTechLabel(scenario.meta.tech)} Tradeoff Question`);
 }
 function expectedDescription(scenario: TradeoffBattleScenario): string {
   const tech = tradeoffTechLabel(scenario.meta.tech).toLowerCase();
-  return `Practice this ${tech} tradeoff interview question. ${scenario.meta.summary} Learn how to compare the options and defend a balanced answer clearly.`;
+  return scenario.meta.seo?.description?.trim()
+    || `Practice this ${tech} tradeoff interview question. ${scenario.meta.summary} Learn how to compare the options and defend a balanced answer clearly.`;
 }
 function htmlText(node: HtmlNode): string {
   if ('tagName' in node && ['script', 'style', 'template'].includes(node.tagName)) return '';
@@ -107,7 +108,7 @@ async function openBattle(page: Page, scenario: TradeoffBattleScenario) {
   await expect(page.getByRole('heading', { name: scenario.meta.title, exact: true })).toBeVisible();
   // Angular removes its hydration marker after claiming this server-rendered view.
   await page.waitForFunction(() => document.querySelector('app-tradeoff-detail')?.hasAttribute('ngh') === false);
-  expect(await page.title()).toContain(scenario.meta.title);
+  expect(await page.title()).toContain(expectedTitle(scenario));
   expectDetailSchema(JSON.parse(await page.locator('#seo-jsonld').textContent() || '{}')['@graph'] || [], scenario);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',
     scenario.meta.access === 'premium' ? 'noindex,follow' : 'index,follow');

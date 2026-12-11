@@ -47,7 +47,9 @@ export function buildTradeoffSeoMeta(
   const tradeoffHubUrl = buildCanonicalUrl('/tradeoffs');
   const imageUrl = buildCanonicalUrl('/assets/images/frontend-atlas-logo.png');
   const accessibleForFree = isContentAccessibleForFree(meta.access);
+  const explicitDescription = meta.seo?.description?.trim();
   const description =
+    explicitDescription ||
     `Practice this ${techLabel.toLowerCase()} tradeoff interview question. ${meta.summary} Learn how to compare the options and defend a balanced answer clearly.`;
   const breadcrumb = {
     '@type': 'BreadcrumbList',
@@ -109,7 +111,7 @@ export function buildTradeoffSeoMeta(
   };
 
   return {
-    title: labelledSeoTitle(meta.title, `${techLabel} Tradeoff Question`),
+    title: meta.seo?.title?.trim() || labelledSeoTitle(meta.title, `${techLabel} Tradeoff Question`),
     description,
     canonical: canonicalPath,
     robots: robotsForContentAccess(meta.access),

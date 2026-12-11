@@ -13,7 +13,11 @@
     ],
     "access": "free",
     "estimatedMinutes": 11,
-    "updatedAt": "2026-03-30"
+    "updatedAt": "2026-03-30",
+    "seo": {
+      "title": "Vue Props/Emits vs Provide/Inject: Component Communication Tradeoff",
+      "description": "Vue interview tradeoff: props and emits or provide and inject for a deep component tree? Decision matrix, interviewer pushback and a strong answer."
+    }
   },
   "scenario": "You are building a Vue 3 settings workflow. `SettingsPage` owns the current draft, validation state, and save actions. Under it, the page has several layout layers such as `SettingsSection`, `SectionCard`, and `FieldGroup`, and the real leaf components are toggles, text inputs, and status chips. Those leaf components need access to the shared form context and must report user changes back up. One teammate wants to keep everything with props and emits so the data flow stays explicit. Another teammate wants to provide a narrow settings context from the page and inject it in the deep field components so the layout wrappers stop forwarding props they do not actually care about. In the interview, the panel asks which direction you would defend.",
   "prompt": "Which direction would you defend for this prompt, and how would you explain when the other option is still the better answer?",

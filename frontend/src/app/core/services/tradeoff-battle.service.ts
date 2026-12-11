@@ -229,6 +229,7 @@ export class TradeoffBattleService {
 
     const tech = String(source['tech'] || 'javascript');
     const difficulty = String(source['difficulty'] || 'easy');
+    const seo = this.normalizeSeo(source['seo']);
     return {
       id,
       title,
@@ -241,6 +242,19 @@ export class TradeoffBattleService {
       access: String(source['access'] || 'free') === 'premium' ? 'premium' : 'free',
       estimatedMinutes: typeof source['estimatedMinutes'] === 'number' ? source['estimatedMinutes'] : 12,
       updatedAt: String(source['updatedAt'] || '').trim(),
+      ...(seo ? { seo } : {}),
+    };
+  }
+
+  private normalizeSeo(payload: unknown): TradeoffBattleListItem['seo'] | undefined {
+    if (!payload || typeof payload !== 'object') return undefined;
+    const source = payload as Record<string, unknown>;
+    const title = typeof source['title'] === 'string' ? source['title'].trim() : '';
+    const description = typeof source['description'] === 'string' ? source['description'].trim() : '';
+    if (!title && !description) return undefined;
+    return {
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
     };
   }
 
