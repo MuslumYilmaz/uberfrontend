@@ -1,6 +1,17 @@
 import type { RegionalPricing } from '../services/billing-checkout.service';
+import type { PlanId } from './payments-provider.util';
 
-type PlanAmounts = Partial<Record<'monthly' | 'annual', { amountCents?: number } | null | undefined>>;
+type PlanAmounts = Partial<Record<PlanId, { amountCents?: number } | null | undefined>>;
+
+/** One plan's price in cents: the regional one once the checkout config names it, else the list price; null when neither does. */
+export function premiumPlanCents(
+  details: PlanAmounts | null | undefined,
+  regional: RegionalPricing | null | undefined,
+  plan: PlanId,
+): number | null {
+  const cents = regional?.prices?.[plan] ?? details?.[plan]?.amountCents;
+  return typeof cents === 'number' && cents > 0 ? cents : null;
+}
 
 /** "$24" for whole dollars, "$9.60" otherwise; the checkout charges US dollars everywhere. */
 export function formatPlanDollars(cents: number): string {
@@ -19,9 +30,8 @@ export function premiumPlanPrices(
   details: PlanAmounts | null | undefined,
   regional: RegionalPricing | null | undefined,
 ): { monthly: number; annual: number } | null {
-  const cents = (plan: 'monthly' | 'annual') => regional?.prices?.[plan] ?? details?.[plan]?.amountCents;
-  const monthly = cents('monthly');
-  const annual = cents('annual');
+  const monthly = premiumPlanCents(details, regional, 'monthly');
+  const annual = premiumPlanCents(details, regional, 'annual');
   return monthly && annual ? { monthly, annual } : null;
 }
 

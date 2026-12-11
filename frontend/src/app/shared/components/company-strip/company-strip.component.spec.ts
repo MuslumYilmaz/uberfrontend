@@ -214,7 +214,7 @@ describe('CompanyStripComponent', () => {
     const one: TaskEvidence = { companies: [netflix], reportCount: 1, range: { from: '2024-11', to: '2024-11' } };
     const { host } = render(one, { expanded: true });
     const section = strip(host)!;
-    expect(text(section.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in a Netflix interview');
+    expect(text(section.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in an interview at Netflix');
     expect(text(section.querySelector('.company-strip__meta'))).toContain('One public report, Nov 2024');
     expect(text(section.querySelector('.company-strip__meta'))).not.toContain('Premium');
     expect(section.querySelectorAll('[data-testid^="company-strip-row-"]').length).toBe(1);

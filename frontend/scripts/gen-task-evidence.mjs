@@ -6,8 +6,9 @@
  * candidate accounts behind the guide rows that practise this task at that company), the round those rows name, the
  * follow-up guide's title and the size of the company's question set. The first company listed is the one a visitor
  * sees open: the first tag with a public report, else the first tag; the rest keep tag order. Tags stay the source of truth: a guide
- * row that practises a task at a company the task does not tag is counted in a warning, never in the file. Run with
- * --check in the lint chain to fail on drift.
+ * row that practises a task at a company the task does not tag is counted in a warning, never in the file. A Premium
+ * task no company tags still gets a record with no company, so its lock page can name its checks and approaches. Run
+ * with --check in the lint chain to fail on drift.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,9 +24,9 @@ const inlineRoot = path.resolve(here, '..', 'src', 'app', 'features', 'company',
 const INLINE_PROMPTS = { google: 'GOOGLE_PRACTICE_PROMPTS', netflix: 'NETFLIX_PRACTICE_PROMPTS', openai: 'OPENAI_PRACTICE_PROMPTS' };
 export const TASK_EVIDENCE_RELATIVE_PATH = path.join('questions', 'task-evidence.json');
 const TECHS = ['javascript', 'react', 'angular', 'vue', 'css', 'html'];
-/** it('…'), test("…") and test(`…`) names in a Jest-style tests string; an escaped quote inside the name is allowed. */
-const CHECK_NAME_RE = /\b(?:it|test)\(\s*(['"`])((?:\\.|(?!\1).)*)\1/g;
-const APPROACH_PREFIX_RE = /^approach\s+\d+\s*:\s*/i;
+/** The task page names a task's checks and approaches with this same module, so the file and the page agree. */
+const { checkNames, approachTitles } = loadTsModule(path.resolve(here, '..', 'src', 'app', 'core', 'utils', 'check-names.util.ts'));
+export { approachTitles, checkNames };
 const HTTPS_RE = /^https:\/\//i;
 const DATE_RE = /^\d{4}-\d{2}(?:-\d{2})?$/;
 
@@ -37,7 +38,7 @@ function readJsonIfExists(filePath) {
 }
 
 /** Every coding task with its tech, in catalog order. */
-export function readCodingCatalog(cdnRoot) {
+export function readCodingCatalog(cdnRoot = path.join(repoRoot, 'cdn')) {
   const tasks = [];
   for (const tech of TECHS) {
     const list = readJsonIfExists(path.join(cdnRoot, 'questions', tech, 'coding.json'));
@@ -46,21 +47,6 @@ export function readCodingCatalog(cdnRoot) {
     }
   }
   return tasks;
-}
-
-/** Check names: a framework task lists its checks as steps; a JavaScript, CSS or HTML task holds a Jest-style string. */
-export function checkNames(entry) {
-  if (Array.isArray(entry.frameworkTests) && entry.frameworkTests.length) {
-    return entry.frameworkTests.map((check) => String(check?.name ?? '').trim()).filter(Boolean);
-  }
-  return Array.from(String(entry.tests ?? '').matchAll(CHECK_NAME_RE), (match) => match[2].replace(/\\(.)/g, '$1').trim()).filter(Boolean);
-}
-
-/** Solution approach titles without their "Approach N:" numbering. A title names the approach, never its code. */
-export function approachTitles(entry) {
-  const approaches = entry.solutionBlock?.approaches;
-  if (!Array.isArray(approaches)) return [];
-  return approaches.map((approach) => String(approach?.title ?? '').replace(APPROACH_PREFIX_RE, '').trim()).filter(Boolean);
 }
 
 /** Each guide's practice prompt titles by prompt id: authored guides from their content modules, inline guides from theirs. */
@@ -165,9 +151,14 @@ export function buildTaskEvidence({ catalog, processes, questionLists, guideTitl
     const tags = [...new Set((Array.isArray(entry.companies) ? entry.companies : []).map(slugOf).filter(Boolean))];
     const sources = (Array.isArray(entry.sources) ? entry.sources : []).map(normalizeSource).filter(Boolean);
     const rows = rowsByRoute.get(route) ?? [];
+    const names = checkNames(entry);
+    const approaches = approachTitles(entry);
+    const facts = { ...(names.length ? { checks: { count: names.length, first: names[0] } } : {}), ...(approaches.length ? { approaches } : {}) };
     if (!tags.length) {
       if (sources.length) warnings.untaggedSources.push(`${route}: ${sources.length} source(s) but no company tag`);
       for (const row of rows) warnings.untaggedRows.push(`${route}: ${row.slug}`);
+      // A locked page never reads the solution block, so an untagged Premium task gets its facts from the file.
+      if (entry.access === 'premium') tasks[`${tech}/${entry.id}`] = { ...facts, companies: [], reportCount: 0 };
       continue;
     }
     for (const source of sources) {
@@ -188,11 +179,8 @@ export function buildTaskEvidence({ catalog, processes, questionLists, guideTitl
     const urls = new Set(companies.flatMap((company) => company.reports.map((report) => report.url)));
     const months = companies.flatMap((company) => company.reports.map((report) => report.date.slice(0, 7))).sort();
     if (!urls.size) warnings.noReports.push(route);
-    const names = checkNames(entry);
-    const approaches = approachTitles(entry);
     tasks[`${tech}/${entry.id}`] = {
-      ...(names.length ? { checks: { count: names.length, first: names[0] } } : {}),
-      ...(approaches.length ? { approaches } : {}),
+      ...facts,
       companies,
       reportCount: urls.size,
       ...(months.length ? { range: { from: months[0], to: months[months.length - 1] } } : {}),

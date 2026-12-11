@@ -529,14 +529,15 @@ const RAW_HTML_CASES: Array<{
     path: '/angular/coding/angular-contact-form-starter',
     access: 'premium',
     titleText: 'Contact Form (Standalone Component + HTTP)',
-    includeText: ['Premium', 'View pricing'],
+    // The coding lock page v2: the task card and its CTA, not the shared locked preview.
+    includeText: ['Premium', 'What Premium opens on this task', 'Unlock with Premium'],
     excludeText: ['This exercise combines a standalone component', 'reactive forms, and HttpClient'],
   },
   {
     path: '/angular/coding/angular-image-slider-starter',
     access: 'premium',
     titleText: 'Image Slider (Standalone Component)',
-    includeText: ['Premium', 'View pricing'],
+    includeText: ['Premium', 'What Premium opens on this task', 'Unlock with Premium'],
     excludeText: ['Model the slider as a small view model', 'readonly `slides`'],
   },
   {

@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { FIRST_PURCHASE_REFUND_COPY, REFUND_POLICY_ROUTE } from '../../../../core/content/pricing-copy';
 import { AnalyticsService } from '../../../../core/services/analytics.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import {
@@ -287,7 +288,7 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
       <!-- Counted layout: the refund and price terms once under the cards, and the one-payment option beside them. -->
       <div class="pr-assurance" *ngIf="countedLayout()" data-testid="pricing-assurance">
         <p class="pr-assurance__terms">
-          <a [routerLink]="['/legal/refund']">First purchase: full refund within 14 days</a>, no usage test.
+          <a [routerLink]="[refundRoute]">{{ refundCopy }}</a>, no usage test.
           {{ taxTrustCopy() }}. {{ priceStabilityLine() }}
         </p>
         <!-- A signed-in student's price status sits with the price terms; the terms themselves are in the FAQ. -->
@@ -525,6 +526,8 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
   `
 })
 export class PricingPlansSectionComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
+  readonly refundCopy = FIRST_PURCHASE_REFUND_COPY;
+  readonly refundRoute = REFUND_POLICY_ROUTE;
   private static readonly SOURCE_PATTERN = /^[a-z0-9_-]{1,64}$/;
   private static readonly CAMPAIGN_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 

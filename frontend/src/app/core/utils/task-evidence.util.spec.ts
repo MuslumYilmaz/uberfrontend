@@ -27,18 +27,19 @@ describe('task-evidence.util', () => {
     });
   });
 
-  it('counts the reports itself when the file gives no count, and refuses a record without a company', () => {
+  it('counts the reports itself when the file gives no count, and keeps a Premium record that names no company', () => {
     const evidence = normalizeTaskEvidence({ companies: [{ slug: 'google', reports: [report, { ...report, url: 'https://other.example/' }] }, { slug: 'meta', reports: [report] }] });
     expect(evidence?.reportCount).toBe(2);
     expect('range' in (evidence ?? {})).toBeFalse();
-    expect(normalizeTaskEvidence({ companies: [] })).toBeNull();
+    expect(normalizeTaskEvidence({ companies: [], approaches: ['Recursive walk'] })).toEqual({ approaches: ['Recursive walk'], companies: [], reportCount: 0 });
+    expect(normalizeTaskEvidence({ reportCount: 2 })).toBeNull();
     expect(normalizeTaskEvidence(null)).toBeNull();
   });
 
   it('keys the index by tech/id and degrades a broken file to an empty index', () => {
     expect(taskEvidenceKey(' JavaScript ', 'js-debounce')).toBe('javascript/js-debounce');
-    const index = normalizeTaskEvidenceIndex({ tasks: { 'javascript/js-debounce': { companies: [{ slug: 'google', reports: [] }], reportCount: 0 }, 'javascript/js-x': { companies: [] } } });
-    expect(Object.keys(index.tasks)).toEqual(['javascript/js-debounce']);
+    const index = normalizeTaskEvidenceIndex({ tasks: { 'javascript/js-debounce': { companies: [{ slug: 'google', reports: [] }], reportCount: 0 }, 'javascript/js-x': { companies: [] }, 'javascript/js-broken': { reportCount: 1 } } });
+    expect(Object.keys(index.tasks)).toEqual(['javascript/js-debounce', 'javascript/js-x']);
     expect(normalizeTaskEvidenceIndex('nonsense')).toEqual({ schemaVersion: 1, tasks: {} });
     expect(normalizeTaskEvidenceIndex({ tasks: null })).toEqual({ schemaVersion: 1, tasks: {} });
   });

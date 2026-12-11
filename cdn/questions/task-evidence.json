@@ -67,7 +67,7 @@
       },
       "approaches": [
         "Iterative push (explicit and clear)",
-        "Using built-in `.flat(1)` (alternate, compact syntax)"
+        "Using built-in .flat(1) (alternate, compact syntax)"
       ],
       "companies": [
         {
@@ -160,8 +160,8 @@
       },
       "approaches": [
         "Using a Set to track seen values (explicit control)",
-        "Using `new Set()` directly (compact form)",
-        "Using `filter()` and `indexOf()` (less efficient)"
+        "Using new Set() directly (compact form)",
+        "Using filter() and indexOf() (less efficient)"
       ],
       "companies": [
         {
@@ -200,7 +200,7 @@
       },
       "approaches": [
         "Frequency map with a loop (efficient and clear)",
-        "Using `reduce()` for a functional style"
+        "Using reduce() for a functional style"
       ],
       "companies": [
         {
@@ -1056,6 +1056,30 @@
         "to": "2022-08"
       }
     },
+    "javascript/js-abortable-helpers": {
+      "checks": {
+        "count": 6,
+        "first": "withTimeout resolves when promise is fast"
+      },
+      "approaches": [
+        "Core idea and cleanup discipline"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "javascript/js-streaming-ndjson-parser": {
+      "checks": {
+        "count": 4,
+        "first": "parses lines across arbitrary chunk boundaries"
+      },
+      "approaches": [
+        "Built-ins pipeline (easiest)",
+        "Async iterator style (clean & concise)",
+        "Backpressure-focused reader loop (most control)"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "javascript/js-array-prototype-map": {
       "checks": {
         "count": 6,
@@ -1165,8 +1189,8 @@
       },
       "approaches": [
         "Simple for-loop (practical baseline)",
-        "Spec-leaning (`ToObject`, length coercion, `k in O`)",
-        "Helper-driven (readability: `nextPresentIndex`)"
+        "Spec-leaning (ToObject, length coercion, k in O)",
+        "Helper-driven (readability: nextPresentIndex)"
       ],
       "companies": [
         {
@@ -1458,7 +1482,7 @@
       },
       "approaches": [
         "Manual aggregation with counter (parallel, spec-like)",
-        "Sequential `async/await` (simpler but not parallel)"
+        "Sequential async/await (simpler but not parallel)"
       ],
       "companies": [
         {
@@ -1606,7 +1630,7 @@
         "first": "calls handler when event target matches selector"
       },
       "approaches": [
-        "Approach: `closest()` + containment check (recommended)"
+        "Approach: closest() + containment check (recommended)"
       ],
       "companies": [
         {
@@ -1759,7 +1783,7 @@
         "first": "returns itself when it matches"
       },
       "approaches": [
-        "Approach: Reuse `matchesSimple` + ancestor loop (recommended)"
+        "Approach: Reuse matchesSimple + ancestor loop (recommended)"
       ],
       "companies": [
         {
@@ -1789,6 +1813,50 @@
           }
         }
       ],
+      "reportCount": 0
+    },
+    "javascript/js-set-by-path-2": {
+      "checks": {
+        "count": 6,
+        "first": "updates deep object path immutably"
+      },
+      "approaches": [
+        "Approach: Clone-on-write along the path (recommended)"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "javascript/js-deep-clone-cycles-3": {
+      "checks": {
+        "count": 5,
+        "first": "clones simple objects deeply"
+      },
+      "approaches": [
+        "Approach: DFS with memoization (recommended)"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "javascript/js-querystring-stringify-2": {
+      "checks": {
+        "count": 8,
+        "first": "stringifies basic params with stable key ordering"
+      },
+      "approaches": [
+        "Approach: Sorted keys + pair builder (recommended)"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "javascript/js-querystring-parse-3": {
+      "checks": {
+        "count": 8,
+        "first": "parses repeated keys into arrays"
+      },
+      "approaches": [
+        "Approach: Key-path parsing + iterative assign (recommended)"
+      ],
+      "companies": [],
       "reportCount": 0
     },
     "javascript/js-add-strings": {
@@ -5571,7 +5639,7 @@
         "first": "Starts on Overview: its panel is the only one shown and its tab stands out"
       },
       "approaches": [
-        "Single component with `activeTab` state and helper function"
+        "Single component with activeTab state and helper function"
       ],
       "companies": [
         {
@@ -5600,6 +5668,17 @@
         "from": "2020-04",
         "to": "2020-04"
       }
+    },
+    "react/react-filterable-user-list": {
+      "checks": {
+        "count": 5,
+        "first": "Shows every user, and the search filters by name, ignoring case"
+      },
+      "approaches": [
+        "Single component with useState and derived filteredUsers"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "react/react-accordion-faq": {
       "checks": {
@@ -5684,6 +5763,28 @@
         "from": "2022-04",
         "to": "2022-04"
       }
+    },
+    "react/react-theme-toggle": {
+      "checks": {
+        "count": 3,
+        "first": "Starts light, and the toggle switches <html data-theme> and its label at once"
+      },
+      "approaches": [
+        "ThemeProvider + useTheme() with data-theme on <html>"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "react/react-multi-step-signup": {
+      "checks": {
+        "count": 5,
+        "first": "Next does not leave a step while a required field is empty; the postal code is optional"
+      },
+      "approaches": [
+        "Single top-level component with nested state object per step"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "react/react-shopping-cart": {
       "checks": {
@@ -5855,6 +5956,17 @@
         "from": "2024-10",
         "to": "2024-10"
       }
+    },
+    "react/react-nested-checkboxes": {
+      "checks": {
+        "count": 4,
+        "first": "Checking the parent checks every child"
+      },
+      "approaches": [
+        "Children in state + derived parent via ref"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "react/react-autocomplete-search-starter": {
       "checks": {
@@ -6109,6 +6221,17 @@
         "from": "2021-01",
         "to": "2025-09"
       }
+    },
+    "react/react-progress-bar-thresholds": {
+      "checks": {
+        "count": 3,
+        "first": "Starts at 0%, and +10% and −10% move it by 10"
+      },
+      "approaches": [
+        "Single component with clamped progress and threshold class"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "react/react-nested-comments": {
       "checks": {
@@ -7301,6 +7424,17 @@
         "to": "2020-03"
       }
     },
+    "react/react-living-room-home": {
+      "checks": {
+        "count": 10,
+        "first": "The home document loads into its rows in order, curated rows show their titles at once, and the first tile takes focus"
+      },
+      "approaches": [
+        "Focus as state, one effect that moves it, sets loaded from focus"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-voice-service-wiring": {
       "checks": {
         "count": 7,
@@ -8142,6 +8276,17 @@
         "to": "2020-01"
       }
     },
+    "angular/angular-contact-form-starter": {
+      "checks": {
+        "count": 7,
+        "first": "Contact form enables submit after valid input"
+      },
+      "approaches": [
+        "Reactive form with the request state in signals"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-image-slider-starter": {
       "checks": {
         "count": 3,
@@ -8186,7 +8331,7 @@
         "first": "Starts on Overview: its panel is the only one shown and its tab stands out"
       },
       "approaches": [
-        "One `activeTab` signal read through `isActive`"
+        "One activeTab signal read through isActive"
       ],
       "companies": [
         {
@@ -8210,6 +8355,72 @@
         "from": "2020-04",
         "to": "2020-04"
       }
+    },
+    "angular/angular-filterable-user-list": {
+      "checks": {
+        "count": 5,
+        "first": "Shows every user, and the search filters by name, ignoring case"
+      },
+      "approaches": [
+        "Filter signals with a computed filteredUsers"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-faq-accordion": {
+      "checks": {
+        "count": 4,
+        "first": "Answers start closed; a question opens its own answer and a second click closes it"
+      },
+      "approaches": [
+        "Open indexes in a parent signal, items as signal-input children"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-pagination-table": {
+      "checks": {
+        "count": 4,
+        "first": "Starts on Page 1 of 4 with the first 5 users and Previous disabled"
+      },
+      "approaches": [
+        "Signal page index with computed slice and flags"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-theme-toggle": {
+      "checks": {
+        "count": 3,
+        "first": "Starts light, and the toggle switches <html data-theme> and its label at once"
+      },
+      "approaches": [
+        "Global ThemeService with a theme signal and data-theme on <html>"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-multi-step-form-starter": {
+      "checks": {
+        "count": 4,
+        "first": "Next does not leave a step while a required field is empty; the postal code is optional"
+      },
+      "approaches": [
+        "One FormGroup with nested groups and a step signal"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-shopping-cart-mini": {
+      "checks": {
+        "count": 5,
+        "first": "Add to cart puts a product in the cart once with quantity 1, and again raises its quantity"
+      },
+      "approaches": [
+        "Cart signal with immutable updates and computed totals"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "angular/angular-debounced-search": {
       "checks": {
@@ -8248,7 +8459,7 @@
         "first": "Clicking a star sets the rating"
       },
       "approaches": [
-        "Child component with a signal input and a `rating` model"
+        "Child component with a signal input and a rating model"
       ],
       "companies": [
         {
@@ -8279,6 +8490,28 @@
         "from": "2020-03",
         "to": "2020-07"
       }
+    },
+    "angular/angular-dynamic-table-starter": {
+      "checks": {
+        "count": 2,
+        "first": "Generate builds a table with the typed number of rows and columns"
+      },
+      "approaches": [
+        "Input signals and a grid set on Generate"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-nested-checkboxes": {
+      "checks": {
+        "count": 4,
+        "first": "Checking the parent checks every child"
+      },
+      "approaches": [
+        "Children in a signal, parent computed and bound"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "angular/angular-autocomplete-search-starter": {
       "checks": {
@@ -8388,7 +8621,7 @@
         "first": "+ and − in the child change the value in the child and in the parent"
       },
       "approaches": [
-        "`model()` for `[(value)]` and `[(liked)]`"
+        "model() for [(value)] and [(liked)]"
       ],
       "companies": [
         {
@@ -8399,6 +8632,39 @@
           }
         }
       ],
+      "reportCount": 0
+    },
+    "angular/angular-progress-bar-thresholds": {
+      "checks": {
+        "count": 3,
+        "first": "Starts at 0%, and +10% and −10% move it by 10"
+      },
+      "approaches": [
+        "Clamped progress signal with a computed threshold class"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-nested-comments": {
+      "checks": {
+        "count": 3,
+        "first": "Add Comment adds the typed text as a comment with its own Reply button"
+      },
+      "approaches": [
+        "Tree signal with path-copying reply inserts and a recursive template"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "angular/angular-dynamic-counter-buttons": {
+      "checks": {
+        "count": 2,
+        "first": "Starts with one 0 button; a click adds 1 to that button only and appends a new 0"
+      },
+      "approaches": [
+        "One signal of { id, count } buttons, replaced on every click"
+      ],
+      "companies": [],
       "reportCount": 0
     },
     "angular/angular-chips-input-autocomplete": {
@@ -8479,6 +8745,28 @@
       ],
       "reportCount": 0
     },
+    "angular/angular-control-value-accessor-stepper": {
+      "checks": {
+        "count": 5,
+        "first": "The stepper shows the value the form starts with"
+      },
+      "approaches": [
+        "ControlValueAccessor with signal state under OnPush"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-contact-form-starter": {
+      "checks": {
+        "count": 6,
+        "first": "Contact form enables submit after valid input"
+      },
+      "approaches": [
+        "Single file component with refs, derived validity, and fetch"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "vue/vue-image-slider": {
       "checks": {
         "count": 3,
@@ -8523,7 +8811,7 @@
         "first": "Starts on Overview: its panel is the only one shown and its tab stands out"
       },
       "approaches": [
-        "Single component with `activeTab` ref and helper function"
+        "Single component with activeTab ref and helper function"
       ],
       "companies": [
         {
@@ -8547,6 +8835,83 @@
         "from": "2020-04",
         "to": "2020-04"
       }
+    },
+    "vue/vue-filterable-user-list": {
+      "checks": {
+        "count": 5,
+        "first": "Shows every user, and the search filters by name, ignoring case"
+      },
+      "approaches": [
+        "Single <App.vue> with ref state and computed filteredUsers"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-accordion-faq": {
+      "checks": {
+        "count": 4,
+        "first": "Answers start closed; a question opens its own answer and a second click closes it"
+      },
+      "approaches": [
+        "Parent-controlled openIndexes with a child <FaqItem> component"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-pagination-table": {
+      "checks": {
+        "count": 4,
+        "first": "Starts on Page 1 of 4 with the first 5 users and Previous disabled"
+      },
+      "approaches": [
+        "Single component with derived pagination slice"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-theme-toggle": {
+      "checks": {
+        "count": 3,
+        "first": "Starts light, and the toggle switches <html data-theme> and its label at once"
+      },
+      "approaches": [
+        "Module-level theme store with data-theme on <html>"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-multi-step-form": {
+      "checks": {
+        "count": 2,
+        "first": "Next does not leave a step while a required field is empty; the postal code is optional"
+      },
+      "approaches": [
+        "Single <App.vue> wizard with reactive form state and computed validation"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-shopping-cart": {
+      "checks": {
+        "count": 6,
+        "first": "Add to cart puts a product in the cart once with quantity 1, and again raises its quantity"
+      },
+      "approaches": [
+        "Single component with immutable cart array (Composition API)"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-debounced-search": {
+      "checks": {
+        "count": 7,
+        "first": "Debounced search returns matching result"
+      },
+      "approaches": [
+        "Single component with watch and debounced API call"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "vue/vue-star-rating": {
       "checks": {
@@ -8585,6 +8950,28 @@
         "from": "2020-03",
         "to": "2020-07"
       }
+    },
+    "vue/vue-dynamic-table": {
+      "checks": {
+        "count": 2,
+        "first": "Generate builds a table with the typed number of rows and columns"
+      },
+      "approaches": [
+        "Single component with reactive inputs and v-for-driven grid"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-nested-checkboxes": {
+      "checks": {
+        "count": 4,
+        "first": "Checking the parent checks every child"
+      },
+      "approaches": [
+        "Children in a ref, the parent as a writable computed"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "vue/vue-autocomplete-search": {
       "checks": {
@@ -8640,6 +9027,17 @@
         "to": "2023-05"
       }
     },
+    "vue/vue-transfer-list": {
+      "checks": {
+        "count": 5,
+        "first": "↓ and ↑ stay disabled until their own list has a selection"
+      },
+      "approaches": [
+        "Single component with per-list selection sets"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "vue/vue-tictactoe": {
       "checks": {
         "count": 5,
@@ -8676,6 +9074,39 @@
           }
         }
       ],
+      "reportCount": 0
+    },
+    "vue/vue-progress-bar-thresholds": {
+      "checks": {
+        "count": 3,
+        "first": "Starts at 0%, and +10% and −10% move it by 10"
+      },
+      "approaches": [
+        "Single component with clamped progress + computed threshold class"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-nested-comments": {
+      "checks": {
+        "count": 5,
+        "first": "Add Comment adds the typed text as a comment with its own Reply button"
+      },
+      "approaches": [
+        "Single <App.vue> with Composition API + local recursive component"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
+    "vue/vue-dynamic-counter-buttons": {
+      "checks": {
+        "count": 2,
+        "first": "Starts with one 0 button; a click adds 1 to that button only and appends a new 0"
+      },
+      "approaches": [
+        "Single component with counts[] array"
+      ],
+      "companies": [],
       "reportCount": 0
     },
     "vue/vue-chips-input-autocomplete": {
@@ -8810,6 +9241,17 @@
         "from": "2020-02",
         "to": "2024-03"
       }
+    },
+    "vue/vue-dialog-on-demand": {
+      "checks": {
+        "count": 6,
+        "first": "Opens a dialog that no template holds, in a host at the end of the page, with the given title, message and confirm label"
+      },
+      "approaches": [
+        "A small app per dialog, resolved by its close event"
+      ],
+      "companies": [],
+      "reportCount": 0
     },
     "css/css-inline-centering": {
       "checks": {

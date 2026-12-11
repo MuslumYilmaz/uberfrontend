@@ -236,7 +236,7 @@ export class CompanyStripComponent {
     }
     const others = this.lockedReported().length;
     if (openReported) {
-      if (!others) return [plain('Reported in a '), strong(this.brand(open).label), plain(' interview')];
+      if (!others) return [plain('Reported in an interview at '), strong(this.brand(open).label)];
       return [plain('Reported in interviews at '), strong(this.brand(open).label), plain(' and '), strong(`${others} more ${companyNoun(others)}`)];
     }
     if (others) {

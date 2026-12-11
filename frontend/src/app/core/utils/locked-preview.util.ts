@@ -32,7 +32,7 @@ export type LockedPreviewData = {
   related: LockedPreviewLink[];
 };
 
-type RelatedCandidate = {
+export type RelatedCandidate = {
   id: string;
   title: string;
   access?: 'free' | 'premium';
@@ -625,6 +625,15 @@ const buildRelatedLinks = (
     return { title: c.title, to, premium: c.access === 'premium' };
   });
 };
+
+/** The first free task related to a locked one: the way out for a reader who is not buying today. */
+export const freeSiblingLink = (
+  candidates: RelatedCandidate[],
+  baseTags: string[],
+  technology: string | undefined,
+  excludeId: string,
+): LockedPreviewLink | null =>
+  buildRelatedLinks(candidates, baseTags, 'coding', technology, excludeId, 6).find((link) => !link.premium) ?? null;
 
 export const buildLockedPreviewForCoding = (
   q: CodingLockedPreviewQuestion,

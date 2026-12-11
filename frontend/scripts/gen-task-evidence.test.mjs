@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { approachTitles, buildFromRepo, buildTaskEvidence, checkNames, renderTaskEvidence } from './gen-task-evidence.mjs';
+import { approachTitles, buildFromRepo, buildTaskEvidence, checkNames, readCodingCatalog, renderTaskEvidence } from './gen-task-evidence.mjs';
 
 const account = (url, date, label = 'Blind') => ({ label, url, kind: 'report', date });
 const BANK = { label: 'Aced question bank', url: 'https://www.aced.io/guides/acme/questions', kind: 'report', date: '2026-10', reportForm: 'question-bank' };
@@ -42,6 +42,7 @@ const catalog = [
   },
   { tech: 'javascript', entry: { id: 'js-untagged', companies: [], sources: [{ label: 'x', url: 'https://x.example/1', company: 'uber', publisher: 'X', date: '2025-01' }], tests: "test('a', () => {})" } },
   { tech: 'javascript', entry: { id: 'js-tags-only', companies: ['apple'], tests: "test('a', () => {})" } },
+  { tech: 'javascript', entry: { id: 'js-premium-untagged', access: 'premium', companies: [], tests: "test('returns a promise', () => {})", solutionBlock: { approaches: [{ title: 'Approach 1: Recursive walk' }] } } },
   {
     tech: 'javascript',
     entry: {
@@ -126,7 +127,8 @@ test('a company a task tags without a source gets its reports and round from the
 
 test('untagged tasks get no record and the rows and sources that point at them are warned about, as are tasks without a report', () => {
   const { payload, warnings } = build();
-  assert.equal('javascript/js-untagged' in payload.tasks, false);
+  assert.equal('javascript/js-untagged' in payload.tasks, false, 'a free task no company tags has no record');
+  assert.deepEqual(payload.tasks['javascript/js-premium-untagged'], { checks: { count: 1, first: 'returns a promise' }, approaches: ['Recursive walk'], companies: [], reportCount: 0 }, 'a Premium task no company tags keeps its checks and approaches');
   assert.deepEqual(warnings.untaggedSources, ['/javascript/coding/js-untagged: 1 source(s) but no company tag']);
   assert.deepEqual(warnings.untaggedRows, ['/javascript/coding/js-debounce: agoda'], 'the agoda row is left out of the debounce record');
   assert.deepEqual(payload.tasks['javascript/js-tags-only'], { checks: { count: 1, first: 'a' }, companies: [{ slug: 'apple', reports: [] }], reportCount: 0 });
@@ -139,6 +141,8 @@ test('a follow-up guide the company guide does not define fails the build', () =
 
 test('the repository build keys records by tech/id, carries no solution content and stays a lazy-load size', () => {
   const { payload, warnings } = buildFromRepo();
+  const premiumKeys = new Set(readCodingCatalog().filter(({ entry }) => entry.access === 'premium').map(({ tech, entry }) => `${tech}/${entry.id}`));
+  for (const key of premiumKeys) assert.ok(key in payload.tasks, `${key} is Premium and has a record`);
   const debounce = payload.tasks['javascript/js-debounce'];
   assert.equal(debounce.companies[0].slug, 'google', 'the first tag is the company a visitor sees open');
   assert.equal(debounce.companies.length, 7);
@@ -150,7 +154,7 @@ test('the repository build keys records by tech/id, carries no solution content 
   assert.ok(meta.reports.length >= 1 && meta.round, 'Meta has no task source; its guide rows supply the reports and the round');
   for (const [key, task] of Object.entries(payload.tasks)) {
     assert.match(key, /^(javascript|react|angular|vue|css|html)\/[a-z0-9-]+$/);
-    assert.ok(task.companies.length >= 1, `${key} lists at least one company`);
+    assert.ok(task.companies.length >= 1 || premiumKeys.has(key), `${key} lists at least one company, or is a Premium task without tags`);
     for (const field of ['tests', 'testsTs', 'solutionBlock', 'starter', 'frameworkTests']) assert.equal(field in task, false, `${key} carries ${field}`);
     for (const company of task.companies) {
       assert.match(company.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);

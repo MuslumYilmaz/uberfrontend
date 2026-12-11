@@ -30,7 +30,10 @@ export type TaskEvidenceCompany = {
 export type TaskEvidence = {
   checks?: { count: number; first: string };
   approaches?: string[];
-  /** The first company is the one a visitor sees open: the first tag with a public report, else the first tag; the rest keep tag order. */
+  /**
+   * The first company is the one a visitor sees open: the first tag with a public report, else the first tag; the rest
+   * keep tag order. Empty for a Premium task no company tags, whose record carries the checks and approaches only.
+   */
   companies: TaskEvidenceCompany[];
   /** Distinct public reports across the companies. */
   reportCount: number;

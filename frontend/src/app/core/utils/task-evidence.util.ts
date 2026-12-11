@@ -51,14 +51,12 @@ function normalizeCompany(value: unknown): TaskEvidenceCompany | null {
   };
 }
 
-/** Keeps a well-formed record only; a record without a company is no evidence. */
+/** Keeps a well-formed record only. A record may name no company: a Premium task no company tags keeps its facts. */
 export function normalizeTaskEvidence(value: unknown): TaskEvidence | null {
   if (!value || typeof value !== 'object') return null;
   const record = value as Record<string, unknown>;
-  const companies = Array.isArray(record['companies'])
-    ? record['companies'].map(normalizeCompany).filter((company): company is TaskEvidenceCompany => !!company)
-    : [];
-  if (!companies.length) return null;
+  if (!Array.isArray(record['companies'])) return null;
+  const companies = record['companies'].map(normalizeCompany).filter((company): company is TaskEvidenceCompany => !!company);
   const checks = record['checks'] && typeof record['checks'] === 'object' ? record['checks'] as Record<string, unknown> : null;
   const checkCount = checks && typeof checks['count'] === 'number' && checks['count'] > 0 ? Math.floor(checks['count']) : 0;
   const firstCheck = checks ? text(checks['first']) : '';

@@ -39,12 +39,14 @@ import { checkSelectors, frameworkCheckCoverage } from '../../../core/utils/fram
 import { readDraftIndex } from '../../../core/utils/versioned-drafts.util';
 import { BillingCheckoutService, type RegionalPricing } from '../../../core/services/billing-checkout.service';
 import type { PlanId } from '../../../core/utils/payments-provider.util';
-import { premiumPriceLine } from '../../../core/utils/plan-price.util';
+import { premiumPlanCents, premiumPriceLine } from '../../../core/utils/plan-price.util';
 import { PRERENDER_PLAN_DETAILS } from '../../../generated/pricing-defaults';
 import {
   buildLockedPreviewForCoding,
   CodingLockedPreviewQuestion,
   LockedPreviewData,
+  RelatedCandidate,
+  freeSiblingLink,
   normalizeEditorialPlainText,
 } from '../../../core/utils/locked-preview.util';
 import {
@@ -61,8 +63,13 @@ import { publicQuestionHref } from '../../../core/utils/public-question-link.uti
 import { practiceProgressText } from '../../../core/utils/practice-session.util';
 import { splitterKeyRatio } from '../../../core/utils/splitter-keys.util';
 import { sanitizeRedirectTarget } from '../../../core/utils/redirect.util';
-import { LockedPreviewComponent } from '../../../shared/components/locked-preview/locked-preview.component';
 import { QuestionSourcesComponent } from '../../../shared/components/question-sources/question-sources.component';
+import { CompanyStripComponent } from '../../../shared/components/company-strip/company-strip.component';
+import { PremiumTaskCardComponent, type PremiumTaskCardPlans } from '../../../shared/components/premium-task-card/premium-task-card.component';
+import type { TaskEvidence } from '../../../core/models/task-evidence.model';
+import { TaskEvidenceService } from '../../../core/services/task-evidence.service';
+import { checkNames } from '../../../core/utils/check-names.util';
+import { numberWord } from '../../../core/utils/task-evidence.util';
 import { buildQuestionSourceCitations, normalizeQuestionSources } from '../../../core/utils/question-sources.util';
 import { ConsoleEntry, ConsoleLoggerComponent, TestResult } from '../console-logger/console-logger.component';
 
@@ -181,6 +188,23 @@ type LockedPath = {
   queryParams?: Record<string, string>;
 };
 
+/** Where on a lock page a Premium call to action was taken: the task card, the editor lock, the footer or the company strip. */
+type LockedCtaPlacement = 'card' | 'overlay' | 'footer' | 'strip';
+type PremiumGateContext = 'coding_locked' | 'coding_rehearsal';
+
+const LOCKED_TECH_LABELS: Record<string, string> = {
+  javascript: 'JavaScript',
+  typescript: 'TypeScript',
+  react: 'React',
+  angular: 'Angular',
+  vue: 'Vue',
+  css: 'CSS',
+  html: 'HTML',
+};
+/** From this width the lock page shows the workspace skeleton beside the description; the CSS grid agrees. */
+const LOCKED_TWO_PANE_MIN_WIDTH = 1024;
+const capitalizeWord = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 const SEO_TITLE_MAX_LEN = 80;
 const SEO_DESCRIPTION_MAX_LEN = 240;
 
@@ -190,8 +214,9 @@ const SEO_DESCRIPTION_MAX_LEN = 240;
         CommonModule, RouterModule,
         MonacoEditorComponent, ConsoleLoggerComponent, FooterComponent, GithubStarCtaComponent,
         CodingJsPanelComponent, CodingWebPanelComponent, CodingFrameworkPanelComponent,
-        LockedPreviewComponent,
         QuestionSourcesComponent,
+        CompanyStripComponent,
+        PremiumTaskCardComponent,
         LoginRequiredDialogComponent,
         ReviewModePanelComponent,
         RehearsalPanelComponent,
@@ -227,6 +252,17 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
   private readonly lockedRegionalPricing = signal<RegionalPricing | null>(null);
   private lockedPricingRequested = false;
   lockedPriceLine = computed(() => premiumPriceLine(this.lockedPlanDetails(), this.lockedRegionalPricing()));
+  /** The longer plans' prices for the lock card, from the same figures as the price line. */
+  lockedPlanPrices = computed<PremiumTaskCardPlans>(() => ({
+    quarterly: premiumPlanCents(this.lockedPlanDetails(), this.lockedRegionalPricing(), 'quarterly'),
+    annual: premiumPlanCents(this.lockedPlanDetails(), this.lockedRegionalPricing(), 'annual'),
+  }));
+  private readonly taskEvidence = inject(TaskEvidenceService);
+  /** The companies behind a locked task: undefined while the record is on its way, null when no company tags it. */
+  lockedEvidence = signal<TaskEvidence | null | undefined>(undefined);
+  private lockedEvidenceSub?: Subscription;
+  lockedStripExpanded = signal(false);
+  private lockedViewTrackedId: string | null = null;
   private readonly analytics = inject(AnalyticsService);
 
   tech!: Tech;
@@ -606,7 +642,16 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       // The unlock line promises only the checks the task has; the preview gets the coverage, never the checks.
       checkCoverage: this.isFrameworkTech() ? frameworkCheckCoverage(q) : undefined,
     };
-    const publicCandidates = this.allQuestions.map((candidate) => ({
+    return buildLockedPreviewForCoding(publicQuestion, {
+      candidates: this.relatedCandidates(),
+      tech: this.tech,
+      kind: 'coding',
+    });
+  });
+
+  /** The public facts of every task in this bank, for related links; never a solution or a check. */
+  private relatedCandidates(): RelatedCandidate[] {
+    return this.allQuestions.map((candidate) => ({
       id: candidate.id,
       title: candidate.title,
       access: candidate.access,
@@ -615,12 +660,47 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       tags: candidate.tags,
       importance: candidate.importance,
     }));
+  }
 
-    return buildLockedPreviewForCoding(publicQuestion, {
-      candidates: publicCandidates,
-      tech: this.tech,
-      kind: 'coding',
-    });
+  /** Every check's name, from the task itself; the first is shown in clear, the rest blurred. */
+  lockedChecks = computed(() => checkNames(this.question()));
+  /** Approach titles come from the generated record: a locked task's solution block is never read on its page. */
+  lockedApproaches = computed(() => this.lockedEvidence()?.approaches ?? []);
+  lockedFollowUp = computed(() => this.lockedEvidence()?.companies[0]?.followUp?.title ?? null);
+  /** The authored Premium summary, else the task's own first words: the task's shape, never its solution. */
+  lockedSummaryText = computed(() => {
+    const q = this.question();
+    if (!q) return '';
+    const preview = q.premiumPreview ?? premiumPreviewForQuestion(this.tech, 'coding', q.id);
+    return normalizeEditorialPlainText(preview?.summary ?? '') || this.lockedSummary();
+  });
+  /** "Intermediate · 5 checks · JavaScript": the facts a task page shows before its description. */
+  lockedFacts = computed(() => {
+    const q = this.question();
+    const count = this.lockedChecks().length;
+    return [
+      q?.difficulty ? capitalizeWord(q.difficulty) : '',
+      count ? `${count} ${count === 1 ? 'check' : 'checks'}` : '',
+      this.lockedTechLabel(),
+    ].filter(Boolean);
+  });
+  /** The first free related task: the way out for a reader who is not buying today. */
+  freeSibling = computed(() => {
+    const q = this.question();
+    return q ? freeSiblingLink(this.relatedCandidates(), q.tags ?? [], this.tech, q.id) : null;
+  });
+  /** Under the results frame: how many checks there are and that a red one explains itself. */
+  lockedResultsLine = computed(() => {
+    const count = this.lockedChecks().length;
+    const explain = 'A failing check comes with Explain failure: why it failed and what to change.';
+    if (!count) return explain;
+    if (count === 1) return `One check, shown above. ${explain}`;
+    return `${capitalizeWord(numberWord(count))} checks, one shown. ${explain}`;
+  });
+  lockedOverlayLine = computed(() => {
+    const count = this.lockedChecks().length;
+    if (!count) return 'Your code runs against the checks; a red one explains itself.';
+    return `Your code runs against the ${count === 1 ? 'check' : `${numberWord(count)} checks`}; a red one explains itself.`;
   });
 
   // ✅ UI solved: only true when authenticated
@@ -907,28 +987,8 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     });
   }
 
-  goToPricing(context: 'coding_locked' | 'coding_rehearsal' = 'coding_locked') {
-    const profile = this.onboarding.getProfile();
-    this.analytics.track('premium_gate_path_clicked', {
-      action: 'view_pricing',
-      context,
-      question_id: this.question()?.id ?? null,
-      tech: this.tech,
-      kind: this.kind,
-      src: this.challengeSource,
-      framework: profile?.framework ?? null,
-      timeline: profile?.timeline ?? null,
-    });
-    this.analytics.track('premium_cta_click', {
-      action: 'view_pricing',
-      context,
-      question_id: this.question()?.id ?? null,
-      tech: this.tech,
-      kind: this.kind,
-      src: this.challengeSource,
-      framework: profile?.framework ?? null,
-      timeline: profile?.timeline ?? null,
-    });
+  goToPricing(context: PremiumGateContext = 'coding_locked', placement: LockedCtaPlacement | null = null) {
+    const profile = this.trackPremiumGate(context, placement, 'view_pricing');
     this.router.navigate(['/pricing'], {
       queryParams: {
         src: `${context}_${this.tech || 'javascript'}`,
@@ -936,6 +996,30 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
         timeline: profile?.timeline ?? undefined,
       },
     });
+  }
+
+  /** The lock card's "Compare plans" link navigates itself; this records the path it took. */
+  trackComparePlans() {
+    this.trackPremiumGate('coding_locked', 'card', 'compare_plans');
+  }
+
+  /** Both gate events, with where on the page the step was taken; the pricing page reads the same `src`. */
+  private trackPremiumGate(context: PremiumGateContext, placement: LockedCtaPlacement | null, action: 'view_pricing' | 'compare_plans') {
+    const profile = this.onboarding.getProfile();
+    const params = {
+      action,
+      context,
+      placement,
+      question_id: this.question()?.id ?? null,
+      tech: this.tech,
+      kind: this.kind,
+      src: this.challengeSource,
+      framework: profile?.framework ?? null,
+      timeline: profile?.timeline ?? null,
+    };
+    this.analytics.track('premium_gate_path_clicked', params);
+    this.analytics.track('premium_cta_click', params);
+    return profile;
   }
 
   reportIssue() {
@@ -960,6 +1044,15 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       questionId: q?.id,
       questionTitle: q?.title,
     });
+  }
+
+  lockedTechLabel(): string {
+    return LOCKED_TECH_LABELS[(this.tech || '').toLowerCase()] ?? 'Frontend';
+  }
+
+  /** Where the lock card's "Compare plans" leads: the pricing page, with the lock page as its source. */
+  lockedPricingQuery(): Record<string, string> {
+    return { src: `coding_locked_${this.tech || 'javascript'}` };
   }
 
   // --- file explorer state for framework techs ---
@@ -1195,6 +1288,23 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
           this.lockedRegionalPricing.set(config?.pricing?.regional ?? null);
         })
         .catch(() => undefined);
+    });
+
+    // A lock page seen, once per task, with the companies the strip names: the funnel starts where the visitor did.
+    effect(() => {
+      const q = this.question();
+      const evidence = this.lockedEvidence();
+      if (!this.isBrowser || !q || !this.locked() || !this.browserViewReady() || evidence === undefined) return;
+      if (this.lockedViewTrackedId === q.id) return;
+      this.lockedViewTrackedId = q.id;
+      const width = window.innerWidth;
+      this.analytics.track('locked_view', {
+        ...untracked(() => this.challengeEventParams(q)),
+        companies: (evidence?.companies ?? []).map((company) => company.slug).join(',') || null,
+        company_count: evidence?.companies.length ?? 0,
+        report_count: evidence?.reportCount ?? 0,
+        viewport: width < this.MOBILE_WORKSPACE_BREAKPOINT ? 'phone' : width < LOCKED_TWO_PANE_MIN_WIDTH ? 'tablet' : 'desktop',
+      });
     });
 
     // A new task closes the review; a review left open on this device reopens where it was.
@@ -1458,6 +1568,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
   ngOnDestroy() {
     this.workspaceEpoch += 1;
     this.loadQuestionSeq += 1;
+    this.lockedEvidenceSub?.unsubscribe();
     this.pressureModeLoadSeq += 1;
     if (this.pressureActive()) {
       this.trackPressureExit('navigation');
@@ -2038,6 +2149,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     this.pressureRequested.set(routeRequestsPressure);
     this.pressureLoading.set(routeRequestsPressure && !!q.pressureModeAsset);
     this.question.set(q);
+    this.loadLockedEvidence(q, loadSeq);
     this.postPass.set(null);
     this.loadState.set('loaded');
     this.challengeSource = this.readChallengeSource();
@@ -3315,6 +3427,21 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     } catch {
       // ignore storage failures
     }
+  }
+
+  /** The companies behind a locked task, for the strip and the card; a task a member or a free unlock opens needs none. */
+  private loadLockedEvidence(q: Question, loadSeq: number): void {
+    this.lockedEvidenceSub?.unsubscribe();
+    this.lockedEvidenceSub = undefined;
+    this.lockedStripExpanded.set(false);
+    if (!isQuestionLockedForTier(q, this.auth.user())) {
+      this.lockedEvidence.set(null);
+      return;
+    }
+    this.lockedEvidence.set(undefined);
+    this.lockedEvidenceSub = this.taskEvidence.load(this.tech, q.id).subscribe((evidence) => {
+      if (this.isActiveLoad(loadSeq)) this.lockedEvidence.set(evidence);
+    });
   }
 
   private trackChallengeViewed(q: Question): void {
