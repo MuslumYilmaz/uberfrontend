@@ -29,7 +29,7 @@
           },
           "why": "Every member of a group is equivalent to every other, so the first member answers for the whole group and one call per group is enough. The result goes straight into the if, so any truthy value means equivalent and undefined or NaN means not. A value seen before gets its calls too, since only the test decides: under Object.is, 0 and -0 differ, and under a test that is always false the same value twice makes two groups.",
           "alternative": "Compare with every member of the group.",
-          "tradeoff": "The same groups for a real equivalence relation, at up to one call per member instead of one per group."
+          "tradeoff": "The same groups for a real equivalence relation, at up to one call per member instead of one per group. Testing a second member, even only when the first says no, already makes two calls for one item and group."
         },
         {
           "id": "d3-stop-at-the-first-match",
@@ -51,7 +51,7 @@
             "lineEnd": 18,
             "snippet": "groups.push([item]);"
           },
-          "why": "A group is created when its first item is seen, so appending keeps the groups in order of first appearance without any sorting. Each group starts as a new array, so even when every item joins one group, the result is never the input itself.",
+          "why": "A group is created when its first item is seen, so appending keeps the groups in order of first appearance without any sorting. Each group starts as a new array, so even when every item joins one group, the result is never the input itself, and an empty input gets a new empty array too.",
           "alternative": "Insert new groups at the front with unshift.",
           "tradeoff": "The newest group would come first, so the groups would no longer follow the input."
         }

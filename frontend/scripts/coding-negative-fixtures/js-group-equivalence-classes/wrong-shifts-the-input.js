@@ -1,6 +1,6 @@
 // Wrong: takes items off the caller's array with shift, which empties it and throws on a frozen array.
 // Fails: groups objects by a test on their contents and returns the same objects
-// Fails: stays within the call limit on small inputs
+// Fails: stays within the call limit for every item on small inputs
 // Fails: leaves the input unchanged, frozen arrays included, and returns new arrays
 // Fails: agrees with groups known by construction on generated inputs
 // Fails: groups 5,000 items into 50 groups within the call limit

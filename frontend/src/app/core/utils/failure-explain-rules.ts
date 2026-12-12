@@ -10553,7 +10553,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks count the calls to areEquivalent, compare the order of groups and members, and place every value, falsy ones included.'),
       actions: [
         'Count your calls: placing an item may call areEquivalent at most once for each group that already exists.',
-        'Append members and new groups at the end, build every group as a new array even when all items end up in one, and never sort the input or the result.',
+        'Append members and new groups at the end, build a new result and a new array for every group, even for an empty input or when all items end up in one, and never sort the input or the result.',
         'Use the result of areEquivalent as an if condition, so undefined and NaN mean not equivalent, and let the test place every item, falsy and repeated values included.',
       ],
       confidence: 0.84,
