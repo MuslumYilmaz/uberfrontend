@@ -7039,6 +7039,30 @@
     "assetRef": "questions/javascript/coding.json#js-randomized-set"
   },
   {
+    "id": "js-array-polyfill-read-and-explain",
+    "family": "question",
+    "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+    "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "call. map, filter and reduce change only what they build.",
+    "tags": [
+      "polyfills",
+      "array-methods",
+      "arrays",
+      "prototypes",
+      "this-binding",
+      "callbacks",
+      "higher-order-functions",
+      "type-coercion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-array-polyfill-read-and-explain"
+  },
+  {
     "id": "js-recover-bst-swapped-nodes",
     "family": "question",
     "title": "Recover a BST with Two Swapped Nodes",

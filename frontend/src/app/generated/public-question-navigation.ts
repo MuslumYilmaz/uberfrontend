@@ -2371,6 +2371,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+    "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Shallow Copy vs Deep Copy in JavaScript (Objects, Arrays, References)",
     "route": "/javascript/trivia/js-shallow-vs-deep-copy",
     "access": "free"
