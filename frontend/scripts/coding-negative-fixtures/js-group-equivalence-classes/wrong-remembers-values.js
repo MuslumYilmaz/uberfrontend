@@ -1,4 +1,5 @@
-// Wrong: remembers the group of each value in a Map and skips the test when a value comes back, so -0 joins the group of 0 even when the test tells them apart.
+// Wrong: remembers the group of each value in a Map and skips the test when a value comes back, so a repeated value joins its twin under a test that is always false, and -0 joins the group of 0 even when the test tells them apart.
+// Fails: makes one group when every pair is equivalent and one group per item when none is
 // Fails: treats falsy values and NaN as ordinary items
 export default function groupEquivalent(items, areEquivalent) {
   if (!Array.isArray(items)) {

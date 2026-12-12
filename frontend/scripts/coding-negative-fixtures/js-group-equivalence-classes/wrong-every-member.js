@@ -1,6 +1,5 @@
 // Wrong: compares an item with every member of a group, so the groups are right but the calls far exceed one per group.
 // Fails: stays within the call limit on small inputs
-// Fails: agrees with groups known by construction on generated inputs
 // Fails: groups 5,000 items into 50 groups within the call limit
 export default function groupEquivalent(items, areEquivalent) {
   if (!Array.isArray(items)) {

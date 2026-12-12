@@ -10546,14 +10546,14 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['within the call limit', 'orders groups', 'if statement', 'falsy', 'unchanged', 'known by construction']),
+      anyFailingTestNameIncludes(snapshot, ['within the call limit', 'orders groups', 'one group per item', 'if statement', 'falsy', 'unchanged', 'known by construction']),
     buildHint: (snapshot) => ({
       ruleId: 'js-group-equivalence-classes-rules',
       title: 'One call per existing group, groups in order of first appearance',
       why: buildProgressAwareWhy(snapshot, 'The failing checks count the calls to areEquivalent, compare the order of groups and members, and place every value, falsy ones included.'),
       actions: [
         'Count your calls: placing an item may call areEquivalent at most once for each group that already exists.',
-        'Append members and new groups at the end, and never sort the input or the result.',
+        'Append members and new groups at the end, build every group as a new array even when all items end up in one, and never sort the input or the result.',
         'Use the result of areEquivalent as an if condition, so undefined and NaN mean not equivalent, and let the test place every item, falsy and repeated values included.',
       ],
       confidence: 0.84,
