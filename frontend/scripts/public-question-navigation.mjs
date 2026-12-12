@@ -9,7 +9,7 @@ export function buildPublicQuestionNavigation(registry) {
     }
     if (routes.has(entry.route)) throw new Error(`Duplicate public question route: ${entry.route}`);
     routes.add(entry.route);
-    return [{ tech: match[1], kind: match[2], title: entry.title, route: entry.route }];
+    return [{ tech: match[1], kind: match[2], title: entry.title, route: entry.route, access: entry.access === 'premium' ? 'premium' : 'free' }];
   }).sort((a, b) => a.tech.localeCompare(b.tech, 'en')
     || a.kind.localeCompare(b.kind, 'en')
     || a.title.localeCompare(b.title, 'en')
@@ -23,6 +23,8 @@ export type PublicQuestionNavigationItem = {
   kind: 'coding' | 'trivia' | 'debug';
   title: string;
   route: string;
+  /** Premium questions enter only when their technology is open to search; the directory marks them. */
+  access: 'free' | 'premium';
 };
 
 export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[] = ${JSON.stringify(entries, null, 2)};

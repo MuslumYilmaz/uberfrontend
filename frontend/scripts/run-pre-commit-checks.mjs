@@ -15,6 +15,7 @@ const CONTENT_PIPELINE_SCRIPTS = new Set([
   'frontend/scripts/gen-data-version.mjs',
   'frontend/scripts/gen-pricing-counts.mjs',
   'frontend/scripts/gen-showcase-stats.mjs',
+  'frontend/scripts/gen-task-evidence.mjs',
   'frontend/scripts/generate-angular-decision-graphs.mjs',
   'frontend/scripts/generate-practice-registry.mjs',
   'frontend/scripts/lint-practice-registry.mjs',

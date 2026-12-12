@@ -63,14 +63,16 @@ describe('SeoTitleStrategy resolved detail ownership', () => {
             component: ResolvedQuestionSeoTestComponent,
             resolve: {
               questionDetail: (route: ActivatedRouteSnapshot) => {
-                const id = route.paramMap.get('id');
+                const id = route.paramMap.get('id') ?? '';
                 return {
                   kind: route.paramMap.get('kind'),
                   question: id === 'missing' ? null : {
                     id,
                     title: `Question ${id}: complete title`,
                     description: `Specific explanation for question ${id}.`,
-                    access: id === 'premium' ? 'premium' : 'free',
+                    // A Premium JavaScript coding question is open to search; a React one is not yet.
+                    technology: id.startsWith('react-') ? 'react' : 'javascript',
+                    access: id.endsWith('premium') ? 'premium' : 'free',
                   },
                 };
               },
@@ -166,7 +168,12 @@ describe('SeoTitleStrategy resolved detail ownership', () => {
     };
   }
 
-  function expectQuestionHead(kind: string, id: string, robots = id === 'premium' ? 'noindex,follow' : 'index,follow'): void {
+  // Premium questions are noindex unless they are coding tasks of a technology open to search (JavaScript here).
+  function expectQuestionHead(
+    kind: string,
+    id: string,
+    robots = id.endsWith('premium') && kind !== 'coding' ? 'noindex,follow' : 'index,follow',
+  ): void {
     const expectedTitle = `Question ${id}: complete title`;
     const description = `Specific explanation for question ${id}.`;
     const canonical = seo.buildCanonicalUrl(questionPath(kind, id));
@@ -241,6 +248,14 @@ describe('SeoTitleStrategy resolved detail ownership', () => {
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href'))
       .toBe(seo.buildCanonicalUrl('/tradeoffs/missing'));
     expect(articleGraph().some((entry) => entry['@type'] === 'LearningResource')).toBeFalse();
+  });
+
+  it('keeps a Premium coding question of a technology that is not open to search out of the index', async () => {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(questionPath('coding', 'react-premium'), ResolvedQuestionSeoTestComponent);
+    expectQuestionHead('coding', 'react-premium', 'noindex,follow');
+    await harness.navigateByUrl(questionPath('coding', 'premium'), ResolvedQuestionSeoTestComponent);
+    expectQuestionHead('coding', 'premium', 'index,follow');
   });
 
   for (const kind of ['trivia', 'coding', 'debug', 'system-design']) {

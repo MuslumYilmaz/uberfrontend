@@ -6247,6 +6247,13 @@ export class InterviewQuestionsLandingComponent implements OnInit {
     })).filter((group) => group.questions.length > 0);
   }
 
+  /** The directory lists the free questions and, where a technology is open to search, its Premium coding tasks too. */
+  publicDirectoryTitle(): string {
+    const tech = this.techLabel(this.config.techs[0]);
+    const premium = this.publicQuestionGroups.some((group) => group.questions.some((question) => question.access === 'premium'));
+    return premium ? `All ${tech} practice questions` : `All free ${tech} practice questions`;
+  }
+
   topConceptRows(): QuestionSummaryRow[] {
     return this.previewRows('trivia');
   }

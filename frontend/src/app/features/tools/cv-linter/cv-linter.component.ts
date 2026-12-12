@@ -385,6 +385,7 @@ export class CvLinterComponent implements OnInit, OnDestroy {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web browser',
       browserRequirements: 'Requires JavaScript and a modern web browser.',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
       featureList: CV_LINTER_FEATURES,
       publisher: { '@id': `${this.seo.getSiteUrl()}/#organization` },
     };

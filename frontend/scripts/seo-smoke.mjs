@@ -4,10 +4,23 @@ import fs from 'fs';
 import path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
-import { cdnQuestionsDir, cdnSystemDesignIndexPath, generatedAppDir, srcPrerenderRoutesPath } from './content-paths.mjs';
+import {
+  cdnPracticeRegistryPath,
+  cdnQuestionsDir,
+  cdnSystemDesignIndexPath,
+  generatedAppDir,
+  srcDir,
+  srcPrerenderRoutesPath,
+} from './content-paths.mjs';
 import { loadTsModule } from './load-ts-module.mjs';
+import { isIndexablePremiumDetailRoute } from './registry-detail-access-policy.mjs';
 import { startSeoStaticServer } from './seo-static-server.mjs';
-import { marksPremiumParts, premiumLockViolations } from './seo-premium-lock-contract.mjs';
+import {
+  marksPremiumParts,
+  premiumLockViolations,
+  premiumTaskLockViolations,
+  readableVisitorText,
+} from './seo-premium-lock-contract.mjs';
 import { loadSitemapDateMap, schemaDateMatchesSitemap } from './seo-sitemap-date-contract.mjs';
 
 const BUILD_DIR = path.resolve(process.env.SEO_BUILD_DIR || 'dist/frontendatlas/browser');
@@ -2186,6 +2199,70 @@ try {
     ok: lockedPages > 0 && leakProblems.length === 0,
     detail: leakProblems.length ? leakProblems.slice(0, 5).join(' | ') : `${lockedPages} pages checked`,
   });
+
+  // The Premium coding task pages open to search (K1: JavaScript first) carry the task's shape in their raw HTML,
+  // every paid part under a data-nosnippet lock and paywall markup on the article; a Premium page of a technology
+  // that is not open yet stays noindex and out of the sitemap.
+  const { checkNames } = loadTsModule(path.join(srcDir, 'app', 'core', 'utils', 'check-names.util.ts'));
+  const practiceRegistry = JSON.parse(fs.readFileSync(cdnPracticeRegistryPath, 'utf8'));
+  const premiumCodingRoutes = practiceRegistry
+    .filter((item) => item?.family === 'question' && item.access === 'premium' && /^\/[a-z]+\/coding\/[^/]+$/.test(item.route || ''))
+    .map((item) => item.route)
+    .sort();
+  const openLockRoutes = premiumCodingRoutes.filter((route) => isIndexablePremiumDetailRoute(route)).slice(0, 3);
+  const taskEvidenceTasks = JSON.parse(fs.readFileSync(path.join(cdnQuestionsDir, 'task-evidence.json'), 'utf8')).tasks || {};
+  const codingCatalogs = new Map();
+  const codingTask = (tech, id) => {
+    if (!codingCatalogs.has(tech)) {
+      const file = path.join(cdnQuestionsDir, tech, 'coding.json');
+      codingCatalogs.set(tech, fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []);
+    }
+    return codingCatalogs.get(tech).find((item) => item?.id === id) || null;
+  };
+  const solutionLines = (task) => [
+    ...(task?.solutionBlock?.approaches || []).flatMap((approach) => String(approach?.codeJs || approach?.code || '').split('\n')),
+    ...String(task?.starterCode || '').split('\n'),
+  ].map((line) => line.trim()).filter((line) => line.length > 28 && !line.startsWith('//')).slice(0, 12);
+  for (const route of openLockRoutes) {
+    const [, tech, , id] = route.split('/');
+    const html = await curlBody(`${base}${route}`);
+    const task = codingTask(tech, id);
+    const taskChecks = task ? checkNames(task) : [];
+    const paidTexts = [...taskChecks.slice(1), ...solutionLines(task)];
+    const article = extractSeoJsonLd(html).graph.find((node) => hasSchemaType(node, 'TechArticle'));
+    const readable = readableVisitorText(html);
+    const violations = premiumTaskLockViolations(html, { article, paidTexts });
+    const evidence = taskEvidenceTasks[`${tech}/${id}`];
+    const missingShape = [
+      ['robots', extractRobots(html) === 'index,follow'],
+      ['canonical', extractCanonical(html) === `https://frontendatlas.com${route}`],
+      ['sitemap', sitemapDates.has(route)],
+      ['card', readable.includes('What Premium opens on this task')],
+      ['first check', taskChecks.length === 0 || readable.includes(taskChecks[0])],
+      ['strip', !evidence?.companies?.length || /Reported in|Asked at/.test(readable)],
+    ].filter(([, ok]) => !ok).map(([name]) => name);
+    checks.push({
+      name: `${route} is open to search with the task's shape in its raw HTML`,
+      ok: missingShape.length === 0,
+      detail: missingShape.length
+        ? `missing=${missingShape.join(', ')}`
+        : `checks=${taskChecks.length} companies=${evidence?.companies?.length || 0}`,
+    });
+    checks.push({
+      name: `${route} keeps its paid text under data-nosnippet locks and carries paywall markup`,
+      ok: violations.length === 0,
+      detail: violations.length ? violations.slice(0, 3).join(' | ') : `paid_texts=${paidTexts.length}`,
+    });
+  }
+  const heldRoute = premiumCodingRoutes.find((route) => !isIndexablePremiumDetailRoute(route));
+  if (heldRoute) {
+    const heldHtml = await curlBody(`${base}${heldRoute}`);
+    checks.push({
+      name: `${heldRoute} stays noindex and out of the sitemap until its technology opens`,
+      ok: extractRobots(heldHtml) === 'noindex,follow' && !sitemapDates.has(heldRoute),
+      detail: `robots=${extractRobots(heldHtml) || '(missing)'} sitemap=${sitemapDates.has(heldRoute)}`,
+    });
+  }
 
   let failed = 0;
   for (const check of checks) {

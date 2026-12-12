@@ -6,6 +6,7 @@ import { buildFrameworkFamilyByIdMap, collectCompanyCounts } from './gen-showcas
 import { collectSeoContentAssets } from './seo-content-assets.mjs';
 import { parseTypeScript } from './content-typescript.mjs';
 import { AUTHORED_COMPANIES, AUTHORED_COMPANY_SET } from './authored-companies.mjs';
+import { shouldIncludeRegistryDetailInSitemap } from './registry-detail-access-policy.mjs';
 
 // Increment when the meaning of a projection changes. This module deliberately
 // has no filesystem or Git access: the same projection reads a worktree or a commit.
@@ -34,6 +35,8 @@ const propertyName = (name) => ts.isIdentifier(name) || ts.isStringLiteralLike(n
 const string = (node) => node && ts.isStringLiteralLike(node) ? node.text : '';
 const joinRoute = (a, b) => `/${[a, b].join('/').split('/').filter(Boolean).join('/')}`;
 const free = (entry) => entry?.access !== 'premium';
+// A page enters the projection, and so the sitemap, when it is free or a Premium page open to search.
+const indexable = (entry, route) => free(entry) || shouldIncludeRegistryDetailInSitemap(route, entry?.access);
 
 function ast(source) {
   return parseTypeScript(source);
@@ -528,7 +531,7 @@ export function buildSeoInventory(reader) {
   for (const record of records) {
     const { route, entry, file, kind } = record;
     if (!['incident', 'tradeoff-battle'].includes(kind)) for (const company of entry.companies || entry.companyTags || []) companies.add(String(company).trim().toLowerCase());
-    if (!free(entry)) continue;
+    if (!indexable(entry, route)) continue;
     const assets = collectSeoContentAssets(reader, entry, { tech: record.tech, route, clean });
     const parts = [assets.value ?? clean(entry), ...assets.parts];
     const sources = new Set([file, ...assets.sources]);
@@ -572,7 +575,7 @@ export function buildSeoInventory(reader) {
   }
   // Unknown public registry routes must not silently disappear during verification.
   const registry = readJson(REGISTRY);
-  if (strict && Array.isArray(registry)) for (const item of registry) if (item?.route && free(item) && !output.has(item.route)) {
+  if (strict && Array.isArray(registry)) for (const item of registry) if (item?.route && indexable(item, item.route) && !output.has(item.route)) {
     throw new Error(`No SEO content projection for public practice route: ${item.route}`);
   }
   const familyFile = `${APP}shared/framework-families.ts`;

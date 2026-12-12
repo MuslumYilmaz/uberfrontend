@@ -22,12 +22,16 @@ export class SeoTitleStrategy extends TitleStrategy {
         : meta);
       return;
     }
-    const question = current.data?.['questionDetail']?.question
-      ?? current.data?.['systemDesignDetail']?.question;
+    const detail = (current.data?.['questionDetail'] ?? current.data?.['systemDesignDetail']) as
+      { kind?: string; question?: { access?: string; technology?: string } | null } | undefined;
+    const question = detail?.question;
     // Resolved question components own their title and complete structured metadata.
     // Only robots needs a router refresh when a query-only navigation reuses data.
     if (question) {
-      this.seo.updateRobots(robotsForContentAccess(question.access), snapshot.root.queryParamMap.keys.length > 0);
+      this.seo.updateRobots(
+        robotsForContentAccess(question.access, { kind: detail?.kind, technology: question.technology }),
+        snapshot.root.queryParamMap.keys.length > 0,
+      );
       return;
     }
     const meta = this.extractSeo(snapshot);

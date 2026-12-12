@@ -88,7 +88,7 @@
                 (click)="secondary.emit()" data-testid="footer-secondary">
                 {{ secondaryLabel }}
             </button>
-            <button *ngIf="showSubmit" class="pbtn-sm primary" type="button" [disabled]="submitDisabled"
+            <button *ngIf="showSubmit" class="pbtn-sm" [class.primary]="submitVariant === 'primary'" [class.outline]="submitVariant === 'outline'" type="button" [disabled]="submitDisabled"
                 (click)="submit.emit()" data-testid="footer-submit">
                 {{ submitLabel }}
             </button>

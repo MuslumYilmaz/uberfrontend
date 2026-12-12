@@ -18,11 +18,19 @@ export const marksPremiumParts = (page) =>
 const attrsOf = (node) => Object.fromEntries((node.attrs || []).map(({ name, value }) => [name, value]));
 const isLock = (attrs) => (attrs.class || '').split(/\s+/).includes(LOCK_CLASS);
 
+// Script and style text is neither visible nor a snippet source.
+const SILENT_TAGS = new Set(['script', 'style', 'template', 'noscript']);
+
 /** Text a visitor can read inside a node: everything outside its locked parts. */
 function readableText(node) {
   if (node.nodeName === '#text') return node.value;
-  if (isLock(attrsOf(node))) return '';
+  if (SILENT_TAGS.has(node.tagName) || isLock(attrsOf(node))) return '';
   return (node.childNodes || []).map(readableText).join('');
+}
+
+/** The text a visitor without Premium, or a snippet, can read on a page: everything outside its locked parts. */
+export function readableVisitorText(html) {
+  return readableText(parse(html)).replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -55,5 +63,36 @@ export function premiumLockViolations(html, { premiumRoutes, collectionPage }) {
   if (!locked && collectionPage?.isAccessibleForFree !== true) {
     problems.push('no locked parts, but the CollectionPage is not marked free');
   }
+  return problems;
+}
+
+/**
+ * What a search engine would get wrong on one prerendered Premium coding task page open to the index: a locked
+ * part a snippet could quote, paid text (a check name after the first, a solution or starter line) readable
+ * outside the locks, no locked part at all, or an article that does not declare the locked parts as Premium.
+ */
+export function premiumTaskLockViolations(html, { article, paidTexts = [] }) {
+  const problems = [];
+  let locked = 0;
+  // data-nosnippet on a span, div or section also covers its descendants, so a lock inside such a wrapper
+  // (the Premium card blurs the other checks' first words in one wrapper) is usable.
+  const visit = (node, covered = false) => {
+    const attrs = attrsOf(node);
+    const coveredHere = covered || (NOSNIPPET_TAGS.has(node.tagName) && Object.hasOwn(attrs, 'data-nosnippet'));
+    if (isLock(attrs)) {
+      locked += 1;
+      if (!coveredHere) problems.push(`<${node.tagName}> ${PREMIUM_LOCK_SELECTOR} without a usable data-nosnippet`);
+    }
+    for (const child of node.childNodes || []) visit(child, coveredHere);
+  };
+  const tree = parse(html);
+  visit(tree);
+  const readable = readableText(tree).replace(/\s+/g, ' ');
+  for (const text of paidTexts) {
+    const needle = String(text || '').replace(/\s+/g, ' ').trim();
+    if (needle && readable.includes(needle)) problems.push(`paid text readable outside the locks: "${needle.slice(0, 60)}"`);
+  }
+  if (!locked) problems.push('no locked parts on a Premium task page');
+  if (!marksPremiumParts(article)) problems.push(`the TechArticle does not mark ${PREMIUM_LOCK_SELECTOR} as Premium`);
   return problems;
 }

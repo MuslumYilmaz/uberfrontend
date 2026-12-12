@@ -38,6 +38,36 @@ describe('tradeoff-seo.util', () => {
     expect(resource?.isAccessibleForFree).toBeTrue();
   });
 
+  it('prefers the explicit seo title and description from the scenario meta', () => {
+    const seo = buildTradeoffSeoMeta({
+      id: 'context-vs-zustand-vs-redux',
+      title: 'Context vs Zustand vs Redux for a growing React dashboard',
+      tech: 'react',
+      difficulty: 'intermediate',
+      summary: 'Choose state ownership from update frequency and product complexity.',
+      tags: ['react', 'state management'],
+      access: 'free',
+      estimatedMinutes: 14,
+      updatedAt: '2026-10-01',
+      seo: {
+        title: 'Zustand vs Redux Toolkit vs Context API: React Tradeoff Question',
+        description: 'Zustand, Redux Toolkit or Context + useReducer for a React dashboard? Decision matrix and a defensible answer.',
+      },
+    }, buildCanonicalUrl);
+
+    expect(seo.title).toBe('Zustand vs Redux Toolkit vs Context API: React Tradeoff Question');
+    expect(seo.description).toBe(
+      'Zustand, Redux Toolkit or Context + useReducer for a React dashboard? Decision matrix and a defensible answer.',
+    );
+
+    const graph = Array.isArray(seo.jsonLd) ? seo.jsonLd : [];
+    const resource = graph.find((entry: any) => entry?.['@type'] === 'LearningResource');
+    expect(resource?.headline).toBe('Context vs Zustand vs Redux for a growing React dashboard');
+    expect(resource?.description).toBe(
+      'Zustand, Redux Toolkit or Context + useReducer for a React dashboard? Decision matrix and a defensible answer.',
+    );
+  });
+
   it('keeps unresolved tradeoff metadata out of the index', () => {
     expect(TRADEOFF_DETAIL_FALLBACK_SEO.robots).toBe('noindex,follow');
     expect(tradeoffTechLabel('system-design')).toBe('System design');

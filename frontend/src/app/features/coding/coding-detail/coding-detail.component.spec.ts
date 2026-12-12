@@ -4,7 +4,7 @@ import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PLATFORM_ID, signal } from '@angular/core';
 import { RouterTestingModule } from '@angular/router/testing';
-import { of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { Question } from '../../../core/models/question.model';
 import { ActivityService } from '../../../core/services/activity.service';
@@ -15,6 +15,8 @@ import { DailyService } from '../../../core/services/daily.service';
 import { QuestionService } from '../../../core/services/question.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { AnalyticsService } from '../../../core/services/analytics.service';
+import { TaskEvidenceService } from '../../../core/services/task-evidence.service';
+import type { TaskEvidence } from '../../../core/models/task-evidence.model';
 import { PressureModeProgressService } from '../../../core/services/pressure-mode-progress.service';
 import { PressureModeService } from '../../../core/services/pressure-mode.service';
 import { ReviewModeService } from '../../../core/services/review-mode.service';
@@ -43,6 +45,7 @@ describe('CodingDetailComponent', () => {
   let auth: jasmine.SpyObj<AuthService>;
   let pressureModes: jasmine.SpyObj<PressureModeService>;
   let pressureProgress: jasmine.SpyObj<PressureModeProgressService>;
+  let taskEvidence: jasmine.SpyObj<TaskEvidenceService>;
   let authUser: ReturnType<typeof signal<any>>;
 
   const pressureScenario = {
@@ -150,6 +153,8 @@ describe('CodingDetailComponent', () => {
       completed: false,
     });
     pressureProgress.hasPendingCompletion.and.returnValue(false);
+    taskEvidence = jasmine.createSpyObj<TaskEvidenceService>('TaskEvidenceService', ['load']);
+    taskEvidence.load.and.returnValue(of(null));
 
     await TestBed.configureTestingModule({
     imports: [CodingDetailComponent,
@@ -183,6 +188,7 @@ describe('CodingDetailComponent', () => {
         { provide: BugReportService, useValue: bugReport },
         { provide: PressureModeService, useValue: pressureModes },
         { provide: PressureModeProgressService, useValue: pressureProgress },
+        { provide: TaskEvidenceService, useValue: taskEvidence },
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
     ]
@@ -319,6 +325,200 @@ describe('CodingDetailComponent', () => {
     expect(host.querySelector('[data-testid="coding-locked-phone-note"]')).toBeNull();
     expect(host.querySelector('[data-testid="coding-locked-return"]')).not.toBeNull();
     window.history.replaceState(state, '');
+  });
+
+  describe('Premium lock page', () => {
+    const THROTTLE_TESTS = [
+      "describe('throttle', () => {",
+      "  it('executes immediately and ignores rapid calls', () => {});",
+      "  it('maintains correct interval spacing', () => {});",
+      "  it('passes arguments correctly', () => {});",
+      "  it('calls fn with the this value of the call', () => {});",
+      "  it('drops calls made during the interval instead of running them later', () => {});",
+      '});',
+    ].join('\n');
+    const evidence: TaskEvidence = {
+      checks: { count: 5, first: 'executes immediately and ignores rapid calls' },
+      approaches: ['Timestamp-based throttle (simple and effective)', 'Timer-based throttle (cooldown flag)'],
+      companies: [
+        {
+          slug: 'google',
+          reports: [{ label: 'Blind: Google thread, December 2020', url: 'https://www.teamblind.com/post/g', publisher: 'Blind', date: '2020-12', note: 'The thread lists a Google prompt to return a version of a function that runs on a timeout.' }],
+          round: 'Interview loop',
+          followUp: { id: 'throttle-which-calls-run', title: 'Throttle: which calls of a burst run' },
+          set: { total: 35 },
+        },
+        {
+          slug: 'meta',
+          reports: [{ label: 'FrontendLead: Meta screen', url: 'https://frontendlead.com/discuss/t/1', publisher: 'FrontendLead', date: '2025-08', note: 'One account lists throttle in the initial screen.' }],
+          round: 'Initial technical screen',
+          set: { total: 37 },
+        },
+        { slug: 'netflix', reports: [], set: { total: 17 } },
+      ],
+      reportCount: 2,
+      range: { from: '2020-12', to: '2025-08' },
+    };
+    const lockedQuestion = () => ({
+      ...makeDeferredPromiseQuestion(),
+      id: 'js-throttle',
+      title: 'Throttle Function',
+      access: 'premium',
+      tests: THROTTLE_TESTS,
+      premiumPreview: {
+        summary: 'Implement a leading-only JavaScript throttle that limits a high-frequency callback to one execution per interval.',
+        learningOutcomes: [],
+        unlockDescription: 'Premium unlocks the workspace.',
+      },
+      solutionBlock: {
+        overview: 'SECRET_SOLUTION_TEXT',
+        approaches: [{ title: 'Approach 1: Timestamp-based throttle', codeJs: 'function throttle() { return SECRET_CODE; }' }],
+      },
+    });
+    const freeSibling = () => ({ ...makeDeferredPromiseQuestion(), id: 'js-debounce', title: 'Debounce Function', access: 'free' });
+    const text = (element: Element | null | undefined) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+    async function renderLocked(question: any) {
+      const fixture = TestBed.createComponent(CodingDetailComponent);
+      const component = fixture.componentInstance;
+      component.questionId = question.id;
+      component.questionTech = 'javascript';
+      questionService.loadQuestions.and.returnValue(of([question, freeSibling()] as any));
+      spyOn(component as any, 'resolveSolutionAsset').and.resolveTo({ files: {}, initialPath: '' });
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      return { fixture, component, host: fixture.nativeElement as HTMLElement };
+    }
+
+    it("shows a guest the task's shape, the companies behind it and what Premium opens, and never the solution", async () => {
+      taskEvidence.load.and.returnValue(of(evidence));
+      const { host, component } = await renderLocked(lockedQuestion());
+      expect(component.locked()).toBeTrue();
+      expect(taskEvidence.load).toHaveBeenCalledWith('javascript', 'js-throttle');
+      const all = text(host);
+      expect(text(host.querySelector('[data-testid="coding-locked-chip"]'))).toBe('Premium');
+      expect(text(host.querySelector('[data-testid="coding-locked-facts"]'))).toBe('Intermediate · 5 checks · JavaScript');
+      expect(text(host.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in interviews at Google and 1 more company');
+      expect(text(host.querySelector('[data-testid="premium-preview-summary"]')))
+        .toBe('Implement a leading-only JavaScript throttle that limits a high-frequency callback to one execution per interval.');
+      expect(text(host.querySelector('[data-testid="premium-task-card-approaches"]')))
+        .toContain('Two solution walkthroughs: Timestamp-based throttle (simple and effective) and Timer-based throttle (cooldown flag)');
+      expect(text(host.querySelector('[data-testid="premium-task-card-follow-up"]'))).toBe('The interview follow-up: Throttle: which calls of a burst run');
+      expect(text(host.querySelector('[data-testid="premium-task-card-price"]'))).toBe('Premium is $24 a month or $99 a year, less in many countries.');
+      expect(host.querySelector('[data-testid="premium-task-card-compare"]')?.getAttribute('href')).toBe('/pricing?src=coding_locked_javascript');
+
+      // The workspace skeleton names the first check in clear; the rest are blurred, inert and out of snippets' reach.
+      const checks = Array.from(host.querySelectorAll('[data-testid="coding-locked-checks"] li'));
+      expect(checks.length).toBe(5);
+      expect(checks[0].querySelector('.premium-locked')).toBeNull();
+      expect(text(checks[0])).toBe('executes immediately and ignores rapid calls');
+      for (const row of checks.slice(1)) {
+        const name = row.querySelector('.premium-locked')!;
+        expect(row.hasAttribute('inert')).toBeTrue();
+        expect(name.hasAttribute('data-nosnippet')).toBeTrue();
+        expect(name.getAttribute('aria-hidden')).toBe('true');
+      }
+      expect(all).toContain('0/5 · runs with Premium');
+      expect(all).toContain('Five checks, one shown.');
+      expect(text(host.querySelector('[data-testid="coding-locked-sibling"]'))).toBe('Not now? The free sibling task: Debounce Function →');
+
+      // Nothing of the solution, the starter or the retired preview reaches the page.
+      expect(all).not.toContain('SECRET');
+      expect(all).not.toContain('Not implemented');
+      expect(all).not.toContain('View pricing');
+      expect(host.querySelector('app-locked-preview')).toBeNull();
+      expect(host.querySelector('[data-testid="coding-workspace-panel"]')).toBeNull();
+      expect(host.querySelector('[data-testid="coding-locked-sign-in"]')).not.toBeNull();
+    });
+
+    it('records the lock page once with the companies it names, and each Premium step with its placement', async () => {
+      taskEvidence.load.and.returnValue(of(evidence));
+      spyOnProperty(window, 'innerWidth', 'get').and.returnValue(1366);
+      const { host, component, fixture } = await renderLocked(lockedQuestion());
+      const lockedViews = () => analytics.track.calls.allArgs().filter(([name]) => name === 'locked_view');
+      expect(lockedViews().length).toBe(1);
+      expect(lockedViews()[0][1]).toEqual(jasmine.objectContaining({
+        question_id: 'js-throttle',
+        tech: 'javascript',
+        auth_state: 'guest',
+        companies: 'google,meta,netflix',
+        company_count: 3,
+        report_count: 2,
+        viewport: 'desktop',
+      }));
+      fixture.detectChanges();
+      expect(lockedViews().length).toBe(1);
+
+      const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+      (host.querySelector('[data-testid="premium-task-card-cta"]') as HTMLButtonElement).click();
+      expect(analytics.track).toHaveBeenCalledWith('premium_gate_path_clicked', jasmine.objectContaining({
+        action: 'view_pricing', context: 'coding_locked', placement: 'card', question_id: 'js-throttle', tech: 'javascript',
+      }));
+      expect(navigate).toHaveBeenCalledWith(['/pricing'], jasmine.objectContaining({ queryParams: jasmine.objectContaining({ src: 'coding_locked_javascript' }) }));
+      (host.querySelector('[data-testid="coding-locked-overlay-cta"]') as HTMLButtonElement).click();
+      expect(analytics.track).toHaveBeenCalledWith('premium_cta_click', jasmine.objectContaining({ placement: 'overlay' }));
+      component.trackComparePlans();
+      expect(analytics.track).toHaveBeenCalledWith('premium_gate_path_clicked', jasmine.objectContaining({ action: 'compare_plans', placement: 'card' }));
+
+      // The footer offers Premium once more, outlined, and still steps to the next task.
+      const footerSubmit = host.querySelector('[data-testid="coding-locked-footer"] [data-testid="footer-submit"]') as HTMLButtonElement;
+      expect(text(footerSubmit)).toBe('Unlock with Premium');
+      expect(footerSubmit.classList.contains('outline')).toBeTrue();
+      expect(footerSubmit.classList.contains('primary')).toBeFalse();
+      footerSubmit.click();
+      expect(analytics.track).toHaveBeenCalledWith('premium_gate_path_clicked', jasmine.objectContaining({ placement: 'footer' }));
+      expect(host.querySelector('[data-testid="coding-locked-footer"] [data-testid="footer-next"]')).not.toBeNull();
+    });
+
+    it('holds the strip\'s place until the record arrives, and reports the view only then', async () => {
+      const pending = new Subject<TaskEvidence | null>();
+      taskEvidence.load.and.returnValue(pending.asObservable());
+      const { host, fixture } = await renderLocked(lockedQuestion());
+      expect(host.querySelector('.locked-strip-skeleton')).not.toBeNull();
+      expect(host.querySelector('[data-testid="company-strip"]')).toBeNull();
+      expect(analytics.track.calls.allArgs().some(([name]) => name === 'locked_view')).toBeFalse();
+      // The card does not wait for the companies: the checks come from the task itself.
+      expect(text(host.querySelector('[data-testid="premium-task-card-checks"]'))).toContain('5 checks that run on your code');
+
+      pending.next(evidence);
+      fixture.detectChanges();
+      expect(host.querySelector('.locked-strip-skeleton')).toBeNull();
+      expect(host.querySelector('[data-testid="company-strip"]')).not.toBeNull();
+      expect(analytics.track.calls.allArgs().filter(([name]) => name === 'locked_view').length).toBe(1);
+    });
+
+    it('gives a Premium task no company tags its card from the task itself, with the description as its summary', async () => {
+      taskEvidence.load.and.returnValue(of(null));
+      const question = { ...lockedQuestion(), premiumPreview: undefined, tests: "it('returns a promise', () => {});" };
+      const { host, component } = await renderLocked(question);
+      expect(host.querySelector('[data-testid="company-strip"]')).toBeNull();
+      expect(host.querySelector('.locked-strip-skeleton')).toBeNull();
+      expect(text(host.querySelector('[data-testid="coding-locked-facts"]'))).toBe('Intermediate · 1 check · JavaScript');
+      expect(text(host.querySelector('[data-testid="premium-task-card-checks"]'))).toContain('1 check that runs on your code: “returns a promise”');
+      expect(host.querySelector('[data-testid="premium-task-card-approaches"]')).toBeNull();
+      expect(host.querySelector('[data-testid="premium-task-card-follow-up"]')).toBeNull();
+      expect(text(host.querySelector('[data-testid="premium-preview-summary"]'))).toBe(component.lockedSummary());
+      expect(text(host)).toContain('0/1 · runs with Premium');
+      expect(text(host)).toContain('One check, shown above.');
+      expect(analytics.track).toHaveBeenCalledWith('locked_view', jasmine.objectContaining({ companies: null, company_count: 0, report_count: 0 }));
+    });
+
+    it('opens the workspace for a Premium member and for a free account that unlocked this task, asking for no evidence', async () => {
+      authUser.set({ accessTier: 'premium' });
+      auth.isLoggedIn.and.returnValue(true);
+      const member = await renderLocked(lockedQuestion());
+      expect(member.component.locked()).toBeFalse();
+      expect(member.host.querySelector('[data-testid="coding-locked-page"]')).toBeNull();
+      expect(taskEvidence.load).not.toHaveBeenCalled();
+      expect(analytics.track.calls.allArgs().some(([name]) => name === 'locked_view')).toBeFalse();
+
+      authUser.set({ accessTier: 'free', freeUnlock: { practiceId: 'js-throttle' } });
+      const unlocked = await renderLocked(lockedQuestion());
+      expect(unlocked.component.locked()).toBeFalse();
+      expect(unlocked.host.querySelector('[data-testid="coding-locked-page"]')).toBeNull();
+      expect(taskEvidence.load).not.toHaveBeenCalled();
+    });
   });
 
   it('steps a guest or a free account over Premium tasks, and keeps every neighbor for a member', () => {
@@ -3530,6 +3730,36 @@ describe('CodingDetailComponent', () => {
     expect(payload.robots).toBeUndefined();
   });
 
+  it('opens a Premium JavaScript coding page to search with paywall markup and keeps a React one noindex', () => {
+    const fixture = TestBed.createComponent(CodingDetailComponent);
+    const component = fixture.componentInstance;
+    component.kind = 'coding';
+    const paywall = [{ '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.premium-locked' }];
+
+    for (const [tech, robots] of [['javascript', undefined], ['react', 'noindex,follow']] as const) {
+      component.tech = tech;
+      const question = {
+        id: `${tech}-premium-task`,
+        title: 'Premium task',
+        technology: tech,
+        access: 'premium',
+        description: 'Build the thing.',
+        get solution() { throw new Error('SEO must not read solution'); },
+        get solutionBlock() { throw new Error('SEO must not read solutionBlock'); },
+      } as any;
+      (component as any).updateSeoForQuestion(question);
+
+      const payload = seo.updateTags.calls.mostRecent().args[0] as any;
+      const graph = Array.isArray(payload?.jsonLd) ? payload.jsonLd : [];
+      const article = graph.find((entry: any) => entry?.['@type'] === 'TechArticle');
+      expect(payload.robots).withContext(tech).toBe(robots);
+      expect(payload.canonical).toBe(`https://frontendatlas.com/${tech}/coding/${tech}-premium-task`);
+      expect(article?.isAccessibleForFree).toBeFalse();
+      expect(article?.hasPart).withContext(tech).toEqual(paywall);
+      expect(graph.map((entry: any) => entry?.['@type'])).not.toContain('HowTo');
+    }
+  });
+
   it('marks premium coding content noindex without exposing solution-style schema, even for premium users', () => {
     const fixture = TestBed.createComponent(CodingDetailComponent);
     const component = fixture.componentInstance;
@@ -4528,7 +4758,7 @@ describe('CodingDetailComponent', () => {
       expect(article.citation).toBeUndefined();
     });
 
-    it('shows a compact sources line on the locked premium view instead of the full block', async () => {
+    it('leaves the sources block off the locked view: the company strip carries the reports there', async () => {
       const { host, component } = await render({
         ...makeDeferredPromiseQuestion(),
         id: 'js-locked-with-sources',
@@ -4536,11 +4766,9 @@ describe('CodingDetailComponent', () => {
         sources,
       });
       expect(component.locked()).toBeTrue();
-      const compact = host.querySelector('[data-testid="question-sources-compact"]') as HTMLElement;
-      expect(compact).not.toBeNull();
-      expect(compact.textContent).toContain('PracHub (May 2026)');
-      expect(compact.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer nofollow');
+      expect(host.querySelector('[data-testid="question-sources-compact"]')).toBeNull();
       expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
+      expect(host.textContent).not.toContain('PracHub');
       expect(host.textContent).not.toContain('One self-reported senior loop.');
     });
   });

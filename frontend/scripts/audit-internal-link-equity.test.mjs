@@ -126,10 +126,11 @@ test('raw query matching detects robots conflicts even when clean target is allo
 
 test('query-only URLs do not mask a missing canonical anchor; auth/premium links are informational', (t) => {
   const f = fixture(t);
-  f.page('/', `${link('/article?ref=home')}${link('/auth/login?return=/article')}${link('/javascript/coding/paid')}${link('/companies/meta')}`);
-  f.page('/javascript/coding/paid', '', { robots: 'noindex,follow' });
+  // A Premium trivia question stays locked to search (only Premium coding tasks of an open technology are public).
+  f.page('/', `${link('/article?ref=home')}${link('/auth/login?return=/article')}${link('/javascript/trivia/paid')}${link('/companies/meta')}`);
+  f.page('/javascript/trivia/paid', '', { robots: 'noindex,follow' });
   fs.writeFileSync(path.join(f.buildDir, 'robots.txt'), 'User-agent: *\nDisallow: /auth/\nDisallow: /companies/\n');
-  const report = f.audit({ registry: [{ route: '/javascript/coding/paid', access: 'premium', tech: 'javascript' }] });
+  const report = f.audit({ registry: [{ route: '/javascript/trivia/paid', access: 'premium', tech: 'javascript' }] });
   assert.deepEqual(report.orphanRoutes, ['/article']);
   assert.equal(report.queryLinks.length, 1);
   assert.equal(report.blockedPublicLinks.length, 0);
@@ -144,15 +145,20 @@ test('critical hubs at depth 3 fail; ordinary deep pages are reported', (t) => {
   assert.deepEqual(report.deepRoutes.map((row) => row.route), ['/deep']);
 });
 
-test('public directories must contain every free question and exclude premium questions', (t) => {
-  const question = '/javascript/trivia/free', premium = '/javascript/trivia/paid', hub = '/javascript/interview-questions';
-  const registry = [{ route: question, tech: 'javascript', access: 'free' }, { route: premium, tech: 'javascript', access: 'premium' }];
-  const f = fixture(t, ['/', hub, question]);
-  f.page('/', link(hub)); f.page(hub, link(question));
+test('public directories contain every free question and every Premium question open to search, and exclude the locked ones', (t) => {
+  const question = '/javascript/trivia/free', premium = '/javascript/trivia/paid', open = '/javascript/coding/paid-open', hub = '/javascript/interview-questions';
+  const registry = [
+    { route: question, tech: 'javascript', access: 'free' },
+    { route: premium, tech: 'javascript', access: 'premium' },
+    // A Premium JavaScript coding task is open to search, so it is a public question like a free one.
+    { route: open, tech: 'javascript', access: 'premium' },
+  ];
+  const f = fixture(t, ['/', hub, question, open]);
+  f.page('/', link(hub)); f.page(hub, `${link(question)}${link(open)}`);
   assert.match(failures(f.audit({ registry })), /Public question directory incomplete/);
-  f.page(hub, `<details data-testid="public-question-directory">${link(question)}${link(premium)}</details>`);
+  f.page(hub, `<details data-testid="public-question-directory">${link(question)}${link(premium)}${link(open)}</details>`);
   assert.match(failures(f.audit({ registry })), /contains non-public or unrelated targets/);
-  f.page(hub, `<details data-testid="public-question-directory">${link(question)}</details>`);
+  f.page(hub, `<details data-testid="public-question-directory">${link(question)}${link(open)}</details>`);
   assert.deepEqual(f.audit({ registry }).failures, []);
   f.page('/', link('/one')); f.page('/one', link('/two')); f.page('/two', link(hub));
   assert.match(failures(f.audit({ registry })), /Public question exceeds depth 3: \/javascript\/trivia\/free \(depth=4\)/);

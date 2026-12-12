@@ -259,6 +259,7 @@ describe('CvLinterComponent', () => {
     expect(typeNames).toContain('FAQPage');
     expect(app?.['name']).toBe('CV Linter: ATS Resume Score & Fixes');
     expect(app?.['url']).toContain('/tools/cv');
+    expect(app?.['offers']).toEqual({ '@type': 'Offer', price: 0, priceCurrency: 'USD' });
     expect(app?.['featureList']?.length).toBe(5);
     expect(app?.['featureList']).toContain(
       'Static sample frontend CV report preview with category scores, quick wins, evidence snippets, and keyword coverage.',

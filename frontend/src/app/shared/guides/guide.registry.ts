@@ -1541,8 +1541,8 @@ export const SYSTEM: GuideEntry[] = [
         minutes: 14,
         summary: 'A quick-start answer flow for structuring frontend system design interviews before going deeper with RADIO.',
         seo: {
-            title: 'Frontend System Design 5-Step Answer Method',
-            description: 'Use a 5-step frontend system design interview flow to clarify requirements, map components, define data contracts, choose architecture, and close trade-offs.',
+            title: 'Frontend System Design Interview Framework: 5-Step Answer Method',
+            description: 'A 5-step frontend system design interview framework: clarify requirements, map components, define data contracts, pick an architecture, close with trade-offs.',
             primaryKeyword: 'frontend system design 5 step method',
             keywords: [
                 'frontend system design answer flow',
@@ -1675,8 +1675,8 @@ export const SYSTEM: GuideEntry[] = [
         minutes: 16,
         summary: 'Use this requirements checklist to ask better frontend system design clarifying questions, lock scope, define constraints, and hand off to architecture.',
         seo: {
-            title: 'Frontend System Design Requirements Checklist',
-            description: 'Ask better frontend system design interview clarifying questions, lock scope, define requirements, success metrics, and hand off to architecture.',
+            title: 'Frontend System Design Requirements: Clarifying Questions Checklist',
+            description: 'Clarifying questions for the requirements step of a frontend system design interview: opening script, functional vs non-functional needs, scope box, metrics.',
             primaryKeyword: 'frontend system design requirements checklist',
             keywords: [
                 'frontend system design clarifying questions',
@@ -1995,8 +1995,8 @@ export const SYSTEM: GuideEntry[] = [
         minutes: 12,
         summary: 'Use a frontend system design interview rubric to score requirements, architecture, state, interfaces, performance, trade-offs, and communication.',
         seo: {
-            title: 'Frontend System Design Interview Rubric and Scorecard',
-            description: 'Use a frontend system design interview rubric to score requirements, architecture, state, interfaces, performance, trade-offs, and communication.',
+            title: 'Frontend System Design Interview Rubric and Evaluation Criteria',
+            description: 'How interviewers score a frontend system design interview: requirements, architecture, state, interfaces, performance and communication signals.',
             primaryKeyword: 'frontend system design interview rubric',
             keywords: [
                 'frontend system design interview scorecard',

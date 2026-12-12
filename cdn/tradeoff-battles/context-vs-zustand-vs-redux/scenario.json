@@ -13,7 +13,11 @@
     ],
     "access": "free",
     "estimatedMinutes": 14,
-    "updatedAt": "2026-03-21"
+    "updatedAt": "2026-03-21",
+    "seo": {
+      "title": "Zustand vs Redux Toolkit vs Context API: React Tradeoff Question",
+      "description": "Zustand, Redux Toolkit or Context + useReducer for a React dashboard with filters, optimistic updates and many teams? Decision matrix and a defensible answer."
+    }
   },
   "scenario": "You are designing a React operations dashboard used by support, fraud, and fulfillment teams. The app has shared filters, live counters, optimistic row actions, background refetches, and several engineers working in parallel. In the interview, the panel asks which state approach you would pick for the main shared product state: Context plus useReducer, Zustand, or Redux Toolkit.",
   "prompt": "Which direction would you defend, and what would you say about the other options so your answer sounds balanced instead of dogmatic?",

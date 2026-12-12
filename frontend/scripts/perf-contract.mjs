@@ -115,7 +115,10 @@ const THRESHOLDS = {
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract
   // test vs E2E, Svelte runes vs React hooks vs Vue refs) brought it to 82,370,921 bytes; each adds 160 to 195 KB,
   // and the GraphQL cache page is still to come.
-  totalHtmlBytes: 84_000_000,
+  // Raised from 84_000_000 on 2026-12-11: the lock page v2 prerenders the company strip, the task card and the editor
+  // shape on the 195 locked coding pages and transfers each task's evidence record; the total measured 84,117,572
+  // bytes, a locked coding page is now 55 to 61 KB.
+  totalHtmlBytes: 86_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

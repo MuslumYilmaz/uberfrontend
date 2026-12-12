@@ -169,7 +169,12 @@ describe('Angular preview host', () => {
     await sleep(200);
 
     expect(second.lifecycle['state']).toBe('render-ready');
-    expect(host.of('loaded').map((message) => message['word']).sort()).toEqual(['first', 'second']);
+    // Whether the first build's modules finish loading depends on how far its import got before the second arrived
+    // (under load, in the full suite and in CI, it is dropped before they start). The invariant is what never happens:
+    // its main.ts running, its app starting, or a report in its name.
+    const loaded = host.of('loaded').map((message) => message['word']);
+    expect(loaded).toContain('second');
+    expect(loaded.every((word) => word === 'first' || word === 'second')).toBeTrue();
     expect(host.of('main ran').map((message) => message['word'])).toEqual(['second']);
     expect(host.of('bootstrap').map((message) => message['name'])).toEqual(['build second']);
     expect(host.lifecycleOf(first)).toEqual([]);

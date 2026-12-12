@@ -44,7 +44,7 @@ test('a guest on a Premium task sees the price where they are, and the footer wa
   }));
 
   await page.goto('/javascript/coding/js-throttle');
-  await expect(page.getByTestId('coding-locked-price'))
+  await expect(page.getByTestId('premium-task-card-price'))
     .toHaveText('Premium is $9.60 a month or $39.60 a year (prices for India).');
 
   // The lock page keeps a footer, and its Next steps over Premium tasks to one this visitor can open.
@@ -67,12 +67,12 @@ test('past the last free React task, Next opens the next Premium task and its pr
 
   await next.click();
   await expect(page).not.toHaveURL(/react-counter$/);
-  await expect(page.getByTestId('coding-locked-price')).toContainText('Premium is $');
+  await expect(page.getByTestId('premium-task-card-price')).toContainText('Premium is $');
   // Back from that lock page, Prev steps over any other lock to free work.
   const prev = page.getByTestId('coding-locked-footer').getByTestId('footer-prev');
   await expect(prev).toBeEnabled();
   await prev.click();
-  await expect(page.getByTestId('coding-locked-price')).toHaveCount(0);
+  await expect(page.getByTestId('premium-task-card-price')).toHaveCount(0);
 });
 
 test('Free only hides the tasks a guest would meet a lock on, and stays on for the next visit', async ({ page }) => {

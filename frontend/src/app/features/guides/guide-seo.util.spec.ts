@@ -1100,11 +1100,11 @@ describe('guide-seo.util', () => {
       requirements!
     );
 
-    expect(meta.title).toBe('Frontend System Design Requirements Checklist');
+    expect(meta.title).toBe('Frontend System Design Requirements: Clarifying Questions Checklist');
     expect(meta.title?.length || 0).toBeLessThanOrEqual(74);
     expect(meta.canonical).toBe('https://frontendatlas.com/guides/system-design-blueprint/radio-requirements');
     expect(meta.description).toBe(
-      'Ask better frontend system design interview clarifying questions, lock scope, define requirements, success metrics, and hand off to architecture.',
+      'Clarifying questions for the requirements step of a frontend system design interview: opening script, functional vs non-functional needs, scope box, metrics.',
     );
     expect(meta.description?.length || 0).toBeLessThanOrEqual(158);
     expect(meta.keywords).toContain('frontend system design requirements checklist');
@@ -1406,10 +1406,10 @@ describe('guide-seo.util', () => {
       evaluation!
     );
 
-    expect(meta.title).toBe('Frontend System Design Interview Rubric and Scorecard');
+    expect(meta.title).toBe('Frontend System Design Interview Rubric and Evaluation Criteria');
     expect(meta.canonical).toBe('https://frontendatlas.com/guides/system-design-blueprint/evaluation');
     expect(meta.description).toBe(
-      'Use a frontend system design interview rubric to score requirements, architecture, state, interfaces, performance, trade-offs, and communication.',
+      'How interviewers score a frontend system design interview: requirements, architecture, state, interfaces, performance and communication signals.',
     );
     expect(meta.description?.length || 0).toBeLessThanOrEqual(158);
     expect(meta.keywords).toContain('frontend system design interview rubric');
@@ -1560,10 +1560,10 @@ describe('guide-seo.util', () => {
       framework!
     );
 
-    expect(meta.title).toBe('Frontend System Design 5-Step Answer Method');
+    expect(meta.title).toBe('Frontend System Design Interview Framework: 5-Step Answer Method');
     expect(meta.canonical).toBe('https://frontendatlas.com/guides/system-design-blueprint/framework');
     expect(meta.description).toBe(
-      'Use a 5-step frontend system design interview flow to clarify requirements, map components, define data contracts, choose architecture, and close trade-offs.',
+      'A 5-step frontend system design interview framework: clarify requirements, map components, define data contracts, pick an architecture, close with trade-offs.',
     );
     expect(meta.keywords).toContain('frontend system design 5 step method');
     expect(meta.keywords).toContain('frontend system design answer flow');

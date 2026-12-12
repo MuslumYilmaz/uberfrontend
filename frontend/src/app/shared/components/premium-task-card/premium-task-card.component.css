@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.premium-task-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--uf-border-strong);
+  border-radius: 12px;
+  background: var(--uf-surface-alt);
+  min-width: 0;
+}
+
+.premium-task-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--uf-text-primary);
+}
+
+.premium-task-card__list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.premium-task-card__row {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--uf-text-secondary);
+}
+
+.premium-task-card__tick {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 3px;
+  fill: none;
+  stroke: var(--uf-status-success);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.premium-task-card__text {
+  min-width: 0;
+}
+
+.premium-task-card__text b {
+  color: var(--uf-text-primary);
+  font-weight: 700;
+}
+
+/* The other checks' first words sit on the same line, blurred and clipped; they prove the count, not the content. */
+.premium-task-card__blur {
+  display: inline-flex;
+  max-width: min(260px, 100%);
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.premium-locked {
+  filter: blur(5px);
+  user-select: none;
+}
+
+.premium-task-card__dot {
+  color: var(--uf-text-tertiary);
+}
+
+.premium-task-card__cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.premium-task-card__price {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--uf-text-secondary);
+}
+
+.premium-task-card__terms,
+.premium-task-card__library {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--uf-text-tertiary);
+}
+
+.premium-task-card__library {
+  margin-top: 4px;
+}
+
+.premium-task-card__link {
+  color: var(--uf-accent);
+  text-decoration: none;
+}
+
+.premium-task-card__link:hover,
+.premium-task-card__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.premium-task-card__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .premium-task-card {
+    padding: 12px 12px;
+  }
+}

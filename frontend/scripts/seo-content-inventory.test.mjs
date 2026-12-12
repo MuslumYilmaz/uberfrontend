@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { shouldIncludeRegistryDetailInSitemap } from './registry-detail-access-policy.mjs';
 import { buildSeoInventory } from './seo-content-inventory.mjs';
 
 const APP = 'frontend/src/app/';
@@ -90,8 +91,15 @@ test('scenario bodies and system-design sections participate without index date 
   assert.deepEqual(changed(before, after), ['/incidents/incident', '/system-design/design']);
 });
 
-test('unknown public registry mappings fail and premium entries remain excluded', () => {
-  const files = { [CATALOG]: JSON.stringify([{ ...question('a'), access: 'premium' }]) };
+test('unknown public registry mappings fail and premium entries enter only when their technology is open to search', () => {
+  // A Premium JavaScript coding task is open to search (staged flip, JavaScript first); Premium React coding and
+  // Premium trivia stay out of the inventory.
+  const open = { [CATALOG]: JSON.stringify([{ ...question('a'), access: 'premium' }]) };
+  assert.deepEqual([...buildSeoInventory(reader(open)).keys()], ['/javascript/coding/a']);
+  const files = {
+    'cdn/questions/react/coding.json': JSON.stringify([{ ...question('a'), access: 'premium' }]),
+    'cdn/questions/javascript/trivia.json': JSON.stringify([{ ...question('a'), access: 'premium' }]),
+  };
   assert.equal(buildSeoInventory(reader(files)).size, 0);
   files['cdn/practice/registry.json'] = JSON.stringify([{ route: '/new-kind/a', access: 'free' }]);
   assert.throws(() => buildSeoInventory(reader(files)), /No SEO content projection.*new-kind/);
@@ -255,7 +263,7 @@ test('current public registry has complete coverage and deterministic output', (
   const current = currentReader();
   const inventory = buildSeoInventory(current);
   const registry = JSON.parse(current.read('cdn/practice/registry.json'));
-  for (const entry of registry) assert.equal(inventory.has(entry.route), entry.access !== 'premium', entry.route);
+  for (const entry of registry) assert.equal(inventory.has(entry.route), shouldIncludeRegistryDetailInSitemap(entry.route, entry.access), entry.route);
   for (const route of ['/', '/coding', '/guides/framework-prep', '/guides/framework-prep/javascript-prep-path/mastery', '/companies/google/preview']) assert.ok(inventory.has(route), route);
   assert.deepEqual(buildSeoInventory(current), inventory);
   assert.ok([...inventory.values()].every((entry) => /^[a-f0-9]{64}$/.test(entry.fingerprint) && entry.sources.length));

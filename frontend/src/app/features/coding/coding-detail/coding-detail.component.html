@@ -1186,71 +1186,168 @@
 </ng-template>
 
 <ng-template #lockedView>
-  <div class="locked-shell">
-    <div class="locked-card">
-      <div class="locked-pill">Premium</div>
-      <h1 class="locked-title"><fa-inline-code [text]="lockedTitle()"></fa-inline-code></h1>
+  <!-- The lock page keeps the task page's shape: the description pane carries the facts, the companies that asked it
+       and what Premium opens on this task; beside it, from 1024px, the workspace stands as a locked skeleton. Both
+       panes render on the server and the same DOM hydrates; the columns are a CSS decision, never a viewport branch. -->
+  <div class="locked-shell" data-testid="coding-locked-page">
+    <section class="locked-main" aria-label="Premium task preview">
+      <nav class="detail-breadcrumb" aria-label="Breadcrumb" data-testid="coding-breadcrumb">
+        <a [routerLink]="['/']">Home</a>
+        <span aria-hidden="true">&gt;</span>
+        <a [routerLink]="interviewQuestionsHubRoute()">{{ interviewQuestionsHubLabel() }}</a>
+        <span aria-hidden="true">&gt;</span>
+        <a [routerLink]="codingChallengeBreadcrumbRoute()" [queryParams]="codingChallengeBreadcrumbQueryParams()">
+          {{ codingChallengeBreadcrumbLabel() }}
+        </a>
+        <span aria-hidden="true">&gt;</span>
+        <span aria-current="page">{{ questionBreadcrumbLabel() }}</span>
+      </nav>
+
+      <div class="detail-title-row locked-title-row">
+        <h1 class="locked-title" data-testid="question-title"><fa-inline-code [text]="lockedTitle()"></fa-inline-code></h1>
+        <span class="locked-chip" data-testid="coding-locked-chip">Premium</span>
+      </div>
+      <p class="locked-facts" data-testid="coding-locked-facts">
+        @for (fact of lockedFacts(); track $index; let first = $first) {@if (!first) {<span aria-hidden="true"> · </span>}<span>{{ fact }}</span>}
+      </p>
+
+      <!-- The companies behind the task. Until the record arrives on a client-side navigation, a box of the closed
+           strip's height holds its place; the prerendered page carries the record itself. -->
+      @if (lockedEvidence() === undefined) {
+        <div class="locked-strip-skeleton" aria-hidden="true"></div>
+      } @else {
+        <app-company-strip
+          [evidence]="lockedEvidence()"
+          mode="visitor"
+          [expanded]="lockedStripExpanded()"
+          [priceLine]="lockedPriceLine()"
+          (toggle)="lockedStripExpanded.set($event)">
+          <button companyStripCta faButton variant="primary" size="sm" type="button" data-testid="company-strip-cta"
+            (click)="goToPricing('coding_locked', 'strip')">Unlock with Premium</button>
+        </app-company-strip>
+      }
+
       <div class="locked-meta">
         By {{ authorLabel(question()) }}
         <ng-container *ngIf="updatedLabel(question()) as updated"> · Updated {{ updated }}</ng-container>
       </div>
-      <app-locked-preview *ngIf="lockedPreview()" [data]="lockedPreview()!">
-          <button lockedPreviewCta faButton variant="primary" type="button" data-testid="locked-preview-pricing-cta" (click)="goToPricing()">View pricing</button>
-      </app-locked-preview>
-      <app-question-sources [sources]="sources()" variant="compact"></app-question-sources>
-      <p class="locked-persona" *ngIf="lockedPersonalizationLine">{{ lockedPersonalizationLine }}</p>
-      <p class="locked-copy">
-        <ng-container *ngIf="auth.isLoggedIn(); else lockedGuest">
-          {{ lockedMemberCopy }}
-        </ng-container>
-        <ng-template #lockedGuest>
-          {{ lockedGuestCopy }}
-        </ng-template>
-      </p>
+      <p class="locked-summary" data-testid="premium-preview-summary">{{ lockedSummaryText() }}</p>
+
+      <app-premium-task-card
+        [checks]="lockedChecks()"
+        [approaches]="lockedApproaches()"
+        [followUp]="lockedFollowUp()"
+        [priceLine]="lockedPriceLine()"
+        [plans]="lockedPlanPrices()"
+        [pricingQueryParams]="lockedPricingQuery()"
+        (unlock)="goToPricing('coding_locked', 'card')"
+        (comparePlans)="trackComparePlans()"></app-premium-task-card>
+
+      @if (freeSibling(); as sibling) {
+        <p class="locked-sibling" data-testid="coding-locked-sibling">
+          Not now? The free sibling task:
+          <a [routerLink]="sibling.to" (click)="trackLockedPathClick('free_sibling')">{{ sibling.title }} →</a>
+        </p>
+      }
+      @if (lockedPersonalizationLine) {
+        <p class="locked-persona" data-testid="coding-locked-persona">
+          <span>{{ lockedPersonalizationLine }}</span>
+          @for (path of lockedPaths; track path.id) {
+            <a class="locked-persona__link" [routerLink]="path.route" [queryParams]="path.queryParams" (click)="trackLockedPathClick(path.id)">{{ path.label }}</a>
+          }
+        </p>
+      }
       <!-- On a phone the unlocked task is reading material; the editor and checks need a larger screen. -->
       <p class="locked-phone" *ngIf="isPhoneViewport()" data-testid="coding-locked-phone-note">
         On a phone this task opens as a question with its solution; the workspace is on a desktop or tablet.
       </p>
-      <!-- The price beside the button, so deciding does not take a trip to the pricing page. -->
-      <p *ngIf="lockedPriceLine() as price" class="locked-price" data-testid="coding-locked-price">{{ price }}</p>
       <div class="locked-actions">
-        <button faButton variant="primary" type="button" (click)="goToPricing()">View pricing</button>
         <a
           *ngIf="lockedReturn() as back"
           faButton
           variant="ghost"
+          size="sm"
           data-testid="coding-locked-return"
           [routerLink]="back.route"
           [queryParams]="back.queryParams">{{ back.label }}</a>
-        <button faButton variant="ghost" type="button" data-testid="coding-report-access-issue-btn" (click)="reportAccessIssue()">
+        <button faButton variant="ghost" size="sm" type="button" data-testid="coding-report-access-issue-btn" (click)="reportAccessIssue()">
           Report access issue
         </button>
-        <button *ngIf="!auth.isLoggedIn()" faButton variant="ghost" type="button" (click)="goToLogin()">Sign in</button>
+        <button *ngIf="!auth.isLoggedIn()" faButton variant="ghost" size="sm" type="button" data-testid="coding-locked-sign-in" (click)="goToLogin()">
+          Already Premium? Sign in
+        </button>
       </div>
-      <div class="locked-paths" *ngIf="lockedPaths.length">
-        <p class="locked-paths__title">Related free paths</p>
-        <a
-          class="locked-paths__item"
-          *ngFor="let path of lockedPaths"
-          [routerLink]="path.route"
-          [queryParams]="path.queryParams"
-          (click)="trackLockedPathClick(path.id)">
-          <span>{{ path.label }}</span>
-          <app-fa-glyph class="locked-paths__icon" icon="pi pi-arrow-right"></app-fa-glyph>
-        </a>
+    </section>
+
+    <!-- The workspace as Premium opens it: an editor bar, a blurred stand-in for the code (bars, not the starter), the
+         lock over it and the checks' results frame with the first check named and the rest blurred. -->
+    <aside class="locked-side" data-testid="coding-locked-side" aria-label="The workspace Premium opens">
+      <div class="locked-side__bar">
+        <span class="locked-chip">
+          <svg class="locked-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Premium opens editing
+        </span>
+        <span class="locked-chip">{{ lockedTechLabel() }}</span>
       </div>
-    </div>
+      <div class="locked-side__editor">
+        <div class="locked-code" aria-hidden="true">
+          <span class="locked-code__line"></span><span class="locked-code__line"></span><span class="locked-code__line"></span>
+          <span class="locked-code__line"></span><span class="locked-code__line"></span><span class="locked-code__line"></span>
+          <span class="locked-code__line"></span><span class="locked-code__line"></span><span class="locked-code__line"></span>
+          <span class="locked-code__line"></span><span class="locked-code__line"></span><span class="locked-code__line"></span>
+          <span class="locked-code__line"></span><span class="locked-code__line"></span>
+        </div>
+        <div class="locked-overlay">
+          <div class="locked-overlay__card" data-testid="coding-locked-overlay">
+            <span class="locked-overlay__icon" aria-hidden="true">
+              <svg class="locked-lock locked-lock--lg" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </span>
+            <p class="locked-overlay__text">
+              <b>The editor, the checks and Explain failure open with Premium.</b>
+              <span>{{ lockedOverlayLine() }}</span>
+            </p>
+            <button faButton variant="primary" type="button" data-testid="coding-locked-overlay-cta" (click)="goToPricing('coding_locked', 'overlay')">Unlock with Premium</button>
+          </div>
+        </div>
+      </div>
+      <div class="locked-results">
+        <div class="locked-results__bar">
+          <button faButton variant="neutral" size="sm" type="button" disabled>Run tests</button>
+          <span class="locked-results__tab locked-results__tab--active">Results</span>
+          <span class="locked-results__tab">Console</span>
+          <span class="locked-results__count">
+            <svg class="locked-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            @if (lockedChecks().length) {<b>0/{{ lockedChecks().length }}</b> · runs with Premium} @else {Runs with Premium}
+          </span>
+        </div>
+        @if (lockedChecks().length) {
+          <ul class="locked-results__list" data-testid="coding-locked-checks">
+            @for (check of lockedChecks(); track $index; let first = $first) {
+              <li class="locked-results__check" [class.locked-results__check--locked]="!first" [attr.inert]="first ? null : ''">
+                <span class="locked-results__pending" aria-hidden="true"></span>
+                @if (first) {
+                  <span class="locked-results__name">{{ check }}</span>
+                } @else {
+                  <span class="locked-sr">Premium check.</span><span class="locked-results__name premium-locked" data-nosnippet aria-hidden="true">{{ check }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+        <p class="locked-results__line">{{ lockedResultsLine() }}</p>
+      </div>
+    </aside>
   </div>
-  <!-- A lock page keeps the way on: Prev and Next step over the other Premium tasks to free work where some is left.
-       Drawn in the browser only: prerendered, the footer's markup and styles add ~12.7 KB to each of ~130 noindex
-       lock pages. -->
+  <!-- A lock page keeps the way on: Prev and Next step over the other Premium tasks to free work where some is left,
+       and the right-hand button offers Premium once more. Drawn in the browser only: prerendered, the footer's markup
+       and styles would add ~12.7 KB to each of ~190 lock pages. -->
   <app-footer *ngIf="browserViewReady() && !hideFooterBar && !isCourseContext()" data-nosnippet data-testid="coding-locked-footer" mode="practice"
     [progressText]="progressText" [prevDisabled]="!hasPrev()" [nextDisabled]="!hasNext()" [nextDisabledTooltip]="null"
     [prevHref]="prevHref()" [nextHref]="nextHref()" [nextLabel]="footerNextLabel()"
     [practiceLeftLabel]="planReturn()?.label ?? 'All coding tasks'" [practiceLeftRoute]="planReturn()?.route ?? ['/coding']"
     [practiceLeftQueryParams]="planReturn()?.queryParams ?? null"
     [middleSuffixLabel]="kind === 'debug' ? 'Debugging challenge' : 'Coding task'"
-    [showSubmit]="false"
-    (prev)="prev()" (next)="next()">
+    [showSubmit]="true" submitLabel="Unlock with Premium" submitVariant="outline"
+    (prev)="prev()" (next)="next()" (submit)="goToPricing('coding_locked', 'footer')">
   </app-footer>
 </ng-template>

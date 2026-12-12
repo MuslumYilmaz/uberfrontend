@@ -131,7 +131,7 @@ import { LEGAL_POLICY_LAST_UPDATED } from '../legal-policy-dates';
         <ul>
           <li><strong>Chrome:</strong> <a href="https://support.google.com/chrome/answer/95647" target="_blank">Manage cookies in Chrome</a></li>
           <li><strong>Firefox:</strong> <a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank">Manage cookies in Firefox</a></li>
-          <li><strong>Safari:</strong> <a href="https://support.apple.com/guide/safari/manage-cookies-and-website-data-sfri11471/mac" target="_blank">Manage cookies in Safari</a></li>
+          <li><strong>Safari:</strong> <a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" target="_blank">Manage cookies in Safari</a></li>
           <li><strong>Edge:</strong> <a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank">Manage cookies in Edge</a></li>
         </ul>
       </section>

@@ -238,6 +238,8 @@ test.describe('coding solution source in production HTML', () => {
     }
   });
   test('premium HTML excludes solution snapshots and code payloads', async ({ request }) => {
+    // JavaScript Premium coding pages are open to search since 2026-12-11 (staged flip); the other technologies stay noindex.
+    const robotsByTech: Record<string, string> = { javascript: 'index,follow', react: 'noindex,follow', angular: 'noindex,follow' };
     for (const id of ['react-debounced-search', 'js-throttle', 'angular-contact-form-starter']) {
       const item = solutionCases.find((entry) => entry.id === id)!;
       const response = await request.get(solutionRoute(item));
@@ -256,7 +258,7 @@ test.describe('coding solution source in production HTML', () => {
         expect(html).not.toContain(JSON.stringify(needle).slice(1, -1));
       }
       expect(nodes.find((node) => node.tagName === 'meta' && attr(node, 'name') === 'robots')?.attrs)
-        .toContainEqual({ name: 'content', value: 'noindex,follow' });
+        .toContainEqual({ name: 'content', value: robotsByTech[item.tech] });
     }
   });
 });

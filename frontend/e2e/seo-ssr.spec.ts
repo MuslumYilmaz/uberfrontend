@@ -509,6 +509,8 @@ const DETAIL_CTA_OWNERSHIP_CASES = [
 const RAW_HTML_CASES: Array<{
   path: string;
   access: 'free' | 'premium';
+  /** Premium pages are noindex,follow unless their technology is open to search (JavaScript coding since 2026-12-11). */
+  robots?: string;
   titleText: string;
   includeText: string[];
   excludeText?: string[];
@@ -529,15 +531,26 @@ const RAW_HTML_CASES: Array<{
     path: '/angular/coding/angular-contact-form-starter',
     access: 'premium',
     titleText: 'Contact Form (Standalone Component + HTTP)',
-    includeText: ['Premium', 'View pricing'],
+    // The coding lock page v2: the task card and its CTA, not the shared locked preview.
+    includeText: ['Premium', 'What Premium opens on this task', 'Unlock with Premium'],
     excludeText: ['This exercise combines a standalone component', 'reactive forms, and HttpClient'],
   },
   {
     path: '/angular/coding/angular-image-slider-starter',
     access: 'premium',
     titleText: 'Image Slider (Standalone Component)',
-    includeText: ['Premium', 'View pricing'],
+    includeText: ['Premium', 'What Premium opens on this task', 'Unlock with Premium'],
     excludeText: ['Model the slider as a small view model', 'readonly `slides`'],
+  },
+  {
+    // A JavaScript Premium coding page is open to search: the lock page shows the task's shape (summary, company
+    // strip, Premium card) and the solution never reaches the HTML.
+    path: '/javascript/coding/js-throttle',
+    access: 'premium',
+    robots: 'index,follow',
+    titleText: 'Throttle Function',
+    includeText: ['Premium', 'What Premium opens on this task', 'Reported in interviews at Google', 'Unlock with Premium'],
+    excludeText: ['if (now - lastTime >= interval)', 'export default function throttle(fn, interval)'],
   },
   {
     path: '/system-design/infinite-scroll-list',
@@ -2458,8 +2471,16 @@ test.describe('seo-ssr', () => {
       expect(text, `title/H1 text for ${entry.path}`).toContain(normalizeText(entry.titleText));
 
       if (entry.access === 'premium') {
-        expect(robots, `robots for ${entry.path}`).toBe('noindex,follow');
+        expect(robots, `robots for ${entry.path}`).toBe(entry.robots ?? 'noindex,follow');
         expect(hasLockedShellMarkup(html), `locked shell for ${entry.path}`).toBe(true);
+        if (/\/coding\//.test(entry.path)) {
+          // The coding lock page carries paywall markup: the article is not free and names its locked parts.
+          const article = extractRawJsonLdNodes(html).find((node) => node['@type'] === 'TechArticle');
+          expect(article?.isAccessibleForFree, `paywalled article for ${entry.path}`).toBe(false);
+          expect(article?.hasPart, `paywall parts for ${entry.path}`).toEqual([
+            { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.premium-locked' },
+          ]);
+        }
       } else {
         expect(robots, `robots for ${entry.path}`).not.toContain('noindex');
         expect(hasLockedShellMarkup(html), `no locked shell for ${entry.path}`).toBe(false);

@@ -13,11 +13,6 @@ const IS_PRODUCTION_SSR =
 const CANONICAL_BASE = (process.env.PLAYWRIGHT_CANONICAL_BASE || 'https://frontendatlas.com')
   .replace(/\/$/, '');
 
-const CODING_UNLOCK =
-  'Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion.';
-// A coding task with an Interview Pressure Mode says so after the usual line.
-const CODING_PRESSURE_UNLOCK =
-  `${CODING_UNLOCK} It also runs as an Interview Pressure Mode, in rounds that add requirements the way an interviewer does.`;
 const COMPANY_PRACTICE_DISCLAIMER =
   'Editorial practice groupings, not verified official interview questions or endorsements.';
 const COVERAGE_REFERENCE_DISCLAIMER =
@@ -70,12 +65,6 @@ const MULTI_STEP_FORM_PREVIEW = readSystemDesignPremiumPreview('multi-step-form-
 
 const PREMIUM_PREVIEWS: readonly PremiumPreviewCase[] = [
   {
-    path: '/react/coding/react-contact-form-starter',
-    h1: 'Contact Form (Component + HTTP)',
-    unlock: CODING_PRESSURE_UNLOCK,
-    requiredPracticeCopy: ['controlled React fields', 'validation feedback', 'duplicate submissions', 'success, and error states'],
-  },
-  {
     path: '/system-design/multi-step-form-autosave',
     h1: 'Multi-step Form with Autosave',
     unlock: MULTI_STEP_FORM_PREVIEW.unlockDescription,
@@ -88,32 +77,22 @@ const PREMIUM_PREVIEWS: readonly PremiumPreviewCase[] = [
     ],
     canonicalPreview: MULTI_STEP_FORM_PREVIEW,
   },
-  {
-    path: '/javascript/coding/js-throttle',
-    h1: 'Throttle Function',
-    unlock: CODING_UNLOCK,
-    requiredPracticeCopy: ['first call', 'Ignore additional calls', 'arguments and calling context', 'interval boundary'],
-  },
-  {
-    path: '/javascript/coding/js-promise-all',
-    h1: 'Implement Promise.all',
-    unlock: CODING_UNLOCK,
-    requiredPracticeCopy: ['plain values and promises', 'input order', 'empty input', 'any input rejects'],
-  },
-  {
-    path: '/react/coding/react-use-effect-once',
-    h1: 'StrictMode-safe Effect Setup and Cleanup',
-    unlock: CODING_PRESSURE_UNLOCK,
-    requiredPracticeCopy: ['effect setup', 'reactive dependency', 'StrictMode', 'room dependency', 'unmounts'],
-  },
-  {
-    path: '/angular/coding/angular-tabs-switcher',
-    h1: 'Angular Tabs / Multi-View Switcher',
-    // A framework task's lock page promises behavioral checks only when they cover its requirements, as these do.
-    unlock: CODING_UNLOCK,
-    requiredPracticeCopy: ['typed active-state', 'Angular @if control flow', 'one content panel', 'accessible tab controls'],
-  },
-] as const;
+];
+
+/**
+ * Coding tasks behind the Premium lock page: the task's facts, the companies behind it and what Premium opens, never
+ * the solution. `checks` is how many checks the task runs; `openCompany` the company a visitor sees open in the strip.
+ */
+/** `robots` of the raw HTML: JavaScript Premium coding pages are open to search (K1, 2026-12-11); the rest stay noindex,follow. */
+type LockedCodingCase = { path: string; h1: string; checks: number; openCompany: RegExp; robots: string };
+
+const LOCKED_CODING_PAGES: readonly LockedCodingCase[] = [
+  { path: '/react/coding/react-contact-form-starter', h1: 'Contact Form (Component + HTTP)', checks: 8, openCompany: /Netflix/, robots: 'noindex,follow' },
+  { path: '/javascript/coding/js-throttle', h1: 'Throttle Function', checks: 5, openCompany: /Google/, robots: 'index,follow' },
+  { path: '/javascript/coding/js-promise-all', h1: 'Implement Promise.all', checks: 4, openCompany: /Waymo/, robots: 'index,follow' },
+  { path: '/react/coding/react-use-effect-once', h1: 'StrictMode-safe Effect Setup and Cleanup', checks: 3, openCompany: /Netflix/, robots: 'noindex,follow' },
+  { path: '/angular/coding/angular-tabs-switcher', h1: 'Angular Tabs / Multi-View Switcher', checks: 3, openCompany: /Amazon/, robots: 'noindex,follow' },
+];
 
 
 const FREE_REACT_ROUTES = [
@@ -633,16 +612,88 @@ test.describe('production/SSR public remediation smoke', () => {
     });
   }
 
-  test('Angular Tabs public preview teaches @if without exposing legacy syntax or paid controls', async ({ page }) => {
+  for (const lockedCase of LOCKED_CODING_PAGES) {
+    test(`Premium lock page shows the task's shape and never its solution on ${lockedCase.path}`, async ({ page }) => {
+      const solutionAssetRequests: string[] = [];
+      page.on('request', (request) => {
+        const pathname = new URL(request.url()).pathname;
+        if (/\/assets\/sb\/[^/]+\/solution\//i.test(pathname)) {
+          solutionAssetRequests.push(pathname);
+        }
+      });
+
+      const bodyText = await openHydratedRoute(page, lockedCase.path, lockedCase.h1);
+      await expect(page.locator('.locked-shell')).toBeVisible();
+      await expect(page.getByTestId('coding-locked-chip')).toHaveText('Premium');
+      await expect(page.locator('.locked-meta')).toContainText('By FrontendAtlas Editorial');
+      await expect(page.getByTestId('premium-preview')).toHaveCount(0);
+      await expect(page.getByTestId('premium-preview-rich')).toHaveCount(0);
+
+      // The summary is the authored Premium summary: complete, and not the title again.
+      const summary = normalizeText(await page.getByTestId('premium-preview-summary').innerText());
+      expect(summary.length, `summary length for ${lockedCase.path}`).toBeGreaterThan(80);
+      expect(summary, `complete summary for ${lockedCase.path}`).toMatch(/[.!?]$/);
+      expect(summary.toLowerCase(), `summary does not repeat title on ${lockedCase.path}`).not.toMatch(
+        new RegExp(`^${escapeRegExp(lockedCase.h1.toLowerCase())}(?:\\b|:)`),
+      );
+
+      // The companies behind the task: one open, the rest counted.
+      await expect(page.getByTestId('company-strip-lead')).toContainText(lockedCase.openCompany);
+
+      // The card names the checks by count and first name, and offers Premium ahead of the quiet closing row.
+      const card = page.getByTestId('premium-task-card');
+      await expect(card.getByRole('heading', { name: 'What Premium opens on this task' })).toBeVisible();
+      await expect(page.getByTestId('premium-task-card-checks')).toContainText(
+        new RegExp(`^${lockedCase.checks} checks? that runs? on your code: “`),
+      );
+      await expect(page.getByTestId('premium-task-card-explain')).toContainText('Explain failure');
+      const unlockCta = page.getByTestId('premium-task-card-cta');
+      await expect(unlockCta).toHaveText('Unlock with Premium');
+      const ctaTop = (await unlockCta.boundingBox())!.y;
+      const closingRowTop = (await page.locator('.locked-actions').first().boundingBox())!.y;
+      expect(ctaTop, `${lockedCase.path} offers Premium before the closing action row`).toBeLessThan(closingRowTop);
+
+      // The workspace skeleton: the first check in clear, the others blurred and out of readers' and snippets' reach.
+      const checks = page.getByTestId('coding-locked-checks').locator('li');
+      await expect(checks).toHaveCount(lockedCase.checks);
+      await expect(checks.first().locator('.premium-locked')).toHaveCount(0);
+      await expect(
+        page.getByTestId('coding-locked-checks').locator('.premium-locked[data-nosnippet][aria-hidden="true"]'),
+      ).toHaveCount(lockedCase.checks - 1);
+
+      expect(bodyText).not.toMatch(/\bGoogle\s*\+\d+\b/i);
+      await expect(
+        page.locator(
+          '[data-testid*="solution"], [data-testid*="editor"], [data-testid*="run-tests"], [data-testid*="run-checks"]',
+        ),
+      ).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /show|reveal|view solution/i })).toHaveCount(0);
+      expect(
+        solutionAssetRequests,
+        `${lockedCase.path} must not fetch a Premium solution asset while locked`,
+      ).toEqual([]);
+
+      const robots = normalizeText(
+        (await page.locator('meta[name="robots"]').getAttribute('content')) || '',
+      ).toLowerCase();
+      // The runtime SEO service hardens non-production hosts to nofollow; the raw prerender assertion below checks
+      // the production noindex,follow policy, which this plan's later step relaxes per technology.
+      expect(robots).toBe('noindex,nofollow');
+    });
+  }
+
+  test('Angular Tabs lock page points at modern control flow without exposing legacy syntax or paid controls', async ({ page }) => {
     const bodyText = await openHydratedRoute(
       page,
       '/angular/coding/angular-tabs-switcher',
       'Angular Tabs / Multi-View Switcher',
     );
-    expect(bodyText).toContain('Angular @if control flow');
+    // The lock page shows the task's shape, not its lesson: the summary names the modern control flow and the
+    // learning outcomes of the old preview stay off the page.
+    expect(bodyText).toContain('modern template control flow');
     expect(bodyText).not.toMatch(/\*ngIf|\*ngFor|\bNgIf\b|\bNgFor\b|\bNgSwitch\b/);
     // The header prep menu server-renders its own hidden tablist into every page, so count
-    // only tabs inside the routed content: the locked preview must not render the widget's tabs.
+    // only tabs inside the routed content: the lock page must not render the widget's tabs.
     await expect(page.locator('main [role="tab"]')).toHaveCount(0);
     await expect(page.locator('.locked-shell')).toBeVisible();
   });
@@ -672,7 +723,7 @@ test.describe('production/SSR public remediation smoke', () => {
   });
 
   test('raw prerender HTML preserves access/indexing and excludes Premium solution payloads', async ({ request }) => {
-    for (const previewCase of PREMIUM_PREVIEWS) {
+    for (const previewCase of [...PREMIUM_PREVIEWS, ...LOCKED_CODING_PAGES]) {
       const html = await readRawHtml(request, previewCase.path);
       const body = rawBodyMarkup(html);
       const robots = normalizeText(extractMeta(html, 'robots')).replace(/\s+/g, '').toLowerCase();
@@ -680,8 +731,13 @@ test.describe('production/SSR public remediation smoke', () => {
       expect(extractCanonical(html), `canonical URL for ${previewCase.path}`).toBe(
         expectedCanonical(previewCase.path),
       );
-      expect(robots, `robots for ${previewCase.path}`).toBe('noindex,follow');
+      // Guide/system-design previews stay noindex,follow; the coding cases carry their own expectation.
+      expect(robots, `robots for ${previewCase.path}`).toBe('robots' in previewCase ? previewCase.robots : 'noindex,follow');
       expect(body, `locked shell for ${previewCase.path}`).toMatch(/\blocked-shell\b/i);
+      if ('checks' in previewCase) {
+        expect(body, `Premium task card prerendered on ${previewCase.path}`).toMatch(/What Premium opens on this task/);
+        expect(body, `blurred checks carry data-nosnippet on ${previewCase.path}`).toMatch(/premium-locked[^>]*data-nosnippet|data-nosnippet[^>]*premium-locked/);
+      }
       expect(body, `no paid editor/test UI on ${previewCase.path}`).not.toMatch(
         /data-testid=["'][^"']*(?:solution|editor|run-tests|run-checks)[^"']*["']/i,
       );

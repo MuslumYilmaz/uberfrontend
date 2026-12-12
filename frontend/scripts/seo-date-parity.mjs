@@ -1,4 +1,4 @@
-import { normalizeRoutePath } from './registry-detail-access-policy.mjs';
+import { normalizeRoutePath } from './normalize-route.mjs';
 import { AUTHORED_COMPANIES, EDITORIAL_NOTE_COMPANIES } from './authored-companies.mjs';
 
 // These route families already publish a dated main content schema. Requiring

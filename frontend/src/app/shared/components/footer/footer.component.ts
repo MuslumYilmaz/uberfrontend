@@ -52,6 +52,8 @@ export class FooterComponent {
   @Input() showSubmit = false;
   @Input() submitLabel = 'Submit';
   @Input() submitDisabled = false;
+  /** The workspace submits in a filled button; a lock page offers Premium in an outlined one. */
+  @Input() submitVariant: 'primary' | 'outline' = 'primary';
   /** Optional secondary action shown before the primary button, when non-empty. */
   @Input() secondaryLabel: string | null = null;
 

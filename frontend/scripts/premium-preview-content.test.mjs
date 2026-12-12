@@ -88,7 +88,6 @@ for (const rawLabel of forbiddenRawLabels) {
 }
 
 for (const relativePath of [
-  'frontend/src/app/features/coding/coding-detail/coding-detail.component.html',
   'frontend/src/app/features/trivia/trivia-detail/trivia-detail.component.html',
   'frontend/src/app/features/system-design-list/system-design-detail/system-design-detail.component.html',
   'frontend/src/app/features/incidents/incident-detail/incident-detail.component.html',
@@ -96,6 +95,17 @@ for (const relativePath of [
 ]) {
   const template = fs.readFileSync(path.join(repoRoot, relativePath), 'utf8');
   assert.ok(template.includes('<app-locked-preview'), `${relativePath}: shared locked preview is missing`);
+  assert.ok(!template.includes('data-testid="premium-preview"'), `${relativePath}: duplicated legacy teaser is still visible`);
+}
+
+// The coding lock page is the v2 shape: the company strip and the task-specific Premium card replace the shared
+// locked preview there; the legacy teaser must not come back either.
+{
+  const relativePath = 'frontend/src/app/features/coding/coding-detail/coding-detail.component.html';
+  const template = fs.readFileSync(path.join(repoRoot, relativePath), 'utf8');
+  assert.ok(template.includes('<app-company-strip'), `${relativePath}: company strip is missing from the lock page`);
+  assert.ok(template.includes('<app-premium-task-card'), `${relativePath}: Premium task card is missing from the lock page`);
+  assert.ok(!template.includes('<app-locked-preview'), `${relativePath}: the shared locked preview came back next to the v2 lock page`);
   assert.ok(!template.includes('data-testid="premium-preview"'), `${relativePath}: duplicated legacy teaser is still visible`);
 }
 

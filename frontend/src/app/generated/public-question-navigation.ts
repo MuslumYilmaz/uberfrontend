@@ -4,6 +4,8 @@ export type PublicQuestionNavigationItem = {
   kind: 'coding' | 'trivia' | 'debug';
   title: string;
   route: string;
+  /** Premium questions enter only when their technology is open to search; the directory marks them. */
+  access: 'free' | 'premium';
 };
 
 export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[] = [
@@ -11,2376 +13,3381 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "tech": "angular",
     "kind": "coding",
     "title": "Angular Snake Game",
-    "route": "/angular/coding/angular-snake-game"
+    "route": "/angular/coding/angular-snake-game",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "coding",
     "title": "Autocomplete Search Bar (Standalone Component)",
-    "route": "/angular/coding/angular-autocomplete-search-starter"
+    "route": "/angular/coding/angular-autocomplete-search-starter",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "coding",
     "title": "Counter (Standalone Component)",
-    "route": "/angular/coding/angular-counter-starter"
+    "route": "/angular/coding/angular-counter-starter",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "coding",
     "title": "Todo List (Standalone Component with @for)",
-    "route": "/angular/coding/angular-todo-list-starter"
+    "route": "/angular/coding/angular-todo-list-starter",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "debug",
     "title": "Counter stuck at 0 after an OnPush refactor",
-    "route": "/angular/debug/ng-debug-counter-change-detection"
+    "route": "/angular/debug/ng-debug-counter-change-detection",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "debug",
     "title": "Fix a shipment board that stopped updating after going zoneless",
-    "route": "/angular/debug/ng-debug-zoneless-shipment-board"
+    "route": "/angular/debug/ng-debug-zoneless-shipment-board",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Angular data binding: interpolation, property, event and two-way binding explained",
-    "route": "/angular/trivia/angular-data-binding"
+    "route": "/angular/trivia/angular-data-binding",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Angular directives: structural vs attribute vs components — and what the * syntax really does",
-    "route": "/angular/trivia/angular-directives"
+    "route": "/angular/trivia/angular-directives",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Angular lifecycle hooks: when do they run, and what should you put in each?",
-    "route": "/angular/trivia/angular-lifecycle-hooks"
+    "route": "/angular/trivia/angular-lifecycle-hooks",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Angular pipes: built-in, async pipe, and pure vs impure (performance + pitfalls)",
-    "route": "/angular/trivia/angular-pipes"
+    "route": "/angular/trivia/angular-pipes",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "AppModule in the standalone era: what moved to components, bootstrapApplication, and route providers?",
-    "route": "/angular/trivia/angular-appmodule-standalone-changes"
+    "route": "/angular/trivia/angular-appmodule-standalone-changes",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Constructor vs ngOnInit(): DI timing, @Input timing, and what belongs where",
-    "route": "/angular/trivia/angular-ngoninit-vs-constructor"
+    "route": "/angular/trivia/angular-ngoninit-vs-constructor",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Does Angular HttpClient unsubscribe cancel requests?",
-    "route": "/angular/trivia/angular-http-what-actually-cancels-request"
+    "route": "/angular/trivia/angular-http-what-actually-cancels-request",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Explain Hierarchical Dependency Injection in Angular With a Real Bug Example",
-    "route": "/angular/trivia/angular-hierarchical-dependency-injection-real-bug"
+    "route": "/angular/trivia/angular-hierarchical-dependency-injection-real-bug",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Explain OnPush Change Detection in Angular Like You’re Debugging a Real Production Bug",
-    "route": "/angular/trivia/angular-onpush-change-detection-debugging-real-bug"
+    "route": "/angular/trivia/angular-onpush-change-detection-debugging-real-bug",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How do @Input() and @Output() work in Angular, and what pitfalls do seniors mention in interviews?",
-    "route": "/angular/trivia/angular-input-output"
+    "route": "/angular/trivia/angular-input-output",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How Do You Prevent Memory Leaks in Angular? All Real-World Unsubscribe Patterns Explained",
-    "route": "/angular/trivia/angular-prevent-memory-leaks-unsubscribe-patterns"
+    "route": "/angular/trivia/angular-prevent-memory-leaks-unsubscribe-patterns",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How does *ngIf affect the DOM and component lifecycle?",
-    "route": "/angular/trivia/angular-ngif-dom-lifecycle"
+    "route": "/angular/trivia/angular-ngif-dom-lifecycle",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How does Angular compile templates and bind them to component state?",
-    "route": "/angular/trivia/angular-template-compilation-and-binding"
+    "route": "/angular/trivia/angular-template-compilation-and-binding",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How does Angular event binding work (DOM events vs @Output events), and what are the common pitfalls?",
-    "route": "/angular/trivia/angular-event-binding-dom-vs-output-change-detection"
+    "route": "/angular/trivia/angular-event-binding-dom-vs-output-change-detection",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How does Angular handle performance optimization for large applications?",
-    "route": "/angular/trivia/angular-performance-optimization"
+    "route": "/angular/trivia/angular-performance-optimization",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How does Angular’s Zone.js help in change detection?",
-    "route": "/angular/trivia/angular-zonejs-change-detection"
+    "route": "/angular/trivia/angular-zonejs-change-detection",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "How would you implement two-way binding for a custom component (Input/Output naming convention), and what can go wrong?",
-    "route": "/angular/trivia/angular-custom-two-way-binding"
+    "route": "/angular/trivia/angular-custom-two-way-binding",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Interpolation vs property binding in Angular: what actually gets updated (text vs DOM property), and what bugs does it prevent?",
-    "route": "/angular/trivia/angular-interpolation-vs-property-binding"
+    "route": "/angular/trivia/angular-interpolation-vs-property-binding",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "NgRx data flow end-to-end in Angular: actions, reducers, effects, selectors",
-    "route": "/angular/trivia/ngrx-data-flow-end-to-end-angular"
+    "route": "/angular/trivia/ngrx-data-flow-end-to-end-angular",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "NgRx reducer pure function in practice: immutability, side effects, and common mistakes",
-    "route": "/angular/trivia/ngrx-reducer-pure-function-immutability-side-effects"
+    "route": "/angular/trivia/ngrx-reducer-pure-function-immutability-side-effects",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "NgRx selectors beyond getting state: memoization, derived state, and Angular performance",
-    "route": "/angular/trivia/ngrx-selectors-memoization-derived-state-performance"
+    "route": "/angular/trivia/ngrx-selectors-memoization-derived-state-performance",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "NgRx Store vs local component state in Angular: global vs local, and when to use NgRx",
-    "route": "/angular/trivia/ngrx-store-vs-component-state-angular-when-to-use"
+    "route": "/angular/trivia/ngrx-store-vs-component-state-angular-when-to-use",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Observables in Angular: what they are and how to use them (async pipe, cancellation)",
-    "route": "/angular/trivia/angular-observables-rxjs"
+    "route": "/angular/trivia/angular-observables-rxjs",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Prism.js in Angular with SSR: how do you highlight code without hydration mismatches?",
-    "route": "/angular/trivia/angular-prism-syntax-highlighting-ssr-hydration"
+    "route": "/angular/trivia/angular-prism-syntax-highlighting-ssr-hydration",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "RxJS tap vs map in Angular: side effects vs transformation (with real examples)",
-    "route": "/angular/trivia/rxjs-tap-vs-map-angular-when-to-use"
+    "route": "/angular/trivia/rxjs-tap-vs-map-angular-when-to-use",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Structural vs Attribute Directives in Angular: what changes the DOM tree (and what does * actually mean)?",
-    "route": "/angular/trivia/angular-structural-vs-attribute-directives"
+    "route": "/angular/trivia/angular-structural-vs-attribute-directives",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Subject vs BehaviorSubject vs ReplaySubject vs AsyncSubject in Angular: when do you use which?",
-    "route": "/angular/trivia/rxjs-subject-vs-behaviorsubject-vs-replaysubject-vs-asyncsubject"
+    "route": "/angular/trivia/rxjs-subject-vs-behaviorsubject-vs-replaysubject-vs-asyncsubject",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "switchMap vs mergeMap vs exhaustMap vs concatMap: When Would You Use Each in Angular?",
-    "route": "/angular/trivia/rxjs-switchmap-mergemap-exhaustmap-concatmap-angular-when-to-use"
+    "route": "/angular/trivia/rxjs-switchmap-mergemap-exhaustmap-concatmap-angular-when-to-use",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Template-Driven vs Reactive Forms in Angular: Which One Scales and Why?",
-    "route": "/angular/trivia/angular-template-driven-vs-reactive-forms-which-scales"
+    "route": "/angular/trivia/angular-template-driven-vs-reactive-forms-which-scales",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What are Angular modules’ forRoot() and forChild() methods used for?",
-    "route": "/angular/trivia/angular-forroot-forchild"
+    "route": "/angular/trivia/angular-forroot-forchild",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What are change detection strategies in Angular, and how do they work?",
-    "route": "/angular/trivia/angular-change-detection-strategies"
+    "route": "/angular/trivia/angular-change-detection-strategies",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What is an Angular service, how does DI provide it (providedIn/providers), and why do teams use services?",
-    "route": "/angular/trivia/angular-services"
+    "route": "/angular/trivia/angular-services",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What is Angular routing and how do you define routes?",
-    "route": "/angular/trivia/angular-routing"
+    "route": "/angular/trivia/angular-routing",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What Is ControlValueAccessor in Angular and Why Is It Better Than Custom Two-Way Binding?",
-    "route": "/angular/trivia/angular-controlvalueaccessor-vs-custom-two-way-binding"
+    "route": "/angular/trivia/angular-controlvalueaccessor-vs-custom-two-way-binding",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What is dependency injection in Angular?",
-    "route": "/angular/trivia/angular-dependency-injection"
+    "route": "/angular/trivia/angular-dependency-injection",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What is lazy loading in Angular?",
-    "route": "/angular/trivia/angular-lazy-loading"
+    "route": "/angular/trivia/angular-lazy-loading",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What Is shareReplay in RxJS and How Can It Silently Break Your Angular App?",
-    "route": "/angular/trivia/rxjs-sharereplay-angular-how-it-breaks-your-app"
+    "route": "/angular/trivia/rxjs-sharereplay-angular-how-it-breaks-your-app",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What is the difference between Angular and AngularJS?",
-    "route": "/angular/trivia/angular-vs-angularjs"
+    "route": "/angular/trivia/angular-vs-angularjs",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What is the purpose of ngOnChanges() and how does it differ from ngDoCheck()?",
-    "route": "/angular/trivia/angular-ngonchanges-vs-ngdocheck"
+    "route": "/angular/trivia/angular-ngonchanges-vs-ngdocheck",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What metadata does @Component provide, and why does Angular need it?",
-    "route": "/angular/trivia/angular-component-metadata"
+    "route": "/angular/trivia/angular-component-metadata",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What problems do NgModules solve that standalone components don’t?",
-    "route": "/angular/trivia/angular-ngmodules-vs-standalone"
+    "route": "/angular/trivia/angular-ngmodules-vs-standalone",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What responsibilities belong inside an Angular component vs a service?",
-    "route": "/angular/trivia/angular-component-vs-service-responsibilities"
+    "route": "/angular/trivia/angular-component-vs-service-responsibilities",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "What’s the difference between constructor, ngOnInit, and ngAfterViewInit, and which one is correct for DOM/ViewChild access?",
-    "route": "/angular/trivia/angular-lifecycle-constructor-oninit-afterviewinit-dom"
+    "route": "/angular/trivia/angular-lifecycle-constructor-oninit-afterviewinit-dom",
+    "access": "free"
   },
   {
     "tech": "angular",
     "kind": "trivia",
     "title": "Why is trackBy important in *ngFor, and what breaks without it?",
-    "route": "/angular/trivia/angular-ngfor-trackby"
+    "route": "/angular/trivia/angular-ngfor-trackby",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Box Model: Margin, Padding, Border",
-    "route": "/css/coding/css-box-model-margin-padding-border"
+    "route": "/css/coding/css-box-model-margin-padding-border",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Display & Centering: Center Inline Content",
-    "route": "/css/coding/css-inline-centering"
+    "route": "/css/coding/css-inline-centering",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Flag of Iceland from a Measured Reference",
-    "route": "/css/coding/css-iceland-flag"
+    "route": "/css/coding/css-iceland-flag",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Flexbox: Responsive Navbar",
-    "route": "/css/coding/css-flexbox-navbar"
+    "route": "/css/coding/css-flexbox-navbar",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Fluid Type & Spacing with clamp()",
-    "route": "/css/coding/css-fluid-clamp"
+    "route": "/css/coding/css-fluid-clamp",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Forms & Pseudo-classes: Focus, Invalid, Required, Helper Text",
-    "route": "/css/coding/css-forms-pseudoclasses"
+    "route": "/css/coding/css-forms-pseudoclasses",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Grid: Card Gallery (2→4 Columns)",
-    "route": "/css/coding/css-grid-card-gallery"
+    "route": "/css/coding/css-grid-card-gallery",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Loading Spinner in CSS Only",
-    "route": "/css/coding/css-loading-spinner"
+    "route": "/css/coding/css-loading-spinner",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Positioning: Relative/Absolute Badge",
-    "route": "/css/coding/css-positioning-badge"
+    "route": "/css/coding/css-positioning-badge",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Selectors & Text: Hero Title + Lead + Emphasis (Interview Warm-up)",
-    "route": "/css/coding/css-selectors-text-basics"
+    "route": "/css/coding/css-selectors-text-basics",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Theming with CSS Variables: OS Dark Mode + Manual Override",
-    "route": "/css/coding/css-theme-variables-dark-mode"
+    "route": "/css/coding/css-theme-variables-dark-mode",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "coding",
     "title": "Transitions & Transforms: Lift on Hover",
-    "route": "/css/coding/css-transitions-transforms-lift"
+    "route": "/css/coding/css-transitions-transforms-lift",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "CSS font stacks: how font-family fallbacks work and fail",
-    "route": "/css/trivia/css-font-family"
+    "route": "/css/trivia/css-font-family",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "Explain the difference between em, rem, %, and px units.",
-    "route": "/css/trivia/css-units-em-rem-percent-px"
+    "route": "/css/trivia/css-units-em-rem-percent-px",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "How can you make an element responsive using CSS?",
-    "route": "/css/trivia/css-make-element-responsive"
+    "route": "/css/trivia/css-make-element-responsive",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "How do hardware acceleration and compositing affect CSS animation performance?",
-    "route": "/css/trivia/css-hardware-acceleration"
+    "route": "/css/trivia/css-hardware-acceleration",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "How do you handle text that overflows its container?",
-    "route": "/css/trivia/css-text-overflow-ellipsis"
+    "route": "/css/trivia/css-text-overflow-ellipsis",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "How does z-index work in CSS?",
-    "route": "/css/trivia/css-z-index"
+    "route": "/css/trivia/css-z-index",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "position: fixed vs absolute vs relative, and why absolute ignores the parent",
-    "route": "/css/trivia/css-position-relative-absolute-fixed"
+    "route": "/css/trivia/css-position-relative-absolute-fixed",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "visibility: hidden vs display: none: layout, focus, and screen readers",
-    "route": "/css/trivia/css-visibility-vs-display"
+    "route": "/css/trivia/css-visibility-vs-display",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What are CSS custom properties (variables) and how are they used?",
-    "route": "/css/trivia/css-custom-properties"
+    "route": "/css/trivia/css-custom-properties",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What are CSS preprocessors such as Sass and Less used for?",
-    "route": "/css/trivia/css-preprocessors-sass-less"
+    "route": "/css/trivia/css-preprocessors-sass-less",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What are pseudo-classes and pseudo-elements? Give examples.",
-    "route": "/css/trivia/css-pseudo-classes-elements"
+    "route": "/css/trivia/css-pseudo-classes-elements",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What does box-sizing: border-box do? The CSS box model, explained",
-    "route": "/css/trivia/css-box-model"
+    "route": "/css/trivia/css-box-model",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What does display: flex do?",
-    "route": "/css/trivia/css-display-flex"
+    "route": "/css/trivia/css-display-flex",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What does the margin property do?",
-    "route": "/css/trivia/css-margin-property"
+    "route": "/css/trivia/css-margin-property",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What does the padding property do?",
-    "route": "/css/trivia/css-padding-property"
+    "route": "/css/trivia/css-padding-property",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What is the difference between Grid and Flexbox, and when should each be used?",
-    "route": "/css/trivia/css-grid-vs-flexbox"
+    "route": "/css/trivia/css-grid-vs-flexbox",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What is the difference between inline, internal, and external CSS?",
-    "route": "/css/trivia/css-inline-internal-external"
+    "route": "/css/trivia/css-inline-internal-external",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What is the difference between margin and padding?",
-    "route": "/css/trivia/css-margin-vs-padding"
+    "route": "/css/trivia/css-margin-vs-padding",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What is the purpose of the color property?",
-    "route": "/css/trivia/css-color-property"
+    "route": "/css/trivia/css-color-property",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "What is the purpose of the float and clear properties?",
-    "route": "/css/trivia/css-float-clear"
+    "route": "/css/trivia/css-float-clear",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "When two vertical margins collapse into one, how do you stop it?",
-    "route": "/css/trivia/css-collapsing-margins"
+    "route": "/css/trivia/css-collapsing-margins",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "Why doesn't my CSS override apply? Cascade, specificity, and !important",
-    "route": "/css/trivia/css-cascade-order"
+    "route": "/css/trivia/css-cascade-order",
+    "access": "free"
   },
   {
     "tech": "css",
     "kind": "trivia",
     "title": "Why is CSS position: sticky not working?",
-    "route": "/css/trivia/css-position-sticky-not-working"
+    "route": "/css/trivia/css-position-sticky-not-working",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Contact Form with Proper Labels",
-    "route": "/html/coding/html-contact-form-labeled"
+    "route": "/html/coding/html-contact-form-labeled",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Fix the Mistakes in a Broken HTML Page",
-    "route": "/html/coding/html-fix-broken-page"
+    "route": "/html/coding/html-fix-broken-page",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Forms: Validation and Required Fields",
-    "route": "/html/coding/html-forms-validation-required"
+    "route": "/html/coding/html-forms-validation-required",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Inline vs Block Elements",
-    "route": "/html/coding/html-inline-vs-block"
+    "route": "/html/coding/html-inline-vs-block",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Links and Images",
-    "route": "/html/coding/html-links-and-images"
+    "route": "/html/coding/html-links-and-images",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Lists and Navigation",
-    "route": "/html/coding/html-lists-and-navigation"
+    "route": "/html/coding/html-lists-and-navigation",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Semantic Page Layout",
-    "route": "/html/coding/html-semantic-layout"
+    "route": "/html/coding/html-semantic-layout",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "SEO: Essential <head> Metadata",
-    "route": "/html/coding/html-head-seo-basics"
+    "route": "/html/coding/html-head-seo-basics",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Tables and Accessibility",
-    "route": "/html/coding/html-tables-accessibility"
+    "route": "/html/coding/html-tables-accessibility",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "coding",
     "title": "Warm-Up: Basic Structure",
-    "route": "/html/coding/html-basic-structure"
+    "route": "/html/coding/html-basic-structure",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "DOM Tree Structure and Depth",
-    "route": "/html/trivia/html-dom-tree-structure"
+    "route": "/html/trivia/html-dom-tree-structure",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "How can you make an image clickable in HTML?",
-    "route": "/html/trivia/html-clickable-image"
+    "route": "/html/trivia/html-clickable-image",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "How does the <iframe> tag work and what is it used for?",
-    "route": "/html/trivia/html-iframe-tag"
+    "route": "/html/trivia/html-iframe-tag",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "How does the browser handle HTML parsing and rendering order?",
-    "route": "/html/trivia/html-parsing-rendering"
+    "route": "/html/trivia/html-parsing-rendering",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "How would you make a page accessible?",
-    "route": "/html/trivia/web-accessibility-make-page-accessible"
+    "route": "/html/trivia/web-accessibility-make-page-accessible",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What are ARIA roles, and when should you use them?",
-    "route": "/html/trivia/html-aria-roles"
+    "route": "/html/trivia/html-aria-roles",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What are HTML tags?",
-    "route": "/html/trivia/html-tags"
+    "route": "/html/trivia/html-tags",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What are semantic HTML elements?",
-    "route": "/html/trivia/html-semantic-elements"
+    "route": "/html/trivia/html-semantic-elements",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What does the <title> tag do?",
-    "route": "/html/trivia/html-title-tag"
+    "route": "/html/trivia/html-title-tag",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the default method for form submission in HTML?",
-    "route": "/html/trivia/html-form-default-method"
+    "route": "/html/trivia/html-form-default-method",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the difference between <div> and <span>?",
-    "route": "/html/trivia/html-div-vs-span"
+    "route": "/html/trivia/html-div-vs-span",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the difference between <ol>, <ul>, and <dl>?",
-    "route": "/html/trivia/html-ol-ul-dl-difference"
+    "route": "/html/trivia/html-ol-ul-dl-difference",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the difference between block-level and inline elements?",
-    "route": "/html/trivia/html-block-inline-elements"
+    "route": "/html/trivia/html-block-inline-elements",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the difference between HTML and XHTML?",
-    "route": "/html/trivia/html-vs-xhtml"
+    "route": "/html/trivia/html-vs-xhtml",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the difference between id and class attributes in HTML?",
-    "route": "/html/trivia/html-id-vs-class"
+    "route": "/html/trivia/html-id-vs-class",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the DOM?",
-    "route": "/html/trivia/html-dom"
+    "route": "/html/trivia/html-dom",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the href attribute used for?",
-    "route": "/html/trivia/html-href-attribute"
+    "route": "/html/trivia/html-href-attribute",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the placeholder attribute used for in input fields?",
-    "route": "/html/trivia/html-input-placeholder"
+    "route": "/html/trivia/html-input-placeholder",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the purpose of the <head> tag in HTML?",
-    "route": "/html/trivia/html-head-tag"
+    "route": "/html/trivia/html-head-tag",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the purpose of the <meta> tag?",
-    "route": "/html/trivia/html-meta-tag"
+    "route": "/html/trivia/html-meta-tag",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the purpose of the alt attribute in the <img> tag?",
-    "route": "/html/trivia/html-img-alt-attribute"
+    "route": "/html/trivia/html-img-alt-attribute",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the purpose of the data-* attribute?",
-    "route": "/html/trivia/html-data-attribute"
+    "route": "/html/trivia/html-data-attribute",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the purpose of the srcset attribute in the <img> tag?",
-    "route": "/html/trivia/html-img-srcset"
+    "route": "/html/trivia/html-img-srcset",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the purpose of the target attribute in an <a> tag?",
-    "route": "/html/trivia/html-anchor-target"
+    "route": "/html/trivia/html-anchor-target",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the Shadow DOM and how does it relate to web components?",
-    "route": "/html/trivia/html-shadow-dom"
+    "route": "/html/trivia/html-shadow-dom",
+    "access": "free"
   },
   {
     "tech": "html",
     "kind": "trivia",
     "title": "What is the use of the <a> tag?",
-    "route": "/html/trivia/html-a-tag"
+    "route": "/html/trivia/html-a-tag",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "3Sum (find unique triplets that sum to zero)",
+    "route": "/javascript/coding/js-three-sum",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "A Deque and the End-Picking Game",
+    "route": "/javascript/coding/js-deque-and-end-picking-game",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Abortable Helpers (Timeout + Composed Abort)",
+    "route": "/javascript/coding/js-abortable-helpers",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Add Large Integers as Strings",
+    "route": "/javascript/coding/js-add-strings",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Add Two Promises",
+    "route": "/javascript/coding/js-add-two-promises",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",
+    "route": "/javascript/coding/js-array-warm-ups",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Autocomplete Engine: Debounced Suggestions That Never Go Stale",
+    "route": "/javascript/coding/js-autocomplete-engine",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Best Time to Buy and Sell Stock",
-    "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock"
+    "route": "/javascript/coding/js-best-time-to-buy-and-sell-stock",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Binary Search: Sorted Array, Rotated Array and Integer Square Root",
-    "route": "/javascript/coding/js-binary-search-toolkit"
+    "route": "/javascript/coding/js-binary-search-toolkit",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Binary Tree Right View and Deepest Leaves Sum",
-    "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves"
+    "route": "/javascript/coding/js-tree-right-view-and-deepest-leaves",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Build a DOM Renderer from a Nested Object",
+    "route": "/javascript/coding/js-dom-renderer",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Build a Tree from a Flat List of Nodes",
-    "route": "/javascript/coding/js-build-tree-from-flat-list"
+    "route": "/javascript/coding/js-build-tree-from-flat-list",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Capitalize Words",
-    "route": "/javascript/coding/js-capitalize-words"
+    "route": "/javascript/coding/js-capitalize-words",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Chainable Ride Queue: Pick Up, Drive and Drop Off in Order",
+    "route": "/javascript/coding/js-chainable-ride-queue",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Check if a String Is a Palindrome",
+    "route": "/javascript/coding/js-palindrome-check",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Check if an Object or Array is Empty",
-    "route": "/javascript/coding/js-is-object-empty"
+    "route": "/javascript/coding/js-is-object-empty",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Check if Two Arrays Are Equal",
-    "route": "/javascript/coding/js-arrays-equal"
+    "route": "/javascript/coding/js-arrays-equal",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Circular Linked List: Insert and Remove in a Ring",
+    "route": "/javascript/coding/js-circular-linked-list",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Clamp",
-    "route": "/javascript/coding/js-number-clamp"
+    "route": "/javascript/coding/js-number-clamp",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Cleanup Bag (Dispose Subscriptions)",
-    "route": "/javascript/coding/js-create-cleanup-bag"
+    "route": "/javascript/coding/js-create-cleanup-bag",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Clear All Timers + Render DOM Elements",
+    "route": "/javascript/coding/js-timer-manager-and-dom-renderer",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Color Contrast Ratio (WCAG)",
-    "route": "/javascript/coding/js-color-contrast-ratio"
+    "route": "/javascript/coding/js-color-contrast-ratio",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Combination Sum Without Reuse and the Closest Dessert Cost",
+    "route": "/javascript/coding/js-combination-targets",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Compose Function",
+    "route": "/javascript/coding/js-compose",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Concurrency-Limited Map (order-preserving)",
+    "route": "/javascript/coding/js-concurrency-map-limit",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Convert a Dollar String to Integer Cents by Hand",
+    "route": "/javascript/coding/js-currency-to-cents",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Count Vowels",
-    "route": "/javascript/coding/js-count-vowels"
+    "route": "/javascript/coding/js-count-vowels",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Create a Counter Function",
-    "route": "/javascript/coding/js-create-counter"
+    "route": "/javascript/coding/js-create-counter",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Create a Deferred Promise (For Async Tests)",
-    "route": "/javascript/coding/js-create-deferred-promise"
+    "route": "/javascript/coding/js-create-deferred-promise",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Create a Spy Function (Test Double)",
-    "route": "/javascript/coding/js-create-spy-function"
+    "route": "/javascript/coding/js-create-spy-function",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Create an LRU Cache (Bounded Memory)",
-    "route": "/javascript/coding/js-create-lru-cache"
+    "route": "/javascript/coding/js-create-lru-cache",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Create Object with Prototype",
-    "route": "/javascript/coding/js-object-create"
+    "route": "/javascript/coding/js-object-create",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Curry Function",
+    "route": "/javascript/coding/js-curry-function",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Custom setTimeout/clearTimeout Timer Manager",
+    "route": "/javascript/coding/js-timer-manager",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Data Helper 1: Get Value by Path",
-    "route": "/javascript/coding/js-get-by-path-1"
+    "route": "/javascript/coding/js-get-by-path-1",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Data Helper 2: Set Value by Path",
+    "route": "/javascript/coding/js-set-by-path-2",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Data Helper 3: Deep Clone with Cycles",
+    "route": "/javascript/coding/js-deep-clone-cycles-3",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Debounce Function",
-    "route": "/javascript/coding/js-debounce"
+    "route": "/javascript/coding/js-debounce",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Deep Clone",
+    "route": "/javascript/coding/js-deep-clone",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Deep Equal",
+    "route": "/javascript/coding/js-deep-equal",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Delegated Event Handler (E)",
+    "route": "/javascript/coding/js-delegated-events-1",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Delegated Event Handler (H)",
+    "route": "/javascript/coding/js-delegated-events-3",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Delegated Event Handler (M)",
+    "route": "/javascript/coding/js-delegated-events-2",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Dependency Task Runner: Start Each Task When Its Dependencies Finish",
+    "route": "/javascript/coding/js-dependency-task-runner",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Diagonal Order and the Row with the Most 1s",
-    "route": "/javascript/coding/js-matrix-diagonals-and-most-ones"
+    "route": "/javascript/coding/js-matrix-diagonals-and-most-ones",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "DOM Tree Walk 1: Collect Text Nodes",
+    "route": "/javascript/coding/js-dom-walk-text-content-1",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "DOM Tree Walk 2: Find Closest Ancestor",
+    "route": "/javascript/coding/js-dom-walk-text-content-2",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "DOM Tree Walk 3: Basic Selector Engine (Hard)",
+    "route": "/javascript/coding/js-dom-walk-text-content-3",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Dubbing Review Board: Roll Line Statuses Up to Files",
+    "route": "/javascript/coding/js-dubbing-review-status",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Escape HTML for Safe Text",
-    "route": "/javascript/coding/js-escape-html"
+    "route": "/javascript/coding/js-escape-html",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Evaluate a Spreadsheet of Cell References",
+    "route": "/javascript/coding/js-spreadsheet-evaluation",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Event Emitter (Mini Implementation)",
+    "route": "/javascript/coding/js-event-emitter-mini",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Falsy Bouncer",
-    "route": "/javascript/coding/js-compact"
+    "route": "/javascript/coding/js-compact",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Fetch JSON with Timeout + Abort",
-    "route": "/javascript/coding/js-fetch-json-timeout"
+    "route": "/javascript/coding/js-fetch-json-timeout",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Fewest Coins for an Amount (Coin Change)",
+    "route": "/javascript/coding/js-fewest-coins",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Filter a Tree by Substring and Render It Indented",
-    "route": "/javascript/coding/js-filter-tree-render-indented"
+    "route": "/javascript/coding/js-filter-tree-render-indented",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Find a Node in a DOM Tree (DFS/BFS)",
+    "route": "/javascript/coding/js-dom-find-node",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Find Maximum Occurring Character",
+    "route": "/javascript/coding/js-max-char",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Find the Corresponding Node in Twin DOM Trees",
+    "route": "/javascript/coding/js-dom-twin-node",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "First Missing Positive",
-    "route": "/javascript/coding/js-first-missing-positive"
+    "route": "/javascript/coding/js-first-missing-positive",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Flatten a Nested Object into Dot-Separated Keys",
-    "route": "/javascript/coding/js-flatten-object-keys"
+    "route": "/javascript/coding/js-flatten-object-keys",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Flatten One Level",
-    "route": "/javascript/coding/js-flatten-once"
+    "route": "/javascript/coding/js-flatten-once",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Flatten with Depth",
+    "route": "/javascript/coding/js-flatten-depth",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Folder Permissions Over Time: Who Could Open the File?",
+    "route": "/javascript/coding/js-folder-access-over-time",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Format a Number with Thousands Separators",
-    "route": "/javascript/coding/js-thousands-separator"
+    "route": "/javascript/coding/js-thousands-separator",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Format Date in Time Zone (YYYY-MM-DD)",
-    "route": "/javascript/coding/js-format-date-timezone"
+    "route": "/javascript/coding/js-format-date-timezone",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Frame Player Controller: Play, Seek and Change Speed on a Clock",
+    "route": "/javascript/coding/js-frame-player-controller",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Group By",
+    "route": "/javascript/coding/js-group-by",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Hash Map Class: Buckets, Collisions and Resizing",
+    "route": "/javascript/coding/js-hash-map-class",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Implement `instanceof`",
-    "route": "/javascript/coding/js-implement-instanceof"
+    "route": "/javascript/coding/js-implement-instanceof",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement Array.prototype.filter",
+    "route": "/javascript/coding/js-array-prototype-filter",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement Array.prototype.map",
+    "route": "/javascript/coding/js-array-prototype-map",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement Array.prototype.reduce",
+    "route": "/javascript/coding/js-array-prototype-reduce",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Implement arrayForEach (no prototype mutation)",
-    "route": "/javascript/coding/js-array-foreach"
+    "route": "/javascript/coding/js-array-foreach",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Implement Function.prototype.bind",
-    "route": "/javascript/coding/js-implement-bind"
+    "route": "/javascript/coding/js-implement-bind",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement JSON.stringify",
+    "route": "/javascript/coding/js-json-stringify",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement lodash.get",
+    "route": "/javascript/coding/js-lodash-get",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement Promise from Scratch: then, catch and finally",
+    "route": "/javascript/coding/js-promise-polyfill",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement Promise.all",
+    "route": "/javascript/coding/js-promise-all",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Implement Stack and Queue in JavaScript",
+    "route": "/javascript/coding/js-stack-queue-implementation",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Implement the `new` Operator",
-    "route": "/javascript/coding/js-implement-new"
+    "route": "/javascript/coding/js-implement-new",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Intervals: Overlap Check, Fewest Removals and Rooms Needed",
+    "route": "/javascript/coding/js-interval-toolkit",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "K-diff Pairs and the Longest Consecutive Run",
-    "route": "/javascript/coding/js-k-diff-pairs-and-longest-run"
+    "route": "/javascript/coding/js-k-diff-pairs-and-longest-run",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Keypad Steps and Square Detection",
+    "route": "/javascript/coding/js-keypad-steps-and-square-points",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Linked List Toolkit: Build, Delete a Node and Remove Duplicates",
-    "route": "/javascript/coding/js-linked-list-toolkit"
+    "route": "/javascript/coding/js-linked-list-toolkit",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Linked List: Merge Two Sorted Lists and Reverse in Groups of k",
-    "route": "/javascript/coding/js-linked-list-merge-and-reverse"
+    "route": "/javascript/coding/js-linked-list-merge-and-reverse",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Longest Common Substring and Minimum Window",
+    "route": "/javascript/coding/js-common-substring-and-minimum-window",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Longest Substring Without Repeating Characters",
+    "route": "/javascript/coding/js-longest-substring-without-repeating",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Lowest Common Ancestor and the Path Between Two Tree Nodes",
+    "route": "/javascript/coding/js-tree-path-between-nodes",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Matrix Operations Class",
+    "route": "/javascript/coding/js-matrix-class",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Maze Traversal (Find a Path in a Grid)",
+    "route": "/javascript/coding/js-maze-path",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Measure Function Duration (Profiling Wrapper)",
-    "route": "/javascript/coding/js-measure-duration"
+    "route": "/javascript/coding/js-measure-duration",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Median of Array",
+    "route": "/javascript/coding/js-median-of-array",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Memoization",
+    "route": "/javascript/coding/js-memoize-function",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Merge Two Sorted Arrays",
+    "route": "/javascript/coding/js-merge-sorted-arrays",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Min Stack and Sort a Stack",
+    "route": "/javascript/coding/js-min-stack-and-sort-a-stack",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Name-Keyed Task Scheduler: One Lane per Name, with Cancel and Clear",
+    "route": "/javascript/coding/js-named-task-scheduler",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Next Greater Element and Daily Temperatures",
-    "route": "/javascript/coding/js-next-greater-and-daily-temperatures"
+    "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Number of Islands as Land Is Added",
+    "route": "/javascript/coding/js-islands-as-land-is-added",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Once (Function Wrapper)",
-    "route": "/javascript/coding/js-once"
+    "route": "/javascript/coding/js-once",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Parse CSV Records and Sync Them Through an API",
+    "route": "/javascript/coding/js-file-records-api-sync",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Pattern Matching Without Regular Expressions",
+    "route": "/javascript/coding/js-pattern-matching",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Phone Keypad Words and Letter Case Permutations",
-    "route": "/javascript/coding/js-keypad-words-and-letter-case"
+    "route": "/javascript/coding/js-keypad-words-and-letter-case",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Planes Stopped Before Landing and the Earliest Meeting Time",
+    "route": "/javascript/coding/js-landing-and-meeting-times",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Poll Until (with Timeout + Abort)",
-    "route": "/javascript/coding/js-poll-until"
+    "route": "/javascript/coding/js-poll-until",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Primes up to n and Multiplication Without the * Operator",
-    "route": "/javascript/coding/js-primes-and-multiplication"
+    "route": "/javascript/coding/js-primes-and-multiplication",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Product of the Other Elements and Array Rotation",
-    "route": "/javascript/coding/js-product-of-others-and-rotate"
+    "route": "/javascript/coding/js-product-of-others-and-rotate",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Promise.any (First Fulfilled)",
-    "route": "/javascript/coding/js-promise-any"
+    "route": "/javascript/coding/js-promise-any",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Querystring Helper 1: Implement `parseQueryString`",
-    "route": "/javascript/coding/js-querystring-parse-1"
+    "route": "/javascript/coding/js-querystring-parse-1",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Querystring Helper 2: Implement `stringifyQueryString`",
+    "route": "/javascript/coding/js-querystring-stringify-2",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Querystring Helper 3: Implement `parseQueryStringAdvanced`",
+    "route": "/javascript/coding/js-querystring-parse-3",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Quicksort, Smaller Counts and the K Smallest Values",
-    "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest"
+    "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Recover a BST with Two Swapped Nodes",
+    "route": "/javascript/coding/js-recover-bst-swapped-nodes",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Remove Duplicates",
+    "route": "/javascript/coding/js-unique-array",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Render a DOM Object Tree to an HTML String",
+    "route": "/javascript/coding/js-dom-to-html-string",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Resolve package.json Exports (Import vs Require)",
-    "route": "/javascript/coding/js-resolve-package-exports"
+    "route": "/javascript/coding/js-resolve-package-exports",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Retry a Promise-Returning Function with Delay",
-    "route": "/javascript/coding/js-retry-with-delay"
+    "route": "/javascript/coding/js-retry-with-delay",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Reverse a String",
+    "route": "/javascript/coding/js-reverse-string",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Roman Numerals and Numbers in Words",
-    "route": "/javascript/coding/js-roman-numerals-and-number-words"
+    "route": "/javascript/coding/js-roman-numerals-and-number-words",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Run With a Performance Budget (Sync or Async)",
-    "route": "/javascript/coding/js-run-with-perf-budget"
+    "route": "/javascript/coding/js-run-with-perf-budget",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Run-Length String Compression",
+    "route": "/javascript/coding/js-run-length-compression",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Runs of Repeated Characters and Words by Dropping Repeats",
-    "route": "/javascript/coding/js-repeated-character-runs"
+    "route": "/javascript/coding/js-repeated-character-runs",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Safe JSON Parse (Fallback on Error)",
-    "route": "/javascript/coding/js-safe-json-parse"
+    "route": "/javascript/coding/js-safe-json-parse",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Sanitize href URL (Block javascript: XSS)",
-    "route": "/javascript/coding/js-sanitize-href-url"
+    "route": "/javascript/coding/js-sanitize-href-url",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Selector Polyfill 1: Implement `matchesSimple`",
+    "route": "/javascript/coding/js-selector-polyfill-matches-1",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Selector Polyfill 2: Implement `closestSimple`",
+    "route": "/javascript/coding/js-selector-polyfill-closest-2",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Selector Polyfill 3: Implement `queryAllSimple` (Hard)",
+    "route": "/javascript/coding/js-selector-polyfill-qsa-3",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Shallow Clone (Object or Array)",
-    "route": "/javascript/coding/js-shallow-clone"
+    "route": "/javascript/coding/js-shallow-clone",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Sleep / Delay Promise",
-    "route": "/javascript/coding/js-sleep"
+    "route": "/javascript/coding/js-sleep",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Sort Numbers with Array.prototype.sort",
+    "route": "/javascript/coding/js-array-sort",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Storage TTL Cache (localStorage/sessionStorage)",
-    "route": "/javascript/coding/js-storage-ttl-cache"
+    "route": "/javascript/coding/js-storage-ttl-cache",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Stream to Text (ReadableStream -> string)",
-    "route": "/javascript/coding/js-stream-to-text"
+    "route": "/javascript/coding/js-stream-to-text",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Streaming NDJSON Parser (Web Streams)",
+    "route": "/javascript/coding/js-streaming-ndjson-parser",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "String to Integer and Nested String Decoding",
-    "route": "/javascript/coding/js-string-to-integer-and-nested-decode"
+    "route": "/javascript/coding/js-string-to-integer-and-nested-decode",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Subsets of an Array and Permutations of a Number",
-    "route": "/javascript/coding/js-subsets-and-permutations"
+    "route": "/javascript/coding/js-subsets-and-permutations",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Sum of Numbers in an Array",
-    "route": "/javascript/coding/js-sum-numbers"
+    "route": "/javascript/coding/js-sum-numbers",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Sum Tree with Node Changes",
+    "route": "/javascript/coding/js-sum-tree-values",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Take Latest (Abort Previous Requests)",
-    "route": "/javascript/coding/js-take-latest"
+    "route": "/javascript/coding/js-take-latest",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Test Matchers from Scratch: toBe, toEqual, not and toThrow",
+    "route": "/javascript/coding/js-expect-matchers",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Text Editor with Undo and Redo: Edits, a Cursor and a History",
+    "route": "/javascript/coding/js-text-editor-undo-redo",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Thesaurus Class: Related Words and Prefix Search",
+    "route": "/javascript/coding/js-thesaurus-class",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Throttle Function",
+    "route": "/javascript/coding/js-throttle",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Transitive Dependency and Odd Cycle Detection",
+    "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Trim Whitespace from a String Without trim()",
-    "route": "/javascript/coding/js-trim-by-hand"
+    "route": "/javascript/coding/js-trim-by-hand",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Update Array at Index (Immutable)",
-    "route": "/javascript/coding/js-update-at-index"
+    "route": "/javascript/coding/js-update-at-index",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Valid Anagram",
+    "route": "/javascript/coding/js-valid-anagram",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Valid Parentheses (Balanced Brackets)",
-    "route": "/javascript/coding/js-valid-parentheses"
+    "route": "/javascript/coding/js-valid-parentheses",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Valid Sudoku and Conflicting Cells",
-    "route": "/javascript/coding/js-valid-sudoku"
+    "route": "/javascript/coding/js-valid-sudoku",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Validate Username (Rules + Edge Cases)",
-    "route": "/javascript/coding/js-validate-username"
+    "route": "/javascript/coding/js-validate-username",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Virtual Card and Transaction Validation",
+    "route": "/javascript/coding/js-card-transaction-validation",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Ways to Climb a Staircase",
-    "route": "/javascript/coding/js-ways-to-climb-stairs"
+    "route": "/javascript/coding/js-ways-to-climb-stairs",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Word Abbreviation",
+    "route": "/javascript/coding/js-word-abbreviation",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Word Break: Check and Insert Spaces",
+    "route": "/javascript/coding/js-word-break",
+    "access": "premium"
   },
   {
     "tech": "javascript",
     "kind": "coding",
     "title": "Write includes, forEach, map and reduce by Hand",
-    "route": "/javascript/coding/js-includes-and-array-callbacks"
+    "route": "/javascript/coding/js-includes-and-array-callbacks",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix a storage read that always returns `null`",
-    "route": "/javascript/debug/js-debug-storage-read-returns-nothing"
+    "route": "/javascript/debug/js-debug-storage-read-returns-nothing",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix async race in `fetchWithCache`",
-    "route": "/javascript/debug/js-debug-async-race"
+    "route": "/javascript/debug/js-debug-async-race",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix lost `this` binding in callback registration",
-    "route": "/javascript/debug/js-debug-lost-this-binding"
+    "route": "/javascript/debug/js-debug-lost-this-binding",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix missing return in `map` / `filter`",
-    "route": "/javascript/debug/js-debug-missing-return-map-filter"
+    "route": "/javascript/debug/js-debug-missing-return-map-filter",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix numeric sort in `sortScores`",
-    "route": "/javascript/debug/js-debug-numeric-sort"
+    "route": "/javascript/debug/js-debug-numeric-sort",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix off-by-one in `chunk`",
-    "route": "/javascript/debug/js-debug-off-by-one"
+    "route": "/javascript/debug/js-debug-off-by-one",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix stale closure in delayed autosave callback",
-    "route": "/javascript/debug/js-debug-stale-closure-autosave"
+    "route": "/javascript/debug/js-debug-stale-closure-autosave",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Fix wrong defaults in `normalizeSettings`",
-    "route": "/javascript/debug/js-debug-nullish-defaults"
+    "route": "/javascript/debug/js-debug-nullish-defaults",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "debug",
     "title": "Stop mutating caller data in `unique`",
-    "route": "/javascript/debug/js-debug-mutating-input"
+    "route": "/javascript/debug/js-debug-mutating-input",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "A page holds a same-origin iframe: how can the two communicate?",
-    "route": "/javascript/trivia/js-page-iframe-communication"
+    "route": "/javascript/trivia/js-page-iframe-communication",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "AI UX in Frontend Apps: handling latency, streaming, trust, and failures",
-    "route": "/javascript/trivia/ai-ux-integration-challenges"
+    "route": "/javascript/trivia/ai-ux-integration-challenges",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Array.sort Pitfalls in JavaScript (Lexicographic Sorting, Mutation, Comparator)",
-    "route": "/javascript/trivia/js-array-sort-pitfalls"
+    "route": "/javascript/trivia/js-array-sort-pitfalls",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Arrow functions vs regular functions in JavaScript",
-    "route": "/javascript/trivia/js-arrow-vs-regular-functions"
+    "route": "/javascript/trivia/js-arrow-vs-regular-functions",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Async Race Conditions and Stale UI Updates",
-    "route": "/javascript/trivia/js-async-race-conditions"
+    "route": "/javascript/trivia/js-async-race-conditions",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Big-O Notation (Time and Space Complexity)",
-    "route": "/javascript/trivia/js-big-o-notation"
+    "route": "/javascript/trivia/js-big-o-notation",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Can you describe the main difference between Array.forEach() and Array.map() methods and why you would pick one versus the other?",
-    "route": "/javascript/trivia/js-foreach-vs-map"
+    "route": "/javascript/trivia/js-foreach-vs-map",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Debounce vs Throttle in JavaScript: Which One Should You Use for Search Inputs?",
-    "route": "/javascript/trivia/debounce-vs-throttle-search-input"
+    "route": "/javascript/trivia/debounce-vs-throttle-search-input",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "DOM XSS Prevention in JavaScript: Dangerous Sinks, Safe APIs, and Trusted Types",
-    "route": "/javascript/trivia/js-xss-dom-sinks"
+    "route": "/javascript/trivia/js-xss-dom-sinks",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Escaping vs Sanitizing: What's the Difference?",
-    "route": "/javascript/trivia/js-escape-vs-sanitize"
+    "route": "/javascript/trivia/js-escape-vs-sanitize",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "ESM vs CommonJS in JavaScript: Interop, Packaging, and Build Behavior",
-    "route": "/javascript/trivia/js-esm-vs-cjs"
+    "route": "/javascript/trivia/js-esm-vs-cjs",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Explain Closures in JavaScript",
-    "route": "/javascript/trivia/js-closures"
+    "route": "/javascript/trivia/js-closures",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Garbage Collection (GC) in JavaScript: Memory Pressure and Jank",
-    "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses"
+    "route": "/javascript/trivia/js-garbage-collection-and-gc-pauses",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Have you used webpack 5 or Vite? What changed from webpack 4 to webpack 5?",
-    "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite"
+    "route": "/javascript/trivia/js-webpack-5-vs-4-and-vite",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How do you check the data type of a variable in JavaScript?",
-    "route": "/javascript/trivia/js-check-data-type-with-typeof"
+    "route": "/javascript/trivia/js-check-data-type-with-typeof",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How do you evaluate modern JavaScript trends for production frontend apps?",
-    "route": "/javascript/trivia/js-current-trends"
+    "route": "/javascript/trivia/js-current-trends",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How do you optimize a web page’s response or load time?",
-    "route": "/javascript/trivia/web-performance-optimize-load-time"
+    "route": "/javascript/trivia/web-performance-optimize-load-time",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
-    "route": "/javascript/trivia/js-graphql-client-cache-normalization"
+    "route": "/javascript/trivia/js-graphql-client-cache-normalization",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How does html2canvas work, and why isn't its output a real screenshot?",
-    "route": "/javascript/trivia/js-html2canvas-how-it-works"
+    "route": "/javascript/trivia/js-html2canvas-how-it-works",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How does prototypal inheritance work in JavaScript?",
-    "route": "/javascript/trivia/js-prototypal-inheritance"
+    "route": "/javascript/trivia/js-prototypal-inheritance",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How should a front-end handle streaming data from an AI model?",
-    "route": "/javascript/trivia/ai-streaming-data-handling"
+    "route": "/javascript/trivia/ai-streaming-data-handling",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you compare two objects in JavaScript?",
-    "route": "/javascript/trivia/js-compare-two-objects"
+    "route": "/javascript/trivia/js-compare-two-objects",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you find out why a website loads as a blank page?",
-    "route": "/javascript/trivia/js-blank-page-on-load"
+    "route": "/javascript/trivia/js-blank-page-on-load",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you implement lazy loading yourself?",
-    "route": "/javascript/trivia/js-lazy-loading-intersection-observer"
+    "route": "/javascript/trivia/js-lazy-loading-intersection-observer",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you load a CSS file dynamically?",
-    "route": "/javascript/trivia/js-load-css-dynamically"
+    "route": "/javascript/trivia/js-load-css-dynamically",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you maintain conversation state in a chat app like ChatGPT?",
-    "route": "/javascript/trivia/chat-conversation-state-management"
+    "route": "/javascript/trivia/chat-conversation-state-management",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you securely handle CORS issues in a frontend application?",
-    "route": "/javascript/trivia/js-secure-cors-handling"
+    "route": "/javascript/trivia/js-secure-cors-handling",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "How would you structure a GitHub repository for a project you start from scratch?",
-    "route": "/javascript/trivia/js-structure-new-repository"
+    "route": "/javascript/trivia/js-structure-new-repository",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "HTTP Caching in Frontend: Cache-Control, ETag, Last-Modified, and 304",
-    "route": "/javascript/trivia/http-caching-basics"
+    "route": "/javascript/trivia/http-caching-basics",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "In JavaScript, how many different methods can you make an object?",
-    "route": "/javascript/trivia/js-object-creation-methods"
+    "route": "/javascript/trivia/js-object-creation-methods",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Is each browser tab a process or a thread, and does a crashing tab take the others down?",
-    "route": "/javascript/trivia/js-browser-tabs-processes-threads"
+    "route": "/javascript/trivia/js-browser-tabs-processes-threads",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Is JavaScript static or dynamically typed?",
-    "route": "/javascript/trivia/js-static-vs-dynamic-typing"
+    "route": "/javascript/trivia/js-static-vs-dynamic-typing",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "JavaScript Event Loop Visualizer: Learn by Predicting",
-    "route": "/javascript/trivia/js-event-loop"
+    "route": "/javascript/trivia/js-event-loop",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "JavaScript Intl.DateTimeFormat: Time Zones, DST, and Reliable Date Formatting",
-    "route": "/javascript/trivia/js-intl-datetime-timezone"
+    "route": "/javascript/trivia/js-intl-datetime-timezone",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "JavaScript Memory Leak Debugging: Common Sources, DevTools Workflow, and Fixes",
-    "route": "/javascript/trivia/js-memory-leaks-common-sources"
+    "route": "/javascript/trivia/js-memory-leaks-common-sources",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "map vs filter vs reduce in JavaScript (Array Transformations)",
-    "route": "/javascript/trivia/js-map-filter-reduce"
+    "route": "/javascript/trivia/js-map-filter-reduce",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Microtasks vs Macrotasks in JavaScript (Event Loop Priority)",
-    "route": "/javascript/trivia/js-microtasks-vs-macrotasks"
+    "route": "/javascript/trivia/js-microtasks-vs-macrotasks",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Mocked API, contract test or E2E: which catches a breaking API change?",
-    "route": "/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e"
+    "route": "/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Mocks vs Stubs vs Spies (Test Doubles) in JavaScript",
-    "route": "/javascript/trivia/js-mock-vs-stub-vs-spy"
+    "route": "/javascript/trivia/js-mock-vs-stub-vs-spy",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Object.create vs new in JavaScript (Prototypes, Constructors, and Inheritance)",
-    "route": "/javascript/trivia/js-object-create-vs-new"
+    "route": "/javascript/trivia/js-object-create-vs-new",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Passing by value vs passing by reference in JavaScript",
-    "route": "/javascript/trivia/js-passing-by-value-and-by-reference"
+    "route": "/javascript/trivia/js-passing-by-value-and-by-reference",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Performance Profiling Workflow (Browser DevTools)",
-    "route": "/javascript/trivia/js-performance-profiling-workflow"
+    "route": "/javascript/trivia/js-performance-profiling-workflow",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Predict map(parseInt) Callback Arguments",
-    "route": "/javascript/trivia/js-map-parseint-callback-arity-output"
+    "route": "/javascript/trivia/js-map-parseint-callback-arity-output",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Predict Object Mutation Across Function Arguments",
-    "route": "/javascript/trivia/js-argument-passing-object-mutation-output"
+    "route": "/javascript/trivia/js-argument-passing-object-mutation-output",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Predict the Output of a Nested Microtask",
-    "route": "/javascript/trivia/js-event-loop-nested-microtask-output"
+    "route": "/javascript/trivia/js-event-loop-nested-microtask-output",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Predict var Hoisting and Function Shadowing",
-    "route": "/javascript/trivia/js-var-hoisting-shadowing-output"
+    "route": "/javascript/trivia/js-var-hoisting-shadowing-output",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "prototype vs __proto__ in JavaScript (Prototype Chain, new, and Object.getPrototypeOf)",
-    "route": "/javascript/trivia/js-prototype-vs-proto"
+    "route": "/javascript/trivia/js-prototype-vs-proto",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Shallow Copy vs Deep Copy in JavaScript (Objects, Arrays, References)",
-    "route": "/javascript/trivia/js-shallow-vs-deep-copy"
+    "route": "/javascript/trivia/js-shallow-vs-deep-copy",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Should computing load sit on the frontend or the backend?",
-    "route": "/javascript/trivia/js-compute-on-frontend-or-backend"
+    "route": "/javascript/trivia/js-compute-on-frontend-or-backend",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Stack vs Queue in JavaScript (Differences + Implementation)",
-    "route": "/javascript/trivia/js-queue-vs-stack"
+    "route": "/javascript/trivia/js-queue-vs-stack",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Streaming Platform Caching Architecture: CDN, HTTP Cache, and Frontend Delivery",
-    "route": "/javascript/trivia/content-delivery-caching-strategies-streaming"
+    "route": "/javascript/trivia/content-delivery-caching-strategies-streaming",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Svelte 5 runes vs React hooks vs Vue refs: derived state, effects and stale async results",
-    "route": "/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs"
+    "route": "/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Testing Strategy: Edge Cases and Boundaries",
-    "route": "/javascript/trivia/js-testing-edge-cases-strategy"
+    "route": "/javascript/trivia/js-testing-edge-cases-strategy",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Truthy/falsy, pass-by-value vs reference, and strict equality: practical use case",
-    "route": "/javascript/trivia/js-truthy-falsy-pass-by-value-reference-strict-equality-use-case"
+    "route": "/javascript/trivia/js-truthy-falsy-pass-by-value-reference-strict-equality-use-case",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "undefined vs not defined in JavaScript",
-    "route": "/javascript/trivia/js-undefined-vs-not-defined"
+    "route": "/javascript/trivia/js-undefined-vs-not-defined",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Users report a button they cannot click: how do you handle it, and what happens when you click a button?",
-    "route": "/javascript/trivia/js-button-cannot-be-clicked"
+    "route": "/javascript/trivia/js-button-cannot-be-clicked",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Web Workers: Off-Main-Thread JavaScript",
-    "route": "/javascript/trivia/js-web-workers-basics"
+    "route": "/javascript/trivia/js-web-workers-basics",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What are arrow functions in JavaScript?",
-    "route": "/javascript/trivia/js-arrow-functions"
+    "route": "/javascript/trivia/js-arrow-functions",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What are classes in JavaScript?",
-    "route": "/javascript/trivia/js-classes"
+    "route": "/javascript/trivia/js-classes",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What are Server-Sent Events, and how do they compare with WebSocket?",
-    "route": "/javascript/trivia/sse-vs-websocket-real-time"
+    "route": "/javascript/trivia/sse-vs-websocket-real-time",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What are the options (attributes) in a cookie?",
-    "route": "/javascript/trivia/js-cookie-options"
+    "route": "/javascript/trivia/js-cookie-options",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What do you mean by JavaScript Design Patterns?",
-    "route": "/javascript/trivia/js-design-patterns"
+    "route": "/javascript/trivia/js-design-patterns",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What does 'use strict' do in JavaScript?",
-    "route": "/javascript/trivia/js-use-strict-describe"
+    "route": "/javascript/trivia/js-use-strict-describe",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What does HTTP/2 add over HTTP/1.1, and how is multiplexing different from keep-alive?",
-    "route": "/javascript/trivia/js-http2-vs-http1-keep-alive"
+    "route": "/javascript/trivia/js-http2-vs-http1-keep-alive",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What does window.history do?",
-    "route": "/javascript/trivia/js-window-history-api"
+    "route": "/javascript/trivia/js-window-history-api",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What happens after you type a URL into the browser and press Enter?",
-    "route": "/javascript/trivia/js-what-happens-when-you-type-a-url"
+    "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is a higher-order function in JavaScript?",
-    "route": "/javascript/trivia/js-higher-order-function"
+    "route": "/javascript/trivia/js-higher-order-function",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is currying in JavaScript?",
-    "route": "/javascript/trivia/js-currying"
+    "route": "/javascript/trivia/js-currying",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is hoisting in JavaScript?",
-    "route": "/javascript/trivia/js-hoisting"
+    "route": "/javascript/trivia/js-hoisting",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is memoization in JavaScript?",
-    "route": "/javascript/trivia/js-memoization"
+    "route": "/javascript/trivia/js-memoization",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is Object Destructuring in JavaScript?",
-    "route": "/javascript/trivia/js-object-destructuring"
+    "route": "/javascript/trivia/js-object-destructuring",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is Promise.all, and how is it different from allSettled, race and any?",
-    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any"
+    "route": "/javascript/trivia/js-promise-combinators-all-allsettled-race-any",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is prompt engineering, and how does it relate to frontend features?",
-    "route": "/javascript/trivia/prompt-engineering-frontend"
+    "route": "/javascript/trivia/prompt-engineering-frontend",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is separation of concerns, and do you prefer single-file components or a component split by language?",
-    "route": "/javascript/trivia/js-separation-of-concerns-single-file-components"
+    "route": "/javascript/trivia/js-separation-of-concerns-single-file-components",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the BigInt data type in JavaScript?",
-    "route": "/javascript/trivia/js-bigint-data-type"
+    "route": "/javascript/trivia/js-bigint-data-type",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between == and === in JavaScript?",
-    "route": "/javascript/trivia/js-equality-vs-strict-equality"
+    "route": "/javascript/trivia/js-equality-vs-strict-equality",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between a variable that is: null, undefined or undeclared?",
-    "route": "/javascript/trivia/js-null-undefined-undeclared"
+    "route": "/javascript/trivia/js-null-undefined-undeclared",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between call(), apply(), and bind() in JavaScript?",
-    "route": "/javascript/trivia/js-call-apply-bind"
+    "route": "/javascript/trivia/js-call-apply-bind",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between iteration and recursion?",
-    "route": "/javascript/trivia/js-iteration-vs-recursion"
+    "route": "/javascript/trivia/js-iteration-vs-recursion",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between localStorage, sessionStorage and cookies?",
-    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage"
+    "route": "/javascript/trivia/js-cookie-sessionstorage-localstorage",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between Map and Set in JavaScript?",
-    "route": "/javascript/trivia/js-map-set-get"
+    "route": "/javascript/trivia/js-map-set-get",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between reflow and repaint in browsers?",
-    "route": "/javascript/trivia/js-repaint-reflow"
+    "route": "/javascript/trivia/js-repaint-reflow",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between unit testing and integration testing?",
-    "route": "/javascript/trivia/js-unit-vs-integration-testing"
+    "route": "/javascript/trivia/js-unit-vs-integration-testing",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the difference between var, let and const in JavaScript?",
-    "route": "/javascript/trivia/js-block-scoped-or-function-scoped"
+    "route": "/javascript/trivia/js-block-scoped-or-function-scoped",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the nullish coalescing operator (??) in JavaScript?",
-    "route": "/javascript/trivia/js-null-coalescing-operator"
+    "route": "/javascript/trivia/js-null-coalescing-operator",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is the role of deferred scripts in JavaScript?",
-    "route": "/javascript/trivia/js-deferred-scripts"
+    "route": "/javascript/trivia/js-deferred-scripts",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What is type coercion in JavaScript?",
-    "route": "/javascript/trivia/js-type-coercion"
+    "route": "/javascript/trivia/js-type-coercion",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "What’s the difference between a Map and a plain Object in JavaScript?",
-    "route": "/javascript/trivia/js-map-vs-object"
+    "route": "/javascript/trivia/js-map-vs-object",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "When is Promise preferred over async/await in JavaScript?",
-    "route": "/javascript/trivia/js-async-await-example-when-promise-is-preferred"
+    "route": "/javascript/trivia/js-async-await-example-when-promise-is-preferred",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Where are a function's variables kept, and how are primitive values and objects stored in memory?",
-    "route": "/javascript/trivia/js-variables-stack-heap-memory"
+    "route": "/javascript/trivia/js-variables-stack-heap-memory",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Where should a single-page app keep its OAuth tokens?",
-    "route": "/javascript/trivia/js-spa-oauth-token-storage"
+    "route": "/javascript/trivia/js-spa-oauth-token-storage",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Which current web technologies do you know, such as service workers?",
-    "route": "/javascript/trivia/js-service-workers-modern-web-apis"
+    "route": "/javascript/trivia/js-service-workers-modern-web-apis",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Which XMLHttpRequest property makes a request carry cookies, and what is the fetch equivalent?",
-    "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials"
+    "route": "/javascript/trivia/js-xhr-withcredentials-fetch-credentials",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why didn't tree shaking remove my unused import? sideEffects and barrels",
-    "route": "/javascript/trivia/js-tree-shaking"
+    "route": "/javascript/trivia/js-tree-shaking",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why does changing the copy mutate the original? References and Object.freeze",
-    "route": "/javascript/trivia/js-mutability-vs-immutability"
+    "route": "/javascript/trivia/js-mutability-vs-immutability",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why does my .then() get undefined? Promise chains, async/await, and callback hell",
-    "route": "/javascript/trivia/js-promises-async-await"
+    "route": "/javascript/trivia/js-promises-async-await",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why does my click handler fire twice? Bubbling, capturing, and event delegation",
-    "route": "/javascript/trivia/js-event-delegation"
+    "route": "/javascript/trivia/js-event-delegation",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why does requestAnimationFrame help performance, and when does it run relative to the browser's repaint?",
-    "route": "/javascript/trivia/js-request-animation-frame"
+    "route": "/javascript/trivia/js-request-animation-frame",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why does the spread copy still share nested objects? Spread vs rest",
-    "route": "/javascript/trivia/js-spread-vs-rest-parameters"
+    "route": "/javascript/trivia/js-spread-vs-rest-parameters",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why is the eval() function considered dangerous in JavaScript?",
-    "route": "/javascript/trivia/js-why-eval-function-considered-dangerous"
+    "route": "/javascript/trivia/js-why-eval-function-considered-dangerous",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why is this undefined in my callback? Detached methods, arrows, and bind",
-    "route": "/javascript/trivia/js-this-keyword"
+    "route": "/javascript/trivia/js-this-keyword",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "Why not inline every image as base64?",
-    "route": "/javascript/trivia/js-base64-inline-images"
+    "route": "/javascript/trivia/js-base64-inline-images",
+    "access": "free"
   },
   {
     "tech": "javascript",
     "kind": "trivia",
     "title": "You used Axios: how does it differ from Ajax?",
-    "route": "/javascript/trivia/js-axios-vs-ajax-fetch-xhr"
+    "route": "/javascript/trivia/js-axios-vs-ajax-fetch-xhr",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Article Translations Editor: Missing Languages, Progress and Validation",
-    "route": "/react/coding/react-article-translations-editor"
+    "route": "/react/coding/react-article-translations-editor",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
-    "route": "/react/coding/react-vanilla-dropdown-port"
+    "route": "/react/coding/react-vanilla-dropdown-port",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
-    "route": "/react/coding/react-dashboard-with-filters"
+    "route": "/react/coding/react-dashboard-with-filters",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Dice Roller That Counts Up to Its Roll",
-    "route": "/react/coding/react-dice-roller"
+    "route": "/react/coding/react-dice-roller",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Minesweeper With Flood Opening and Flags",
-    "route": "/react/coding/react-minesweeper"
+    "route": "/react/coding/react-minesweeper",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "React Autocomplete Interview Question",
-    "route": "/react/coding/react-autocomplete-search-starter"
+    "route": "/react/coding/react-autocomplete-search-starter",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "React Counter (Guarded Decrement)",
-    "route": "/react/coding/react-counter"
+    "route": "/react/coding/react-counter",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "React Fetch and Render a List with Loading, Error and Empty States",
-    "route": "/react/coding/react-fetch-list-states"
+    "route": "/react/coding/react-fetch-list-states",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "React Snake Game (Grid + Food + Collision)",
-    "route": "/react/coding/react-snake-game"
+    "route": "/react/coding/react-snake-game",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Todo List (Component with Local State)",
-    "route": "/react/coding/react-todo-list"
+    "route": "/react/coding/react-todo-list",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "coding",
     "title": "Virtualized List: 10,000 Rows, Twenty Nodes",
-    "route": "/react/coding/react-virtualized-list-recycling"
+    "route": "/react/coding/react-virtualized-list-recycling",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Can a React component return undefined?",
-    "route": "/react/trivia/react-render-nothing-return-value"
+    "route": "/react/trivia/react-render-nothing-return-value",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Conditional rendering in React: patterns, trade-offs, and gotchas",
-    "route": "/react/trivia/react-conditional-rendering"
+    "route": "/react/trivia/react-conditional-rendering",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Functional vs class components in React: what actually differs?",
-    "route": "/react/trivia/react-functional-vs-class-components"
+    "route": "/react/trivia/react-functional-vs-class-components",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Higher-order components (HOCs) in React: what are they and when should you use them?",
-    "route": "/react/trivia/react-higher-order-components"
+    "route": "/react/trivia/react-higher-order-components",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How can incorrect default vs named exports break a React application at runtime?",
-    "route": "/react/trivia/react-default-vs-named-exports-runtime-break"
+    "route": "/react/trivia/react-default-vs-named-exports-runtime-break",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How can you lift state up in React?",
-    "route": "/react/trivia/react-lifting-state-up"
+    "route": "/react/trivia/react-lifting-state-up",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How do fragments affect the rendered DOM and reconciliation?",
-    "route": "/react/trivia/react-fragments-dom-and-reconciliation"
+    "route": "/react/trivia/react-fragments-dom-and-reconciliation",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How do SSR and hydration work in React? Server-rendered above the fold, client-only below",
-    "route": "/react/trivia/react-ssr-hydration"
+    "route": "/react/trivia/react-ssr-hydration",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How do you code split a React app, and when do you need module federation instead?",
-    "route": "/react/trivia/react-code-splitting-module-federation"
+    "route": "/react/trivia/react-code-splitting-module-federation",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How does Material UI's design system use the theme to decide the colors of its components?",
-    "route": "/react/trivia/react-component-library-theming"
+    "route": "/react/trivia/react-component-library-theming",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How does react-redux's connect() pass store data into a component?",
-    "route": "/react/trivia/react-redux-connect-how-it-works"
+    "route": "/react/trivia/react-redux-connect-how-it-works",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How does React’s concurrent rendering improve performance?",
-    "route": "/react/trivia/react-concurrent-rendering"
+    "route": "/react/trivia/react-concurrent-rendering",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "How does routing work in React, and how does React Router handle it?",
-    "route": "/react/trivia/react-router-client-side-routing"
+    "route": "/react/trivia/react-router-client-side-routing",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "useEffect vs useLayoutEffect: why the UI flickers on first paint",
-    "route": "/react/trivia/react-useeffect-vs-uselayouteffect"
+    "route": "/react/trivia/react-useeffect-vs-uselayouteffect",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "useEffect() in React: syncing with the outside world (timing, dependencies, cleanup)",
-    "route": "/react/trivia/react-useeffect-purpose"
+    "route": "/react/trivia/react-useeffect-purpose",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "useMemo vs useCallback: the difference, and when memoizing makes it slower",
-    "route": "/react/trivia/react-usememo-vs-usecallback"
+    "route": "/react/trivia/react-usememo-vs-usecallback",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "useRef vs useState: why a ref change doesn't re-render",
-    "route": "/react/trivia/react-useref-vs-usestate"
+    "route": "/react/trivia/react-useref-vs-usestate",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What are error boundaries in React, and what do they not catch?",
-    "route": "/react/trivia/react-error-boundaries-what-they-solve"
+    "route": "/react/trivia/react-error-boundaries-what-they-solve",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What are forwardRef and useImperativeHandle in React?",
-    "route": "/react/trivia/react-useimperativehandle-forwardref"
+    "route": "/react/trivia/react-useimperativehandle-forwardref",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What are render props and how do they differ from HOCs?",
-    "route": "/react/trivia/react-render-props-vs-hocs"
+    "route": "/react/trivia/react-render-props-vs-hocs",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What core problem does React solve, and what does it deliberately NOT solve?",
-    "route": "/react/trivia/react-core-problem-and-non-goals"
+    "route": "/react/trivia/react-core-problem-and-non-goals",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What is JSX, and how does React transform it?",
-    "route": "/react/trivia/react-jsx-transform-and-why-not-required"
+    "route": "/react/trivia/react-jsx-transform-and-why-not-required",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What is React Fiber, and how does it decide which work to do first?",
-    "route": "/react/trivia/react-fiber-scheduling"
+    "route": "/react/trivia/react-fiber-scheduling",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What is reconciliation in React, and how does the diffing algorithm work?",
-    "route": "/react/trivia/react-diffing-algorithm"
+    "route": "/react/trivia/react-diffing-algorithm",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What is the difference between state and props in React?",
-    "route": "/react/trivia/react-mixing-state-and-props-responsibilities"
+    "route": "/react/trivia/react-mixing-state-and-props-responsibilities",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What is the significance of keys in lists in React?",
-    "route": "/react/trivia/react-keys-in-lists"
+    "route": "/react/trivia/react-keys-in-lists",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What rules must a function follow to be treated as a React component?",
-    "route": "/react/trivia/react-function-treated-as-component-rules"
+    "route": "/react/trivia/react-function-treated-as-component-rules",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What runs in React's render phase, and what runs in the commit phase?",
-    "route": "/react/trivia/react-render-vs-commit-phase"
+    "route": "/react/trivia/react-render-vs-commit-phase",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "What's new in React 18?",
-    "route": "/react/trivia/react-18-whats-new"
+    "route": "/react/trivia/react-18-whats-new",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "When does a React app need Redux? Local state vs Context vs external stores",
-    "route": "/react/trivia/react-state-management-redux"
+    "route": "/react/trivia/react-state-management-redux",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Which React Hooks have you used, and when would you choose each?",
-    "route": "/react/trivia/react-hooks-youve-used"
+    "route": "/react/trivia/react-hooks-youve-used",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why are props immutable in React, and what breaks if they aren’t?",
-    "route": "/react/trivia/react-why-props-immutable"
+    "route": "/react/trivia/react-why-props-immutable",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why are React components expected to be pure functions of props and state?",
-    "route": "/react/trivia/react-pure-function-of-props-and-state"
+    "route": "/react/trivia/react-pure-function-of-props-and-state",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why do events from a portal still bubble to the parent? React portals",
-    "route": "/react/trivia/react-portals"
+    "route": "/react/trivia/react-portals",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why do Hooks have rules? What breaks if you call Hooks conditionally?",
-    "route": "/react/trivia/react-why-hooks-have-rules"
+    "route": "/react/trivia/react-why-hooks-have-rules",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does Context cause performance issues? How do you fix them?",
-    "route": "/react/trivia/react-context-performance-issues"
+    "route": "/react/trivia/react-context-performance-issues",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does my component re-render when its props didn't change?",
-    "route": "/react/trivia/react-rerender-decision-and-render"
+    "route": "/react/trivia/react-rerender-decision-and-render",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does React batch state updates? When does it not batch?",
-    "route": "/react/trivia/react-why-batching-state-updates"
+    "route": "/react/trivia/react-why-batching-state-updates",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does React enforce one-way data flow?",
-    "route": "/react/trivia/react-one-way-data-flow"
+    "route": "/react/trivia/react-one-way-data-flow",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does React sometimes show stale state in closures? How do you fix it?",
-    "route": "/react/trivia/react-stale-state-closures"
+    "route": "/react/trivia/react-stale-state-closures",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does React use event delegation instead of native listeners?",
-    "route": "/react/trivia/react-why-event-delegation"
+    "route": "/react/trivia/react-why-event-delegation",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does React warn about an uncontrolled input becoming controlled?",
-    "route": "/react/trivia/react-controlled-vs-uncontrolled"
+    "route": "/react/trivia/react-controlled-vs-uncontrolled",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why does useEffect run twice in React StrictMode?",
-    "route": "/react/trivia/react-strictmode-double-invoke-effects"
+    "route": "/react/trivia/react-strictmode-double-invoke-effects",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why is derived state considered an anti-pattern? When is it OK?",
-    "route": "/react/trivia/react-derived-state-anti-pattern"
+    "route": "/react/trivia/react-derived-state-anti-pattern",
+    "access": "free"
   },
   {
     "tech": "react",
     "kind": "trivia",
     "title": "Why useState() exists in React (and what it actually guarantees)",
-    "route": "/react/trivia/react-usestate-purpose"
+    "route": "/react/trivia/react-usestate-purpose",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "coding",
     "title": "Autocomplete Search (debounce + keyboard + outside click)",
-    "route": "/vue/coding/vue-autocomplete-search"
+    "route": "/vue/coding/vue-autocomplete-search",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "coding",
     "title": "Todo List (Refs + List Rendering)",
-    "route": "/vue/coding/vue-todo-list"
+    "route": "/vue/coding/vue-todo-list",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "coding",
     "title": "Vue Counter (Guarded Decrement)",
-    "route": "/vue/coding/vue-counter"
+    "route": "/vue/coding/vue-counter",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "coding",
     "title": "Vue Snake Game (Grid + Food + Collision)",
-    "route": "/vue/coding/vue-snake-game"
+    "route": "/vue/coding/vue-snake-game",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Computed vs watch in Vue: derived state (cached) vs side effects (imperative)",
-    "route": "/vue/trivia/vue-computed-vs-watchers"
+    "route": "/vue/trivia/vue-computed-vs-watchers",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Explain Slots in Vue: default vs named vs scoped slots — and how slot props enable child-to-parent data flow",
-    "route": "/vue/trivia/vue-slots-default-named-scoped-slot-props"
+    "route": "/vue/trivia/vue-slots-default-named-scoped-slot-props",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How do v-show and v-if differ in DOM behavior and lifecycle impact?",
-    "route": "/vue/trivia/vue-v-show-vs-v-if-dom-lifecycle"
+    "route": "/vue/trivia/vue-v-show-vs-v-if-dom-lifecycle",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does v-bind connect reactive state to DOM attributes?",
-    "route": "/vue/trivia/vue-v-bind-reactive-attributes"
+    "route": "/vue/trivia/vue-v-bind-reactive-attributes",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does v-if affect component creation and destruction?",
-    "route": "/vue/trivia/vue-v-if-component-creation-destruction"
+    "route": "/vue/trivia/vue-v-if-component-creation-destruction",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does Vue handle conditional rendering and list rendering efficiently?",
-    "route": "/vue/trivia/vue-conditional-list-rendering"
+    "route": "/vue/trivia/vue-conditional-list-rendering",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does Vue implement its array methods?",
-    "route": "/vue/trivia/vue-array-methods-reactivity"
+    "route": "/vue/trivia/vue-array-methods-reactivity",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does Vue interpolate reactive state into the DOM?",
-    "route": "/vue/trivia/vue-reactive-interpolation-into-dom"
+    "route": "/vue/trivia/vue-reactive-interpolation-into-dom",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does Vue track state changes and trigger re-renders internally?",
-    "route": "/vue/trivia/vue-internal-rendering-pipeline"
+    "route": "/vue/trivia/vue-internal-rendering-pipeline",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "How does Vue’s virtual DOM and diffing algorithm optimize updates?",
-    "route": "/vue/trivia/vue-virtual-dom-diffing"
+    "route": "/vue/trivia/vue-virtual-dom-diffing",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Provide / Inject in Vue: when should you use it instead of prop drilling, and what are the hidden trade-offs?",
-    "route": "/vue/trivia/vue-provide-inject-vs-prop-drilling-tradeoffs"
+    "route": "/vue/trivia/vue-provide-inject-vs-prop-drilling-tradeoffs",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "ref vs reactive in Vue: what’s the real difference, when should you use each, and what are the common reactivity traps?",
-    "route": "/vue/trivia/vue-ref-vs-reactive-difference-traps"
+    "route": "/vue/trivia/vue-ref-vs-reactive-difference-traps",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "watch vs watchEffect in Vue: what’s the difference, when does each run, and how can you accidentally create infinite loops?",
-    "route": "/vue/trivia/vue-watch-vs-watcheffect-differences-infinite-loops"
+    "route": "/vue/trivia/vue-watch-vs-watcheffect-differences-infinite-loops",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What architectural decisions are made when creating a Vue project, and how do they affect scalability?",
-    "route": "/vue/trivia/vue-architecture-decisions-scalability"
+    "route": "/vue/trivia/vue-architecture-decisions-scalability",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What are computed properties in Vue?",
-    "route": "/vue/trivia/vue-computed-properties"
+    "route": "/vue/trivia/vue-computed-properties",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What are lifecycle hooks in Vue and when are they used?",
-    "route": "/vue/trivia/vue-lifecycle-hooks"
+    "route": "/vue/trivia/vue-lifecycle-hooks",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What are Vue Composition APIs (setup(), ref, reactive) and why were they introduced?",
-    "route": "/vue/trivia/vue-composition-api"
+    "route": "/vue/trivia/vue-composition-api",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What are Vue directives and how do they work?",
-    "route": "/vue/trivia/vue-directives"
+    "route": "/vue/trivia/vue-directives",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What breaks if a child mutates a prop directly?",
-    "route": "/vue/trivia/vue-child-mutates-prop-directly"
+    "route": "/vue/trivia/vue-child-mutates-prop-directly",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What does nextTick() do in Vue, and why are DOM measurements wrong immediately after a state change?",
-    "route": "/vue/trivia/vue-nexttick-dom-update-queue"
+    "route": "/vue/trivia/vue-nexttick-dom-update-queue",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What happens when you call methods inside Vue templates?",
-    "route": "/vue/trivia/vue-methods-in-templates"
+    "route": "/vue/trivia/vue-methods-in-templates",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What is the difference between $attrs and $props in Vue?",
-    "route": "/vue/trivia/vue-attrs-vs-props-fallthrough"
+    "route": "/vue/trivia/vue-attrs-vs-props-fallthrough",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What is the difference between native and component events in Vue?",
-    "route": "/vue/trivia/vue-native-vs-component-events"
+    "route": "/vue/trivia/vue-native-vs-component-events",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What is the difference between single-file components and global components?",
-    "route": "/vue/trivia/vue-sfc-vs-global-components"
+    "route": "/vue/trivia/vue-sfc-vs-global-components",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What is the purpose of Vuex, and how does it help manage state in large applications?",
-    "route": "/vue/trivia/vuex-state-management"
+    "route": "/vue/trivia/vuex-state-management",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What is the Vue reactivity system and how does it work internally?",
-    "route": "/vue/trivia/vue-reactivity-system"
+    "route": "/vue/trivia/vue-reactivity-system",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What is the Vue Router and how is it used for navigation?",
-    "route": "/vue/trivia/vue-router-navigation"
+    "route": "/vue/trivia/vue-router-navigation",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "What problems does Vue’s reactivity system solve, and how does Vue differ from React conceptually?",
-    "route": "/vue/trivia/vue-reactivity-vs-react-concepts"
+    "route": "/vue/trivia/vue-reactivity-vs-react-concepts",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why are keys critical in v-for, and what breaks without them?",
-    "route": "/vue/trivia/vue-v-for-keys"
+    "route": "/vue/trivia/vue-v-for-keys",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why are keys critical in v-for? What exactly breaks when you use array index as a key?",
-    "route": "/vue/trivia/vue-v-for-keys-why-not-index"
+    "route": "/vue/trivia/vue-v-for-keys-why-not-index",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why are v-bind and v-on fundamental to Vue’s template syntax?",
-    "route": "/vue/trivia/vue-v-bind-v-on-fundamental-template-syntax"
+    "route": "/vue/trivia/vue-v-bind-v-on-fundamental-template-syntax",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why does destructuring break reactivity in Vue? Explain toRefs, toRef, and how to safely extract reactive state",
-    "route": "/vue/trivia/vue-destructuring-breaks-reactivity-torefs-toref"
+    "route": "/vue/trivia/vue-destructuring-breaks-reactivity-torefs-toref",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why does Vue recommend the Composition API over mixins today?",
-    "route": "/vue/trivia/vue-composition-api-vs-mixins"
+    "route": "/vue/trivia/vue-composition-api-vs-mixins",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why is v-model syntax sugar, and what does it expand to?",
-    "route": "/vue/trivia/vue-v-model-syntax-sugar-expansion"
+    "route": "/vue/trivia/vue-v-model-syntax-sugar-expansion",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why must data be a function in Vue components, and what breaks if it isn’t?",
-    "route": "/vue/trivia/vue-data-must-be-function"
+    "route": "/vue/trivia/vue-data-must-be-function",
+    "access": "free"
   },
   {
     "tech": "vue",
     "kind": "trivia",
     "title": "Why should you declare emits in Vue? What breaks if you don’t, and how does it affect type safety and maintenance?",
-    "route": "/vue/trivia/vue-why-declare-emits-type-safety-maintenance"
+    "route": "/vue/trivia/vue-why-declare-emits-type-safety-maintenance",
+    "access": "free"
   }
 ];
