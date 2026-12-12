@@ -8337,7 +8337,7 @@
     },
     "react/react-watchlist-change-request": {
       "checks": {
-        "count": 10,
+        "count": 13,
         "first": "Opens with all eight instruments in order and nothing watched"
       },
       "approaches": [

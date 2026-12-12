@@ -51093,6 +51093,38 @@
           {
             "type": "setValue",
             "selector": ".search",
+            "value": "  valley row"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 0,
+            "text": "VRF"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "ORB "
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 0,
+            "text": "ORF"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
             "value": "zzz"
           },
           {
@@ -51450,12 +51482,17 @@
       },
       {
         "id": "wl-clear",
-        "name": "Clear empties the watched list and is disabled when nothing is watched",
+        "name": "A button labelled Clear empties the watched list and is disabled when nothing is watched",
         "steps": [
           {
             "type": "waitForCount",
             "selector": ".instrument",
             "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "button.clear-watched",
+            "text": "Clear"
           },
           {
             "type": "expectDisabled",
@@ -51517,13 +51554,86 @@
         ]
       },
       {
-        "id": "wl-saved",
-        "name": "Saved symbols come back on the next load without unknown ones, and every change is saved",
+        "id": "wl-clear-hidden",
+        "name": "Clear also unwatches the instruments the search hides",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "HLB"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch HLB"
+            }
+          },
+          {
+            "type": "click",
+            "selector": "button.clear-watched"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 0"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 1,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 0"
+          }
+        ]
+      },
+      {
+        "id": "wl-saved-load",
+        "name": "Saved symbols come back on the next load in their saved order, without unknown ones",
         "steps": [
           {
             "type": "mockStorage",
             "entries": {
-              "watchlist": "[\"HLB\",\"ZZZ\",\"QFS\"]"
+              "watchlist": "[\"SMS\",\"ZZZ\",\"QFS\"]"
             }
           },
           {
@@ -51545,7 +51655,7 @@
             "type": "expectText",
             "selector": "section.watched ol.watched-list > li",
             "index": 0,
-            "text": "HLB"
+            "text": "SMS"
           },
           {
             "type": "expectText",
@@ -51565,26 +51675,60 @@
             "selector": ".instrument",
             "index": 1,
             "attribute": "data-watched",
-            "expected": "true"
+            "expected": "false"
           },
           {
             "type": "expectAttribute",
             "selector": ".instrument",
-            "index": 2,
+            "index": 4,
             "attribute": "data-watched",
-            "expected": "false"
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "wl-saved-changes",
+        "name": "Every change is saved, in watch order",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "watchlist": "[\"SMS\",\"QFS\"]"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "waitForText",
+            "selector": ".watch-count",
+            "text": "Watching 2"
           },
           {
             "type": "click",
             "by": {
               "role": "button",
-              "name": "Watch SMS"
+              "name": "Watch HLB"
             }
           },
           {
             "type": "expectStorage",
             "key": "watchlist",
-            "value": "[\"HLB\",\"QFS\",\"SMS\"]"
+            "value": "[\"SMS\",\"QFS\",\"HLB\"]"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "expectStorage",
+            "key": "watchlist",
+            "value": "[\"SMS\",\"HLB\"]"
           },
           {
             "type": "click",
@@ -51672,6 +51816,49 @@
             "type": "expectStorage",
             "key": "watchlist",
             "value": "[\"SMS\"]"
+          }
+        ]
+      },
+      {
+        "id": "wl-saved-single-symbol",
+        "name": "A saved single symbol, which is not a list, starts an empty watchlist",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "watchlist": "\"QFS\""
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch SMS"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".watch-count",
+            "text": "Watching 1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 4,
+            "attribute": "data-watched",
+            "expected": "true"
           }
         ]
       }

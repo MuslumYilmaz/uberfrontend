@@ -10878,10 +10878,10 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-watchlist-change-request-search',
       title: 'Filter the full list during render, by symbol or name only',
-      why: buildProgressAwareWhy(snapshot, 'The search checks type ms, HARBOR with spaces around it, a word that matches nothing, and sector words such as health.'),
+      why: buildProgressAwareWhy(snapshot, 'The search checks type ms, HARBOR with spaces around it, valley row, a word that matches nothing, and sector words such as health.'),
       actions: [
         'Keep the search text in state, controlled with value and onChange.',
-        'Trim and lowercase it once, and keep an instrument when its lowercased symbol or name contains it. Leave the sector out.',
+        'Trim and lowercase it once, keeping the spaces inside it, and keep an instrument when its lowercased symbol or name contains it. Leave the sector out.',
         'When no instrument is left, render No instruments match your search. in a p.empty.',
       ],
       confidence: 0.8,
@@ -10912,15 +10912,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 90,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'next load', 'cannot be read', 'not a list']),
+      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'Clear also', 'next load', 'Every change is saved', 'cannot be read', 'not a list']),
     buildHint: (snapshot) => ({
       ruleId: 'react-watchlist-change-request-change-request',
       title: 'Keep the watched symbols in watch order, and save them in an effect',
-      why: buildProgressAwareWhy(snapshot, 'These checks watch, unwatch and rewatch, press Clear, start from a saved value, and read localStorage under watchlist.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks watch, unwatch and rewatch, press Clear, also while the search hides watched rows, start from a saved value, and read localStorage under watchlist.'),
       actions: [
         'Append a new watch to the end of the array and remove an unwatch, so a rewatch goes last; render the array as the ol.watched-list.',
-        'Clear sets the one watched state to an empty array, and is disabled while it is empty.',
-        'Read the saved value once inside try, keep only known symbols, and save JSON.stringify(watched) in an effect that depends on watched.',
+        'A button labelled Clear sets the one watched state to an empty array, hidden rows included, and is disabled while it is empty.',
+        'Read the saved value once inside try, use it only when it is an array, keep its known symbols in their saved order, and save JSON.stringify(watched), unsorted, in an effect that depends on watched.',
       ],
       confidence: 0.78,
     }),
