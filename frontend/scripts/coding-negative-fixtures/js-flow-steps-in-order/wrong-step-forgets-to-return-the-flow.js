@@ -3,6 +3,7 @@
 // Fails: hands on 0, an empty string, null and false unchanged
 // Fails: starts a step only after the previous step calls next, however long that takes
 // Fails: returns the flow from step so that calls can be chained
+// Fails: starts every run from undefined, even after an earlier run of the same flow ended with a value
 // Fails: ignores every call to next after the first one from the same step
 // Fails: treats one function added at several positions as several steps
 // Fails: keeps two runs of one flow apart, even while both are in flight

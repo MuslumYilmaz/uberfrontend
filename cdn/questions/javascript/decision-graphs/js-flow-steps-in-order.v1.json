@@ -81,7 +81,7 @@
             "lineEnd": 25,
             "snippet": "if (called) {"
           },
-          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored. The flag belongs to the position, not to the function, so the same function added twice runs twice. The last step gets one too, so the callback runs once.",
+          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored. The flag belongs to the position, not to the function, so the same function added twice runs twice. The last step gets one too, so the callback runs once. A late call from an earlier step, made after later steps have started, still finds its own flag set; one flag shared by the whole run would let it through.",
           "alternative": "One flag on the run, reset when a step starts.",
           "tradeoff": "A late second call from an earlier step would find the flag reset by a later step and move the flow on again."
         },
