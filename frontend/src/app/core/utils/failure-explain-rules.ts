@@ -10709,13 +10709,13 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 110,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['without case', 'no letters or digits', 'no sentence has two words']),
+      anyFailingTestNameIncludes(snapshot, ['without case', 'any script', 'no letters or digits', 'no sentence has two words']),
     buildHint: (snapshot) => ({
       ruleId: 'js-next-word-predictor-words',
       title: 'Turn each sentence into clean words first',
-      why: buildProgressAwareWhy(snapshot, 'The failing checks mix cases, punctuation, extra whitespace and tokens that hold no word.'),
+      why: buildProgressAwareWhy(snapshot, 'The failing checks mix cases, punctuation, words in other scripts, unusual whitespace and tokens that hold no word.'),
       actions: [
-        'Split on runs of whitespace, lowercase each token, and strip every character that is not a letter or digit from its edges only, so don\'t keeps its apostrophe and été keeps its accents.',
+        'Split on any run of whitespace, a no-break space included, lowercase each token, and strip every character that is not a letter or digit of any script from its edges only, so don\'t keeps its apostrophe and été keeps its accents.',
         'Drop tokens that end up empty, such as a dash, !!!, + or ©.',
         'Normalize the word passed to predict the same way before looking it up.',
       ],
@@ -10728,15 +10728,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['most often followed', 'first came after', 'never saw', 'first word of the next', 'own training', 'generated corpus']),
+      anyFailingTestNameIncludes(snapshot, ['most often followed', 'first came after', 'never saw', 'constructor', 'first word of the next', 'own training', 'generated corpus', '100,000 queries']),
     buildHint: (snapshot) => ({
       ruleId: 'js-next-word-predictor-counts',
       title: 'Count followers per word, inside each sentence',
-      why: buildProgressAwareWhy(snapshot, 'The failing checks look at ties, sentence boundaries, unknown words and changes made after the build.'),
+      why: buildProgressAwareWhy(snapshot, 'The failing checks look at ties, sentence boundaries, unknown words, the word constructor, a large vocabulary and changes made after the build.'),
       actions: [
         'Count pairs of neighbouring words within one sentence only, never across two sentences.',
         'Keep each word\'s followers in a Map, which remembers the order they first appeared, and on a tie keep the earlier one.',
-        'Do all the counting when the predictor is built, in Maps, so constructor is an ordinary word, trained or not, and later changes to the array do not matter.',
+        'Do all the counting when the predictor is built, in Maps, so each query is one lookup, constructor is an ordinary word, trained or not, and later changes to the array do not matter.',
       ],
       confidence: 0.84,
     }),

@@ -1,6 +1,6 @@
 // Wrong: keeps punctuation at the edges of words.
 // Fails: compares words without case and ignores punctuation at their edges
-// Fails: splits words on any run of spaces, tabs or line breaks, and skips tokens with no letters or digits
+// Fails: splits words on any run of whitespace, such as tabs, line breaks or a no-break space, and skips tokens with no letters or digits
 // Fails: returns null for every word when no sentence has two words
 // Fails: predicts the expected follower for every word of a generated corpus
 const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;

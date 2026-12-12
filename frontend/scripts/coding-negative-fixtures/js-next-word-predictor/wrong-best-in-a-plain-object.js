@@ -1,5 +1,5 @@
 // Wrong: stores the predictions in a plain object, so constructor answers with a function.
-// Fails: returns null for a word it never saw, or saw only at the end of a sentence
+// Fails: treats constructor like any other word, trained or not
 const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.

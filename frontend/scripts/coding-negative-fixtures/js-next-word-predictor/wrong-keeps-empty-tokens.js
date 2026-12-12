@@ -1,5 +1,5 @@
 // Wrong: keeps tokens that hold no word as empty words.
-// Fails: splits words on any run of spaces, tabs or line breaks, and skips tokens with no letters or digits
+// Fails: splits words on any run of whitespace, such as tabs, line breaks or a no-break space, and skips tokens with no letters or digits
 // Fails: returns null for every word when no sentence has two words
 const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 

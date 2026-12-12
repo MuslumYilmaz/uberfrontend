@@ -1,10 +1,10 @@
 // Wrong: replaces the leader on an equal count too, so a tie goes to the follower that came last.
 // Fails: breaks a tie in favour of the follower that first came after the word
 // Fails: never links the last word of one sentence to the first word of the next
-// Fails: splits words on any run of spaces, tabs or line breaks, and skips tokens with no letters or digits
+// Fails: splits words on any run of whitespace, such as tabs, line breaks or a no-break space, and skips tokens with no letters or digits
 // Fails: answers from its own training only, unaffected by later changes to the sentences
 // Fails: predicts the expected follower for every word of a generated corpus
-// Fails: builds from 20,000 sentences and answers 20,000 queries
+// Fails: builds from 20,000 sentences with over 21,000 different words and answers 100,000 queries
 const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.

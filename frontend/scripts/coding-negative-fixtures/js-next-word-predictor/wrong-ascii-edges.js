@@ -1,5 +1,5 @@
 // Wrong: strips every character outside a-z and 0-9 from the edges, so accented letters are eaten: été becomes t and ça becomes a.
-// Fails: compares words without case and ignores punctuation at their edges
+// Fails: treats letters and digits from any script as part of a word
 const EDGE_PUNCTUATION = /^[^a-z0-9]+|[^a-z0-9]+$/g;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.

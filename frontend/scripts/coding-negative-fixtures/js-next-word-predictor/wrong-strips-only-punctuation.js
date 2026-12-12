@@ -1,5 +1,5 @@
 // Wrong: strips only punctuation from the edges, so a token of symbols such as + or © stays a word.
-// Fails: splits words on any run of spaces, tabs or line breaks, and skips tokens with no letters or digits
+// Fails: splits words on any run of whitespace, such as tabs, line breaks or a no-break space, and skips tokens with no letters or digits
 const EDGE_PUNCTUATION = /^\p{P}+|\p{P}+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
