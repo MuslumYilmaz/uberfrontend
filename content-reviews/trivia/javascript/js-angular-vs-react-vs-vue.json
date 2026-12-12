@@ -1,0 +1,160 @@
+{
+  "contentId": "js-angular-vs-react-vs-vue",
+  "tech": "javascript",
+  "query": "angular vs react",
+  "reviewedAt": "2026-12-12",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A search on 2026-12-12 found no greatfrontend.com page that compares Angular, React and Vue or answers Angular or React and why; the nearest page is its quiz on what React is and the benefits of React, which covers one framework. greatfrontend.com refuses automated fetches from this machine (HTTP 429), so its text could not be read."
+  },
+  "competitors": [
+    {
+      "label": "BrowserStack: Angular vs React vs Vue",
+      "url": "https://www.browserstack.com/guide/angular-vs-react-vs-vue",
+      "category": "tutorial_reference",
+      "selectionReason": "A three-way comparison updated in June 2026 that ranks for the comparison query, with tables, when-to-use sections and a FAQ.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its when-to-use sections and FAQ cover the choice for each framework about as broadly as our scenario table, and it adds testing, which we skip, so realWorldUseCases stays a tie. Its only code is test setup, with ReactDOM.render in the React sample and a Vue sample that would not run, while ours shows one current component in all three frameworks, compiled and rendered, plus a scripted answer. Its rendering claims are wrong for current versions (Angular through the real DOM with a full re-render, React 17 and Angular 13 as latest), while ours explains signals, zoneless and OnPush by default.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "The same small component in each framework shows the template and state differences",
+          "Name the cost of your pick and how you would contain it."
+        ],
+        "followUpConfusion": [
+          "zoneless is the default from v21 and OnPush from v22",
+          "It is a way to find what changed, not a speed guarantee"
+        ]
+      },
+      "theirStrengths": [
+        "Covers all three frameworks in comparison tables, with a when-to-use section for each and a FAQ.",
+        "Shows how each framework is tested, a topic our page leaves out."
+      ],
+      "theirGaps": [
+        "Says Angular uses the real DOM and needs a full re-render for every change unless optimized, and lists React 17.x and Angular 13.x as the latest versions.",
+        "Gives live-site counts for each framework without sources, calls Vuex Vue's official store, and says Angular has built-in state management tools.",
+        "Its code is test setup only: ReactDOM.render in the React sample and a Vue sample with an undefined variable."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "When-to-use sections and a FAQ recommend Angular for large apps, React for dynamic interfaces and Vue for simplicity, and the page covers testing for each framework."
+        ],
+        "actionableExamples": [
+          "No component code: the snippets set up tests (an Angular TestBed spec, a React test that calls ReactDOM.render and a Vue test-utils sample that would not run)."
+        ],
+        "followUpConfusion": [
+          "Mentions OnPush once as an optimization and never mentions signals, zoneless change detection, React Compiler or Vapor Mode; its rendering and version claims describe older releases."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one line to Team factors on how projects in each framework are tested, since BrowserStack covers testing and our page does not; check the Angular CLI's current default test runner before writing it."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "InfoWorld: Angular, React, Vue: JavaScript frameworks compared",
+      "url": "https://www.infoworld.com/article/3606737/angular-react-vue-javascript-frameworks-compared.html",
+      "category": "tutorial_reference",
+      "selectionReason": "A widely cited three-way comparison (Matthew Tyson, 2021-02-11) that shows a component in each framework and closes with advice on which one to use.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its closing advice weighs team familiarity, hiring and project size much as our criteria do, so realWorldUseCases stays a tie. Its code is Angular 2 and Vue 2, while ours is written for Angular 22, React 19 and Vue 3.5 and was compiled or rendered. It never explains how any of the three updates the DOM and calls NgRx and Vuex built in, while ours explains each update model and says which stores are separate projects.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Turn the question into criteria",
+          "If the question left the team or the product open, ask; the answer may change."
+        ],
+        "followUpConfusion": [
+          "NgRx and Redux are community projects, not part of Angular or React.",
+          "Code that changed a plain field from a timer or a callback and relied on zone.js to refresh the view now needs a signal"
+        ]
+      },
+      "theirStrengths": [
+        "Shows a small component in each framework side by side.",
+        "Closes with practical advice that weighs team familiarity, developer availability, project size and learning curve."
+      ],
+      "theirGaps": [
+        "Written in 2021: Angular 2-era bootstrap code, the Vue 2 global component API and React Concurrent Mode described as experimental.",
+        "Does not explain how any of the three updates the DOM, and calls NgRx and Vuex built in."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Its Which framework to use? section weighs team familiarity, developer availability, Angular for large projects and Vue for an easy start, close to our criteria."
+        ],
+        "actionableExamples": [
+          "One short component per framework, but in Angular 2 and Vue 2 APIs that current versions no longer use."
+        ],
+        "followUpConfusion": [
+          "No rendering model, no signals, zoneless, OnPush, React Compiler or Vapor Mode; state management is described with NgRx and Vuex as built in."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add learning curve as a criterion in How to answer, since InfoWorld weighs it and our criteria leave it out."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "CodeTreatise Angular interview prep: Angular vs React",
+      "url": "https://codetreatise.github.io/Angular-Interview_prep/02-Framework-Context/02-01-angular-vs-react/",
+      "category": "interview_prep",
+      "selectionReason": "An interview-prep page built for the Angular or React question, with a decision framework, talking points, pitfalls and a migration section.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its decision framework and migration section are as practical as our scenario table, and its migration coverage is deeper than our one follow-up, so realWorldUseCases stays a tie. Its samples use ng build --prod, NgModules and ReactDOM.render, and its OnPush sample would not compile, while ours compiles and renders. It still explains Angular through zone.js and quotes unsourced percentages, while ours covers signals, zoneless and OnPush by default without unsourced numbers.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "A rewrite stops feature work and rarely pays back on its own",
+          "Say which framework those criteria favour, in two or three sentences."
+        ],
+        "followUpConfusion": [
+          "Rarely, and never all at once.",
+          "A signal read in a template marks that view for checking when the signal changes"
+        ]
+      },
+      "theirStrengths": [
+        "Built for the interview question: a 30-second decision framework on team size, timeline and requirements, talking points and pitfalls to avoid.",
+        "A migration section that shows how Angular and React code can run side by side during a move."
+      ],
+      "theirGaps": [
+        "Cites percentages and salary and bundle figures with no linked sources.",
+        "Uses deprecated commands and APIs (ng build --prod, ng e2e, NgModules, ReactDOM.render), and its OnPush sample places the decorator inside a class body and implements OnPush as an interface.",
+        "Explains Angular through zone.js and never mentions signals or zoneless change detection."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Choose Angular when and Choose React when lists, a decision framework and a migration section with a hybrid setup."
+        ],
+        "actionableExamples": [
+          "Many Angular and React samples, several of them on deprecated APIs, and an OnPush sample that would not compile."
+        ],
+        "followUpConfusion": [
+          "Has pitfalls and misconceptions sections, but they rest on zone.js-era behaviour and unsourced numbers."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Expand the migration follow-up with how both frameworks run side by side during a move, for example custom elements or a micro-frontend shell, since CodeTreatise has a full migration section and our page has one answer."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

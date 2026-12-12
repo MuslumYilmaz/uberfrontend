@@ -16593,5 +16593,227 @@
       "factCheckedAt": "2026-12-12",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "js-angular-vs-react-vs-vue",
+    "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
+    "description": "Angular is a full framework, React a UI library and Vue a progressive framework. Compare what each decides for you, how each updates the screen, where state lives and what each costs a team, then answer Angular or React with criteria and the cost of your pick.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "frameworks",
+      "react",
+      "angular",
+      "vue",
+      "comparison",
+      "change-detection",
+      "virtual-dom",
+      "signals",
+      "state-management",
+      "frontend-architecture"
+    ],
+    "importance": 3,
+    "companies": [],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>The scenario</strong>\n\nIn a phone screen, the interviewer moves from your projects to theory: what are the differences between the frontend frameworks you have used, and would you prefer Angular or React, and why? There is no correct framework to name. The question checks two things: whether you know how each one works, and whether you can choose with reasons that hold up when the interviewer pushes back. An Angular vs React answer built on taste fails both."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\n- **React is a UI library.** A component is a function that returns JSX. When its state changes, React calls it again and changes only the DOM nodes that differ. Routing, data loading and forms come from a framework such as Next.js or React Router, or from libraries the team picks.\n- **Angular is a full framework.** The router, forms, HTTP client, dependency injection and CLI ship as one versioned set, apps are written in TypeScript, and templates are HTML with Angular syntax. Signals tell Angular what changed; new apps have run without zone.js since v21, and components are OnPush by default since v22.\n- **Vue is a progressive framework.** Its core renders HTML-based templates and tracks reactive reads at runtime, and the official Vue Router and Pinia cover routing and shared state.\n- **For \"Angular or React\", answer with criteria:** how long the app will live, how many teams and forms it has, whether server rendering matters, who is on the team and what code already exists. Then pick, and name what the pick costs."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>What each one decides for you</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Concern",
+            "React",
+            "Angular",
+            "Vue"
+          ],
+          "rows": [
+            [
+              "Routing",
+              "A framework (Next.js, React Router) or a library you add",
+              "`@angular/router`",
+              "Vue Router, the official router"
+            ],
+            [
+              "Forms",
+              "Form actions in React 19, or a library",
+              "Reactive, template-driven and signal forms in `@angular/forms`",
+              "`v-model`, or a library"
+            ],
+            [
+              "HTTP and server data",
+              "`fetch`, framework loaders, or a library such as TanStack Query",
+              "`HttpClient`, and `resource` or `httpResource` for signals",
+              "`fetch`, or a library"
+            ],
+            [
+              "Passing values down the tree",
+              "Context",
+              "Dependency injection",
+              "`provide` and `inject`"
+            ],
+            [
+              "Shared app state",
+              "Context with `useReducer`, or a library such as Redux Toolkit or Zustand",
+              "Services that hold signals, or NgRx",
+              "Pinia, maintained by the Vue core team"
+            ],
+            [
+              "Project setup and upgrades",
+              "The framework's CLI, or Vite",
+              "Angular CLI, with `ng update` code migrations",
+              "`create-vue`, built on Vite"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The more a framework decides, the less a team argues about and the more it has to accept. Angular's choices come made and are upgraded together. A React team assembles its own stack, which fits unusual needs but means no two React codebases look quite alike. Vue sits between: an official router and store, with the rest left open."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>How each one updates the screen</strong>\n\n- **React re-renders.** A state change calls the component again, and its children too unless they are memoized. React compares the new result with the previous one and touches only the DOM nodes that differ. React Compiler 1.0 (October 2025) adds at build time the memoization teams used to write by hand with `memo`, `useMemo` and `useCallback`.\n- **Angular checks bindings.** Templates compile to instructions that update their own bindings. With zone.js, Angular ran a check after every click, timer or response. A signal read in a template marks that view for checking when the signal changes, so Angular knows when to check and where. Zoneless is the default from v21, and from v22 a component without a `changeDetection` setting is OnPush; `ChangeDetectionStrategy.Eager` is the old check-every-time mode.\n- **Vue tracks reads.** Reactive objects are Proxies, and refs use getters and setters. While a component renders, Vue records which reactive values it read, and a change re-renders only the components that read it. Rendering goes through a virtual DOM that the compiler annotates, so static parts are skipped. Vapor Mode, an opt-in way to compile components without the virtual DOM, ships in Vue 3.6, which is still a release candidate.\n\nThe same search feature built with React hooks, Vue refs and Svelte runes is in [Svelte runes vs React hooks vs Vue refs](/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs), and [how Vue differs from React conceptually](/vue/trivia/vue-reactivity-vs-react-concepts) maps one model onto the other."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Templates or JSX, and TypeScript</strong>\n\n- **React** writes markup in JavaScript with JSX: a condition is `&&` or a ternary, and a list is `items.map(...)`. TypeScript is optional and widely used.\n- **Angular** writes HTML templates with bindings and built-in control flow such as `@if` and `@for`. The CLI creates TypeScript projects, and components, inputs and dependency injection are all typed.\n- **Vue** writes HTML-based templates in single-file components, with `v-if` and `v-for`, and supports JSX for teams that want it. Vue itself is written in TypeScript, and `<script setup lang=\"ts\">` gives typed components.\n\nTemplates keep markup close to HTML and give the compiler more to optimize. JSX keeps everything in one language, so a component is just a function you can compose like any other."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-database'></i> <strong>Where state lives, and when a store is needed</strong>\n\nStart each piece of state as close to where it is used as you can: `useState` in React, a signal in an Angular component, a `ref` in Vue. When two siblings need it, move it to their parent. When a whole subtree needs it, provide it: Context in React, a service in Angular's injector, `provide` and `inject` in Vue.\n\nData from the server is a cache, not app state. TanStack Query, framework loaders or Angular's `httpResource` handle loading, errors and refetching, which a store would make you write by hand.\n\nA store earns its place when many distant components change the same data, when you need devtools to see who changed what, or when the update rules are complex enough to want one home. The usual picks are Redux Toolkit or Zustand in React, NgRx in Angular and Pinia in Vue. NgRx and Redux are community projects, not part of Angular or React. Pinia is the store the Vue docs recommend, and Vuex is in maintenance mode. For the Angular side, see [NgRx Store vs local component state](/angular/trivia/ngrx-store-vs-component-state-angular-when-to-use); for React, see [when a React app needs Redux](/react/trivia/react-state-management-redux)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-building'></i> <strong>Team factors</strong>\n\n- **Upgrades.** Angular ships a major release every year from v22; until v22 it shipped one every six months. Each major gets 12 months of active support and 12 of long-term support, and `ng update` applies code migrations. React's current major, 19, came out in December 2024, and minor releases since have added features such as stable View Transitions in 19.3. Vue 2 reached its end of life on December 31, 2023, so an app still on it gets no upstream fixes.\n- **Long-lived code.** Angular's conventions make two Angular codebases look alike, which helps when people move between teams. React codebases differ in their router, data and state choices, so a new hire learns the stack as well as the library.\n- **Hiring.** React was the most used of the three in the 2025 Stack Overflow Developer Survey, with Angular and Vue.js well behind and close to each other. Check job posts in your own market before leaning on that."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>One component in each framework</strong>\n\nThe same small component in each framework shows the template and state differences: a search box that filters a product list."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// React 19\nimport { useState } from 'react';\n\nexport function ProductFilter({ products }) {\n  const [query, setQuery] = useState('');\n  const visible = products.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));\n  return (\n    <>\n      <input value={query} onChange={(e) => setQuery(e.target.value)} />\n      <ul>\n        {visible.map((p) => (\n          <li key={p.id}>{p.name}</li>\n        ))}\n      </ul>\n    </>\n  );\n}"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// Angular 22: standalone and OnPush by default\nimport { Component, computed, input, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-product-filter',\n  template: `\n    <input #box [value]=\"query()\" (input)=\"query.set(box.value)\" />\n    <ul>\n      @for (p of visible(); track p.id) {\n        <li>{{ p.name }}</li>\n      }\n    </ul>\n  `,\n})\nexport class ProductFilter {\n  readonly products = input.required<{ id: number; name: string }[]>();\n  readonly query = signal('');\n  readonly visible = computed(() =>\n    this.products().filter((p) => p.name.toLowerCase().includes(this.query().toLowerCase())),\n  );\n}"
+        },
+        {
+          "type": "code",
+          "language": "vue",
+          "code": "<!-- Vue 3.5 -->\n<script setup>\nimport { computed, ref } from 'vue';\n\nconst props = defineProps({ products: Array });\nconst query = ref('');\nconst visible = computed(() =>\n  props.products.filter((p) => p.name.toLowerCase().includes(query.value.toLowerCase())),\n);\n</script>\n\n<template>\n  <input v-model=\"query\" />\n  <ul>\n    <li v-for=\"p in visible\" :key=\"p.id\">{{ p.name }}</li>\n  </ul>\n</template>"
+        },
+        {
+          "type": "text",
+          "text": "React recomputes `visible` on every render unless React Compiler or `useMemo` memoizes it; Angular's and Vue's `computed` recompute only when a value they read changes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>How to answer \"Angular or React, and why\"</strong>\n\n1. Turn the question into criteria: how long the app lives, how many teams and forms it has, whether server rendering and search traffic matter, what the team knows and what code already exists.\n2. Say which framework those criteria favour, in two or three sentences.\n3. Name the cost of your pick and how you would contain it.\n4. If the question left the team or the product open, ask; the answer may change.\n\nA sample answer: \"It depends on the product, so here are my criteria. For a long-lived internal app with many forms and several teams, I'd lean Angular: the router, forms, HTTP and dependency injection come as one versioned set with migrations, and the conventions keep teams consistent. The cost is a steeper start for people new to dependency injection and RxJS. For a public, content-heavy site where server rendering and hiring matter most, I'd lean React with a framework such as Next.js; the cost is that we choose and maintain our own data and state libraries. With an existing codebase, I'd keep its framework and fix the specific pain instead.\""
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Situation",
+            "Lean",
+            "Why",
+            "Cost to name"
+          ],
+          "rows": [
+            [
+              "A back-office app with dozens of forms, several teams and years of life",
+              "Angular",
+              "Forms, router, HTTP and dependency injection in one set, `ng update` migrations, one structure across teams",
+              "A slower start for people new to dependency injection and RxJS"
+            ],
+            [
+              "A public site with many pages, server rendering and search traffic",
+              "React with Next.js, or Vue with Nuxt",
+              "Server rendering handled by the framework, and a large ecosystem",
+              "The team picks and maintains its own data and state libraries"
+            ],
+            [
+              "Interactive widgets added to server-rendered pages",
+              "Vue",
+              "Can be adopted one page or widget at a time",
+              "Two rendering approaches side by side until the move ends"
+            ],
+            [
+              "An existing app that works",
+              "Its current framework",
+              "A rewrite stops feature work and rarely pays back on its own",
+              "Name the concrete pain you would fix instead"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common pitfalls</strong>\n\n- Answering with taste. \"I just like React more\" says nothing about how you decide.\n- Quoting facts from before signals. \"Angular checks the whole app after every event\" describes zone.js; zoneless is the default from v21 and OnPush from v22.\n- Saying the virtual DOM makes React fast. It is a way to find what changed, not a speed guarantee; Angular has none, and Vue's Vapor Mode drops it.\n- Making speed claims without a measurement or a cited benchmark.\n- Calling NgRx or Redux part of Angular or React, or Vuex the current Vue store.\n- Ignoring the team and the code that already exist."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n**\"Is the virtual DOM faster than updating the DOM directly?\"** Not by itself. It is a way to work out what changed after a component runs again. Svelte, Solid and Vue's Vapor Mode update the DOM nodes that depend on a changed value without diffing a tree, and Angular checks the bindings of the views a signal marked. How fast an app feels depends more on how much code runs again than on the diff.\n\n**\"What did signals change in Angular?\"** They tell Angular which views depend on a value, which made zone.js unnecessary: new apps are zoneless from v21, and components are OnPush by default from v22. Code that changed a plain field from a timer or a callback and relied on zone.js to refresh the view now needs a signal or `markForCheck()`.\n\n**\"Would you migrate an app from one to the other?\"** Rarely, and never all at once. If it is worth it, move one route or one micro-frontend at a time behind a shared shell, and keep shipping features while it runs.\n\n**\"How do two distant components share state in each?\"** A Context provider in React, a service provided in Angular's injector, and `provide` and `inject` or a Pinia store in Vue. Reach for a store library when the update rules get complex.\n\n**\"Where do Svelte and Solid fit?\"** They update only the DOM nodes that depend on a changed value, with no virtual DOM; the Svelte runes comparison linked above shows the same feature in Svelte, React and Vue."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-12",
+    "publishedAt": "2026-12-12",
+    "seo": {
+      "title": "Angular vs React vs Vue: interview answer with criteria",
+      "description": "Interview answer comparing Angular, React and Vue: what each one decides, how each updates the screen, where state lives, and how to pick with criteria."
+    },
+    "incidentCard": {
+      "title": "Stale Value After a Timer",
+      "scenario": "In a new Angular 22 app, a teammate's component sets a plain count field inside a setTimeout callback, and the template never shows the new value. Nothing else in the component changes. What is going on?",
+      "options": [
+        {
+          "id": "templates-cannot-read-timer-fields",
+          "label": "Templates cannot read a field that a timer callback changes; the value has to move into an injectable service before Angular can display it."
+        },
+        {
+          "id": "virtual-dom-skips-timers",
+          "label": "Angular diffs its virtual DOM only after user events, so timer changes are skipped; calling detectChanges on the root after each timer fixes it."
+        },
+        {
+          "id": "zoneless-and-onpush",
+          "label": "The app runs without zone.js and the component is OnPush by default, so nothing asks Angular to check it; a signal or markForCheck fixes it."
+        }
+      ],
+      "correctOptionId": "zoneless-and-onpush",
+      "rereadPrompt": "Not quite. Angular has no virtual DOM, and templates can read any field. A new v22 app runs without zone.js and its components default to OnPush, so a plain field changed in a timer schedules no check. Reread How each one updates the screen."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can compare Angular, React and Vue on how they work rather than on taste, and answer Angular or React with criteria and the cost of your pick.",
+      "tests": [
+        "What a library and a framework each decide for you: routing, forms, HTTP, dependency injection and shared state",
+        "How React re-renders, how Angular checks bindings with signals, zoneless and OnPush, and how Vue tracks reads",
+        "How to turn Angular or React into criteria, make a pick and name what it costs"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-angular-vs-react-vs-vue.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-angular-vs-react-vs-vue.json",
+      "primaryKeyword": "angular vs react",
+      "searchIntent": "A candidate expects a theory question comparing frontend frameworks, often phrased as Angular vs React and why, and wants an answer built on how the frameworks work rather than on preference.",
+      "readerPromise": "You can explain what Angular, React and Vue each decide for you, how each one updates the screen, where state lives in each, and give a criteria-based answer to Angular or React, with the cost of your pick.",
+      "uniqueAngle": "Current to Angular 22, React 19.3 and Vue 3.5: zoneless by default from v21 and OnPush by default from v22, React Compiler 1.0, and Vapor Mode still in a release candidate, plus a scripted answer that names the cost of the pick.",
+      "factCheckedAt": "2026-12-12",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

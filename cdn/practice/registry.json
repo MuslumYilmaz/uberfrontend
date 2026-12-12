@@ -3468,6 +3468,32 @@
     "assetRef": "questions/javascript/trivia.json#ai-ux-integration-challenges"
   },
   {
+    "id": "js-angular-vs-react-vs-vue",
+    "family": "question",
+    "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
+    "route": "/javascript/trivia/js-angular-vs-react-vs-vue",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Angular is a full framework, React a UI library and Vue a progressive framework.",
+    "tags": [
+      "frameworks",
+      "react",
+      "angular",
+      "vue",
+      "comparison",
+      "change-detection",
+      "virtual-dom",
+      "signals",
+      "state-management",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-angular-vs-react-vs-vue"
+  },
+  {
     "id": "js-array-warm-ups",
     "family": "question",
     "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",

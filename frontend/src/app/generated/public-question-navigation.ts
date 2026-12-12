@@ -2056,6 +2056,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
+    "route": "/javascript/trivia/js-angular-vs-react-vs-vue",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "Array.sort Pitfalls in JavaScript (Lexicographic Sorting, Mutation, Comparator)",
     "route": "/javascript/trivia/js-array-sort-pitfalls",
     "access": "free"

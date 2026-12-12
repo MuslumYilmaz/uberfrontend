@@ -432,6 +432,7 @@
 /javascript/trivia/content-delivery-caching-strategies-streaming
 /javascript/trivia/debounce-vs-throttle-search-input
 /javascript/trivia/http-caching-basics
+/javascript/trivia/js-angular-vs-react-vs-vue
 /javascript/trivia/js-argument-passing-object-mutation-output
 /javascript/trivia/js-array-polyfill-read-and-explain
 /javascript/trivia/js-array-sort-pitfalls

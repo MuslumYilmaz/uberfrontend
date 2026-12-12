@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T06:34:26.634Z",
+  "generatedAt": "2026-12-12T07:05:41.990Z",
   "entries": [
     {
       "tech": "angular",
@@ -1950,6 +1950,12 @@
       "tech": "javascript",
       "kind": "trivia",
       "id": "http-caching-basics",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
+      "id": "js-angular-vs-react-vs-vue",
       "file": "javascript/trivia.json"
     },
     {
