@@ -51,7 +51,7 @@
             "lineEnd": 47,
             "snippet": "return this.#values[Math.floor(this.#random() * this.#values.length)];"
           },
-          "why": "Math.floor(random() * size) splits [0, 1) into equal shares for positions 0 to size - 1, so every value is equally likely. Share k starts exactly at k / size, so any other formula moves some picks to a neighbour.",
+          "why": "Math.floor(random() * size) splits [0, 1) into equal shares for positions 0 to size - 1, so every value is equally likely. Share k starts exactly at k / size, so any other formula moves some picks to a neighbour. The position is read straight from the array, so a draw costs O(1) however many values there are; copying the values first would make every draw O(n).",
           "alternative": "Math.round(random() * (size - 1)).",
           "tradeoff": "The first and last positions get half a share each."
         }

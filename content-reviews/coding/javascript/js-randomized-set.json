@@ -3,9 +3,9 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "7ed1b387a0f0f5071a17fd34fdb98d16bce921fd1492f2e04fad0ce815cd3ebf",
+  "hash": "9b4b55e107c77dcebd8fbbfc0c1ea8a2673eaeef1888ef3a37d93a24fc49d56e",
   "pageHash": "8f7e1a5f73e8a1eef625c82527d727e62222e9132f22bb244cc644c3f3dcbfee",
-  "checksHash": "4565d6a01b5240c3d21033dcf086f9c2f1722284d81dc10d8861035cd27ecc33",
+  "checksHash": "5f1455d6eb2360ff9eb03effe3a37eea2a4fe1e2008e1842c5859219d2624fe8",
   "reviewedAt": "2026-12-12",
   "mode": "full",
   "result": "needs-attention",
@@ -14,7 +14,7 @@
     "A2": "pass",
     "A3": "pass",
     "A4": "review",
-    "A5": "pass",
+    "A5": "review",
     "B1": "pass",
     "B2": "review",
     "B3": "pass",
@@ -29,16 +29,16 @@
   "solvers": {
     "count": 3,
     "passedAllChecks": 3,
-    "reused": false
+    "reused": true
   },
   "variants": {
     "A3": {
-      "count": 1,
-      "passedAllChecks": 1
+      "count": 3,
+      "passedAllChecks": 3
     },
     "A4": {
-      "count": 1,
-      "passedAllChecks": 1
+      "count": 4,
+      "passedAllChecks": 4
     }
   },
   "models": {

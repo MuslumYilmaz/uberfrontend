@@ -10784,7 +10784,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['changed the set', 'way a Set does', 'RangeError', 'once per pick', 'equal share', 'mixed operations']),
+      anyFailingTestNameIncludes(snapshot, ['changed the set', 'way a Set does', 'RangeError', 'once per pick', 'equal share', 'mixed operations', 'no random source', '100,000 times']),
     buildHint: (snapshot) => ({
       ruleId: 'js-randomized-set-contract',
       title: 'Let a Map decide membership, and pick with Math.floor',
@@ -10792,7 +10792,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Return false from insert for a value already there, and from remove for a value that is not.',
         'Keep positions in a Map, so 1 and \'1\' are different values and NaN finds itself.',
-        'In getRandom, throw a RangeError on an empty set before calling the random source, then read position Math.floor(random() * size).',
+        'In getRandom, throw a RangeError on an empty set before calling the random source, then read position Math.floor(random() * size) straight from the array, without copying it.',
       ],
       confidence: 0.82,
     }),
@@ -10807,7 +10807,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Start with insert and size',
       why: buildProgressAwareWhy(snapshot, 'insert and remove return whether the set changed, and getRandom reads a position chosen by the random source.'),
       actions: [
-        'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function.',
+        'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function, 0, \'\', false and NaN included.',
         'Keep the values in an array and their positions in a Map, and make insert and size work first.',
         'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast, for strings as well as numbers.',
       ],
