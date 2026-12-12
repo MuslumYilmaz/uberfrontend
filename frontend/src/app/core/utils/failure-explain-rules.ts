@@ -10554,7 +10554,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Count your calls: placing an item may call areEquivalent at most once for each group that already exists.',
         'Append members and new groups at the end, build a new result and a new array for every group, even for an empty input or when all items end up in one, and never sort the input or the result.',
-        'Use the result of areEquivalent as an if condition, so undefined and NaN mean not equivalent, and let the test place every item, falsy and repeated values included.',
+        'Use the result of areEquivalent as an if condition rather than a list of falsy values, so undefined, NaN and BigInt(0) mean not equivalent, and let the test place every item, falsy and repeated values included.',
       ],
       confidence: 0.84,
     }),

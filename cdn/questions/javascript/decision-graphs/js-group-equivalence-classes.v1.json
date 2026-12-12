@@ -27,7 +27,7 @@
             "lineEnd": 12,
             "snippet": "if (areEquivalent(group[0], item)) {"
           },
-          "why": "Every member of a group is equivalent to every other, so the first member answers for the whole group and one call per group is enough. The result goes straight into the if, so any truthy value means equivalent and undefined or NaN means not. A value seen before gets its calls too, since only the test decides: under Object.is, 0 and -0 differ, and under a test that is always false the same value twice makes two groups.",
+          "why": "Every member of a group is equivalent to every other, so the first member answers for the whole group and one call per group is enough. The result goes straight into the if, so any truthy value means equivalent and undefined, NaN or BigInt(0) means not; a hand-written list of falsy values misses some. A value seen before gets its calls too, since only the test decides: under Object.is, 0 and -0 differ, and under a test that is always false the same value twice makes two groups.",
           "alternative": "Compare with every member of the group.",
           "tradeoff": "The same groups for a real equivalence relation, at up to one call per member instead of one per group. Testing a second member, even only when the first says no, already makes two calls for one item and group."
         },
