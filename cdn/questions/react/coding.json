@@ -49232,5 +49232,1178 @@
       "title": "React Weekly Calendar: Week Navigation and Overlapping Events",
       "description": "Practise a React weekly calendar: per-week loading from a fake endpoint, ignoring late answers, minute-exact event placement, and overlapping events side by side in lanes."
     }
+  },
+  {
+    "id": "react-game-of-life-board",
+    "title": "Game of Life Board With a Next Step and Cell Toggles",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 30,
+    "tags": [
+      "react",
+      "state",
+      "hooks",
+      "immutability",
+      "grid",
+      "event-handlers",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build the React front end of Conway's Game of Life around a given next-generation function: a board drawn once from a random source, a Next button, cells that toggle on click and a Randomize button. The checks fix Math.random, so the same boards come up on every run. Concepts: react, state, lazy initial state, immutable updates, toggle buttons.",
+      "specs": {
+        "requirements": [
+          "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `ROWS` (6), `COLS` (8), `randomBoard` and `nextGeneration` are given, with the markup: a `.generation` line, a `.next` and a `.randomize` button, and an empty `.board`.",
+          "Task 1: keep the board and the generation in state. The first board comes from one call to `randomBoard(ROWS, COLS)` on the first render; later renders do not call it. The generation starts at 0 and shows as `Generation N` in `.generation`.",
+          "Task 2: render one `.row` per board row inside `.board`, and one `button.cell` per cell, row by row from the top. Each cell has `data-alive` and `aria-pressed`, both `\"true\"` or `\"false\"`, and an `aria-label` such as `Row 1, column 1`, counting from 1. In `App.css`, make live cells look different from dead ones.",
+          "Task 3: Next replaces the board with `nextGeneration` of it, once per click, and adds 1 to the generation.",
+          "Task 4: clicking a cell flips that cell only. The generation stays as it is, and Next then steps from the board as the clicks left it.",
+          "Task 5: Randomize draws a new board with `randomBoard(ROWS, COLS)` and sets the generation back to 0."
+        ],
+        "expectedBehavior": [
+          "The page opens at Generation 0 with a 6 by 8 board, and live cells stand out from dead ones.",
+          "Clicking Next twice shows Generation 2 and the board two steps on.",
+          "Clicking a dead cell makes it live and leaves the generation at 0; clicking it again makes it dead.",
+          "Randomize after a step shows a new board at Generation 0."
+        ],
+        "implementationNotes": [
+          "The checks fix `Math.random`, so `randomBoard` draws the same boards on every run: the first board on the first render and a second one on the first Randomize. A board drawn on every render uses up those numbers, and Randomize then shows a different board.",
+          "The checks read `data-alive`, `aria-pressed` and `aria-label` on the `.cell` buttons in order, click cells by position and by name, and read `.generation`.",
+          "Give React a new board for every change: it skips the render when the state is the same array, even if cells inside it changed."
+        ],
+        "techFocus": [
+          "Lazy initial state",
+          "Immutable updates to a grid",
+          "Updater functions",
+          "Toggle buttons with aria-pressed"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "life-board-size",
+        "name": "Shows a 6 by 8 board of cell buttons at generation 0",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board .row",
+            "count": 6
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board .row:first-child .cell",
+            "count": 8
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board .row:last-child .cell",
+            "count": 8
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board button.cell",
+            "count": 48
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 0"
+          }
+        ]
+      },
+      {
+        "id": "life-first-board",
+        "name": "The first board is the one randomBoard draws on the first render, and live cells look different",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 9
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 9,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 10,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 29,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 30,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 37,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 38,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 40,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 47,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 0,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 11,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectStandsOut",
+            "selector": ".board .cell[data-alive='true']",
+            "among": {
+              "selector": ".board .cell[data-alive='false']"
+            }
+          }
+        ]
+      },
+      {
+        "id": "life-next",
+        "name": "Next applies the given rule once per click and counts the generations",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 1"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 1,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 9,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 17,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 29,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 30,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 37,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 39,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 46,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 2"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 10,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 1,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 17,
+            "attribute": "data-alive",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "life-toggle",
+        "name": "Clicking a cell flips that cell only and leaves the generation as it is",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 16
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 10
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 9
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 9,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 9
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 16
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 10,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 0"
+          }
+        ]
+      },
+      {
+        "id": "life-toggle-then-next",
+        "name": "Next steps from the board as the clicks left it",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 16
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 17
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 11
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 1"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 10
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 1,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 10,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 18,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 29,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 30,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 37,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 39,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 46,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 9,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 17,
+            "attribute": "data-alive",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "life-randomize",
+        "name": "Randomize draws a new board and starts again at generation 0",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Randomize"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 0"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 6
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 1,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 10,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 17,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 18,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 38,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 9,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 29,
+            "attribute": "data-alive",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "life-cell-labels",
+        "name": "Each cell button is named by its row and column and says whether it is alive",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 0,
+            "attribute": "aria-label",
+            "expected": "Row 1, column 1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 13,
+            "attribute": "aria-label",
+            "expected": "Row 2, column 6"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 47,
+            "attribute": "aria-label",
+            "expected": "Row 6, column 8"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 0,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Row 3, column 1"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectExists",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectExists",
+            "by": {
+              "role": "button",
+              "name": "Randomize"
+            }
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-game-of-life-board.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-game-of-life-board"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-game-of-life-board-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-game-of-life-board.v1.json",
+    "premiumPreview": {
+      "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once on the first render, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
+      "learningOutcomes": [
+        "Draw state once with a lazy useState initializer, and see what an eager call costs.",
+        "Replace a grid in state with a new board on every change, copying only the row that changes.",
+        "Update from the current state with updater functions, so a handler kept from an older render still works.",
+        "Mark toggle buttons with aria-pressed and name grid cells by row and column."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The board and the generation live in state. The first board comes from a lazy useState initializer, so it is drawn once. Next, a cell click and Randomize each give React a new board: Next and the click update from the current board with an updater, the click copies only the row it changes, and Randomize draws in the click handler and sets the generation back to 0 in the same click. Each cell is a button that carries its state in data-alive and aria-pressed and is named by its row and column.",
+      "approaches": [
+        {
+          "title": "Keep the board in state and replace it on every change",
+          "prose": "1. `useState(() => randomBoard(ROWS, COLS))` draws the first board on the first render only. Written as `useState(randomBoard(ROWS, COLS))`, the call would run on every render and its result would be thrown away each time after the first.\n2. The generation is a second piece of state, shown as `Generation {generation}`.\n3. Next calls `setBoard((current) => nextGeneration(current))` and adds 1 to the generation with an updater too, so it always steps from the board on screen.\n4. A cell click calls `toggleCell`, which returns a new board: the changed row is a new array and the other rows are shared. Changing a cell in place and setting the same board would not re-render, because React compares the old and new state by reference.\n5. Randomize calls `randomBoard` in the click handler, once per click, and sets the generation back to 0. React batches the two updates into one render.\n6. Every cell is a `button`, so it takes clicks and the keyboard. `data-alive` and `aria-pressed` carry its state, `.cell[data-alive='true']` styles it, and `aria-label` names it by row and column, counting from 1.\n7. Index keys are safe here: rows and cells never move, so a cell's position is its identity.\n\n**Follow-ups an interviewer asks**\n- Play and pause: a `setInterval` in an effect that runs while playing, cleared in the effect's cleanup. The interval's callback is created once, so it must use the updater form.\n- Speed: keep the delay in state and list it in the effect's dependencies, so the interval restarts at the new speed.\n- Wrapping edges: count neighbours with the row and column taken modulo the board size, so the board becomes a torus.\n- Large boards: a memoised row component re-renders only the row a click changed, because `toggleCell` shares the other rows. Thousands of cells are better drawn on a canvas.\n- Keyboard access: the cells are buttons, so Tab and Enter work; arrow keys with a roving tabindex move through a large board without tabbing through every cell.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\n/** The board size the app uses: 6 rows of 8 cells. */\nexport const ROWS = 6;\nexport const COLS = 8;\n\n/** A board is a list of rows, each a list of cells: true for a live cell. */\nexport type Board = boolean[][];\n\n/**\n * Given: a rows by cols board, filled row by row from the top left with one call to random() per cell. A cell is\n * alive when its draw is below `density`.\n */\nexport function randomBoard(rows: number, cols: number, random: () => number = Math.random, density = 0.3): Board {\n  return Array.from({ length: rows }, () => Array.from({ length: cols }, () => random() < density));\n}\n\n/**\n * Given: the next generation under Conway's rules. A live cell with two or three live neighbours stays alive, a dead\n * cell with exactly three comes alive, and every other cell is dead in the next generation. Cells past the edges\n * count as dead. It returns a new board and leaves the one it is given unchanged.\n */\nexport function nextGeneration(board: Board): Board {\n  return board.map((cells, r) =>\n    cells.map((alive, c) => {\n      let neighbours = 0;\n      for (let dr = -1; dr <= 1; dr += 1) {\n        for (let dc = -1; dc <= 1; dc += 1) {\n          if ((dr !== 0 || dc !== 0) && board[r + dr]?.[c + dc]) neighbours += 1;\n        }\n      }\n      return alive ? neighbours === 2 || neighbours === 3 : neighbours === 3;\n    }),\n  );\n}\n\n/** A new board with one cell flipped. Only the row that changes is copied; the other rows are shared. */\nfunction toggleCell(board: Board, row: number, col: number): Board {\n  return board.map((cells, r) => (r === row ? cells.map((alive, c) => (c === col ? !alive : alive)) : cells));\n}\n\nexport default function App() {\n  // The initializer runs on the first render only, so later renders do not draw a new board.\n  const [board, setBoard] = useState<Board>(() => randomBoard(ROWS, COLS));\n  const [generation, setGeneration] = useState(0);\n\n  function next() {\n    setBoard((current) => nextGeneration(current));\n    setGeneration((count) => count + 1);\n  }\n\n  function toggle(row: number, col: number) {\n    setBoard((current) => toggleCell(current, row, col));\n  }\n\n  function randomize() {\n    setBoard(randomBoard(ROWS, COLS));\n    setGeneration(0);\n  }\n\n  return (\n    <main className=\"life\">\n      <header className=\"life-header\">\n        <h1>Game of Life</h1>\n        <p className=\"generation\">Generation {generation}</p>\n      </header>\n      <div className=\"controls\">\n        <button type=\"button\" className=\"next\" onClick={next}>\n          Next\n        </button>\n        <button type=\"button\" className=\"randomize\" onClick={randomize}>\n          Randomize\n        </button>\n      </div>\n      <div className=\"board\" role=\"group\" aria-label=\"Board\">\n        {board.map((cells, r) => (\n          <div className=\"row\" key={r}>\n            {cells.map((alive, c) => (\n              <button\n                type=\"button\"\n                key={c}\n                className=\"cell\"\n                data-alive={alive}\n                aria-pressed={alive}\n                aria-label={`Row ${r + 1}, column ${c + 1}`}\n                onClick={() => toggle(r, c)}\n              />\n            ))}\n          </div>\n        ))}\n      </div>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-12",
+    "seo": {
+      "title": "React Game of Life: Board, Next Step, Cell Toggles",
+      "description": "Build the Game of Life in React: a board drawn once with lazy state, a Next button that applies the rule, cells that toggle on click, and Randomize."
+    }
   }
 ]

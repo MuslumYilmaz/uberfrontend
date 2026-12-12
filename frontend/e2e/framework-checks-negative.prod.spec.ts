@@ -121,6 +121,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-article-translations-editor'],
   ['react', 'react-form-and-table', 'premium'],
   ['react', 'react-weekly-calendar', 'premium'],
+  ['react', 'react-game-of-life-board', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1258,6 +1259,18 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-cached-weeks.tsx', fails: ['cal-today', 'cal-late-answer'] },
   { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-today-stuck-loading.tsx', fails: ['cal-today'] },
   { framework: 'react', id: 'react-weekly-calendar', premium: true, fixture: 'react-calendar-week-day-steps.tsx', fails: ['cal-next-week', 'cal-previous-weeks', 'cal-today', 'cal-stale-while-loading'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-eager-first-board.tsx', fails: ['life-randomize'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-rows-and-columns-swapped.tsx', fails: ['life-board-size', 'life-next', 'life-toggle-then-next', 'life-cell-labels'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-live-cells-unstyled.tsx', fails: ['life-first-board'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-no-aria-pressed.tsx', fails: ['life-toggle', 'life-cell-labels'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-labels-from-zero.tsx', fails: ['life-cell-labels'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-next-in-effect.tsx', fails: ['life-first-board', 'life-next', 'life-toggle', 'life-toggle-then-next', 'life-randomize', 'life-cell-labels'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-stale-next.tsx', fails: ['life-next', 'life-toggle-then-next'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-toggle-in-place.tsx', fails: ['life-toggle', 'life-toggle-then-next', 'life-cell-labels'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-toggle-whole-column.tsx', fails: ['life-toggle', 'life-toggle-then-next'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-toggle-counts-generation.tsx', fails: ['life-toggle', 'life-toggle-then-next'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-keeps-generation.tsx', fails: ['life-randomize'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-restores-first.tsx', fails: ['life-randomize'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

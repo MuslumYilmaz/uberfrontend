@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T07:05:41.990Z",
+  "generatedAt": "2026-12-12T07:53:54.975Z",
   "entries": [
     {
       "tech": "angular",
@@ -2742,6 +2742,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-frame-sequence-player",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-game-of-life-board",
       "file": "react/coding.json"
     },
     {

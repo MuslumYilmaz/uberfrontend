@@ -148,6 +148,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-filterable-user-list",
   "/react/coding/react-form-and-table",
   "/react/coding/react-frame-sequence-player",
+  "/react/coding/react-game-of-life-board",
   "/react/coding/react-grid-rectangle-selection",
   "/react/coding/react-image-slider",
   "/react/coding/react-implement-usememo-context",

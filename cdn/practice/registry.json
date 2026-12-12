@@ -9833,6 +9833,29 @@
     "assetRef": "questions/react/trivia.json#react-functional-vs-class-components"
   },
   {
+    "id": "react-game-of-life-board",
+    "family": "question",
+    "title": "Game of Life Board With a Next Step and Cell Toggles",
+    "route": "/react/coding/react-game-of-life-board",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once on the first render, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
+    "tags": [
+      "react",
+      "state",
+      "hooks",
+      "immutability",
+      "grid",
+      "event-handlers",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-game-of-life-board"
+  },
+  {
     "id": "react-grid-rectangle-selection",
     "family": "question",
     "title": "Grid Rectangle Selection",

@@ -10813,6 +10813,61 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'react-game-of-life-board-updates',
+    questionId: 'react-game-of-life-board',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-game-of-life-board-updates',
+      title: 'Give React a new board on every change, and draw only when asked',
+      why: buildProgressAwareWhy(snapshot, 'These checks click Next twice, toggle cells and then step, and click Randomize after a step, reading data-alive on every cell and the .generation text.'),
+      actions: [
+        'Draw the first board in a useState initializer, () => randomBoard(ROWS, COLS), so later renders do not call randomBoard.',
+        'Update from the current board with setBoard((current) => ...), and return a new array: a board changed in place does not re-render.',
+        'Next adds 1 to the generation, a cell click leaves it alone, and Randomize draws once and sets it back to 0.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-game-of-life-board-cells',
+    questionId: 'react-game-of-life-board',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['look different', 'named by its row']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-game-of-life-board-cells',
+      title: 'Mark, style and name every cell',
+      why: buildProgressAwareWhy(snapshot, 'The first-board check compares a live cell with the dead ones, and the label check reads aria-label and aria-pressed and clicks a cell by its name.'),
+      actions: [
+        'Give every .cell data-alive and aria-pressed, both "true" or "false".',
+        'Add a rule for .cell[data-alive="true"] to App.css, such as a dark background.',
+        'Name each cell Row R, column C, counting both from 1.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-game-of-life-board-default',
+    questionId: 'react-game-of-life-board',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-game-of-life-board-default',
+      title: 'Render the board from state, row by row',
+      why: buildProgressAwareWhy(snapshot, 'Every check waits for the 48 .cell buttons of a 6 by 8 board and reads data-alive on them.'),
+      actions: [
+        'Keep the board in state, drawn once with randomBoard(ROWS, COLS), and the generation next to it.',
+        'Render one .row per board row inside .board, and one button.cell per cell.',
+        'Show the generation as Generation N in .generation.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
