@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T05:29:54.792Z",
+  "generatedAt": "2026-12-12T05:40:10.520Z",
   "entries": [
     {
       "tech": "angular",
@@ -1236,6 +1236,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-flatten-once",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-flow-steps-in-order",
       "file": "javascript/coding.json"
     },
     {

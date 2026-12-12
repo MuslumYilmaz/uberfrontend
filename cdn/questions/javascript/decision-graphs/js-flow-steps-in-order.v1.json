@@ -1,0 +1,115 @@
+{
+  "questionId": "js-flow-steps-in-order",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default class Flow {\n  #steps = [];\n\n  step(fn) {\n    if (typeof fn !== 'function') {\n      throw new TypeError('step expects a function');\n    }\n    this.#steps.push(fn);\n    return this;\n  }\n\n  execute(callback) {\n    if (typeof callback !== 'function') {\n      throw new TypeError('execute expects a callback function');\n    }\n    // This run uses the steps added so far; steps added later only join later runs.\n    const steps = [...this.#steps];\n    const run = async () => {\n      let value;\n      for (const fn of steps) {\n        value = await new Promise((resolve) => fn(resolve, value));\n      }\n      callback(value);\n    };\n    run();\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-copy-the-steps",
+          "title": "Copy the step list when the run starts",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "const steps = [...this.#steps];"
+          },
+          "why": "A run should not change while it waits. With a copy, a step added later only joins later runs.",
+          "alternative": "Read this.#steps during the run.",
+          "tradeoff": "A step added while a run waits would run in a run that started before it existed."
+        },
+        {
+          "id": "d2-await-each-step",
+          "title": "Wait on a promise that the step resolves",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "value = await new Promise((resolve) => fn(resolve, value));"
+          },
+          "why": "The step says when it is done by calling resolve, so the loop waits exactly as long as the step, whether next comes at once or from a timer. A promise settles once, so a second call to next is ignored for free.",
+          "alternative": "Call every step in a plain loop.",
+          "tradeoff": "Steps would start before the previous one finished, so values and order break as soon as one step uses a timer."
+        },
+        {
+          "id": "d3-state-inside-the-run",
+          "title": "Keep the run's value in the run",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "let value;"
+          },
+          "why": "The value and the loop position live inside this call of run, so a second execute starts its own loop and the two runs never see each other's values.",
+          "alternative": "Store the index and the value on this.",
+          "tradeoff": "Simpler at first, but a second execute resets or advances the first run."
+        },
+        {
+          "id": "d4-callback-after-the-loop",
+          "title": "Call back after the loop",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "callback(value);"
+          },
+          "why": "The loop ends only after the last step called next, so the callback gets the final value. A flow with no steps gets undefined without a special case.",
+          "alternative": "Call the callback from inside the last step's next.",
+          "tradeoff": "It works, but the empty flow then needs its own branch."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default class Flow {\n  #steps = [];\n\n  step(fn) {\n    if (typeof fn !== 'function') {\n      throw new TypeError('step expects a function');\n    }\n    this.#steps.push(fn);\n    return this;\n  }\n\n  execute(callback) {\n    if (typeof callback !== 'function') {\n      throw new TypeError('execute expects a callback function');\n    }\n    const steps = this.#steps.slice();\n    // Everything a run needs lives in this closure, so two runs never share an index.\n    const runFrom = (index, value) => {\n      if (index === steps.length) {\n        callback(value);\n        return;\n      }\n      let called = false;\n      const next = (result) => {\n        if (called) {\n          return;\n        }\n        called = true;\n        queueMicrotask(() => runFrom(index + 1, result));\n      };\n      steps[index](next, value);\n    };\n    queueMicrotask(() => runFrom(0, undefined));\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-index-as-an-argument",
+          "title": "Pass the index along instead of storing it",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const runFrom = (index, value) => {"
+          },
+          "why": "The index and the value travel as arguments, so two runs of one flow each walk their own copy of the steps.",
+          "alternative": "Keep this.index on the instance.",
+          "tradeoff": "Two runs in flight would share one index and skip or repeat steps."
+        },
+        {
+          "id": "d2-guard-per-step",
+          "title": "Give every step its own guard",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "if (called) {"
+          },
+          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored.",
+          "alternative": "One flag on the run, reset when a step starts.",
+          "tradeoff": "A late second call from an earlier step would find the flag reset by a later step and move the flow on again."
+        },
+        {
+          "id": "d3-microtask-between-steps",
+          "title": "Start the next step from a microtask",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "queueMicrotask(() => runFrom(index + 1, result));"
+          },
+          "why": "The next step starts after the current one has returned, so steps that call next at once do not nest and the stack stays flat.",
+          "alternative": "Call runFrom directly.",
+          "tradeoff": "One more stack frame per step: a few thousand instant steps overflow the stack."
+        },
+        {
+          "id": "d4-first-step-the-same-way",
+          "title": "Start the first step the same way",
+          "anchor": {
+            "lineStart": 33,
+            "lineEnd": 33,
+            "snippet": "queueMicrotask(() => runFrom(0, undefined));"
+          },
+          "why": "One code path starts every step, and execute returns before any step runs.",
+          "alternative": "Call runFrom(0, undefined) directly.",
+          "tradeoff": "Also correct; the first step then runs inside execute, before it returns."
+        }
+      ]
+    }
+  }
+}

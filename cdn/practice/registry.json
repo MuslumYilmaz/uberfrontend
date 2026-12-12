@@ -5136,6 +5136,28 @@
     "assetRef": "questions/javascript/coding.json#js-flatten-depth"
   },
   {
+    "id": "js-flow-steps-in-order",
+    "family": "question",
+    "title": "Flow Class: Run step(next) Callbacks in Order",
+    "route": "/javascript/coding/js-flow-steps-in-order",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write a Flow class whose chained steps run strictly in order: each step receives next and the previous value, the following step starts only when next is called, even from a timer, and execute hands the last value to a callback.",
+    "tags": [
+      "async",
+      "callbacks",
+      "control-flow",
+      "classes",
+      "promises",
+      "timers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-flow-steps-in-order"
+  },
+  {
     "id": "js-folder-access-over-time",
     "family": "question",
     "title": "Folder Permissions Over Time: Who Could Open the File?",

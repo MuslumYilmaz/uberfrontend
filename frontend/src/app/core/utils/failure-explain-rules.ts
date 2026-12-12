@@ -10576,6 +10576,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-flow-steps-in-order-rules',
+    questionId: 'js-flow-steps-in-order',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['in order', 'however long', 'ignores every call', 'two runs', 'had when execute', 'never calls next', '20,000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flow-steps-in-order-rules',
+      title: "Start each step from the previous step's next, and keep each run to itself",
+      why: buildProgressAwareWhy(snapshot, 'The failing checks follow one run step by step: when each step starts, which call to next counts, and whether two runs of one flow stay apart.'),
+      actions: [
+        "Start a step only from the previous step's next, and ignore every call to a step's next after its first.",
+        'Keep the step index and the value in variables of the run, not on this, and copy the steps when execute starts.',
+        'Start the next step from a microtask, so thousands of steps that call next at once do not nest on the stack.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flow-steps-in-order-default',
+    questionId: 'js-flow-steps-in-order',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flow-steps-in-order-default',
+      title: 'Start with step and execute',
+      why: buildProgressAwareWhy(snapshot, 'step stores a function and returns the flow; execute runs the stored steps one by one and hands the last value to its callback.'),
+      actions: [
+        'Push fn onto a list in step and return this.',
+        'In execute, call the first step with a next function and undefined, and call callback once the last step calls next.',
+        'Throw a TypeError for a step or a callback that is not a function.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

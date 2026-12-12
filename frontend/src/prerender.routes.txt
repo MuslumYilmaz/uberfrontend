@@ -312,6 +312,7 @@
 /javascript/coding/js-flatten-depth
 /javascript/coding/js-flatten-object-keys
 /javascript/coding/js-flatten-once
+/javascript/coding/js-flow-steps-in-order
 /javascript/coding/js-folder-access-over-time
 /javascript/coding/js-format-date-timezone
 /javascript/coding/js-frame-player-controller
