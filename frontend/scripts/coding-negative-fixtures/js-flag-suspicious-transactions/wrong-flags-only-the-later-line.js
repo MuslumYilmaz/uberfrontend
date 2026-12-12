@@ -1,6 +1,7 @@
 // Wrong: flags only the later line of a conflicting pair.
 // Fails: flags both transactions when one person is in two places within 60 minutes
 // Fails: flags transactions exactly 60 minutes apart, and not 61
+// Fails: matches names and locations exactly, case included
 // Fails: flags conflicts in a log that is not in time order
 // Fails: keeps input order and lists a line that breaks both rules once, with both reasons
 // Fails: flags every copy of a repeated line on its own

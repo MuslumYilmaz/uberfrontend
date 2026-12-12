@@ -27,7 +27,7 @@
             "lineEnd": 13,
             "snippet": "if (name === '' || location === '' || !WHOLE_NUMBER.test(minute) || !AMOUNT.test(amount)) {"
           },
-          "why": "Number('') is 0 and Number('0x1F') is 31, so Number alone accepts fields that are not numbers. A pattern accepts only what the log format allows, so -5, 1e3, .5 and 5. are turned away too, and a line with any bad field is malformed as a whole and joins no rule.",
+          "why": "Number('') is 0 and Number('0x1F') is 31, so Number alone accepts fields that are not numbers. A pattern accepts only what the log format allows, so 1.0, 1e3 and 0x1F minutes and -5, +5, .5 and 5. amounts are turned away too, and a line with any bad field is malformed as a whole and joins no rule.",
           "alternative": "Convert with Number or parseFloat and check for NaN.",
           "tradeoff": "Shorter, but an empty amount becomes 0, parseFloat('12abc') is 12 and Number('1e3') is 1000."
         },
@@ -39,7 +39,7 @@
             "lineEnd": 42,
             "snippet": "const byName = new Map();"
           },
-          "why": "Only one person's transactions can conflict, so comparing within each name skips every pair of different people.",
+          "why": "Only one person's transactions can conflict, so comparing within each name skips every pair of different people. The Map key is the name as written, so ana and Ana stay apart, and locations are compared as written too.",
           "alternative": "Compare every transaction with every other one.",
           "tradeoff": "It needs a name check in the loop and does n² work instead of k² per person."
         },
