@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T06:03:28.723Z",
+  "generatedAt": "2026-12-12T06:13:02.645Z",
   "entries": [
     {
       "tech": "angular",
@@ -1458,6 +1458,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-next-greater-and-daily-temperatures",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-next-word-predictor",
       "file": "javascript/coding.json"
     },
     {

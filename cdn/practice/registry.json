@@ -6538,6 +6538,27 @@
     "assetRef": "questions/javascript/coding.json#js-next-greater-and-daily-temperatures"
   },
   {
+    "id": "js-next-word-predictor",
+    "family": "question",
+    "title": "Next-Word Predictor: Most Frequent Follower from Training Sentences",
+    "route": "/javascript/coding/js-next-word-predictor",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write buildPredictor(sentences), which learns from a list of training sentences and returns a predictor. predict(word) returns the word that most often came right after word in training, or null when no word ever did.",
+    "tags": [
+      "strings",
+      "hash-map",
+      "parsing",
+      "data-structures",
+      "algorithms"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-next-word-predictor"
+  },
+  {
     "id": "js-islands-as-land-is-added",
     "family": "question",
     "title": "Number of Islands as Land Is Added",

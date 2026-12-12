@@ -1559,6 +1559,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Next-Word Predictor: Most Frequent Follower from Training Sentences",
+    "route": "/javascript/coding/js-next-word-predictor",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Number of Islands as Land Is Added",
     "route": "/javascript/coding/js-islands-as-land-is-added",
     "access": "premium"
