@@ -1,5 +1,5 @@
 // Wrong: waits for a zero-delay timer between steps, which browsers stretch to several milliseconds once timers nest, so 50,000 steps take minutes.
-// Fails: finishes 50,000 steps that call next at once without running out of call stack
+// Fails: finishes 50,000 steps that call next at once, with no timer between them and without running out of call stack
 export default class Flow {
   #steps = [];
 

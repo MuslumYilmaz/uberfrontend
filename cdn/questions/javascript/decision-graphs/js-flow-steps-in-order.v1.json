@@ -94,8 +94,8 @@
             "snippet": "queueMicrotask(() => runFrom(index + 1, result));"
           },
           "why": "The next step starts after the current one has returned, so steps that call next at once do not nest and the stack stays flat.",
-          "alternative": "Call runFrom directly.",
-          "tradeoff": "One more stack frame per step: a few thousand instant steps overflow the stack."
+          "alternative": "Call runFrom directly, or from setTimeout.",
+          "tradeoff": "Called directly, every step adds a stack frame, and a few thousand instant steps overflow the stack. From setTimeout, every nested timer waits at least 4 ms, so 50,000 steps take minutes."
         },
         {
           "id": "d4-first-step-the-same-way",

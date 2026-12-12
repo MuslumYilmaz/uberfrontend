@@ -10582,15 +10582,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['in order', 'however long', 'ignores every call', 'two runs', 'had when execute', 'never calls next', '50,000']),
+      anyFailingTestNameIncludes(snapshot, ['in order', 'unchanged', 'however long', 'ignores every call', 'several positions', 'two runs', 'had when execute', 'never calls next', '50,000']),
     buildHint: (snapshot) => ({
       ruleId: 'js-flow-steps-in-order-rules',
       title: "Start each step from the previous step's next, and keep each run to itself",
       why: buildProgressAwareWhy(snapshot, 'The failing checks follow one run step by step: when each step starts, which call to next counts, and whether two runs of one flow stay apart.'),
       actions: [
-        "Start a step only from the previous step's next, and ignore every call to a step's next after its first, the last step's included, so the callback runs once.",
+        "Start a step only from the previous step's next, hand on exactly the value it got, 0, '' and false included, and ignore every call to a step's next after its first, so the callback runs once.",
         'Keep the step index and the value in variables of the run, not on this, and copy the steps when execute starts.',
-        'Start the next step from a microtask, so thousands of steps that call next at once do not nest on the stack.',
+        'Start the next step from a microtask, not a timer, so thousands of steps that call next at once neither nest on the stack nor wait 4 ms each.',
       ],
       confidence: 0.84,
     }),

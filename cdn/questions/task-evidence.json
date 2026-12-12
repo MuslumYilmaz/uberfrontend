@@ -5571,7 +5571,7 @@
     },
     "javascript/js-flow-steps-in-order": {
       "checks": {
-        "count": 10,
+        "count": 12,
         "first": "runs the steps in order and hands each one the value passed to next"
       },
       "approaches": [

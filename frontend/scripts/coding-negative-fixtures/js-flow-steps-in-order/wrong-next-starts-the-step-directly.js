@@ -1,5 +1,5 @@
 // Wrong: starts the next step straight from next, so 50,000 steps that call next at once overflow the stack.
-// Fails: finishes 50,000 steps that call next at once without running out of call stack
+// Fails: finishes 50,000 steps that call next at once, with no timer between them and without running out of call stack
 export default class Flow {
   #steps = [];
 

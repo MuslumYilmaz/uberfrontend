@@ -1,5 +1,5 @@
 // Wrong: remembers which step functions already called next in a Set per run, so the same function added at a second position looks like a repeat and the run stops there.
-// Fails: ignores every call to next after the first one from the same step
+// Fails: treats one function added at several positions as several steps
 export default class Flow {
   #steps = [];
 
