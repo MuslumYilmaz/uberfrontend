@@ -1,0 +1,52 @@
+{
+  "id": "js-group-equivalence-classes",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e08051d5ff3801a329ecf27a6894381d67502018d558013c2fa624cc51a85bfa",
+  "pageHash": "c1db8cfc8882cf0ada3cb1576dfcc21c5aadec01c24825e8a0235c5ba9fbdfb9",
+  "checksHash": "105514874524760ee467ad009e3b15126765adac7276e20181a8954f6fe7b991",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "review",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

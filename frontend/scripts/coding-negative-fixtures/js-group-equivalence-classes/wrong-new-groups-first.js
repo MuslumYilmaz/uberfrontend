@@ -4,7 +4,7 @@
 // Fails: makes one group when every pair is equivalent and one group per item when none is
 // Fails: groups objects by a test on their contents and returns the same objects
 // Fails: reads the result of the test the way an if statement does
-// Fails: compares each item with at most one member of each group that exists before it
+// Fails: stays within the call limit on small inputs
 // Fails: treats falsy values and NaN as ordinary items
 // Fails: leaves the input unchanged, frozen arrays included, and returns new arrays
 // Fails: agrees with groups known by construction on generated inputs

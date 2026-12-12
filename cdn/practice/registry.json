@@ -4644,7 +4644,7 @@
     "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
     "route": "/javascript/coding/js-group-equivalence-classes",
     "tech": "javascript",
-    "difficulty": "intermediate",
+    "difficulty": "easy",
     "summary": "Split an array into groups of equivalent items when the only tool is a function that says whether two items belong together, keeping groups in order of first appearance and calling the test as few times as an equivalence relation allows.",
     "tags": [
       "algorithms",

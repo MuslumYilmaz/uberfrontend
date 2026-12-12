@@ -1,5 +1,5 @@
 // Wrong: compares every pair of items and joins them with union-find, about n * n / 2 calls.
-// Fails: compares each item with at most one member of each group that exists before it
+// Fails: stays within the call limit on small inputs
 // Fails: agrees with groups known by construction on generated inputs
 // Fails: groups 5,000 items into 50 groups within the call limit
 export default function groupEquivalent(items, areEquivalent) {
