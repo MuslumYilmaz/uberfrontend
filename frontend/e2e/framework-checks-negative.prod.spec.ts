@@ -1288,7 +1288,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-no-aria-pressed.tsx', fails: ['wl-initial', 'wl-watch-toggle', 'wl-clear'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-list-in-table-order.tsx', fails: ['wl-watched-order', 'wl-saved-load'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-rewatch-keeps-old-place.tsx', fails: ['wl-watched-order'] },
-  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-markup-in-divs.tsx', fails: ['wl-watched-order', 'wl-saved-load', 'wl-saved-not-a-list'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-markup-in-divs.tsx', fails: ['wl-watch-while-filtered', 'wl-watched-order', 'wl-saved-load', 'wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-empty-line-above.tsx', fails: ['wl-search', 'wl-search-not-sector'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-object-values.tsx', fails: ['wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-always-enabled.tsx', fails: ['wl-clear'] },

@@ -51176,7 +51176,7 @@
       },
       {
         "id": "wl-search-not-sector",
-        "name": "The search matches symbols and names, not sectors",
+        "name": "The search matches inside a symbol or a name, not across the two and not in sectors",
         "steps": [
           {
             "type": "waitForCount",
@@ -51202,6 +51202,21 @@
             "type": "setValue",
             "selector": ".search",
             "value": "materials"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "table.instruments ~ p.empty, .table-wrap ~ p.empty",
+            "text": "No instruments match your search."
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "s q"
           },
           {
             "type": "waitForCount",
@@ -51310,7 +51325,7 @@
       },
       {
         "id": "wl-watch-while-filtered",
-        "name": "Watched instruments stay watched while the search hides them, and the count includes them",
+        "name": "Watched instruments stay watched, counted and listed while the search hides them",
         "steps": [
           {
             "type": "waitForCount",
@@ -51342,6 +51357,22 @@
             "expected": "false"
           },
           {
+            "type": "waitForCount",
+            "selector": "section.watched ol.watched-list > li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "section.watched ol.watched-list > li",
+            "index": 0,
+            "text": "QFS"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": "button.clear-watched",
+            "disabled": false
+          },
+          {
             "type": "click",
             "by": {
               "role": "button",
@@ -51359,6 +51390,23 @@
             "type": "expectText",
             "selector": ".watch-count",
             "text": "Watching 2"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "section.watched ol.watched-list > li",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "section.watched ol.watched-list > li",
+            "index": 0,
+            "text": "QFS"
+          },
+          {
+            "type": "expectText",
+            "selector": "section.watched ol.watched-list > li",
+            "index": 1,
+            "text": "HLB"
           },
           {
             "type": "setValue",

@@ -10875,14 +10875,14 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 110,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['search box filters', 'not sectors']),
+      anyFailingTestNameIncludes(snapshot, ['search box filters', 'not in sectors']),
     buildHint: (snapshot) => ({
       ruleId: 'react-watchlist-change-request-search',
       title: 'Filter the full list during render, by symbol or name only',
       why: buildProgressAwareWhy(snapshot, 'The search checks type ms, HARBOR with spaces around it, valley row, a word that matches nothing, and sector words such as health.'),
       actions: [
         'Keep the search text in state, controlled with value and onChange.',
-        'Trim and lowercase it once, keeping the spaces inside it, and keep an instrument when its lowercased symbol or name contains it. Leave the sector out.',
+        'Trim and lowercase it once, keeping the spaces inside it, and keep an instrument when its lowercased symbol or its lowercased name contains it, not the two joined. Leave the sector out.',
         'When no instrument is left, render No instruments match your search. in a p.empty.',
       ],
       confidence: 0.8,
@@ -10902,7 +10902,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Store symbols, not row positions, so a watch survives any search.',
         'Pass each InstrumentRow watched and onToggle, and render aria-pressed on the button and data-watched on the row from watched.',
-        'Show Watching N from all watched symbols, the hidden ones included.',
+        'Show Watching N and the ordered list from all watched symbols, the hidden ones included.',
       ],
       confidence: 0.8,
     }),

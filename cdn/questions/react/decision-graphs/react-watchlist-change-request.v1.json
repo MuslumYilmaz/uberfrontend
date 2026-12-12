@@ -15,7 +15,7 @@
             "lineEnd": 76,
             "snippet": "const needle = query.trim().toLowerCase();"
           },
-          "why": "The rows come from the query and the full list on every render, so no second list in state can fall out of step, and clearing the search shows every row again.",
+          "why": "The rows come from the query and the full list on every render, so no second list in state can fall out of step, and clearing the search shows every row again. The query is matched inside the symbol and inside the name separately, so it never matches across the two.",
           "alternative": "Keep the filtered list in state and update it in the change handler or in an effect.",
           "tradeoff": "A stored copy must be recomputed wherever the query or the data changes, and a missed path shows stale rows. Filtering eight rows costs nothing; for thousands, useMemo keeps the result between renders."
         },
