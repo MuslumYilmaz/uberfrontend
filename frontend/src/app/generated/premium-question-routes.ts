@@ -102,6 +102,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-set-by-path-2",
   "/javascript/coding/js-spreadsheet-evaluation",
   "/javascript/coding/js-stack-queue-implementation",
+  "/javascript/coding/js-stock-price-stream",
   "/javascript/coding/js-streaming-ndjson-parser",
   "/javascript/coding/js-sum-tree-values",
   "/javascript/coding/js-text-editor-undo-redo",

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T05:40:10.520Z",
+  "generatedAt": "2026-12-12T05:52:53.315Z",
   "entries": [
     {
       "tech": "angular",
@@ -1650,6 +1650,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-stack-queue-implementation",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-stock-price-stream",
       "file": "javascript/coding.json"
     },
     {

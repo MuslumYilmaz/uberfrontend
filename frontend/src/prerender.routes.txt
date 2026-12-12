@@ -381,6 +381,7 @@
 /javascript/coding/js-sleep
 /javascript/coding/js-spreadsheet-evaluation
 /javascript/coding/js-stack-queue-implementation
+/javascript/coding/js-stock-price-stream
 /javascript/coding/js-storage-ttl-cache
 /javascript/coding/js-stream-to-text
 /javascript/coding/js-streaming-ndjson-parser

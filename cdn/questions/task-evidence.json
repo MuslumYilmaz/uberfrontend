@@ -5581,6 +5581,18 @@
       "companies": [],
       "reportCount": 0
     },
+    "javascript/js-stock-price-stream": {
+      "checks": {
+        "count": 11,
+        "first": "returns the price with the greatest time, in whatever order updates arrive"
+      },
+      "approaches": [
+        "A map of time to price per symbol, scanned for high and low",
+        "Two heaps per symbol with lazy deletion"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

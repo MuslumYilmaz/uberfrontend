@@ -7440,6 +7440,28 @@
     "assetRef": "questions/javascript/trivia.json#js-queue-vs-stack"
   },
   {
+    "id": "js-stock-price-stream",
+    "family": "question",
+    "title": "Stock Price Stream: Latest, High and Low per Symbol",
+    "route": "/javascript/coding/js-stock-price-stream",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a PriceBoard class for a stream of stock prices that arrive out of order and get corrected: the latest price by quote time, the highest and lowest current prices per symbol, and the symbols in first-seen order.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "streaming",
+      "algorithms",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-stock-price-stream"
+  },
+  {
     "id": "js-debug-mutating-input",
     "family": "question",
     "title": "Stop mutating caller data in `unique`",

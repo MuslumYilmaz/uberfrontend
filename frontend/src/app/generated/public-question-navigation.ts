@@ -1783,6 +1783,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Stock Price Stream: Latest, High and Low per Symbol",
+    "route": "/javascript/coding/js-stock-price-stream",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Storage TTL Cache (localStorage/sessionStorage)",
     "route": "/javascript/coding/js-storage-ttl-cache",
     "access": "free"
