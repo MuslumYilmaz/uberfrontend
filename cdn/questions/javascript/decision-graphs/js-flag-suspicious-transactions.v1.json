@@ -27,9 +27,9 @@
             "lineEnd": 13,
             "snippet": "if (name === '' || location === '' || !WHOLE_NUMBER.test(minute) || !AMOUNT.test(amount)) {"
           },
-          "why": "Number('') is 0 and Number('0x1F') is 31, so Number alone accepts fields that are not numbers. A pattern accepts only what the log format allows.",
+          "why": "Number('') is 0 and Number('0x1F') is 31, so Number alone accepts fields that are not numbers. A pattern accepts only what the log format allows, so -5, 1e3, .5 and 5. are turned away too, and a line with any bad field is malformed as a whole and joins no rule.",
           "alternative": "Convert with Number or parseFloat and check for NaN.",
-          "tradeoff": "Shorter, but an empty amount becomes 0 and parseFloat('12abc') is 12."
+          "tradeoff": "Shorter, but an empty amount becomes 0, parseFloat('12abc') is 12 and Number('1e3') is 1000."
         },
         {
           "id": "d3-group-by-name",

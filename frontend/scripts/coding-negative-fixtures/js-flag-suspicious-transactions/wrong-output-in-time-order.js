@@ -1,6 +1,6 @@
 // Wrong: returns the flagged lines sorted by minute instead of in input order.
 // Fails: flags transactions exactly 60 minutes apart, and not 61
-// Fails: looks both ways in time, whatever order the lines come in
+// Fails: flags conflicts in a log that is not in time order
 // Fails: keeps input order and lists a line that breaks both rules once, with both reasons
 // Fails: agrees with flags known by construction on a generated log
 const WINDOW_MINUTES = 60;

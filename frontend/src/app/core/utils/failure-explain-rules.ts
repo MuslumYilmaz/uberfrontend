@@ -10661,8 +10661,8 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks feed blank lines, Windows line endings, spaces around fields and lines that are not transactions.'),
       actions: [
         'Split the log into lines, Windows line endings included, skip blank lines, and number the lines from 1 with the blank ones counted.',
-        'Trim each field, and match minute and amount against digit patterns: Number(\'\') is 0 and Number(\'0x1F\') is 31.',
-        'Put each line that does not parse into malformed as { line, text }, with the text as written.',
+        'Trim each field, and match minute and amount against digit patterns: Number(\'\') is 0, Number(\'0x1F\') is 31 and Number(\'1e3\') is 1000.',
+        'Put each line that does not parse into malformed as { line, text }, with the text as written, and keep it out of both rules, even when only its amount is wrong.',
       ],
       confidence: 0.82,
     }),
@@ -10673,7 +10673,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['over the limit', '1000 by default', 'two places', 'exactly 60', 'same location', 'both ways', 'both reasons', 'repeated line', 'known by construction']),
+      anyFailingTestNameIncludes(snapshot, ['over the limit', '1000 by default', 'two places', 'exactly 60', 'same location', 'not in time order', 'both reasons', 'repeated line', 'known by construction']),
     buildHint: (snapshot) => ({
       ruleId: 'js-flag-suspicious-transactions-rules',
       title: 'Compare one person\'s transactions, and flag both sides of a conflict',

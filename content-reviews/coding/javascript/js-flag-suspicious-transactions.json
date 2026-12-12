@@ -1,0 +1,52 @@
+{
+  "id": "js-flag-suspicious-transactions",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2fa73ce3766a05f1b517f706cce9e09a41c0ac721888579e360ee672cbd5c928",
+  "pageHash": "f03abdc5bb9c3af1b248612576adcfe00ba70a1026b67a444edb6b525fa1b6e4",
+  "checksHash": "13628e6d3a18c289643f2290d5e55047b5f3c0ea71b37e3d401fd7003adea721",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

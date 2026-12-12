@@ -1,6 +1,6 @@
 // Wrong: flags two transactions of one name within 60 minutes even in the same location.
 // Fails: never flags transactions in the same location, however close in time
-// Fails: looks both ways in time, whatever order the lines come in
+// Fails: flags conflicts in a log that is not in time order
 // Fails: flags every copy of a repeated line on its own
 // Fails: agrees with flags known by construction on a generated log
 const WINDOW_MINUTES = 60;
