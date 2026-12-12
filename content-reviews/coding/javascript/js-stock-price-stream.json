@@ -1,0 +1,52 @@
+{
+  "id": "js-stock-price-stream",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "59af3d026466f41c6d00de3d4c7cba085ac51834fd4fba60c1f1e96a65f3d7e8",
+  "pageHash": "03006af49e3a726e54f95a8f55eca5bb9467c46d1f97547f59a81a640adfeff5",
+  "checksHash": "def494de820fab68e3bb0a764c80dd53eca0c309b3a8c53e010c55fa3d4ca0e9",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "review",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

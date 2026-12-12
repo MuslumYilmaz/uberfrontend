@@ -1,6 +1,6 @@
 // Wrong: answers with || null, so a price of 0 comes back as null.
 // Fails: keeps a price of 0 as a real price
-// Fails: handles 100,000 updates across 1,000 symbols
+// Fails: handles 100,000 updates across 1,000 symbols, and 100,000 for one symbol
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {
     throw new TypeError('update expects a non-empty string symbol');

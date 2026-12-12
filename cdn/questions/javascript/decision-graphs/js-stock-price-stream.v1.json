@@ -15,7 +15,7 @@
             "lineEnd": 18,
             "snippet": "checkUpdate(symbol, price, time);"
           },
-          "why": "With all three arguments checked first, a rejected update leaves no trace: no new symbol and no price.",
+          "why": "With all three arguments checked first, a rejected update leaves no trace: no new symbol and no price. Only these checks reject: any finite time passes, negative and fractional ones included.",
           "alternative": "Check each value while writing it.",
           "tradeoff": "A bad price would be found after the symbol had already been added to the list."
         },
@@ -27,7 +27,7 @@
             "lineEnd": 25,
             "snippet": "stock.prices.set(time, price);"
           },
-          "why": "With prices keyed by time, a correction overwrites the old price, so nothing computed later can still see it.",
+          "why": "With prices keyed by time, a correction overwrites the old price, so nothing computed later can still see it. The key is the exact time, so 10.2 and 10.7 stay two prices, and so do epoch times that differ only above 32 bits.",
           "alternative": "Append every update to a list.",
           "tradeoff": "The list keeps the corrected price too, so every reader has to find and skip it."
         },
