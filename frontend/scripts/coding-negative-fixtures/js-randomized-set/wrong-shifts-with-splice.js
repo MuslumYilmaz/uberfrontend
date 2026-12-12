@@ -1,6 +1,6 @@
 // Wrong: keeps one array and removes with splice, which shifts values and compares with indexOf.
 // Fails: compares values the way a Set does
-// Fails: moves the last value into the gap when a middle value is removed, and can then remove the value that moved
+// Fails: keeps positions 0 to size - 1 in the stated order after removals, and can then remove the value that moved
 export default class RandomizedSet {
   // One array: includes, indexOf and splice all walk or shift it, so insert and remove are O(n).
   #values = [];

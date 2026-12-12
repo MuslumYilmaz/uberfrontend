@@ -1,6 +1,6 @@
 // Wrong: does not update the moved value's position.
-// Fails: moves the last value into the gap when a middle value is removed, and can then remove the value that moved
-// Fails: handles 200,000 mixed operations on up to 20,000 values, then 100,000 removals from the last value back
+// Fails: keeps positions 0 to size - 1 in the stated order after removals, and can then remove the value that moved
+// Fails: handles 200,000 mixed operations on up to 20,000 values, then removes 100,000 values from the back and 100,000 from the front
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];

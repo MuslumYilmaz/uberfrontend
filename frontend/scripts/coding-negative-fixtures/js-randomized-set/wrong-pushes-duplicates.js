@@ -2,7 +2,7 @@
 // Fails: returns whether insert and remove changed the set
 // Fails: compares values the way a Set does
 // Fails: keeps the values in insertion order, one per position
-// Fails: handles 200,000 mixed operations on up to 20,000 values, then 100,000 removals from the last value back
+// Fails: handles 200,000 mixed operations on up to 20,000 values, then removes 100,000 values from the back and 100,000 from the front
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];

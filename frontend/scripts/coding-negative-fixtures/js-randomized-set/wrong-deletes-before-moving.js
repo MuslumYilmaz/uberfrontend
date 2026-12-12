@@ -1,6 +1,6 @@
 // Wrong: deletes the removed value before updating the moved one, so removing the last value writes it back.
 // Fails: removes the value in the last position without leaving it behind
-// Fails: handles 200,000 mixed operations on up to 20,000 values, then 100,000 removals from the last value back
+// Fails: handles 200,000 mixed operations on up to 20,000 values, then removes 100,000 values from the back and 100,000 from the front
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];

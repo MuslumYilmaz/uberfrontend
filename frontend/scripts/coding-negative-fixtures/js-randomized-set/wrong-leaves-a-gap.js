@@ -1,12 +1,12 @@
 // Wrong: leaves a gap in the array instead of filling it.
 // Fails: returns whether insert and remove changed the set
 // Fails: compares values the way a Set does
-// Fails: moves the last value into the gap when a middle value is removed, and can then remove the value that moved
+// Fails: keeps positions 0 to size - 1 in the stated order after removals, and can then remove the value that moved
 // Fails: removes the value in the last position without leaving it behind
 // Fails: throws a RangeError from getRandom on an empty set, also after removing everything
 // Fails: calls the random source once per pick, and never from insert, remove or an empty set
-// Fails: gives each value an equal share of many draws
-// Fails: handles 200,000 mixed operations on up to 20,000 values, then 100,000 removals from the last value back
+// Fails: reads position Math.floor(random() * size), so each value gets an equal share of draws
+// Fails: handles 200,000 mixed operations on up to 20,000 values, then removes 100,000 values from the back and 100,000 from the front
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];

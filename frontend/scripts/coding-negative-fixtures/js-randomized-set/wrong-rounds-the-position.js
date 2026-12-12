@@ -1,5 +1,5 @@
 // Wrong: rounds random() * (size - 1), which gives the first and last positions half a share.
-// Fails: gives each value an equal share of many draws
+// Fails: reads position Math.floor(random() * size), so each value gets an equal share of draws
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];

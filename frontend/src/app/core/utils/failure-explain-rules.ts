@@ -10764,7 +10764,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 110,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['one per position', 'into the gap', 'last position']),
+      anyFailingTestNameIncludes(snapshot, ['one per position', 'stated order', 'last position']),
     buildHint: (snapshot) => ({
       ruleId: 'js-randomized-set-positions',
       title: 'Keep the values packed in an array, and fill gaps from the end',
@@ -10808,7 +10808,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function.',
         'Keep the values in an array and their positions in a Map, and make insert and size work first.',
-        'Then add remove and getRandom, each without a loop or indexOf, so 100,000 removals stay fast.',
+        'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast.',
       ],
       confidence: 0.72,
     }),

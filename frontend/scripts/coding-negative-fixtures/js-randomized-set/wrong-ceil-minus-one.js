@@ -1,5 +1,5 @@
 // Wrong: picks with Math.ceil(random() * size) - 1, which agrees with Math.floor except where random() * size is a whole number, so a draw of 0 reads position -1.
-// Fails: gives each value an equal share of many draws
+// Fails: reads position Math.floor(random() * size), so each value gets an equal share of draws
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];
