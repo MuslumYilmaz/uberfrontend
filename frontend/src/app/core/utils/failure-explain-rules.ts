@@ -10819,15 +10819,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws']),
+      anyFailingTestNameIncludes(snapshot, ['first render', 'random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws']),
     buildHint: (snapshot) => ({
       ruleId: 'react-game-of-life-board-updates',
       title: 'Give React a new board on every change, and draw only when asked',
-      why: buildProgressAwareWhy(snapshot, 'These checks start from different random numbers, click Next twice, toggle cells and then step, and click Randomize twice, reading data-alive on every cell and the .generation text.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks start from different random numbers, click Next twice, toggle cells before and after a step, and click Randomize twice, reading data-alive on every cell and the .generation text.'),
       actions: [
         'Draw the first board in a useState initializer, () => randomBoard(ROWS, COLS), so later renders do not call randomBoard.',
         'Update from the current board with setBoard((current) => ...), and return a new array: a board changed in place does not re-render.',
-        'Next adds 1 to the generation, a cell click leaves it alone, and Randomize draws once and sets it back to 0.',
+        'Next adds 1 to the generation, a cell click leaves it as it is at any generation, and Randomize draws once with randomBoard(ROWS, COLS) and sets it back to 0.',
       ],
       confidence: 0.8,
     }),
@@ -10838,13 +10838,13 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 90,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['look different', 'named by its row']),
+      anyFailingTestNameIncludes(snapshot, ['look different', 'named by its row', 'still says']),
     buildHint: (snapshot) => ({
       ruleId: 'react-game-of-life-board-cells',
       title: 'Mark, style and name every cell',
-      why: buildProgressAwareWhy(snapshot, 'The first-board check compares a live cell with the dead ones, and the label check reads aria-label and aria-pressed and clicks a cell by its name.'),
+      why: buildProgressAwareWhy(snapshot, 'One check compares live cells with dead ones, the label check reads aria-label and aria-pressed and clicks a cell by its name, and another compares aria-pressed with data-alive on every cell after a click, Next and Randomize.'),
       actions: [
-        'Give every .cell data-alive and aria-pressed, both "true" or "false".',
+        'Give every .cell data-alive and aria-pressed, both "true" or "false", taken from the board on every render rather than kept in state inside the cell.',
         'Add a rule for .cell[data-alive="true"] to App.css, such as a dark background.',
         'Name each cell Row R, column C, counting both from 1.',
       ],
