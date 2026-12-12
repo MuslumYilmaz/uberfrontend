@@ -10758,6 +10758,61 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-randomized-set-positions',
+    questionId: 'js-randomized-set',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one per position', 'into the gap', 'last position']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-randomized-set-positions',
+      title: 'Keep the values packed in an array, and fill gaps from the end',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks read every position after inserts and removals.'),
+      actions: [
+        'Push new values at the end, and store each value\'s position in a Map.',
+        'On remove, move the last value into the removed value\'s position, update the moved value\'s entry, then pop.',
+        'Delete the removed value\'s entry after updating the moved one, so removing the last value does not write it back.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-randomized-set-contract',
+    questionId: 'js-randomized-set',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['changed the set', 'way a Set does', 'RangeError', 'once per pick', 'equal share', 'mixed operations']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-randomized-set-contract',
+      title: 'Let a Map decide membership, and pick with Math.floor',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks look at return values, how values compare, empty sets and how picks are made.'),
+      actions: [
+        'Return false from insert for a value already there, and from remove for a value that is not.',
+        'Keep positions in a Map, so 1 and \'1\' are different values and NaN finds itself.',
+        'In getRandom, throw a RangeError on an empty set before calling the random source, then read position Math.floor(random() * size).',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-randomized-set-default',
+    questionId: 'js-randomized-set',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-randomized-set-default',
+      title: 'Start with insert and size',
+      why: buildProgressAwareWhy(snapshot, 'insert and remove return whether the set changed, and getRandom reads a position chosen by the random source.'),
+      actions: [
+        'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function.',
+        'Keep the values in an array and their positions in a Map, and make insert and size work first.',
+        'Then add remove and getRandom, each without a loop.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -7018,6 +7018,27 @@
     "assetRef": "questions/javascript/coding.json#js-quicksort-ranks-and-k-smallest"
   },
   {
+    "id": "js-randomized-set",
+    "family": "question",
+    "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
+    "route": "/javascript/coding/js-randomized-set",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a RandomizedSet class whose insert, remove and getRandom each run in O(1) on average.",
+    "tags": [
+      "data-structures",
+      "hash-map",
+      "arrays",
+      "sets",
+      "classes"
+    ],
+    "access": "free",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-randomized-set"
+  },
+  {
     "id": "js-recover-bst-swapped-nodes",
     "family": "question",
     "title": "Recover a BST with Two Swapped Nodes",

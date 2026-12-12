@@ -1664,6 +1664,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
+    "route": "/javascript/coding/js-randomized-set",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Recover a BST with Two Swapped Nodes",
     "route": "/javascript/coding/js-recover-bst-swapped-nodes",
     "access": "premium"
