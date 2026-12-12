@@ -1,5 +1,6 @@
 // Wrong: trims the symbol before storing it, so 'ACME ' and 'ACME' become one symbol.
 // Fails: keeps symbols apart and lists them in the order first seen
+// Fails: keeps any non-empty string as its own symbol, such as __proto__, 10, 9 or a single space
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {
     throw new TypeError('update expects a non-empty string symbol');

@@ -1,5 +1,5 @@
 // Wrong: keeps symbols as keys of a plain object, so __proto__ cannot be stored and integer-like symbols such as 10 and 9 come back in numeric order.
-// Fails: keeps symbols apart and lists them in the order first seen
+// Fails: keeps any non-empty string as its own symbol, such as __proto__, 10, 9 or a single space
 export default class PriceBoard {
   #data = {};
 

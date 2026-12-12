@@ -5583,7 +5583,7 @@
     },
     "javascript/js-stock-price-stream": {
       "checks": {
-        "count": 12,
+        "count": 13,
         "first": "returns the price with the greatest time, in whatever order updates arrive"
       },
       "approaches": [

@@ -1,4 +1,5 @@
 // Wrong: rejects a negative time, although any finite time is valid.
+// Fails: accepts every finite time and keeps each one apart, negative and fractional times and times past 2^32 included
 // Fails: rejects an update it cannot use with a TypeError and changes nothing
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {

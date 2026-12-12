@@ -1,5 +1,5 @@
 // Wrong: rounds each time to a whole number, so 10.2 and 10.4 become one time and the second update corrects the first.
-// Fails: keeps every finite time apart, fractional times and times past 2^32 included
+// Fails: accepts every finite time and keeps each one apart, negative and fractional times and times past 2^32 included
 export default class PriceBoard {
   #stocks = new Map();
 

@@ -39,7 +39,7 @@
             "lineEnd": 26,
             "snippet": "if (time > stock.latestTime) {"
           },
-          "why": "The latest price is the one with the greatest time, so a late update for an older time leaves the latest alone.",
+          "why": "The latest price is the one with the greatest time, so a late update for an older time leaves the latest alone. The greatest time starts from the first update, not from 0, so a symbol whose times are all negative still has a latest price.",
           "alternative": "Set the latest on every update.",
           "tradeoff": "The update received last would win, even when it was quoted earlier."
         },

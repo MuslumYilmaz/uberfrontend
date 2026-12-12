@@ -1,5 +1,5 @@
 // Wrong: rejects a symbol of only spaces through trim(), although any non-empty string is a symbol.
-// Fails: keeps symbols apart and lists them in the order first seen
+// Fails: keeps any non-empty string as its own symbol, such as __proto__, 10, 9 or a single space
 export default class PriceBoard {
   #bySymbol = new Map();
 
