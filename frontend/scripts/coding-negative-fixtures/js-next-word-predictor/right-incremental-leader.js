@@ -1,5 +1,5 @@
 // Right: keeps each word's leader up to date while counting, with the tie check.
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {

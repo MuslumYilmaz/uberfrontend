@@ -1,7 +1,7 @@
 // Wrong: keeps tokens that hold no word as empty words.
 // Fails: splits words on any run of whitespace, such as tabs, line breaks or a no-break space, and skips tokens with no letters or digits
 // Fails: returns null for every word when no sentence has two words
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {

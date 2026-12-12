@@ -1,6 +1,6 @@
 // Wrong: keeps the caller's array and counts on the first query.
 // Fails: answers from its own training only, unaffected by later changes to the sentences
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {

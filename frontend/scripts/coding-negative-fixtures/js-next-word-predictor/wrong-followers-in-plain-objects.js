@@ -1,7 +1,7 @@
 // Wrong: counts in plain objects, so followers such as 10 and 2 come back in numeric order, and a trained constructor finds the object's inherited constructor instead of its own counts.
 // Fails: breaks a tie in favour of the follower that first came after the word
 // Fails: treats constructor like any other word, trained or not
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {

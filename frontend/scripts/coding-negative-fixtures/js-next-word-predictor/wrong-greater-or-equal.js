@@ -5,7 +5,7 @@
 // Fails: answers from its own training only, unaffected by later changes to the sentences
 // Fails: predicts the expected follower for every word of a generated corpus
 // Fails: builds from 20,000 sentences with over 21,000 different words and answers 100,000 queries
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {

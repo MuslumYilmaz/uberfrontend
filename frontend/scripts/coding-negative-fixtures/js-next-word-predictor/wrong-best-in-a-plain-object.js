@@ -1,6 +1,6 @@
 // Wrong: stores the predictions in a plain object, so constructor answers with a function.
 // Fails: treats constructor like any other word, trained or not
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {

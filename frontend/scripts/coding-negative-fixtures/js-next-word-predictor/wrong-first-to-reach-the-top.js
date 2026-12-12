@@ -1,7 +1,7 @@
 // Wrong: updates the leader only on a greater count while counting, so a tie goes to the follower that reached the count first.
 // Fails: breaks a tie in favour of the follower that first came after the word
 // Fails: predicts the expected follower for every word of a generated corpus
-const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.
 function normalize(token) {
