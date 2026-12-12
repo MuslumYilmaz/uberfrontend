@@ -27,7 +27,7 @@
             "lineEnd": 21,
             "snippet": "value = await new Promise((resolve) => fn(resolve, value));"
           },
-          "why": "The step says when it is done by calling resolve, so the loop waits exactly as long as the step, whether next comes at once or from a timer. A promise settles once, so a second call to next is ignored for free.",
+          "why": "The step says when it is done by calling resolve, so the loop waits exactly as long as the step, whether next comes at once or from a timer. A promise settles once, so a second call to next is ignored for free, and every position gets its own promise, so the same function added twice runs twice.",
           "alternative": "Call every step in a plain loop.",
           "tradeoff": "Steps would start before the previous one finished, so values and order break as soon as one step uses a timer."
         },
@@ -81,7 +81,7 @@
             "lineEnd": 25,
             "snippet": "if (called) {"
           },
-          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored. The last step gets one too, so the callback runs once.",
+          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored. The flag belongs to the position, not to the function, so the same function added twice runs twice. The last step gets one too, so the callback runs once.",
           "alternative": "One flag on the run, reset when a step starts.",
           "tradeoff": "A late second call from an earlier step would find the flag reset by a later step and move the flow on again."
         },

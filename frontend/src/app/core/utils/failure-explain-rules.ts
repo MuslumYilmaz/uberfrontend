@@ -10582,7 +10582,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['in order', 'however long', 'ignores every call', 'two runs', 'had when execute', 'never calls next', '20,000']),
+      anyFailingTestNameIncludes(snapshot, ['in order', 'however long', 'ignores every call', 'two runs', 'had when execute', 'never calls next', '50,000']),
     buildHint: (snapshot) => ({
       ruleId: 'js-flow-steps-in-order-rules',
       title: "Start each step from the previous step's next, and keep each run to itself",
