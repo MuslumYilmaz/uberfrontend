@@ -5593,6 +5593,18 @@
       "companies": [],
       "reportCount": 0
     },
+    "javascript/js-flag-suspicious-transactions": {
+      "checks": {
+        "count": 12,
+        "first": "flags an amount over the limit, and not an amount equal to it"
+      },
+      "approaches": [
+        "Parse, group by name, and compare pairs",
+        "A sliding 60-minute window over each person's sorted transactions"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

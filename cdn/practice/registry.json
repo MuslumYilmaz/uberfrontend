@@ -7650,6 +7650,28 @@
     "assetRef": "questions/javascript/coding.json#js-sum-tree-values"
   },
   {
+    "id": "js-flag-suspicious-transactions",
+    "family": "question",
+    "title": "Suspicious Transactions: Flag a Text Log by Amount and Location",
+    "route": "/javascript/coding/js-flag-suspicious-transactions",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Parse a multi-line transaction log and flag suspicious lines: amounts over a limit, and one person in two places within 60 minutes, with reasons, input order and unreadable lines reported separately.",
+    "tags": [
+      "parsing",
+      "strings",
+      "validation",
+      "hash-map",
+      "sorting",
+      "algorithms"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-flag-suspicious-transactions"
+  },
+  {
     "id": "js-svelte-runes-vs-react-hooks-vs-vue-refs",
     "family": "question",
     "title": "Svelte 5 runes vs React hooks vs Vue refs: derived state, effects and stale async results",

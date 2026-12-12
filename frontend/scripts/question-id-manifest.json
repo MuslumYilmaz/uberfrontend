@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T05:52:53.315Z",
+  "generatedAt": "2026-12-12T06:03:28.723Z",
   "entries": [
     {
       "tech": "angular",
@@ -1218,6 +1218,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-first-missing-positive",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-flag-suspicious-transactions",
       "file": "javascript/coding.json"
     },
     {

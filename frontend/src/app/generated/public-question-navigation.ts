@@ -1839,6 +1839,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Suspicious Transactions: Flag a Text Log by Amount and Location",
+    "route": "/javascript/coding/js-flag-suspicious-transactions",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Take Latest (Abort Previous Requests)",
     "route": "/javascript/coding/js-take-latest",
     "access": "free"

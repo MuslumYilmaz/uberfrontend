@@ -10648,6 +10648,61 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.72,
     }),
   },
+  {
+    ruleId: 'js-flag-suspicious-transactions-parsing',
+    questionId: 'js-flag-suspicious-transactions',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['malformed', 'Windows line endings', 'TypeError']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flag-suspicious-transactions-parsing',
+      title: 'Read every line before applying a rule',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks feed blank lines, Windows line endings, spaces around fields and lines that are not transactions.'),
+      actions: [
+        'Split the log into lines, Windows line endings included, skip blank lines, and number the lines from 1 with the blank ones counted.',
+        'Trim each field, and match minute and amount against digit patterns: Number(\'\') is 0 and Number(\'0x1F\') is 31.',
+        'Put each line that does not parse into malformed as { line, text }, with the text as written.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-flag-suspicious-transactions-rules',
+    questionId: 'js-flag-suspicious-transactions',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['over the limit', '1000 by default', 'two places', 'exactly 60', 'same location', 'both ways', 'both reasons', 'repeated line', 'known by construction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flag-suspicious-transactions-rules',
+      title: 'Compare one person\'s transactions, and flag both sides of a conflict',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks put transactions right at the limits, out of time order, and in the same or different places.'),
+      actions: [
+        'Flag an amount only when it is over the limit, so an amount equal to the limit is not flagged.',
+        'Group by name, then flag both transactions of a pair in different locations at most 60 minutes apart, whichever comes first.',
+        'Build the result in one walk over the input order, so each line appears once with all of its reasons.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flag-suspicious-transactions-default',
+    questionId: 'js-flag-suspicious-transactions',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flag-suspicious-transactions-default',
+      title: 'Start with one line',
+      why: buildProgressAwareWhy(snapshot, 'Each line is name,minute,amount,location, and the result is { flagged, malformed }.'),
+      actions: [
+        'Parse one line into { line, name, minute, amount, location }, and flag it with reasons [\'amount\'] when the amount is over the limit.',
+        'Then add the location rule: the same name in a different location within 60 minutes.',
+        'Throw a TypeError when the log is not a string or the limit is not a finite number.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
