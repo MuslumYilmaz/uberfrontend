@@ -519,6 +519,84 @@ describe('CodingDetailComponent', () => {
       expect(unlocked.host.querySelector('[data-testid="coding-locked-page"]')).toBeNull();
       expect(taskEvidence.load).not.toHaveBeenCalled();
     });
+
+    describe('on a task the reader can open', () => {
+      const debounceSources = [
+        { label: 'Blind: Google thread, December 2020', url: 'https://www.teamblind.com/post/g', publisher: 'Blind', date: '2020-12', note: 'The thread lists a Google prompt.', company: 'google' },
+        { label: 'FrontendLead: Meta screen', url: 'https://frontendlead.com/discuss/t/1', publisher: 'FrontendLead', date: '2025-08', note: 'One account lists debounce in the initial screen.', company: 'meta' },
+      ];
+      const openTask = (extra: Record<string, unknown> = {}) => ({
+        ...freeSibling(),
+        companies: ['google', 'meta', 'netflix'],
+        sources: debounceSources,
+        ...extra,
+      });
+      const hrefs = (element: Element | null) => Array.from(element?.querySelectorAll('a') ?? []).map((link) => link.getAttribute('href'));
+
+      it('shows a guest the strip with the first company open as the one place for the reports, and no reports block', async () => {
+        taskEvidence.load.and.returnValue(of(evidence));
+        const { host, component, fixture } = await renderLocked(openTask());
+        expect(component.locked()).toBeFalse();
+        expect(taskEvidence.load).toHaveBeenCalledWith('javascript', 'js-debounce');
+        const strip = host.querySelector('[data-testid="company-strip"]') as HTMLElement;
+        expect(strip.getAttribute('data-mode')).toBe('visitor');
+        expect(host.querySelector('[data-testid="coding-description-panel"]')?.contains(strip)).toBeTrue();
+        expect(text(host.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in interviews at Google and 1 more company');
+
+        // The strip replaces the reports block, as on the lock page: no second, half-locked list of the same reports.
+        expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
+        expect(hrefs(host)).not.toContain('https://frontendlead.com/discuss/t/1');
+        expect(host.textContent).not.toContain('One account lists debounce in the initial screen.');
+
+        (host.querySelector('[data-testid="company-strip-toggle"]') as HTMLButtonElement).click();
+        fixture.detectChanges();
+        expect(hrefs(strip)).toContain('https://www.teamblind.com/post/g');
+        expect(hrefs(strip)).not.toContain('https://frontendlead.com/discuss/t/1');
+        expect(host.querySelector('[data-testid="company-strip-row-meta"]')?.hasAttribute('inert')).toBeTrue();
+        // The strip's Premium button carries its own context, so the funnel tells it from the lock page.
+        const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+        (host.querySelector('[data-testid="company-strip-cta"]') as HTMLButtonElement).click();
+        expect(analytics.track).toHaveBeenCalledWith('premium_gate_path_clicked', jasmine.objectContaining({
+          action: 'view_pricing', context: 'coding_companies', placement: 'strip', question_id: 'js-debounce',
+        }));
+        expect(navigate).toHaveBeenCalledWith(['/pricing'], jasmine.objectContaining({ queryParams: jasmine.objectContaining({ src: 'coding_companies_javascript' }) }));
+        // An open task is no lock page.
+        expect(analytics.track.calls.allArgs().some(([name]) => name === 'locked_view')).toBeFalse();
+      });
+
+      it('opens every company and its report links in the strip for a Premium member once the browser view is up', async () => {
+        authUser.set({ accessTier: 'premium' });
+        auth.isLoggedIn.and.returnValue(true);
+        taskEvidence.load.and.returnValue(of(evidence));
+        const { host, component, fixture } = await renderLocked(openTask());
+        component.browserViewReady.set(true);
+        fixture.detectChanges();
+        expect(host.querySelector('[data-testid="company-strip"]')?.getAttribute('data-mode')).toBe('member');
+        expect(text(host.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in interviews at Google and Meta');
+        (host.querySelector('[data-testid="company-strip-toggle"]') as HTMLButtonElement).click();
+        fixture.detectChanges();
+        const strip = host.querySelector('[data-testid="company-strip"]');
+        expect(hrefs(strip)).toContain('https://frontendlead.com/discuss/t/1');
+        expect(strip?.querySelectorAll('.premium-locked').length).toBe(0);
+        expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
+      });
+
+      it('renders the visitor view on the server pass, even for a member, so hydration meets the prerendered tree', async () => {
+        authUser.set({ accessTier: 'premium' });
+        taskEvidence.load.and.returnValue(of(evidence));
+        const { host, component } = await renderLocked(openTask());
+        component.browserViewReady.set(false);
+        expect(component.companyStripMode()).toBe('visitor');
+        expect(host.querySelector('[data-testid="company-strip"]')).not.toBeNull();
+      });
+
+      it('asks for no record and draws no strip when no company tags the task', async () => {
+        const { host } = await renderLocked(openTask({ companies: [], sources: [] }));
+        expect(taskEvidence.load).not.toHaveBeenCalled();
+        expect(host.querySelector('[data-testid="company-strip"]')).toBeNull();
+        expect(host.querySelector('.locked-strip-skeleton')).toBeNull();
+      });
+    });
   });
 
   it('steps a guest or a free account over Premium tasks, and keeps every neighbor for a member', () => {
@@ -4480,6 +4558,7 @@ describe('CodingDetailComponent', () => {
       const coached = {
         ...twin,
         estimatedMinutes: 30,
+        companies: ['meta'],
         sources: [{
           label: 'Blind: Meta frontend screen, March 2022',
           url: 'https://www.teamblind.com/post/meta-frontend-screen-example',
@@ -4501,10 +4580,19 @@ describe('CodingDetailComponent', () => {
           },
         },
       };
+      taskEvidence.load.and.returnValue(of({
+        companies: [{
+          slug: 'meta',
+          reports: [{ label: coached.sources[0].label, url: coached.sources[0].url, publisher: 'Blind', date: '2022-03', note: coached.sources[0].note }],
+        }],
+        reportCount: 1,
+        range: { from: '2022-03', to: '2022-03' },
+      }));
       const { fixture, component, jsPanel, find } = await render(coached, premium, { list: [coached, debounce], footer: true });
       const description = () => find('coding-description-panel')!.textContent ?? '';
-      // An account's note can name the method too, so the sources step aside with the coaching.
-      const coaching = ['Walking both trees in sync', 'Comparing nodes by their text', 'A path of child indexes', 'A node at the root', 'Recursion or a loop?', 'a walk over both trees at once'];
+      // An account's note can name the method too, so the company strip, the page's one place for the reports,
+      // steps aside with the coaching.
+      const coaching = ['Walking both trees in sync', 'Comparing nodes by their text', 'A path of child indexes', 'A node at the root', 'Recursion or a loop?', 'Reported in interviews at Meta'];
       // Of two tasks in the list, one is a step away, whichever order the list keeps.
       const footerLinks = () => ['footer-prev', 'footer-next'].filter((id) => find(id)?.tagName === 'A');
       for (const line of coaching) expect(description()).withContext(line).toContain(line);
@@ -4724,20 +4812,12 @@ describe('CodingDetailComponent', () => {
       return { host: fixture.nativeElement as HTMLElement, component };
     };
 
-    it('lists public interview reports under the description and cites them in the TechArticle schema', async () => {
+    it('cites public interview reports in the TechArticle schema and leaves them to the company strip on the page', async () => {
       const { host } = await render({ ...makeDeferredPromiseQuestion(), sources });
-      const panel = host.querySelector('[data-testid="coding-description-panel"]') as HTMLElement;
-      const block = host.querySelector('[data-testid="question-sources"]') as HTMLElement;
-      expect(block).not.toBeNull();
-      expect(panel.contains(block)).toBeTrue();
-      expect(block.textContent).toContain('Public interview reports');
-      expect(block.textContent).toContain('PracHub, May 2026');
-      expect(block.textContent).toContain('One self-reported senior loop.');
-      const link = block.querySelector('a') as HTMLAnchorElement;
-      expect(link.getAttribute('href')).toBe(sources[0].url);
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer nofollow');
+      // The strip is the page's one place for the reports, as on the lock page; no reports block follows the text.
+      expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
       expect(host.querySelector('[data-testid="question-sources-compact"]')).toBeNull();
+      expect(host.textContent).not.toContain('One self-reported senior loop.');
 
       const payload = seo.updateTags.calls.mostRecent().args[0] as any;
       const article = payload.jsonLd.find((entry: any) => entry['@type'] === 'TechArticle');

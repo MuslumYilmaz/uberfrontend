@@ -193,6 +193,26 @@
               </span>
             </div>
             <div class="text-xs text-gray-400 capitalize">{{ question()?.difficulty }}</div>
+            <!-- The companies behind the task, as on the lock page: a visitor sees the first company open and the rest
+                 under the Premium lock, a member sees them all. The strip is the page's one place for the public
+                 reports, so no reports block follows the description. A rehearsal sets it aside, since a report's note
+                 can name the method a problem calls for. -->
+            @if (!demoMode && !rehearsalRunning()) {
+              @if (lockedEvidence() === undefined) {
+                <div class="locked-strip-skeleton detail-company-strip" aria-hidden="true"></div>
+              } @else if (lockedEvidence()?.companies?.length) {
+                <app-company-strip
+                  class="detail-company-strip"
+                  [evidence]="lockedEvidence()"
+                  [mode]="companyStripMode()"
+                  [expanded]="lockedStripExpanded()"
+                  [priceLine]="lockedPriceLine()"
+                  (toggle)="lockedStripExpanded.set($event)">
+                  <button companyStripCta faButton variant="primary" size="sm" type="button" data-testid="company-strip-cta"
+                    (click)="goToPricing('coding_companies', 'strip')">Unlock with Premium</button>
+                </app-company-strip>
+              }
+            }
             <div class="detail-meta text-xs text-gray-400">
               By {{ authorLabel(question()) }}
               <ng-container *ngIf="updatedLabel(question()) as updated"> · Updated {{ updated }}</ng-container>
@@ -447,9 +467,6 @@
 
               </div>
             </ng-container>
-            <!-- An account's note can name the method a problem calls for, so a running rehearsal sets the sources aside
-                 with the coaching sections. -->
-            <app-question-sources *ngIf="!rehearsalRunning()" [sources]="sources()" variant="full"></app-question-sources>
           </ng-template>
 
         </section>

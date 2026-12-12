@@ -72,6 +72,9 @@ const companyNoun = (count: number) => plural(count, 'company', 'companies');
           @if (!expandable() && openSetLink(); as set) {
             <a class="company-strip__link" [routerLink]="set.link" data-testid="company-strip-set">{{ set.label }}</a>
           }
+          @if (expandable() && openGuideLink(); as guide) {
+            <a class="company-strip__link" [routerLink]="guide.link" data-testid="company-strip-guide">{{ guide.label }}</a>
+          }
           @if (expandable()) {
             <button
               faButton
@@ -281,6 +284,17 @@ export class CompanyStripComponent {
     return this.mode() === 'visitor' ? 'See where it was asked' : 'How it was asked';
   });
 
+  /**
+   * The open company's guide, linked from the closed line so the link is in the server-rendered page: the task
+   * pages are how search reaches the company guides, and the reports block that used to carry this link is gone.
+   * The open company is the one a visitor may read, so the link names nothing the lock hides.
+   */
+  readonly openGuideLink = computed(() => {
+    const open = this.open();
+    if (!open?.set) return null;
+    return { link: ['/companies', open.slug, 'preview'], label: `${this.brand(open).label} frontend interview questions` };
+  });
+
   /** The one static case: a single company nobody reported links its set from the closed line. */
   readonly openSetLink = computed(() => {
     const open = this.open();
@@ -337,15 +351,31 @@ export class CompanyStripComponent {
     const where = [company.round ?? '', newest ? formatReportMonth(newest.date) : '', newest?.publisher ?? ''].filter(Boolean).join(' · ');
     const note = newest?.note ?? '';
     const words = note.split(' ');
+    const brand = this.brand(company);
+    const leadCount = locked ? this.readableLeadWords(words, brand) : 0;
     return {
       company,
-      brand: this.brand(company),
+      brand,
       locked,
       where,
       note,
-      lead: locked ? words.slice(0, LEAD_WORDS).join(' ') : '',
-      rest: locked ? words.slice(LEAD_WORDS).join(' ') : '',
+      lead: locked ? words.slice(0, leadCount).join(' ') : '',
+      rest: locked ? words.slice(leadCount).join(' ') : '',
     };
+  }
+
+  /**
+   * How many of a locked note's first words stay readable: up to three, and never the company's own name, which a
+   * note often opens with ("One senior Netflix account ..."). The name, its first word and the slug all count.
+   */
+  private readableLeadWords(words: string[], brand: CompanyBrand): number {
+    const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const names = [brand.label, brand.label.split(/\s+/)[0], brand.slug].map(squash).filter((name) => name.length > 1);
+    const at = words.slice(0, LEAD_WORDS).findIndex((word) => {
+      const token = squash(word);
+      return token.length > 1 && names.some((name) => token.includes(name) || (name.includes(token) && token.length > 3));
+    });
+    return at < 0 ? Math.min(LEAD_WORDS, words.length) : at;
   }
 
   private joinParts(names: string[]): LeadPart[] {

@@ -4,6 +4,7 @@ import { parse, serialize, DefaultTreeAdapterMap } from 'parse5';
 import { PRIORITY_LINK_SURFACES, priorityLinksFor, type PriorityLinkSurface } from './priority-links';
 import { PREP_MENU_ROUTES } from './prep-menu';
 import { readFileSync } from 'node:fs';
+import { readableVisitorText } from '../scripts/seo-premium-lock-contract.mjs';
 import { resolve as resolvePath } from 'node:path';
 
 // Guides whose process lists reported questions take the redesigned layout: no source link above the end of the page,
@@ -2496,6 +2497,28 @@ test.describe('seo-ssr', () => {
         );
       }
     }
+  });
+
+  test('a free coding task names its first company in the strip and keeps the other companies and their report links for Premium', async ({ request }) => {
+    // The task-page gating rule: a visitor reads one company; the strip is the page's one place for the reports, as
+    // on the lock page, so no reports block repeats them half locked.
+    const html = await readRawHtml(request, '/javascript/coding/js-debounce');
+    expect(normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '')).not.toContain('noindex');
+    expect(html).toContain('data-testid="company-strip"');
+    expect(html).not.toContain('data-testid="question-sources"');
+    // normalizeText lowercases, so every expectation below is lowercase too.
+    const readable = normalizeText(readableVisitorText(html));
+    expect(readable).toMatch(/reported in interviews at google and \w+ more companies/);
+    for (const name of ['netflix', 'waymo', 'zalando', 'booking']) {
+      expect(readable, `${name} readable on the free task page`).not.toContain(name);
+    }
+    for (const locked of ['https://www.jointaro.com/', 'https://prachub.com/', 'https://enginebogie.com/', 'https://leetcode.com/discuss/interview-experience/5501338/']) {
+      expect(html, `report link ${locked} on the free task page`).not.toContain(`href="${locked}`);
+    }
+    expect(html).not.toContain('href="/companies/netflix/preview"');
+    // The open company's guide keeps its link from the task in the server-rendered strip.
+    expect(html).toContain('href="/companies/google/preview"');
+    expect(readable).toContain('google frontend interview questions');
   });
 
   test('rewritten premium system designs expose exact SEO and schema without leaking the answer', async ({ request }) => {

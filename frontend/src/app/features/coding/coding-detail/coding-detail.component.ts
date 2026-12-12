@@ -63,14 +63,13 @@ import { publicQuestionHref } from '../../../core/utils/public-question-link.uti
 import { practiceProgressText } from '../../../core/utils/practice-session.util';
 import { splitterKeyRatio } from '../../../core/utils/splitter-keys.util';
 import { sanitizeRedirectTarget } from '../../../core/utils/redirect.util';
-import { QuestionSourcesComponent } from '../../../shared/components/question-sources/question-sources.component';
-import { CompanyStripComponent } from '../../../shared/components/company-strip/company-strip.component';
+import { CompanyStripComponent, type CompanyStripMode } from '../../../shared/components/company-strip/company-strip.component';
 import { PremiumTaskCardComponent, type PremiumTaskCardPlans } from '../../../shared/components/premium-task-card/premium-task-card.component';
 import type { TaskEvidence } from '../../../core/models/task-evidence.model';
 import { TaskEvidenceService } from '../../../core/services/task-evidence.service';
 import { checkNames } from '../../../core/utils/check-names.util';
 import { numberWord } from '../../../core/utils/task-evidence.util';
-import { buildQuestionSourceCitations, normalizeQuestionSources } from '../../../core/utils/question-sources.util';
+import { buildQuestionSourceCitations } from '../../../core/utils/question-sources.util';
 import { ConsoleEntry, ConsoleLoggerComponent, TestResult } from '../console-logger/console-logger.component';
 
 import type { Tech } from '../../../core/models/user.model';
@@ -190,7 +189,8 @@ type LockedPath = {
 
 /** Where on a lock page a Premium call to action was taken: the task card, the editor lock, the footer or the company strip. */
 type LockedCtaPlacement = 'card' | 'overlay' | 'footer' | 'strip';
-type PremiumGateContext = 'coding_locked' | 'coding_rehearsal';
+/** coding_companies: the company evidence on a task the visitor can open, whose other companies are Premium. */
+type PremiumGateContext = 'coding_locked' | 'coding_rehearsal' | 'coding_companies';
 
 const LOCKED_TECH_LABELS: Record<string, string> = {
   javascript: 'JavaScript',
@@ -216,7 +216,6 @@ const SEO_DESCRIPTION_MAX_LEN = 240;
         CommonModule, RouterModule,
         MonacoEditorComponent, ConsoleLoggerComponent, FooterComponent, GithubStarCtaComponent,
         CodingJsPanelComponent, CodingWebPanelComponent, CodingFrameworkPanelComponent,
-        QuestionSourcesComponent,
         CompanyStripComponent,
         PremiumTaskCardComponent,
         LoginRequiredDialogComponent,
@@ -260,18 +259,24 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     annual: premiumPlanCents(this.lockedPlanDetails(), this.lockedRegionalPricing(), 'annual'),
   }));
   private readonly taskEvidence = inject(TaskEvidenceService);
-  /** The companies behind a locked task: undefined while the record is on its way, null when no company tags it. */
+  /** The companies behind a task: undefined while the record is on its way, null when no company tags it. */
   lockedEvidence = signal<TaskEvidence | null | undefined>(undefined);
   private lockedEvidenceSub?: Subscription;
   lockedStripExpanded = signal(false);
+  /**
+   * A task the reader can open shows its companies as the lock page does: a visitor sees the first company open and
+   * the rest under the Premium lock, a Premium member sees them all. The server renders the visitor's view, so a
+   * member's view arrives after hydration and the two trees never have to match.
+   */
+  companyStripMode = computed<CompanyStripMode>(() =>
+    this.browserViewReady() && isProActive(this.auth.user()) ? 'member' : 'visitor');
+
   private lockedViewTrackedId: string | null = null;
   private readonly analytics = inject(AnalyticsService);
 
   tech!: Tech;
   kind: Kind = 'coding';
   question = signal<Question | null>(null);
-  /** Public interview reports behind this practice question (empty for most of the catalog). */
-  sources = computed(() => normalizeQuestionSources(this.question()?.sources));
   questionHeading = computed(() => {
     const q = this.question();
     return String(q?.seo?.h1 || q?.title || '').trim();
@@ -1282,7 +1287,8 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
 
     // A lock page names Premium's price; the checkout config then brings the visitor's regional one.
     effect(() => {
-      if (!this.locked() || !this.isBrowser || this.lockedPricingRequested) return;
+      const visitorEvidence = this.companyStripMode() === 'visitor' && !!this.lockedEvidence()?.companies.length;
+      if (!(this.locked() || visitorEvidence) || !this.isBrowser || this.lockedPricingRequested) return;
       this.lockedPricingRequested = true;
       void this.billingCheckout.getCheckoutConfig()
         .then((config) => {
@@ -3433,12 +3439,15 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     }
   }
 
-  /** The companies behind a locked task, for the strip and the card; a task a member or a free unlock opens needs none. */
+  /**
+   * The companies behind a task, for the strip and the lock card. A locked task always asks, since its record also
+   * carries the facts the lock page shows; an open task asks only when a company tags it.
+   */
   private loadLockedEvidence(q: Question, loadSeq: number): void {
     this.lockedEvidenceSub?.unsubscribe();
     this.lockedEvidenceSub = undefined;
     this.lockedStripExpanded.set(false);
-    if (!isQuestionLockedForTier(q, this.auth.user())) {
+    if (!isQuestionLockedForTier(q, this.auth.user()) && (this.demoMode || !q.companies?.length)) {
       this.lockedEvidence.set(null);
       return;
     }

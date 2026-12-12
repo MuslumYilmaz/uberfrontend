@@ -1305,6 +1305,11 @@
   border-radius: 12px;
   background: color-mix(in srgb, var(--uf-surface) 86%, transparent);
 }
+/* On a task the reader can open, the strip sits between the level line and the byline. */
+.detail-company-strip {
+  display: block;
+  margin-bottom: 8px;
+}
 .locked-meta {
   margin: 8px 0 14px;
   font-size: 12px;
