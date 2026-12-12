@@ -1,0 +1,52 @@
+{
+  "id": "js-flow-steps-in-order",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "78bc353d7db72a9331c9d7bb82dbae873caea60b0b88e3c6a78bd342bc7c5fee",
+  "pageHash": "00cf04ff16677c579856f110c7f0045ca5b9ba0edc307d4b7ecd5083fae838ff",
+  "checksHash": "0c9d63f2270ad1fc058d85eef8343f799d636f2c887f9af348e27f176797cdec",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 1,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

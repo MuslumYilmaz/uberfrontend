@@ -52,8 +52,8 @@
             "snippet": "callback(value);"
           },
           "why": "The loop ends only after the last step called next, so the callback gets the final value. A flow with no steps gets undefined without a special case.",
-          "alternative": "Call the callback from inside the last step's next.",
-          "tradeoff": "It works, but the empty flow then needs its own branch."
+          "alternative": "Hand the callback to the last step as its next.",
+          "tradeoff": "The callback then runs again for every extra call to that next, and the empty flow needs its own branch."
         }
       ]
     },
@@ -81,7 +81,7 @@
             "lineEnd": 25,
             "snippet": "if (called) {"
           },
-          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored.",
+          "why": "Each step gets a new next with its own flag, so the first call wins and every later call from that step is ignored. The last step gets one too, so the callback runs once.",
           "alternative": "One flag on the run, reset when a step starts.",
           "tradeoff": "A late second call from an earlier step would find the flag reset by a later step and move the flow on again."
         },

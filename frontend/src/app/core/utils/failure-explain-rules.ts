@@ -10588,7 +10588,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: "Start each step from the previous step's next, and keep each run to itself",
       why: buildProgressAwareWhy(snapshot, 'The failing checks follow one run step by step: when each step starts, which call to next counts, and whether two runs of one flow stay apart.'),
       actions: [
-        "Start a step only from the previous step's next, and ignore every call to a step's next after its first.",
+        "Start a step only from the previous step's next, and ignore every call to a step's next after its first, the last step's included, so the callback runs once.",
         'Keep the step index and the value in variables of the run, not on this, and copy the steps when execute starts.',
         'Start the next step from a microtask, so thousands of steps that call next at once do not nest on the stack.',
       ],
