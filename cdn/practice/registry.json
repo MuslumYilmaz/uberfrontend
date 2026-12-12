@@ -4613,6 +4613,27 @@
     "assetRef": "questions/javascript/coding.json#js-dubbing-review-status"
   },
   {
+    "id": "js-group-equivalence-classes",
+    "family": "question",
+    "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
+    "route": "/javascript/coding/js-group-equivalence-classes",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Split an array into groups of equivalent items when the only tool is a function that says whether two items belong together, keeping groups in order of first appearance and calling the test as few times as an equivalence relation allows.",
+    "tags": [
+      "algorithms",
+      "grouping",
+      "equality",
+      "arrays",
+      "higher-order-functions"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-group-equivalence-classes"
+  },
+  {
     "id": "js-escape-html",
     "family": "question",
     "title": "Escape HTML for Safe Text",

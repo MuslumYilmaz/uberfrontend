@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T12:51:53.899Z",
+  "generatedAt": "2026-12-12T05:29:54.792Z",
   "entries": [
     {
       "tech": "angular",
@@ -1272,6 +1272,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-group-by",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-group-equivalence-classes",
       "file": "javascript/coding.json"
     },
     {

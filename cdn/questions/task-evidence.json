@@ -5557,6 +5557,18 @@
         "to": "2024-08"
       }
     },
+    "javascript/js-group-equivalence-classes": {
+      "checks": {
+        "count": 12,
+        "first": "groups the items that the test calls equivalent"
+      },
+      "approaches": [
+        "Compare each item with the first member of each group",
+        "Peel off one group at a time"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

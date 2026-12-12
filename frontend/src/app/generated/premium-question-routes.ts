@@ -69,6 +69,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-frame-player-controller",
   "/javascript/coding/js-graph-reachability-and-odd-cycle",
   "/javascript/coding/js-group-by",
+  "/javascript/coding/js-group-equivalence-classes",
   "/javascript/coding/js-hash-map-class",
   "/javascript/coding/js-interval-toolkit",
   "/javascript/coding/js-islands-as-land-is-added",

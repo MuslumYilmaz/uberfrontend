@@ -1202,6 +1202,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
+    "route": "/javascript/coding/js-group-equivalence-classes",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Escape HTML for Safe Text",
     "route": "/javascript/coding/js-escape-html",
     "access": "free"

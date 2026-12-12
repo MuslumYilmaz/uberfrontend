@@ -10540,6 +10540,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-group-equivalence-classes-rules',
+    questionId: 'js-group-equivalence-classes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['at most one member', 'within the call limit', 'orders groups', 'if statement', 'falsy', 'unchanged', 'known by construction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-group-equivalence-classes-rules',
+      title: 'One call per existing group, groups in order of first appearance',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks count the calls to areEquivalent, compare the order of groups and members, and place every value, falsy ones included.'),
+      actions: [
+        'Count your calls: placing an item may call areEquivalent at most once for each group that already exists.',
+        'Append members and new groups at the end, and never sort the input or the result.',
+        'Use the result of areEquivalent as an if condition, and do not skip items that are falsy.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-group-equivalence-classes-default',
+    questionId: 'js-group-equivalence-classes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-group-equivalence-classes-default',
+      title: 'Start with the shape of the result',
+      why: buildProgressAwareWhy(snapshot, 'groupEquivalent returns a new array of groups, each a new array of the original items, and throws a TypeError for arguments it cannot use.'),
+      actions: [
+        'Return [] for an empty array and one group for a single item, before any comparison.',
+        'Throw a TypeError when items is not an array or areEquivalent is not a function, even for an empty array.',
+        'Put each item into the group of an item it is equivalent to, or into a new group.',
+      ],
+      confidence: 0.72,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
