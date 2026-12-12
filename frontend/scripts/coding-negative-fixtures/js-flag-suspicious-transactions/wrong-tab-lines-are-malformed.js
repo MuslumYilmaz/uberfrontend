@@ -1,5 +1,5 @@
 // Wrong: treats only lines of spaces as blank, so a line of tabs lands in malformed instead of being skipped.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: skips blank lines but counts them, and leaves malformed lines out of the rules
 const WINDOW_MINUTES = 60;
 const WHOLE_NUMBER = /^\d+$/;
 const AMOUNT = /^\d+(\.\d+)?$/;

@@ -1,5 +1,6 @@
 // Wrong: does not trim the fields.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: puts a line with the wrong number of fields, or an empty name or location, in malformed as written
+// Fails: skips blank lines but counts them, and leaves malformed lines out of the rules
 // Fails: trims spaces around fields and accepts Windows line endings
 const WINDOW_MINUTES = 60;
 const WHOLE_NUMBER = /^\d+$/;

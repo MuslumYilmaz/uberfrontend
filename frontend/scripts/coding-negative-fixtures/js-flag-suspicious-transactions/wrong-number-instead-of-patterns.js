@@ -1,5 +1,6 @@
 // Wrong: checks numbers with Number and NaN, so an empty amount, '1.5', '-5' and '0x1F' pass.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: puts a line whose minute is not a whole number of 0 or more, or whose amount is not plain digits, in malformed
+// Fails: skips blank lines but counts them, and leaves malformed lines out of the rules
 const WINDOW_MINUTES = 60;
 const WHOLE_NUMBER = /^\d+$/;
 const AMOUNT = /^\d+(\.\d+)?$/;

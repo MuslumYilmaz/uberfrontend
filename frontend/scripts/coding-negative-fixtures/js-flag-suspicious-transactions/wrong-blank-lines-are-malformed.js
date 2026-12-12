@@ -1,5 +1,5 @@
 // Wrong: reports blank lines as malformed.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: skips blank lines but counts them, and leaves malformed lines out of the rules
 // Fails: trims spaces around fields and accepts Windows line endings
 // Fails: throws a TypeError for a log that is not a string or a limit that is not a finite number
 const WINDOW_MINUTES = 60;

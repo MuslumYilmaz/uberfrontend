@@ -1,5 +1,5 @@
 // Wrong: reads the amount with Number after ruling out empty and hexadecimal text, so 1e3, .5 and 5. pass as amounts.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: puts a line whose minute is not a whole number of 0 or more, or whose amount is not plain digits, in malformed
 const WINDOW_MINUTES = 60;
 const WHOLE_NUMBER = /^\d+$/;
 const isAmount = (text) => text !== '' && !/^0x/i.test(text) && Number(text) >= 0;

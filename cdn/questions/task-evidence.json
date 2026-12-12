@@ -5595,7 +5595,7 @@
     },
     "javascript/js-flag-suspicious-transactions": {
       "checks": {
-        "count": 12,
+        "count": 14,
         "first": "flags an amount over the limit, and not an amount equal to it"
       },
       "approaches": [

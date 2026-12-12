@@ -1,5 +1,7 @@
 // Wrong: leaves malformed lines out without reporting them.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: puts a line with the wrong number of fields, or an empty name or location, in malformed as written
+// Fails: puts a line whose minute is not a whole number of 0 or more, or whose amount is not plain digits, in malformed
+// Fails: skips blank lines but counts them, and leaves malformed lines out of the rules
 // Fails: trims spaces around fields and accepts Windows line endings
 // Fails: agrees with flags known by construction on a generated log
 const WINDOW_MINUTES = 60;

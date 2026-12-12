@@ -1,5 +1,5 @@
 // Wrong: reports a line with a negative or fractional minute as malformed but keeps it as a transaction, so it still flags the same person elsewhere.
-// Fails: returns malformed lines separately with their line numbers, and skips blank lines
+// Fails: skips blank lines but counts them, and leaves malformed lines out of the rules
 const WINDOW_MINUTES = 60;
 const WHOLE_NUMBER = /^\d+$/;
 const AMOUNT = /^\d+(\.\d+)?$/;
