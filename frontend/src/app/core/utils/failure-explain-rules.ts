@@ -10809,7 +10809,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function.',
         'Keep the values in an array and their positions in a Map, and make insert and size work first.',
-        'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast.',
+        'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast, for strings as well as numbers.',
       ],
       confidence: 0.72,
     }),
