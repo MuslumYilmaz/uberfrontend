@@ -3,9 +3,9 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "2fa73ce3766a05f1b517f706cce9e09a41c0ac721888579e360ee672cbd5c928",
-  "pageHash": "f03abdc5bb9c3af1b248612576adcfe00ba70a1026b67a444edb6b525fa1b6e4",
-  "checksHash": "13628e6d3a18c289643f2290d5e55047b5f3c0ea71b37e3d401fd7003adea721",
+  "hash": "abc9b5361dc9ff420a5cee6842e9985d43f9097ffaf1779f94edb4a522374ff1",
+  "pageHash": "ec05e7a593fb44c337d3ceeaa8636461ab32f2a740d1fe11e594f32514637abc",
+  "checksHash": "6c5a6660faf584e71ee98bafbc455adbfbaee282a40c2169c99b6cc4af90baa9",
   "reviewedAt": "2026-12-12",
   "mode": "full",
   "result": "needs-attention",
@@ -16,7 +16,7 @@
     "A4": "review",
     "A5": "pass",
     "B1": "pass",
-    "B2": "review",
+    "B2": "pass",
     "B3": "pass",
     "B4": "review",
     "B5": "pass",
@@ -37,8 +37,8 @@
       "passedAllChecks": 1
     },
     "A4": {
-      "count": 3,
-      "passedAllChecks": 3
+      "count": 2,
+      "passedAllChecks": 2
     }
   },
   "models": {

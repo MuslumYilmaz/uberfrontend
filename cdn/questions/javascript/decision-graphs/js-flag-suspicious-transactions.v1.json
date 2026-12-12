@@ -15,7 +15,7 @@
             "lineEnd": 30,
             "snippet": "if (text.trim() === '') {"
           },
-          "why": "A trailing line break leaves an empty last line. It is not a transaction, and the line numbers after a blank line must still match the log.",
+          "why": "A trailing line break leaves an empty last line, and a line of spaces or tabs is just as empty. Neither is a transaction, and the line numbers after a blank line must still match the log.",
           "alternative": "Remove blank lines before numbering.",
           "tradeoff": "The numbers would no longer point at the right lines of the log."
         },
