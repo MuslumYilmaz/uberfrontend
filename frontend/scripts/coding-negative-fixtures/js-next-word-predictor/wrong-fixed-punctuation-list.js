@@ -1,5 +1,5 @@
 // Wrong: strips only a fixed list of ASCII punctuation from the edges, so [draft], wait… and “quoted” keep their brackets, ellipsis and curly quotes.
-// Fails: compares words without case and ignores punctuation at their edges
+// Fails: compares words without case and strips punctuation and symbols at their edges
 // A fixed list of ASCII punctuation.
 const EDGE_PUNCTUATION = /^[.,;:!?"'()\-]+|[.,;:!?"'()\-]+$/g;
 const HAS_WORD_CHARACTER = /[\p{L}\p{N}]/u;

@@ -1,5 +1,5 @@
 // Wrong: removes punctuation inside words too, so don't becomes dont.
-// Fails: compares words without case and ignores punctuation at their edges
+// Fails: compares words without case and strips punctuation and symbols at their edges
 const EDGE_PUNCTUATION = /[^\p{L}\p{N}]+/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.

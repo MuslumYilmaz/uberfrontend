@@ -6579,7 +6579,7 @@
       "algorithms"
     ],
     "access": "free",
-    "estimatedMinutes": 18,
+    "estimatedMinutes": 20,
     "updatedAt": "2026-12-12",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-next-word-predictor"

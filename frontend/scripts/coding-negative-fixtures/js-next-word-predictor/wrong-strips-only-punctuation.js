@@ -1,4 +1,5 @@
 // Wrong: strips only punctuation from the edges, so a token of symbols such as + or © stays a word.
+// Fails: compares words without case and strips punctuation and symbols at their edges
 // Fails: splits words on any run of whitespace, such as tabs, line breaks or a no-break space, and skips tokens with no letters or digits
 const EDGE_PUNCTUATION = /^\p{P}+|\p{P}+$/gu;
 
