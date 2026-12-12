@@ -1,0 +1,52 @@
+{
+  "id": "js-next-word-predictor",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "a2791c638b158402677b22ec56a2ef9cdaaf3d059b14e1356cccc1734661a4de",
+  "pageHash": "b9bc25f6dfd1992704e54659022820d95a8c2879e16748438f6aaae14d08e02a",
+  "checksHash": "0c999a401826ae3b29024c4d837b1f97bb69352f56ed5cf86b62428ccca2c7d8",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

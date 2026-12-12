@@ -3,8 +3,8 @@
 // Fails: never links the last word of one sentence to the first word of the next
 // Fails: splits words on any run of spaces, tabs or line breaks, and skips tokens with no letters or digits
 // Fails: answers from its own training only, unaffected by later changes to the sentences
-// Fails: agrees with counts known by construction on a generated corpus
-// Fails: builds from 20,000 sentences and answers 10,000 queries well under a second
+// Fails: predicts the expected follower for every word of a generated corpus
+// Fails: builds from 20,000 sentences and answers 20,000 queries
 const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 
 // Lowercases a token and strips punctuation from its edges. '' means the token holds no word.

@@ -9,13 +9,13 @@
       "nodes": [
         {
           "id": "d1-normalize-the-edges",
-          "title": "Lowercase, and strip punctuation from the edges only",
+          "title": "Lowercase, and strip what is not a letter or digit from the edges only",
           "anchor": {
             "lineStart": 5,
             "lineEnd": 5,
             "snippet": "return token.toLowerCase().replace(EDGE_PUNCTUATION, '');"
           },
-          "why": "Hello, and hello become one word, while the apostrophe inside don't stays. Unicode letter and digit classes keep words in any script, so Ça matches ça.",
+          "why": "Hello, and hello become one word, while the apostrophe inside don't stays. Unicode letter and digit classes keep words in any script, so Ça matches ça and été keeps its accents, while a token of symbols such as + or © ends up empty and is skipped.",
           "alternative": "Remove every character that is not a to z.",
           "tradeoff": "Turns don't into dont and deletes Ç entirely."
         },
@@ -39,7 +39,7 @@
             "lineEnd": 27,
             "snippet": "counts.set(words[i + 1], (counts.get(words[i + 1]) ?? 0) + 1);"
           },
-          "why": "A Map keeps followers in the order they first appeared and treats any string as an ordinary key.",
+          "why": "A Map keeps followers in the order they first appeared and treats any string as an ordinary key, so a trained constructor counts like any other word.",
           "alternative": "A plain object of counts.",
           "tradeoff": "Inherited keys such as constructor answer for unknown words, and keys such as 10 and 2 iterate in numeric order, which breaks the tie rule."
         },

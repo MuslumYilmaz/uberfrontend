@@ -10715,8 +10715,8 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Turn each sentence into clean words first',
       why: buildProgressAwareWhy(snapshot, 'The failing checks mix cases, punctuation, extra whitespace and tokens that hold no word.'),
       actions: [
-        'Split on runs of whitespace, lowercase each token, and strip punctuation from its edges only, so don\'t keeps its apostrophe.',
-        'Drop tokens that end up empty, such as a dash or !!!.',
+        'Split on runs of whitespace, lowercase each token, and strip every character that is not a letter or digit from its edges only, so don\'t keeps its apostrophe and été keeps its accents.',
+        'Drop tokens that end up empty, such as a dash, !!!, + or ©.',
         'Normalize the word passed to predict the same way before looking it up.',
       ],
       confidence: 0.82,
@@ -10728,7 +10728,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['most often followed', 'first came after', 'never saw', 'first word of the next', 'own training', 'known by construction']),
+      anyFailingTestNameIncludes(snapshot, ['most often followed', 'first came after', 'never saw', 'first word of the next', 'own training', 'generated corpus']),
     buildHint: (snapshot) => ({
       ruleId: 'js-next-word-predictor-counts',
       title: 'Count followers per word, inside each sentence',
@@ -10736,7 +10736,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Count pairs of neighbouring words within one sentence only, never across two sentences.',
         'Keep each word\'s followers in a Map, which remembers the order they first appeared, and on a tie keep the earlier one.',
-        'Do all the counting when the predictor is built, in Maps, so constructor is an unknown word and later changes to the array do not matter.',
+        'Do all the counting when the predictor is built, in Maps, so constructor is an ordinary word, trained or not, and later changes to the array do not matter.',
       ],
       confidence: 0.84,
     }),
