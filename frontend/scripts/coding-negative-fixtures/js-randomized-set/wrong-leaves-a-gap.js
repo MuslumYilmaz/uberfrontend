@@ -6,7 +6,7 @@
 // Fails: throws a RangeError from getRandom on an empty set, also after removing everything
 // Fails: calls the random source once per pick, and never from insert, remove or an empty set
 // Fails: gives each value an equal share of many draws
-// Fails: handles 200,000 mixed operations on up to 20,000 values in well under a second
+// Fails: handles 200,000 mixed operations on up to 20,000 values, then 100,000 removals from the last value back
 export default class RandomizedSet {
   // Every value once, with no gaps, so a random position is a fair pick.
   #values = [];

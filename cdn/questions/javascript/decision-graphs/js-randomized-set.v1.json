@@ -17,7 +17,7 @@
           },
           "why": "The array gives a random position in O(1), and the Map finds where a value sits in O(1). A Map compares keys like a Set, so 1 and '1' stay apart.",
           "alternative": "A Set alone, or an array alone.",
-          "tradeoff": "A Set has no positions, so getRandom must walk it. An array alone needs indexOf to find a value, which is O(n)."
+          "tradeoff": "A Set has no positions, so getRandom must walk it. An array alone needs indexOf to find a value, which is O(n): 100,000 removals from the last value back then take seconds."
         },
         {
           "id": "d2-fill-the-gap",
@@ -51,7 +51,7 @@
             "lineEnd": 47,
             "snippet": "return this.#values[Math.floor(this.#random() * this.#values.length)];"
           },
-          "why": "Math.floor(random() * size) splits [0, 1) into equal shares for positions 0 to size - 1, so every value is equally likely.",
+          "why": "Math.floor(random() * size) splits [0, 1) into equal shares for positions 0 to size - 1, so every value is equally likely. Share k starts exactly at k / size, so any other formula moves some picks to a neighbour.",
           "alternative": "Math.round(random() * (size - 1)).",
           "tradeoff": "The first and last positions get half a share each."
         }
