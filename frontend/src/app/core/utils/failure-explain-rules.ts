@@ -10912,7 +10912,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 90,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'next load', 'cannot be read']),
+      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'next load', 'cannot be read', 'not a list']),
     buildHint: (snapshot) => ({
       ruleId: 'react-watchlist-change-request-change-request',
       title: 'Keep the watched symbols in watch order, and save them in an effect',

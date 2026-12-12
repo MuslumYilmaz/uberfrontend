@@ -1,0 +1,52 @@
+{
+  "id": "react-watchlist-change-request",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "dfe4c7bea68d489b97dfe5d990b05c398dbb285d69bee36188e2715527e70ad7",
+  "pageHash": "51ff035a64f4bcff60d23fbc1ceef1cb7b52bf451d9701de764142efd6fcdb79",
+  "checksHash": "aabc0bc06c72c1c86ba85befccb8f6e5c9b0a62a68bf22e23bde1423b1bfc226",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}
