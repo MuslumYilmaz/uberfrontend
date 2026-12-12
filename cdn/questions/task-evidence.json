@@ -8326,8 +8326,8 @@
     },
     "react/react-game-of-life-board": {
       "checks": {
-        "count": 7,
-        "first": "Shows a 6 by 8 board of cell buttons at generation 0"
+        "count": 8,
+        "first": "Shows a 6 by 8 board of cell buttons"
       },
       "approaches": [
         "Keep the board in state and replace it on every change"

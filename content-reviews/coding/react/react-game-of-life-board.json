@@ -1,0 +1,52 @@
+{
+  "id": "react-game-of-life-board",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "10ae98a1e30dd2ec4d4ee69194058c8583470569329db976691fd3c19f124954",
+  "pageHash": "467071630655661b81f4c4c7bb5a3d4b39cb07e7e0374bfcdfc9e062fc12a534",
+  "checksHash": "e766651b79c970a58543d073b0b7f2c1248f512fb715422f8212bf653a0d3862",
+  "reviewedAt": "2026-12-12",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "review",
+    "C1": "review",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

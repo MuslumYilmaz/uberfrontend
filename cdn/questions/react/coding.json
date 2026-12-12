@@ -49238,9 +49238,9 @@
     "title": "Game of Life Board With a Next Step and Cell Toggles",
     "type": "coding",
     "technology": "react",
-    "difficulty": "intermediate",
+    "difficulty": "easy",
     "importance": 3,
-    "estimatedMinutes": 30,
+    "estimatedMinutes": 20,
     "tags": [
       "react",
       "state",
@@ -49251,7 +49251,7 @@
       "typescript"
     ],
     "description": {
-      "summary": "Build the React front end of Conway's Game of Life around a given next-generation function: a board drawn once from a random source, a Next button, cells that toggle on click and a Randomize button. The checks fix Math.random, so the same boards come up on every run. Concepts: react, state, lazy initial state, immutable updates, toggle buttons.",
+      "summary": "Build the React front end of Conway's Game of Life around a given next-generation function: a board drawn once from a random source, a Next button, cells that toggle on click and a Randomize button. The checks fix Math.random, so the same boards come up on every run. Concepts: react, state, event handlers, toggle buttons.",
       "specs": {
         "requirements": [
           "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `ROWS` (6), `COLS` (8), `randomBoard` and `nextGeneration` are given, with the markup: a `.generation` line, a `.next` and a `.randomize` button, and an empty `.board`.",
@@ -49268,14 +49268,12 @@
           "Randomize after a step shows a new board at Generation 0."
         ],
         "implementationNotes": [
-          "The checks fix `Math.random`, so `randomBoard` draws the same boards on every run: the first board on the first render and a second one on the first Randomize. A board drawn on every render uses up those numbers, and Randomize then shows a different board.",
-          "The checks read `data-alive`, `aria-pressed` and `aria-label` on the `.cell` buttons in order, click cells by position and by name, and read `.generation`.",
-          "Give React a new board for every change: it skips the render when the state is the same array, even if cells inside it changed."
+          "The checks fix `Math.random`, so `randomBoard` draws the same boards on every run: the first board on the first render and a new one on each Randomize. Different checks fix different numbers. A board drawn on every render uses up those numbers, and Randomize then shows a different board.",
+          "The checks read `data-alive`, `aria-pressed` and `aria-label` on the `.cell` buttons in order, click cells by position and by name, and read `.generation`."
         ],
         "techFocus": [
-          "Lazy initial state",
-          "Immutable updates to a grid",
-          "Updater functions",
+          "State drawn from a random source",
+          "Grid state and click handlers",
           "Toggle buttons with aria-pressed"
         ]
       }
@@ -49283,7 +49281,7 @@
     "frameworkTests": [
       {
         "id": "life-board-size",
-        "name": "Shows a 6 by 8 board of cell buttons at generation 0",
+        "name": "Shows a 6 by 8 board of cell buttons",
         "steps": [
           {
             "type": "mockRandom",
@@ -49364,11 +49362,6 @@
             "type": "expectCount",
             "selector": ".board button.cell",
             "count": 48
-          },
-          {
-            "type": "expectText",
-            "selector": ".generation",
-            "text": "Generation 0"
           }
         ]
       },
@@ -49381,54 +49374,54 @@
             "values": [
               0.5,
               0.5,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.1,
-              0.1,
-              0.1,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.1,
-              0.1,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.1,
-              0.1,
-              0.9,
-              0.1,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.9,
-              0.1
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.29,
+              0.29,
+              0.29,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.29,
+              0.29,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.29,
+              0.29,
+              0.31,
+              0.29,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.31,
+              0.29
             ]
           },
           {
@@ -49524,6 +49517,147 @@
             "among": {
               "selector": ".board .cell[data-alive='false']"
             }
+          }
+        ]
+      },
+      {
+        "id": "life-first-board-other-draws",
+        "name": "The first board follows the random numbers, whatever they are",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 0,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 7,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 18,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 19,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 26,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 27,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 40,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 47,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 8,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 29,
+            "attribute": "data-alive",
+            "expected": "false"
           }
         ]
       },
@@ -50147,7 +50281,55 @@
               0.9,
               0.9,
               0.9,
-              0.9
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1
             ]
           },
           {
@@ -50237,6 +50419,105 @@
             "type": "expectAttribute",
             "selector": ".board .cell",
             "index": 29,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Randomize"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 0"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 0,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 7,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 18,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 19,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 26,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 27,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 40,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 47,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 1,
+            "attribute": "data-alive",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 10,
             "attribute": "data-alive",
             "expected": "false"
           }
@@ -50354,20 +50635,6 @@
             "index": 16,
             "attribute": "aria-pressed",
             "expected": "true"
-          },
-          {
-            "type": "expectExists",
-            "by": {
-              "role": "button",
-              "name": "Next"
-            }
-          },
-          {
-            "type": "expectExists",
-            "by": {
-              "role": "button",
-              "name": "Randomize"
-            }
           }
         ]
       }
