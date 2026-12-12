@@ -9743,6 +9743,29 @@
     "assetRef": "questions/react/coding.json#react-event-log-design-spec"
   },
   {
+    "id": "react-watchlist-change-request",
+    "family": "question",
+    "title": "Extend a React Watchlist: Search, Watch Toggles and a Change Request",
+    "route": "/react/coding/react-watchlist-change-request",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Extend a working React watchlist on a 35-minute clock: search by symbol or name, a Watch toggle passed down as props, then a change request for an ordered watched list, Clear, and saving in localStorage.",
+    "tags": [
+      "react",
+      "state",
+      "props",
+      "lifting-state",
+      "derived-state",
+      "hooks",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-watchlist-change-request"
+  },
+  {
     "id": "react-file-explorer",
     "family": "question",
     "title": "File Explorer Tree with Keyboard Navigation",

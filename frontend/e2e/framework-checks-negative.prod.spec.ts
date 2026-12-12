@@ -122,6 +122,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-form-and-table', 'premium'],
   ['react', 'react-weekly-calendar', 'premium'],
   ['react', 'react-game-of-life-board', 'premium'],
+  ['react', 'react-watchlist-change-request', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1271,6 +1272,22 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-toggle-counts-generation.tsx', fails: ['life-toggle', 'life-toggle-then-next'] },
   { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-keeps-generation.tsx', fails: ['life-randomize'] },
   { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-restores-first.tsx', fails: ['life-randomize'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-case-sensitive.tsx', fails: ['wl-search'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-untrimmed.tsx', fails: ['wl-search'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-includes-sector.tsx', fails: ['wl-search-not-sector'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-symbol-only.tsx', fails: ['wl-search', 'wl-search-not-sector'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-no-empty-message.tsx', fails: ['wl-search', 'wl-search-not-sector'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-watched-by-row-index.tsx', fails: ['wl-watch-while-filtered'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-count-visible-only.tsx', fails: ['wl-watch-while-filtered'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-no-aria-pressed.tsx', fails: ['wl-initial', 'wl-watch-toggle', 'wl-clear'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-list-in-table-order.tsx', fails: ['wl-watched-order', 'wl-saved'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-rewatch-keeps-old-place.tsx', fails: ['wl-watched-order'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-always-enabled.tsx', fails: ['wl-clear'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-leaves-rows-watched.tsx', fails: ['wl-clear'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unguarded.tsx', fails: ['wl-saved-unreadable'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unknown-kept.tsx', fails: ['wl-saved'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-not-saved.tsx', fails: ['wl-saved', 'wl-saved-unreadable'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-on-mount-only.tsx', fails: ['wl-saved', 'wl-saved-unreadable'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();
@@ -1329,8 +1346,14 @@ async function runChecks(page: Page, expectedCount: number): Promise<Array<{ nam
 }
 
 // angular-todo-broken.ts keeps its todos in a signal that the starter's template iterates as an array, so the preview
-// logs Angular's error on every render.
-test.use({ consoleErrorAllowlist: ['ERROR TypeError: newCollection\\[Symbol\\.iterator\\] is not a function'] });
+// logs Angular's error on every render. react-watchlist-saved-unguarded.tsx parses the saved list without a guard, so
+// the "not json" value that wl-saved-unreadable plants crashes its first render, and React logs the SyntaxError.
+test.use({
+  consoleErrorAllowlist: [
+    'ERROR TypeError: newCollection\\[Symbol\\.iterator\\] is not a function',
+    '"not json" is not valid JSON',
+  ],
+});
 
 test.describe('Fully checked framework tasks fail what misses their requirements', () => {
   test.describe.configure({ mode: 'parallel', timeout: 150_000 });

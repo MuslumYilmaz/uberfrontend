@@ -8335,6 +8335,17 @@
       "companies": [],
       "reportCount": 0
     },
+    "react/react-watchlist-change-request": {
+      "checks": {
+        "count": 9,
+        "first": "Opens with all eight instruments in order and nothing watched"
+      },
+      "approaches": [
+        "One array of watched symbols in the parent, everything else derived"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,

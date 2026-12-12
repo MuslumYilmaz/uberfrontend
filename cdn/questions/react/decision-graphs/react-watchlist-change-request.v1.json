@@ -1,0 +1,97 @@
+{
+  "questionId": "react-watchlist-change-request",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport './App.css';\n\n/** One instrument of the watchlist. The instruments, their prices and their changes are made up. */\nexport type Instrument = { symbol: string; name: string; sector: string; price: number; change: number };\n\nexport const INSTRUMENTS: Instrument[] = [\n  { symbol: 'QFS', name: 'Quillfeather Systems', sector: 'Technology', price: 182.4, change: 1.25 },\n  { symbol: 'HLB', name: 'Harborlight Bank', sector: 'Financials', price: 41.15, change: -0.4 },\n  { symbol: 'CFM', name: 'Copperfen Mining', sector: 'Materials', price: 23.8, change: 2.1 },\n  { symbol: 'BML', name: 'Brightmoor Labs', sector: 'Health Care', price: 67.05, change: -1.75 },\n  { symbol: 'SMS', name: 'Saltmarsh Shipping', sector: 'Industrials', price: 15.6, change: 0.35 },\n  { symbol: 'LGP', name: 'Lumengrid Power', sector: 'Utilities', price: 54.9, change: 0 },\n  { symbol: 'VRF', name: 'Valley Row Farms', sector: 'Consumer Staples', price: 33.25, change: 0.8 },\n  { symbol: 'ORF', name: 'Orbital Freight', sector: 'Industrials', price: 98.1, change: -0.65 },\n];\n\n/** A change in percent with its sign: +1.25%, -0.40% or 0.00%. */\nexport function formatChange(change: number): string {\n  return `${change > 0 ? '+' : ''}${change.toFixed(2)}%`;\n}\n\n/** The localStorage key that keeps the watched symbols between visits. */\nconst STORAGE_KEY = 'watchlist';\n\n/** The saved symbols that are still in the list, in their saved order. A value that cannot be read starts empty. */\nfunction loadWatched(): string[] {\n  try {\n    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');\n    if (!Array.isArray(saved)) return [];\n    const known = new Set(INSTRUMENTS.map((instrument) => instrument.symbol));\n    return [...new Set(saved.filter((symbol): symbol is string => typeof symbol === 'string' && known.has(symbol)))];\n  } catch {\n    return [];\n  }\n}\n\ntype InstrumentRowProps = {\n  instrument: Instrument;\n  watched: boolean;\n  onToggle: (symbol: string) => void;\n};\n\nexport function InstrumentRow({ instrument, watched, onToggle }: InstrumentRowProps) {\n  return (\n    <tr className=\"instrument\" data-symbol={instrument.symbol} data-watched={watched}>\n      <td className=\"symbol\">{instrument.symbol}</td>\n      <td className=\"name\">{instrument.name}</td>\n      <td className=\"sector\">{instrument.sector}</td>\n      <td className=\"price\">{instrument.price.toFixed(2)}</td>\n      <td className={instrument.change < 0 ? 'change down' : 'change up'}>{formatChange(instrument.change)}</td>\n      <td>\n        <button\n          type=\"button\"\n          className=\"watch\"\n          aria-label={`Watch ${instrument.symbol}`}\n          aria-pressed={watched}\n          onClick={() => onToggle(instrument.symbol)}\n        >\n          Watch\n        </button>\n      </td>\n    </tr>\n  );\n}\n\nexport default function App() {\n  const [query, setQuery] = useState('');\n  // The watched symbols in the order they were watched. The saved list is read once, on the first render.\n  const [watched, setWatched] = useState<string[]>(loadWatched);\n\n  useEffect(() => {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(watched));\n  }, [watched]);\n\n  const needle = query.trim().toLowerCase();\n  const visible = INSTRUMENTS.filter(\n    (instrument) => instrument.symbol.toLowerCase().includes(needle) || instrument.name.toLowerCase().includes(needle),\n  );\n\n  function toggle(symbol: string) {\n    setWatched((current) =>\n      current.includes(symbol) ? current.filter((watchedSymbol) => watchedSymbol !== symbol) : [...current, symbol],\n    );\n  }\n\n  return (\n    <main className=\"watchlist\">\n      <header className=\"watchlist-header\">\n        <h1>Watchlist</h1>\n        <p className=\"watch-count\">Watching {watched.length}</p>\n      </header>\n      <input\n        className=\"search\"\n        type=\"search\"\n        placeholder=\"Search by symbol or name\"\n        aria-label=\"Search by symbol or name\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <div className=\"table-wrap\">\n        <table className=\"instruments\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Symbol</th>\n              <th scope=\"col\">Name</th>\n              <th scope=\"col\">Sector</th>\n              <th scope=\"col\">Price</th>\n              <th scope=\"col\">Change</th>\n              <th scope=\"col\">\n                <span className=\"visually-hidden\">Watch</span>\n              </th>\n            </tr>\n          </thead>\n          <tbody>\n            {visible.map((instrument) => (\n              <InstrumentRow\n                key={instrument.symbol}\n                instrument={instrument}\n                watched={watched.includes(instrument.symbol)}\n                onToggle={toggle}\n              />\n            ))}\n          </tbody>\n        </table>\n      </div>\n      {visible.length === 0 && <p className=\"empty\">No instruments match your search.</p>}\n      <section className=\"watched\" aria-labelledby=\"watched-heading\">\n        <h2 id=\"watched-heading\">Watched</h2>\n        <ol className=\"watched-list\">\n          {watched.map((symbol) => (\n            <li key={symbol}>{symbol}</li>\n          ))}\n        </ol>\n        <button type=\"button\" className=\"clear-watched\" disabled={watched.length === 0} onClick={() => setWatched([])}>\n          Clear\n        </button>\n      </section>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-derived-rows",
+          "title": "The visible rows are filtered during render",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "const needle = query.trim().toLowerCase();"
+          },
+          "why": "The rows come from the query and the full list on every render, so no second list in state can fall out of step, and clearing the search shows every row again.",
+          "alternative": "Keep the filtered list in state and update it in the change handler or in an effect.",
+          "tradeoff": "A stored copy must be recomputed wherever the query or the data changes, and a missed path shows stale rows. Filtering eight rows costs nothing; for thousands, useMemo keeps the result between renders."
+        },
+        {
+          "id": "n2-symbols-in-order",
+          "title": "The watched state is an array of symbols in the parent",
+          "anchor": {
+            "lineStart": 70,
+            "lineEnd": 70,
+            "snippet": "const [watched, setWatched] = useState<string[]>(loadWatched);"
+          },
+          "why": "Symbols name the instruments whatever the search shows, the array order is the watch order that the change request asks for, and the count is its length.",
+          "alternative": "A Set of symbols, or a watched flag on each instrument.",
+          "tradeoff": "A Set also keeps insertion order and looks symbols up in O(1), but every update must copy it for React to see a change. A flag on each instrument loses the watch order: the list would follow the table."
+        },
+        {
+          "id": "n3-row-reports-clicks",
+          "title": "The row reports clicks and keeps no state",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "onClick={() => onToggle(instrument.symbol)}"
+          },
+          "why": "InstrumentRow renders what it is given and calls back with its symbol, so the parent holds the only copy and the count, the rows and the ordered list always agree.",
+          "alternative": "Keep a watched state inside each row.",
+          "tradeoff": "A row that the search hides unmounts and loses its state, and the parent cannot count or list what the rows hold."
+        },
+        {
+          "id": "n4-append-or-remove",
+          "title": "A toggle appends or removes the symbol",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "current.includes(symbol) ? current.filter((watchedSymbol) => watchedSymbol !== symbol) : [...current, symbol],"
+          },
+          "why": "A new watch goes to the end and an unwatch takes the symbol out, so a rewatched symbol goes last and the list follows the latest watches.",
+          "alternative": "Store a map from each symbol to true or false.",
+          "tradeoff": "Object keys keep the order of their first insertion, so a rewatched symbol returns to its old place, and unwatched symbols stay behind as false entries."
+        },
+        {
+          "id": "n5-read-defensively",
+          "title": "The saved list is read once and checked",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');"
+          },
+          "why": "A saved value can come from an older version, a cut-off write or a hand edit, so it is parsed inside try and kept only as an array of known symbols.",
+          "alternative": "Trust the saved value and parse it directly.",
+          "tradeoff": "One bad value then throws during the first render, and the page fails on every visit until the storage is cleared."
+        },
+        {
+          "id": "n6-effect-saves",
+          "title": "An effect saves every change",
+          "anchor": {
+            "lineStart": 73,
+            "lineEnd": 73,
+            "snippet": "localStorage.setItem(STORAGE_KEY, JSON.stringify(watched));"
+          },
+          "why": "The effect runs after each render in which watched changed, so the toggle, Clear and any later change are saved by one line, not by every handler.",
+          "alternative": "Save inside each handler that changes the list.",
+          "tradeoff": "Saving in the handlers skips the write after the first render, but every new way to change the list has to remember to save."
+        },
+        {
+          "id": "n7-disabled-clear",
+          "title": "Clear is disabled, not removed, when nothing is watched",
+          "anchor": {
+            "lineStart": 135,
+            "lineEnd": 135,
+            "snippet": "disabled={watched.length === 0}"
+          },
+          "why": "The button keeps its place, so nothing below it moves, and a disabled button shows every user that there is nothing to clear.",
+          "alternative": "Render Clear only when something is watched.",
+          "tradeoff": "A button that comes and goes moves the content below it and hides that clearing exists."
+        }
+      ]
+    }
+  }
+}

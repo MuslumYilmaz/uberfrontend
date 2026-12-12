@@ -10868,6 +10868,80 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-watchlist-change-request-search',
+    questionId: 'react-watchlist-change-request',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['search box filters', 'not sectors']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-search',
+      title: 'Filter the full list during render, by symbol or name only',
+      why: buildProgressAwareWhy(snapshot, 'The search checks type ms, HARBOR with spaces around it, a word that matches nothing, and sector words such as health.'),
+      actions: [
+        'Keep the search text in state, controlled with value and onChange.',
+        'Trim and lowercase it once, and keep an instrument when its lowercased symbol or name contains it. Leave the sector out.',
+        'When no instrument is left, render No instruments match your search. in a p.empty.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-watch',
+    questionId: 'react-watchlist-change-request',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['nothing watched', 'Watch marks', 'stay watched']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-watch',
+      title: 'Keep the watched symbols in App and pass each row what it needs',
+      why: buildProgressAwareWhy(snapshot, 'These checks click Watch QFS and the other Watch buttons by name, also while the search hides rows, and read aria-pressed, data-watched and .watch-count.'),
+      actions: [
+        'Store symbols, not row positions, so a watch survives any search.',
+        'Pass each InstrumentRow watched and onToggle, and render aria-pressed on the button and data-watched on the row from watched.',
+        'Show Watching N from all watched symbols, the hidden ones included.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-change-request',
+    questionId: 'react-watchlist-change-request',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'next load', 'cannot be read']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-change-request',
+      title: 'Keep the watched symbols in watch order, and save them in an effect',
+      why: buildProgressAwareWhy(snapshot, 'These checks watch, unwatch and rewatch, press Clear, start from a saved value, and read localStorage under watchlist.'),
+      actions: [
+        'Append a new watch to the end of the array and remove an unwatch, so a rewatch goes last; render the array as the ol.watched-list.',
+        'Clear sets the one watched state to an empty array, and is disabled while it is empty.',
+        'Read the saved value once inside try, keep only known symbols, and save JSON.stringify(watched) in an effect that depends on watched.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-default',
+    questionId: 'react-watchlist-change-request',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-default',
+      title: 'Start with the search, then the Watch buttons',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the .instrument rows in order; most also type into .search or click a Watch button.'),
+      actions: [
+        'Make .search controlled and filter the rows by symbol or name.',
+        'Keep the watched symbols in App and pass watched and onToggle to each InstrumentRow.',
+        'Then take the change request: the ordered list, Clear, and saving in localStorage.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -179,6 +179,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-transfer-list",
   "/react/coding/react-use-effect-once",
   "/react/coding/react-voice-service-wiring",
+  "/react/coding/react-watchlist-change-request",
   "/react/coding/react-webhook-deliveries-four-tasks",
   "/react/coding/react-weekly-calendar",
   "/react/trivia/react-phone-screen-search-bar-rehearsal",

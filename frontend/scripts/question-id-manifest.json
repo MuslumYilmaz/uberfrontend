@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T07:53:54.975Z",
+  "generatedAt": "2026-12-12T08:06:29.826Z",
   "entries": [
     {
       "tech": "angular",
@@ -2958,6 +2958,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-voice-service-wiring",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-watchlist-change-request",
       "file": "react/coding.json"
     },
     {

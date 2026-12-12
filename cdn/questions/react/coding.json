@@ -50405,5 +50405,747 @@
       "title": "React Game of Life: Board, Next Step, Cell Toggles",
       "description": "Build the Game of Life in React: a board drawn once with lazy state, a Next button that applies the rule, cells that toggle on click, and Randomize."
     }
+  },
+  {
+    "id": "react-watchlist-change-request",
+    "title": "Extend a React Watchlist: Search, Watch Toggles and a Change Request",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 35,
+    "tags": [
+      "react",
+      "state",
+      "props",
+      "lifting-state",
+      "derived-state",
+      "hooks",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Extend a small working React watchlist in about 35 minutes. The base task adds a search box that filters by symbol or name and a Watch toggle per row, passed down to a row component as props. Then a change request asks for the watched symbols in watch order with a Clear button, saved in localStorage between visits. Concepts: react, state, props, derived state, useEffect, localStorage.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. Aim to finish in about 35 minutes: the base task first, then the change request. `INSTRUMENTS` (eight made-up instruments), `formatChange` and an `InstrumentRow` component are given, and `App` already renders every row, a `.watch-count` line and a `.search` box.",
+          "Task 1: make `.search` a controlled input and show only the instruments whose symbol or name contains its text, ignoring case and spaces at either end. Sectors are not searched. When nothing matches, show `No instruments match your search.` in a `p.empty` below the table.",
+          "Task 2: keep the watched symbols in `App`. Pass each `InstrumentRow` whether its instrument is watched and a callback that toggles it. Its `.watch` button gets `aria-pressed` and its row gets `data-watched`, both `\"true\"` or `\"false\"`. `.watch-count` reads `Watching N` and counts the instruments the search hides too.",
+          "Change request, task 3: below the table, add a `section.watched` with an `ol.watched-list` of the watched symbols, one `li` each, in the order they were watched; a symbol watched again goes last. Add a `button.clear-watched` labelled `Clear` that unwatches everything and is disabled when nothing is watched.",
+          "Change request, task 4: after every change, save the watched symbols in `localStorage` under `watchlist` as a JSON array in watch order, and start from the saved list. Ignore a saved value that is not a JSON array, and any symbol that is not one of the eight."
+        ],
+        "expectedBehavior": [
+          "Typing ms shows QFS, SMS and VRF, and HARBOR with spaces around it shows HLB. Typing health shows the empty line, because sectors are not searched.",
+          "Watching QFS, then HLB while the search shows only HLB, reads Watching 2, and both rows are watched when the search is cleared.",
+          "Watching SMS, QFS and HLB, then unwatching and rewatching QFS, lists SMS, HLB, QFS.",
+          "With [\"HLB\",\"ZZZ\",\"QFS\"] saved, the page opens watching HLB and QFS."
+        ],
+        "implementationNotes": [
+          "The checks type into `.search`, click the Watch buttons by their names, such as `Watch QFS`, and read the `.instrument` rows in order with their `.symbol`, `data-watched` and `aria-pressed`, as well as `.watch-count`, `.empty`, `.watched-list li` and `.clear-watched`.",
+          "The preview keeps `localStorage` in memory for each run, so a reload starts empty. The checks put a saved value in place before the app starts and read what it saves.",
+          "Keep one copy of the watched state. A second copy for the list, or a flag kept in each row, has to be kept in step by hand."
+        ],
+        "techFocus": [
+          "Derived state",
+          "Lifting state up and props",
+          "Changing code you already wrote",
+          "useEffect and localStorage"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "wl-initial",
+        "name": "Opens with all eight instruments in order and nothing watched",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 0,
+            "text": "QFS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 7,
+            "text": "ORF"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 0"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 0,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 7,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 7,
+            "attribute": "data-watched",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "wl-search",
+        "name": "The search box filters by symbol or name, ignoring case and outer spaces",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "ms"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 0,
+            "text": "QFS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 1,
+            "text": "SMS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 2,
+            "text": "VRF"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "  HARBOR "
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 0,
+            "text": "HLB"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "zzz"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".empty",
+            "text": "No instruments match your search."
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "wl-search-not-sector",
+        "name": "The search matches symbols and names, not sectors",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "health"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".empty",
+            "text": "No instruments match your search."
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "materials"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".empty",
+            "text": "No instruments match your search."
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "Mining"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".instrument .symbol",
+            "index": 0,
+            "text": "CFM"
+          }
+        ]
+      },
+      {
+        "id": "wl-watch-toggle",
+        "name": "Watch marks a row as watched and counts it, and a second click unwatches it",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 0,
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 1,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 1,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 0,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 0"
+          }
+        ]
+      },
+      {
+        "id": "wl-watch-while-filtered",
+        "name": "Watched instruments stay watched while the search hides them, and the count includes them",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "HLB"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch HLB"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 2"
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": ""
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 1,
+            "attribute": "data-watched",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 2,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 2"
+          }
+        ]
+      },
+      {
+        "id": "wl-watched-order",
+        "name": "The watched list shows the symbols in the order they were watched",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch SMS"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch HLB"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".watched-list li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 0,
+            "text": "SMS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 1,
+            "text": "QFS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 2,
+            "text": "HLB"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".watched-list li",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 0,
+            "text": "SMS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 1,
+            "text": "HLB"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".watched-list li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 2,
+            "text": "QFS"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 3"
+          }
+        ]
+      },
+      {
+        "id": "wl-clear",
+        "name": "Clear empties the watched list and is disabled when nothing is watched",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".clear-watched",
+            "disabled": true
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch LGP"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch ORF"
+            }
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".clear-watched",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".clear-watched"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".watched-list li",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 0"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 5,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument .watch",
+            "index": 7,
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".clear-watched",
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "wl-saved",
+        "name": "Saved symbols come back on the next load without unknown ones, and every change is saved",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "watchlist": "[\"HLB\",\"ZZZ\",\"QFS\"]"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 2"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".watched-list li",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 0,
+            "text": "HLB"
+          },
+          {
+            "type": "expectText",
+            "selector": ".watched-list li",
+            "index": 1,
+            "text": "QFS"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 1,
+            "attribute": "data-watched",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 2,
+            "attribute": "data-watched",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch SMS"
+            }
+          },
+          {
+            "type": "expectStorage",
+            "key": "watchlist",
+            "value": "[\"HLB\",\"QFS\",\"SMS\"]"
+          },
+          {
+            "type": "click",
+            "selector": ".clear-watched"
+          },
+          {
+            "type": "expectStorage",
+            "key": "watchlist",
+            "value": "[]"
+          }
+        ]
+      },
+      {
+        "id": "wl-saved-unreadable",
+        "name": "A saved value that cannot be read starts an empty watchlist",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "watchlist": "not json"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": ".watch-count",
+            "text": "Watching 0"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".watched-list li",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch QFS"
+            }
+          },
+          {
+            "type": "expectStorage",
+            "key": "watchlist",
+            "value": "[\"QFS\"]"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-watchlist-change-request.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-watchlist-change-request"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-watchlist-change-request-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-watchlist-change-request.v1.json",
+    "premiumPreview": {
+      "summary": "Extend a working React watchlist on a 35-minute clock: search by symbol or name, a Watch toggle passed down as props, then a change request for an ordered watched list, Clear, and saving in localStorage.",
+      "learningOutcomes": [
+        "Derive a filtered list from state during render instead of storing a second copy.",
+        "Lift the watched state into the parent and give a row component only a value and a callback.",
+        "Choose a state shape that a change request can grow into, such as a list in watch order.",
+        "Save state with an effect and read it back defensively."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The search text and the watched symbols are the only state, both in App. The visible rows are filtered from the full list during render. The watched symbols are an array in watch order: the rows get a boolean and a callback, the count is its length, and the change request reads the same array for the ordered list and empties it for Clear. The saved list is read once, defensively, in the useState initializer, and an effect saves every change.",
+      "approaches": [
+        {
+          "title": "One array of watched symbols in the parent, everything else derived",
+          "prose": "1. `query` holds the search text, and the input is controlled with `value` and `onChange`.\n2. Render computes the visible rows: the query is trimmed and lowercased once, and an instrument stays when its symbol or name, lowercased, contains it. Sectors are not read. No match renders the `.empty` line.\n3. `watched` is an array of symbols in watch order. Symbols, not row positions, so a watch survives any search.\n4. Each `InstrumentRow` gets `watched` as a boolean and `onToggle`, and only reports clicks; it renders `aria-pressed` and `data-watched` from the boolean.\n5. `toggle` removes a watched symbol, or appends it, so a rewatch goes last. `.watch-count` is the array's length, hidden rows included.\n6. Change request: the ordered list maps the same array, and Clear sets it to `[]`, disabled while the array is empty. The base task's state shape already holds the order, so nothing else changes.\n7. `loadWatched` runs once, as the initializer, and keeps only an array of known symbols, inside `try`, so a bad saved value starts empty instead of failing the first render. An effect on `watched` saves every change, whichever handler made it.\n\n**Follow-ups an interviewer asks**\n- Sorting by a column: keep the sort key and direction in state and sort a copy after filtering, so watching and searching keep working.\n- A search that calls a server: debounce the text, cancel or ignore responses to older queries, and show loading and error states.\n- Live prices over a socket: keep prices in their own state keyed by symbol, so ticks re-render prices without touching the watched list.\n- Why the watched state lives in the parent: the count, the rows and the ordered list all read it, and a row that the search hides unmounts and would lose state of its own.",
+          "codeJs": "import React, { useEffect, useState } from 'react';\nimport './App.css';\n\n/** One instrument of the watchlist. The instruments, their prices and their changes are made up. */\nexport type Instrument = { symbol: string; name: string; sector: string; price: number; change: number };\n\nexport const INSTRUMENTS: Instrument[] = [\n  { symbol: 'QFS', name: 'Quillfeather Systems', sector: 'Technology', price: 182.4, change: 1.25 },\n  { symbol: 'HLB', name: 'Harborlight Bank', sector: 'Financials', price: 41.15, change: -0.4 },\n  { symbol: 'CFM', name: 'Copperfen Mining', sector: 'Materials', price: 23.8, change: 2.1 },\n  { symbol: 'BML', name: 'Brightmoor Labs', sector: 'Health Care', price: 67.05, change: -1.75 },\n  { symbol: 'SMS', name: 'Saltmarsh Shipping', sector: 'Industrials', price: 15.6, change: 0.35 },\n  { symbol: 'LGP', name: 'Lumengrid Power', sector: 'Utilities', price: 54.9, change: 0 },\n  { symbol: 'VRF', name: 'Valley Row Farms', sector: 'Consumer Staples', price: 33.25, change: 0.8 },\n  { symbol: 'ORF', name: 'Orbital Freight', sector: 'Industrials', price: 98.1, change: -0.65 },\n];\n\n/** A change in percent with its sign: +1.25%, -0.40% or 0.00%. */\nexport function formatChange(change: number): string {\n  return `${change > 0 ? '+' : ''}${change.toFixed(2)}%`;\n}\n\n/** The localStorage key that keeps the watched symbols between visits. */\nconst STORAGE_KEY = 'watchlist';\n\n/** The saved symbols that are still in the list, in their saved order. A value that cannot be read starts empty. */\nfunction loadWatched(): string[] {\n  try {\n    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');\n    if (!Array.isArray(saved)) return [];\n    const known = new Set(INSTRUMENTS.map((instrument) => instrument.symbol));\n    return [...new Set(saved.filter((symbol): symbol is string => typeof symbol === 'string' && known.has(symbol)))];\n  } catch {\n    return [];\n  }\n}\n\ntype InstrumentRowProps = {\n  instrument: Instrument;\n  watched: boolean;\n  onToggle: (symbol: string) => void;\n};\n\nexport function InstrumentRow({ instrument, watched, onToggle }: InstrumentRowProps) {\n  return (\n    <tr className=\"instrument\" data-symbol={instrument.symbol} data-watched={watched}>\n      <td className=\"symbol\">{instrument.symbol}</td>\n      <td className=\"name\">{instrument.name}</td>\n      <td className=\"sector\">{instrument.sector}</td>\n      <td className=\"price\">{instrument.price.toFixed(2)}</td>\n      <td className={instrument.change < 0 ? 'change down' : 'change up'}>{formatChange(instrument.change)}</td>\n      <td>\n        <button\n          type=\"button\"\n          className=\"watch\"\n          aria-label={`Watch ${instrument.symbol}`}\n          aria-pressed={watched}\n          onClick={() => onToggle(instrument.symbol)}\n        >\n          Watch\n        </button>\n      </td>\n    </tr>\n  );\n}\n\nexport default function App() {\n  const [query, setQuery] = useState('');\n  // The watched symbols in the order they were watched. The saved list is read once, on the first render.\n  const [watched, setWatched] = useState<string[]>(loadWatched);\n\n  useEffect(() => {\n    localStorage.setItem(STORAGE_KEY, JSON.stringify(watched));\n  }, [watched]);\n\n  const needle = query.trim().toLowerCase();\n  const visible = INSTRUMENTS.filter(\n    (instrument) => instrument.symbol.toLowerCase().includes(needle) || instrument.name.toLowerCase().includes(needle),\n  );\n\n  function toggle(symbol: string) {\n    setWatched((current) =>\n      current.includes(symbol) ? current.filter((watchedSymbol) => watchedSymbol !== symbol) : [...current, symbol],\n    );\n  }\n\n  return (\n    <main className=\"watchlist\">\n      <header className=\"watchlist-header\">\n        <h1>Watchlist</h1>\n        <p className=\"watch-count\">Watching {watched.length}</p>\n      </header>\n      <input\n        className=\"search\"\n        type=\"search\"\n        placeholder=\"Search by symbol or name\"\n        aria-label=\"Search by symbol or name\"\n        value={query}\n        onChange={(event) => setQuery(event.target.value)}\n      />\n      <div className=\"table-wrap\">\n        <table className=\"instruments\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Symbol</th>\n              <th scope=\"col\">Name</th>\n              <th scope=\"col\">Sector</th>\n              <th scope=\"col\">Price</th>\n              <th scope=\"col\">Change</th>\n              <th scope=\"col\">\n                <span className=\"visually-hidden\">Watch</span>\n              </th>\n            </tr>\n          </thead>\n          <tbody>\n            {visible.map((instrument) => (\n              <InstrumentRow\n                key={instrument.symbol}\n                instrument={instrument}\n                watched={watched.includes(instrument.symbol)}\n                onToggle={toggle}\n              />\n            ))}\n          </tbody>\n        </table>\n      </div>\n      {visible.length === 0 && <p className=\"empty\">No instruments match your search.</p>}\n      <section className=\"watched\" aria-labelledby=\"watched-heading\">\n        <h2 id=\"watched-heading\">Watched</h2>\n        <ol className=\"watched-list\">\n          {watched.map((symbol) => (\n            <li key={symbol}>{symbol}</li>\n          ))}\n        </ol>\n        <button type=\"button\" className=\"clear-watched\" disabled={watched.length === 0} onClick={() => setWatched([])}>\n          Clear\n        </button>\n      </section>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-12",
+    "seo": {
+      "title": "React Watchlist Change Request: Search, Watch, Saved State",
+      "description": "Extend a React watchlist in 35 minutes: search by symbol or name, Watch toggles passed as props, then a change request for watch order, Clear and saving."
+    }
   }
 ]
