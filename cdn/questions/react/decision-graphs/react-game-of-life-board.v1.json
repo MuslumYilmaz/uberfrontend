@@ -51,7 +51,7 @@
             "lineEnd": 58,
             "snippet": "setBoard(randomBoard(ROWS, COLS));"
           },
-          "why": "The random draw happens once per click, outside rendering, and the result goes into state. The generation goes back to 0 in the same click, and React batches the two updates into one render.",
+          "why": "The random draw happens once per click, outside rendering, and the result goes into state. The generation goes back to 0 in the same click, and React batches the two updates into one render. It calls randomBoard(ROWS, COLS) like the first draw, so the new board keeps 6 rows of 8.",
           "alternative": "Pass an updater: setBoard(() => randomBoard(ROWS, COLS)).",
           "tradeoff": "Updaters should be pure. Under StrictMode, React calls them twice in development to catch impure ones, so this updater would draw twice per click."
         },

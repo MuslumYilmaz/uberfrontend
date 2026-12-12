@@ -9862,7 +9862,7 @@
     "route": "/react/coding/react-game-of-life-board",
     "tech": "react",
     "difficulty": "easy",
-    "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once on the first render, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
+    "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once when the app starts, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
     "tags": [
       "react",
       "state",

@@ -1277,6 +1277,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-half-density.tsx', fails: ['life-randomize'] },
   { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-keeps-generation.tsx', fails: ['life-randomize'] },
   { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-restores-first.tsx', fails: ['life-randomize'] },
+  { framework: 'react', id: 'react-game-of-life-board', premium: true, fixture: 'react-life-randomize-swaps-rows-and-columns.tsx', fails: ['life-randomize'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-case-sensitive.tsx', fails: ['wl-search'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-untrimmed.tsx', fails: ['wl-search'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-includes-sector.tsx', fails: ['wl-search-not-sector'] },

@@ -10820,7 +10820,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['first render', 'random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws']),
+      anyFailingTestNameIncludes(snapshot, ['app starts', 'random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws']),
     buildHint: (snapshot) => ({
       ruleId: 'react-game-of-life-board-updates',
       title: 'Give React a new board on every change, and draw only when asked',
@@ -10828,7 +10828,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Draw the first board in a useState initializer, () => randomBoard(ROWS, COLS), so later renders do not call randomBoard.',
         'Update from the current board with setBoard((current) => ...), and return a new array: a board changed in place does not re-render.',
-        'Next adds 1 to the generation, a cell click leaves it as it is at any generation, and Randomize draws once with randomBoard(ROWS, COLS) and sets it back to 0.',
+        'Next adds 1 to the generation, a cell click leaves it as it is at any generation, and Randomize draws once with randomBoard(ROWS, COLS), rows first so the board stays 6 by 8, and sets it back to 0.',
       ],
       confidence: 0.8,
     }),

@@ -1,4 +1,4 @@
-// Wrong (task 1): randomBoard gets the columns first, so the board has 8 rows of 6.
+// Wrong (task 1): the first board comes from randomBoard with the columns first, so it has 8 rows of 6.
 import React, { useState } from 'react';
 import './App.css';
 
@@ -56,7 +56,7 @@ export default function App() {
   }
 
   function randomize() {
-    setBoard(randomBoard(COLS, ROWS));
+    setBoard(randomBoard(ROWS, COLS));
     setGeneration(0);
   }
 

@@ -49255,11 +49255,11 @@
       "specs": {
         "requirements": [
           "Work in `App` in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `ROWS` (6), `COLS` (8), `randomBoard` and `nextGeneration` are given, with the markup: a `.generation` line, a `.next` and a `.randomize` button, and an empty `.board`.",
-          "Task 1: keep the board and the generation in state. The first board comes from one call to `randomBoard(ROWS, COLS)` on the first render; later renders do not call it. The generation starts at 0 and shows as `Generation N` in `.generation`.",
+          "Task 1: keep the board and the generation in state. The first board comes from one call to `randomBoard(ROWS, COLS)` when the app starts; later renders do not call it. The generation starts at 0 and shows as `Generation N` in `.generation`.",
           "Task 2: render one `.row` per board row inside `.board`, and one `button.cell` per cell, row by row from the top. Each cell has `data-alive` and `aria-pressed`, both `\"true\"` or `\"false\"`, and an `aria-label` such as `Row 1, column 1`, counting from 1. In `App.css`, make live cells look different from dead ones.",
           "Task 3: Next replaces the board with `nextGeneration` of it, once per click, and adds 1 to the generation.",
           "Task 4: clicking a cell flips that cell only. The generation stays as it is, and Next then steps from the board as the clicks left it.",
-          "Task 5: Randomize draws a new board with `randomBoard(ROWS, COLS)` and sets the generation back to 0."
+          "Task 5: Randomize draws a new 6 by 8 board with `randomBoard(ROWS, COLS)` and sets the generation back to 0. Clicks and Next then work on that board."
         ],
         "expectedBehavior": [
           "The page opens at Generation 0 with a 6 by 8 board, and live cells stand out from dead ones.",
@@ -49268,7 +49268,7 @@
           "Randomize after a step shows a new board at Generation 0."
         ],
         "implementationNotes": [
-          "The checks fix `Math.random`, so `randomBoard` draws the same boards on every run: the first board on the first render and a new one on each Randomize. Different checks fix different numbers. A board drawn on every render uses up those numbers, and Randomize then shows a different board.",
+          "The checks fix `Math.random`, so `randomBoard` draws the same boards on every run: the first board when the app starts and a new one on each Randomize. Different checks fix different numbers. A board drawn on every render uses up those numbers, and Randomize then shows a different board.",
           "The checks read `data-alive`, `aria-pressed` and `aria-label` on the `.cell` buttons in order, click cells by position and by name, and read `.generation`."
         ],
         "techFocus": [
@@ -49367,7 +49367,7 @@
       },
       {
         "id": "life-first-board",
-        "name": "The first board is the one randomBoard draws on the first render",
+        "name": "The first board is the one randomBoard draws when the app starts",
         "steps": [
           {
             "type": "mockRandom",
@@ -50462,6 +50462,16 @@
             "count": 6
           },
           {
+            "type": "expectCount",
+            "selector": ".board .row",
+            "count": 6
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board .row:first-child .cell",
+            "count": 8
+          },
+          {
             "type": "expectAttribute",
             "selector": ".board .cell",
             "index": 1,
@@ -50544,6 +50554,16 @@
           {
             "type": "waitForCount",
             "selector": ".board .cell[data-alive='true']",
+            "count": 8
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board .row",
+            "count": 6
+          },
+          {
+            "type": "expectCount",
+            "selector": ".board .row:first-child .cell",
             "count": 8
           },
           {
@@ -50904,7 +50924,7 @@
     "solutionAsset": "assets/sb/react/solution/react-game-of-life-board-solution.v1.json",
     "decisionGraphAsset": "assets/questions/react/decision-graphs/react-game-of-life-board.v1.json",
     "premiumPreview": {
-      "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once on the first render, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
+      "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once when the app starts, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
       "learningOutcomes": [
         "Draw state once with a lazy useState initializer, and see what an eager call costs.",
         "Replace a grid in state with a new board on every change, copying only the row that changes.",
