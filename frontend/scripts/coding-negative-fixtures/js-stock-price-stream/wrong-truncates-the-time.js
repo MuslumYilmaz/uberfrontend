@@ -1,5 +1,5 @@
 // Wrong: truncates the time with | 0, so fractional times and epoch milliseconds collapse into false corrections.
-// Fails: treats a second update at the same time as a correction
+// Fails: keeps every finite time apart, fractional times and times past 2^32 included
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {
     throw new TypeError('update expects a non-empty string symbol');

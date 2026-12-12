@@ -1,6 +1,7 @@
 // Wrong: keeps a running high and low, which a correction can never lower or raise again.
 // Fails: drops a corrected price from the highest and lowest
 // Fails: matches latest, high and low after shuffled times and corrections on a generated stream
+// Fails: handles 100,000 updates across 1,000 symbols, and 100,000 for one symbol, half of them corrections
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {
     throw new TypeError('update expects a non-empty string symbol');

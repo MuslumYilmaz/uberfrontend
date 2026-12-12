@@ -7,7 +7,7 @@
 // Fails: keeps a price of 0 as a real price
 // Fails: rejects an update it cannot use with a TypeError and changes nothing
 // Fails: matches latest, high and low after shuffled times and corrections on a generated stream
-// Fails: handles 100,000 updates across 1,000 symbols, and 100,000 for one symbol
+// Fails: handles 100,000 updates across 1,000 symbols, and 100,000 for one symbol, half of them corrections
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {
     throw new TypeError('update expects a non-empty string symbol');

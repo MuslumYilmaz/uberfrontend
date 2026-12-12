@@ -10618,14 +10618,14 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['greatest time', 'correction', 'first seen', 'highest and lowest', 'corrected price', 'price of 0', 'changes nothing', 'generated stream']),
+      anyFailingTestNameIncludes(snapshot, ['greatest time', 'correction', 'finite time', 'first seen', 'highest and lowest', 'corrected price', 'price of 0', 'changes nothing', 'generated stream']),
     buildHint: (snapshot) => ({
       ruleId: 'js-stock-price-stream-rules',
       title: 'Order by quote time, and let a correction replace the old price everywhere',
       why: buildProgressAwareWhy(snapshot, 'The failing checks send updates out of order and correct prices that were already counted, then read latest, high, low and symbols.'),
       actions: [
-        'Keep the price of each exact time, and let latest follow the greatest time, not the update received last.',
-        'Compute high and low from the current prices, so a corrected price stops counting while the same price at another time still counts.',
+        'Keep the price of each exact time, never rounded, and let latest follow the greatest time, not the update received last.',
+        'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts.',
         'Check every argument before storing anything, accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
       ],
       confidence: 0.84,
