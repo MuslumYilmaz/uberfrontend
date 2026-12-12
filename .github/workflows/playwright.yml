@@ -194,7 +194,9 @@ jobs:
     # Moved out of Playwright Critical: every framework task's official solution and known wrong solutions against its
     # checks, so the suite runs beside Critical instead of after it. At 717 cases one job took 49-54 minutes of tests
     # and hit the 60-minute limit on slower runners (2026-12-01), so the cases are split across three shards.
-    timeout-minutes: 40  # about 17 minutes of tests per shard after a 4-6 minute install and build
+    # Shard 2 took 30, 32 and 34 minutes in a row and was cancelled at 40 on 2026-12-11 with about 240 of its 279
+    # cases passed and none failed, so the cap follows the measured 25-29 minutes of tests plus a slow runner.
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
