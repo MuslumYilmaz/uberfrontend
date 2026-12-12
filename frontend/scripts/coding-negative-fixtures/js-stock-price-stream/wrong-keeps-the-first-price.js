@@ -1,7 +1,7 @@
 // Wrong: keeps the first price recorded at a time and ignores corrections.
 // Fails: treats a second update at the same time as a correction
 // Fails: drops a corrected price from the highest and lowest
-// Fails: agrees with prices known by construction on a generated stream
+// Fails: matches latest, high and low after shuffled times and corrections on a generated stream
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {
     throw new TypeError('update expects a non-empty string symbol');

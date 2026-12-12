@@ -10618,14 +10618,14 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['greatest time', 'correction', 'first seen', 'highest and lowest', 'corrected price', 'price of 0', 'changes nothing', 'known by construction']),
+      anyFailingTestNameIncludes(snapshot, ['greatest time', 'correction', 'first seen', 'highest and lowest', 'corrected price', 'price of 0', 'changes nothing', 'generated stream']),
     buildHint: (snapshot) => ({
       ruleId: 'js-stock-price-stream-rules',
       title: 'Order by quote time, and let a correction replace the old price everywhere',
       why: buildProgressAwareWhy(snapshot, 'The failing checks send updates out of order and correct prices that were already counted, then read latest, high, low and symbols.'),
       actions: [
         'Keep the price of each exact time, and let latest follow the greatest time, not the update received last.',
-        'Compute high and low from the current prices, so a corrected price stops counting.',
+        'Compute high and low from the current prices, so a corrected price stops counting while the same price at another time still counts.',
         'Check every argument before storing anything, accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
       ],
       confidence: 0.84,
@@ -10641,7 +10641,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Start with one symbol',
       why: buildProgressAwareWhy(snapshot, 'update stores a price for a symbol and time; latest, high and low answer for one symbol, and null for a symbol never seen.'),
       actions: [
-        'Store each symbol\'s prices by time, with the symbol exactly as given, and return null for a symbol you have not stored.',
+        'Store each symbol\'s prices by time in a Map, with the symbol exactly as given: a plain object turns __proto__ into its prototype and lists 10 before MSFT. Return null for a symbol you have not stored.',
         'Return a new array from symbols(), in the order the symbols first appeared.',
         'Throw a TypeError for an empty or non-string symbol, a price that is not a finite number of 0 or more, or a time that is not finite.',
       ],

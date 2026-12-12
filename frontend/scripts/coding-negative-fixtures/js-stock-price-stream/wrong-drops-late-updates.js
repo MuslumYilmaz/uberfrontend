@@ -2,7 +2,7 @@
 // Fails: tracks the highest and lowest price across every time, late updates included
 // Fails: drops a corrected price from the highest and lowest
 // Fails: rejects an update it cannot use with a TypeError and changes nothing
-// Fails: agrees with prices known by construction on a generated stream
+// Fails: matches latest, high and low after shuffled times and corrections on a generated stream
 // Fails: handles 100,000 updates across 1,000 symbols, and 100,000 for one symbol
 function checkUpdate(symbol, price, time) {
   if (typeof symbol !== 'string' || symbol === '') {

@@ -27,7 +27,7 @@
             "lineEnd": 25,
             "snippet": "stock.prices.set(time, price);"
           },
-          "why": "With prices keyed by time, a correction overwrites the old price, so nothing computed later can still see it. The key is the exact time, so 10.2 and 10.7 stay two prices, and so do epoch times that differ only above 32 bits.",
+          "why": "With prices keyed by time, a correction overwrites the old price, so nothing computed later can still see it, while the same price at another time stays. The key is the exact time, so 10.2 and 10.7 stay two prices, and so do epoch times that differ only above 32 bits.",
           "alternative": "Append every update to a list.",
           "tradeoff": "The list keeps the corrected price too, so every reader has to find and skip it."
         },
@@ -93,7 +93,7 @@
             "lineEnd": 115,
             "snippet": "while (prices.get(heap.peek()[1]) !== heap.peek()[0]) {"
           },
-          "why": "A pair counts only while its price is still the price at its time. Each stale pair is popped once, so queries cost amortised O(log k).",
+          "why": "A pair counts only while its price is still the price at its time, so a correction at one time leaves a pair with the same price at another time in place. Each stale pair is popped once, so queries cost amortised O(log k).",
           "alternative": "Rebuild the heap after every correction.",
           "tradeoff": "O(k) per correction instead of amortised O(log k)."
         },
