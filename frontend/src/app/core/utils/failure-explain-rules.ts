@@ -10715,7 +10715,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Turn each sentence into clean words first',
       why: buildProgressAwareWhy(snapshot, 'The failing checks mix cases, punctuation, words in other scripts, unusual whitespace and tokens that hold no word.'),
       actions: [
-        'Split on any run of whitespace, a no-break space included, lowercase each token, and strip every character that is not a letter or digit of any script from its edges only, symbols such as $ and < included and a whole run such as (( at once, so don\'t keeps its apostrophe; at the end keep combining marks, so été keeps its accents even when they are separate characters.',
+        'Split on any run of whitespace, a no-break space included, lowercase each token, and strip every character that is not a letter or digit of any script from its edges only, symbols such as $ and < included and a whole run such as (( at once, invisible characters such as a zero-width space included, while e-mail and 3.14 keep their inner punctuation, so don\'t keeps its apostrophe; at the end keep combining marks, so été keeps its accents even when they are separate characters.',
         'Walk a token by code point, not by UTF-16 unit, so a letter outside the Basic Multilingual Plane such as 𩸽 stays whole.',
         'Drop tokens that end up empty, such as a dash, !!!, + or ©.',
         'Normalize the word passed to predict the same way before looking it up.',
