@@ -10626,7 +10626,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Keep each exact time and each price as given, never rounded, and let latest follow the greatest time, not the update received last, even when every time is negative.',
         'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts.',
-        'Check every argument before storing anything, accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
+        'Check every argument before storing anything, with typeof rather than Number, so null, true or [] is no time; accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
       ],
       confidence: 0.84,
     }),

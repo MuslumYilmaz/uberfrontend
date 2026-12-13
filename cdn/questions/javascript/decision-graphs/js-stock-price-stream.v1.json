@@ -51,7 +51,7 @@
             "lineEnd": 51,
             "snippet": "for (const price of stock.prices.values()) {"
           },
-          "why": "The map holds only current prices, so a scan gives the right high and low after any correction.",
+          "why": "The map holds only current prices, so a scan gives the right high and low after any correction. A cache that rescans only when the corrected price was the highest or lowest still costs O(n) when every correction removes the current highest, as the load check does.",
           "alternative": "Keep a running high and low.",
           "tradeoff": "O(1) per query, but a correction that lowers the highest price can never be undone."
         }
