@@ -1295,7 +1295,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-always-enabled.tsx', fails: ['wl-clear'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-leaves-rows-watched.tsx', fails: ['wl-clear', 'wl-clear-hidden'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unguarded.tsx', fails: ['wl-saved-unreadable'] },
-  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unknown-kept.tsx', fails: ['wl-saved-load'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unknown-kept.tsx', fails: ['wl-saved-load', 'wl-saved-changes'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-not-saved.tsx', fails: ['wl-saved-changes', 'wl-saved-unreadable', 'wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-on-mount-only.tsx', fails: ['wl-saved-changes', 'wl-saved-unreadable', 'wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-drops-inner-spaces.tsx', fails: ['wl-search'] },
@@ -1303,6 +1303,9 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-labelled-clear-all.tsx', fails: ['wl-clear'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-sorted.tsx', fails: ['wl-saved-changes'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-single-value-wrapped.tsx', fails: ['wl-saved-single-symbol'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-joins-symbol-and-name.tsx', fails: ['wl-search-not-sector'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saves-unknown-symbols-back.tsx', fails: ['wl-saved-changes'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-strips-all-spaces.tsx', fails: ['wl-search'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

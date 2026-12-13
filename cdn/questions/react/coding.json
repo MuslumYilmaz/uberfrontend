@@ -51398,6 +51398,21 @@
           {
             "type": "setValue",
             "selector": ".search",
+            "value": "yro"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ":is(table.instruments, :has(table.instruments)) ~ p.empty, :is(table.instruments, :has(table.instruments)) ~ * p.empty",
+            "text": "No instruments match your search."
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
             "value": "ORB "
           },
           {
@@ -51423,7 +51438,7 @@
           },
           {
             "type": "expectText",
-            "selector": "table.instruments ~ p.empty, .table-wrap ~ p.empty",
+            "selector": ":is(table.instruments, :has(table.instruments)) ~ p.empty, :is(table.instruments, :has(table.instruments)) ~ * p.empty",
             "text": "No instruments match your search."
           },
           {
@@ -51464,7 +51479,7 @@
           },
           {
             "type": "expectText",
-            "selector": "table.instruments ~ p.empty, .table-wrap ~ p.empty",
+            "selector": ":is(table.instruments, :has(table.instruments)) ~ p.empty, :is(table.instruments, :has(table.instruments)) ~ * p.empty",
             "text": "No instruments match your search."
           },
           {
@@ -51479,7 +51494,7 @@
           },
           {
             "type": "expectText",
-            "selector": "table.instruments ~ p.empty, .table-wrap ~ p.empty",
+            "selector": ":is(table.instruments, :has(table.instruments)) ~ p.empty, :is(table.instruments, :has(table.instruments)) ~ * p.empty",
             "text": "No instruments match your search."
           },
           {
@@ -51494,7 +51509,22 @@
           },
           {
             "type": "expectText",
-            "selector": "table.instruments ~ p.empty, .table-wrap ~ p.empty",
+            "selector": ":is(table.instruments, :has(table.instruments)) ~ p.empty, :is(table.instruments, :has(table.instruments)) ~ * p.empty",
+            "text": "No instruments match your search."
+          },
+          {
+            "type": "setValue",
+            "selector": ".search",
+            "value": "sq"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ":is(table.instruments, :has(table.instruments)) ~ p.empty, :is(table.instruments, :has(table.instruments)) ~ * p.empty",
             "text": "No instruments match your search."
           },
           {
@@ -52030,7 +52060,7 @@
           {
             "type": "mockStorage",
             "entries": {
-              "watchlist": "[\"SMS\",\"QFS\"]"
+              "watchlist": "[\"SMS\",\"ZZZ\",\"QFS\"]"
             }
           },
           {

@@ -10882,7 +10882,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The search checks type ms, HARBOR with spaces around it, valley row, a word that matches nothing, and sector words such as health.'),
       actions: [
         'Keep the search text in state, controlled with value and onChange.',
-        'Trim and lowercase it once, keeping the spaces inside it, and keep an instrument when its lowercased symbol or its lowercased name contains it, not the two joined. Leave the sector out.',
+        'Trim and lowercase it once, keeping the spaces inside it, and keep an instrument when its lowercased symbol or its lowercased name contains it, not the two joined with or without a space, and not with their spaces removed. Leave the sector out.',
         'When no instrument is left, render No instruments match your search. in a p.empty.',
       ],
       confidence: 0.8,
@@ -10921,7 +10921,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Append a new watch to the end of the array and remove an unwatch, so a rewatch goes last; render the array as the ol.watched-list.',
         'A button labelled Clear sets the one watched state to an empty array, hidden rows included, and is disabled while it is empty.',
-        'Read the saved value once inside try, use it only when it is an array, keep its known symbols in their saved order, and save JSON.stringify(watched), unsorted, in an effect that depends on watched.',
+        'Read the saved value once inside try, use it only when it is an array, keep only its known symbols, in their saved order, so the next save drops the rest, and save JSON.stringify(watched), unsorted, in an effect that depends on watched.',
       ],
       confidence: 0.78,
     }),
