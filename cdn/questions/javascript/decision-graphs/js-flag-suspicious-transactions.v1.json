@@ -39,7 +39,7 @@
             "lineEnd": 42,
             "snippet": "const byName = new Map();"
           },
-          "why": "Only one person's transactions can conflict, so comparing within each name skips every pair of different people. The Map key is the name as written, so ana and Ana stay apart, and locations are compared as written too.",
+          "why": "Only one person's transactions can conflict, so comparing within each name skips every pair of different people. The Map key is the name as written, so ana and Ana stay apart and a name such as constructor or __proto__ is an ordinary key, and locations are compared as written too.",
           "alternative": "Compare every transaction with every other one.",
           "tradeoff": "It needs a name check in the loop and does n² work instead of k² per person."
         },

@@ -10661,7 +10661,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks feed blank lines, Windows line endings, spaces around fields and lines that are not transactions.'),
       actions: [
         'Split the log into lines without trimming it first, Windows line endings included, skip blank lines, lines of only spaces or tabs among them, and number the lines from 1 with the blank ones counted.',
-        'Trim each field, and match minute and amount against digit patterns: Number(\'\') is 0, Number(\'0x1F\') is 31 and Number(\'1e3\') is 1000; the minute takes digits only and the amount no sign.',
+        'Trim each field, and match minute and amount against digit patterns: Number(\'\') is 0, Number(\'0x1F\') is 31 and Number(\'1e3\') is 1000; the minute takes digits only, leading zeros included, and the amount no sign.',
         'Put each line that does not parse into malformed as { line, text }, with the text as written, and keep it out of both rules, even when only its minute, its amount or its location is wrong.',
       ],
       confidence: 0.82,
@@ -10680,7 +10680,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks put transactions right at the limits, out of time order, and in the same or different places.'),
       actions: [
         'Compare the amount itself with the limit, not a value rounded to cents, and flag it only when it is over, so an amount equal to the limit is not flagged; a negative limit is valid too.',
-        'Group by the name as written, then flag both transactions of a pair in different locations, compared as written too, at most 60 minutes apart, whichever comes first.',
+        'Group by the name as written, in a Map so that constructor or __proto__ is an ordinary name, then flag both transactions of a pair in different locations, compared as written too, at most 60 minutes apart, whichever comes first.',
         'Build the result in one walk over the input order, so each line appears once with all of its reasons.',
       ],
       confidence: 0.84,
