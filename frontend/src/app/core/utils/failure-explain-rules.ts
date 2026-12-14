@@ -10791,8 +10791,8 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks look at return values, how values compare, empty sets and how picks are made.'),
       actions: [
         'Return false from insert for a value already there, and from remove for a value that is not.',
-        'Keep positions in a Map, so 1 and \'1\' are different values and NaN finds itself.',
-        'In getRandom, throw a RangeError on an empty set before calling the random source, then read position Math.floor(random() * size) straight from the array, without copying it.',
+        'Keep positions in a Map, so 1 and \'1\' are different values, NaN finds itself, and null and undefined are values like any other.',
+        'In getRandom, throw a RangeError on an empty set before calling the random source, call it once even when one value is left, then read position Math.floor(random() * size) straight from the array, without copying it.',
       ],
       confidence: 0.82,
     }),

@@ -15,7 +15,7 @@
             "lineEnd": 5,
             "snippet": "#positions = new Map();"
           },
-          "why": "The array gives a random position in O(1), and the Map finds where a value sits in O(1). A scan for the position, from either end, would make remove O(n). A Map compares keys like a Set, so 1 and '1' stay apart. With string values a scan is slower still, so 100,000 removals from the front take seconds.",
+          "why": "The array gives a random position in O(1), and the Map finds where a value sits in O(1). A scan for the position, from either end, would make remove O(n). A Map compares keys like a Set, so 1 and '1' stay apart. With string values a scan is slower still, so 100,000 removals from the front take seconds. null and undefined are keys like any other, so the set stores them too.",
           "alternative": "A Set alone, or an array alone.",
           "tradeoff": "A Set has no positions, so getRandom must walk it. An array alone needs indexOf to find a value, which is O(n): 100,000 removals from the last value back then take seconds."
         },
