@@ -121,7 +121,10 @@ const THRESHOLDS = {
   // Raised from 84_000_000 on 2026-12-11: the lock page v2 prerenders the company strip, the task card and the editor
   // shape on the 195 locked coding pages and transfers each task's evidence record; the total measured 84,117,572
   // bytes, a locked coding page is now 55 to 61 KB.
-  totalHtmlBytes: 86_000_000,
+  // Raised from 86_000_000 on 2026-12-14: the Bloomberg guide and the 205 newly linked company questions brought the
+  // total to 85,873,018 bytes. A company guide page is 175 to 250 KB, and the Coinbase guide with its three new
+  // practice items needs about 0.5 MB more.
+  totalHtmlBytes: 88_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };
