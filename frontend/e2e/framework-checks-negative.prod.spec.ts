@@ -1291,13 +1291,13 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-no-aria-pressed.tsx', fails: ['wl-initial', 'wl-watch-toggle', 'wl-clear'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-list-in-table-order.tsx', fails: ['wl-watched-order', 'wl-saved-load'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-rewatch-keeps-old-place.tsx', fails: ['wl-watched-order'] },
-  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-markup-in-divs.tsx', fails: ['wl-watch-while-filtered', 'wl-watched-order', 'wl-saved-load', 'wl-saved-not-a-list'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-markup-in-divs.tsx', fails: ['wl-saved-cleanup', 'wl-watch-while-filtered', 'wl-watched-order', 'wl-saved-load', 'wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-empty-line-above.tsx', fails: ['wl-search', 'wl-search-not-sector'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-object-values.tsx', fails: ['wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-always-enabled.tsx', fails: ['wl-clear'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-clear-leaves-rows-watched.tsx', fails: ['wl-clear', 'wl-clear-hidden'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unguarded.tsx', fails: ['wl-saved-unreadable'] },
-  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unknown-kept.tsx', fails: ['wl-saved-load', 'wl-saved-changes'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-unknown-kept.tsx', fails: ['wl-saved-cleanup', 'wl-saved-load', 'wl-saved-changes'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-not-saved.tsx', fails: ['wl-saved-changes', 'wl-saved-unreadable', 'wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-on-mount-only.tsx', fails: ['wl-saved-changes', 'wl-saved-unreadable', 'wl-saved-not-a-list'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-drops-inner-spaces.tsx', fails: ['wl-search'] },
@@ -1308,6 +1308,8 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-joins-symbol-and-name.tsx', fails: ['wl-search-not-sector'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saves-unknown-symbols-back.tsx', fails: ['wl-saved-changes'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-strips-all-spaces.tsx', fails: ['wl-search'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-repeats-kept.tsx', fails: ['wl-saved-cleanup'] },
+  { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-symbols-uppercased.tsx', fails: ['wl-saved-cleanup'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

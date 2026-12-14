@@ -3,10 +3,10 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "d786c40e6eb18e39ee4d74d433b28365dee2575af59a00fd8340acc8a2bc5699",
+  "hash": "3ee7bf5342bdff4fb417711ce7ed35f8f816659f61a10301b27c7d4382b8a052",
   "pageHash": "bf43b964bd61bd4a3b4cc23bbabc57b9157a20f373185965ccf98ee047af62f8",
-  "checksHash": "d3bedf1f8b76929d55a5cdd6221170e35b9c39246f1709c08a0843f297367d9e",
-  "reviewedAt": "2026-12-12",
+  "checksHash": "8cca5649e1f68ad0b36523d2c13b7c3045a4d1b5f17a1be6f8fc9fe519581167",
+  "reviewedAt": "2026-12-13",
   "mode": "full",
   "result": "needs-attention",
   "rules": {
@@ -18,12 +18,12 @@
     "B1": "pass",
     "B2": "review",
     "B3": "pass",
-    "B4": "pass",
+    "B4": "review",
     "B5": "pass",
     "C1": "pass",
     "C2": "pass",
     "C3": "pass",
-    "C4": "review",
+    "C4": "pass",
     "C5": "not-run"
   },
   "solvers": {
@@ -33,12 +33,12 @@
   },
   "variants": {
     "A3": {
-      "count": 6,
-      "passedAllChecks": 5
+      "count": 8,
+      "passedAllChecks": 7
     },
     "A4": {
-      "count": 8,
-      "passedAllChecks": 3
+      "count": 10,
+      "passedAllChecks": 2
     }
   },
   "models": {

@@ -63,7 +63,7 @@
             "lineEnd": 29,
             "snippet": "const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');"
           },
-          "why": "A saved value can come from an older version, a cut-off write or a hand edit, so it is parsed inside try and used only when it is an array, and then only its known symbols, in their saved order.",
+          "why": "A saved value can come from an older version, a cut-off write or a hand edit, so it is parsed inside try and used only when it is an array, and then only its known symbols, in their saved order. A Set over the known symbols keeps the first copy of each and drops qfs, which is not one of the eight.",
           "alternative": "Trust the saved value and parse it directly.",
           "tradeoff": "One bad value then throws during the first render, and the page fails on every visit until the storage is cleared."
         },

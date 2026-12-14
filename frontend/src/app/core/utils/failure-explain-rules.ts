@@ -10913,7 +10913,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 90,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'Clear also', 'next load', 'Every change is saved', 'cannot be read', 'not a list']),
+      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'Clear also', 'next load', 'Every change is saved', 'cannot be read', 'not a list', 'counts once']),
     buildHint: (snapshot) => ({
       ruleId: 'react-watchlist-change-request-change-request',
       title: 'Keep the watched symbols in watch order, and save them in an effect',
@@ -10921,7 +10921,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Append a new watch to the end of the array and remove an unwatch, so a rewatch goes last; render the array as the ol.watched-list.',
         'A button labelled Clear sets the one watched state to an empty array, hidden rows included, and is disabled while it is empty.',
-        'Read the saved value once inside try, use it only when it is an array, keep only its known symbols, in their saved order, so the next save drops the rest, and save JSON.stringify(watched), unsorted, in an effect that depends on watched.',
+        'Read the saved value once inside try, use it only when it is an array, keep only its known symbols, matched exactly and each once, in their saved order, so the next save drops the rest, and save JSON.stringify(watched), unsorted, in an effect that depends on watched.',
       ],
       confidence: 0.78,
     }),

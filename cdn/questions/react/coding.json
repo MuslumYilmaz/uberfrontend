@@ -51420,7 +51420,7 @@
           "Task 1: as the text in `.search` changes, show only the instruments whose symbol or name contains it, ignoring case and spaces at either end. Sectors are not searched. When nothing matches, show `No instruments match your search.` in a `p.empty` below the table.",
           "Task 2: keep the watched symbols in `App`. Pass each `InstrumentRow` whether its instrument is watched and a callback that toggles it. Its `.watch` button gets `aria-pressed` and its row gets `data-watched`, both `\"true\"` or `\"false\"`. `.watch-count` reads `Watching N` and counts the instruments the search hides too.",
           "Change request, task 3: below the table, add a `section.watched` with an `ol.watched-list` of the watched symbols, one `li` each, in the order they were watched; a symbol watched again goes last. Add a `button.clear-watched` labelled `Clear` that unwatches everything and is disabled when nothing is watched.",
-          "Change request, task 4: after every change, save the watched symbols in `localStorage` under `watchlist` as a JSON array in watch order, and start from the saved list. Ignore a saved value that is not a JSON array, and any symbol that is not one of the eight."
+          "Change request, task 4: after every change, save the watched symbols in `localStorage` under `watchlist` as `JSON.stringify` of an array in watch order, such as `[\"SMS\",\"QFS\"]`, and start from the saved list. Ignore a saved value that is not a JSON array, any symbol that is not exactly one of the eight (so `qfs` is ignored), and a symbol saved twice after its first time."
         ],
         "expectedBehavior": [
           "Typing ms shows QFS, SMS and VRF, and HARBOR with spaces around it shows HLB. Typing health shows the empty line, because sectors are not searched.",
@@ -52166,6 +52166,46 @@
             "type": "expectText",
             "selector": ".watch-count",
             "text": "Watching 0"
+          }
+        ]
+      },
+      {
+        "id": "wl-saved-cleanup",
+        "name": "A saved symbol counts once, and only when it matches one of the eight exactly",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "watchlist": "[\"qfs\",\"SMS\",\"SMS\"]"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".instrument",
+            "count": 8
+          },
+          {
+            "type": "waitForText",
+            "selector": ".watch-count",
+            "text": "Watching 1"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "section.watched ol.watched-list > li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "section.watched ol.watched-list > li",
+            "index": 0,
+            "text": "SMS"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".instrument",
+            "index": 0,
+            "attribute": "data-watched",
+            "expected": "false"
           }
         ]
       },
