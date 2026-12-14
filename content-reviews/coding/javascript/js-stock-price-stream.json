@@ -3,16 +3,16 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "a6c322066e8a71e1455885ea24f5e8da249f39e7653c5f21b5b2985431d8323e",
+  "hash": "6fe18a9539fbea31e2a2d743f071f5f4d71346f28e5936f44b7468af1f15053f",
   "pageHash": "ad21ceeac0c77d9679f1b16027a590408217fc74091d316fc6bf41ecc0d53d0a",
-  "checksHash": "75d4998fcda35d57e40294e6c2d4e8c39965a08013df176c82c917e58c95aee5",
+  "checksHash": "a13efc9dcf49f64deee60827a1f0c2b916d65e4f0bd5a89cebdfc76d62b679e2",
   "reviewedAt": "2026-12-14",
   "mode": "full",
   "result": "needs-attention",
   "rules": {
     "A1": "pass",
     "A2": "pass",
-    "A3": "review",
+    "A3": "pass",
     "A4": "review",
     "A5": "pass",
     "B1": "pass",
@@ -33,12 +33,12 @@
   },
   "variants": {
     "A3": {
-      "count": 13,
-      "passedAllChecks": 13
+      "count": 15,
+      "passedAllChecks": 15
     },
     "A4": {
-      "count": 14,
-      "passedAllChecks": 5
+      "count": 16,
+      "passedAllChecks": 7
     }
   },
   "models": {
