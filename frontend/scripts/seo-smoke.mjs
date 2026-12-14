@@ -679,6 +679,34 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/verkada-senior-fe-phone/2916',
   },
   {
+    label: 'Bloomberg',
+    route: '/companies/bloomberg/preview',
+    title: 'Bloomberg Frontend Interview Questions: 23 Reported + Prep Guide',
+    description:
+      'Bloomberg frontend interview: React builds on a short clock, JavaScript tasks in the phone screen, rounds each team sets and 23 reported questions.',
+    h1: 'Bloomberg Frontend Interview Questions',
+    kicker: 'Public Bloomberg prep guide',
+    headings: [
+      'Get a React build working fast, then make the JavaScript screen tasks routine',
+      'Many teams, mostly senior accounts: how far the Bloomberg evidence goes',
+      'questions candidates reported',
+      'A 7-day Bloomberg frontend interview preparation plan',
+      'Common Bloomberg frontend interview preparation questions',
+      'Free practice for the Bloomberg rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Bloomberg has confirmed none of them',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/javascript/coding/js-implement-bind',
+      '/javascript/trivia/js-angular-vs-react-vs-vue',
+      '/html/trivia/web-accessibility-make-page-accessible',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 12 Reported + Prep Guide',

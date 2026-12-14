@@ -10,6 +10,7 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   anduril: 'Onsite',
   apple: 'Team loop',
   binance: 'React internals questions',
+  bloomberg: 'React phone screen',
   'booking-com': 'Fit interview',
   bytedance: 'Hiring manager round',
   'capital-one': 'Power Day',

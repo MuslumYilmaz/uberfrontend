@@ -50,6 +50,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     aliases: ['幣安', '币安'],
     evidence: 'Every round-by-round frontend account names React; a 2026 frontend posting asks for React and Vue, and two accounts were asked Vue questions.',
   },
+  bloomberg: {
+    framework: 'react',
+    aliases: ['Bloomberg LP', 'Bloomberg L.P.'],
+    evidence: 'The frontend builds that name a framework, from 2020 to 2025, name React; a 2026 recruiter said they prefer JavaScript in coding rounds.',
+  },
   'booking-com': {
     framework: 'react',
     evidence: 'The assessment includes a React component and coding rounds use plain JavaScript or React.',

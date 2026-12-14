@@ -235,6 +235,12 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Verkada',
     monogram: 'V',
   },
+  // Simple Icons 16.36.0 has no Bloomberg mark, so Bloomberg keeps its monogram.
+  bloomberg: {
+    slug: 'bloomberg',
+    label: 'Bloomberg',
+    monogram: 'B',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

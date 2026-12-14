@@ -495,6 +495,64 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  bloomberg: {
+    variants: [
+      {
+        id: 'experienced',
+        title: 'Experienced frontend, UI, web and JavaScript roles, 2019 to 2026',
+        from: 'experienced frontend, UI, web and JavaScript loops from 2019 to 2026, most of them senior',
+        ask: 'Interviewing for an experienced frontend role?',
+        default: true,
+        reported: { levels: ['mid', 'senior'], who: 'experienced engineers, most of them senior' },
+        rounds: [
+          { id: 'recruiter-or-hr-screen', stage: 'Recruiter or HR screen', kinds: ['recruiter'] },
+          {
+            id: 'technical-phone-screen',
+            stage: 'Technical phone screen',
+            kinds: ['coding'],
+            note: '45 to 60 minutes with one engineer on HackerRank or CoderPad: mostly a React build or a JavaScript task.',
+          },
+          {
+            id: 'team-specific-loops',
+            stage: 'Team-specific loops',
+            kinds: ['other'],
+            note: 'Each team can run its own screen and onsite, and the number of rounds and the language rules differ.',
+          },
+          {
+            id: 'onsite-coding',
+            stage: 'Onsite: coding',
+            kinds: ['coding'],
+            note: 'Rounds of about an hour with two engineers: a React build, theory or LeetCode-style problems.',
+          },
+          { id: 'onsite-system-design', stage: 'Onsite: system design', kinds: ['design'] },
+          {
+            id: 'team-round',
+            stage: 'Team round',
+            kinds: ['coding'],
+            note: 'A round the team sets; one 2022 frontend loop asked many questions on SEO and accessibility.',
+          },
+          { id: 'manager-and-senior-leaders', stage: 'Manager and senior leaders', kinds: ['people'] },
+          { id: 'team-matching', stage: 'Team matching', kinds: ['outcome'] },
+          { id: 'final-hr-call', stage: 'Final HR call', kinds: ['outcome'] },
+        ],
+      },
+      {
+        id: 'older-2016-2018',
+        title: 'Older loops, 2016 to 2018',
+        from: 'web, UI, JavaScript and full-stack loops from 2016 to 2018',
+        ask: 'Interviewing with a take-home before the phone screen?',
+        rounds: [
+          { id: 'take-home-before-phone-screen', stage: 'Take-home before the phone screen', kinds: ['coding'] },
+          {
+            id: 'screens-and-coding-rounds',
+            stage: 'Screens and coding rounds',
+            kinds: ['coding'],
+            note: 'Questions on JavaScript inheritance, equality and React state, and algorithm problems such as balanced brackets.',
+          },
+        ],
+      },
+    ],
+  },
   'booking-com': {
     variants: [
       {

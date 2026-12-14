@@ -752,13 +752,28 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "1point3acres",
+              "url": "https://www.1point3acres.com/bbs/thread-1123404-1-1.html",
+              "publisher": "1point3acres",
+              "date": "2025-01"
+            }
+          ],
+          "round": "Onsite: coding",
+          "followUp": {
+            "id": "currying",
+            "title": "Turn f(a, b, c) into f(a)(b)(c)"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2021-08",
-        "to": "2023-10"
+        "to": "2025-01"
       }
     },
     "javascript/js-memoize-function": {
@@ -917,7 +932,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,
@@ -1185,7 +1203,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 5,
@@ -1264,7 +1285,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 3,
@@ -1357,7 +1381,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,
@@ -1549,10 +1576,25 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "1point3acres",
+              "url": "https://www.1point3acres.com/bbs/thread-797911-1-1.html",
+              "publisher": "1point3acres",
+              "date": "2021-09"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "promise-combinators",
+            "title": "Implement Promise.all, allSettled and race"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 3,
+      "reportCount": 4,
       "range": {
         "from": "2019-07",
         "to": "2026-05"
@@ -1595,10 +1637,21 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Taro (approx.)",
+              "url": "https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-frontend-developer-london-england-june-1-2022-accepted-offer-negative-6726092d/",
+              "publisher": "Taro (approx.)",
+              "date": "2022-06"
+            }
+          ],
+          "round": "Technical phone screen",
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2021-09",
         "to": "2025-09"
@@ -2436,7 +2489,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,
@@ -2482,7 +2538,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 2,
@@ -2907,12 +2966,29 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/777976/bloomberg-senior-front-end-developer-pho-f88d/",
+              "publisher": "Discuss post",
+              "date": "2020-08"
+            },
+            {
+              "label": "Taro (approx.)",
+              "url": "https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/fullstack-engineer-united-states-august-1-2018-no-offer-positive-6dc54bb4/",
+              "publisher": "Taro (approx.)",
+              "date": "2018-08"
+            }
+          ],
+          "round": "Technical phone screen",
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 4,
+      "reportCount": 6,
       "range": {
-        "from": "2020-10",
+        "from": "2018-08",
         "to": "2024-11"
       }
     },
@@ -3012,7 +3088,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 2,
@@ -3223,12 +3302,27 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Taro (approx.)",
+              "url": "https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-front-end-developer-london-england-november-1-2022-no-offer-negative-2bc48e06/",
+              "publisher": "Taro (approx.)",
+              "date": "2022-11"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "async-job-queue",
+            "title": "Run asynchronous jobs through a queue"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
-        "from": "2026-08",
+        "from": "2022-11",
         "to": "2026-08"
       }
     },
@@ -3578,7 +3672,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 2,
@@ -3614,7 +3711,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,
@@ -3656,7 +3756,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 2,
@@ -4056,12 +4159,27 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "1point3acres",
+              "url": "https://www.1point3acres.com/bbs/thread-755181-1-1.html",
+              "publisher": "1point3acres",
+              "date": "2021-04"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "max-stack",
+            "title": "A stack that also returns its largest value, in less space"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
-        "from": "2024-01",
+        "from": "2021-04",
         "to": "2024-07"
       }
     },
@@ -4618,12 +4736,23 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Taro",
+              "url": "https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-web-developer-united-states-march-8-2021-no-offer-neutral-f2a65d0d/",
+              "publisher": "Taro",
+              "date": "2021-03"
+            }
+          ],
+          "round": "Technical phone screen",
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
-        "from": "2023-01",
+        "from": "2021-03",
         "to": "2024-07"
       }
     },
@@ -5228,7 +5357,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 2,
@@ -5641,10 +5773,29 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "FrontendLead",
+              "url": "https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471",
+              "publisher": "FrontendLead",
+              "date": "2026-05"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "group-by-equivalence",
+            "title": "Group an array when all you have is a pairwise test"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2026-05",
+        "to": "2026-05"
+      }
     },
     "javascript/js-flow-steps-in-order": {
       "checks": {
@@ -5658,10 +5809,29 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "1point3acres",
+              "url": "https://www.1point3acres.com/bbs/thread-797911-1-1.html",
+              "publisher": "1point3acres",
+              "date": "2021-09"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "flow-step-chain",
+            "title": "Run chained steps in order when some finish on a timer"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2021-09",
+        "to": "2021-09"
+      }
     },
     "javascript/js-stock-price-stream": {
       "checks": {
@@ -5675,10 +5845,28 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Taro (approx.)",
+              "url": "https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/javascript-engineer-new-york-ny-january-1-2021-no-offer-neutral-e9cc3f48/",
+              "publisher": "Taro (approx.)",
+              "date": "2021-01"
+            }
+          ],
+          "followUp": {
+            "id": "stock-price-stream",
+            "title": "Store a stream of stock prices and return each latest price"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2021-01",
+        "to": "2021-01"
+      }
     },
     "javascript/js-flag-suspicious-transactions": {
       "checks": {
@@ -5692,10 +5880,28 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "FrontendLead",
+              "url": "https://frontendlead.com/discuss/t/bloomberg-coding-round/2373",
+              "publisher": "FrontendLead",
+              "date": "2025-08"
+            }
+          ],
+          "followUp": {
+            "id": "suspicious-transactions",
+            "title": "Flag suspicious transactions from a text log"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2025-08",
+        "to": "2025-08"
+      }
     },
     "javascript/js-next-word-predictor": {
       "checks": {
@@ -5709,10 +5915,29 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "FrontendLead",
+              "url": "https://frontendlead.com/discuss/t/bloomberg-fullstack-phone-screen/2280",
+              "publisher": "FrontendLead",
+              "date": "2025-07"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "next-word-prediction",
+            "title": "Predict the next word from training sentences"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2025-07",
+        "to": "2025-07"
+      }
     },
     "javascript/js-randomized-set": {
       "checks": {
@@ -5725,10 +5950,25 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/7107948/swe-bloomberg-interview-july-2025-reject-on50/",
+              "publisher": "Discuss post",
+              "date": "2025-07"
+            }
+          ],
+          "round": "Technical phone screen",
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2025-07",
+        "to": "2025-07"
+      }
     },
     "react/react-contact-form-starter": {
       "checks": {
@@ -6125,13 +6365,27 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "FrontendLead comment",
+              "url": "https://frontendlead.com/discuss/t/bloomberg-coding-round/2373/3",
+              "publisher": "FrontendLead comment",
+              "date": "2025-08"
+            }
+          ],
+          "followUp": {
+            "id": "react-data-table",
+            "title": "Process a data set and show it in a data grid"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2024-10",
-        "to": "2024-10"
+        "to": "2025-08"
       }
     },
     "react/react-nested-checkboxes": {
@@ -6290,7 +6544,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 9,
@@ -6493,7 +6750,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 0
@@ -6667,7 +6927,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 0
@@ -7572,7 +7835,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,
@@ -8198,12 +8464,27 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Blog post (public preview)",
+              "url": "https://medium.com/@ghewadesumit/bloomberg-senior-front-end-engineer-phone-interview-9c12fe5d8bbc",
+              "publisher": "Blog post (public preview)",
+              "date": "2025-07"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "connect-four-scoring",
+            "title": "Find the scoring opportunities on a Connect Four board"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
-        "from": "2026-01",
+        "from": "2025-07",
         "to": "2026-01"
       }
     },
@@ -8233,13 +8514,27 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Blind comment",
+              "url": "https://www.teamblind.com/post/bloomberg-frontend-interview-js7evqob",
+              "publisher": "Blind comment",
+              "date": "2022-01"
+            }
+          ],
+          "followUp": {
+            "id": "change-existing-game",
+            "title": "Change a game's existing code without breaking it"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2020-03",
-        "to": "2020-03"
+        "to": "2022-01"
       }
     },
     "react/react-journey-date-calendar": {
@@ -8269,13 +8564,28 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Taro",
+              "url": "https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/front-end-engineer-united-states-may-4-2020-declined-offer-positive-ebe8e037/",
+              "publisher": "Taro",
+              "date": "2020-05"
+            }
+          ],
+          "round": "Onsite: coding",
+          "followUp": {
+            "id": "date-picker",
+            "title": "Build a date picker in React"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2020-04",
-        "to": "2020-04"
+        "to": "2020-05"
       }
     },
     "react/react-doc-outline": {
@@ -8445,7 +8755,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,
@@ -8496,10 +8809,29 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/479761/bloomberg-onsite-game-of-life-front-end-wrgyu/",
+              "publisher": "Discuss post",
+              "date": "2020-01"
+            }
+          ],
+          "round": "Onsite: coding",
+          "followUp": {
+            "id": "game-of-life-board",
+            "title": "Put a React front end on the Game of Life"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2020-01",
+        "to": "2020-01"
+      }
     },
     "react/react-watchlist-change-request": {
       "checks": {
@@ -8512,10 +8844,35 @@
       "companies": [
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [
+            {
+              "label": "Blind",
+              "url": "https://www.teamblind.com/post/bloomberg-onsite-completed-with-one-team-pepxgsid",
+              "publisher": "Blind",
+              "date": "2022-01"
+            },
+            {
+              "label": "Blind comment",
+              "url": "https://www.teamblind.com/post/bloomberg-frontend-interview-js7evqob",
+              "publisher": "Blind comment",
+              "date": "2022-01"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "react-build-on-a-clock",
+            "title": "Extend a working React app against the clock"
+          },
+          "set": {
+            "total": 23
+          }
         }
       ],
-      "reportCount": 0
+      "reportCount": 2,
+      "range": {
+        "from": "2022-01",
+        "to": "2022-01"
+      }
     },
     "angular/angular-contact-form-starter": {
       "checks": {
@@ -9910,7 +10267,10 @@
         },
         {
           "slug": "bloomberg",
-          "reports": []
+          "reports": [],
+          "set": {
+            "total": 23
+          }
         }
       ],
       "reportCount": 1,

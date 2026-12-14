@@ -104,7 +104,10 @@ const noWrite = process.argv.includes('--no-write');
 // bytes moved from 37,580 to 74,155).
 const THRESHOLDS = {
   initialBytes: 1_475_000,
-  eagerJsBytes: 1_260_000,
+  // Raised from 1_260_000 on 2026-12-14: the eager closure measured 1,260,491 bytes with the Bloomberg guide; the
+  // authored-company slug list and brand table grow by about 70 bytes per company, and the company practice counts
+  // by about 55.
+  eagerJsBytes: 1_265_000,
   // Raised from 820_000 on 2026-12-03: /coding was 813,011 bytes with 112 JavaScript tasks and each task adds about
   // 3.4 KB of card; wave 1 of the company practice plan adds 16 algorithm tasks.
   // Raised from 900_000 on 2026-12-05: waves 2 and 3 of that plan add 32 coding tasks, and /coding measured 957,272

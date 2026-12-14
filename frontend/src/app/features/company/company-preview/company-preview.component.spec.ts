@@ -863,6 +863,10 @@ describe('CompanyPreviewComponent', () => {
         const line = entry.querySelector('.company-set-entry__line')?.textContent;
         expect(line).withContext(slug).toMatch(new RegExp(`^The FrontendAtlas ${label} practice set: \\d+ questions \\(`));
         expect(line).withContext(slug).toBe(companySetLine([{ name: label, counts: COMPANY_SET_COUNTS[slug] }]));
+        // The set is practice, not the reported questions, and the line says so where a member could read it as a count.
+        expect(entry.querySelector('[data-testid="company-set-entry-note"]')?.textContent?.trim()).withContext(slug)
+          .toBe(`Practice tasks we tagged for ${label} prep. They are not the reported questions${
+            fixture.componentInstance.questionSummary() ? '; those are in the list above' : ''}.`);
         const link = entry.querySelector('a') as HTMLAnchorElement;
         expect(link.getAttribute('href')).withContext(slug).toBe(`/companies/${slug}/all`);
         expect(link.textContent?.trim()).withContext(slug).toBe(`Open the ${label} set →`);

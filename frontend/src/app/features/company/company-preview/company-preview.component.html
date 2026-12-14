@@ -868,7 +868,10 @@
   </ng-template>
 
   <section class="company-guide-section company-set-entry" *ngIf="memberSet() as set" data-testid="company-set-entry">
-    <p class="company-set-entry__line">{{ set.line }}</p>
+    <div class="company-set-entry__text">
+      <p class="company-set-entry__line">{{ set.line }}</p>
+      <p class="company-set-entry__note" data-testid="company-set-entry-note">Practice tasks we tagged for {{ set.label }} prep. They are not the reported questions{{ questionSummary() ? '; those are in the list above' : '' }}.</p>
+    </div>
     <a faButton variant="primary" size="lg" [routerLink]="set.link">
       Open the {{ set.label }} set <span aria-hidden="true">→</span>
     </a>

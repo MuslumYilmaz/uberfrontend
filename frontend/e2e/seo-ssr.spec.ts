@@ -19,6 +19,7 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   verkada: 'Reported once, in 2026',
   notion: 'Reported once, in 2023',
   airwallex: 'Reported once, in 2025',
+  bloomberg: 'Reported in 2020 and 2021',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES = /FrontendLead|frontendlead\.com|jointaro|\bTaro\b|teamblind|PracHub|prachub/;
@@ -1472,6 +1473,34 @@ const AUTHORED_GUIDE_CASES = [
     // A source the guide's process cites: a guide that names no source must not link it.
     reportUrl:
       'https://frontendlead.com/discuss/t/verkada-senior-fe-phone/2916',
+  },
+  {
+    label: 'Bloomberg',
+    path: '/companies/bloomberg/preview',
+    title: 'Bloomberg Frontend Interview Questions: 23 Reported + Prep Guide',
+    description:
+      'Bloomberg frontend interview: React builds on a short clock, JavaScript tasks in the phone screen, rounds each team sets and 23 reported questions.',
+    h1: 'Bloomberg Frontend Interview Questions',
+    kicker: 'Public Bloomberg prep guide',
+    headings: [
+      'Get a React build working fast, then make the JavaScript screen tasks routine',
+      'Many teams, mostly senior accounts: how far the Bloomberg evidence goes',
+      'questions candidates reported',
+      'A 7-day Bloomberg frontend interview preparation plan',
+      'Common Bloomberg frontend interview preparation questions',
+      'Free practice for the Bloomberg rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Bloomberg has confirmed none of them',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/javascript/coding/js-implement-bind',
+      '/javascript/trivia/js-angular-vs-react-vs-vue',
+      '/html/trivia/web-accessibility-make-page-accessible',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
   },
   {
     label: 'Notion',
@@ -4248,6 +4277,16 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-fetch-list-states',
     },
     {
+      path: '/companies/bloomberg/preview',
+      heading: 'Bloomberg frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="bloomberg-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
+      practicePath: '/react/coding/react-autocomplete-search-starter',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4260,7 +4299,7 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'elevenlabs', 'gitlab', 'google', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'walmart', 'waymo', 'xai', 'zalando',
   ];

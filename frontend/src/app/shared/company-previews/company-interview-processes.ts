@@ -3979,6 +3979,174 @@ const AIRWALLEX_R3_BANK: InterviewProcessSource = {
 const AIRWALLEX_S2_2022 = report('Blind', 'https://www.teamblind.com/post/airwallex-review-k4rdcsj6', '2022-04'); // S2
 const AIRWALLEX_FE_ROLE = 'Frontend engineers in the accounts';
 
+// Bloomberg, added 2026-12-14 from docs/references/bloomberg-questions-and-process-2026-12.md (record ids in the trailing
+// comments). The guide names no source (sourceDisplay: 'year'): these constants feed the years, the counts and the
+// checks, and no reporter, site or link reaches the page. The official careers pages were read on 2026-12-10. Labels
+// avoid words that the guide uses in its own text as plain terms ("LeetCode-style", "news feed"), so the source-name
+// check in scripts/lint-company-counts.mjs still catches a site name; the hosts are checked as before. 1point3acres
+// dates follow the Verkada rule: the post month when it falls in the interview quarter, else that quarter's first month.
+const BLOOMBERG_EXPERIENCED_HIRE: InterviewProcessSource = {
+  label: 'Bloomberg careers: Engineering Experienced Hire',
+  url: 'https://www.bloomberg.com/company/careers/application-process/engineering-experienced-hire/',
+  kind: 'official',
+  date: '2026-12',
+}; // OF2
+const BLOOMBERG_HOW_WE_HIRE: InterviewProcessSource = {
+  label: 'Bloomberg careers: How we hire',
+  url: 'https://www.bloomberg.com/company/careers/how-we-hire/',
+  kind: 'official',
+  date: '2026-12',
+}; // OF4
+const BLOOMBERG_FL1_2026: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471', '2026-05'),
+  role: 'Frontend engineer',
+}; // FL1
+const BLOOMBERG_FL2_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-senior-software-engineer-frontend-recruiter-screen/2139', '2025-06'),
+  role: 'Senior software engineer (front end)',
+}; // FL2
+const BLOOMBERG_FL3_2025 = report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-coding-round/2373', '2025-08'); // FL3, the post
+// The third post of the same thread: a commenter who answers that their loop was in the BQuant group, with their own rounds.
+const BLOOMBERG_FL3C_2025 = report('FrontendLead comment', 'https://frontendlead.com/discuss/t/bloomberg-coding-round/2373/3', '2025-08'); // FL3 (c)
+// A 2024 re-post of a 2021 account; it alone carries the learning question.
+const BLOOMBERG_FL4_2024: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-experience-frontend-bloomberg/1070', '2024-07'),
+  role: 'Frontend engineer',
+}; // FL4
+const BLOOMBERG_FL7_2025: InterviewProcessSource = {
+  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-fullstack-phone-screen/2280', '2025-07'),
+  role: 'Senior full-stack engineer',
+}; // FL7
+const BLOOMBERG_BL1_2022: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/bloomberg-onsite-completed-with-one-team-pepxgsid', '2022-01'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+}; // BL1
+// Very likely BL1's author (the same day, the same three phone rounds); the record counts the two as one account.
+const BLOOMBERG_BL2_2022: InterviewProcessSource = {
+  ...report('Blind comment', 'https://www.teamblind.com/post/bloomberg-frontend-interview-js7evqob', '2022-01'),
+  role: 'Frontend and senior JavaScript roles',
+}; // BL2
+const BLOOMBERG_BL3_2025: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/failed-meta-and-bloomberg-onsite-csfsz16o', '2025-02'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+}; // BL3
+const BLOOMBERG_BL4_2025: InterviewProcessSource = {
+  ...report('Blind comment', 'https://www.teamblind.com/post/what-to-expect-for-bloomberg-interview-ddtv0ec3', '2025-01'),
+  role: 'Frontend phone screen',
+}; // BL4
+const BLOOMBERG_BL5_2026: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/bloomberg-interview-questions-jgxbz46x', '2026-02'),
+  role: 'Senior software engineer (UI)',
+}; // BL5
+const BLOOMBERG_BL6_2022: InterviewProcessSource = {
+  ...report('Blind comment', 'https://www.teamblind.com/post/bloomberg-frontend-loop-zzqurx20', '2022-05'),
+  role: 'Frontend engineer',
+}; // BL6
+// Second-hand: a reply to a web candidate from someone outside the team in question.
+const BLOOMBERG_BL7_2022: InterviewProcessSource = {
+  ...report('Blind comment', 'https://www.teamblind.com/post/any-instant-bloomberg-team-member-or-front-end-role-at-bloomberg-need-some-guidance-sqrqehwt', '2022-06'),
+  role: 'Reply to a JavaScript front-end web candidate',
+}; // BL7
+const BLOOMBERG_BL8_2023: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/bloomberg-senior-software-engineer-interview-targbxir', '2023-01'),
+  role: 'Senior software engineer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // BL8
+const BLOOMBERG_BL9_2025: InterviewProcessSource = {
+  ...report('Blind comment', 'https://www.teamblind.com/post/bloomberg-frontend-screen-fwmemhr8', '2025-07'),
+  role: 'Frontend screen',
+}; // BL9
+const BLOOMBERG_BL10_2022: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/bloomberg-sr-web-developer-onsite-interview-nykoyrcz', '2022-12'),
+  role: 'Senior web developer (the recruiter\'s outline)',
+}; // BL10
+const BLOOMBERG_BL11_2022: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/bloomberg-frontend-system-design-interview-0yvrcfcz', '2022-09'),
+  role: 'Frontend engineer (a scheduled round)',
+  location: 'United Kingdom',
+}; // BL11
+const BLOOMBERG_BL12_LANGUAGE_2020: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/bloomberg-virtual-onsite-paeopcmb', '2020-11'),
+  role: 'Senior software engineer (full stack)',
+}; // BL12 paeopcmb
+const BLOOMBERG_BL12_TEAM_MATCH_2025: InterviewProcessSource = {
+  ...report('Blind', 'https://www.teamblind.com/post/stuck-in-team-match-bloombergsenior-software-dev-yhkesoty', '2025-06'),
+  role: 'Senior software engineer',
+}; // BL12 yhkesoty
+const BLOOMBERG_TA1_2021 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/javascript-engineer-new-york-ny-january-1-2021-no-offer-neutral-e9cc3f48/', '2021-01'); // TA1
+const BLOOMBERG_TA2_2021 = report('Taro', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-web-developer-united-states-march-8-2021-no-offer-neutral-f2a65d0d/', '2021-03'); // TA2
+const BLOOMBERG_TA3_2021 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-front-end-developer-san-francisco-ca-november-1-2021-no-offer-neutral-e345beb6/', '2021-11'); // TA3
+const BLOOMBERG_TA4_2022 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-frontend-developer-london-england-june-1-2022-accepted-offer-negative-6726092d/', '2022-06'); // TA4
+const BLOOMBERG_TA5_2022 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-front-end-developer-london-england-november-1-2022-no-offer-negative-2bc48e06/', '2022-11'); // TA5
+const BLOOMBERG_TA7_2026 = report('Taro', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-ui-engineer-june-4-2026-no-offer-neutral-84a036b6/', '2026-06'); // TA7
+const BLOOMBERG_TA8_2019 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/front-end-engineer-new-york-ny-october-1-2019-no-offer-positive-16be6240/', '2019-10'); // TA8
+const BLOOMBERG_TA9_2020 = report('Taro', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/front-end-engineer-united-states-may-4-2020-declined-offer-positive-ebe8e037/', '2020-05'); // TA9
+const BLOOMBERG_TA10_2018 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/senior-web-software-developer-new-york-ny-march-1-2018-no-offer-positive-198f8370/', '2018-03'); // TA10
+const BLOOMBERG_TA11_2016 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/ui-developer-united-states-june-1-2016-no-offer-negative-399cccf6/', '2016-06'); // TA11
+const BLOOMBERG_TA12_2018 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/fullstack-engineer-united-states-august-1-2018-no-offer-positive-6dc54bb4/', '2018-08'); // TA12
+const BLOOMBERG_TA13_2018 = report('Taro (approx.)', 'https://www.jointaro.com/interviews/companies/bloomberg-lp/experiences/javascript-developer-new-york-ny-april-1-2018-no-offer-neutral-87e3443e/', '2018-04'); // TA13
+const BLOOMBERG_LC1_2020: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/777976/bloomberg-senior-front-end-developer-pho-f88d/', '2020-08'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+}; // LC1
+const BLOOMBERG_LC3_2020: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/479761/bloomberg-onsite-game-of-life-front-end-wrgyu/', '2020-01'),
+  role: 'Senior frontend engineer',
+}; // LC3
+const BLOOMBERG_LC4_2021: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/1090328/bloomberg-swe-new-grad-2021-nyc-feb-2021-5622/', '2021-02'),
+  role: 'Software engineer (new graduate)',
+  location: 'United States',
+}; // LC4
+const BLOOMBERG_LC5_2025: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/7107948/swe-bloomberg-interview-july-2025-reject-on50/', '2025-07'),
+  role: 'Web developer, five years of experience',
+  location: 'United States',
+  outcome: 'no offer',
+}; // LC5
+// A commenter on another candidate's post, the same day: role not stated.
+const BLOOMBERG_LC7_2026: InterviewProcessSource = {
+  ...report('Discuss comment', 'https://leetcode.com/discuss/post/8634431/bloomberg-interview-experience-by-mayapl-2z3n/', '2026-12'),
+  location: 'United Kingdom',
+}; // LC7
+const BLOOMBERG_1P1_2025: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-1123404-1-1.html', '2025-01'),
+  role: 'Software engineer (frontend JavaScript questions)',
+}; // 1P1
+const BLOOMBERG_1P2_2021: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-797911-1-1.html', '2021-09'),
+  role: 'Senior frontend engineer',
+}; // 1P2
+const BLOOMBERG_1P3_2021: InterviewProcessSource = {
+  ...report('1point3acres', 'https://www.1point3acres.com/bbs/thread-755181-1-1.html', '2021-04'),
+  role: 'Frontend engineer',
+}; // 1P3
+const BLOOMBERG_DK1_2020: InterviewProcessSource = {
+  ...report('Personal blog', 'https://dandkim.com/interview-at-bloomberg-part-1/', '2020-10'),
+  role: 'Experienced engineer (JavaScript as the interview language)',
+}; // DK1
+const BLOOMBERG_DK2_2020: InterviewProcessSource = {
+  ...report('Personal blog', 'https://dandkim.com/interview-at-bloomberg-part-2/', '2020-10'),
+  role: 'Experienced engineer (JavaScript as the interview language)',
+}; // DK2
+const BLOOMBERG_DK3_2020: InterviewProcessSource = {
+  ...report('Personal blog', 'https://dandkim.com/interview-at-bloomberg-part-3/', '2020-10'),
+  role: 'Experienced engineer (JavaScript as the interview language)',
+}; // DK3
+const BLOOMBERG_HN2_2021: InterviewProcessSource = {
+  ...report('HN comment', 'https://news.ycombinator.com/item?id=28960140', '2021-10'),
+  role: 'JavaScript engineer',
+}; // HN2
+const BLOOMBERG_MD1_2025: InterviewProcessSource = {
+  ...report('Blog post (public preview)', 'https://medium.com/@ghewadesumit/bloomberg-senior-front-end-engineer-phone-interview-9c12fe5d8bbc', '2025-07'),
+  role: 'Senior frontend engineer',
+}; // MD1
+const BLOOMBERG_FE_ROLE = 'Frontend, UI, web and JavaScript engineers in the accounts';
+
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
     title: 'Amazon Front End Engineer interview process',
@@ -20269,6 +20437,515 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         id: 'why-airwallex',
         question: 'Why Airwallex, and what are your learning priorities?',
         sources: [AIRWALLEX_TS10_2026],
+      },
+    ],
+  },
+  bloomberg: {
+    summary:
+      "Bloomberg's careers pages say no two of its interview processes are exactly alike. Experienced engineers typically have one or two phone interviews, among them a 45 to 60 minute technical conversation with one engineer, then in-house rounds of about an hour, each with two engineers from the hiring team. Frontend, UI, web and JavaScript accounts from 2019 to 2026, most of them senior, describe an HR screen, a technical screen on HackerRank or CoderPad that usually asked for a React build or a JavaScript task, and an onsite of coding, design and manager rounds; each team can run its own screen and onsite, so the number of rounds and the language rules differ.",
+    caveat:
+      'About half of the rows come from accounts of 2020 to 2022, and none from 2023 or 2024. The 2026 frontend questions come from one phone screen, most accounts are senior, and no early-career frontend loop could be read. A code review round appears only in one candidate\'s own preparation notes from 2026.',
+    checkedAt: '2026-12-10',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Experienced frontend, UI, web and JavaScript roles, 2019 to 2026',
+        note: 'Most accounts are senior roles in New York, London and San Francisco. The careers pages describe one process for experienced engineering hires; the accounts show teams running their own versions of it.',
+        stages: [
+          {
+            stage: 'Recruiter or HR screen',
+            format:
+              'Officially, a video or phone interview with Talent Acquisition, or a call with HR or an engineer about your interests. In accounts from 2021 to 2026 it covers your background, why Bloomberg and what you know about the company, and sometimes salary expectations. A 2026 UI candidate\'s call took 30 minutes, and the recruiter said they prefer JavaScript in coding rounds.',
+            appliesTo: 'Experienced candidates in the accounts',
+            sources: [BLOOMBERG_HOW_WE_HIRE, BLOOMBERG_EXPERIENCED_HIRE, BLOOMBERG_FL2_2025, BLOOMBERG_BL4_2025, BLOOMBERG_BL5_2026, BLOOMBERG_TA1_2021, BLOOMBERG_LC5_2025],
+            practice: { label: 'Why Bloomberg and the other HR questions', path: '/companies/bloomberg/preview', fragment: 'bloomberg-round-hr-and-managers', drill: true },
+          },
+          {
+            stage: 'Technical phone screen',
+            format:
+              'Officially, 45 to 60 minutes with one engineer on coding fluency, problem solving and fundamentals such as data structures and algorithms, with time for your questions at the end. In the accounts it ran on HackerRank or CoderPad. Frontend screens from 2019 to 2026 mostly asked for a React build or a JavaScript task: a polyfill, grouping data, Promise utilities, an async job queue. Some asked an algorithm problem instead, in 2026 one set by a backend engineer, and some added short questions on frameworks, hooks, state and testing.',
+            appliesTo: BLOOMBERG_FE_ROLE,
+            sources: [
+              BLOOMBERG_EXPERIENCED_HIRE,
+              BLOOMBERG_BL1_2022,
+              BLOOMBERG_TA2_2021,
+              BLOOMBERG_TA3_2021,
+              BLOOMBERG_TA4_2022,
+              BLOOMBERG_TA5_2022,
+              BLOOMBERG_TA8_2019,
+              BLOOMBERG_1P2_2021,
+              BLOOMBERG_1P3_2021,
+              BLOOMBERG_DK2_2020,
+              BLOOMBERG_FL1_2026,
+              BLOOMBERG_LC1_2020,
+              BLOOMBERG_LC5_2025,
+              BLOOMBERG_BL8_2023,
+              BLOOMBERG_BL9_2025,
+              BLOOMBERG_TA7_2026,
+            ],
+            practice: { label: 'React autocomplete search, a free React build', path: '/react/coding/react-autocomplete-search-starter' },
+          },
+          {
+            stage: 'Team-specific loops',
+            format:
+              'Each team can run its own screen and onsite. In 2020 a candidate interested in two teams did a separate phone screen and onsite for each, and a 2025 reply counts from two fairly straightforward technical rounds to five or six, depending on the team. Language rules differ as well: in 2020 one team held a candidate to JavaScript, and in 2021 a first screen for a JavaScript role asked for Python.',
+            appliesTo: 'Varies by team',
+            sources: [BLOOMBERG_DK1_2020, BLOOMBERG_BL4_2025, BLOOMBERG_BL12_LANGUAGE_2020, BLOOMBERG_HN2_2021],
+          },
+          {
+            stage: 'Onsite: coding',
+            format:
+              'Officially, in-house rounds of about an hour, each with two engineers from the hiring team, from two hours to a full day in all. In the accounts: a React build, once a complicated and lengthy problem to code in 35 minutes (2025); a round of theory on frameworks or JavaScript; or LeetCode-style problems, two mediums in a 2022 London loop. In a 2020 loop the interviewers wanted to see the code run early, and a later round asked the candidate to adapt an earlier solution to new specifications.',
+            appliesTo: 'Candidates who pass the screen',
+            sources: [
+              BLOOMBERG_EXPERIENCED_HIRE,
+              BLOOMBERG_BL1_2022,
+              BLOOMBERG_BL3_2025,
+              BLOOMBERG_TA9_2020,
+              BLOOMBERG_TA4_2022,
+              BLOOMBERG_LC3_2020,
+              BLOOMBERG_DK3_2020,
+              BLOOMBERG_BL10_2022,
+              BLOOMBERG_1P1_2025,
+            ],
+          },
+          {
+            stage: 'Onsite: system design',
+            format:
+              'One or two design rounds: two in a 2020 loop, and two hours in a 2022 London loop. A 2022 London candidate was scheduled for a frontend-specific design round; in another 2022 loop the design round went deep into databases, schemas and indexing, and a 2025 candidate found it vague.',
+            appliesTo: 'Most loops in the accounts',
+            sources: [BLOOMBERG_TA9_2020, BLOOMBERG_TA4_2022, BLOOMBERG_BL1_2022, BLOOMBERG_BL10_2022, BLOOMBERG_BL11_2022, BLOOMBERG_BL3_2025],
+            practice: { label: 'Design a web file browser for large shared folders (system design)', path: '/system-design/web-file-browser' },
+          },
+          {
+            stage: 'Team round',
+            format:
+              'A round the team sets. In a 2022 frontend loop the third round brought many questions on SEO and accessibility, and a 2022 reply to another web candidate expected the same.',
+            appliesTo: 'Some teams',
+            sources: [BLOOMBERG_BL6_2022, BLOOMBERG_BL7_2022],
+            practice: { label: 'How would you make a page accessible?', path: '/html/trivia/web-accessibility-make-page-accessible' },
+          },
+          {
+            stage: 'Manager and senior leaders',
+            format:
+              "A manager round on your stack and your work, and the team's, in a 2022 loop. In some loops a director or the manager's manager followed.",
+            appliesTo: 'Candidates who pass the technical rounds',
+            sources: [BLOOMBERG_BL1_2022, BLOOMBERG_DK3_2020],
+            practice: { label: 'Manager questions and story drill', path: '/companies/bloomberg/preview', fragment: 'bloomberg-round-hr-and-managers', drill: true },
+          },
+          {
+            stage: 'Team matching',
+            format:
+              'After the onsite in some loops: a search for a team, or a second team\'s interviews. In 2025 a team declined a backend-leaning senior with positive feedback because it needed more frontend help, and the recruiter looked for other teams.',
+            appliesTo: 'Some candidates who pass the onsite',
+            sources: [BLOOMBERG_TA4_2022, BLOOMBERG_BL1_2022, BLOOMBERG_BL12_TEAM_MATCH_2025],
+          },
+          {
+            stage: 'Final HR call',
+            format: 'The last step in loops from 2020 to 2022. In a 2020 loop HR asked which team the candidate preferred; both teams made offers.',
+            appliesTo: 'Candidates who pass',
+            sources: [BLOOMBERG_TA5_2022, BLOOMBERG_DK3_2020, BLOOMBERG_BL1_2022],
+          },
+        ],
+      },
+      {
+        title: 'Older loops, 2016 to 2018',
+        note: 'Four accounts from before 2019, kept out of the question list: what they asked is in this table only.',
+        stages: [
+          {
+            stage: 'Take-home before the phone screen',
+            format: 'A simple trading app in any MVC framework, sent by email with no HR call first and due a day before the phone screen. The account does not describe the brief.',
+            appliesTo: 'A UI engineer in 2016',
+            sources: [BLOOMBERG_TA11_2016],
+          },
+          {
+            stage: 'Screens and coding rounds',
+            format:
+              'Questions on JavaScript inheritance, equality and React state, then a coding challenge (2018, senior web engineer); balanced brackets with a stack (2018, full stack); two questions, one of them Fibonacci (2016, UI engineer); and 3Sum, anagrams and a longest-substring problem (2018, JavaScript engineer).',
+            appliesTo: 'Web, UI, JavaScript and full-stack engineers, 2016 to 2018',
+            sources: [BLOOMBERG_TA10_2018, BLOOMBERG_TA12_2018, BLOOMBERG_TA11_2016, BLOOMBERG_TA13_2018],
+            practice: { label: 'How does prototypal inheritance work in JavaScript?', path: '/javascript/trivia/js-prototypal-inheritance' },
+          },
+        ],
+      },
+    ],
+    // Not rows (record section 6 E): an event emitter named only by a site's summary, a timed animation task known only
+    // from one candidate's repository, a median-of-a-stream tag, and the backend designs that were dropped.
+    questions: [
+      {
+        id: 'frontend-frameworks-compared',
+        round: 'Technical phone screen',
+        kind: 'Web fundamentals',
+        topic: 'Frontend frameworks compared',
+        question:
+          'How do frontend frameworks differ, in theory and in their pros and cons, and would you pick Angular or React, and why? A 2021 frontend phone screen and a 2020 onsite round asked about frameworks in theory, and a 2021 new-grad phone screen asked which of Angular and React you would prefer.',
+        open: true,
+        sources: [BLOOMBERG_1P3_2021, BLOOMBERG_DK3_2020, BLOOMBERG_LC4_2021],
+        practice: { label: 'Angular vs React vs Vue: how to compare frontend frameworks in an interview (a full written answer)', path: '/javascript/trivia/js-angular-vs-react-vs-vue' },
+      },
+      {
+        id: 'react-tasks-across-the-loop',
+        round: 'Technical phone screen',
+        kind: 'React build',
+        topic: 'React tasks across the loop',
+        question:
+          'React tasks in two of three phone rounds and in one onsite round of a 2022 senior frontend loop: a search box, buttons that do something when clicked, useState and useEffect, and a parent passing props to its children.',
+        sources: [BLOOMBERG_BL1_2022, BLOOMBERG_BL2_2022],
+        practice: { label: 'Extend a React watchlist on a 35-minute clock', path: '/react/coding/react-watchlist-change-request' },
+        answerGuide: 'react-build-on-a-clock',
+      },
+      {
+        id: 'map-and-set-data-processing',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Data processing with Map and Set',
+        question:
+          'Simple data processing with Map and Set, in another phone round of the same 2022 loop. The candidate describes the phone rounds as tasks you could solve with maps, sets, strings and arrays rather than LeetCode-style problems.',
+        sources: [BLOOMBERG_BL1_2022, BLOOMBERG_BL2_2022],
+        practice: { label: 'Group an array by a key', path: '/javascript/coding/js-group-by' },
+        answerGuide: 'map-and-set-processing',
+      },
+      {
+        id: 'group-into-equivalence-classes',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Equivalence-class grouping',
+        question:
+          'Write a function that groups an array into equivalence classes when all you are given is a function that says whether two items are equivalent: there is no key to group by. A 2026 frontend phone screen.',
+        sources: [BLOOMBERG_FL1_2026],
+        practice: { label: 'Group an array with only a pairwise test', path: '/javascript/coding/js-group-equivalence-classes' },
+        answerGuide: 'group-by-equivalence',
+      },
+      {
+        id: 'promise-all-allsettled-race',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Promise combinators',
+        question:
+          'Implement Promise.all, Promise.allSettled and Promise.race with promises. A 2021 senior frontend phone screen, the same one that asked for the step chain.',
+        sources: [BLOOMBERG_1P2_2021],
+        practice: { label: 'Implement Promise.all', path: '/javascript/coding/js-promise-all' },
+        answerGuide: 'promise-combinators',
+      },
+      {
+        id: 'flow-class-step-chain',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Steps run in order',
+        question:
+          'Implement a Flow class: chained step(next) calls run in order, each passing its value to the next, and execute(callback) receives the final value. A step may call next later, from a timer; a reply to the 2021 account asks how a step\'s 1000 ms timer finishes before the next step starts.',
+        sources: [BLOOMBERG_1P2_2021],
+        practice: { label: 'Flow class: run step(next) callbacks in order', path: '/javascript/coding/js-flow-steps-in-order' },
+        answerGuide: 'flow-step-chain',
+      },
+      {
+        id: 'tabs-with-info-cards',
+        round: 'Technical phone screen',
+        kind: 'React build',
+        topic: 'Tabs with info cards',
+        question: 'Build tabs like Bootstrap\'s in React, each tab with its own info cards. A 2021 senior frontend phone screen in San Francisco, on HackerRank with video.',
+        sources: [BLOOMBERG_TA3_2021],
+        practice: { label: 'React tabs and multi-view switcher', path: '/react/coding/react-tabs-switcher' },
+        answerGuide: 'tabs-with-info-cards',
+      },
+      {
+        id: 'async-job-queue',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Async job queue',
+        question:
+          'Implement a queue that runs asynchronous jobs. One part of a two-part first technical interview in a 2022 senior frontend loop in London; the account gives no other detail.',
+        sources: [BLOOMBERG_TA5_2022],
+        practice: { label: 'Task scheduler that runs jobs one after another per name', path: '/javascript/coding/js-named-task-scheduler' },
+        answerGuide: 'async-job-queue',
+      },
+      {
+        id: 'write-a-polyfill',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Write a polyfill',
+        question: 'Write a polyfill. The 2022 London account gives a 40-minute screening for it and does not say which polyfill.',
+        promptNotShared: true,
+        open: true,
+        sources: [BLOOMBERG_TA4_2022],
+        practice: { label: 'Implement Function.prototype.bind', path: '/javascript/coding/js-implement-bind' },
+      },
+      {
+        id: 'read-an-array-polyfill',
+        round: 'Technical phone screen',
+        kind: 'JavaScript',
+        topic: 'Read a polyfill aloud',
+        question:
+          'In the last 20 minutes of a one-hour technical round in 2025, the interviewer showed the source of an Array method polyfill, with Object(this), length >>> 0 and callback.call in it, and asked what the code does.',
+        sources: [BLOOMBERG_LC5_2025],
+        practice: { label: 'Read an Array polyfill and explain it', path: '/javascript/trivia/js-array-polyfill-read-and-explain' },
+        answerGuide: 'read-a-polyfill',
+      },
+      {
+        id: 'why-use-hooks',
+        round: 'Technical phone screen',
+        kind: 'React concepts',
+        topic: 'Why hooks',
+        question: 'Why use hooks? A 2026 frontend phone screen asked it, in the same call as questions on context, GraphQL and testing.',
+        open: true,
+        sources: [BLOOMBERG_FL1_2026],
+        practice: { label: 'Why do Hooks have rules? (a full written answer)', path: '/react/trivia/react-why-hooks-have-rules' },
+      },
+      {
+        id: 'usecontext-or-redux',
+        round: 'Technical phone screen',
+        kind: 'React concepts',
+        topic: 'useContext or Redux',
+        question: 'useContext or Redux: when would you use each? The same 2026 phone screen.',
+        open: true,
+        sources: [BLOOMBERG_FL1_2026],
+        practice: { label: 'When does a React app need Redux? (a full written answer)', path: '/react/trivia/react-state-management-redux' },
+      },
+      {
+        id: 'graphql',
+        round: 'Technical phone screen',
+        kind: 'Web fundamentals',
+        topic: 'GraphQL',
+        question: 'GraphQL. The 2026 account says only that the interviewer asked about it.',
+        promptNotShared: true,
+        open: true,
+        sources: [BLOOMBERG_FL1_2026],
+        practice: { label: 'How does GraphQL cache normalization work? (a full written answer)', path: '/javascript/trivia/js-graphql-client-cache-normalization' },
+      },
+      {
+        id: 'playwright-and-coverage',
+        round: 'Technical phone screen',
+        kind: 'Web fundamentals',
+        topic: 'Playwright and coverage',
+        question: 'Testing with Playwright, and coverage. The 2026 candidate\'s note is to mention that Playwright runs in the pipeline too.',
+        open: true,
+        sources: [BLOOMBERG_FL1_2026],
+        practice: { label: 'Mocked API, contract test or end-to-end test (a full written answer)', path: '/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e' },
+      },
+      {
+        id: 'react-date-picker',
+        round: 'Onsite: coding',
+        kind: 'React build',
+        topic: 'Date picker',
+        question: 'Build a date picker in React. It was the first of three rounds in a 2020 frontend loop in New York, a frontend coding round in React before two design rounds; the candidate declined the offer.',
+        sources: [BLOOMBERG_TA9_2020],
+        practice: { label: 'Journey date calendar with month navigation', path: '/react/coding/react-journey-date-calendar' },
+        answerGuide: 'date-picker',
+      },
+      {
+        id: 'game-of-life-front-end',
+        round: 'Onsite: coding',
+        kind: 'React build',
+        topic: 'Game of Life board',
+        question:
+          'Build the React front end of the Game of Life, with the code that computes the next state given: a random first board, the grid, a style for live cells, a button that moves to the next state, and a click that toggles a cell. A 2020 onsite for a senior frontend engineer.',
+        sources: [BLOOMBERG_LC3_2020],
+        practice: { label: 'Game of Life board with a next step and cell toggles', path: '/react/coding/react-game-of-life-board' },
+        answerGuide: 'game-of-life-board',
+      },
+      {
+        id: 'this-inside-a-function',
+        round: 'Onsite: coding',
+        kind: 'JavaScript',
+        topic: 'this inside a function',
+        question: 'What does this point to inside a function, and when does that change? A 2025 onsite asked it and followed up on the answer.',
+        open: true,
+        sources: [BLOOMBERG_1P1_2025],
+        practice: { label: 'Why is this undefined in my callback? (a full written answer)', path: '/javascript/trivia/js-this-keyword' },
+      },
+      {
+        id: 'currying',
+        round: 'Onsite: coding',
+        kind: 'JavaScript',
+        topic: 'Currying',
+        question: 'Turn f(a, b, c) into f(a)(b)(c). The same 2025 onsite as the question on this.',
+        sources: [BLOOMBERG_1P1_2025],
+        practice: { label: 'Curry function', path: '/javascript/coding/js-curry-function' },
+        answerGuide: 'currying',
+      },
+      {
+        id: 'photo-upload-app-design',
+        round: 'Onsite: system design',
+        kind: 'Frontend system design',
+        topic: 'Photo upload app design',
+        question:
+          'Design a photo upload web app in which users group photos into albums and share them with others. A 2025 design round in a loop the candidate placed in the BQuant group. We keep to the client side, since the account does not say how far into the server the round went.',
+        sources: [BLOOMBERG_FL3C_2025],
+        practice: { label: 'Image upload and preview component (system design)', path: '/system-design/image-upload-preview' },
+        answerGuide: 'photo-upload-client-design',
+      },
+      {
+        id: 'seo-and-accessibility',
+        round: 'Team round',
+        kind: 'Web fundamentals',
+        topic: 'SEO and accessibility',
+        question:
+          'Many questions on SEO and accessibility in a third round that the team sets. A 2022 frontend loop; a 2022 reply to another web candidate, from someone outside that team, expected the same. Neither names a question.',
+        promptNotShared: true,
+        open: true,
+        sources: [BLOOMBERG_BL6_2022, BLOOMBERG_BL7_2022],
+        practice: { label: 'How would you make a page accessible? (a full written answer)', path: '/html/trivia/web-accessibility-make-page-accessible' },
+      },
+      {
+        id: 'react-data-grid-table',
+        kind: 'React build',
+        topic: 'Data grid results table',
+        question:
+          'Process a data set in React and show the result in a table built on the MUI data grid. A 2025 coding round in the loop the candidate placed in the BQuant group, the same loop as the photo upload design.',
+        sources: [BLOOMBERG_FL3C_2025],
+        practice: { label: 'React dynamic table', path: '/react/coding/react-dynamic-table' },
+        answerGuide: 'react-data-table',
+      },
+      {
+        id: 'when-to-stop-writing-tests',
+        kind: 'Web fundamentals',
+        topic: 'When to stop writing tests',
+        question:
+          'When do you stop writing tests? A 2019 frontend loop in New York, with one round on CoderPad and two onsite technical interviews; the account does not say which round asked it.',
+        open: true,
+        sources: [BLOOMBERG_TA8_2019],
+        practice: { label: 'Testing strategy: edge cases and boundaries (a full written answer)', path: '/javascript/trivia/js-testing-edge-cases-strategy' },
+      },
+      {
+        id: 'change-an-existing-game',
+        kind: 'Practical coding',
+        topic: 'Change an existing game',
+        question:
+          'Change the existing code of a game like Minesweeper. The 2022 account does not say what change was asked or in which round; the same candidate adds that at other times you build the skeleton yourself while you talk it through.',
+        sources: [BLOOMBERG_BL2_2022],
+        practice: { label: 'Minesweeper with flood opening and flags', path: '/react/coding/react-minesweeper' },
+        answerGuide: 'change-existing-game',
+      },
+      {
+        id: 'max-stack',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Max stack',
+        question: 'Max Stack: a stack that also returns its largest value, with a follow-up on how to use less space. A 45-minute frontend phone screen in 2021.',
+        audience: 'general',
+        sources: [BLOOMBERG_1P3_2021],
+        practice: { label: 'Min stack and sort a stack', path: '/javascript/coding/js-min-stack-and-sort-a-stack' },
+        answerGuide: 'max-stack',
+      },
+      {
+        id: 'next-word-prediction',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Next-word prediction',
+        question: 'Given training sentences, predict the word that most often follows a given word. A 2025 senior full-stack phone screen.',
+        audience: 'general',
+        sources: [BLOOMBERG_FL7_2025],
+        practice: { label: 'Next-word predictor from training sentences', path: '/javascript/coding/js-next-word-predictor' },
+        answerGuide: 'next-word-prediction',
+      },
+      {
+        id: 'balanced-brackets',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Balanced brackets',
+        question: 'Check that the brackets in a string are balanced. A 2020 senior frontend phone interview called it easy; a 2018 full-stack phone interview asked it too, to be solved with a stack.',
+        open: true,
+        audience: 'general',
+        sources: [BLOOMBERG_LC1_2020, BLOOMBERG_TA12_2018],
+        practice: { label: 'Valid parentheses (balanced brackets)', path: '/javascript/coding/js-valid-parentheses' },
+      },
+      {
+        id: 'word-search-in-a-grid',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Word search in a grid',
+        question: 'Find a word in a 2D grid of letters. The 2022 London account lists it as one part of a two-part first technical interview.',
+        open: true,
+        audience: 'general',
+        sources: [BLOOMBERG_TA5_2022],
+      },
+      {
+        id: 'tree-traversal',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Tree traversal',
+        question: 'A question on tree traversal, in a one-hour phone screen with live coding on HackerRank in 2021; the account does not say which traversal.',
+        promptNotShared: true,
+        open: true,
+        audience: 'general',
+        sources: [BLOOMBERG_TA2_2021],
+        practice: { label: 'Binary tree right view and deepest leaves sum', path: '/javascript/coding/js-tree-right-view-and-deepest-leaves' },
+      },
+      {
+        id: 'connect-four-scoring',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Connect Four scoring',
+        question: 'Find the scoring opportunities on a Connect Four board: an m by n grid already filled with tokens of two colours. A 2025 senior frontend phone interview.',
+        audience: 'general',
+        sources: [BLOOMBERG_MD1_2025],
+        practice: { label: 'Connect Four with wins in every direction', path: '/react/coding/react-connect-four' },
+        answerGuide: 'connect-four-scoring',
+      },
+      {
+        id: 'insert-delete-get-random',
+        round: 'Technical phone screen',
+        kind: 'Algorithm',
+        topic: 'Insert, delete, get random',
+        question: 'Insert, delete and get a random element, each in O(1). The first 40 minutes of a one-hour technical round in 2025, for a web developer with five years of experience.',
+        open: true,
+        audience: 'general',
+        sources: [BLOOMBERG_LC5_2025],
+        practice: { label: 'Randomized set: insert, remove and get a random value', path: '/javascript/coding/js-randomized-set' },
+      },
+      {
+        id: 'suspicious-transactions',
+        kind: 'Practical coding',
+        topic: 'Suspicious transactions',
+        question:
+          'Read transactions from a multi-line string, each with a name, an amount, a time and a location, and return the suspicious ones: an amount over 1000, or another transaction by the same person in a different location within 60 minutes. From a 2025 coding round whose role the post leaves out.',
+        audience: 'general',
+        sources: [BLOOMBERG_FL3_2025],
+        practice: { label: 'Suspicious transactions: flag a text log by amount and location', path: '/javascript/coding/js-flag-suspicious-transactions' },
+        answerGuide: 'suspicious-transactions',
+      },
+      {
+        id: 'stock-price-stream',
+        kind: 'Practical coding',
+        topic: 'Stock price stream',
+        question:
+          'Implement a class that stores a stream of stock prices and returns the latest price of each stock. A 2021 loop for a JavaScript engineer in New York, with a phone screen and two in-house technical rounds; the account does not say which round asked it.',
+        audience: 'general',
+        sources: [BLOOMBERG_TA1_2021],
+        practice: { label: 'Stock price stream: latest, high and low per symbol', path: '/javascript/coding/js-stock-price-stream' },
+        answerGuide: 'stock-price-stream',
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'why-bloomberg',
+        question: 'Why Bloomberg?',
+        sources: [BLOOMBERG_FL2_2025, BLOOMBERG_TA1_2021],
+      },
+      {
+        id: 'what-you-know-about-bloomberg',
+        question: 'What do you know about the company?',
+        sources: [BLOOMBERG_FL2_2025],
+      },
+      {
+        id: 'your-experience',
+        question: 'Tell me about your experience.',
+        sources: [BLOOMBERG_FL2_2025],
+      },
+      {
+        id: 'learning-new-technologies',
+        question: 'How do you usually learn new technologies?',
+        sources: [BLOOMBERG_FL4_2024],
+      },
+      {
+        id: 'recent-technical-challenge',
+        question: 'What is a recent technical challenge you faced?',
+        sources: [BLOOMBERG_LC1_2020],
+      },
+      {
+        id: 'your-stack-and-work',
+        question: "Talk about the stack you use and your work in general, and the team's.",
+        sources: [BLOOMBERG_BL1_2022],
       },
     ],
   },

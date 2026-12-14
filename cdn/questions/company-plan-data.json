@@ -177,6 +177,16 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/bloomberg/preview#bloomberg-round-hr-and-managers": {
+      "id": "/companies/bloomberg/preview#bloomberg-round-hr-and-managers",
+      "title": "Manager questions and story drill",
+      "route": "/companies/bloomberg/preview",
+      "fragment": "bloomberg-round-hr-and-managers",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/companies/cloudflare/preview#cloudflare-round-orange-cloud-interview": {
       "id": "/companies/cloudflare/preview#cloudflare-round-orange-cloud-interview",
       "title": "Orange Cloud questions and story drill",
@@ -1066,6 +1076,19 @@
         "algo"
       ]
     },
+    "js-array-polyfill-read-and-explain": {
+      "id": "js-array-polyfill-read-and-explain",
+      "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+      "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-array-prototype-filter": {
       "id": "js-array-prototype-filter",
       "title": "Implement Array.prototype.filter",
@@ -1885,6 +1908,19 @@
         "js"
       ]
     },
+    "js-flag-suspicious-transactions": {
+      "id": "js-flag-suspicious-transactions",
+      "title": "Suspicious Transactions: Flag a Text Log by Amount and Location",
+      "route": "/javascript/coding/js-flag-suspicious-transactions",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-flatten-depth": {
       "id": "js-flatten-depth",
       "title": "Flatten with Depth",
@@ -1919,6 +1955,19 @@
       "tech": "javascript",
       "access": "free",
       "minutes": 15,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
+    "js-flow-steps-in-order": {
+      "id": "js-flow-steps-in-order",
+      "title": "Flow Class: Run step(next) Callbacks in Order",
+      "route": "/javascript/coding/js-flow-steps-in-order",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
       "focus": [
         "js",
         "algo"
@@ -1987,6 +2036,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-group-equivalence-classes": {
+      "id": "js-group-equivalence-classes",
+      "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
+      "route": "/javascript/coding/js-group-equivalence-classes",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-hash-map-class": {
@@ -2366,6 +2428,19 @@
         "js"
       ]
     },
+    "js-next-word-predictor": {
+      "id": "js-next-word-predictor",
+      "title": "Next-Word Predictor: Most Frequent Follower from Training Sentences",
+      "route": "/javascript/coding/js-next-word-predictor",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 20,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-once": {
       "id": "js-once",
       "title": "Once (Function Wrapper)",
@@ -2496,6 +2571,19 @@
         "js"
       ]
     },
+    "js-prototypal-inheritance": {
+      "id": "js-prototypal-inheritance",
+      "title": "How does prototypal inheritance work in JavaScript?",
+      "route": "/javascript/trivia/js-prototypal-inheritance",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-querystring-parse-1": {
       "id": "js-querystring-parse-1",
       "title": "Querystring Helper 1: Implement `parseQueryString`",
@@ -2517,6 +2605,19 @@
       "tech": "javascript",
       "access": "free",
       "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-randomized-set": {
+      "id": "js-randomized-set",
+      "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
+      "route": "/javascript/coding/js-randomized-set",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 20,
       "focus": [
         "algo",
         "js"
@@ -2695,6 +2796,19 @@
       "id": "js-stack-queue-implementation",
       "title": "Implement Stack and Queue in JavaScript",
       "route": "/javascript/coding/js-stack-queue-implementation",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-stock-price-stream": {
+      "id": "js-stock-price-stream",
+      "title": "Stock Price Stream: Latest, High and Low per Symbol",
+      "route": "/javascript/coding/js-stock-price-stream",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -3579,6 +3693,18 @@
         "ui"
       ]
     },
+    "react-game-of-life-board": {
+      "id": "react-game-of-life-board",
+      "title": "Game of Life Board With a Next Step and Cell Toggles",
+      "route": "/react/coding/react-game-of-life-board",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 20,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-grid-rectangle-selection": {
       "id": "react-grid-rectangle-selection",
       "title": "Grid Rectangle Selection",
@@ -4104,6 +4230,18 @@
         "ui"
       ]
     },
+    "react-watchlist-change-request": {
+      "id": "react-watchlist-change-request",
+      "title": "Extend a React Watchlist: Search, Watch Toggles and a Change Request",
+      "route": "/react/coding/react-watchlist-change-request",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-webhook-deliveries-four-tasks": {
       "id": "react-webhook-deliveries-four-tasks",
       "title": "Webhook Deliveries Console: Four Tasks in One Hour",
@@ -4559,6 +4697,19 @@
         "ui"
       ],
       "family": "transfer-list"
+    },
+    "web-accessibility-make-page-accessible": {
+      "id": "web-accessibility-make-page-accessible",
+      "title": "How would you make a page accessible?",
+      "route": "/html/trivia/web-accessibility-make-page-accessible",
+      "kind": "trivia",
+      "tech": "html",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
     },
     "web-file-browser": {
       "id": "web-file-browser",
@@ -7748,6 +7899,651 @@
             },
             {
               "id": "infinite-scroll-list"
+            }
+          ]
+        }
+      ]
+    },
+    "bloomberg": {
+      "name": "Bloomberg",
+      "signature": "React phone screen",
+      "framework": "react",
+      "aliases": [
+        "Bloomberg LP",
+        "Bloomberg L.P."
+      ],
+      "checkedAt": "2026-12-10",
+      "sourceCount": 45,
+      "promptCount": 19,
+      "questionCount": 23,
+      "variants": [
+        {
+          "id": "experienced",
+          "title": "Experienced frontend, UI, web and JavaScript roles, 2019 to 2026",
+          "from": "experienced frontend, UI, web and JavaScript loops from 2019 to 2026, most of them senior",
+          "ask": "Interviewing for an experienced frontend role?",
+          "default": true,
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "experienced engineers, most of them senior"
+          },
+          "sourceCount": 34,
+          "newestReport": "2026-06",
+          "rounds": [
+            {
+              "id": "recruiter-or-hr-screen",
+              "name": "Recruiter or HR screen",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "Officially, a video or phone interview with Talent Acquisition, or a call with HR or an engineer about your interests.",
+              "focus": [
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "technical-phone-screen",
+              "name": "Technical phone screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "45 to 60 minutes with one engineer on HackerRank or CoderPad: mostly a React build or a JavaScript task.",
+              "focus": [
+                "algo",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "team-specific-loops",
+              "name": "Team-specific loops",
+              "kinds": [
+                "other"
+              ],
+              "note": "Each team can run its own screen and onsite, and the number of rounds and the language rules differ.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2020",
+                "2021",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-coding",
+              "name": "Onsite: coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Rounds of about an hour with two engineers: a React build, theory or LeetCode-style problems.",
+              "focus": [
+                "algo",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2020",
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-system-design",
+              "name": "Onsite: system design",
+              "kinds": [
+                "design"
+              ],
+              "note": "One or two design rounds: two in a 2020 loop, and two hours in a 2022 London loop.",
+              "sources": [],
+              "years": [
+                "2020",
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "team-round",
+              "name": "Team round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A round the team sets; one 2022 frontend loop asked many questions on SEO and accessibility.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022"
+              ]
+            },
+            {
+              "id": "manager-and-senior-leaders",
+              "name": "Manager and senior leaders",
+              "kinds": [
+                "people"
+              ],
+              "note": "A manager round on your stack and your work, and the team's, in a 2022 loop.",
+              "sources": [],
+              "years": [
+                "2020",
+                "2022"
+              ]
+            },
+            {
+              "id": "team-matching",
+              "name": "Team matching",
+              "kinds": [
+                "outcome"
+              ],
+              "note": "After the onsite in some loops: a search for a team, or a second team's interviews.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "final-hr-call",
+              "name": "Final HR call",
+              "kinds": [
+                "outcome"
+              ],
+              "note": "The last step in loops from 2020 to 2022.",
+              "sources": [],
+              "years": [
+                "2020",
+                "2022"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "/companies/bloomberg/preview#bloomberg-round-hr-and-managers",
+              "lead": true,
+              "rounds": [
+                "recruiter-or-hr-screen",
+                "manager-and-senior-leaders"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter",
+              "lead": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "web-file-browser",
+              "lead": true,
+              "rounds": [
+                "onsite-system-design"
+              ]
+            },
+            {
+              "id": "web-accessibility-make-page-accessible",
+              "lead": true,
+              "rounds": [
+                "team-round"
+              ]
+            },
+            {
+              "id": "react-watchlist-change-request",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-equivalence-classes",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-by",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flow-steps-in-order",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-promise-all",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-named-task-scheduler",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-array-polyfill-read-and-explain",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-tabs-switcher",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-journey-date-calendar",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-game-of-life-board",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-curry-function",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "image-upload-preview",
+              "prompt": true,
+              "rounds": [
+                "onsite-system-design"
+              ]
+            },
+            {
+              "id": "react-dynamic-table",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-minesweeper",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-min-stack-and-sort-a-stack",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-next-word-predictor",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-connect-four",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flag-suspicious-transactions",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-stock-price-stream",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "html-head-seo-basics"
+            },
+            {
+              "id": "js-array-prototype-map"
+            },
+            {
+              "id": "js-array-prototype-reduce"
+            },
+            {
+              "id": "js-autocomplete-engine"
+            },
+            {
+              "id": "js-dependency-task-runner"
+            },
+            {
+              "id": "js-implement-bind"
+            },
+            {
+              "id": "js-promise-any"
+            },
+            {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "react-file-upload-dropzone-progress"
+            },
+            {
+              "id": "js-array-foreach"
+            },
+            {
+              "id": "js-card-transaction-validation"
+            },
+            {
+              "id": "js-chainable-ride-queue"
+            },
+            {
+              "id": "js-compose"
+            },
+            {
+              "id": "js-randomized-set"
+            },
+            {
+              "id": "js-tree-right-view-and-deepest-leaves"
+            },
+            {
+              "id": "js-valid-parentheses"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "js-maze-path"
+            },
+            {
+              "id": "react-chessboard-click-highlight"
+            },
+            {
+              "id": "react-dynamic-counter-buttons"
+            }
+          ]
+        },
+        {
+          "id": "older-2016-2018",
+          "title": "Older loops, 2016 to 2018",
+          "from": "web, UI, JavaScript and full-stack loops from 2016 to 2018",
+          "ask": "Interviewing with a take-home before the phone screen?",
+          "sourceCount": 4,
+          "newestReport": "2018-08",
+          "rounds": [
+            {
+              "id": "take-home-before-phone-screen",
+              "name": "Take-home before the phone screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A simple trading app in any MVC framework, sent by email with no HR call first and due a day before the phone screen.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2016"
+              ]
+            },
+            {
+              "id": "screens-and-coding-rounds",
+              "name": "Screens and coding rounds",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Questions on JavaScript inheritance, equality and React state, and algorithm problems such as balanced brackets.",
+              "focus": [
+                "algo",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2016",
+                "2018"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "js-prototypal-inheritance",
+              "lead": true,
+              "rounds": [
+                "screens-and-coding-rounds"
+              ]
+            },
+            {
+              "id": "react-watchlist-change-request",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-equivalence-classes",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-by",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flow-steps-in-order",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-promise-all",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-named-task-scheduler",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-array-polyfill-read-and-explain",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-tabs-switcher",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-journey-date-calendar",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-game-of-life-board",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-curry-function",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-dynamic-table",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-minesweeper",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-min-stack-and-sort-a-stack",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-next-word-predictor",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-connect-four",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flag-suspicious-transactions",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-stock-price-stream",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter"
+            },
+            {
+              "id": "html-head-seo-basics"
+            },
+            {
+              "id": "js-array-prototype-map"
+            },
+            {
+              "id": "js-array-prototype-reduce"
+            },
+            {
+              "id": "js-autocomplete-engine"
+            },
+            {
+              "id": "js-dependency-task-runner"
+            },
+            {
+              "id": "js-implement-bind"
+            },
+            {
+              "id": "js-promise-any"
+            },
+            {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "react-file-upload-dropzone-progress"
+            },
+            {
+              "id": "js-array-foreach"
+            },
+            {
+              "id": "js-card-transaction-validation"
+            },
+            {
+              "id": "js-chainable-ride-queue"
+            },
+            {
+              "id": "js-compose"
+            },
+            {
+              "id": "js-randomized-set"
+            },
+            {
+              "id": "js-tree-right-view-and-deepest-leaves"
+            },
+            {
+              "id": "js-valid-parentheses"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "js-maze-path"
+            },
+            {
+              "id": "react-chessboard-click-highlight"
+            },
+            {
+              "id": "react-dynamic-counter-buttons"
             }
           ]
         }
