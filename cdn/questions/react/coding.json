@@ -49583,6 +49583,68 @@
             "among": {
               "selector": ".board .cell[data-alive='false']"
             }
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 16
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 16,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectStandsOut",
+            "selector": ".board .cell",
+            "index": 16,
+            "among": {
+              "selector": ".board .cell[data-alive='false']"
+            }
+          },
+          {
+            "type": "click",
+            "selector": ".board .cell",
+            "index": 16
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 1,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectStandsOut",
+            "selector": ".board .cell",
+            "index": 1,
+            "among": {
+              "selector": ".board .cell[data-alive='false']"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 17,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectStandsOut",
+            "selector": ".board .cell",
+            "index": 17,
+            "among": {
+              "selector": ".board .cell[data-alive='false']"
+            }
           }
         ]
       },
@@ -49915,6 +49977,120 @@
             "index": 17,
             "attribute": "data-alive",
             "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "life-next-still",
+        "name": "Next adds 1 to the generation even when the board does not change",
+        "steps": [
+          {
+            "type": "mockRandom",
+            "values": [
+              0.5,
+              0.5,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.1,
+              0.1,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9,
+              0.9
+            ]
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell",
+            "count": 48
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 4
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 1"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".board .cell[data-alive='true']",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 9,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".board .cell",
+            "index": 18,
+            "attribute": "data-alive",
+            "expected": "true"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".generation",
+            "text": "Generation 2"
           }
         ]
       },

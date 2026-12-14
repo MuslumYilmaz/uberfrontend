@@ -63,7 +63,7 @@
             "lineEnd": 84,
             "snippet": "data-alive={alive}"
           },
-          "why": "React writes a boolean in a data- or aria- attribute as the text \"true\" or \"false\", so one value from the board drives the CSS rule, the checks and what a screen reader announces for a toggle button, and it cannot fall behind the board after Next or Randomize.",
+          "why": "React writes a boolean in a data- or aria- attribute as the text \"true\" or \"false\", so one value from the board drives the CSS rule, the checks and what a screen reader announces for a toggle button, and it cannot fall behind the board after Next or Randomize. The rule reads the attribute, so a cell that comes alive after a click or a Next looks alive at once.",
           "alternative": "Mark live cells with a class such as alive.",
           "tradeoff": "A class styles the cell just as well, but a screen reader does not read classes: aria-pressed is what tells its user that a cell is on."
         },

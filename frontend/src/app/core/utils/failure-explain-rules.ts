@@ -10820,7 +10820,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['app starts', 'random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws', 'Randomize drew']),
+      anyFailingTestNameIncludes(snapshot, ['app starts', 'random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws', 'Randomize drew', 'does not change']),
     buildHint: (snapshot) => ({
       ruleId: 'react-game-of-life-board-updates',
       title: 'Give React a new board on every change, and draw only when asked',
@@ -10828,7 +10828,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Draw the first board in a useState initializer, () => randomBoard(ROWS, COLS), so later renders do not call randomBoard.',
         'Update from the current board with setBoard((current) => ...), and return a new array: a board changed in place does not re-render.',
-        'Next adds 1 to the generation, a cell click leaves it as it is at any generation, and Randomize draws once with randomBoard(ROWS, COLS), rows first so the board stays 6 by 8, and sets it back to 0; keep that board in the same state Next and clicks read, not in a ref only they update.',
+        'Next adds 1 to the generation on every click, even when the board does not change, a cell click leaves it as it is at any generation, and Randomize draws once with randomBoard(ROWS, COLS), rows first so the board stays 6 by 8, and sets it back to 0; keep that board in the same state Next and clicks read, not in a ref only they update.',
       ],
       confidence: 0.8,
     }),
@@ -10846,7 +10846,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'One check compares live cells with dead ones, the label check reads aria-label and aria-pressed and clicks a cell by its name, and another compares aria-pressed with data-alive on every cell after a click, Next and Randomize.'),
       actions: [
         'Give every .cell data-alive and aria-pressed, both "true" or "false", taken from the board on every render rather than kept in state inside the cell.',
-        'Add a rule for .cell[data-alive="true"] to App.css, such as a dark background.',
+        'Add a rule for .cell[data-alive="true"] to App.css, such as a dark background, so a cell looks alive whenever its data-alive says so, not only on the first board.',
         'Name each cell Row R, column C, counting both from 1.',
       ],
       confidence: 0.78,

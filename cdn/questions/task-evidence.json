@@ -8326,7 +8326,7 @@
     },
     "react/react-game-of-life-board": {
       "checks": {
-        "count": 11,
+        "count": 12,
         "first": "Shows a 6 by 8 board of cell buttons"
       },
       "approaches": [
