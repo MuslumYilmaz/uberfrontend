@@ -8,7 +8,7 @@
   "checksHash": "2b5054bc3c21635fead0ff4f461f618986c0e61da1e79790a4d2e2b55ffb1fda",
   "reviewedAt": "2026-12-14",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14. A4: a load that keeps the last repeat instead of the first and a search built on an unescaped RegExp stay untested. B4: no check tells a first repeat from a last one.",
+    "B4": "Owner ended the fix rounds on 2026-12-14. A4: a load that keeps the last repeat instead of the first and a search built on an unescaped RegExp stay untested. B4: no check tells a first repeat from a last one."
   }
 }
