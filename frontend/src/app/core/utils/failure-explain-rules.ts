@@ -10625,7 +10625,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks send updates out of order and correct prices that were already counted, then read latest, high, low and symbols.'),
       actions: [
         'Keep each exact time and each price as given, never rounded, and let latest follow the greatest time, not the update received last, even when every time is negative.',
-        'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts.',
+        'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts. Keep that cheap when correction after correction lowers the highest price.',
         'Check every argument before storing anything, with typeof rather than Number, so null, true or [] is no time; accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
       ],
       confidence: 0.84,
