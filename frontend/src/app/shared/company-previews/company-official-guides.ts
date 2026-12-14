@@ -187,7 +187,7 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       label: 'Interview tips (ByteDance early careers)',
       url: 'https://jobs.bytedance.com/en/campus/interview-tips',
       covers:
-        'Two to three interviews; technical interviews assess problem solving and computer science fundamentals through coding, algorithm and design skills, with advice to practise on HackerRank and Nowcoder, test solutions and think out loud.',
+        'Two to three interviews; technical interviews assess problem solving and computer science fundamentals through coding, algorithm and design skills, with advice to practise on online coding sites, test solutions and think out loud.',
       checkedAt: CHECKED,
     },
     {

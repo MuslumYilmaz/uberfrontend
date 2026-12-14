@@ -5202,7 +5202,7 @@
             {
               "id": "car-rental-booking-frontend",
               "report": {
-                "publisher": "Code360",
+                "publisher": "Candidate",
                 "date": "2025-05"
               },
               "rounds": [
@@ -5213,7 +5213,7 @@
             {
               "id": "react-fetch-list-states",
               "report": {
-                "publisher": "Code360",
+                "publisher": "Candidate",
                 "date": "2025-05"
               },
               "rounds": [
@@ -5553,7 +5553,7 @@
             {
               "id": "react-listing-booking-widget",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2025-08"
               },
               "rounds": [
@@ -6902,7 +6902,7 @@
             {
               "id": "react-memory-card-game",
               "report": {
-                "publisher": "FrontendLead",
+                "publisher": "Candidate",
                 "date": "2025-03"
               }
             },
@@ -8675,7 +8675,7 @@
             {
               "id": "js-autocomplete-engine",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -8711,7 +8711,7 @@
             {
               "id": "js-debounce",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -8721,7 +8721,7 @@
             {
               "id": "js-throttle",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -8731,7 +8731,7 @@
             {
               "id": "react-autocomplete-search-starter",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -8741,7 +8741,7 @@
             {
               "id": "realtime-search-debounce-cache",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -10189,7 +10189,7 @@
             {
               "id": "react-webhook-deliveries-four-tasks",
               "report": {
-                "publisher": "PracHub (curated)",
+                "publisher": "Candidate",
                 "date": "2026-02"
               },
               "rounds": [
@@ -12225,7 +12225,7 @@
             {
               "id": "js-debug-async-race",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-07"
               },
               "rounds": [
@@ -12236,7 +12236,7 @@
             {
               "id": "react-autocomplete-search-starter",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-07"
               },
               "rounds": [
@@ -12248,57 +12248,12 @@
             {
               "id": "ai-ux-considerations",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-11"
               },
               "prompt": true,
               "rounds": [
                 "product-or-design-round"
-              ]
-            },
-            {
-              "id": "js-dubbing-review-status",
-              "report": {
-                "publisher": "Aced",
-                "date": "2025-05"
-              },
-              "rounds": [
-                "live-technical-round"
-              ],
-              "prompt": true
-            },
-            {
-              "id": "js-folder-access-over-time",
-              "report": {
-                "publisher": "Aced",
-                "date": "2026-11"
-              },
-              "rounds": [
-                "live-technical-round"
-              ]
-            },
-            {
-              "id": "js-poll-until",
-              "report": {
-                "publisher": "Aced",
-                "date": "2026-11"
-              }
-            },
-            {
-              "id": "js-timer-manager",
-              "report": {
-                "publisher": "Aced",
-                "date": "2026-11"
-              }
-            },
-            {
-              "id": "js-text-editor-undo-redo",
-              "report": {
-                "publisher": "Personal blog",
-                "date": "2026-11"
-              },
-              "rounds": [
-                "live-technical-round"
               ]
             },
             {
@@ -12315,7 +12270,52 @@
             {
               "id": "js-debug-spoken-prefix-review",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
+                "date": "2026-11"
+              },
+              "rounds": [
+                "live-technical-round"
+              ]
+            },
+            {
+              "id": "js-dubbing-review-status",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2025-05"
+              },
+              "rounds": [
+                "live-technical-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-folder-access-over-time",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2026-11"
+              },
+              "rounds": [
+                "live-technical-round"
+              ]
+            },
+            {
+              "id": "js-poll-until",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2026-11"
+              }
+            },
+            {
+              "id": "js-timer-manager",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2026-11"
+              }
+            },
+            {
+              "id": "js-text-editor-undo-redo",
+              "report": {
+                "publisher": "Personal blog",
                 "date": "2026-11"
               },
               "rounds": [
@@ -12325,7 +12325,7 @@
             {
               "id": "react-debug-transcript-sync",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-07"
               },
               "rounds": [
@@ -13746,7 +13746,7 @@
             {
               "id": "react-fetch-list-states",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -13757,7 +13757,7 @@
             {
               "id": "js-array-prototype-reduce",
               "report": {
-                "publisher": "frontendgeek",
+                "publisher": "Candidate",
                 "date": "2024-04"
               },
               "rounds": [
@@ -13768,7 +13768,7 @@
             {
               "id": "js-memoize-function",
               "report": {
-                "publisher": "frontendgeek",
+                "publisher": "Candidate",
                 "date": "2024-04"
               },
               "rounds": [
@@ -16735,7 +16735,7 @@
                   "date": "2021-02"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-09"
                 }
               ],
@@ -16771,7 +16771,7 @@
             {
               "id": "js-word-abbreviation",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2020-09"
               },
               "rounds": [
@@ -16865,15 +16865,15 @@
               ],
               "sources": [
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2022-04"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2021-03"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-08"
                 }
               ],
@@ -16891,15 +16891,15 @@
               ],
               "sources": [
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2022-04"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-08"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-07"
                 }
               ],
@@ -16921,7 +16921,7 @@
                   "date": "2026-04"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2022-04"
                 },
                 {
@@ -16942,7 +16942,7 @@
             {
               "id": "js-linked-list-merge-and-reverse",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2022-04"
               },
               "rounds": [
@@ -16953,7 +16953,7 @@
             {
               "id": "js-memoize-function",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2022-04"
               },
               "rounds": [
@@ -16965,7 +16965,7 @@
             {
               "id": "js-valid-parentheses",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2022-04"
               },
               "rounds": [
@@ -16976,7 +16976,7 @@
             {
               "id": "js-binary-search-toolkit",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -16986,7 +16986,7 @@
             {
               "id": "js-quicksort-ranks-and-k-smallest",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -16996,7 +16996,7 @@
             {
               "id": "js-trim-by-hand",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2020-08"
               },
               "rounds": [
@@ -17007,7 +17007,7 @@
             {
               "id": "js-thousands-separator",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2020-07"
               },
               "rounds": [
@@ -19477,7 +19477,7 @@
             {
               "id": "js-circular-linked-list",
               "report": {
-                "publisher": "Code360",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -19487,7 +19487,7 @@
             {
               "id": "js-stack-queue-implementation",
               "report": {
-                "publisher": "Naukri Code360",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -19922,7 +19922,7 @@
             {
               "id": "js-filter-tree-render-indented",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19941,7 +19941,7 @@
             {
               "id": "ai-chat-textarea-design",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19952,7 +19952,7 @@
             {
               "id": "angular-autocomplete-search-starter",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19963,7 +19963,7 @@
             {
               "id": "angular-debounced-search",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19973,7 +19973,7 @@
             {
               "id": "js-create-deferred-promise",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19984,7 +19984,7 @@
             {
               "id": "js-debounce",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19994,7 +19994,7 @@
             {
               "id": "js-fetch-json-timeout",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -20004,7 +20004,7 @@
             {
               "id": "js-promise-all",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -20014,7 +20014,7 @@
             {
               "id": "ng-debug-fleet-status-bug-reports",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [

@@ -62,7 +62,7 @@ const zalando: TaskEvidenceCompany = {
 };
 const booking: TaskEvidenceCompany = {
   slug: 'booking-com',
-  reports: [report('enginebogie', '2023-05', 'https://enginebogie.com/booking', 'One account lists debounce or throttle as a required part of a typeahead round.')],
+  reports: [report('Candidate', '2023-05', 'https://enginebogie.com/booking', 'One account lists debounce or throttle as a required part of a typeahead round.')],
   set: { total: 9 },
 };
 

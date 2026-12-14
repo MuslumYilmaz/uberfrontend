@@ -1,5 +1,7 @@
 import { isUnlinkedSourceUrl } from './unlinked-source-hosts';
-import { buildQuestionSourceCitations } from './question-sources.util';
+import { neutralizeUnlinkedSource } from './unlinked-source-names';
+import { buildQuestionSourceCitations } from './question-source-citations';
+import { normalizeQuestionSources } from './question-sources.util';
 
 describe('isUnlinkedSourceUrl', () => {
   it('drops the link for competing prep sites, their subdomains and the Code360 section only', () => {
@@ -27,5 +29,21 @@ describe('buildQuestionSourceCitations', () => {
       { label: 'Taro: Meta frontend loop', url: 'https://www.jointaro.com/interviews/companies/meta/experiences/x/', publisher: 'Taro', date: '2025-07' },
     ]);
     expect(citations.map((citation) => citation['url'])).toEqual(['https://www.jointaro.com/interviews/companies/meta/experiences/x/']);
+  });
+});
+
+describe('neutralizeUnlinkedSource', () => {
+  it('replaces a prep site name with Candidate and keeps the title, date and URL', () => {
+    const [source] = normalizeQuestionSources([
+      { label: 'PracHub: Waymo senior frontend loop', url: 'https://prachub.com/waymo', publisher: 'PracHub', date: '2026-05' },
+    ]).map(neutralizeUnlinkedSource);
+    expect(source).toEqual({ label: 'Candidate: Waymo senior frontend loop', url: 'https://prachub.com/waymo', publisher: 'Candidate', date: '2026-05' });
+    expect(neutralizeUnlinkedSource({ label: 'Nowcoder', url: 'https://www.nowcoder.com/discuss/1', publisher: 'Nowcoder' }))
+      .toEqual({ label: 'Candidate account', url: 'https://www.nowcoder.com/discuss/1', publisher: 'Candidate' });
+  });
+
+  it('leaves a linked source exactly as given', () => {
+    const taro = { label: 'Taro: Meta frontend loop', url: 'https://www.jointaro.com/interviews/x/', publisher: 'Taro', date: '2025-07' };
+    expect(neutralizeUnlinkedSource(taro)).toBe(taro);
   });
 });

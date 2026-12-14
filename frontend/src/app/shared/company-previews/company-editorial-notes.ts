@@ -136,7 +136,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         'ByteDance and TikTok publish interview tips for students and graduates only, so the loops on this page come from candidates who posted between 2020 and 2025, in the United States, Singapore and Australia. A table for each loop shape sets out the rounds, then come the questions candidates reported; the first, a tooltip component built and run in HackerRank in a 2024 loop, is open to every reader.',
     },
     intro: [
-      'The two early-careers pages, linked below, tell candidates to expect two to three interviews on coding, algorithms and design, and suggest practising on HackerRank and Nowcoder; the TikTok page adds that an assessment depends on the role and region. Everything else comes from candidates: Blind threads posted in 2023 and 2024, LeetCode posts from 2020 to 2025, a summer 2022 loop written up on a prep site in January 2023, and Taro accounts from 2021 to 2025. Three of the Blind posters wrote before they had a result.',
+      'The two early-careers pages, linked below, tell candidates to expect two to three interviews on coding, algorithms and design, and suggest practising on online coding sites; the TikTok page adds that an assessment depends on the role and region. Everything else comes from candidates: Blind threads posted in 2023 and 2024, LeetCode posts from 2020 to 2025, a summer 2022 loop written up on a prep site in January 2023, and Taro accounts from 2021 to 2025. Three of the Blind posters wrote before they had a result.',
     ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',

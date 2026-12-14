@@ -419,9 +419,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "One self-reported senior loop describes an onsite exercise to build an autocomplete with debouncing. Debounce is the supporting primitive for that exercise, not the reported wording."
             }
@@ -450,9 +450,9 @@
           "slug": "booking-com",
           "reports": [
             {
-              "label": "enginebogie: Booking.com frontend engineer machine-coding round, May 2023",
+              "label": "Candidate: Booking.com frontend engineer machine-coding round, May 2023",
               "url": "https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84",
-              "publisher": "enginebogie",
+              "publisher": "Candidate",
               "date": "2023-05",
               "note": "One account lists debounce or throttle as a required part of a 60-minute typeahead machine-coding round. This exercise practises the utility on its own; the reported round asked for it inside a larger component."
             }
@@ -557,9 +557,9 @@
           "slug": "booking-com",
           "reports": [
             {
-              "label": "enginebogie: Booking.com frontend engineer machine-coding round, May 2023",
+              "label": "Candidate: Booking.com frontend engineer machine-coding round, May 2023",
               "url": "https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84",
-              "publisher": "enginebogie",
+              "publisher": "Candidate",
               "date": "2023-05",
               "note": "One account lists debounce or throttle as a required part of a 60-minute typeahead machine-coding round. This exercise practises the throttle utility on its own; the reported round asked for it inside a larger component."
             }
@@ -873,9 +873,9 @@
           "slug": "jpmorgan",
           "reports": [
             {
-              "label": "frontendgeek: JPMorgan Chase SDE2 frontend interview, Bangalore, April 2024",
+              "label": "Candidate: JPMorgan Chase SDE2 frontend interview, Bangalore, April 2024",
               "url": "https://www.frontendgeek.com/interview-experience/frontend-interview-experience-at-jp-morgan-refused-offer---9f684f90-12ee-45ec-ac82-e40d2010260e",
-              "publisher": "frontendgeek",
+              "publisher": "Candidate",
               "date": "2024-04",
               "note": "The security-and-React round ended with a request to write a generic memoization function. This drill is a practice version of that task, not its wording."
             }
@@ -893,9 +893,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend social-hire interview, April 2022",
+              "label": "Candidate: Shopee frontend social-hire interview, April 2022",
               "url": "https://www.nowcoder.com/discuss/353159545788768256",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2022-04",
               "note": "The PFMS frontend second round ended with a function-cache coding task (函数缓存), and a 2020 Juejin account describes the same cache-by-arguments exercise. This drill is a practice version of that task, not its wording."
             },
@@ -1304,9 +1304,9 @@
           "slug": "jpmorgan",
           "reports": [
             {
-              "label": "frontendgeek: JPMorgan Chase SDE2 frontend interview, Bangalore, April 2024",
+              "label": "Candidate: JPMorgan Chase SDE2 frontend interview, Bangalore, April 2024",
               "url": "https://www.frontendgeek.com/interview-experience/frontend-interview-experience-at-jp-morgan-refused-offer---9f684f90-12ee-45ec-ac82-e40d2010260e",
-              "publisher": "frontendgeek",
+              "publisher": "Candidate",
               "date": "2024-04",
               "note": "The JavaScript round asked for a polyfill for the reduce function, alongside promises, generator functions and currying. This drill is a practice version of that task, not its wording."
             }
@@ -1573,9 +1573,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "The report says a Promise problem in TypeScript was asked and does not say which. Implementing Promise.all is a representative exercise, not the reported question."
             },
@@ -1707,9 +1707,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder",
+              "label": "Candidate",
               "url": "https://www.nowcoder.com/discuss/353159545788768256",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2022-04"
             },
             {
@@ -1720,9 +1720,9 @@
               "note": "The seller-platform first round asked how the new operator is implemented (new 的实现), with code; the 2022 digital-bank round asked the same. This drill is a practice version of that task, not its wording."
             },
             {
-              "label": "Nowcoder",
+              "label": "Candidate",
               "url": "https://www.nowcoder.com/discuss/353156758342410240",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2020-08"
             }
           ],
@@ -2286,9 +2286,9 @@
           "slug": "elevenlabs",
           "reports": [
             {
-              "label": "Aced: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
+              "label": "Candidate: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
               "url": "https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-11",
               "note": "The bank lists an exercise to synchronize audio playback timing with transcript highlighting. This timer-manager drill practises the scheduling control that exercise needs; it is not the reported exercise itself."
             }
@@ -2506,9 +2506,9 @@
               "date": "2023-12"
             },
             {
-              "label": "Code360: Walmart SDE-2 interview experience, Bengaluru, March 2021",
+              "label": "Candidate: Walmart SDE-2 interview experience, Bengaluru, March 2021",
               "url": "https://www.naukri.com/code360/interview-experiences/walmart/walmart-interview-experience-mar-2021-exp-0-2-years",
-              "publisher": "Naukri Code360",
+              "publisher": "Candidate",
               "date": "2021-03",
               "note": "The DSA round of this self-reported loop lists \"Implement a Queue\" and a circular linked-list deletion; a later round covered React, CSS and HTML theory."
             }
@@ -2662,9 +2662,9 @@
           "slug": "elevenlabs",
           "reports": [
             {
-              "label": "Aced: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
+              "label": "Candidate: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
               "url": "https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-11",
               "note": "The bank lists a voice-dubbing review prompt. Polling a long-running job until it finishes is a supporting drill for that workflow, not a reported question."
             }
@@ -2693,9 +2693,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "One self-reported senior loop describes an onsite autocomplete with debouncing that queries a backend. Fetching with a timeout and abort is a supporting drill for cancelling stale requests, not the reported exercise."
             }
@@ -2791,9 +2791,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "The report says a Promise problem in TypeScript was asked and does not say which. This deferred-promise drill is a representative exercise, not the reported question."
             }
@@ -2838,9 +2838,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "One self-reported senior loop. It establishes that a tree-filter-and-render phone screen was asked once, rendered as UI in the report; this text-rendering version is a practice adaptation, not the exact wording."
             }
@@ -3051,9 +3051,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend social-hire interview, April 2022",
+              "label": "Candidate: Shopee frontend social-hire interview, April 2022",
               "url": "https://www.nowcoder.com/discuss/353159545788768256",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2022-04",
               "note": "The PFMS frontend first round asked whether three kinds of brackets are balanced (判断括号是否闭合), beside a publish-subscribe function. This drill is a practice version of that task, not its wording."
             }
@@ -3167,16 +3167,16 @@
           "slug": "booking-com",
           "reports": [
             {
-              "label": "enginebogie: Booking.com frontend engineer interview experience, May 2023",
+              "label": "Candidate: Booking.com frontend engineer interview experience, May 2023",
               "url": "https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84",
-              "publisher": "enginebogie",
+              "publisher": "Candidate",
               "date": "2023-05",
               "note": "The account describes a 60-minute frontend coding round with two engineers building a typeahead and discussing debounce, stale responses and caching. The tests here cover those three discussions."
             },
             {
-              "label": "Code360: Booking.com frontend engineer interview experience, April 2023",
+              "label": "Candidate: Booking.com frontend engineer interview experience, April 2023",
               "url": "https://www.naukri.com/code360/interview-experiences/booking-com/interview-experience-frontend-engineer-apr-2023-exp-0-2-years",
-              "publisher": "Code360",
+              "publisher": "Candidate",
               "date": "2023-04",
               "note": "The account describes a coding round that builds an autocomplete component in plain JavaScript with debounce and result handling. This engine is the logic of that component, written so its behaviour can be tested without a page."
             }
@@ -3249,16 +3249,16 @@
           "slug": "elevenlabs",
           "reports": [
             {
-              "label": "Aced: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
+              "label": "Candidate: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
               "url": "https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-11",
               "note": "The bank lists an access check over a hierarchical file system with inherited and overridden permissions at a specific time. This item practises that check; its precedence rules are its own."
             },
             {
-              "label": "Aced: ElevenLabs forward deployed engineer interview account, August 2025",
+              "label": "Candidate: ElevenLabs forward deployed engineer interview account, August 2025",
               "url": "https://www.aced.io/experiences/eleven-labs-solutions-architect-interview-ce0689",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2025-08",
               "note": "A live round in Python, in a Google Doc: check whether a user can open a file when folders allow or deny users or groups, then follow-ups on inheritance and on rules that change over time. This item practises that check; it is not the reported code."
             },
@@ -3301,16 +3301,16 @@
           "slug": "elevenlabs",
           "reports": [
             {
-              "label": "Aced: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
+              "label": "Candidate: ElevenLabs software engineer interview questions, candidate-sourced, read November 2026",
               "url": "https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-11",
               "note": "The bank lists a voice-dubbing workflow that replaces a spreadsheet: given edits, reviews and approvals of voice lines, track status changes and re-reviews. This item practises that; its statuses and rules are its own."
             },
             {
-              "label": "Aced: ElevenLabs software engineer interview account, May 2025",
+              "label": "Candidate: ElevenLabs software engineer interview account, May 2025",
               "url": "https://www.aced.io/experiences/eleven-labs-software-engineer-interview-8e1b37",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2025-05",
               "note": "The practical coding round, in Python, asked for functions that replace a spreadsheet of dubbing work: handle edits and mark which lines or files need review again. This item practises that tracking; it is not the reported code."
             }
@@ -3519,9 +3519,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend campus interview, July 2020",
+              "label": "Candidate: Shopee frontend campus interview, July 2020",
               "url": "https://www.nowcoder.com/discuss/463919",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2020-07",
               "note": "A campus-hire frontend candidate lists formatting a number with a comma between every group of three digits in the first technical interview. This item practises that formatting; it is not the reported task."
             }
@@ -3551,9 +3551,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend campus interview, August 2020",
+              "label": "Candidate: Shopee frontend campus interview, August 2020",
               "url": "https://www.nowcoder.com/discuss/353156758342410240",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2020-08",
               "note": "A campus-hire frontend candidate lists removing the spaces at the start and the end of a string in the second technical interview. This item practises trimming by hand; it is not the reported task."
             }
@@ -4018,9 +4018,9 @@
           "slug": "walmart",
           "reports": [
             {
-              "label": "Code360: Walmart SDE 2 interview, March 2021",
+              "label": "Candidate: Walmart SDE 2 interview, March 2021",
               "url": "https://www.naukri.com/code360/interview-experiences/walmart/walmart-interview-experience-mar-2021-exp-0-2-years",
-              "publisher": "Code360",
+              "publisher": "Candidate",
               "date": "2021-03",
               "note": "This self-reported SDE 2 loop asked to find a key in a circular linked list and delete it, leaving the list unchanged when the key is not there. remove is a practice version of that task with the first-match rule stated."
             }
@@ -4082,9 +4082,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend social-hire interview, April 2022",
+              "label": "Candidate: Shopee frontend social-hire interview, April 2022",
               "url": "https://www.nowcoder.com/discuss/353159545788768256",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2022-04",
               "note": "The first technical round of this self-reported frontend loop asked to reverse a linked list in groups of k nodes; the feedback afterwards said the candidate's algorithms needed strengthening. reverseInGroups is a practice version of that task."
             }
@@ -4192,9 +4192,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend campus-hire interview, March 2021",
+              "label": "Candidate: Shopee frontend campus-hire interview, March 2021",
               "url": "https://www.nowcoder.com/discuss/353157728422010880",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2021-03",
               "note": "The first technical round of this self-reported campus-hire loop asked the candidate to write a binary search. binarySearch is a practice version with the first-occurrence rule stated."
             }
@@ -4485,9 +4485,9 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend engineer campus loop in Singapore, September 2020",
+              "label": "Candidate: Shopee frontend engineer campus loop in Singapore, September 2020",
               "url": "https://www.nowcoder.com/discuss/495162",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2020-09",
               "note": "This campus-hire write-up asked for every word of four or more letters to be shortened to its first letter, the number of letters in between and its last letter, so elephant-walk becomes e6t-w2k. abbreviateText is a practice version; matchesAbbreviation adds the reverse check."
             }
@@ -5644,16 +5644,16 @@
           "slug": "shopee",
           "reports": [
             {
-              "label": "Nowcoder: Shopee frontend campus-hire interview, March 2021",
+              "label": "Candidate: Shopee frontend campus-hire interview, March 2021",
               "url": "https://www.nowcoder.com/discuss/353157728422010880",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2021-03",
               "note": "The first technical round of this self-reported campus-hire loop asked for quicksort as its third coding task. quickSort is a practice version of that task."
             },
             {
-              "label": "Nowcoder: Shopee frontend campus-hire interview, March 2020",
+              "label": "Candidate: Shopee frontend campus-hire interview, March 2020",
               "url": "https://www.nowcoder.com/discuss/353156107927494656",
-              "publisher": "Nowcoder",
+              "publisher": "Candidate",
               "date": "2020-03",
               "note": "The first technical round of this self-reported campus-hire loop asked, for each element of an array, how many elements are smaller, with [8, 1, 2, 2, 3] giving [4, 0, 1, 1, 3]. countSmaller is a practice version of that question."
             }
@@ -6577,9 +6577,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "One self-reported senior loop. It establishes that an onsite round asked for an autocomplete search bar with debounce; this React starter is a practice version, not the reported wording or stack."
             }
@@ -6597,9 +6597,9 @@
           "slug": "elevenlabs",
           "reports": [
             {
-              "label": "Aced: ElevenLabs senior full-stack (frontend-leaning) interview experience, 2026",
+              "label": "Candidate: ElevenLabs senior full-stack (frontend-leaning) interview experience, 2026",
               "url": "https://www.aced.io/experiences/eleven-labs-senior-frontend-engineer-interview-925c04",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-07",
               "note": "One senior account describes a 90-minute technical assessment before the recruiter screen without listing its questions; a 2024 Taro full-stack account describes React and LeetCode problems on CoderPad. This React starter is a representative timed task, not a reported one."
             }
@@ -6668,15 +6668,15 @@
           "slug": "booking-com",
           "reports": [
             {
-              "label": "enginebogie",
+              "label": "Candidate",
               "url": "https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84",
-              "publisher": "enginebogie",
+              "publisher": "Candidate",
               "date": "2023-05"
             },
             {
-              "label": "Code360: Booking.com frontend engineer interview experience, April 2023",
+              "label": "Candidate: Booking.com frontend engineer interview experience, April 2023",
               "url": "https://www.naukri.com/code360/interview-experiences/booking-com/interview-experience-frontend-engineer-apr-2023-exp-0-2-years",
-              "publisher": "Code360",
+              "publisher": "Candidate",
               "date": "2023-04",
               "note": "One account describes a 40-minute round with three engineers: create an autocomplete text box in vanilla JavaScript, HTML and CSS, covering edge cases and must-haves versus nice-to-haves. This starter is a practice version in React; the reported round was framework-free."
             },
@@ -7256,9 +7256,9 @@
           "slug": "jpmorgan",
           "reports": [
             {
-              "label": "Aced: JPMorgan Chase senior frontend engineer interview, United Kingdom, 2026",
+              "label": "Candidate: JPMorgan Chase senior frontend engineer interview, United Kingdom, 2026",
               "url": "https://www.aced.io/experiences/jp-morgan-chase-senior-frontend-engineer-interview-6faa4e",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "The technical interview was live coding of a generic async promise React hook, with generic types and a useEffect cleanup expected. This starter rehearses the fetch, state and cleanup contract behind such a hook; it is not the reported wording."
             }
@@ -7276,9 +7276,9 @@
           "slug": "agoda",
           "reports": [
             {
-              "label": "Code360: Agoda frontend engineer interview, Gurgaon, May 2025",
+              "label": "Candidate: Agoda frontend engineer interview, Gurgaon, May 2025",
               "url": "https://www.naukri.com/code360/interview-experiences/agoda/agoda-interview-experience-by-brijesh-verma-may-2025-exp-0-2-years",
-              "publisher": "Code360",
+              "publisher": "Candidate",
               "date": "2025-05",
               "note": "The take-home asked for a React and TypeScript single-page app that fetches stock data from an API and renders paginated tables with summary statistics. This starter rehearses the fetch-and-render contract; it is not the brief."
             }
@@ -7686,16 +7686,16 @@
           "slug": "elevenlabs",
           "reports": [
             {
-              "label": "Aced: ElevenLabs senior full-stack (frontend-leaning) interview account, July 2026",
+              "label": "Candidate: ElevenLabs senior full-stack (frontend-leaning) interview account, July 2026",
               "url": "https://www.aced.io/experiences/eleven-labs-senior-frontend-engineer-interview-925c04",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2026-07",
               "note": "The account describes a live technical round of pair work with an engineer on a practical problem. This item practises that round as a debugging session on a small React app."
             },
             {
-              "label": "Aced: ElevenLabs full-stack (frontend-leaning) interview account, November 2025",
+              "label": "Candidate: ElevenLabs full-stack (frontend-leaning) interview account, November 2025",
               "url": "https://www.aced.io/experiences/eleven-labs-frontend-engineer-interview-c79e72",
-              "publisher": "Aced",
+              "publisher": "Candidate",
               "date": "2025-11",
               "note": "The account describes a small React audio player with a transcript whose highlight logic was missing and had to be built with the interviewer. The bugs here, a stale closure, a missing cleanup, a filter that never reruns and a late response that overwrites a newer one, are ours."
             }
@@ -7765,9 +7765,9 @@
           "slug": "airbnb",
           "reports": [
             {
-              "label": "PracHub: Airbnb full-stack phone screen, August 2025",
+              "label": "Candidate: Airbnb full-stack phone screen, August 2025",
               "url": "https://prachub.com/interview-experiences/airbnb-software-engineer-interview-experience-full-stack-phone-screen-lands-an-onsite-invite",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2025-08",
               "note": "A curated account of a 60-minute screen: 40 minutes building a listing booking widget that prices a stay from dates and adults and children, greys out the button when booked and confirms in a dialog, then product follow-ups. Data, wording and tests are ours."
             }
@@ -7797,9 +7797,9 @@
           "slug": "cloudflare",
           "reports": [
             {
-              "label": "PracHub (curated): Cloudflare frontend engineer interview account, February 2026",
+              "label": "Candidate: Cloudflare frontend engineer interview account, February 2026",
               "url": "https://prachub.com/interview-experiences/cloudflare-frontend-engineer-interview-with-a-repeated-system-design-round-31294ef427",
-              "publisher": "PracHub (curated)",
+              "publisher": "Candidate",
               "date": "2026-02",
               "note": "Names a live coding round in a frontend engineer loop; no prompt is shared."
             },
@@ -8422,9 +8422,9 @@
           "slug": "openai",
           "reports": [
             {
-              "label": "FrontendLead: OpenAI tech screen, February 2026",
+              "label": "Candidate: OpenAI tech screen, February 2026",
               "url": "https://frontendlead.com/discuss/t/openai-tech-screen/3179",
-              "publisher": "FrontendLead",
+              "publisher": "Candidate",
               "date": "2026-02",
               "note": "A full-stack software engineer (L5) wrote that the tech screen asked for a toast system from a video mock-up that surfaces, stacks and times out toasts. This item practises such a system in React; it is not the reported task."
             }
@@ -8454,9 +8454,9 @@
           "slug": "anduril",
           "reports": [
             {
-              "label": "FrontendLead: Anduril frontend interview, March 2025",
+              "label": "Candidate: Anduril frontend interview, March 2025",
               "url": "https://frontendlead.com/discuss/t/anduril-frontend-codepen/1622",
-              "publisher": "FrontendLead",
+              "publisher": "Candidate",
               "date": "2025-03",
               "note": "A frontend engineer (L2) wrote that the interview asked them to create a memory card game with little time. This item practises the game in React; it is not the reported task."
             }
@@ -8501,11 +8501,11 @@
           "slug": "openai",
           "reports": [
             {
-              "label": "PracHub: OpenAI full-stack software engineer interview, August 2026",
+              "label": "Candidate: OpenAI full-stack software engineer interview, August 2026",
               "url": "https://prachub.com/interview-experiences/openai-full-stack-engineer-interview-experience-ship-a-working-app-not-just-leetcode",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-08",
-              "note": "An account that PracHub curated and edited describes a live build of a small app: a React frontend over an API, state and a bit of real-time updating, graded on loading, error and empty states. This item practises the frontend half; it is not the reported task."
+              "note": "An account that a prep site curated and edited describes a live build of a small app: a React frontend over an API, state and a bit of real-time updating, graded on loading, error and empty states. This item practises the frontend half; it is not the reported task."
             }
           ],
           "round": "Final interviews",
@@ -9211,9 +9211,9 @@
           "slug": "waymo",
           "reports": [
             {
-              "label": "PracHub: Waymo senior frontend engineer interview experience, May 2026",
+              "label": "Candidate: Waymo senior frontend engineer interview experience, May 2026",
               "url": "https://prachub.com/interview-experiences/waymo-senior-frontend-engineer-interview-experience-rejected-30-minutes-after-pushing-on-the-process",
-              "publisher": "PracHub",
+              "publisher": "Candidate",
               "date": "2026-05",
               "note": "One self-reported senior loop describes an onsite exercise to build an autocomplete with debouncing, for a posting that asked for production Angular. This debounced search is a practice version of that shape, not the reported exercise."
             }
@@ -9302,16 +9302,16 @@
           "slug": "booking-com",
           "reports": [
             {
-              "label": "enginebogie: Booking.com frontend engineer machine-coding round, May 2023",
+              "label": "Candidate: Booking.com frontend engineer machine-coding round, May 2023",
               "url": "https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84",
-              "publisher": "enginebogie",
+              "publisher": "Candidate",
               "date": "2023-05",
               "note": "One account describes a 60-minute machine-coding round: a typeahead with API calls, a live dropdown, highlighted matches, debounce or throttle, caching, keyboard navigation and error states. This starter is a practice version of that round in Angular, not its reported wording."
             },
             {
-              "label": "Code360: Booking.com frontend engineer interview experience, April 2023",
+              "label": "Candidate: Booking.com frontend engineer interview experience, April 2023",
               "url": "https://www.naukri.com/code360/interview-experiences/booking-com/interview-experience-frontend-engineer-apr-2023-exp-0-2-years",
-              "publisher": "Code360",
+              "publisher": "Candidate",
               "date": "2023-04",
               "note": "One account describes a 40-minute round with three engineers: create an autocomplete text box in vanilla JavaScript, HTML and CSS, covering edge cases and must-haves versus nice-to-haves. This starter is a practice version in Angular; the reported round was framework-free."
             }
@@ -9778,16 +9778,16 @@
           "slug": "booking-com",
           "reports": [
             {
-              "label": "enginebogie: Booking.com frontend engineer machine-coding round, May 2023",
+              "label": "Candidate: Booking.com frontend engineer machine-coding round, May 2023",
               "url": "https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84",
-              "publisher": "enginebogie",
+              "publisher": "Candidate",
               "date": "2023-05",
               "note": "One account describes a 60-minute machine-coding round: a typeahead with API calls, a live dropdown, highlighted matches, debounce or throttle, caching, keyboard navigation and error states. This starter is a practice version of that round in Vue, not its reported wording."
             },
             {
-              "label": "Code360: Booking.com frontend engineer interview experience, April 2023",
+              "label": "Candidate: Booking.com frontend engineer interview experience, April 2023",
               "url": "https://www.naukri.com/code360/interview-experiences/booking-com/interview-experience-frontend-engineer-apr-2023-exp-0-2-years",
-              "publisher": "Code360",
+              "publisher": "Candidate",
               "date": "2023-04",
               "note": "One account describes a 40-minute round with three engineers: create an autocomplete text box in vanilla JavaScript, HTML and CSS, covering edge cases and must-haves versus nice-to-haves. This starter is a practice version in Vue; the reported round was framework-free."
             }
@@ -10249,9 +10249,9 @@
               "note": "The closed posting lists an HTML, CSS and Tailwind interview of 45 minutes; other xAI frontend postings describe it as implementing a UI from a screenshot. This item practises reproducing a reference exactly."
             },
             {
-              "label": "FrontendLead: xAI senior front end engineer interview, round 2, December 2025",
+              "label": "Candidate: xAI senior front end engineer interview, round 2, December 2025",
               "url": "https://frontendlead.com/discuss/t/xai-senior-front-end-engineer-interview-round-2/2969",
-              "publisher": "FrontendLead",
+              "publisher": "Candidate",
               "date": "2025-12",
               "note": "A senior front end candidate lists the flag of Iceland in CSS among the round's tasks, beside a stopwatch and an output question. This item practises building that flag from a measured reference; it is not the reported task."
             }

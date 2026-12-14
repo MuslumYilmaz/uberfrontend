@@ -26,6 +26,8 @@ export const TASK_EVIDENCE_RELATIVE_PATH = path.join('questions', 'task-evidence
 const TECHS = ['javascript', 'react', 'angular', 'vue', 'css', 'html'];
 /** The task page names a task's checks and approaches with this same module, so the file and the page agree. */
 const { checkNames, approachTitles } = loadTsModule(path.resolve(here, '..', 'src', 'app', 'core', 'utils', 'check-names.util.ts'));
+// A competing prep site's account reaches the strip under a neutral name; the question file keeps the site's own.
+const { neutralizeUnlinkedSource } = loadTsModule(path.resolve(here, '..', 'src', 'app', 'core', 'utils', 'unlinked-source-names.ts'));
 export { approachTitles, checkNames };
 const HTTPS_RE = /^https:\/\//i;
 const DATE_RE = /^\d{4}-\d{2}(?:-\d{2})?$/;
@@ -100,7 +102,7 @@ function normalizeSource(source) {
   const note = String(source.note ?? '').trim();
   return {
     company: slugOf(source.company),
-    report: { label, url, publisher: String(source.publisher ?? '').trim() || label, date, ...(note ? { note } : {}) },
+    report: neutralizeUnlinkedSource({ label, url, publisher: String(source.publisher ?? '').trim() || label, date, ...(note ? { note } : {}) }),
   };
 }
 

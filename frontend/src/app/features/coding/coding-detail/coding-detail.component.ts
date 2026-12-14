@@ -69,7 +69,7 @@ import type { TaskEvidence } from '../../../core/models/task-evidence.model';
 import { TaskEvidenceService } from '../../../core/services/task-evidence.service';
 import { checkNames } from '../../../core/utils/check-names.util';
 import { numberWord } from '../../../core/utils/task-evidence.util';
-import { buildQuestionSourceCitations } from '../../../core/utils/question-sources.util';
+import { buildQuestionSourceCitations } from '../../../core/utils/question-source-citations';
 import { ConsoleEntry, ConsoleLoggerComponent, TestResult } from '../console-logger/console-logger.component';
 
 import type { Tech } from '../../../core/models/user.model';

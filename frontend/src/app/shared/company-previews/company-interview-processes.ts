@@ -1942,7 +1942,7 @@ const BOOKINGCOM_BK1: InterviewProcessSource = {
   location: 'Netherlands',
 };
 const BOOKINGCOM_BK2: InterviewProcessSource = {
-  ...report('enginebogie', 'https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84', '2023-05'),
+  ...report('Candidate', 'https://enginebogie.com/interview/experience/booking-com-frontend-engineer/84', '2023-05'),
   role: 'Frontend engineer',
   outcome: 'no offer',
 };
@@ -2805,7 +2805,7 @@ const AGODA_FL_SENIOR_2025: InterviewProcessSource = {
   role: 'Senior frontend developer',
 };
 const AGODA_EB_SENIOR_2025: InterviewProcessSource = {
-  ...report('enginebogie', 'https://enginebogie.com/interview/experience/agoda-senior-frontend-developer/399', '2025-08'),
+  ...report('Candidate', 'https://enginebogie.com/interview/experience/agoda-senior-frontend-developer/399', '2025-08'),
   role: 'Senior frontend developer',
   outcome: 'no offer',
 };
@@ -2848,30 +2848,30 @@ const SHOPEE_S3_JUEJIN_2020: InterviewProcessSource = {
   outcome: 'accepted offer',
 }; // SH3
 const SHOPEE_S4_NOWCODER_2022: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353159545788768256', '2022-04'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/353159545788768256', '2022-04'),
   role: 'Frontend engineer (social hire)',
   outcome: 'no offer',
 }; // SH4
 const SHOPEE_S6_SG_CAMPUS_2020: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/495162', '2020-09'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/495162', '2020-09'),
   role: 'Frontend engineer (campus hire)',
   location: 'Singapore',
 }; // SH6
 const SHOPEE_S7_CAMPUS_2020: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/463919', '2020-07'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/463919', '2020-07'),
   role: 'Frontend engineer (campus hire)',
 }; // SH7
 const SHOPEE_S8_CAMPUS_2020: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353156107927494656', '2020-03'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/353156107927494656', '2020-03'),
   role: 'Frontend engineer (campus hire)',
 }; // SH8
 const SHOPEE_S9_CAMPUS_2021: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353157728422010880', '2021-03'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/353157728422010880', '2021-03'),
   role: 'Frontend engineer (campus hire)',
   outcome: 'no offer',
 }; // SH9
 const SHOPEE_S10_CAMPUS_2019: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/247729', '2019-09'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/247729', '2019-09'),
   role: 'Frontend engineer (campus hire)',
 }; // SH10
 const SHOPEE_S36_MEDIUM_2020: InterviewProcessSource = {
@@ -2900,7 +2900,7 @@ const SHOPEE_S5_TAIPEI_2021: InterviewProcessSource = {
   location: 'Taiwan',
 };
 const SHOPEE_S11_CAMPUS_2020: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353156758342410240', '2020-08'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/353156758342410240', '2020-08'),
   role: 'Frontend engineer (campus hire)',
 };
 // The 2023 account does not say the role was frontend; it is cited for the Taipei stages only.
@@ -2932,15 +2932,15 @@ const SHOPEE_S44_JUEJIN_2022: InterviewProcessSource = {
   role: 'Frontend engineer',
 };
 const SHOPEE_S45_CAMPUS_2021: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/353158292002250752', '2021-08'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/353158292002250752', '2021-08'),
   role: 'Frontend engineer (campus hire)',
 };
 const SHOPEE_S46_CAMPUS_2025: InterviewProcessSource = {
-  ...report('Nowcoder', 'https://www.nowcoder.com/discuss/815712626595414016', '2025-11'),
+  ...report('Candidate', 'https://www.nowcoder.com/discuss/815712626595414016', '2025-11'),
   role: 'Frontend engineer (campus hire)',
 };
 const SHOPEE_S47_CAMPUS_2026: InterviewProcessSource = {
-  ...report('InterviewX', 'https://www.interviewx.cn/interview/2321', '2026-01'),
+  ...report('Candidate', 'https://www.interviewx.cn/interview/2321', '2026-01'),
   role: 'Frontend engineer (campus hire)',
 };
 
@@ -8384,7 +8384,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Clearing all pending timeouts',
         question:
-          'Write a clearAllTimeout that cancels every timer still pending: listed among the JavaScript questions of a 2021 Facebook screen, and asked in a 2022 internship technical interview whose coding questions, the candidate says, came from BigFrontend.',
+          'Write a clearAllTimeout that cancels every timer still pending: listed among the JavaScript questions of a 2021 Facebook screen, and asked in a 2022 internship technical interview whose coding questions, the candidate says, came from a practice site.',
         sources: [META_ME2, META_ME6],
         practice: { label: 'Timer manager', path: '/javascript/coding/js-timer-manager' },
         answerGuide: 'clear-all-timeout',
@@ -15986,7 +15986,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       {
         title: 'Fresh graduates, Singapore, 2020 to 2022',
         note:
-          'One frontend first round (Nowcoder, September 2020) plus three graduate loops in backend and platform roles for the assessment and round shape. No full account of an experienced frontend loop in Singapore was found.',
+          'One frontend first round (a Chinese forum, September 2020) plus three graduate loops in backend and platform roles for the assessment and round shape. No full account of an experienced frontend loop in Singapore was found.',
         stages: [
           {
             stage: 'Online assessment',
@@ -16015,7 +16015,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       {
         title: 'Campus and social hires, mainland China, in Chinese, 2019 to 2022',
         note:
-          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and Nowcoder, are campus loops from 2019 to 2021 and social-hire loops from 2020 and 2022, and none names its city; both social hires were re-interviewed by a second department.',
+          'The official line comes from a campus posting for students graduating in 2027, in Beijing, Shanghai and Shenzhen, reprinted on a campus jobs site in April 2026. The accounts, written in Chinese on Juejin and a prep forum, are campus loops from 2019 to 2021 and social-hire loops from 2020 and 2022, and none names its city; both social hires were re-interviewed by a second department.',
         stages: [
           {
             stage: 'Application or referral, then a written test',

@@ -1,5 +1,4 @@
 import type { QuestionSource } from '../models/question.model';
-import { isUnlinkedSourceUrl } from './unlinked-source-hosts';
 
 const HTTPS_RE = /^https:\/\//i;
 const DATE_RE = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/;
@@ -38,17 +37,4 @@ export function formatQuestionSourceDate(date: string | undefined | null): strin
   const day = Number(match[3]);
   if (day < 1 || day > 31) return '';
   return `${monthName} ${day}, ${year}`;
-}
-
-/** schema.org `citation` entries for a question's public interview reports; competing prep sites are left out. */
-export function buildQuestionSourceCitations(
-  sources: QuestionSource[] | null | undefined,
-): Array<Record<string, unknown>> {
-  return normalizeQuestionSources(sources).filter((source) => !isUnlinkedSourceUrl(source.url)).map((source) => ({
-    '@type': 'CreativeWork',
-    name: source.label,
-    url: source.url,
-    ...(source.publisher ? { publisher: { '@type': 'Organization', name: source.publisher } } : {}),
-    ...(source.date ? { datePublished: source.date } : {}),
-  }));
 }

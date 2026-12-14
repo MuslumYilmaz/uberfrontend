@@ -5,6 +5,7 @@ import type { QuestionSource } from '../../../core/models/question.model';
 import { formatQuestionSourceDate, normalizeQuestionSources } from '../../../core/utils/question-sources.util';
 import { companyBrandFor } from '../../company-branding';
 import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
+import { neutralizeUnlinkedSource } from '../../../core/utils/unlinked-source-names';
 
 export type QuestionSourcesVariant = 'full' | 'compact';
 export type QuestionSourceCompanyLink = { slug: string; label: string };
@@ -73,8 +74,9 @@ export class QuestionSourcesComponent {
   readonly heading = QUESTION_SOURCES_HEADING;
   readonly provenance = QUESTION_SOURCES_PROVENANCE;
 
+  /** The sources to show, a competing prep site's account under a neutral name. */
   entries(): QuestionSource[] {
-    return normalizeQuestionSources(this.sources);
+    return normalizeQuestionSources(this.sources).map(neutralizeUnlinkedSource);
   }
 
   /** One internal link per company named by a source, so a sourced item points back to its company guide. */

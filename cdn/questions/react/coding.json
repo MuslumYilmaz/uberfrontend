@@ -32791,7 +32791,7 @@
         "url": "https://prachub.com/interview-experiences/openai-full-stack-engineer-interview-experience-ship-a-working-app-not-just-leetcode",
         "publisher": "PracHub",
         "date": "2026-08",
-        "note": "An account that PracHub curated and edited describes a live build of a small app: a React frontend over an API, state and a bit of real-time updating, graded on loading, error and empty states. This item practises the frontend half; it is not the reported task.",
+        "note": "An account that a prep site curated and edited describes a live build of a small app: a React frontend over an API, state and a bit of real-time updating, graded on loading, error and empty states. This item practises the frontend half; it is not the reported task.",
         "company": "openai"
       }
     ],

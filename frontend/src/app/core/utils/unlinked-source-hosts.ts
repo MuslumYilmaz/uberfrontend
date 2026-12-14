@@ -13,6 +13,9 @@ const UNLINKED_HOSTS = [
   'takeuforward.org',
   'frontendgeek.com',
   'explainthis.io',
+  'nowcoder.com',
+  'interviewx.cn',
+  'enginebogie.com',
 ];
 /** Sites where only one section is a prep product, as host and path prefix. */
 const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [['naukri.com', '/code360/']];
@@ -33,3 +36,4 @@ export function isUnlinkedSourceUrl(url: string | null | undefined): boolean {
   if (UNLINKED_HOSTS.some((domain) => hostMatches(host, domain))) return true;
   return UNLINKED_PATHS.some(([domain, prefix]) => hostMatches(host, domain) && parsed.pathname.startsWith(prefix));
 }
+
