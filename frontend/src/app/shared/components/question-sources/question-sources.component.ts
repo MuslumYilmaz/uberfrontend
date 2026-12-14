@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import type { QuestionSource } from '../../../core/models/question.model';
 import { formatQuestionSourceDate, normalizeQuestionSources } from '../../../core/utils/question-sources.util';
 import { companyBrandFor } from '../../company-branding';
+import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
 
 export type QuestionSourcesVariant = 'full' | 'compact';
 export type QuestionSourceCompanyLink = { slug: string; label: string };
@@ -31,11 +32,11 @@ export const QUESTION_SOURCES_PROVENANCE =
       <p class="question-sources__provenance">{{ provenance }}</p>
       <ul class="question-sources__list">
         <li class="question-sources__item" *ngFor="let source of entries(); trackBy: trackByUrl">
-          <a
+          @if (linked(source.url)) {<a
             class="question-sources__link"
             [href]="source.url"
             target="_blank"
-            rel="noopener noreferrer nofollow">{{ source.label }}</a>
+            rel="noopener noreferrer nofollow">{{ source.label }}</a>} @else {{{ source.label }}}
           <span class="question-sources__meta" *ngIf="metaLabel(source) as meta"> · {{ meta }}</span>
           <p class="question-sources__note" *ngIf="source.note">{{ source.note }}</p>
         </li>
@@ -53,11 +54,11 @@ export const QUESTION_SOURCES_PROVENANCE =
       class="question-sources question-sources--compact"
       data-testid="question-sources-compact">
       <span class="question-sources__compact-label">{{ heading }}:</span>&ngsp;<ng-container *ngFor="let source of entries(); let last = last; trackBy: trackByUrl">
-        <a
+        @if (linked(source.url)) {<a
           class="question-sources__link"
           [href]="source.url"
           target="_blank"
-          rel="noopener noreferrer nofollow">{{ compactLabel(source) }}</a><ng-container *ngIf="!last">, </ng-container>
+          rel="noopener noreferrer nofollow">{{ compactLabel(source) }}</a>} @else {{{ compactLabel(source) }}}<ng-container *ngIf="!last">, </ng-container>
       </ng-container><ng-container *ngFor="let company of companyLinks(); trackBy: trackBySlug"> · <a
           class="question-sources__link"
           [routerLink]="['/companies', company.slug, 'preview']">{{ company.label }} frontend interview questions</a></ng-container>
@@ -102,6 +103,11 @@ export class QuestionSourcesComponent {
     const name = source.publisher || source.label;
     const date = formatQuestionSourceDate(source.date);
     return date ? `${name} (${date})` : name;
+  }
+
+  /** A competing prep site's account keeps its label and date but no link. */
+  linked(url: string): boolean {
+    return !isUnlinkedSourceUrl(url);
   }
 
   trackByUrl(_index: number, source: QuestionSource): string {

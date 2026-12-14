@@ -4,6 +4,7 @@ import type { TaskEvidence, TaskEvidenceCompany, TaskEvidenceReport } from '../.
 import { formatReportMonth, formatReportRange, joinNames, numberWord } from '../../../core/utils/task-evidence.util';
 import { CompanyBrand, companyBrandFor } from '../../company-branding';
 import { FaButtonComponent } from '../../ui/button/fa-button.component';
+import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
 
 /** A visitor sees the first company open and the rest under the Premium lock; a member sees every company. */
 export type CompanyStripMode = 'visitor' | 'member';
@@ -128,12 +129,16 @@ const companyNoun = (count: number) => plural(count, 'company', 'companies');
                   @if (!row.locked) {
                     <div class="company-strip__links">
                       @for (report of row.company.reports; track report.url) {
-                        <a
-                          class="company-strip__link"
-                          [href]="report.url"
-                          target="_blank"
-                          rel="noopener noreferrer nofollow"
-                          [attr.title]="report.label">{{ reportLabel(report) }} ↗</a>
+                        @if (linked(report.url)) {
+                          <a
+                            class="company-strip__link"
+                            [href]="report.url"
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            [attr.title]="report.label">{{ reportLabel(report) }} ↗</a>
+                        } @else {
+                          <span class="company-strip__report">{{ reportLabel(report) }}</span>
+                        }
                       }
                       @if (row.company.followUp; as followUp) {
                         @if (mode() === 'member') {
@@ -339,6 +344,11 @@ export class CompanyStripComponent {
 
   brand(company: TaskEvidenceCompany): CompanyBrand {
     return companyBrandFor(company.slug) ?? { slug: company.slug, label: company.slug, monogram: company.slug.charAt(0).toUpperCase() };
+  }
+
+  /** A competing prep site's account keeps its label and date but no link. */
+  linked(url: string): boolean {
+    return !isUnlinkedSourceUrl(url);
   }
 
   reportLabel(report: TaskEvidenceReport): string {

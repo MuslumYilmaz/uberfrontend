@@ -1,4 +1,5 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
+import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ApplicationRef, Component, DestroyRef, Injector, OnInit, PLATFORM_ID, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -922,6 +923,11 @@ export class CompanyPreviewComponent implements OnInit {
         date: account ? cited.date : null,
       };
     });
+  }
+
+  /** A competing prep site's account keeps its label and date but no link. */
+  linked(url: string): boolean {
+    return !isUnlinkedSourceUrl(url);
   }
 
   sourceRel(source: AuthoredSource): string {

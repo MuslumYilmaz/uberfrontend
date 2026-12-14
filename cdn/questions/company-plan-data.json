@@ -5068,7 +5068,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 }
               ]
@@ -5104,7 +5104,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 },
                 {
@@ -5131,7 +5131,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 },
                 {
@@ -5167,7 +5167,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 },
                 {
@@ -5261,9 +5261,9 @@
       "signature": "UI coding round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 27,
       "promptCount": 0,
-      "questionCount": 16,
+      "questionCount": 18,
       "variants": [
         {
           "id": "main",
@@ -5315,7 +5315,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-08"
                 },
                 {
@@ -6183,9 +6183,9 @@
         "AWS"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 42,
+      "sourceCount": 66,
       "promptCount": 7,
-      "questionCount": 48,
+      "questionCount": 84,
       "variants": [
         {
           "id": "experienced",
@@ -7073,9 +7073,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 34,
+      "sourceCount": 40,
       "promptCount": 0,
-      "questionCount": 71,
+      "questionCount": 84,
       "variants": [
         {
           "id": "main",
@@ -8613,7 +8613,7 @@
                   "date": "2025-09"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2023-04"
                 }
               ],
@@ -8781,9 +8781,9 @@
         "TikTok"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 40,
+      "sourceCount": 54,
       "promptCount": 0,
-      "questionCount": 71,
+      "questionCount": 91,
       "variants": [
         {
           "id": "us",
@@ -9461,9 +9461,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-10-23",
-      "sourceCount": 25,
+      "sourceCount": 27,
       "promptCount": 5,
-      "questionCount": 20,
+      "questionCount": 23,
       "variants": [
         {
           "id": "senior",
@@ -10008,7 +10008,7 @@
               "note": "The first round in four of the five frontend accounts: a conversation about your background.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -10057,7 +10057,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -10080,7 +10080,7 @@
               "note": "A one-hour design discussion with an interviewer in a 2025 account.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -10102,7 +10102,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -10124,7 +10124,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -10146,7 +10146,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -10267,7 +10267,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 },
                 {
@@ -10275,7 +10275,7 @@
                   "date": "2026-03"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-12"
                 }
               ],
@@ -10290,7 +10290,7 @@
               "note": "One 2025 account had an HR screen about two weeks after the hiring manager round.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-10"
                 }
               ]
@@ -10334,7 +10334,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 },
                 {
@@ -10342,7 +10342,7 @@
                   "date": "2026-01"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-12"
                 }
               ],
@@ -10363,7 +10363,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 },
                 {
@@ -10403,7 +10403,7 @@
               "note": "One 2026 account: a second hiring manager conversation that included an AI-assisted coding challenge.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 }
               ]
@@ -10425,7 +10425,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 }
               ],
@@ -10440,7 +10440,7 @@
               "note": "Announced to a 2025 candidate: a hiring manager call on which team fits you, then an offer round.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-12"
                 }
               ]
@@ -11185,9 +11185,9 @@
       "signature": "React live coding",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 15,
+      "sourceCount": 16,
       "promptCount": 5,
-      "questionCount": 19,
+      "questionCount": 21,
       "variants": [
         {
           "id": "main",
@@ -11879,7 +11879,7 @@
               "note": "A half-hour chat with a Senior TPM, the first of the second round's four parts.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11893,7 +11893,7 @@
               "note": "The second part: a code review with a Principal Engineer, on frontend code.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11907,7 +11907,7 @@
               "note": "The third and fourth parts: two frontend-focused system design sessions, drawn on a whiteboard.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11921,7 +11921,7 @@
               "note": "A further conversation that the hiring manager asked for by email a few days after the round.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -12114,7 +12114,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-07"
                 }
               ],
@@ -12138,7 +12138,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-07"
                 },
                 {
@@ -12160,7 +12160,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-11"
                 },
                 {
@@ -12183,7 +12183,7 @@
               "note": "A product discussion, a product decomposition or a system design interview.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-11"
                 },
                 {
@@ -12210,7 +12210,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-11"
                 },
                 {
@@ -12851,9 +12851,9 @@
       "signature": "Hiring committee",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 38,
+      "sourceCount": 54,
       "promptCount": 5,
-      "questionCount": 35,
+      "questionCount": 65,
       "variants": [
         {
           "id": "main",
@@ -13162,9 +13162,9 @@
       "signature": "Craft demonstration",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 29,
+      "sourceCount": 31,
       "promptCount": 5,
-      "questionCount": 42,
+      "questionCount": 46,
       "variants": [
         {
           "id": "main",
@@ -13521,9 +13521,9 @@
         "JP Morgan"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 31,
+      "sourceCount": 32,
       "promptCount": 5,
-      "questionCount": 30,
+      "questionCount": 31,
       "variants": [
         {
           "id": "main",
@@ -13544,7 +13544,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-05"
                 },
                 {
@@ -13621,7 +13621,7 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-05"
                 },
                 {
@@ -13649,7 +13649,7 @@
               ],
               "sources": [
                 {
-                  "label": "frontendgeek",
+                  "label": "Candidate",
                   "date": "2024-04"
                 }
               ]
@@ -13699,7 +13699,7 @@
                   "date": "2025-10"
                 },
                 {
-                  "label": "frontendgeek",
+                  "label": "Candidate",
                   "date": "2024-04"
                 }
               ],
@@ -13816,9 +13816,9 @@
         "Instagram"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 41,
+      "sourceCount": 73,
       "promptCount": 7,
-      "questionCount": 37,
+      "questionCount": 72,
       "variants": [
         {
           "id": "ic4-ic6",
@@ -14334,9 +14334,9 @@
       "signature": "Machine coding",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 32,
       "promptCount": 0,
-      "questionCount": 53,
+      "questionCount": 74,
       "variants": [
         {
           "id": "frontend",
@@ -14792,9 +14792,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 21,
+      "sourceCount": 25,
       "promptCount": 5,
-      "questionCount": 17,
+      "questionCount": 24,
       "variants": [
         {
           "id": "experienced",
@@ -14817,11 +14817,11 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 },
                 {
@@ -14843,7 +14843,7 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
@@ -14874,11 +14874,11 @@
                   "date": "2025-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 }
               ],
@@ -14926,15 +14926,15 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 }
               ],
@@ -15707,9 +15707,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 21,
+      "sourceCount": 22,
       "promptCount": 0,
-      "questionCount": 14,
+      "questionCount": 15,
       "variants": [
         {
           "id": "main",
@@ -15748,7 +15748,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-04"
                 }
               ],
@@ -15771,7 +15771,7 @@
                   "date": "2025-04"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-04"
                 },
                 {
@@ -15822,11 +15822,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-07"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-04"
                 }
               ],
@@ -17529,9 +17529,9 @@
       "signature": "Bug squash",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 29,
+      "sourceCount": 33,
       "promptCount": 0,
-      "questionCount": 19,
+      "questionCount": 22,
       "variants": [
         {
           "id": "main",
@@ -17865,9 +17865,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 22,
+      "sourceCount": 25,
       "promptCount": 0,
-      "questionCount": 26,
+      "questionCount": 31,
       "variants": [
         {
           "id": "engineers",
@@ -18349,9 +18349,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 38,
       "promptCount": 0,
-      "questionCount": 35,
+      "questionCount": 55,
       "variants": [
         {
           "id": "main",
@@ -19124,9 +19124,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 35,
+      "sourceCount": 36,
       "promptCount": 0,
-      "questionCount": 65,
+      "questionCount": 67,
       "variants": [
         {
           "id": "sde3-ui",
@@ -19431,7 +19431,7 @@
                   "date": "2024-11"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2021-03"
                 }
               ]
@@ -19878,7 +19878,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-05"
                 },
                 {
@@ -19908,7 +19908,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-05"
                 },
                 {
@@ -20293,7 +20293,7 @@
                   "date": "2025-04"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-11"
                 }
               ]
@@ -20368,7 +20368,7 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-12"
                 }
               ]

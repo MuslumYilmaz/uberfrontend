@@ -437,7 +437,7 @@
       <div class="company-source-list">
         <article *ngFor="let source of netflixSources">
           <h3>
-            <a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>
+            @if (linked(source.url)) {<a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>} @else {{{ source.label }}}
           </h3>
           <p>{{ source.note }}</p>
         </article>
@@ -446,7 +446,7 @@
           <div class="company-source-list__extra">
             <article *ngFor="let source of extraSources()">
               <h3>
-                <a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>
+                @if (linked(source.url)) {<a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>} @else {{{ source.label }}}
               </h3>
               <p>{{ source.note }}</p>
             </article>
@@ -635,7 +635,7 @@
       <div class="company-source-list">
         <article *ngFor="let source of sources.items">
           <h3>
-            <a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>
+            @if (linked(source.url)) {<a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>} @else {{{ source.label }}}
           </h3>
           <p>{{ source.note }}</p>
         </article>
@@ -645,7 +645,7 @@
           <div class="company-source-list__extra">
             <article *ngFor="let source of extraSources()">
               <h3>
-                <a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>
+                @if (linked(source.url)) {<a [href]="source.url" target="_blank" [attr.rel]="sourceRel(source)">{{ source.label }}</a>} @else {{{ source.label }}}
               </h3>
               <p>{{ source.note }}</p>
             </article>
@@ -823,7 +823,7 @@
           <p class="reports-item__sources">
             Reported in
             <ng-container *ngFor="let source of item.sources; let last = last">
-              <a [href]="source.url" target="_blank" rel="noopener noreferrer nofollow">{{ source.label }}</a><ng-container *ngIf="!last">, </ng-container>
+              @if (linked(source.url)) {<a [href]="source.url" target="_blank" rel="noopener noreferrer nofollow">{{ source.label }}</a>} @else {{{ source.label }}}<ng-container *ngIf="!last">, </ng-container>
             </ng-container>
           </p>
         </li>

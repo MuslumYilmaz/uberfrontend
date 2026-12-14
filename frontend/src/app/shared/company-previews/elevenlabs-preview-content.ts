@@ -7,23 +7,23 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
  * here is a leaked, confirmed or official ElevenLabs question, and the accounts cannot establish a fixed loop.
  */
 const ELEVENLABS_BANK_URL = 'https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions';
-const ELEVENLABS_BANK_LABEL = 'Public report: ElevenLabs candidate-sourced question bank on Aced, read November 2026';
+const ELEVENLABS_BANK_LABEL = 'Public report: ElevenLabs candidate-sourced question bank on a prep site, read November 2026';
 const ELEVENLABS_EXPERIENCE_URL =
   'https://www.aced.io/experiences/eleven-labs-senior-frontend-engineer-interview-925c04';
 const ELEVENLABS_EXPERIENCE_LABEL =
-  'Public report: ElevenLabs senior full-stack (frontend-leaning) interview account on Aced, 2026';
+  'Public report: ElevenLabs senior full-stack (frontend-leaning) interview account on a prep site, 2026';
 const ELEVENLABS_TARO_2024_URL =
   'https://www.jointaro.com/interviews/companies/elevenlabs/experiences/full-stack-engineer-united-states-august-1-2024-no-offer-positive-675ce47d/';
 const ELEVENLABS_TARO_2024_LABEL = 'Public report: ElevenLabs full-stack engineer interview on Taro, 2024';
 const ELEVENLABS_ACED_FE_2025_URL = 'https://www.aced.io/experiences/eleven-labs-frontend-engineer-interview-c79e72';
-const ELEVENLABS_ACED_FE_2025_LABEL = 'Public report: ElevenLabs full-stack, frontend-leaning interview account on Aced, 2025';
+const ELEVENLABS_ACED_FE_2025_LABEL = 'Public report: ElevenLabs full-stack, frontend-leaning interview account on a prep site, 2025';
 // The accounts the other answer guides are modelled on; each is a source of its question in the process data.
 const ELEVENLABS_TARO_NY_2026 = {
   label: 'Public report: ElevenLabs senior software engineer interview on Taro, New York, 2026',
   url: 'https://www.jointaro.com/interviews/companies/elevenlabs/experiences/senior-software-engineer-new-york-new-york-january-24-2026-no-offer-neutral-ae62f4d3/',
 };
 const ELEVENLABS_ACED_SWE_2025 = {
-  label: 'Public report: ElevenLabs software engineer interview account on Aced, 2025',
+  label: 'Public report: ElevenLabs software engineer interview account on a prep site, 2025',
   url: 'https://www.aced.io/experiences/eleven-labs-software-engineer-interview-8e1b37',
 };
 const ELEVENLABS_TARO_LONDON_2026 = {
@@ -52,7 +52,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     subtitle:
       'Accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, an hour-long round with an engineer, a product or design round and a final conversation with the CTO or a founder. Below: how each round runs, and the {questions} questions those candidates reported. The first question is open to every reader with its answer guide, as is every question without one; the other answer guides come with Premium.',
     caveat:
-      'Most accounts come from Taro and Aced and describe full-stack or general software engineering loops; none is for a purely frontend title, and the assessment\'s shape varies from loop to loop.',
+      'Most accounts come from Taro and a prep site and describe full-stack or general software engineering loops; none is for a purely frontend title, and the assessment\'s shape varies from loop to loop.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2024–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
@@ -68,7 +68,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What the accounts settle, what they leave open, and what to ask',
     paragraphs: [
-      'Every account used here is a candidate\'s own report of a loop from 2024 to 2026, published on Taro, Aced or PracHub (PracHub marks its one account as curated and edited), and ElevenLabs candidates fill the Aced question bank. Most loops were full-stack or general software engineering; no account is for a purely frontend title. Together they show which rounds and questions some loops had, but rarely how a question was worded, which format runs this year or how a particular team interviews.',
+      'Every account used here is a candidate\'s own report of a loop from 2024 to 2026, published on Taro or on two prep sites (one of them marks its account as curated and edited), and ElevenLabs candidates fill the question bank of a prep site. Most loops were full-stack or general software engineering; no account is for a purely frontend title. Together they show which rounds and questions some loops had, but rarely how a question was worded, which format runs this year or how a particular team interviews.',
       'Ask the recruiter which assessment you will get, what the live round is built on and whether AI tools are allowed; a 2025 Python round banned LLMs. The careers site lists the teams and roles, which helps with product context; its FAQ names only the usual steps (a pre-screen, virtual interviews, a hiring-manager conversation and a final round with a founder or Bar Raiser) and leaves the details to your recruiting partner.',
     ],
   },
@@ -426,7 +426,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     intro: 'Each link below is a source this guide draws on; its note says what that source shows and where it stops.',
     items: [
       { label: ELEVENLABS_BANK_LABEL, url: ELEVENLABS_BANK_URL, note: 'A question bank ElevenLabs candidates add to. It shows which exercises candidates list, with role labels and interview counts that candidates supply; it cannot establish wording or how often each is really asked.', kind: 'report' },
-      { label: ELEVENLABS_EXPERIENCE_LABEL, url: ELEVENLABS_EXPERIENCE_URL, note: 'One self-reported senior account, marked in progress and not verified by Aced: a 90-minute technical assessment, then a recruiter screen, then a live round with the interviewer. One loop, still running when it was written.', kind: 'report' },
+      { label: ELEVENLABS_EXPERIENCE_LABEL, url: ELEVENLABS_EXPERIENCE_URL, note: 'One self-reported senior account, marked in progress and not verified by the site: a 90-minute technical assessment, then a recruiter screen, then a live round with the interviewer. One loop, still running when it was written.', kind: 'report' },
       { label: ELEVENLABS_ACED_FE_2025_LABEL, url: ELEVENLABS_ACED_FE_2025_URL, note: 'One self-reported account, rejected: a recruiter screen, a LeetCode-style Python round in which the candidate was told not to use LLMs, a practical front-end debugging round in a small React app and a product-focused decomposition interview, with no system design.', kind: 'report' },
       { label: ELEVENLABS_TARO_2024_LABEL, url: ELEVENLABS_TARO_2024_URL, note: 'A technical recruiter call, a CoderPad round with React and LeetCode problems, a live React task with an engineer and a final interview the candidate did not reach. Taro dates are approximate.', kind: 'report' },
       { label: 'Public report: ElevenLabs full-stack engineer offer on Taro, 2024', url: 'https://www.jointaro.com/interviews/companies/elevenlabs/experiences/full-stack-engineer-poland-august-1-2024-accepted-offer-positive-766f1de3/', note: 'An async LeetCode easy or medium question with a React knowledge check, a coding interview with changing constraints and a system design interview. Taro dates are approximate.', kind: 'report' },

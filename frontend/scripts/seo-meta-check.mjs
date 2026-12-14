@@ -437,7 +437,7 @@ const criticalRouteContracts = [
       'Use RADIO to clarify scope, sketch architecture, define data and interface contracts',
       'Quick answer',
       'Source and FrontendAtlas adaptation',
-      'The RADIO mnemonic was created by Yangshun Tay and published by GreatFrontEnd',
+      'The RADIO mnemonic was created by Yangshun Tay as a structured way',
       'FrontendAtlas does not redefine the mnemonic',
       'When not to overuse RADIO',
       'How to answer a frontend system design interview in 45 minutes',

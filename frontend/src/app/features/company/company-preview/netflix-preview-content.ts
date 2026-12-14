@@ -49,7 +49,7 @@ export const NETFLIX_PREVIEW_DESCRIPTION =
   'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and {#questions} questions candidates reported.';
 export const NETFLIX_PREVIEW_CANONICAL_PATH = '/companies/netflix/preview';
 export const NETFLIX_PREVIEW_TRUST_NOTE =
-  'Each question comes from a candidate\'s own account on Taro, Aced or LeetCode and is written here in our words; Netflix has confirmed none of them. A Netflix-tagged commenter on Blind told one candidate that each team interviews differently and to ask the recruiter, so what your recruiter says about your loop comes first.';
+  'Each question comes from a candidate\'s own account on Taro, LeetCode or a prep site and is written here in our words; Netflix has confirmed none of them. A Netflix-tagged commenter on Blind told one candidate that each team interviews differently and to ask the recruiter, so what your recruiter says about your loop comes first.';
 
 /** Product areas from Netflix's engineering page (read 2026-11-13); no account ties a round to one of them. */
 export const NETFLIX_ROLE_LENSES: readonly NetflixRoleLens[] = [
@@ -284,7 +284,7 @@ export const NETFLIX_PREVIEW_FAQS: readonly NetflixPreviewFaq[] = [
   {
     question: 'Are these real Netflix interview questions?',
     answer:
-      'Each one is what a candidate wrote that they were asked, on Taro, Aced or LeetCode, put in our words. Netflix has confirmed none, and most rest on a single account. The first question in the list is open to everyone; the others show their round, kind and topic.',
+      'Each one is what a candidate wrote that they were asked, on Taro, LeetCode or a prep site, put in our words. Netflix has confirmed none, and most rest on a single account. The first question in the list is open to everyone; the others show their round, kind and topic.',
   },
   {
     question: 'Does Netflix ask LeetCode-style questions?',
@@ -402,11 +402,11 @@ export const NETFLIX_CULTURE_SPOTLIGHT: AuthoredRoundSpotlight = {
     },
     {
       label: 'Asked in frontend accounts',
-      value: 'To convince your teammates of something they were originally against, from a senior manager who "drilled deep into every sentence" (Taro, 2020); a thorough conversation about the memo, which the candidate advises studying and putting in your own words (Taro, 2020); which memo principles stood out, surprised you or did not resonate, feedback you gave and received, and a decision you disagreed with and could not change, with a second example asked for (Aced, 2024). The others are listed with the reported questions.',
+      value: 'To convince your teammates of something they were originally against, from a senior manager who "drilled deep into every sentence" (Taro, 2020); a thorough conversation about the memo, which the candidate advises studying and putting in your own words (Taro, 2020); which memo principles stood out, surprised you or did not resonate, feedback you gave and received, and a decision you disagreed with and could not change, with a second example asked for (candidate account, 2024). The others are listed with the reported questions.',
     },
     {
       label: 'Sources',
-      value: 'Netflix\'s culture memo and new grad page, listed under Sources below, its internship page, and frontend and full-stack accounts on Taro, Blind and Aced from 2020 to 2024 on the recruiter, hiring-manager and onsite rows of the process table.',
+      value: 'Netflix\'s culture memo and new grad page, listed under Sources below, its internship page, and frontend and full-stack accounts on Taro, Blind and a prep site from 2020 to 2024 on the recruiter, hiring-manager and onsite rows of the process table.',
     },
   ],
   practiceLink: { label: 'Draft your stories with the STAR stories guide', path: '/guides/behavioral/stories' },
@@ -416,9 +416,9 @@ export const NETFLIX_CULTURE_SPOTLIGHT: AuthoredRoundSpotlight = {
     note: 'The first four come from accounts of experienced loops and from Netflix\'s pages for new graduates and interns; the rest are written from the values and practices in the memo.',
     questions: [
       { id: 'convince', text: 'Tell me about a time you had to convince your teammates of something they were originally against.', source: 'Taro, 2020' },
-      { id: 'memo', text: 'Which parts of the culture memo resonate most with you, and which do not?', source: 'Netflix\'s new grad and internship pages; Aced, 2024', kind: 'view' },
-      { id: 'disagreed-not-persuaded', text: 'Tell me about a time you disagreed with a decision and were not able to persuade people.', source: 'Aced, 2024' },
-      { id: 'critical-feedback', text: 'Tell me about a time you received critical feedback from a manager or lead, and how you improved afterwards.', source: 'Aced, 2024' },
+      { id: 'memo', text: 'Which parts of the culture memo resonate most with you, and which do not?', source: 'Netflix\'s new grad and internship pages; candidate account, 2024', kind: 'view' },
+      { id: 'disagreed-not-persuaded', text: 'Tell me about a time you disagreed with a decision and were not able to persuade people.', source: 'Candidate account, 2024' },
+      { id: 'critical-feedback', text: 'Tell me about a time you received critical feedback from a manager or lead, and how you improved afterwards.', source: 'Candidate account, 2024' },
       { id: 'disagree-then-commit', text: 'Tell me about a decision you argued against and then committed to.', source: 'The memo: disagree then commit' },
       { id: 'judgment', text: 'Tell me about a decision you made despite ambiguity, and the data that informed it.', source: 'The memo: judgment' },
       { id: 'candor', text: 'Tell me about feedback you gave a colleague, or a mistake you admitted openly.', source: 'The memo: candor' },
@@ -463,7 +463,7 @@ export const NETFLIX_SOURCE_BOUNDARY: AuthoredSectionCopy = {
   kicker: 'Source boundary · checked November 2026',
   title: 'What the accounts cover, and what only your recruiter can tell you',
   paragraphs: [
-    'Netflix\'s new grad and internship pages describe a take-home assessment and two or about two to three rounds; no Netflix page covers experienced hires. The experienced-hire rows come from two 2020 loops, a 2021 account of one manager talk and a 2024 Warsaw account on Taro, three 2024 loops on Aced, a 2025 screen in Poland posted on LeetCode, a March 2022 Blind post about a loop a few years earlier, a 2024 recruiter plan for an L4 Web UI role, and Netflix-tagged commenters on Blind.',
+    'Netflix\'s new grad and internship pages describe a take-home assessment and two or about two to three rounds; no Netflix page covers experienced hires. The experienced-hire rows come from two 2020 loops, a 2021 account of one manager talk and a 2024 Warsaw account on Taro, three 2024 loops on a prep site, a 2025 screen in Poland posted on LeetCode, a March 2022 Blind post about a loop a few years earlier, a 2024 recruiter plan for an L4 Web UI role, and Netflix-tagged commenters on Blind.',
     'One Netflix-tagged commenter wrote that Netflix does not centralise its interview process; another told a candidate to ask the recruiter because each team interviews differently. Ask yours whether you get a take-home or a live screen, which language or framework it uses, whether algorithms come up, and how many behavioural rounds the onsite holds.',
   ],
 };

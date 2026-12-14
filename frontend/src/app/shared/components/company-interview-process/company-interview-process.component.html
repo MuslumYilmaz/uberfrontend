@@ -77,7 +77,7 @@
                       <ul class="interview-process__sources" [class.interview-process__sources--collapsed]="!expanded(i, stage)">
                         @for (source of stage.sources; track source.url) {
                           <li>
-                            <a [href]="source.url" target="_blank" [attr.rel]="rel(source)">{{ sourceText(source) }}</a>
+                            @if (linked(source.url)) {<a [href]="source.url" target="_blank" [attr.rel]="rel(source)">{{ sourceText(source) }}</a>} @else {{{ sourceText(source) }}}
                           </li>
                         }
                       </ul>

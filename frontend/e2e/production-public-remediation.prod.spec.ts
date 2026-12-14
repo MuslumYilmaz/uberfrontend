@@ -479,7 +479,7 @@ test.describe('production/SSR public remediation smoke', () => {
     );
     expect(bodyText).toContain('Updated April 23, 2026');
     expect(bodyText).toContain('FrontendAtlas Editorial');
-    expect(bodyText).toContain('Coverage references (5)');
+    expect(bodyText).toContain('Coverage references (3)');
     expect(bodyText).toContain(COVERAGE_REFERENCE_DISCLAIMER);
     expect(bodyText).not.toContain('Updated May 21, 2026');
     expect(bodyText).not.toContain('reference surfaces checked');
