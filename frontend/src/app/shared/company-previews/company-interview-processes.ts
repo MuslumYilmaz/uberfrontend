@@ -4549,23 +4549,23 @@ const BLOOMBERG_HOW_WE_HIRE: InterviewProcessSource = {
   date: '2026-12',
 }; // OF4
 const BLOOMBERG_FL1_2026: InterviewProcessSource = {
-  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471', '2026-05'),
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471', '2026-05'),
   role: 'Frontend engineer',
 }; // FL1
 const BLOOMBERG_FL2_2025: InterviewProcessSource = {
-  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-senior-software-engineer-frontend-recruiter-screen/2139', '2025-06'),
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/bloomberg-senior-software-engineer-frontend-recruiter-screen/2139', '2025-06'),
   role: 'Senior software engineer (front end)',
 }; // FL2
-const BLOOMBERG_FL3_2025 = report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-coding-round/2373', '2025-08'); // FL3, the post
+const BLOOMBERG_FL3_2025 = report('Candidate', 'https://frontendlead.com/discuss/t/bloomberg-coding-round/2373', '2025-08'); // FL3, the post
 // The third post of the same thread: a commenter who answers that their loop was in the BQuant group, with their own rounds.
-const BLOOMBERG_FL3C_2025 = report('FrontendLead comment', 'https://frontendlead.com/discuss/t/bloomberg-coding-round/2373/3', '2025-08'); // FL3 (c)
+const BLOOMBERG_FL3C_2025 = report('Candidate', 'https://frontendlead.com/discuss/t/bloomberg-coding-round/2373/3', '2025-08'); // FL3 (c)
 // A 2024 re-post of a 2021 account; it alone carries the learning question.
 const BLOOMBERG_FL4_2024: InterviewProcessSource = {
-  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/interview-experience-frontend-bloomberg/1070', '2024-07'),
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-experience-frontend-bloomberg/1070', '2024-07'),
   role: 'Frontend engineer',
 }; // FL4
 const BLOOMBERG_FL7_2025: InterviewProcessSource = {
-  ...report('FrontendLead', 'https://frontendlead.com/discuss/t/bloomberg-fullstack-phone-screen/2280', '2025-07'),
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/bloomberg-fullstack-phone-screen/2280', '2025-07'),
   role: 'Senior full-stack engineer',
 }; // FL7
 const BLOOMBERG_BL1_2022: InterviewProcessSource = {
