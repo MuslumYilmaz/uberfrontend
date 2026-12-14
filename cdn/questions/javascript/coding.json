@@ -18394,9 +18394,9 @@
           "Return a new array of groups. Each group is a new array holding items from the input (the same values, not copies). An item joins the group of the items it is equivalent to, or starts a new group when it is equivalent to none of them.",
           "Order the groups by the position of their first item in the input, and keep the items inside each group in input order.",
           "Return [] for an empty array. A test that is always true gives one group, and a test that is always false gives one group per item.",
-          "Read the result of areEquivalent the way an if statement does: 1, 'yes' or an object count as equivalent, and 0, '', null, NaN or undefined (a test that returns nothing) do not.",
+          "Read the result of areEquivalent the way an if statement does: 1, 'yes' or an object count as equivalent, and 0, -0, BigInt(0), '', null, NaN or undefined (a test that returns nothing) do not.",
           "Treat falsy values as ordinary items: 0, '', null, undefined, NaN and false are grouped by the test like any other value. The test alone decides, even for values that look the same: with Object.is as the test, 0 and -0 form two groups.",
-          "Call areEquivalent at most once for each item and each group that already exists when that item is placed, and never for the first item. With n items and g groups that is at most n × g calls. The tests count the calls, on inputs of up to 5,000 items in 50 groups.",
+          "Place the items one at a time, in input order. Call areEquivalent at most once for each item and each group that already exists when that item is placed, and never for the first item. With n items and g groups that is at most n × g calls. The tests count the calls, on inputs of up to 5,000 items in 50 groups.",
           "Leave the input array unchanged (a frozen array works), and never return the input array itself or use it as a group.",
           "Throw a TypeError when items is not an array (a string, a Set and an array-like object included) or areEquivalent is not a function, even when items is empty."
         ]
