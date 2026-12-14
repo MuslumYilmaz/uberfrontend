@@ -735,7 +735,8 @@
       "google",
       "apple",
       "meta",
-      "spotify"
+      "spotify",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -2500,7 +2501,8 @@
     "importance": 4,
     "companies": [
       "google",
-      "apple"
+      "apple",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -4016,7 +4018,8 @@
       "google",
       "netflix",
       "apple",
-      "zalando"
+      "zalando",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -5124,7 +5127,8 @@
     "importance": 3,
     "companies": [
       "google",
-      "walmart"
+      "walmart",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -6640,7 +6644,9 @@
       "error-handling"
     ],
     "importance": 5,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -10701,7 +10707,8 @@
     ],
     "importance": 4,
     "companies": [
-      "agoda"
+      "agoda",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -14400,7 +14407,8 @@
     ],
     "importance": 4,
     "companies": [
-      "amazon"
+      "amazon",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -15585,7 +15593,9 @@
       "best-practices"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -15838,7 +15848,9 @@
       "frameworks"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -16073,7 +16085,9 @@
       "async"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -16376,7 +16390,9 @@
       "type-coercion"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -16614,7 +16630,9 @@
       "frontend-architecture"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {

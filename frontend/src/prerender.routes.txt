@@ -93,6 +93,7 @@
 /companies/anduril/preview
 /companies/apple/preview
 /companies/binance/preview
+/companies/bloomberg/preview
 /companies/booking-com/preview
 /companies/bytedance/preview
 /companies/capital-one/preview

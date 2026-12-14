@@ -1592,6 +1592,13 @@ export const SHOWCASE_STATS = {
       "system": 1,
       "debug": 0
     },
+    "bloomberg": {
+      "all": 55,
+      "coding": 36,
+      "trivia": 19,
+      "system": 0,
+      "debug": 0
+    },
     "booking-com": {
       "all": 16,
       "coding": 10,

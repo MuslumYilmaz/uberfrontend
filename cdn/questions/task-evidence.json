@@ -749,6 +749,10 @@
           "set": {
             "total": 65
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -910,6 +914,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -1174,6 +1182,10 @@
           "set": {
             "total": 37
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 5,
@@ -1249,6 +1261,10 @@
           "set": {
             "total": 30
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 3,
@@ -1338,6 +1354,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -1526,6 +1546,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 3,
@@ -1568,6 +1592,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -2405,6 +2433,10 @@
           "set": {
             "total": 37
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -2447,6 +2479,10 @@
           "set": {
             "total": 42
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -2868,6 +2904,10 @@
           "set": {
             "total": 137
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 4,
@@ -2969,6 +3009,10 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -3176,6 +3220,10 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -3527,6 +3575,10 @@
           "set": {
             "total": 53
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -3559,6 +3611,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -3597,6 +3653,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -3993,6 +4053,10 @@
           "set": {
             "total": 65
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -4551,6 +4615,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -5157,6 +5225,10 @@
           "set": {
             "total": 20
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -5566,7 +5638,12 @@
         "Compare each item with the first member of each group",
         "Peel off one group at a time"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "javascript/js-flow-steps-in-order": {
@@ -5578,7 +5655,12 @@
         "Await one promise per step",
         "A callback runner with a guard per step"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "javascript/js-stock-price-stream": {
@@ -5590,7 +5672,12 @@
         "A map of time to price per symbol, scanned for high and low",
         "Two heaps per symbol with lazy deletion"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "javascript/js-flag-suspicious-transactions": {
@@ -5602,7 +5689,45 @@
         "Parse, group by name, and compare pairs",
         "A sliding 60-minute window over each person's sorted transactions"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
+      "reportCount": 0
+    },
+    "javascript/js-next-word-predictor": {
+      "checks": {
+        "count": 13,
+        "first": "predicts the word that most often followed it, across sentences"
+      },
+      "approaches": [
+        "Count pairs in nested Maps, then pick each prediction once",
+        "Keep each word's leader up to date while counting"
+      ],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
+      "reportCount": 0
+    },
+    "javascript/js-randomized-set": {
+      "checks": {
+        "count": 12,
+        "first": "returns whether insert and remove changed the set"
+      },
+      "approaches": [
+        "Approach: An array of values and a Map of positions"
+      ],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "react/react-contact-form-starter": {
@@ -5997,6 +6122,10 @@
           "set": {
             "total": 19
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -6158,6 +6287,10 @@
           "set": {
             "total": 26
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 9,
@@ -6357,6 +6490,10 @@
           "set": {
             "total": 48
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 0
@@ -6527,6 +6664,10 @@
           "set": {
             "total": 53
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 0
@@ -7428,6 +7569,10 @@
           "set": {
             "total": 42
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -8050,6 +8195,10 @@
           "set": {
             "total": 35
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -8081,6 +8230,10 @@
           "set": {
             "total": 20
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -8113,6 +8266,10 @@
           "set": {
             "total": 53
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -8285,6 +8442,10 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -8332,7 +8493,12 @@
       "approaches": [
         "Keep the board in state and replace it on every change"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "react/react-watchlist-change-request": {
@@ -8343,7 +8509,12 @@
       "approaches": [
         "One array of watched symbols in the parent, everything else derived"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "bloomberg",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "angular/angular-contact-form-starter": {
@@ -9736,6 +9907,10 @@
           "set": {
             "total": 26
           }
+        },
+        {
+          "slug": "bloomberg",
+          "reports": []
         }
       ],
       "reportCount": 1,

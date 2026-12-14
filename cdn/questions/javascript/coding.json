@@ -2267,7 +2267,8 @@
     "companies": [
       "google",
       "intuit",
-      "walmart"
+      "walmart",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -2511,7 +2512,8 @@
     "technology": "javascript",
     "companies": [
       "google",
-      "binance"
+      "binance",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -3169,7 +3171,8 @@
       "apple",
       "bytedance",
       "servicenow",
-      "meta"
+      "meta",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -3305,7 +3308,8 @@
       "amazon",
       "apple",
       "bytedance",
-      "jpmorgan"
+      "jpmorgan",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -3663,7 +3667,8 @@
     "testsTs": "import arrayForEach from './file';\n\ndescribe('arrayForEach (TypeScript)', () => {\n  it('iterates in order', () => {\n    const a = [3, 1, 2];\n    const seen: number[] = [];\n    arrayForEach(a, (v) => { seen.push(v as number); });\n    expect(seen).toEqual([3, 1, 2]);\n  });\n\n  it('binds thisArg', () => {\n    const ctx = { out: '' };\n    arrayForEach(['a', 'b'], function(v) { this.out += v; }, ctx);\n    expect(ctx.out).toBe('ab');\n  });\n\n  it('skips holes (sparse arrays)', () => {\n    // eslint-disable-next-line no-sparse-arrays\n    const a = [1, , 3];\n    const seen: Array<[number, number]> = [];\n    arrayForEach(a, (v, i) => { if (v !== undefined) seen.push([v as number, i]); });\n    expect(seen).toEqual([[1, 0], [3, 2]]);\n  });\n\n  it('snapshots length (push during iteration not visited)', () => {\n    const arr = [1, 2, 3];\n    const seen: number[] = [];\n\n    arrayForEach(arr, (v, i, a) => {\n      seen.push(v as number);\n      if (i === 0) (a as any).push(999);\n    });\n\n    expect(seen).toEqual([1, 2, 3]);\n  });\n\n  it('skips elements deleted before their turn (hole check)', () => {\n    const arr = [1, 2, 3];\n    const seen: number[] = [];\n\n    arrayForEach(arr, (v, i, a) => {\n      if (i === 0) delete (a as any)[1];\n      seen.push(v as number);\n    });\n\n    expect(seen).toEqual([1, 3]);\n  });\n});\n",
     "access": "free",
     "companies": [
-      "servicenow"
+      "servicenow",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -4181,7 +4186,8 @@
     "access": "premium",
     "companies": [
       "waymo",
-      "google"
+      "google",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -4297,7 +4303,8 @@
     "testsTs": "import myBind from './file';\n\ndescribe('myBind (TypeScript)', () => {\n  it('binds this for normal calls', () => {\n    function getX(this: any) { return this.x; }\n    const obj = { x: 42 };\n    const bound = myBind(getX as any, obj);\n    expect(bound()).toBe(42);\n  });\n\n  it('supports partial application', () => {\n    function add(a: number, b: number, c: number) { return a + b + c; }\n    const add5 = myBind(add, null, 2, 3);\n    expect(add5(10)).toBe(15);\n  });\n\n  it('does not mistake an inherited receiver for a constructor call', () => {\n    function setValue(this: any, value: string) { this.value = value; }\n    const target: { value?: string } = {};\n    const bound: any = myBind(setValue as any, target);\n    const receiver: { value?: string } = Object.create(bound.prototype);\n\n    bound.call(receiver, 'normal-call');\n\n    expect(target.value).toBe('normal-call');\n    expect(receiver.value).toBe(undefined);\n  });\n\n  it('supports new and preserves prototype chain', () => {\n    function Person(this: any, name: string) { this.name = name; }\n    (Person as any).prototype.say = function() { return this.name; };\n\n    const BoundPerson: any = myBind(Person as any, { name: 'NOPE' });\n    const p = new BoundPerson('Ada');\n\n    expect(p.name).toBe('Ada');\n    expect(p.say()).toBe('Ada');\n    expect(p instanceof (Person as any)).toBe(true);\n    expect(p instanceof BoundPerson).toBe(true);\n  });\n\n\n  it('preserves constructor return object behavior', () => {\n    function Factory(this: any, name: string) {\n      this.name = name;\n      return { ok: true, name } as any;\n    }\n\n    const BoundFactory: any = myBind(Factory as any, { name: 'NOPE' });\n    const res = new BoundFactory('Ada');\n\n    expect(res).toEqual({ ok: true, name: 'Ada' });\n  });\n\n  it('gives the bound function its own prototype object', () => {\n    function Animal(this: any) {}\n    const BoundAnimal: any = myBind(Animal, null);\n    BoundAnimal.prototype.speak = function () { return 'bound'; };\n\n    expect(BoundAnimal.prototype === (Animal as any).prototype).toBe(false);\n    expect((Animal as any).prototype.speak).toBe(undefined);\n    expect(new BoundAnimal() instanceof Animal).toBe(true);\n  });\n});\n",
     "access": "free",
     "companies": [
-      "servicenow"
+      "servicenow",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -7105,7 +7112,8 @@
       "arrays"
     ],
     "companies": [
-      "meta"
+      "meta",
+      "bloomberg"
     ],
     "description": {
       "summary": "Given a 2D grid of 0/1 (0=open, 1=wall), determine if a path exists from start to end using 4-direction moves. Aim for O(rows*cols) time and space.",
@@ -7348,7 +7356,8 @@
     "testsTs": "import promiseAny from './promiseAny';\n\ndescribe('promiseAny (TypeScript)', () => {\n  it('treats sparse array holes as fulfilled undefined values', async () => {\n    await expect(promiseAny<undefined>(new Array(1))).resolves.toBe(undefined);\n  });\n\n  it('preserves AggregateError reason order', async () => {\n    let rejectFirst!: (reason: string) => void;\n    let rejectSecond!: (reason: string) => void;\n    const result = promiseAny<string>([\n      new Promise<string>((_, reject) => { rejectFirst = reject; }),\n      new Promise<string>((_, reject) => { rejectSecond = reject; })\n    ]).then(() => null, (reason) => reason);\n\n    rejectSecond('second');\n    rejectFirst('first');\n\n    const error: any = await result;\n    expect(error.name).toBe('AggregateError');\n    expect(error.errors).toEqual(['first', 'second']);\n  });\n\n  it('accepts Set and generator inputs', async () => {\n    await expect(promiseAny(new Set<string>(['value']))).resolves.toBe('value');\n\n    function* values(): Generator<string | PromiseLike<string>> {\n      yield Promise.reject('no');\n      yield 'yes';\n    }\n    await expect(promiseAny(values())).resolves.toBe('yes');\n  });\n\n  it('rejects empty and non-iterable inputs', async () => {\n    await expect(promiseAny([])).rejects.toMatchObject({ name: 'AggregateError', errors: [] });\n    await expect(promiseAny(null as any)).rejects.toThrow(TypeError);\n  });\n});\n",
     "access": "free",
     "companies": [
-      "intuit"
+      "intuit",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -9327,7 +9336,8 @@
     "technology": "javascript",
     "companies": [
       "walmart",
-      "shopee"
+      "shopee",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -9762,7 +9772,8 @@
       "utilities"
     ],
     "companies": [
-      "booking-com"
+      "booking-com",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -10433,7 +10444,7 @@
     "tests": "import createScheduler from './createScheduler';\n\n// Tasks wait on the fake clock: time moves only when a test advances it.\nconst sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\n// A task that logs its start and end and resolves with `value` after `ms`. It ignores its signal.\nconst job = (log, label, ms, value = label) => async () => {\n  log.push(`start ${label}`);\n  await sleep(ms);\n  log.push(`end ${label}`);\n  return value;\n};\n\n// Records how a promise settles, so a test can read it at any moment.\nconst track = (promise) => {\n  const state = { status: 'pending' };\n  promise.then(\n    (value) => {\n      state.status = 'fulfilled';\n      state.value = value;\n    },\n    (error) => {\n      state.status = 'rejected';\n      state.error = error;\n    },\n  );\n  return state;\n};\n\ndescribe('createScheduler', () => {\n  test('runs tasks with the same name one after another, in the order scheduled', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    const first = track(scheduler.schedule('save', job(log, 'a', 100)));\n    const second = track(scheduler.schedule('save', job(log, 'b', 50)));\n    const third = track(scheduler.schedule('save', job(log, 'c', 10)));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a']);\n    await advanceTimersByTimeAsync(100);\n    expect(log).toEqual(['start a', 'end a', 'start b']);\n    expect(first).toEqual({ status: 'fulfilled', value: 'a' });\n    expect(second.status).toBe('pending');\n    await advanceTimersByTimeAsync(60);\n    expect(log).toEqual(['start a', 'end a', 'start b', 'end b', 'start c', 'end c']);\n    expect(second.value).toBe('b');\n    expect(third.value).toBe('c');\n  });\n\n  test('runs tasks with different names side by side', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    scheduler.schedule('upload', job(log, 'u1', 100));\n    scheduler.schedule('upload', job(log, 'u2', 100));\n    scheduler.schedule('search', job(log, 's1', 30));\n    scheduler.schedule('search', job(log, 's2', 30));\n    scheduler.schedule('rates', job(log, 'r1', 20));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start u1', 'start s1', 'start r1']);\n    await advanceTimersByTimeAsync(60);\n    expect(log).toEqual(['start u1', 'start s1', 'start r1', 'end r1', 'end s1', 'start s2', 'end s2']);\n    await advanceTimersByTimeAsync(40);\n    expect(log).toEqual(['start u1', 'start s1', 'start r1', 'end r1', 'end s1', 'start s2', 'end s2', 'end u1', 'start u2']);\n  });\n\n  test('resolves with what the task returns, a plain value or a promise', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const plain = track(scheduler.schedule('a', () => 42));\n    const later = track(scheduler.schedule('a', () => sleep(10).then(() => 'later')));\n    await advanceTimersByTimeAsync(10);\n    expect(plain).toEqual({ status: 'fulfilled', value: 42 });\n    expect(later).toEqual({ status: 'fulfilled', value: 'later' });\n  });\n\n  test('a task that throws or rejects settles its own promise, and its lane moves on', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    const rejected = track(\n      scheduler.schedule('a', async () => {\n        await sleep(10);\n        throw new Error('network down');\n      }),\n    );\n    const thrown = track(\n      scheduler.schedule('a', () => {\n        throw new TypeError('bad input');\n      }),\n    );\n    const fine = track(scheduler.schedule('a', job(log, 'c', 10)));\n    await advanceTimersByTimeAsync(10);\n    expect(rejected.status).toBe('rejected');\n    expect(rejected.error.message).toBe('network down');\n    expect(thrown.status).toBe('rejected');\n    expect(thrown.error.name).toBe('TypeError');\n    expect(log).toEqual(['start c']);\n    await advanceTimersByTimeAsync(10);\n    expect(fine).toEqual({ status: 'fulfilled', value: 'c' });\n  });\n\n  test('cancel aborts the running task, rejects it with an AbortError and starts the next one at once', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    let signal;\n    const running = track(\n      scheduler.schedule('a', (given) => {\n        signal = given;\n        return job(log, 'a1', 100)();\n      }),\n    );\n    const next = track(scheduler.schedule('a', job(log, 'a2', 50)));\n    await advanceTimersByTimeAsync(20);\n    expect(signal.aborted).toBe(false);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(0);\n    expect(signal.aborted).toBe(true);\n    expect(running.status).toBe('rejected');\n    expect(running.error.name).toBe('AbortError');\n    expect(running.error instanceof DOMException).toBe(true);\n    expect(log).toEqual(['start a1', 'start a2']);\n    await advanceTimersByTimeAsync(50);\n    expect(next).toEqual({ status: 'fulfilled', value: 'a2' });\n  });\n\n  test('every task gets its own signal, and only its own cancel aborts it', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const signals = {};\n    const task = (label, ms) => (signal) => {\n      signals[label] = signal;\n      return sleep(ms).then(() => label);\n    };\n    const a1 = track(scheduler.schedule('a', task('a1', 100)));\n    const a2 = track(scheduler.schedule('a', task('a2', 100)));\n    const b1 = track(scheduler.schedule('b', task('b1', 100)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(0);\n    expect(signals.a1.aborted).toBe(true);\n    expect(signals.a2.aborted).toBe(false);\n    expect(signals.b1.aborted).toBe(false);\n    await advanceTimersByTimeAsync(100);\n    expect(a1.error.name).toBe('AbortError');\n    expect(a2).toEqual({ status: 'fulfilled', value: 'a2' });\n    expect(b1).toEqual({ status: 'fulfilled', value: 'b1' });\n  });\n\n  test('a cancelled task that ignores its signal cannot settle its promise or hold up its lane', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    const done = [];\n    scheduler.on('done', (event) => done.push(event.value));\n    const stubborn = track(scheduler.schedule('a', job(log, 'a1', 100, 'late')));\n    const next = track(scheduler.schedule('a', job(log, 'a2', 50)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(50);\n    expect(next).toEqual({ status: 'fulfilled', value: 'a2' });\n    await advanceTimersByTimeAsync(100);\n    expect(log).toEqual(['start a1', 'start a2', 'end a2', 'end a1']);\n    expect(stubborn.status).toBe('rejected');\n    expect(stubborn.error.name).toBe('AbortError');\n    expect(done).toEqual(['a2']);\n    const after = track(scheduler.schedule('a', job(log, 'a3', 10)));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a1', 'start a2', 'end a2', 'end a1', 'start a3']);\n    await advanceTimersByTimeAsync(10);\n    expect(after.value).toBe('a3');\n  });\n\n  test('a cancelled task that rejects later fires no error and does not free its lane early', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    const errors = [];\n    scheduler.on('error', (event) => errors.push(event.error.message));\n    const failing = track(scheduler.schedule('a', () => sleep(30).then(() => Promise.reject(new Error('late')))));\n    const second = track(scheduler.schedule('a', job(log, 'a2', 100)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    const third = track(scheduler.schedule('a', job(log, 'a3', 50)));\n    await advanceTimersByTimeAsync(50);\n    expect(errors).toEqual([]);\n    expect(failing.status).toBe('rejected');\n    expect(failing.error.name).toBe('AbortError');\n    expect(log).toEqual(['start a2']);\n    await advanceTimersByTimeAsync(70);\n    expect(log).toEqual(['start a2', 'end a2', 'start a3']);\n    expect(second.value).toBe('a2');\n    expect(third.status).toBe('pending');\n  });\n\n  test('clear aborts the running task and rejects every queued task of that name', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    let signal;\n    const events = [];\n    for (const type of ['start', 'done', 'error', 'cancel']) scheduler.on(type, (event) => events.push(`${event.type} ${event.name}`));\n    const running = track(\n      scheduler.schedule('a', (given) => {\n        signal = given;\n        return job(log, 'a1', 100)();\n      }),\n    );\n    const queued = [track(scheduler.schedule('a', job(log, 'a2', 10))), track(scheduler.schedule('a', job(log, 'a3', 10)))];\n    await advanceTimersByTimeAsync(10);\n    scheduler.clear('a');\n    await advanceTimersByTimeAsync(0);\n    expect(signal.aborted).toBe(true);\n    // The running task and each waiting one fire cancel, and the waiting ones never start.\n    expect(events).toEqual(['start a', 'cancel a', 'cancel a', 'cancel a']);\n    for (const state of [running, ...queued]) {\n      expect(state.status).toBe('rejected');\n      expect(state.error.name).toBe('AbortError');\n    }\n    await advanceTimersByTimeAsync(200);\n    expect(log).toEqual(['start a1', 'end a1']);\n    const fresh = track(scheduler.schedule('a', job(log, 'a4', 10)));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a1', 'end a1', 'start a4']);\n    await advanceTimersByTimeAsync(10);\n    expect(fresh.value).toBe('a4');\n  });\n\n  test('cancel and clear leave other names alone', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    const a1 = track(scheduler.schedule('a', job(log, 'a1', 50)));\n    const a2 = track(scheduler.schedule('a', job(log, 'a2', 50)));\n    const b1 = track(scheduler.schedule('b', job(log, 'b1', 50)));\n    const b2 = track(scheduler.schedule('b', job(log, 'b2', 50)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(0);\n    scheduler.clear('a');\n    await advanceTimersByTimeAsync(100);\n    expect([a1.status, a2.status]).toEqual(['rejected', 'rejected']);\n    expect(b1).toEqual({ status: 'fulfilled', value: 'b1' });\n    expect(b2).toEqual({ status: 'fulfilled', value: 'b2' });\n    expect(log).toEqual(['start a1', 'start b1', 'start a2', 'end a1', 'end b1', 'start b2', 'end a2', 'end b2']);\n  });\n\n  test('cancel and clear on a name with nothing running do nothing', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const cancelled = [];\n    scheduler.on('cancel', (event) => cancelled.push(event.name));\n    scheduler.cancel('nobody');\n    scheduler.clear('nobody');\n    const done = track(scheduler.schedule('a', () => 'ok'));\n    await advanceTimersByTimeAsync(0);\n    scheduler.cancel('a');\n    scheduler.clear('a');\n    await advanceTimersByTimeAsync(0);\n    expect(done).toEqual({ status: 'fulfilled', value: 'ok' });\n    expect(cancelled).toEqual([]);\n    const again = track(scheduler.schedule('a', () => 'again'));\n    await advanceTimersByTimeAsync(0);\n    expect(again.value).toBe('again');\n  });\n\n  test('a task can schedule more work, in its own lane or another', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log = [];\n    const inner = [];\n    scheduler.schedule('a', async () => {\n      log.push('start a1');\n      inner.push(track(scheduler.schedule('a', job(log, 'a2', 10))));\n      inner.push(track(scheduler.schedule('b', job(log, 'b1', 10))));\n      await sleep(30);\n      log.push('end a1');\n      return 'a1';\n    });\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a1', 'start b1']);\n    await advanceTimersByTimeAsync(30);\n    expect(log).toEqual(['start a1', 'start b1', 'end b1', 'end a1', 'start a2']);\n    await advanceTimersByTimeAsync(10);\n    expect(inner.map((state) => state.value)).toEqual(['a2', 'b1']);\n  });\n\n  test('fires start, then done, error or cancel, for every task in order', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const events = [];\n    const describeEvent = (event) => {\n      if (event.type === 'done') return `done ${event.name} ${event.value}`;\n      if (event.type === 'error') return `error ${event.name} ${event.error.message}`;\n      return `${event.type} ${event.name}`;\n    };\n    for (const type of ['start', 'done', 'error', 'cancel']) scheduler.on(type, (event) => events.push(describeEvent(event)));\n    const states = [\n      track(scheduler.schedule('a', () => sleep(10).then(() => 'one'))),\n      track(scheduler.schedule('a', () => sleep(10).then(() => Promise.reject(new Error('two failed'))))),\n      track(scheduler.schedule('a', () => sleep(10).then(() => 'three'))),\n      track(scheduler.schedule('a', () => sleep(10).then(() => 'four'))),\n    ];\n    await advanceTimersByTimeAsync(25);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(10);\n    expect(events).toEqual(['start a', 'done a one', 'start a', 'error a two failed', 'start a', 'cancel a', 'start a', 'done a four']);\n    expect(states.map((state) => state.status)).toEqual(['fulfilled', 'rejected', 'rejected', 'fulfilled']);\n  });\n\n  test('on returns a function that removes that listener and no other', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const seen = [];\n    const kept = [];\n    const off = scheduler.on('done', (event) => seen.push(event.value));\n    scheduler.on('done', (event) => kept.push(event.value));\n    track(scheduler.schedule('a', () => 1));\n    await advanceTimersByTimeAsync(0);\n    off();\n    track(scheduler.schedule('a', () => 2));\n    await advanceTimersByTimeAsync(0);\n    expect(seen).toEqual([1]);\n    expect(kept).toEqual([1, 2]);\n  });\n\n  test('schedule refuses a name that is not a non-empty string and a task that is not a function', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const outcome = async (name, task) => {\n      try {\n        await scheduler.schedule(name, task);\n        return 'scheduled';\n      } catch (error) {\n        return error.name;\n      }\n    };\n    expect(await outcome('', () => 1)).toBe('TypeError');\n    expect(await outcome(42, () => 1)).toBe('TypeError');\n    expect(await outcome('a', 'not a task')).toBe('TypeError');\n    expect(await outcome('a', null)).toBe('TypeError');\n    expect(await outcome('a', () => 1)).toBe('scheduled');\n  });\n\n  test('each scheduler keeps its own lanes and listeners', async () => {\n    useFakeTimers();\n    const one = createScheduler();\n    const two = createScheduler();\n    const log = [];\n    const started = [];\n    one.on('start', (event) => started.push(`one ${event.name}`));\n    one.schedule('a', job(log, 'one', 50));\n    two.schedule('a', job(log, 'two', 50));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start one', 'start two']);\n    expect(started).toEqual(['one a']);\n  });\n});\n",
     "testsTs": "import createScheduler from './createScheduler';\n\n// The event shape the listeners receive.\ntype SchedulerEventLike = { type: string; name: string; value?: unknown; error?: any };\n\n// Tasks wait on the fake clock: time moves only when a test advances it.\nconst sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));\n\n// A task that logs its start and end and resolves with `value` after `ms`. It ignores its signal.\nconst job = (log: string[], label: string, ms: number, value: unknown = label) => async (): Promise<unknown> => {\n  log.push(`start ${label}`);\n  await sleep(ms);\n  log.push(`end ${label}`);\n  return value;\n};\n\n// Records how a promise settles, so a test can read it at any moment.\ntype Tracked = { status: string; value?: any; error?: any };\n\nconst track = (promise: Promise<unknown>): Tracked => {\n  const state: Tracked = { status: 'pending' };\n  promise.then(\n    (value) => {\n      state.status = 'fulfilled';\n      state.value = value;\n    },\n    (error) => {\n      state.status = 'rejected';\n      state.error = error;\n    },\n  );\n  return state;\n};\n\ndescribe('createScheduler', () => {\n  test('runs tasks with the same name one after another, in the order scheduled', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    const first = track(scheduler.schedule('save', job(log, 'a', 100)));\n    const second = track(scheduler.schedule('save', job(log, 'b', 50)));\n    const third = track(scheduler.schedule('save', job(log, 'c', 10)));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a']);\n    await advanceTimersByTimeAsync(100);\n    expect(log).toEqual(['start a', 'end a', 'start b']);\n    expect(first).toEqual({ status: 'fulfilled', value: 'a' });\n    expect(second.status).toBe('pending');\n    await advanceTimersByTimeAsync(60);\n    expect(log).toEqual(['start a', 'end a', 'start b', 'end b', 'start c', 'end c']);\n    expect(second.value).toBe('b');\n    expect(third.value).toBe('c');\n  });\n\n  test('runs tasks with different names side by side', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    scheduler.schedule('upload', job(log, 'u1', 100));\n    scheduler.schedule('upload', job(log, 'u2', 100));\n    scheduler.schedule('search', job(log, 's1', 30));\n    scheduler.schedule('search', job(log, 's2', 30));\n    scheduler.schedule('rates', job(log, 'r1', 20));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start u1', 'start s1', 'start r1']);\n    await advanceTimersByTimeAsync(60);\n    expect(log).toEqual(['start u1', 'start s1', 'start r1', 'end r1', 'end s1', 'start s2', 'end s2']);\n    await advanceTimersByTimeAsync(40);\n    expect(log).toEqual(['start u1', 'start s1', 'start r1', 'end r1', 'end s1', 'start s2', 'end s2', 'end u1', 'start u2']);\n  });\n\n  test('resolves with what the task returns, a plain value or a promise', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const plain = track(scheduler.schedule('a', () => 42));\n    const later = track(scheduler.schedule('a', () => sleep(10).then(() => 'later')));\n    await advanceTimersByTimeAsync(10);\n    expect(plain).toEqual({ status: 'fulfilled', value: 42 });\n    expect(later).toEqual({ status: 'fulfilled', value: 'later' });\n  });\n\n  test('a task that throws or rejects settles its own promise, and its lane moves on', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    const rejected = track(\n      scheduler.schedule('a', async () => {\n        await sleep(10);\n        throw new Error('network down');\n      }),\n    );\n    const thrown = track(\n      scheduler.schedule('a', () => {\n        throw new TypeError('bad input');\n      }),\n    );\n    const fine = track(scheduler.schedule('a', job(log, 'c', 10)));\n    await advanceTimersByTimeAsync(10);\n    expect(rejected.status).toBe('rejected');\n    expect(rejected.error.message).toBe('network down');\n    expect(thrown.status).toBe('rejected');\n    expect(thrown.error.name).toBe('TypeError');\n    expect(log).toEqual(['start c']);\n    await advanceTimersByTimeAsync(10);\n    expect(fine).toEqual({ status: 'fulfilled', value: 'c' });\n  });\n\n  test('cancel aborts the running task, rejects it with an AbortError and starts the next one at once', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    let signal: AbortSignal | undefined;\n    const running = track(\n      scheduler.schedule('a', (given: AbortSignal) => {\n        signal = given;\n        return job(log, 'a1', 100)();\n      }),\n    );\n    const next = track(scheduler.schedule('a', job(log, 'a2', 50)));\n    await advanceTimersByTimeAsync(20);\n    expect(signal!.aborted).toBe(false);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(0);\n    expect(signal!.aborted).toBe(true);\n    expect(running.status).toBe('rejected');\n    expect(running.error.name).toBe('AbortError');\n    expect(running.error instanceof DOMException).toBe(true);\n    expect(log).toEqual(['start a1', 'start a2']);\n    await advanceTimersByTimeAsync(50);\n    expect(next).toEqual({ status: 'fulfilled', value: 'a2' });\n  });\n\n  test('every task gets its own signal, and only its own cancel aborts it', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const signals: Record<string, AbortSignal> = {};\n    const task = (label: string, ms: number) => (signal: AbortSignal): Promise<string> => {\n      signals[label] = signal;\n      return sleep(ms).then(() => label);\n    };\n    const a1 = track(scheduler.schedule('a', task('a1', 100)));\n    const a2 = track(scheduler.schedule('a', task('a2', 100)));\n    const b1 = track(scheduler.schedule('b', task('b1', 100)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(0);\n    expect(signals.a1.aborted).toBe(true);\n    expect(signals.a2.aborted).toBe(false);\n    expect(signals.b1.aborted).toBe(false);\n    await advanceTimersByTimeAsync(100);\n    expect(a1.error.name).toBe('AbortError');\n    expect(a2).toEqual({ status: 'fulfilled', value: 'a2' });\n    expect(b1).toEqual({ status: 'fulfilled', value: 'b1' });\n  });\n\n  test('a cancelled task that ignores its signal cannot settle its promise or hold up its lane', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    const done: unknown[] = [];\n    scheduler.on('done', (event) => {\n      if (event.type === 'done') done.push(event.value);\n    });\n    const stubborn = track(scheduler.schedule('a', job(log, 'a1', 100, 'late')));\n    const next = track(scheduler.schedule('a', job(log, 'a2', 50)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(50);\n    expect(next).toEqual({ status: 'fulfilled', value: 'a2' });\n    await advanceTimersByTimeAsync(100);\n    expect(log).toEqual(['start a1', 'start a2', 'end a2', 'end a1']);\n    expect(stubborn.status).toBe('rejected');\n    expect(stubborn.error.name).toBe('AbortError');\n    expect(done).toEqual(['a2']);\n    const after = track(scheduler.schedule('a', job(log, 'a3', 10)));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a1', 'start a2', 'end a2', 'end a1', 'start a3']);\n    await advanceTimersByTimeAsync(10);\n    expect(after.value).toBe('a3');\n  });\n\n  test('a cancelled task that rejects later fires no error and does not free its lane early', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    const errors: string[] = [];\n    scheduler.on('error', (event) => {\n      if (event.type === 'error') errors.push((event.error as Error).message);\n    });\n    const failing = track(scheduler.schedule('a', () => sleep(30).then(() => Promise.reject(new Error('late')))));\n    const second = track(scheduler.schedule('a', job(log, 'a2', 100)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    const third = track(scheduler.schedule('a', job(log, 'a3', 50)));\n    await advanceTimersByTimeAsync(50);\n    expect(errors).toEqual([]);\n    expect(failing.status).toBe('rejected');\n    expect(failing.error.name).toBe('AbortError');\n    expect(log).toEqual(['start a2']);\n    await advanceTimersByTimeAsync(70);\n    expect(log).toEqual(['start a2', 'end a2', 'start a3']);\n    expect(second.value).toBe('a2');\n    expect(third.status).toBe('pending');\n  });\n\n  test('clear aborts the running task and rejects every queued task of that name', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    let signal: AbortSignal | undefined;\n    const events: string[] = [];\n    for (const type of ['start', 'done', 'error', 'cancel'] as const) scheduler.on(type, (event) => events.push(`${event.type} ${event.name}`));\n    const running = track(\n      scheduler.schedule('a', (given: AbortSignal) => {\n        signal = given;\n        return job(log, 'a1', 100)();\n      }),\n    );\n    const queued = [track(scheduler.schedule('a', job(log, 'a2', 10))), track(scheduler.schedule('a', job(log, 'a3', 10)))];\n    await advanceTimersByTimeAsync(10);\n    scheduler.clear('a');\n    await advanceTimersByTimeAsync(0);\n    expect(signal!.aborted).toBe(true);\n    // The running task and each waiting one fire cancel, and the waiting ones never start.\n    expect(events).toEqual(['start a', 'cancel a', 'cancel a', 'cancel a']);\n    for (const state of [running, ...queued]) {\n      expect(state.status).toBe('rejected');\n      expect(state.error.name).toBe('AbortError');\n    }\n    await advanceTimersByTimeAsync(200);\n    expect(log).toEqual(['start a1', 'end a1']);\n    const fresh = track(scheduler.schedule('a', job(log, 'a4', 10)));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a1', 'end a1', 'start a4']);\n    await advanceTimersByTimeAsync(10);\n    expect(fresh.value).toBe('a4');\n  });\n\n  test('cancel and clear leave other names alone', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    const a1 = track(scheduler.schedule('a', job(log, 'a1', 50)));\n    const a2 = track(scheduler.schedule('a', job(log, 'a2', 50)));\n    const b1 = track(scheduler.schedule('b', job(log, 'b1', 50)));\n    const b2 = track(scheduler.schedule('b', job(log, 'b2', 50)));\n    await advanceTimersByTimeAsync(10);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(0);\n    scheduler.clear('a');\n    await advanceTimersByTimeAsync(100);\n    expect([a1.status, a2.status]).toEqual(['rejected', 'rejected']);\n    expect(b1).toEqual({ status: 'fulfilled', value: 'b1' });\n    expect(b2).toEqual({ status: 'fulfilled', value: 'b2' });\n    expect(log).toEqual(['start a1', 'start b1', 'start a2', 'end a1', 'end b1', 'start b2', 'end a2', 'end b2']);\n  });\n\n  test('cancel and clear on a name with nothing running do nothing', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const cancelled: string[] = [];\n    scheduler.on('cancel', (event) => cancelled.push(event.name));\n    scheduler.cancel('nobody');\n    scheduler.clear('nobody');\n    const done = track(scheduler.schedule('a', () => 'ok'));\n    await advanceTimersByTimeAsync(0);\n    scheduler.cancel('a');\n    scheduler.clear('a');\n    await advanceTimersByTimeAsync(0);\n    expect(done).toEqual({ status: 'fulfilled', value: 'ok' });\n    expect(cancelled).toEqual([]);\n    const again = track(scheduler.schedule('a', () => 'again'));\n    await advanceTimersByTimeAsync(0);\n    expect(again.value).toBe('again');\n  });\n\n  test('a task can schedule more work, in its own lane or another', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const log: string[] = [];\n    const inner: Tracked[] = [];\n    scheduler.schedule('a', async () => {\n      log.push('start a1');\n      inner.push(track(scheduler.schedule('a', job(log, 'a2', 10))));\n      inner.push(track(scheduler.schedule('b', job(log, 'b1', 10))));\n      await sleep(30);\n      log.push('end a1');\n      return 'a1';\n    });\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start a1', 'start b1']);\n    await advanceTimersByTimeAsync(30);\n    expect(log).toEqual(['start a1', 'start b1', 'end b1', 'end a1', 'start a2']);\n    await advanceTimersByTimeAsync(10);\n    expect(inner.map((state) => state.value)).toEqual(['a2', 'b1']);\n  });\n\n  test('fires start, then done, error or cancel, for every task in order', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const events: string[] = [];\n    const describeEvent = (event: SchedulerEventLike): string => {\n      if (event.type === 'done') return `done ${event.name} ${event.value}`;\n      if (event.type === 'error') return `error ${event.name} ${event.error.message}`;\n      return `${event.type} ${event.name}`;\n    };\n    for (const type of ['start', 'done', 'error', 'cancel'] as const) scheduler.on(type, (event) => events.push(describeEvent(event)));\n    const states = [\n      track(scheduler.schedule('a', () => sleep(10).then(() => 'one'))),\n      track(scheduler.schedule('a', () => sleep(10).then(() => Promise.reject(new Error('two failed'))))),\n      track(scheduler.schedule('a', () => sleep(10).then(() => 'three'))),\n      track(scheduler.schedule('a', () => sleep(10).then(() => 'four'))),\n    ];\n    await advanceTimersByTimeAsync(25);\n    scheduler.cancel('a');\n    await advanceTimersByTimeAsync(10);\n    expect(events).toEqual(['start a', 'done a one', 'start a', 'error a two failed', 'start a', 'cancel a', 'start a', 'done a four']);\n    expect(states.map((state) => state.status)).toEqual(['fulfilled', 'rejected', 'rejected', 'fulfilled']);\n  });\n\n  test('on returns a function that removes that listener and no other', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const seen: unknown[] = [];\n    const kept: unknown[] = [];\n    const off = scheduler.on('done', (event) => {\n      if (event.type === 'done') seen.push(event.value);\n    });\n    scheduler.on('done', (event) => {\n      if (event.type === 'done') kept.push(event.value);\n    });\n    track(scheduler.schedule('a', () => 1));\n    await advanceTimersByTimeAsync(0);\n    off();\n    track(scheduler.schedule('a', () => 2));\n    await advanceTimersByTimeAsync(0);\n    expect(seen).toEqual([1]);\n    expect(kept).toEqual([1, 2]);\n  });\n\n  test('schedule refuses a name that is not a non-empty string and a task that is not a function', async () => {\n    useFakeTimers();\n    const scheduler = createScheduler();\n    const outcome = async (name: unknown, task: unknown): Promise<string> => {\n      try {\n        await scheduler.schedule(name as string, task as () => unknown);\n        return 'scheduled';\n      } catch (error) {\n        return (error as Error).name;\n      }\n    };\n    expect(await outcome('', () => 1)).toBe('TypeError');\n    expect(await outcome(42, () => 1)).toBe('TypeError');\n    expect(await outcome('a', 'not a task')).toBe('TypeError');\n    expect(await outcome('a', null)).toBe('TypeError');\n    expect(await outcome('a', () => 1)).toBe('scheduled');\n  });\n\n  test('each scheduler keeps its own lanes and listeners', async () => {\n    useFakeTimers();\n    const one = createScheduler();\n    const two = createScheduler();\n    const log: string[] = [];\n    const started: string[] = [];\n    one.on('start', (event) => started.push(`one ${event.name}`));\n    one.schedule('a', job(log, 'one', 50));\n    two.schedule('a', job(log, 'two', 50));\n    await advanceTimersByTimeAsync(0);\n    expect(log).toEqual(['start one', 'start two']);\n    expect(started).toEqual(['one a']);\n  });\n});\n",
     "access": "premium",
-    "companies": ["airwallex"],
+    "companies": ["airwallex", "bloomberg"],
     "updatedAt": "2026-11-26",
     "seo": {
       "title": "Name-Keyed Async Task Scheduler in JavaScript: Lanes and Cancel",
@@ -11381,7 +11392,8 @@
       "classes"
     ],
     "companies": [
-      "microsoft"
+      "microsoft",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -11515,7 +11527,8 @@
       "validation"
     ],
     "companies": [
-      "uber"
+      "uber",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -11637,7 +11650,8 @@
       "error-handling"
     ],
     "companies": [
-      "uber"
+      "uber",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -12696,7 +12710,8 @@
     "technology": "javascript",
     "companies": [
       "microsoft",
-      "walmart"
+      "walmart",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -14653,7 +14668,8 @@
     "technology": "javascript",
     "companies": [
       "microsoft",
-      "servicenow"
+      "servicenow",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -16797,7 +16813,8 @@
     "type": "coding",
     "technology": "javascript",
     "companies": [
-      "capital-one"
+      "capital-one",
+      "bloomberg"
     ],
     "importance": 3,
     "difficulty": "intermediate",
@@ -18373,6 +18390,9 @@
     "type": "coding",
     "technology": "javascript",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "difficulty": "easy",
     "tags": [
       "algorithms",
@@ -18513,6 +18533,9 @@
     "type": "coding",
     "technology": "javascript",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "difficulty": "intermediate",
     "tags": [
       "async",
@@ -18657,6 +18680,9 @@
     "type": "coding",
     "technology": "javascript",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "difficulty": "intermediate",
     "tags": [
       "classes",
@@ -18799,6 +18825,9 @@
     "type": "coding",
     "technology": "javascript",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "difficulty": "intermediate",
     "tags": [
       "parsing",
@@ -18937,6 +18966,9 @@
     "type": "coding",
     "technology": "javascript",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "difficulty": "intermediate",
     "estimatedMinutes": 20,
     "tags": [
@@ -19070,6 +19102,9 @@
     "type": "coding",
     "technology": "javascript",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "difficulty": "intermediate",
     "estimatedMinutes": 20,
     "tags": [
