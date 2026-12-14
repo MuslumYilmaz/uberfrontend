@@ -10807,7 +10807,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Start with insert and size',
       why: buildProgressAwareWhy(snapshot, 'insert and remove return whether the set changed, and getRandom reads a position chosen by the random source.'),
       actions: [
-        'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function, 0, \'\', false and NaN included.',
+        'Store the random source, or Math.random when none is given, and call it on every pick. Throw a TypeError when it is not a function, 0, \'\', false and NaN included.',
         'Keep the values in an array and their positions in a Map, and make insert and size work first.',
         'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast, for strings as well as numbers.',
       ],
