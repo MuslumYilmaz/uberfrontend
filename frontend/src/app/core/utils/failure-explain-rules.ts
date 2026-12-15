@@ -11072,6 +11072,97 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-1',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 1:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-1',
+      title: "Render the local stars from one list in state",
+      why: buildProgressAwareWhy(snapshot, "Level 1 reads the five tr.star rows in order and the count."),
+      actions: [
+        "Keep the stars in state, starting from LOCAL_STARS, and map them to tr.star rows with data-id.",
+        "Show the magnitude through formatMagnitude, so 0 reads 0.0."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-2',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 2:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-2',
+      title: "Validate every field before adding",
+      why: buildProgressAwareWhy(snapshot, "Level 2 submits an empty form, magnitudes such as 7.1, -2.1, 1.25 and bright, a blank name and names already in the table."),
+      actions: [
+        "Collect one message per failing field and add nothing while any is set.",
+        "Compare names in lower case after trimming, and accept a magnitude of an optional minus, digits and one decimal from -2 to 7.",
+        "After a valid add, clear every field."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-3',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 3:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-3',
+      title: "Wait for the ids, then load the stars, then merge",
+      why: buildProgressAwareWhy(snapshot, "Level 3 loads the targets, makes the ids request or a star request fail, and loads twice."),
+      actions: [
+        "Await fetchTargetIds, then the stars for every id; change the table only after both succeed.",
+        "Add only the stars whose ids are not in the table, and keep the target ids to mark every target row.",
+        "Show the loading text and disable the button while it runs; show the error text when anything fails."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-4',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 4:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-4',
+      title: "Keep one open row with its own draft",
+      why: buildProgressAwareWhy(snapshot, "Level 4 opens rows with Edit, saves with Save or Enter, cancels with Cancel or Escape, and opens a second row."),
+      actions: [
+        "Store the id of the open row in App, so opening another closes the first.",
+        "Copy the magnitude into a draft when the row opens; Save checks it with the form rule, Cancel drops it.",
+        "Merge loaded stars by id only, so an edited star keeps its value."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-default',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-default',
+      title: 'Finish the levels in order',
+      why: buildProgressAwareWhy(snapshot, 'Every check starts from the five local rows; each level builds on the one before.'),
+      actions: [
+        'Render LOCAL_STARS as tr.star rows first.',
+        'Then the form, then the targets load, then inline editing.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

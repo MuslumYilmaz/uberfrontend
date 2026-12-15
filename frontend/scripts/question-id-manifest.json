@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T19:08:34.295Z",
+  "generatedAt": "2026-12-15T11:14:33.678Z",
   "entries": [
     {
       "tech": "angular",
@@ -2898,6 +2898,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-snake-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-star-catalogue-four-levels",
       "file": "react/coding.json"
     },
     {

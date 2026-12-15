@@ -397,6 +397,12 @@ const ORDER_BOOK_PRESSURE_SOLUTION = readCanonicalFiles(
   '../cdn/sb/react/solution/react-order-book-socket-feed-pressure-solution.v1.json',
 );
 
+// react-star-catalogue-four-levels pressure solution start
+const STAR_CATALOGUE_FOUR_LEVELS_PRESSURE_SOLUTION = readCanonicalFiles(
+  '../cdn/sb/react/solution/react-star-catalogue-four-levels-pressure-solution.v1.json',
+);
+// react-star-catalogue-four-levels pressure solution end
+
 const LIKE_BUTTON_PRESSURE_SOLUTIONS = {
   react: readCanonicalFiles(
     '../cdn/sb/react/solution/react-like-button-pressure-solution.v1.json',
@@ -528,6 +534,19 @@ const ORDER_BOOK_PRESSURE_FLOW: PressureFlowContract = {
   ],
   debriefText: 'You kept the book right at socket speed',
 };
+
+// react-star-catalogue-four-levels pressure flow start
+const STAR_CATALOGUE_FOUR_LEVELS_PRESSURE_FLOW: PressureFlowContract = {
+  checkCounts: [1, 2, 4, 6],
+  roundIds: [
+    'local-catalogue',
+    'add-with-validation',
+    'chained-load-and-merge',
+    'inline-edit',
+  ],
+  debriefText: 'You finished four levels on the clock',
+};
+// react-star-catalogue-four-levels pressure flow end
 
 const BOOKING_WIDGET_PRESSURE_FLOW: PressureFlowContract = {
   checkCounts: [1, 2, 3, 5, 6],
@@ -2630,6 +2649,15 @@ test.describe('Framework checks against the production SSR build', () => {
       solution: ORDER_BOOK_PRESSURE_SOLUTION,
       flow: ORDER_BOOK_PRESSURE_FLOW,
     },
+    // react-star-catalogue-four-levels pressure route start
+    {
+      label: 'Star catalogue in four levels',
+      route: '/react/coding/react-star-catalogue-four-levels',
+      readySelector: '.fail-ids',
+      solution: STAR_CATALOGUE_FOUR_LEVELS_PRESSURE_SOLUTION,
+      flow: STAR_CATALOGUE_FOUR_LEVELS_PRESSURE_FLOW,
+    },
+    // react-star-catalogue-four-levels pressure route end
   ] as const) {
     test(`${contract.label} opens its Premium pressure mode and clears every round`, async ({ page, baseURL }) => {
       if (!baseURL) throw new Error('Playwright baseURL is required for the premium pressure test');

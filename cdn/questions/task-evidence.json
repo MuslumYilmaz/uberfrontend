@@ -8357,6 +8357,17 @@
       "companies": [],
       "reportCount": 0
     },
+    "react/react-star-catalogue-four-levels": {
+      "checks": {
+        "count": 14,
+        "first": "Level 1: the five local stars show in their order with name, constellation and a one-decimal magnitude"
+      },
+      "approaches": [
+        "One list of stars, ids for targets and for the open row"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,

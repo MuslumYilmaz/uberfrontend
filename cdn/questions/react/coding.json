@@ -54757,5 +54757,1709 @@
       "title": "React Order Book With Flashing Rows and a Live Trade Stream",
       "description": "Build a React order book: validated orders, rows that flash on change and render alone, 1,000 resting orders, then trades you move between columns."
     }
+  },
+  {
+    "id": "react-star-catalogue-four-levels",
+    "title": "Star Catalogue in Four Levels: Local Data, a Form, Chained Calls and Inline Editing",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 75,
+    "tags": [
+      "react",
+      "forms",
+      "async",
+      "state",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build a small React app in four levels on a 75-minute clock, the format of a timed online assessment: show a local catalogue, add stars with a validated form, load tonight's targets with two chained calls and merge them into the table, then edit a magnitude in its row with Save and Cancel. Concepts: lists from state, form validation, chained async calls, loading and error states, inline editing.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. Aim to finish the four levels in 75 minutes, in order; each level builds on the one before. `LOCAL_STARS`, `CONSTELLATIONS`, `formatMagnitude`, the mock API (`fetchTargetIds`, `fetchStar`) and the two buttons that make its next request fail are given.",
+          "Level 1: the local catalogue. Render every star of `LOCAL_STARS`, in order, as a `tr.star` in `table.stars`, with `data-id` set to its id. Show its name in `.name`, its constellation in `.constellation` and its magnitude through `formatMagnitude` in `.magnitude`. Show the number of stars as `5 stars` in `.star-count`.",
+          "Level 2: add a star, with validation. Add a `form.add-star` with `input.star-name`, `select.constellation-select` (an empty first option, then `CONSTELLATIONS`), `input.star-magnitude` and a submit button labelled `Add star`. On submit, check every field and show each failing field's message, adding nothing: `Enter a name.` (also for a name of only spaces) or `A star with this name is already listed.` (names compared without case and outer spaces, against every row, loaded ones included) in `.name-error`; `Choose a constellation.` in `.constellation-error`; `Enter a magnitude from -2 to 7 with at most one decimal.` in `.magnitude-error`. A magnitude is an optional minus sign, digits and at most one decimal after a decimal point, such as `-1.6`; `2,5` is refused. A valid star goes at the end of the table with its name trimmed and a new id that no star has and the API cannot return (its ids look like `s6`), such as `user-1`; the count follows, the messages go, and every field is cleared.",
+          "Level 3: load tonight's targets. A `button.load-targets` labelled `Load tonight's targets` calls `fetchTargetIds()`, then `fetchStar(id)` for every id it returns. Add the loaded stars whose ids are not in the table yet after the others, in the order of the ids. Stars merge by id only: a star added by hand keeps its own row even if a loaded star has its name. Mark every target of the latest load, those already in the table included, with `data-target=\"true\"` on its row; the other rows read `\"false\"`. The list changes during the night: the first answer is `s6`, `s3`, `s7`, and every later answer is `s7`, `s8`, `s6`. While a load runs, show `Loading tonight's targets…` in `.status` and disable the button, also on a second try after an error. The form stays usable: a star added during a load stays when the load ends. `.status` is empty when no load is running and the last one did not fail. If any request fails, show `Could not load tonight's targets. Try again.` in `.status`, add nothing from that load and enable the button again. The two given buttons make the next ids request, or the next request for star `s7`, fail. Loading again adds no star twice and keeps the stars added by hand.",
+          "Level 4: edit a magnitude in its row. Each row has a button named `Edit <name>`, such as `Edit Vega`, in a cell of its own, so that `.magnitude` holds only the magnitude, or the input while the row is open. Edit replaces the magnitude with an `input.edit-magnitude` named `Magnitude of <name>` that starts with the formatted magnitude, and shows buttons named `Save <name>` and `Cancel <name>`. Save, or Enter handled in the input's key handler, keeps a valid magnitude and closes the row. An invalid one stays open with `Enter a magnitude from -2 to 7 with at most one decimal.` in `.edit-error` inside the row; while there is no error, `.edit-error` is empty or absent. Cancel, or Escape, closes the row and keeps the old value. Only one row is open at a time: opening another closes the first without saving it. An edited star keeps its value when the targets load again, and editing one star never changes another, even one with the same name."
+        ],
+        "expectedBehavior": [
+          "The page opens with Vega, Deneb, Altair, Mizar and Polaris, and Vega reads 0.0.",
+          "Adding Rigel in Orion at 0.1 puts it sixth; adding vega again is refused.",
+          "Loading tonight's targets adds Arcturus and Antares after the five, and marks Arcturus, Altair and Antares as targets.",
+          "With the next request for s7 set to fail, the load shows Could not load tonight's targets. Try again. and adds nothing; the second try gets s7, s8, s6 and adds Antares, Betelgeuse and Arcturus.",
+          "Rigel, added while the targets load, is still there when they arrive, and the loaded stars follow it.",
+          "Editing Deneb to 1.2 and saving shows 1.2; editing Vega and pressing Escape leaves 0.0."
+        ],
+        "implementationNotes": [
+          "The checks type into the form, click buttons by their names, and read the `tr.star` rows in order with their `data-id`, `data-target`, `.name`, `.constellation` and `.magnitude`, as well as `.star-count`, `.status` and the message elements. A message element may stay in place while empty.",
+          "The mock API answers after 300 ms for the ids and 200 ms for each star.",
+          "Pressure Mode runs the same four levels as rounds on a visible clock: a round opens when the checks of the rounds before it pass, and the rounds stay open when the time is up."
+        ],
+        "techFocus": [
+          "Lists from state",
+          "Form validation",
+          "Chained async calls and merging",
+          "Loading and error states",
+          "Inline editing"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "sc-initial",
+        "name": "Level 1: the five local stars show in their order with name, constellation and a one-decimal magnitude",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 0,
+            "text": "Vega"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 1,
+            "text": "Deneb"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 2,
+            "text": "Altair"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 3,
+            "text": "Mizar"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 4,
+            "text": "Polaris"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .constellation",
+            "index": 0,
+            "text": "Lyra"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .constellation",
+            "index": 3,
+            "text": "Ursa Major"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 0,
+            "text": "0.0"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 1,
+            "text": "1.3"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 4,
+            "text": "2.0"
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "5 stars"
+          }
+        ]
+      },
+      {
+        "id": "sc-add",
+        "name": "Level 2: a valid star is added at the end, the count follows, and the form clears",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "  Rigel "
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Orion"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 5,
+            "text": "Rigel"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .constellation",
+            "index": 5,
+            "text": "Orion"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 5,
+            "text": "0.1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "6 stars"
+          },
+          {
+            "type": "expectValue",
+            "selector": "input.star-name",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "input.star-magnitude",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "select.constellation-select",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Shaula"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Scorpius"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "-1.6"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 7
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 6,
+            "text": "-1.6"
+          }
+        ]
+      },
+      {
+        "id": "sc-validate",
+        "name": "Level 2: each invalid field shows its own message and nothing is added, then a valid -2 is added as -2.0",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name."
+          },
+          {
+            "type": "expectText",
+            "selector": ".constellation-error",
+            "text": "Choose a constellation."
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Rigel"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Orion"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "7.1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".constellation-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "-2.1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "1.25"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "bright"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "1.5abc"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "2,5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "1e0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".magnitude-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "   "
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "7"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "Enter a name."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".magnitude-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Rigel"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "-2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 5,
+            "text": "-2.0"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".name-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".magnitude-error:not(:empty)",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "sc-duplicate-name",
+        "name": "Level 2: a name already in the table, in any case, is refused",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": " vega"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Lyra"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "A star with this name is already listed."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Rigel"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Orion"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 6
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "RIGEL"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Orion"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "A star with this name is already listed."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "sc-load-merge",
+        "name": "Level 3: loading the targets adds the new stars after the local ones and marks every target",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Loading tonight's targets…"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": "button.load-targets",
+            "disabled": true
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 7,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectDisabled",
+            "selector": "button.load-targets",
+            "disabled": false
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 0,
+            "text": "Vega"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 1,
+            "text": "Deneb"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 2,
+            "text": "Altair"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 3,
+            "text": "Mizar"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 4,
+            "text": "Polaris"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 5,
+            "text": "Arcturus"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 6,
+            "text": "Antares"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 5,
+            "text": "-0.1"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .constellation",
+            "index": 6,
+            "text": "Scorpius"
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "7 stars"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s6\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s7\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s1\"]",
+            "attribute": "data-target",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s5\"]",
+            "attribute": "data-target",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "sc-load-ids-error",
+        "name": "Level 3: when the ids request fails, an error shows, the table stays as it was, and a second try works",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "selector": "button.fail-ids"
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "Could not load tonight's targets. Try again.",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "false"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": "button.load-targets",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Loading tonight's targets…"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": "button.load-targets",
+            "disabled": true
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 7,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "sc-load-star-error",
+        "name": "Level 3: when a star request fails, nothing of that load is added, and a second try adds the stars of its own answer",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "selector": "button.fail-star"
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "Could not load tonight's targets. Try again.",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "5 stars"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Loading tonight's targets…"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": "button.load-targets",
+            "disabled": true
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 8,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "8 stars"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 5,
+            "text": "Antares"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 6,
+            "text": "Betelgeuse"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 7,
+            "text": "Arcturus"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s8\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "sc-load-hand-added",
+        "name": "Level 3: stars added by hand stay, even one added while a load runs, and a loaded star with the same name gets its own row",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Arcturus"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Bootes"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 6
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Rigel"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Orion"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.1"
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".status",
+            "text": "Loading tonight's targets…"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 7
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 9,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "9 stars"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 5,
+            "text": "Arcturus"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 6,
+            "text": "Rigel"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 7,
+            "text": "Arcturus"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 8,
+            "text": "Antares"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s6\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star[data-target=\"true\"]",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "sc-load-again",
+        "name": "Level 3: a second load adds only new stars and marks its own targets, and a loaded name is refused in the form",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 7,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".status:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": " arcturus"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Bootes"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".name-error",
+            "text": "A star with this name is already listed."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.star",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".status",
+            "text": "Loading tonight's targets…",
+            "timeoutMs": 500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".status:not(:empty)",
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 8,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .name",
+            "index": 7,
+            "text": "Betelgeuse"
+          },
+          {
+            "type": "expectText",
+            "selector": ".star-count",
+            "text": "8 stars"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s7\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s8\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s6\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "sc-edit-save",
+        "name": "Level 4: Edit opens the magnitude in its row, and Save keeps the new value",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Deneb"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 1
+          },
+          {
+            "type": "expectValue",
+            "by": {
+              "label": "Magnitude of Deneb"
+            },
+            "value": "1.3"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "1.2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Deneb"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 1,
+            "text": "1.2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Mizar"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "2.3"
+          },
+          {
+            "type": "key",
+            "selector": "input.edit-magnitude",
+            "key": "Enter"
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 3,
+            "text": "2.3"
+          }
+        ]
+      },
+      {
+        "id": "sc-edit-cancel",
+        "name": "Level 4: Cancel and Escape leave the magnitude as it was",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Vega"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "5.5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Cancel Vega"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 0,
+            "text": "0.0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Vega"
+            }
+          },
+          {
+            "type": "expectValue",
+            "selector": "input.edit-magnitude",
+            "value": "0.0"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "4.4"
+          },
+          {
+            "type": "key",
+            "selector": "input.edit-magnitude",
+            "key": "Escape"
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 0,
+            "text": "0.0"
+          }
+        ]
+      },
+      {
+        "id": "sc-edit-validate",
+        "name": "Level 4: an invalid magnitude is not saved and shows the message in the row",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Polaris"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "9"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Polaris"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star[data-id=\"s5\"] .edit-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "2.05"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Polaris"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star[data-id=\"s5\"] .edit-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "2,5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Polaris"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star[data-id=\"s5\"] .edit-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "1."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Polaris"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star[data-id=\"s5\"] .edit-error",
+            "text": "Enter a magnitude from -2 to 7 with at most one decimal."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "1.9"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Polaris"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 4,
+            "text": "1.9"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".edit-error:not(:empty)",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "sc-edit-one-row",
+        "name": "Level 4: opening another row closes the first without saving it",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Vega"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "3.3"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Altair"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 1
+          },
+          {
+            "type": "expectValue",
+            "selector": "input.edit-magnitude",
+            "value": "0.8"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 0,
+            "text": "0.0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Cancel Altair"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "sc-edit-survives-load",
+        "name": "Level 4: an edited star keeps its value when the targets load, and each star is edited on its own, even two with one name",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Altair"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "0.9"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Altair"
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Arcturus"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Bootes"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 6
+          },
+          {
+            "type": "click",
+            "selector": "button.load-targets"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 8,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 2,
+            "text": "0.9"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.star[data-id=\"s3\"]",
+            "attribute": "data-target",
+            "expected": "true"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Arcturus"
+            },
+            "index": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "-0.2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Arcturus"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 6,
+            "text": "-0.2"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 5,
+            "text": "0.0"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Rigel"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Orion"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "0.1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 9
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-name",
+            "value": "Shaula"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.constellation-select",
+            "value": "Scorpius"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.star-magnitude",
+            "value": "-1.6"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add star"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.star",
+            "count": 10
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Edit Rigel"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "input.edit-magnitude",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "input.edit-magnitude",
+            "value": "0.2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save Rigel"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 8,
+            "text": "0.2"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.star .magnitude",
+            "index": 9,
+            "text": "-1.6"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-star-catalogue-four-levels.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-star-catalogue-four-levels"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-star-catalogue-four-levels-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-star-catalogue-four-levels.v1.json",
+    "pressureModeAsset": "assets/questions/pressure-modes/star-catalogue.v1.json",
+    "premiumPreview": {
+      "summary": "A four-level React app on a 75-minute clock: a local catalogue, a validated form, two chained calls merged into the table, and inline editing with Save and Cancel, with a Pressure Mode that opens one level at a time.",
+      "learningOutcomes": [
+        "Pace a timed, multi-level task: finish each level before the next one opens.",
+        "Chain a call that needs another call's answer, and merge the result into a list without duplicates.",
+        "Show one clear loading or error state and keep the table unchanged when a load fails.",
+        "Edit a value in place with a draft that Save keeps and Cancel drops."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The stars are one list in state, starting from the local catalogue; the targets are a list of ids beside it. The form validates every field before adding. The load waits for the ids, fetches every star at once, and merges only unknown ids into the list, so stars added or edited by hand stay as they are. One id in state says which row is open for editing, and that row keeps a draft that Save checks and Cancel drops.",
+      "approaches": [
+        {
+          "title": "One list of stars, ids for targets and for the open row",
+          "prose": "1. `stars` starts from `LOCAL_STARS`; the table and `.star-count` read it.\n2. The form keeps its three fields in state. On submit it collects a message per failing field, compares names in lower case after trimming, and checks the magnitude with a pattern and the range before adding a star with a new id. Then it clears the fields.\n3. `loadTargets` sets the loading state, awaits `fetchTargetIds()`, then awaits `Promise.all` of `fetchStar` for every id: the details need the ids, but not each other. Only after both succeed does it merge the stars whose ids are unknown and store the ids as targets. A failure sets the error state and changes nothing else.\n4. Targets are stored as ids, not as a flag on the loaded copies, so a star already in the table is marked too.\n5. `editingId` holds the one open row, so opening another closes the first. The row copies the magnitude into a draft when it opens; Save parses the draft with the form's rule, and Cancel or Escape closes the row without touching the list.\n\n**Follow-ups an interviewer asks**\n- The ids return 200 stars: fetch the details in batches, or ask for one call that takes many ids.\n- One star request fails: keep the ones that arrived and offer a retry for the rest, if the product wants partial results.\n- A second load starts while the first runs: disable the button, as here, or number the requests and ignore older answers.\n- Editing more fields: keep one draft object per open row and validate it as a whole.",
+          "codeJs": "import React, { useEffect, useRef, useState } from 'react';\nimport './App.css';\n\n// Given code: the catalogue, the mock API and its failure switches. Treat it as given.\ntype Star = { id: string; name: string; constellation: string; magnitude: number };\n\n// The catalogue the page opens with. A lower magnitude is a brighter star.\nconst LOCAL_STARS: Star[] = [\n  { id: 's1', name: 'Vega', constellation: 'Lyra', magnitude: 0 },\n  { id: 's2', name: 'Deneb', constellation: 'Cygnus', magnitude: 1.3 },\n  { id: 's3', name: 'Altair', constellation: 'Aquila', magnitude: 0.8 },\n  { id: 's4', name: 'Mizar', constellation: 'Ursa Major', magnitude: 2.2 },\n  { id: 's5', name: 'Polaris', constellation: 'Ursa Minor', magnitude: 2 },\n];\n\nconst CONSTELLATIONS = ['Aquila', 'Bootes', 'Cygnus', 'Lyra', 'Orion', 'Scorpius', 'Ursa Major', 'Ursa Minor'];\n\n// Magnitudes are shown with one decimal: 0.0, 1.3, -0.1.\nfunction formatMagnitude(magnitude: number): string {\n  return magnitude.toFixed(1);\n}\n\nconst REMOTE_STARS: Record<string, Star> = {\n  s3: { id: 's3', name: 'Altair', constellation: 'Aquila', magnitude: 0.8 },\n  s6: { id: 's6', name: 'Arcturus', constellation: 'Bootes', magnitude: -0.1 },\n  s7: { id: 's7', name: 'Antares', constellation: 'Scorpius', magnitude: 1.1 },\n  s8: { id: 's8', name: 'Betelgeuse', constellation: 'Orion', magnitude: 0.5 },\n};\n\nlet failIds = false;\nlet failStar = false;\nlet idsAnswers = 0;\n\n// Mock API, treat it as given. The two buttons the starter renders call these, so the next request of that kind fails once.\nfunction failNextIdsRequest(): void {\n  failIds = true;\n}\nfunction failNextStarRequest(): void {\n  failStar = true;\n}\n\n// Mock API: tonight's targets, as star ids in observing order, after 300 ms. The list changes during the night:\n// the first answer is s6, s3, s7 and every later one is s7, s8, s6.\nfunction fetchTargetIds(): Promise<string[]> {\n  return new Promise((resolve, reject) => {\n    window.setTimeout(() => {\n      if (failIds) {\n        failIds = false;\n        reject(new Error('The targets service did not answer'));\n        return;\n      }\n      idsAnswers += 1;\n      resolve(idsAnswers === 1 ? ['s6', 's3', 's7'] : ['s7', 's8', 's6']);\n    }, 300);\n  });\n}\n\n// Mock API: one star's details by id, after 200 ms.\nfunction fetchStar(id: string): Promise<Star> {\n  return new Promise((resolve, reject) => {\n    window.setTimeout(() => {\n      if (failStar && id === 's7') {\n        failStar = false;\n        reject(new Error(`The star service did not answer for ${id}`));\n        return;\n      }\n      const star = REMOTE_STARS[id];\n      if (star) resolve({ ...star });\n      else reject(new Error(`No star with id ${id}`));\n    }, 200);\n  });\n}\n\ntype Status = 'idle' | 'loading' | 'error';\ntype AddErrors = { name?: string; constellation?: string; magnitude?: string };\n\nconst MAGNITUDE_PATTERN = /^-?\\d+(\\.\\d)?$/;\nconst MAGNITUDE_ERROR = 'Enter a magnitude from -2 to 7 with at most one decimal.';\n\nfunction parseMagnitude(text: string): number | null {\n  const value = text.trim();\n  if (!MAGNITUDE_PATTERN.test(value)) return null;\n  const magnitude = Number(value);\n  return magnitude >= -2 && magnitude <= 7 ? magnitude : null;\n}\n\ntype StarRowProps = {\n  star: Star;\n  target: boolean;\n  editing: boolean;\n  onEdit: (id: string) => void;\n  onSave: (id: string, magnitude: number) => void;\n  onCancel: () => void;\n};\n\nfunction StarRow({ star, target, editing, onEdit, onSave, onCancel }: StarRowProps) {\n  const [draft, setDraft] = useState('');\n  const [error, setError] = useState('');\n\n  useEffect(() => {\n    if (editing) {\n      setDraft(formatMagnitude(star.magnitude));\n      setError('');\n    }\n  }, [editing, star.magnitude]);\n\n  function save() {\n    const magnitude = parseMagnitude(draft);\n    if (magnitude === null) {\n      setError(MAGNITUDE_ERROR);\n      return;\n    }\n    onSave(star.id, magnitude);\n  }\n\n  return (\n    <tr className=\"star\" data-id={star.id} data-target={target ? 'true' : 'false'}>\n      <td className=\"name\">{star.name}</td>\n      <td className=\"constellation\">{star.constellation}</td>\n      <td className=\"magnitude\">\n        {editing ? (\n          <>\n            <input\n              className=\"edit-magnitude\"\n              aria-label={`Magnitude of ${star.name}`}\n              value={draft}\n              onChange={(event) => setDraft(event.target.value)}\n              onKeyDown={(event) => {\n                if (event.key === 'Enter') save();\n                if (event.key === 'Escape') onCancel();\n              }}\n            />\n            {error && <p className=\"edit-error\">{error}</p>}\n          </>\n        ) : (\n          formatMagnitude(star.magnitude)\n        )}\n      </td>\n      <td className=\"actions\">\n        {editing ? (\n          <>\n            <button type=\"button\" aria-label={`Save ${star.name}`} onClick={save}>\n              Save\n            </button>\n            <button type=\"button\" aria-label={`Cancel ${star.name}`} onClick={onCancel}>\n              Cancel\n            </button>\n          </>\n        ) : (\n          <button type=\"button\" aria-label={`Edit ${star.name}`} onClick={() => onEdit(star.id)}>\n            Edit\n          </button>\n        )}\n      </td>\n    </tr>\n  );\n}\n\nexport default function App() {\n  const [stars, setStars] = useState<Star[]>(LOCAL_STARS);\n  const [targetIds, setTargetIds] = useState<string[]>([]);\n  const [status, setStatus] = useState<Status>('idle');\n  const [editingId, setEditingId] = useState<string | null>(null);\n  const [name, setName] = useState('');\n  const [constellation, setConstellation] = useState('');\n  const [magnitude, setMagnitude] = useState('');\n  const [errors, setErrors] = useState<AddErrors>({});\n  const nextId = useRef(1);\n\n  function addStar(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    const found: AddErrors = {};\n    const trimmed = name.trim();\n    if (!trimmed) found.name = 'Enter a name.';\n    else if (stars.some((star) => star.name.toLowerCase() === trimmed.toLowerCase())) found.name = 'A star with this name is already listed.';\n    if (!CONSTELLATIONS.includes(constellation)) found.constellation = 'Choose a constellation.';\n    const parsed = parseMagnitude(magnitude);\n    if (parsed === null) found.magnitude = MAGNITUDE_ERROR;\n    setErrors(found);\n    if (found.name || found.constellation || found.magnitude || parsed === null) return;\n    const id = `local-${nextId.current}`;\n    nextId.current += 1;\n    setStars((current) => [...current, { id, name: trimmed, constellation, magnitude: parsed }]);\n    setName('');\n    setConstellation('');\n    setMagnitude('');\n  }\n\n  async function loadTargets() {\n    setStatus('loading');\n    try {\n      // The details need the ids, so the second call waits for the first; the details themselves can load together.\n      const ids = await fetchTargetIds();\n      const details = await Promise.all(ids.map((id) => fetchStar(id)));\n      setStars((current) => {\n        const known = new Set(current.map((star) => star.id));\n        return [...current, ...details.filter((star) => !known.has(star.id))];\n      });\n      setTargetIds(ids);\n      setStatus('idle');\n    } catch {\n      setStatus('error');\n    }\n  }\n\n  function saveMagnitude(id: string, value: number) {\n    setStars((current) => current.map((star) => (star.id === id ? { ...star, magnitude: value } : star)));\n    setEditingId(null);\n  }\n\n  return (\n    <main className=\"catalogue\">\n      <h1>Star catalogue</h1>\n      <div className=\"mock-controls\">\n        <button type=\"button\" className=\"fail-ids\" onClick={failNextIdsRequest}>\n          Fail the next ids request\n        </button>\n        <button type=\"button\" className=\"fail-star\" onClick={failNextStarRequest}>\n          Fail the next request for s7\n        </button>\n      </div>\n\n      <form className=\"add-star\" noValidate onSubmit={addStar}>\n        <label>\n          Name\n          <input className=\"star-name\" value={name} onChange={(event) => setName(event.target.value)} />\n        </label>\n        {errors.name && <p className=\"name-error\">{errors.name}</p>}\n        <label>\n          Constellation\n          <select className=\"constellation-select\" value={constellation} onChange={(event) => setConstellation(event.target.value)}>\n            <option value=\"\">Choose a constellation</option>\n            {CONSTELLATIONS.map((option) => (\n              <option key={option} value={option}>\n                {option}\n              </option>\n            ))}\n          </select>\n        </label>\n        {errors.constellation && <p className=\"constellation-error\">{errors.constellation}</p>}\n        <label>\n          Magnitude\n          <input className=\"star-magnitude\" inputMode=\"decimal\" value={magnitude} onChange={(event) => setMagnitude(event.target.value)} />\n        </label>\n        {errors.magnitude && <p className=\"magnitude-error\">{errors.magnitude}</p>}\n        <button type=\"submit\">Add star</button>\n      </form>\n\n      <div className=\"targets\">\n        <button type=\"button\" className=\"load-targets\" disabled={status === 'loading'} onClick={loadTargets}>\n          Load tonight's targets\n        </button>\n        {status === 'loading' && <p className=\"status\">Loading tonight's targets…</p>}\n        {status === 'error' && <p className=\"status\">Could not load tonight's targets. Try again.</p>}\n      </div>\n\n      <p className=\"star-count\">{stars.length} stars</p>\n      <table className=\"stars\">\n        <thead>\n          <tr>\n            <th scope=\"col\">Name</th>\n            <th scope=\"col\">Constellation</th>\n            <th scope=\"col\">Magnitude</th>\n            <th scope=\"col\">\n              <span className=\"visually-hidden\">Actions</span>\n            </th>\n          </tr>\n        </thead>\n        <tbody>\n          {stars.map((star) => (\n            <StarRow\n              key={star.id}\n              star={star}\n              target={targetIds.includes(star.id)}\n              editing={editingId === star.id}\n              onEdit={setEditingId}\n              onSave={saveMagnitude}\n              onCancel={() => setEditingId(null)}\n            />\n          ))}\n        </tbody>\n      </table>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-15",
+    "seo": {
+      "title": "React Four-Level App on a Clock: Chained Calls and Inline Editing",
+      "description": "Build a React app in four timed levels: local data, a validated form, two chained calls merged into a table, then inline editing with Save and Cancel."
+    }
   }
 ]

@@ -172,6 +172,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-role-aware-routes",
   "/react/coding/react-select-compound-api",
   "/react/coding/react-shopping-cart",
+  "/react/coding/react-star-catalogue-four-levels",
   "/react/coding/react-star-rating",
   "/react/coding/react-tabs-switcher",
   "/react/coding/react-theme-toggle",

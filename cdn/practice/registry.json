@@ -11005,6 +11005,27 @@
     "assetRef": "questions/react/coding.json#react-voice-service-wiring"
   },
   {
+    "id": "react-star-catalogue-four-levels",
+    "family": "question",
+    "title": "Star Catalogue in Four Levels: Local Data, a Form, Chained Calls and Inline Editing",
+    "route": "/react/coding/react-star-catalogue-four-levels",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A four-level React app on a 75-minute clock: a local catalogue, a validated form, two chained calls merged into the table, and inline editing with Save and Cancel, with a Pressure Mode that opens one level at a time.",
+    "tags": [
+      "react",
+      "forms",
+      "async",
+      "state",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 75,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-star-catalogue-four-levels"
+  },
+  {
     "id": "react-use-effect-once",
     "family": "question",
     "title": "StrictMode-safe Effect Setup and Cleanup",
