@@ -11163,6 +11163,96 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-1',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 1:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-1',
+      title: "Render the local items from one list in state",
+      why: buildProgressAwareWhy(snapshot, "Level 1 reads the three tr.item rows in order, the count and the total."),
+      actions: [
+        "Keep the items in state, starting from LOCAL_ITEMS, and map them to tr.item rows with data-id.",
+        "Derive the count and the sum of the quantities from the same list."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-2',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 2:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-2',
+      title: "Replace the table with the server's list",
+      why: buildProgressAwareWhy(snapshot, "Level 2 loads, makes the load fail, tries again and loads twice."),
+      actions: [
+        "Await fetchItems and replace the list with its answer only when it succeeds.",
+        "Show the loading text and disable the button while it runs; show the error text when it fails, and empty the status otherwise."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-3',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 3:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-3',
+      title: "Send every change to the server first",
+      why: buildProgressAwareWhy(snapshot, "Level 3 creates, updates and deletes items, makes each request fail once, and reloads to see what the server kept."),
+      actions: [
+        "Validate before sending: a name, and a quantity of digits from 0 to 9999.",
+        "Await createItem, updateItem or deleteItem, then change the list from the answer; on failure change nothing and keep the form and the open row.",
+        "Show Saving… and disable Load, Add, Save and Delete while a change runs."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-4',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 4:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-4',
+      title: "Join the suppliers by id",
+      why: buildProgressAwareWhy(snapshot, "Level 4 loads the suppliers with the items, makes the suppliers request fail, and filters by supplier."),
+      actions: [
+        "Load the items and the suppliers together, and store either only when both have succeeded.",
+        "Look up each supplier by id, with Unknown supplier for an id the answer lacks.",
+        "Filter the rows you show, not the list, so the count and total cover every item."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-default',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-default',
+      title: 'Finish the levels in order',
+      why: buildProgressAwareWhy(snapshot, 'Every check starts from the three local rows; each level builds on the one before.'),
+      actions: [
+        'Render LOCAL_ITEMS as tr.item rows first.',
+        'Then the load, then create, update and delete, then the suppliers.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

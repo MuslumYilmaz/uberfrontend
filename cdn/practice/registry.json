@@ -10210,6 +10210,27 @@
     "assetRef": "questions/react/coding.json#react-implement-usememo-context"
   },
   {
+    "id": "react-inventory-table-four-levels",
+    "family": "question",
+    "title": "Inventory Table in Four Levels: Local Data, an API Load, Create-Update-Delete and a Join",
+    "route": "/react/coding/react-inventory-table-four-levels",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A four-level React app on a 90-minute clock: a local inventory, a load over HTTP, create, update and delete through a mock server, and a supplier join with a filter, with a Pressure Mode that opens one level at a time.",
+    "tags": [
+      "react",
+      "forms",
+      "async",
+      "state",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 90,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-inventory-table-four-levels"
+  },
+  {
     "id": "react-chips-input-autocomplete",
     "family": "question",
     "title": "Invite Chips Input (Tags + Autocomplete)",

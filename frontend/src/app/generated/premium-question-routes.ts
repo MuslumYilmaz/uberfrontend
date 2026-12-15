@@ -152,6 +152,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-grid-rectangle-selection",
   "/react/coding/react-image-slider",
   "/react/coding/react-implement-usememo-context",
+  "/react/coding/react-inventory-table-four-levels",
   "/react/coding/react-journey-date-calendar",
   "/react/coding/react-json-tree-viewer",
   "/react/coding/react-like-button",

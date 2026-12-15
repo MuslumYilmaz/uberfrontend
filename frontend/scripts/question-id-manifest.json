@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T11:14:33.678Z",
+  "generatedAt": "2026-12-15T16:27:42.760Z",
   "entries": [
     {
       "tech": "angular",
@@ -2766,6 +2766,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-implement-usememo-context",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-inventory-table-four-levels",
       "file": "react/coding.json"
     },
     {

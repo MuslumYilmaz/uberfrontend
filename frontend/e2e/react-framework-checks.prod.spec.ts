@@ -397,6 +397,12 @@ const ORDER_BOOK_PRESSURE_SOLUTION = readCanonicalFiles(
   '../cdn/sb/react/solution/react-order-book-socket-feed-pressure-solution.v1.json',
 );
 
+// react-inventory-table-four-levels pressure solution start
+const INVENTORY_TABLE_FOUR_LEVELS_PRESSURE_SOLUTION = readCanonicalFiles(
+  '../cdn/sb/react/solution/react-inventory-table-four-levels-pressure-solution.v1.json',
+);
+// react-inventory-table-four-levels pressure solution end
+
 // react-star-catalogue-four-levels pressure solution start
 const STAR_CATALOGUE_FOUR_LEVELS_PRESSURE_SOLUTION = readCanonicalFiles(
   '../cdn/sb/react/solution/react-star-catalogue-four-levels-pressure-solution.v1.json',
@@ -534,6 +540,19 @@ const ORDER_BOOK_PRESSURE_FLOW: PressureFlowContract = {
   ],
   debriefText: 'You kept the book right at socket speed',
 };
+
+// react-inventory-table-four-levels pressure flow start
+const INVENTORY_TABLE_FOUR_LEVELS_PRESSURE_FLOW: PressureFlowContract = {
+  checkCounts: [1, 2, 4, 6],
+  roundIds: [
+    'local-inventory',
+    'load-over-http',
+    'create-update-delete',
+    'join-suppliers',
+  ],
+  debriefText: 'You took the inventory from local rows to a supplier join',
+};
+// react-inventory-table-four-levels pressure flow end
 
 // react-star-catalogue-four-levels pressure flow start
 const STAR_CATALOGUE_FOUR_LEVELS_PRESSURE_FLOW: PressureFlowContract = {
@@ -2649,6 +2668,15 @@ test.describe('Framework checks against the production SSR build', () => {
       solution: ORDER_BOOK_PRESSURE_SOLUTION,
       flow: ORDER_BOOK_PRESSURE_FLOW,
     },
+    // react-inventory-table-four-levels pressure route start
+    {
+      label: 'Inventory table in four levels',
+      route: '/react/coding/react-inventory-table-four-levels',
+      readySelector: '.fail-data',
+      solution: INVENTORY_TABLE_FOUR_LEVELS_PRESSURE_SOLUTION,
+      flow: INVENTORY_TABLE_FOUR_LEVELS_PRESSURE_FLOW,
+    },
+    // react-inventory-table-four-levels pressure route end
     // react-star-catalogue-four-levels pressure route start
     {
       label: 'Star catalogue in four levels',
