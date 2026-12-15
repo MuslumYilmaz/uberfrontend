@@ -123,6 +123,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-weekly-calendar', 'premium'],
   ['react', 'react-game-of-life-board', 'premium'],
   ['react', 'react-watchlist-change-request', 'premium'],
+  ['react', 'react-order-book-flash-and-stream', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1310,6 +1311,30 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-strips-all-spaces.tsx', fails: ['wl-search'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-repeats-kept.tsx', fails: ['wl-saved-cleanup'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-symbols-uppercased.tsx', fails: ['wl-saved-cleanup'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-rows-keyed-by-index.tsx', fails: ['ob-renders-own-row', 'ob-deep-book'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-row-not-memoized.tsx', fails: ['ob-renders-own-row', 'ob-deep-book'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-row-gets-level-object.tsx', fails: ['ob-renders-own-row', 'ob-deep-book'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-flash-not-restarted.tsx', fails: ['ob-flash-restart'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-flash-timer-outlives-row.tsx', fails: ['ob-no-timers-after-unmount'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-flash-on-first-render.tsx', fails: ['ob-initial', 'ob-flash-added', 'ob-renders-own-row', 'ob-deep-book'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-one-flash-timer.tsx', fails: ['ob-flash-separate'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-stream-never-stopped.tsx', fails: ['ob-no-timers-after-unmount'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-update-takes-stream-side.tsx', fails: ['st-move-sticks'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-update-moves-to-top.tsx', fails: ['st-columns'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-move-splices-columns.tsx', fails: ['st-move-sticks'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-cross-check-uses-seed.tsx', fails: ['ob-validate-cross'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-price-any-decimals.tsx', fails: ['ob-validate-fields'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-size-any-number.tsx', fails: ['ob-validate-fields'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-parse-float-fields.tsx', fails: ['ob-validate-fields'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-hard-coded-flash-time.tsx', fails: ['ob-flash-added', 'ob-flash-restart'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-columns-by-id.tsx', fails: ['st-columns'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-number-parsed-fields.tsx', fails: ['ob-validate-fields'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-update-copies-size-only.tsx', fails: ['st-columns', 'st-move-sticks'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-price-trailing-point.tsx', fails: ['ob-validate-fields'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-first-error-only.tsx', fails: ['ob-validate-fields'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-side-reset-after-add.tsx', fails: ['ob-add-new-level'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-buy-refused-only-at-lowest-sell.tsx', fails: ['ob-validate-cross'] },
+  { framework: 'react', id: 'react-order-book-flash-and-stream', premium: true, fixture: 'react-order-book-form-not-cleared.tsx', fails: ['ob-add-new-level'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

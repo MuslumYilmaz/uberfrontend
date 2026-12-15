@@ -10943,6 +10943,135 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-order-book-flash-and-stream-book',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['opens with one row per price', 'new price adds', 'already in the book']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-book',
+      title: 'Group the orders into price levels during render',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the tr.level rows in order, add orders at new and existing prices, and read the form after an add.'),
+      actions: [
+        'Group the orders by side and price, add up their sizes, and sort each side highest price first; render the sells, then the buys.',
+        'Turn a typed price into integer cents with Math.round, so 0.29 becomes 29 and not 28.999999999999996.',
+        'After a valid add, clear the price and size inputs and keep the side.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-form',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['invalid field', 'is refused']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-form',
+      title: 'Check every field at once, against the book as it is now',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit an empty form, prices such as 0, 1.234, abc and -1, sizes such as 2.5 and 0, and prices on the wrong side of the spread.'),
+      actions: [
+        'Collect one message per field and show each in its own p.side-error, p.price-error or p.size-error; add nothing while any is set.',
+        'Accept a price of digits with at most two decimals above 0, and a size of digits above 0.',
+        'Compare a buy with the lowest sell and a sell with the highest buy of the current levels, and only when a side is chosen.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-flash',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['flashes for FLASH_MS', 'second change', 'own times']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-flash',
+      title: 'Let each row start and clear its own flash timer',
+      why: buildProgressAwareWhy(snapshot, 'These checks wait for the flash class to appear on the changed row only, to last about FLASH_MS, to restart on a second change, and to end per row.'),
+      actions: [
+        'Give each level a marker that changes when an order is added at it, such as the highest order number among its orders, and 0 for orders that should not flash.',
+        'In the row, run an effect on that marker: set flash, start a FLASH_MS timer, and return a cleanup that clears it.',
+        'Avoid one shared timer for all rows: it ends every flash at the same time.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-renders',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['renders again only', 'Load 1,000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-renders',
+      title: 'Skip the rows whose level did not change',
+      why: buildProgressAwareWhy(snapshot, 'These checks read data-renders on rows the add did not touch, also after Load 1,000 orders, and expect 1.'),
+      actions: [
+        'Wrap BookRow in React.memo and key each row by side and price, not by index.',
+        'Pass the row plain values, such as the price, size and change marker, not a level object made during render.',
+        'Keep useRenderCount and data-renders in BookRow.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-cleanup',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Closing the page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-cleanup',
+      title: 'Stop every timer and the stream when the page closes',
+      why: buildProgressAwareWhy(snapshot, 'This check adds an order, closes the page while the row flashes and the stream still sends, and counts the timers left.'),
+      actions: [
+        'Return a cleanup from the effect that starts a flash timer, and clear the timer there.',
+        'Return the function subscribeTrades gives back from the effect that subscribes.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-stream',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Streamed trades', 'moved trade']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-stream',
+      title: 'Keep each trade once, with its column stored on it',
+      why: buildProgressAwareWhy(snapshot, 'These checks wait for stream messages, read each column newest first, move T2 and T3, and wait for the messages that update them.'),
+      actions: [
+        'Keep one list of trades in arrival order; a new id is added with its side as its column, and a known id gets the new price and size where it is.',
+        'Keep the stored column when a message updates a trade, so a move is never undone; a move flips the column of one id.',
+        'Render each column as a filter of that list, newest first, with a button named Move <id> to sells or Move <id> to buys.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-default',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-default',
+      title: 'Start with the book, then the form',
+      why: buildProgressAwareWhy(snapshot, 'Most checks read the tr.level rows of the seed book first, then add orders through the form.'),
+      actions: [
+        'Keep the orders in state and render one tr.level per side and price, sells first, highest price first on each side.',
+        'Then validate and add orders, then flash and memoize the rows, then the trade stream.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

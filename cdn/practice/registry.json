@@ -10746,6 +10746,28 @@
     "assetRef": "questions/react/coding.json#react-nested-comments"
   },
   {
+    "id": "react-order-book-flash-and-stream",
+    "family": "question",
+    "title": "React Order Book: Add Orders, Flash Changed Rows, Move Streamed Trades",
+    "route": "/react/coding/react-order-book-flash-and-stream",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build an order book in React: price levels derived from orders, a validated order form, rows that flash on change and render again alone, 1,000 resting orders, and a trade stream whose moved entries stay moved.",
+    "tags": [
+      "react",
+      "performance",
+      "real-time",
+      "timers",
+      "state",
+      "forms"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-14",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-order-book-flash-and-stream"
+  },
+  {
     "id": "react-pagination-table",
     "family": "question",
     "title": "React Paginated Data Table",

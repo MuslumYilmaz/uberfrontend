@@ -52479,5 +52479,2283 @@
       "title": "React Watchlist Change Request: Search, Watch, Saved State",
       "description": "Extend a React watchlist in 35 minutes: search by symbol or name, Watch toggles passed as props, then a change request for watch order, Clear and saving."
     }
+  },
+  {
+    "id": "react-order-book-flash-and-stream",
+    "title": "React Order Book: Add Orders, Flash Changed Rows, Move Streamed Trades",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 50,
+    "tags": [
+      "react",
+      "performance",
+      "real-time",
+      "timers",
+      "state",
+      "forms"
+    ],
+    "description": {
+      "summary": "Build a small React order book in four steps: one row per price with the sells above the buys, an order form with validation, rows that flash when they change and render again on their own, and a trade stream in two columns whose entries the user can move. Concepts: derived state, row identity, render cost, timers, form validation, streamed updates.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. Aim for about 50 minutes; the four tasks build on each other. `SEED_ORDERS`, `makeDeepBook`, `formatPrice`, `FLASH_MS`, `useRenderCount` and `subscribeTrades` are given, with the form, a `BookRow` and a `TradeColumns` to finish.",
+          "Task 1: keep the orders in state, starting from `SEED_ORDERS`, and show one `tr.level` per side and price in `table.book`, with the class `sell` or `buy`, the price in `.price` through `formatPrice` and the total size of the orders at that price in `.size`. Show every sell first, highest price at the top, then every buy, highest price first, so the lowest sell sits right above the highest buy.",
+          "Task 2: on submit, check every field of the form and show the message of each field that fails, adding nothing: `Choose buy or sell.` in `p.side-error`; `Enter a price above 0 with at most two decimals.` in `p.price-error`, or, for a buy at or above the lowest sell, `A buy must be priced below the lowest sell.`, and for a sell at or below the highest buy, `A sell must be priced above the highest buy.`, against the book as it is now and only once a side is chosen; `Enter a whole number of units above 0.` in `p.size-error`. A price is digits with an optional point and one or two decimals, and a size is digits only, so text such as 1e2 or 0x10 gets the message. A valid order is added at once, the messages go, and the price and size are cleared; the side stays.",
+          "Task 3: a row gets the class `flash` for `FLASH_MS` (2,000 ms) after it is added or its size changes; another change before that ends starts the full time again, and each row stops at its own time. Rows of the first render, and rows that `Load 1,000 orders` adds, do not flash. `BookRow` calls `useRenderCount` and shows the count in `data-renders`: keep both. Adding an order may render again only the row it changes or adds, and typing in the form renders no row at all. `button.load-deep` adds the orders of `makeDeepBook()` to the book; the checks click it once.",
+          "Task 4: in `TradeColumns`, subscribe with `subscribeTrades`. Show each trade once, as an `li.entry` with `data-id`, `.entry-id`, `.entry-price` and `.entry-size`, in `ul.buys-column` or `ul.sells-column` by its side, the newest trade first. A later message with the same id updates the price and size of that entry where it is. Give each entry a button named `Move T2 to sells` or `Move T2 to buys` that moves it to the other column; a moved entry stays where the user put it when the stream updates it, and can be moved back. Where it goes inside its new column is up to you.",
+          "Leave nothing running after the page closes: no flash timer and no stream."
+        ],
+        "expectedBehavior": [
+          "The page opens with the sells 101.50, 101.25, 100.75 and 100.50 above the buys 100.00, 99.75, 99.50 and 99.00; 100.75 shows 22, the sum of its two orders.",
+          "A buy at 99.90 for 7 adds a row between 100.00 and 99.75 that flashes for 2 seconds; a sell at 101.25 for 5 turns its 15 into 20 and flashes that row only.",
+          "A buy at 100.50 is refused while 100.50 is the lowest sell. After a buy at 100.49, a sell at 100.49 is refused too.",
+          "After Load 1,000 orders the book has 652 rows, 106.52 at the top and 93.96 at the bottom, and no row flashes.",
+          "With T2 moved to the sells column, the message that changes it to 99.92 for 11 updates it there."
+        ],
+        "implementationNotes": [
+          "The checks pick a side in `select.side`, type into `input.price` and `input.size` and click Add order, then read the `tr.level` rows in order with their classes, `.price`, `.size` and `data-renders`. They wait for the `flash` class to come and go.",
+          "The frame the checks run in may not run animation frames, so a flash that waits on `requestAnimationFrame` may never end there. A CSS transition or animation can do the fading.",
+          "The trade stream sends one message every 350 ms for about four seconds after the page opens. The checks wait for its messages, click the Move buttons by name, and close the page while it is still sending."
+        ],
+        "techFocus": [
+          "Derived state",
+          "Row identity and render cost",
+          "Timers and subscriptions",
+          "Form validation",
+          "One source of truth for streamed data"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "ob-initial",
+        "name": "The book opens with one row per price, sells above buys, highest price first in each, sizes added up",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 0,
+            "text": "101.50"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 1,
+            "text": "101.25"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 2,
+            "text": "100.75"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 3,
+            "text": "100.50"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 4,
+            "text": "100.00"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 5,
+            "text": "99.75"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 6,
+            "text": "99.50"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 7,
+            "text": "99.00"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 0,
+            "text": "40"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 2,
+            "text": "22"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 5,
+            "text": "30"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 7,
+            "text": "18"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 0,
+            "className": "sell"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 3,
+            "className": "sell"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 4,
+            "className": "buy"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 7,
+            "className": "buy"
+          },
+          {
+            "type": "wait",
+            "durationMs": 150
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ob-add-new-level",
+        "name": "An order at a new price adds its own row in price order, and the form clears",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.90"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "7"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 9
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 4,
+            "text": "100.00"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 5,
+            "text": "99.90"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 5,
+            "text": "7"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "buy"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 6,
+            "text": "99.75"
+          },
+          {
+            "type": "expectValue",
+            "selector": "input.price",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "input.size",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.95"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 10
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 5,
+            "text": "99.95"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 5,
+            "text": "2"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "buy"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 6,
+            "text": "99.90"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.00"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "3"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 11
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 1,
+            "text": "101.25"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 2,
+            "text": "101.00"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 2,
+            "text": "3"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 2,
+            "className": "sell"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 3,
+            "text": "100.75"
+          }
+        ]
+      },
+      {
+        "id": "ob-add-same-price",
+        "name": "An order at a price already in the book adds its size to that row",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.25"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 1,
+            "text": "20",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 7,
+            "text": "20",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 7,
+            "text": "99.00"
+          }
+        ]
+      },
+      {
+        "id": "ob-validate-fields",
+        "name": "Each invalid field shows its own message, and nothing is added",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".side-error",
+            "text": "Choose buy or sell."
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "0"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "2.5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".side-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "1.234"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "3"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".size-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "abc"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "-1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.5x"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "1e2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "5."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "0.00"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "Enter a price above 0 with at most two decimals."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.10"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "0x10"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "1e2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "00"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.10"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "3abc"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.10"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "0"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".size-error",
+            "text": "Enter a whole number of units above 0."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "4"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 9
+          },
+          {
+            "type": "expectCount",
+            "selector": ".side-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".size-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 6,
+            "text": "99.50"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 7,
+            "text": "99.10"
+          }
+        ]
+      },
+      {
+        "id": "ob-validate-cross",
+        "name": "A buy at or above the lowest sell, or a sell at or below the highest buy, is refused",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.50"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "A buy must be priced below the lowest sell."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "102"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "A buy must be priced below the lowest sell."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.30"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 9
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.40"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "A buy must be priced below the lowest sell."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.30"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "A buy must be priced below the lowest sell."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 9
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.29"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 10
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.29"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "A sell must be priced above the highest buy."
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.10"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".price-error",
+            "text": "A sell must be priced above the highest buy."
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 10
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "100.50"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 3,
+            "text": "9",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 10
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "150"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".side-error",
+            "text": "Choose buy or sell."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".price-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".size-error:not(:empty)",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 10
+          }
+        ]
+      },
+      {
+        "id": "ob-flash-added",
+        "name": "An added row or a row whose size changes flashes for FLASH_MS, and no other row does",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.90"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "7"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 9
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 1
+          },
+          {
+            "type": "wait",
+            "durationMs": 1400
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "flash",
+            "expected": true
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 1
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "flash",
+            "expected": false,
+            "timeoutMs": 1200
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.25"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 1,
+            "text": "20",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 1
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": false,
+            "timeoutMs": 2600
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ob-flash-restart",
+        "name": "A second change before the flash ends starts the full time again",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.25"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 1200
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.25"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 1,
+            "text": "25",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": true
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": false,
+            "timeoutMs": 1800
+          }
+        ]
+      },
+      {
+        "id": "ob-flash-separate",
+        "name": "Two rows that change at different times stop flashing at their own times",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.90"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "7"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.25"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "5"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "flash",
+            "expected": false,
+            "timeoutMs": 1400
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": true
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 1,
+            "className": "flash",
+            "expected": false,
+            "timeoutMs": 1800
+          }
+        ]
+      },
+      {
+        "id": "ob-renders-own-row",
+        "name": "Adding an order renders again only the row it changes, or the row it adds",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 1,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 2,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 3,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 4,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 5,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 6,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 7,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "sell"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "101.25"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "5"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 1,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 2,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 3,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 4,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 5,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 6,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 7,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 1,
+            "text": "20",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 2,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 3,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 4,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 7,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.90"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "7"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 9
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 4,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 6,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 7,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 8,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level.flash",
+            "count": 0,
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 2,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 4,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 6,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 8,
+            "attribute": "data-renders",
+            "expected": "1"
+          }
+        ]
+      },
+      {
+        "id": "ob-deep-book",
+        "name": "Load 1,000 orders adds them behind the best prices without a flash, and a later order renders one row",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "click",
+            "selector": "button.load-deep"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 652,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 0,
+            "text": "106.52"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 0,
+            "text": "32"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 315,
+            "text": "101.55"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 316,
+            "text": "101.50"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 319,
+            "text": "100.50"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 320,
+            "text": "100.00"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 323,
+            "text": "99.00"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 324,
+            "text": "98.95"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 324,
+            "text": "27"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 651,
+            "text": "93.96"
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .size",
+            "index": 651,
+            "text": "4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 150
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level.flash",
+            "count": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 316,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 324,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 651,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "98.94"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "3"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 653,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": "tr.level .price",
+            "index": 325,
+            "text": "98.94"
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 325,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 0,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 324,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 326,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 652,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "98.95"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "3"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": "tr.level .size",
+            "index": 324,
+            "text": "30",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": "tr.level",
+            "count": 653
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 323,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 326,
+            "attribute": "data-renders",
+            "expected": "1"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "tr.level",
+            "index": 652,
+            "attribute": "data-renders",
+            "expected": "1"
+          }
+        ]
+      },
+      {
+        "id": "ob-no-timers-after-unmount",
+        "name": "Closing the page leaves no flash timer and no trade stream running",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "tr.level",
+            "count": 8
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".buys-column li.entry[data-id=\"T1\"]",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": "select.side",
+            "value": "buy"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.price",
+            "value": "99.90"
+          },
+          {
+            "type": "setValue",
+            "selector": "input.size",
+            "value": "7"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Add order"
+            }
+          },
+          {
+            "type": "expectClass",
+            "selector": "tr.level",
+            "index": 5,
+            "className": "flash",
+            "expected": true,
+            "timeoutMs": 500
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      },
+      {
+        "id": "st-columns",
+        "name": "Streamed trades land in the column of their side, newest first, and an update changes its entry in place",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "li.entry[data-id=\"T2\"]",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T2\"] + li.entry[data-id=\"T1\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T1\"]:last-child",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "li.entry[data-id=\"T1\"] .entry-size",
+            "text": "4"
+          },
+          {
+            "type": "waitForText",
+            "selector": "li.entry[data-id=\"T1\"] .entry-size",
+            "text": "7",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T1\"]:last-child",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T2\"] + li.entry[data-id=\"T1\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sells-column li.entry[data-id=\"T4\"] + li.entry[data-id=\"T3\"]",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": "li.entry[data-id=\"T6\"]",
+            "count": 1,
+            "timeoutMs": 4500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".sells-column li.entry",
+            "count": 4,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".sells-column li.entry .entry-id",
+            "index": 0,
+            "text": "T6"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sells-column li.entry .entry-id",
+            "index": 1,
+            "text": "T8"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sells-column li.entry .entry-id",
+            "index": 2,
+            "text": "T4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sells-column li.entry .entry-id",
+            "index": 3,
+            "text": "T3"
+          },
+          {
+            "type": "expectText",
+            "selector": "li.entry[data-id=\"T4\"] .entry-size",
+            "text": "12"
+          },
+          {
+            "type": "expectText",
+            "selector": "li.entry[data-id=\"T3\"] .entry-size",
+            "text": "1"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".buys-column li.entry",
+            "count": 4,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".buys-column li.entry .entry-id",
+            "index": 0,
+            "text": "T5"
+          },
+          {
+            "type": "expectText",
+            "selector": ".buys-column li.entry .entry-id",
+            "index": 1,
+            "text": "T7"
+          },
+          {
+            "type": "expectText",
+            "selector": ".buys-column li.entry .entry-id",
+            "index": 2,
+            "text": "T2"
+          },
+          {
+            "type": "expectText",
+            "selector": ".buys-column li.entry .entry-id",
+            "index": 3,
+            "text": "T1"
+          },
+          {
+            "type": "expectText",
+            "selector": "li.entry[data-id=\"T2\"] .entry-size",
+            "text": "11"
+          },
+          {
+            "type": "expectText",
+            "selector": "li.entry[data-id=\"T2\"] .entry-price",
+            "text": "99.92"
+          }
+        ]
+      },
+      {
+        "id": "st-move-sticks",
+        "name": "A moved trade stays in its new column when the stream updates it, and can move back",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".sells-column li.entry[data-id=\"T3\"]",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Move T2 to sells"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sells-column li.entry[data-id=\"T2\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T2\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Move T3 to buys"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T3\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sells-column li.entry[data-id=\"T3\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": "li.entry[data-id=\"T2\"] .entry-size",
+            "text": "11",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "expectText",
+            "selector": ".sells-column li.entry[data-id=\"T2\"] .entry-price",
+            "text": "99.92"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sells-column li.entry[data-id=\"T2\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T2\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": "li.entry[data-id=\"T3\"] .entry-size",
+            "text": "1",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T3\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sells-column li.entry[data-id=\"T3\"]",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Move T2 to buys"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".buys-column li.entry[data-id=\"T2\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sells-column li.entry[data-id=\"T2\"]",
+            "count": 0
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-order-book-flash-and-stream.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-order-book-flash-and-stream"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-order-book-flash-and-stream-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-order-book-flash-and-stream.v1.json",
+    "premiumPreview": {
+      "summary": "Build an order book in React: price levels derived from orders, a validated order form, rows that flash on change and render again alone, 1,000 resting orders, and a trade stream whose moved entries stay moved.",
+      "learningOutcomes": [
+        "Derive price levels from one list of orders instead of keeping a second, sorted copy in state.",
+        "Keep a row from rendering again with React.memo, stable keys and props made of plain values.",
+        "Own a short-lived highlight in the row, with a timer that restarts on change and is cleared on unmount.",
+        "Let a live stream and user actions change the same data without one undoing the other."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The orders are the only state of the book. Price levels are derived from them in a memo: sizes added up per side and price, each level with a version, the newest change among its orders. Rows are keyed by side and price, memoized and given plain values, so an add renders only the row it touches. The row owns its flash: an effect on the version starts a timer and clears it on the next change and on unmount. The trade stream keeps every trade once, with its column stored on it, so a stream update cannot undo a move.",
+      "approaches": [
+        {
+          "title": "Orders in state, levels derived, rows memoized, columns stored on each trade",
+          "prose": "1. `orders` starts from `SEED_ORDERS` with a `seq` of 0; each added order gets the next `seq` from a ref.\n2. `buildLevels` groups the orders by side and price in a Map, adds the sizes, keeps the highest `seq` as the level's version, and sorts each side highest price first. It runs in `useMemo`, so typing in the form does not rebuild it.\n3. Each `BookRow` is keyed by side and price and gets `side`, `priceCents`, `size` and `version`, all plain values. `React.memo` compares them with `Object.is`, so a row whose level did not change is skipped, whatever else renders.\n4. The row's effect on `version` sets `flash` and starts a `FLASH_MS` timer; the cleanup clears it when the version changes again, which restarts the full time, and when the row unmounts. A version of 0 never flashes, so the first render and the deep book stay quiet.\n5. The form validates all three fields at once and compares the price with the lowest sell and highest buy of the levels already derived. Prices become integer cents with `Math.round`, so sums stay exact.\n6. `TradeColumns` subscribes in an effect that returns the unsubscribe function. Each message updates its trade in a functional state update: a new id is appended with its side as its column, a known id gets the new price and size and keeps its column. A move flips the column of one id. The columns are filters of one list, reversed for newest first.\n\n**Follow-ups an interviewer asks**\n- Where memoization stops helping: the parent still rebuilds the levels and compares every row's props; at tens of thousands of rows, keep levels in a Map updated per order and render only what is visible.\n- Virtualization: render the rows in view plus a margin, with a fixed row height, once the book is deep enough to scroll.\n- A fast feed: collect messages in a ref and apply them on a timer, a few times a second, so React renders once per batch.\n- Aggregating by price level on the server: send levels, not orders, and keep the client's work to applying changes.",
+          "codeJs": "import React, { memo, useEffect, useMemo, useRef, useState } from 'react';\nimport './App.css';\n\n// Given code: the data, the stream and the render counter. Treat it as given.\ntype Side = 'buy' | 'sell';\ntype Order = { id: string; side: Side; priceCents: number; size: number };\ntype Trade = { id: string; side: Side; priceCents: number; size: number };\n\n// How long a row stays highlighted after its latest change.\nconst FLASH_MS = 2000;\n// Time between two messages of the trade stream.\nconst STREAM_MS = 350;\n\n// The resting orders the page opens with. Prices are in cents, so no sum is ever a float.\nconst SEED_ORDERS: Order[] = [\n  { id: 's1', side: 'sell', priceCents: 10150, size: 40 },\n  { id: 's2', side: 'sell', priceCents: 10125, size: 15 },\n  { id: 's3', side: 'sell', priceCents: 10075, size: 12 },\n  { id: 's4', side: 'sell', priceCents: 10075, size: 10 },\n  { id: 's5', side: 'sell', priceCents: 10050, size: 8 },\n  { id: 'b1', side: 'buy', priceCents: 10000, size: 12 },\n  { id: 'b2', side: 'buy', priceCents: 9975, size: 20 },\n  { id: 'b3', side: 'buy', priceCents: 9975, size: 10 },\n  { id: 'b4', side: 'buy', priceCents: 9950, size: 5 },\n  { id: 'b5', side: 'buy', priceCents: 9900, size: 18 },\n];\n\nfunction formatPrice(cents: number): string {\n  return (cents / 100).toFixed(2);\n}\n\n// 1,000 resting orders behind the best prices: sells from 101.55 up, buys from 98.95 down. The same orders every time.\nfunction makeDeepBook(): Order[] {\n  let seed = 7;\n  const next = () => {\n    seed = (seed * 48271) % 2147483647;\n    return seed;\n  };\n  const orders: Order[] = [];\n  for (let i = 0; i < 1000; i += 1) {\n    const side: Side = i % 2 === 0 ? 'sell' : 'buy';\n    const tick = next() % 500;\n    const priceCents = side === 'sell' ? 10155 + tick : 9895 - tick;\n    orders.push({ id: `d${i + 1}`, side, priceCents, size: 1 + (next() % 50) });\n  }\n  return orders;\n}\n\n// Counts the renders of the component that calls it. BookRow calls it and shows the count in data-renders: keep both.\nfunction useRenderCount(): number {\n  const renders = useRef(0);\n  renders.current += 1;\n  return renders.current;\n}\n\n// The trade stream's messages, in order. A later message with the same id updates that trade.\nconst TRADE_SCRIPT: Trade[] = [\n  { id: 'T1', side: 'buy', priceCents: 9995, size: 4 },\n  { id: 'T2', side: 'buy', priceCents: 9990, size: 6 },\n  { id: 'T3', side: 'sell', priceCents: 10055, size: 3 },\n  { id: 'T4', side: 'sell', priceCents: 10060, size: 9 },\n  { id: 'T7', side: 'buy', priceCents: 9985, size: 2 },\n  { id: 'T1', side: 'buy', priceCents: 9995, size: 7 },\n  { id: 'T8', side: 'sell', priceCents: 10065, size: 5 },\n  { id: 'T2', side: 'buy', priceCents: 9992, size: 11 },\n  { id: 'T3', side: 'sell', priceCents: 10055, size: 1 },\n  { id: 'T5', side: 'buy', priceCents: 9997, size: 8 },\n  { id: 'T4', side: 'sell', priceCents: 10060, size: 12 },\n  { id: 'T6', side: 'sell', priceCents: 10058, size: 4 },\n];\n\n// A simulated stream: calls onTrade with one message every STREAM_MS until the script ends.\n// It returns a function that stops the stream.\nfunction subscribeTrades(onTrade: (trade: Trade) => void): () => void {\n  let index = 0;\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  const send = () => {\n    onTrade(TRADE_SCRIPT[index]);\n    index += 1;\n    timer = index < TRADE_SCRIPT.length ? setTimeout(send, STREAM_MS) : undefined;\n  };\n  timer = setTimeout(send, STREAM_MS);\n  return () => clearTimeout(timer);\n}\n\ntype BookOrder = Order & { seq: number };\ntype Level = { key: string; side: Side; priceCents: number; size: number; version: number };\ntype Errors = { side?: string; price?: string; size?: string };\ntype Entry = Trade & { column: Side };\n\nconst SEED_BOOK: BookOrder[] = SEED_ORDERS.map((order) => ({ ...order, seq: 0 }));\nconst PRICE_PATTERN = /^\\d+(\\.\\d{1,2})?$/;\nconst SIZE_PATTERN = /^\\d+$/;\n\n// One level per side and price: the sizes add up, and the version is the newest change among its orders.\nfunction buildLevels(orders: BookOrder[]): { sells: Level[]; buys: Level[] } {\n  const byKey = new Map<string, Level>();\n  for (const order of orders) {\n    const key = `${order.side}-${order.priceCents}`;\n    const level = byKey.get(key);\n    if (level) {\n      level.size += order.size;\n      level.version = Math.max(level.version, order.seq);\n    } else {\n      byKey.set(key, { key, side: order.side, priceCents: order.priceCents, size: order.size, version: order.seq });\n    }\n  }\n  const levels = [...byKey.values()];\n  const highestFirst = (a: Level, b: Level) => b.priceCents - a.priceCents;\n  return {\n    sells: levels.filter((level) => level.side === 'sell').sort(highestFirst),\n    buys: levels.filter((level) => level.side === 'buy').sort(highestFirst),\n  };\n}\n\nfunction validate(side: string, price: string, size: string, lowestSell?: number, highestBuy?: number): Errors {\n  const errors: Errors = {};\n  if (side !== 'buy' && side !== 'sell') errors.side = 'Choose buy or sell.';\n  const priceText = price.trim();\n  const cents = PRICE_PATTERN.test(priceText) ? Math.round(Number(priceText) * 100) : 0;\n  if (cents <= 0) errors.price = 'Enter a price above 0 with at most two decimals.';\n  else if (side === 'buy' && lowestSell !== undefined && cents >= lowestSell) errors.price = 'A buy must be priced below the lowest sell.';\n  else if (side === 'sell' && highestBuy !== undefined && cents <= highestBuy) errors.price = 'A sell must be priced above the highest buy.';\n  const sizeText = size.trim();\n  if (!SIZE_PATTERN.test(sizeText) || Number(sizeText) <= 0) errors.size = 'Enter a whole number of units above 0.';\n  return errors;\n}\n\ntype BookRowProps = { side: Side; priceCents: number; size: number; version: number };\n\n// Memoized on plain values, so a row renders again only when its own level changes.\nconst BookRow = memo(function BookRow({ side, priceCents, size, version }: BookRowProps) {\n  const renders = useRenderCount();\n  const [flashing, setFlashing] = useState(false);\n\n  useEffect(() => {\n    if (version === 0) return undefined;\n    setFlashing(true);\n    const timer = setTimeout(() => setFlashing(false), FLASH_MS);\n    return () => clearTimeout(timer);\n  }, [version]);\n\n  return (\n    <tr className={`level ${side}${flashing ? ' flash' : ''}`} data-renders={renders}>\n      <td className=\"price\">{formatPrice(priceCents)}</td>\n      <td className=\"size\">{size}</td>\n    </tr>\n  );\n});\n\nfunction TradeColumns() {\n  // Every trade once, in the order it first arrived; its column is stored on it.\n  const [entries, setEntries] = useState<Entry[]>([]);\n\n  useEffect(\n    () =>\n      subscribeTrades((trade) => {\n        setEntries((current) => {\n          const index = current.findIndex((entry) => entry.id === trade.id);\n          if (index === -1) return [...current, { ...trade, column: trade.side }];\n          const next = current.slice();\n          next[index] = { ...trade, column: current[index].column };\n          return next;\n        });\n      }),\n    [],\n  );\n\n  function move(id: string) {\n    setEntries((current) =>\n      current.map((entry) => (entry.id === id ? { ...entry, column: entry.column === 'buy' ? 'sell' : 'buy' } : entry)),\n    );\n  }\n\n  function column(side: Side) {\n    const other = side === 'buy' ? 'sells' : 'buys';\n    return entries\n      .filter((entry) => entry.column === side)\n      .reverse()\n      .map((entry) => (\n        <li key={entry.id} className=\"entry\" data-id={entry.id}>\n          <span className=\"entry-id\">{entry.id}</span>\n          <span className=\"entry-price\">{formatPrice(entry.priceCents)}</span>\n          <span className=\"entry-size\">{entry.size}</span>\n          <button type=\"button\" aria-label={`Move ${entry.id} to ${other}`} onClick={() => move(entry.id)}>\n            Move to {other}\n          </button>\n        </li>\n      ));\n  }\n\n  return (\n    <section className=\"stream\" aria-label=\"Trade stream\">\n      <div className=\"stream-column\">\n        <h2>Buys</h2>\n        <ul className=\"buys-column\">{column('buy')}</ul>\n      </div>\n      <div className=\"stream-column\">\n        <h2>Sells</h2>\n        <ul className=\"sells-column\">{column('sell')}</ul>\n      </div>\n    </section>\n  );\n}\n\nexport default function App() {\n  const [orders, setOrders] = useState<BookOrder[]>(SEED_BOOK);\n  const [side, setSide] = useState('');\n  const [price, setPrice] = useState('');\n  const [size, setSize] = useState('');\n  const [errors, setErrors] = useState<Errors>({});\n  const [deepLoaded, setDeepLoaded] = useState(false);\n  const nextSeq = useRef(1);\n\n  const { sells, buys } = useMemo(() => buildLevels(orders), [orders]);\n\n  function addOrder(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    const found = validate(side, price, size, sells[sells.length - 1]?.priceCents, buys[0]?.priceCents);\n    setErrors(found);\n    if (found.side || found.price || found.size) return;\n    const seq = nextSeq.current;\n    nextSeq.current += 1;\n    const order: BookOrder = {\n      id: `o${seq}`,\n      side: side as Side,\n      priceCents: Math.round(Number(price.trim()) * 100),\n      size: Number(size.trim()),\n      seq,\n    };\n    setOrders((current) => [...current, order]);\n    setPrice('');\n    setSize('');\n  }\n\n  function loadDeepBook() {\n    setDeepLoaded(true);\n    setOrders((current) => [...current, ...makeDeepBook().map((order) => ({ ...order, seq: 0 }))]);\n  }\n\n  const row = (level: Level) => (\n    <BookRow key={level.key} side={level.side} priceCents={level.priceCents} size={level.size} version={level.version} />\n  );\n\n  return (\n    <main className=\"exchange\">\n      <section className=\"order-book\" aria-label=\"Order book\">\n        <h1>Order book</h1>\n        <form className=\"add-order\" noValidate onSubmit={addOrder}>\n          <label>\n            Side\n            <select className=\"side\" value={side} onChange={(event) => setSide(event.target.value)}>\n              <option value=\"\">Choose a side</option>\n              <option value=\"buy\">Buy</option>\n              <option value=\"sell\">Sell</option>\n            </select>\n          </label>\n          {errors.side && <p className=\"side-error\">{errors.side}</p>}\n          <label>\n            Price\n            <input className=\"price\" inputMode=\"decimal\" value={price} onChange={(event) => setPrice(event.target.value)} />\n          </label>\n          {errors.price && <p className=\"price-error\">{errors.price}</p>}\n          <label>\n            Size\n            <input className=\"size\" inputMode=\"numeric\" value={size} onChange={(event) => setSize(event.target.value)} />\n          </label>\n          {errors.size && <p className=\"size-error\">{errors.size}</p>}\n          <button type=\"submit\">Add order</button>\n        </form>\n        <button type=\"button\" className=\"load-deep\" disabled={deepLoaded} onClick={loadDeepBook}>\n          Load 1,000 orders\n        </button>\n        <table className=\"book\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Price</th>\n              <th scope=\"col\">Size</th>\n            </tr>\n          </thead>\n          <tbody>\n            {sells.map(row)}\n            {buys.map(row)}\n          </tbody>\n        </table>\n      </section>\n      <TradeColumns />\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-14",
+    "seo": {
+      "title": "React Order Book With Flashing Rows and a Live Trade Stream",
+      "description": "Build a React order book: validated orders, rows that flash on change and render alone, 1,000 resting orders, then trades you move between columns."
+    }
   }
 ]

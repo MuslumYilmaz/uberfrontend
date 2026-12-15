@@ -164,6 +164,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-nested-checkboxes",
   "/react/coding/react-nested-comments",
   "/react/coding/react-nested-todo-outliner",
+  "/react/coding/react-order-book-flash-and-stream",
   "/react/coding/react-order-book-socket-feed",
   "/react/coding/react-pagination-table",
   "/react/coding/react-poll-percentages",
