@@ -52494,5 +52494,982 @@
       "title": "React Watchlist Change Request: Search, Watch, Saved State",
       "description": "Extend a React watchlist in 35 minutes: search by symbol or name, Watch toggles passed as props, then a change request for watch order, Clear and saving."
     }
+  },
+  {
+    "id": "react-schema-form-submit",
+    "title": "React Form from a Schema: Fields, Validation and Submit",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "controlled-inputs",
+      "accessibility",
+      "focus",
+      "dynamic-ui",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Write a SchemaForm component that takes a schema and an onSubmit callback. It renders one labelled control per field, checks every field on submit, shows accessible messages and moves focus to the first problem, and hands back the values in the schema's shape: numbers as numbers, checkboxes as booleans, empty optional fields left out. A new schema starts the form over. Concepts: react, controlled inputs, validation, accessibility, focus, derived state.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `Field`, `FormValues`, `WORKSHOP_SCHEMA`, `FEEDBACK_SCHEMA` and `App` are given. `App` renders `SchemaForm` with a schema and an `onSubmit`, switches schemas with the `.schema-switch` select, and shows `Submissions: N` in `.submit-count` and the last submitted object, with its keys sorted, in `.last-submit`. Fill in `SchemaForm`.",
+          "Task 1: render the fields in schema order, each in a `div.field` with a `label` tied to its control. Give each control the id `field-<name>`, such as `field-email`. Text, email and number fields are `input`s of that `type`; a textarea field is a `textarea`; a checkbox field is an `input type=\"checkbox\"`; a select field is a `select` whose first option is `Choose one`, with the value `\"\"`, followed by its `options`. Give the control of a required field `aria-required=\"true\"`. Start each control from its `defaultValue`, or empty (unchecked for a checkbox).",
+          "Task 2: the checks submit `form.schema-form` with a submit event, so handle the submit on the form, which keeps `noValidate`. Check every field, after trimming spaces at both ends of its value. An empty required field, or an unchecked required checkbox, gets `This field is required.`. A filled email needs text before one `@`, and after it a domain with a dot that has text on both sides, and no spaces anywhere; otherwise `Enter a valid email address.`. A filled number below `min` gets `Enter a number of at least <min>.`, and above `max` `Enter a number of at most <max>.`; `min` and `max` themselves are allowed. An empty optional field is fine.",
+          "For each invalid field, render the message in a `p.error` with the id `<control id>-error`, such as `field-email-error`, inside its `div.field`, and give the control `aria-invalid=\"true\"` and `aria-describedby` set to that id. Move focus to the first invalid field in schema order, and do not call `onSubmit`.",
+          "Task 3: show no message before the first submit. From the first submit on, each message follows its field as it changes: it updates, and it disappears when the field becomes valid.",
+          "Task 4: when every field is valid, call `onSubmit` once per submit with an object keyed by field name: numbers as numbers, checkboxes as `true` or `false`, other values as trimmed strings. Leave out an optional field that is empty; a checkbox is never left out.",
+          "Task 5: when `SchemaForm` receives a different `schema`, start over: the new fields with their defaults, no messages, and none until the next submit. `App` does not remount the form, so this is up to `SchemaForm`."
+        ],
+        "expectedBehavior": [
+          "Submitting the workshop form untouched shows four messages: Full name, Email, Track and the code of conduct are required. Seats starts at 1, which is valid.",
+          "Entering 6 seats and submitting shows Enter a number of at most 5. Changing it to 5 removes the message at once.",
+          "Ada Lovelace with spaces around it, ada@example.com, 2 seats, Backend, the newsletter unticked, the code of conduct ticked and no notes submits {\"email\":\"ada@example.com\",\"fullName\":\"Ada Lovelace\",\"newsletter\":false,\"seats\":2,\"terms\":true,\"track\":\"Backend\"}.",
+          "Switching to Feedback shows its five fields, How did you hear about us? set to Search, and no messages, even right after a failed submit of the workshop form."
+        ],
+        "implementationNotes": [
+          "The checks find controls by their ids, such as `#field-seats`, set values the way typing does, click checkboxes, submit `form.schema-form`, and read the `.field` labels, the messages by their ids, `aria-invalid`, the accessible description, the focused element, `.submit-count` and `.last-submit`.",
+          "An input of type number still gives its value as a string."
+        ],
+        "techFocus": [
+          "Controlled inputs",
+          "Validation and error messages",
+          "Accessible forms and focus",
+          "Resetting state when a prop changes"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "sf-render",
+        "name": "Renders one labelled control of the right kind per field, in schema order",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 0,
+            "text": "Full name"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 1,
+            "text": "Email"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 2,
+            "text": "Seats"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 3,
+            "text": "Track"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 4,
+            "text": "Notes"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 5,
+            "text": "Send me the newsletter"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 6,
+            "text": "I accept the code of conduct"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-fullName",
+            "attribute": "type",
+            "expected": "text"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-email",
+            "attribute": "type",
+            "expected": "email"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-seats",
+            "attribute": "type",
+            "expected": "number"
+          },
+          {
+            "type": "expectCount",
+            "selector": "select#field-track",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "textarea#field-notes",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-newsletter",
+            "attribute": "type",
+            "expected": "checkbox"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-terms",
+            "attribute": "type",
+            "expected": "checkbox"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-fullName"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-track"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-notes"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form [aria-required=\"true\"]",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "sf-defaults",
+        "name": "Starts each control from its default, with Choose one first in a select",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-fullName",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-seats",
+            "value": "1"
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-track",
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-track option",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track option",
+            "index": 0,
+            "text": "Choose one"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track option",
+            "index": 1,
+            "text": "Frontend"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track option",
+            "index": 3,
+            "text": "Design"
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-newsletter",
+            "expected": true
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-terms",
+            "expected": false
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          }
+        ]
+      },
+      {
+        "id": "sf-required",
+        "name": "Submitting with empty required fields shows a message on each, marked invalid and described, and submits nothing",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "   "
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-fullName",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-fullName",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-email",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-email",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-track",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-track",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-terms",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-terms",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-seats[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-notes[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          }
+        ]
+      },
+      {
+        "id": "sf-email",
+        "name": "An email needs text, one @ and a domain with a dot, without spaces",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Frontend"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada lovelace@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example."
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@mail.example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-email[aria-invalid=\"true\"]",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "sf-number",
+        "name": "A number must lie between min and max, both included",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Frontend"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "0"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-seats-error",
+            "text": "Enter a number of at least 1."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "6"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-seats-error",
+            "text": "Enter a number of at most 5."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "5"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": ""
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-seats-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "1"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "sf-focus",
+        "name": "Focus moves to the first invalid field in schema order",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "7"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-email"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-seats"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "2"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-track"
+          }
+        ]
+      },
+      {
+        "id": "sf-live",
+        "name": "No message before the first submit, then each message follows its field",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "0"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-fullName[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "3"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-seats[aria-invalid=\"true\"]",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "sf-payload",
+        "name": "Submits once per submit with numbers, booleans, trimmed text and no empty optional fields",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "  Ada Lovelace  "
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": " ada@example.com "
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Backend"
+          },
+          {
+            "type": "click",
+            "selector": "#field-newsletter"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-notes",
+            "value": "   "
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".last-submit",
+            "text": "{\"email\":\"ada@example.com\",\"fullName\":\"Ada Lovelace\",\"newsletter\":false,\"seats\":2,\"terms\":true,\"track\":\"Backend\"}"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-notes",
+            "value": "Window seat, please"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "3"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 2"
+          },
+          {
+            "type": "expectText",
+            "selector": ".last-submit",
+            "text": "{\"email\":\"ada@example.com\",\"fullName\":\"Ada Lovelace\",\"newsletter\":false,\"notes\":\"Window seat, please\",\"seats\":3,\"terms\":true,\"track\":\"Backend\"}"
+          }
+        ]
+      },
+      {
+        "id": "sf-new-schema",
+        "name": "A new schema starts the form over with its own fields and defaults",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": ".schema-switch",
+            "value": "feedback"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 0,
+            "text": "Rating"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 3,
+            "text": "How did you hear about us?"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-rating",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-source",
+            "value": "Search"
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-followUp",
+            "expected": false
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-rating-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-rating",
+            "value": "11"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-rating-error",
+            "text": "Enter a number of at most 10."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-contactEmail",
+            "value": "me"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-contactEmail-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-contactEmail",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-rating",
+            "value": "7"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".last-submit",
+            "text": "\"source\":\"Search\"",
+            "match": "contains"
+          },
+          {
+            "type": "setValue",
+            "selector": ".schema-switch",
+            "value": "workshop"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-fullName",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-seats",
+            "value": "1"
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-terms",
+            "expected": false
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .error",
+            "count": 0
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-fullName-error",
+            "text": "This field is required."
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-schema-form-submit.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-schema-form-submit"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-schema-form-submit-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-schema-form-submit.v1.json",
+    "premiumPreview": {
+      "summary": "Render a React form from a schema: one labelled control per field, validation on submit with accessible messages and focus on the first problem, typed values handed back, and a fresh start when the schema changes.",
+      "learningOutcomes": [
+        "Keep a form's values in one state object keyed by field name.",
+        "Derive validation messages from the values instead of storing a second copy.",
+        "Wire messages to their controls with aria-invalid and aria-describedby, and move focus to the first problem.",
+        "Reset a component's state when a prop changes, without a remount."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "SchemaForm keeps two pieces of state: the values, keyed by field name, and whether the form has been submitted yet. Messages are not state: once the form has been submitted, render checks every field, so each message follows its field as it changes. Submit checks the same rules, focuses the first invalid control, and calls onSubmit only with a clean form, converting the strings the inputs hold into the schema's shape. The schema the state was built from is kept too, so a new schema resets everything during render.",
+      "approaches": [
+        {
+          "title": "Values in one object, messages derived, a reset when the schema changes",
+          "prose": "1. `initialValues` builds one entry per field: a boolean for a checkbox, otherwise the default as a string, or `''`. Every control is controlled from that object, and its id is `field-<name>`, so its `label` can point at it.\n2. `validateField` is the only place the rules live. It trims the value first, then checks required, then the email shape or the number's bounds, and returns a message or `null`.\n3. `submitted` turns messages on. While it is true, render runs `validateField` over every field, so a message changes or disappears on the keystroke that fixes the field. Before the first submit nothing is shown.\n4. Submit sets `submitted`, finds the first invalid field in schema order and focuses its control. Only when there is none does it call `onSubmit`, once, with `toPayload`: numbers through `Number`, checkboxes as booleans, trimmed text, and empty optional fields left out.\n5. Each message is a `p.error` with an id, and the control points at it with `aria-describedby` and carries `aria-invalid`, so a screen reader reads the message with the field.\n6. The form remembers the schema its state came from. When the prop is a different array, render sets the new schema, fresh values and `submitted: false` before anything is painted.\n\n**Follow-ups an interviewer asks**\n- A field shown only when another field has a given value: add a `showWhen` rule to the schema, skip hidden fields in validation and in the payload.\n- A repeated group, such as several attendees: a field type whose value is a list of value objects, each validated with the same function.\n- An async check, such as an email already in use: run it after the sync rules pass, and ignore an answer that arrives after the value changed again.\n- Server errors: map each field error from the response to the same message slot, and focus the first one.\n- 100 fields: keep each field's value in its own component or a store with selectors, so a keystroke re-renders one field instead of the whole form.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type FieldType = 'text' | 'email' | 'number' | 'select' | 'checkbox' | 'textarea';\n\nexport interface Field {\n  name: string;\n  label: string;\n  type: FieldType;\n  required?: boolean;\n  /** number fields: the smallest and largest value allowed, both included. */\n  min?: number;\n  max?: number;\n  /** select fields: the choices, in order. */\n  options?: string[];\n  defaultValue?: string | number | boolean;\n}\n\n/** What onSubmit receives: numbers as numbers, checkboxes as booleans, other values as trimmed strings. */\nexport type FormValues = Record<string, string | number | boolean>;\n\n/** Given: the sign-up form of a made-up workshop. */\nexport const WORKSHOP_SCHEMA: Field[] = [\n  { name: 'fullName', label: 'Full name', type: 'text', required: true },\n  { name: 'email', label: 'Email', type: 'email', required: true },\n  { name: 'seats', label: 'Seats', type: 'number', required: true, min: 1, max: 5, defaultValue: 1 },\n  { name: 'track', label: 'Track', type: 'select', required: true, options: ['Frontend', 'Backend', 'Design'] },\n  { name: 'notes', label: 'Notes', type: 'textarea' },\n  { name: 'newsletter', label: 'Send me the newsletter', type: 'checkbox', defaultValue: true },\n  { name: 'terms', label: 'I accept the code of conduct', type: 'checkbox', required: true },\n];\n\n/** Given: a second schema, so you can see what a new schema does to the form. */\nexport const FEEDBACK_SCHEMA: Field[] = [\n  { name: 'rating', label: 'Rating', type: 'number', required: true, min: 1, max: 10 },\n  { name: 'comment', label: 'Comment', type: 'textarea' },\n  { name: 'contactEmail', label: 'Contact email', type: 'email' },\n  { name: 'source', label: 'How did you hear about us?', type: 'select', options: ['Friend', 'Search', 'Event'], defaultValue: 'Search' },\n  { name: 'followUp', label: 'You may contact me', type: 'checkbox' },\n];\n\ntype Values = Record<string, string | boolean>;\n\nconst REQUIRED = 'This field is required.';\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nconst controlId = (field: Field) => `field-${field.name}`;\n\nfunction initialValues(schema: Field[]): Values {\n  const values: Values = {};\n  for (const field of schema) {\n    values[field.name] = field.type === 'checkbox' ? field.defaultValue === true : field.defaultValue === undefined ? '' : String(field.defaultValue);\n  }\n  return values;\n}\n\nfunction validateField(field: Field, value: string | boolean): string | null {\n  if (field.type === 'checkbox') {\n    return field.required && value !== true ? REQUIRED : null;\n  }\n  const text = String(value).trim();\n  if (text === '') {\n    return field.required ? REQUIRED : null;\n  }\n  if (field.type === 'email' && !EMAIL.test(text)) {\n    return 'Enter a valid email address.';\n  }\n  if (field.type === 'number') {\n    const number = Number(text);\n    if (field.min !== undefined && number < field.min) {\n      return `Enter a number of at least ${field.min}.`;\n    }\n    if (field.max !== undefined && number > field.max) {\n      return `Enter a number of at most ${field.max}.`;\n    }\n  }\n  return null;\n}\n\nfunction toPayload(schema: Field[], values: Values): FormValues {\n  const payload: FormValues = {};\n  for (const field of schema) {\n    const value = values[field.name];\n    if (field.type === 'checkbox') {\n      payload[field.name] = value === true;\n      continue;\n    }\n    const text = String(value).trim();\n    if (text !== '') {\n      payload[field.name] = field.type === 'number' ? Number(text) : text;\n    }\n  }\n  return payload;\n}\n\nexport function SchemaForm({ schema, onSubmit }: { schema: Field[]; onSubmit: (values: FormValues) => void }) {\n  const [formSchema, setFormSchema] = useState(schema);\n  const [values, setValues] = useState<Values>(() => initialValues(schema));\n  const [submitted, setSubmitted] = useState(false);\n\n  // A new schema starts the form over, during render, so the old fields never show with the new schema.\n  if (formSchema !== schema) {\n    setFormSchema(schema);\n    setValues(initialValues(schema));\n    setSubmitted(false);\n  }\n\n  // Messages show only after the first submit, and from then on follow every edit.\n  const errors: Record<string, string> = {};\n  if (submitted) {\n    for (const field of schema) {\n      const message = validateField(field, values[field.name] ?? '');\n      if (message) errors[field.name] = message;\n    }\n  }\n\n  const setValue = (name: string, value: string | boolean) => setValues((current) => ({ ...current, [name]: value }));\n\n  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    setSubmitted(true);\n    const firstInvalid = schema.find((field) => validateField(field, values[field.name] ?? '') !== null);\n    if (firstInvalid) {\n      document.getElementById(controlId(firstInvalid))?.focus();\n      return;\n    }\n    onSubmit(toPayload(schema, values));\n  };\n\n  return (\n    <form className=\"schema-form\" noValidate onSubmit={handleSubmit}>\n      {schema.map((field) => {\n        const id = controlId(field);\n        const error = errors[field.name];\n        const shared = {\n          id,\n          'aria-required': field.required ? true : undefined,\n          'aria-invalid': error ? true : undefined,\n          'aria-describedby': error ? `${id}-error` : undefined,\n        };\n        const value = values[field.name] ?? '';\n        let control: React.ReactNode;\n        if (field.type === 'checkbox') {\n          control = <input {...shared} type=\"checkbox\" checked={value === true} onChange={(event) => setValue(field.name, event.target.checked)} />;\n        } else if (field.type === 'select') {\n          control = (\n            <select {...shared} value={String(value)} onChange={(event) => setValue(field.name, event.target.value)}>\n              <option value=\"\">Choose one</option>\n              {(field.options ?? []).map((option) => (\n                <option key={option} value={option}>\n                  {option}\n                </option>\n              ))}\n            </select>\n          );\n        } else if (field.type === 'textarea') {\n          control = <textarea {...shared} value={String(value)} onChange={(event) => setValue(field.name, event.target.value)} />;\n        } else {\n          control = (\n            <input\n              {...shared}\n              type={field.type}\n              min={field.min}\n              max={field.max}\n              value={String(value)}\n              onChange={(event) => setValue(field.name, event.target.value)}\n            />\n          );\n        }\n        return (\n          <div className={`field field-${field.type}`} key={field.name}>\n            {field.type === 'checkbox' ? (\n              <>\n                {control}\n                <label htmlFor={id}>{field.label}</label>\n              </>\n            ) : (\n              <>\n                <label htmlFor={id}>{field.label}</label>\n                {control}\n              </>\n            )}\n            {error && (\n              <p className=\"error\" id={`${id}-error`}>\n                {error}\n              </p>\n            )}\n          </div>\n        );\n      })}\n      <button type=\"submit\" className=\"submit\">\n        Submit\n      </button>\n    </form>\n  );\n}\n\n/** Given: switches between the two schemas and shows what SchemaForm submitted, with its keys sorted. */\nexport default function App() {\n  const [schemaName, setSchemaName] = useState<'workshop' | 'feedback'>('workshop');\n  const [submissions, setSubmissions] = useState<FormValues[]>([]);\n  const schema = schemaName === 'workshop' ? WORKSHOP_SCHEMA : FEEDBACK_SCHEMA;\n  const last = submissions[submissions.length - 1];\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Forms from a schema</h1>\n        <label className=\"schema-label\">\n          Form\n          <select className=\"schema-switch\" value={schemaName} onChange={(event) => setSchemaName(event.target.value as 'workshop' | 'feedback')}>\n            <option value=\"workshop\">Workshop sign-up</option>\n            <option value=\"feedback\">Feedback</option>\n          </select>\n        </label>\n      </header>\n      <SchemaForm schema={schema} onSubmit={(values) => setSubmissions((list) => [...list, values])} />\n      <section className=\"submissions\" aria-label=\"Submissions\">\n        <p className=\"submit-count\">Submissions: {submissions.length}</p>\n        <pre className=\"last-submit\">{last ? JSON.stringify(last, Object.keys(last).sort()) : 'Nothing submitted yet'}</pre>\n      </section>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Form from a Schema: Validation, Focus and Submit",
+      "description": "Render a React form from a schema: labelled controls, validation on submit with accessible messages, focus on the first error, typed values, reset on a new schema."
+    }
   }
 ]

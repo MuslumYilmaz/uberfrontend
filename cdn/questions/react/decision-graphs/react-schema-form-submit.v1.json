@@ -1,0 +1,97 @@
+{
+  "questionId": "react-schema-form-submit",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type FieldType = 'text' | 'email' | 'number' | 'select' | 'checkbox' | 'textarea';\n\nexport interface Field {\n  name: string;\n  label: string;\n  type: FieldType;\n  required?: boolean;\n  /** number fields: the smallest and largest value allowed, both included. */\n  min?: number;\n  max?: number;\n  /** select fields: the choices, in order. */\n  options?: string[];\n  defaultValue?: string | number | boolean;\n}\n\n/** What onSubmit receives: numbers as numbers, checkboxes as booleans, other values as trimmed strings. */\nexport type FormValues = Record<string, string | number | boolean>;\n\n/** Given: the sign-up form of a made-up workshop. */\nexport const WORKSHOP_SCHEMA: Field[] = [\n  { name: 'fullName', label: 'Full name', type: 'text', required: true },\n  { name: 'email', label: 'Email', type: 'email', required: true },\n  { name: 'seats', label: 'Seats', type: 'number', required: true, min: 1, max: 5, defaultValue: 1 },\n  { name: 'track', label: 'Track', type: 'select', required: true, options: ['Frontend', 'Backend', 'Design'] },\n  { name: 'notes', label: 'Notes', type: 'textarea' },\n  { name: 'newsletter', label: 'Send me the newsletter', type: 'checkbox', defaultValue: true },\n  { name: 'terms', label: 'I accept the code of conduct', type: 'checkbox', required: true },\n];\n\n/** Given: a second schema, so you can see what a new schema does to the form. */\nexport const FEEDBACK_SCHEMA: Field[] = [\n  { name: 'rating', label: 'Rating', type: 'number', required: true, min: 1, max: 10 },\n  { name: 'comment', label: 'Comment', type: 'textarea' },\n  { name: 'contactEmail', label: 'Contact email', type: 'email' },\n  { name: 'source', label: 'How did you hear about us?', type: 'select', options: ['Friend', 'Search', 'Event'], defaultValue: 'Search' },\n  { name: 'followUp', label: 'You may contact me', type: 'checkbox' },\n];\n\ntype Values = Record<string, string | boolean>;\n\nconst REQUIRED = 'This field is required.';\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nconst controlId = (field: Field) => `field-${field.name}`;\n\nfunction initialValues(schema: Field[]): Values {\n  const values: Values = {};\n  for (const field of schema) {\n    values[field.name] = field.type === 'checkbox' ? field.defaultValue === true : field.defaultValue === undefined ? '' : String(field.defaultValue);\n  }\n  return values;\n}\n\nfunction validateField(field: Field, value: string | boolean): string | null {\n  if (field.type === 'checkbox') {\n    return field.required && value !== true ? REQUIRED : null;\n  }\n  const text = String(value).trim();\n  if (text === '') {\n    return field.required ? REQUIRED : null;\n  }\n  if (field.type === 'email' && !EMAIL.test(text)) {\n    return 'Enter a valid email address.';\n  }\n  if (field.type === 'number') {\n    const number = Number(text);\n    if (field.min !== undefined && number < field.min) {\n      return `Enter a number of at least ${field.min}.`;\n    }\n    if (field.max !== undefined && number > field.max) {\n      return `Enter a number of at most ${field.max}.`;\n    }\n  }\n  return null;\n}\n\nfunction toPayload(schema: Field[], values: Values): FormValues {\n  const payload: FormValues = {};\n  for (const field of schema) {\n    const value = values[field.name];\n    if (field.type === 'checkbox') {\n      payload[field.name] = value === true;\n      continue;\n    }\n    const text = String(value).trim();\n    if (text !== '') {\n      payload[field.name] = field.type === 'number' ? Number(text) : text;\n    }\n  }\n  return payload;\n}\n\nexport function SchemaForm({ schema, onSubmit }: { schema: Field[]; onSubmit: (values: FormValues) => void }) {\n  const [formSchema, setFormSchema] = useState(schema);\n  const [values, setValues] = useState<Values>(() => initialValues(schema));\n  const [submitted, setSubmitted] = useState(false);\n\n  // A new schema starts the form over, during render, so the old fields never show with the new schema.\n  if (formSchema !== schema) {\n    setFormSchema(schema);\n    setValues(initialValues(schema));\n    setSubmitted(false);\n  }\n\n  // Messages show only after the first submit, and from then on follow every edit.\n  const errors: Record<string, string> = {};\n  if (submitted) {\n    for (const field of schema) {\n      const message = validateField(field, values[field.name] ?? '');\n      if (message) errors[field.name] = message;\n    }\n  }\n\n  const setValue = (name: string, value: string | boolean) => setValues((current) => ({ ...current, [name]: value }));\n\n  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    setSubmitted(true);\n    const firstInvalid = schema.find((field) => validateField(field, values[field.name] ?? '') !== null);\n    if (firstInvalid) {\n      document.getElementById(controlId(firstInvalid))?.focus();\n      return;\n    }\n    onSubmit(toPayload(schema, values));\n  };\n\n  return (\n    <form className=\"schema-form\" noValidate onSubmit={handleSubmit}>\n      {schema.map((field) => {\n        const id = controlId(field);\n        const error = errors[field.name];\n        const shared = {\n          id,\n          'aria-required': field.required ? true : undefined,\n          'aria-invalid': error ? true : undefined,\n          'aria-describedby': error ? `${id}-error` : undefined,\n        };\n        const value = values[field.name] ?? '';\n        let control: React.ReactNode;\n        if (field.type === 'checkbox') {\n          control = <input {...shared} type=\"checkbox\" checked={value === true} onChange={(event) => setValue(field.name, event.target.checked)} />;\n        } else if (field.type === 'select') {\n          control = (\n            <select {...shared} value={String(value)} onChange={(event) => setValue(field.name, event.target.value)}>\n              <option value=\"\">Choose one</option>\n              {(field.options ?? []).map((option) => (\n                <option key={option} value={option}>\n                  {option}\n                </option>\n              ))}\n            </select>\n          );\n        } else if (field.type === 'textarea') {\n          control = <textarea {...shared} value={String(value)} onChange={(event) => setValue(field.name, event.target.value)} />;\n        } else {\n          control = (\n            <input\n              {...shared}\n              type={field.type}\n              min={field.min}\n              max={field.max}\n              value={String(value)}\n              onChange={(event) => setValue(field.name, event.target.value)}\n            />\n          );\n        }\n        return (\n          <div className={`field field-${field.type}`} key={field.name}>\n            {field.type === 'checkbox' ? (\n              <>\n                {control}\n                <label htmlFor={id}>{field.label}</label>\n              </>\n            ) : (\n              <>\n                <label htmlFor={id}>{field.label}</label>\n                {control}\n              </>\n            )}\n            {error && (\n              <p className=\"error\" id={`${id}-error`}>\n                {error}\n              </p>\n            )}\n          </div>\n        );\n      })}\n      <button type=\"submit\" className=\"submit\">\n        Submit\n      </button>\n    </form>\n  );\n}\n\n/** Given: switches between the two schemas and shows what SchemaForm submitted, with its keys sorted. */\nexport default function App() {\n  const [schemaName, setSchemaName] = useState<'workshop' | 'feedback'>('workshop');\n  const [submissions, setSubmissions] = useState<FormValues[]>([]);\n  const schema = schemaName === 'workshop' ? WORKSHOP_SCHEMA : FEEDBACK_SCHEMA;\n  const last = submissions[submissions.length - 1];\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Forms from a schema</h1>\n        <label className=\"schema-label\">\n          Form\n          <select className=\"schema-switch\" value={schemaName} onChange={(event) => setSchemaName(event.target.value as 'workshop' | 'feedback')}>\n            <option value=\"workshop\">Workshop sign-up</option>\n            <option value=\"feedback\">Feedback</option>\n          </select>\n        </label>\n      </header>\n      <SchemaForm schema={schema} onSubmit={(values) => setSubmissions((list) => [...list, values])} />\n      <section className=\"submissions\" aria-label=\"Submissions\">\n        <p className=\"submit-count\">Submissions: {submissions.length}</p>\n        <pre className=\"last-submit\">{last ? JSON.stringify(last, Object.keys(last).sort()) : 'Nothing submitted yet'}</pre>\n      </section>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-values-by-name",
+          "title": "One state object holds every value, keyed by field name",
+          "anchor": {
+            "lineStart": 98,
+            "lineEnd": 98,
+            "snippet": "const [values, setValues] = useState<Values>(() => initialValues(schema));"
+          },
+          "why": "Any schema fits one object, every control reads and writes its own key, and submit and validation see the whole form at once. Checkboxes hold booleans and everything else holds the string the control shows.",
+          "alternative": "One useState per field.",
+          "tradeoff": "Hooks cannot be created per schema entry, so a schema of unknown length needs one object or a reducer anyway."
+        },
+        {
+          "id": "n2-reset-in-render",
+          "title": "A new schema resets the state during render",
+          "anchor": {
+            "lineStart": 102,
+            "lineEnd": 102,
+            "snippet": "if (formSchema !== schema) {"
+          },
+          "why": "App keeps the same SchemaForm mounted and passes a new array. Comparing it with the schema the state was built from, and setting fresh state right there, means the old fields are never painted with the new schema.",
+          "alternative": "A useEffect on schema that resets the values, or a key on SchemaForm in App.",
+          "tradeoff": "The effect paints one frame of stale fields first. A key is the cleanest when you own the parent, but here the parent is given."
+        },
+        {
+          "id": "n3-derived-messages",
+          "title": "Messages are computed in render once the form was submitted",
+          "anchor": {
+            "lineStart": 110,
+            "lineEnd": 110,
+            "snippet": "if (submitted) {"
+          },
+          "why": "A message is a function of the value, so computing it in render keeps every message in step with every keystroke after the first submit, and nothing has to be cleared by hand.",
+          "alternative": "An errors object in state, set on submit and patched in each onChange.",
+          "tradeoff": "A stored copy goes stale on any path that forgets to update it, such as a checkbox or a reset."
+        },
+        {
+          "id": "n4-trim-then-rules",
+          "title": "Trim first, then required, then the type rule",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "const text = String(value).trim();"
+          },
+          "why": "Spaces alone are not an answer, and an email with a space at the end is still a good email. Checking required before the shape means an empty field gets the message that tells the user what to do.",
+          "alternative": "Validate the raw value.",
+          "tradeoff": "Three spaces would pass as a name, and a pasted email with a trailing space would be rejected."
+        },
+        {
+          "id": "n5-focus-first",
+          "title": "Focus the first invalid control in schema order",
+          "anchor": {
+            "lineStart": 124,
+            "lineEnd": 124,
+            "snippet": "document.getElementById(controlId(firstInvalid))?.focus();"
+          },
+          "why": "The control already exists, so it can be focused inside the submit handler. Schema order is the order a user reads the form in.",
+          "alternative": "A map of refs, one per control.",
+          "tradeoff": "Refs avoid a document lookup, at the cost of a ref callback per field; with ids that labels need anyway, the lookup is simpler."
+        },
+        {
+          "id": "n6-describedby",
+          "title": "The control points at its message",
+          "anchor": {
+            "lineStart": 139,
+            "lineEnd": 139,
+            "snippet": "'aria-describedby': error ? `${id}-error` : undefined,"
+          },
+          "why": "aria-describedby makes a screen reader read the message after the field's name, and aria-invalid tells it the value is wrong. Both go away with the message.",
+          "alternative": "Show the message as text only.",
+          "tradeoff": "Sighted users see it; screen reader users hear only the label and never learn what is wrong."
+        },
+        {
+          "id": "n7-typed-payload",
+          "title": "Convert to the schema's shape only when submitting",
+          "anchor": {
+            "lineStart": 90,
+            "lineEnd": 90,
+            "snippet": "payload[field.name] = field.type === 'number' ? Number(text) : text;"
+          },
+          "why": "The inputs hold strings while the user types, so converting at submit keeps typing natural and hands onSubmit numbers, booleans and trimmed text. Empty optional fields are skipped, and checkboxes are always sent.",
+          "alternative": "Store numbers in state as the user types.",
+          "tradeoff": "An empty or half-typed number has no number value, so the input would fight the user."
+        }
+      ]
+    }
+  }
+}

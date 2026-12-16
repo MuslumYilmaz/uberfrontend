@@ -9076,6 +9076,17 @@
         "to": "2022-01"
       }
     },
+    "react/react-schema-form-submit": {
+      "checks": {
+        "count": 9,
+        "first": "Renders one labelled control of the right kind per field, in schema order"
+      },
+      "approaches": [
+        "Values in one object, messages derived, a reset when the schema changes"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,

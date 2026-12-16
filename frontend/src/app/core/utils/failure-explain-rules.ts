@@ -11051,6 +11051,80 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-schema-form-submit-render',
+    questionId: 'react-schema-form-submit',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['labelled control', 'from its default']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-render',
+      title: 'One labelled control per field, with the id field-<name>',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the labels in order, the type of each control, the select options, the defaults and aria-required.'),
+      actions: [
+        'Map the schema to div.field elements in order, each with a label whose htmlFor is the control id field-<name>.',
+        'Pick the element by type: an input of that type, a textarea, a checkbox input, or a select that starts with Choose one.',
+        'Start from defaultValue, as a string for inputs and a boolean for checkboxes, and put aria-required="true" on required controls.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-validation',
+    questionId: 'react-schema-form-submit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty required', 'email needs', 'number must', 'focus moves', 'before the first submit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-validation',
+      title: 'Check trimmed values, show messages after the first submit, focus the first problem',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit the form with problems, read each p.error by its id and the control\'s aria attributes, then fix fields one by one.'),
+      actions: [
+        'Trim before checking. Required comes first, then the email shape or the number bounds, with min and max allowed.',
+        'Recompute the messages from the current values on every render after the first submit, so they change as the user types.',
+        'On a submit with problems, focus the first invalid control in schema order and return without calling onSubmit.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-submit',
+    questionId: 'react-schema-form-submit',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['once per submit', 'new schema']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-submit',
+      title: 'Send typed values, and start over on a new schema',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the JSON App shows after each submit, and switch the schema with .schema-switch.'),
+      actions: [
+        'Build the payload at submit time: Number for number fields, a boolean for checkboxes, trimmed text, and no key for an empty optional field.',
+        'Call onSubmit exactly once per valid submit.',
+        'Keep the schema your state was built from; when the prop differs, reset the values, the messages and the submitted flag.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-default',
+    questionId: 'react-schema-form-submit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-default',
+      title: 'Start by rendering the fields',
+      why: buildProgressAwareWhy(snapshot, 'Every check first waits for one div.field per schema entry.'),
+      actions: [
+        'Keep the values in one state object keyed by field name, built from the schema.',
+        'Render each field as a labelled control with the id field-<name>.',
+        'Handle the form\'s submit event and prevent the default.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

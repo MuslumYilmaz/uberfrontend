@@ -10745,6 +10745,30 @@
     "assetRef": "questions/react/coding.json#react-filterable-user-list"
   },
   {
+    "id": "react-schema-form-submit",
+    "family": "question",
+    "title": "React Form from a Schema: Fields, Validation and Submit",
+    "route": "/react/coding/react-schema-form-submit",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Render a React form from a schema: one labelled control per field, validation on submit with accessible messages and focus on the first problem, typed values handed back, and a fresh start when the schema changes.",
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "controlled-inputs",
+      "accessibility",
+      "focus",
+      "dynamic-ui",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-schema-form-submit"
+  },
+  {
     "id": "react-like-button",
     "family": "question",
     "title": "React Like Button (Toggle + Counter)",

@@ -171,6 +171,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-poll-percentages",
   "/react/coding/react-progress-bar-thresholds",
   "/react/coding/react-role-aware-routes",
+  "/react/coding/react-schema-form-submit",
   "/react/coding/react-select-compound-api",
   "/react/coding/react-shopping-cart",
   "/react/coding/react-star-rating",

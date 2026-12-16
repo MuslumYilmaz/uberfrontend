@@ -123,6 +123,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-weekly-calendar', 'premium'],
   ['react', 'react-game-of-life-board', 'premium'],
   ['react', 'react-watchlist-change-request', 'premium'],
+  ['react', 'react-schema-form-submit', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1310,6 +1311,20 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-search-strips-all-spaces.tsx', fails: ['wl-search'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-repeats-kept.tsx', fails: ['wl-saved-cleanup'] },
   { framework: 'react', id: 'react-watchlist-change-request', premium: true, fixture: 'react-watchlist-saved-symbols-uppercased.tsx', fails: ['wl-saved-cleanup'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-submits-with-errors.tsx', fails: ['sf-required'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-numbers-as-strings.tsx', fails: ['sf-payload'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-keeps-empty-optionals.tsx', fails: ['sf-payload'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-no-trim.tsx', fails: ['sf-required', 'sf-payload'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-no-focus.tsx', fails: ['sf-focus'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-focuses-last-invalid.tsx', fails: ['sf-focus'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-messages-before-submit.tsx', fails: ['sf-live', 'sf-new-schema'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-messages-frozen-at-submit.tsx', fails: ['sf-live'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-keeps-old-schema-state.tsx', fails: ['sf-new-schema'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-email-only-needs-an-at.tsx', fails: ['sf-email'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-max-excluded.tsx', fails: ['sf-number'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-label-not-tied.tsx', fails: ['sf-render'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-optional-checkbox-rule.tsx', fails: ['sf-required'] },
+  { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-no-describedby.tsx', fails: ['sf-required'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

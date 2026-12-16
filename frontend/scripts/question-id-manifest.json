@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T08:21:15.385Z",
+  "generatedAt": "2026-12-16T09:42:32.848Z",
   "entries": [
     {
       "tech": "angular",
@@ -2892,6 +2892,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-role-aware-routes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-schema-form-submit",
       "file": "react/coding.json"
     },
     {
