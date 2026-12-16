@@ -11125,6 +11125,80 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-first-page',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['start_cursor', 'no people yet', 'could not load']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-first-page',
+      title: 'Request START_CURSOR once on mount, and cover loading, empty and failed',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the request log, Loading…, the people in order, the empty line, and the error with its Retry.'),
+      actions: [
+        'Keep the next cursor in state, starting at START_CURSOR, and request it once from an effect.',
+        'Show p.loading while a request runs, p.empty when the first page is empty and has no next page, and p.error with button.retry when a request fails.',
+        'On a failure, keep the people you have and let Retry request the same cursor again.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-load-more',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['load more asks', 'reached the end', 'on two pages']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-load-more',
+      title: 'Load more requests nextCursor, appends without duplicates, then ends',
+      why: buildProgressAwareWhy(snapshot, 'These checks click Load more, read the request log and the order of the people, and look for the end line.'),
+      actions: [
+        'Disable Load more while a request runs, and append the new page after the people already shown.',
+        'Skip any id already on the list, so an overlapping person stays where they first appeared.',
+        'When nextCursor is null, remove Load more and show p.end.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-observer',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['scroll, wheel or resize', 'one sentinel', 'reports twice', 'list goes away']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-observer',
+      title: 'One observer on a sentinel, a ref guard, and a disconnect',
+      why: buildProgressAwareWhy(snapshot, 'These checks press the panel buttons that make the observer report, and read the requests, the observed count and the listener count.'),
+      actions: [
+        'Render a sentinel after the list and observe it in an effect; load only when an entry is intersecting, and add no scroll listener.',
+        'Guard the load with a ref, not state, so two reports in a row start one request.',
+        'Return observer.disconnect() from the effect, and read the latest cursor from a ref inside the callback.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-default',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-default',
+      title: 'Start with the first page',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for the five people of the first page.'),
+      actions: [
+        'Call api.fetchItems(START_CURSOR) once when the list mounts.',
+        'Render each person as an li.item inside ul.items, with the title as its text.',
+        'Keep nextCursor from the response for the next request.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

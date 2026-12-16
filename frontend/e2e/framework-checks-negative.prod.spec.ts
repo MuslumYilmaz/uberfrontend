@@ -124,6 +124,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-game-of-life-board', 'premium'],
   ['react', 'react-watchlist-change-request', 'premium'],
   ['react', 'react-schema-form-submit', 'premium'],
+  ['react', 'react-cursor-list-infinite-scroll', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1325,6 +1326,18 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-label-not-tied.tsx', fails: ['sf-render'] },
   { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-optional-checkbox-rule.tsx', fails: ['sf-required'] },
   { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-no-describedby.tsx', fails: ['sf-required'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-start-cursor.tsx', fails: ['cl-first-page', 'cl-empty', 'cl-error-retry', 'cl-load-more', 'cl-end', 'cl-dedupe', 'cl-no-listeners', 'cl-observer', 'cl-one-in-flight', 'cl-unmount'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-empty-state.tsx', fails: ['cl-empty'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-retry-restarts.tsx', fails: ['cl-error-retry'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-error-clears-items.tsx', fails: ['cl-error-retry'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-dedupe.tsx', fails: ['cl-dedupe'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-prepends-pages.tsx', fails: ['cl-load-more', 'cl-dedupe'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-load-more-not-disabled.tsx', fails: ['cl-load-more'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-keeps-load-more-at-end.tsx', fails: ['cl-end'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-in-flight-guard.tsx', fails: ['cl-one-in-flight'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-ignores-is-intersecting.tsx', fails: ['cl-observer'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-disconnect.tsx', fails: ['cl-unmount'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-scroll-listener.tsx', fails: ['cl-no-listeners', 'cl-observer', 'cl-one-in-flight', 'cl-unmount'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

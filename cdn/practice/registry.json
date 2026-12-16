@@ -10412,6 +10412,30 @@
     "assetRef": "questions/react/coding.json#react-live-task-list"
   },
   {
+    "id": "react-cursor-list-infinite-scroll",
+    "family": "question",
+    "title": "Load More, Then Infinite Scroll: a Cursor-Paged React List",
+    "route": "/react/coding/react-cursor-list-infinite-scroll",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a cursor-paged React list in three stages: the first page with loading, empty and error states, Load more without duplicates, then infinite scroll with one IntersectionObserver, no scroll listener and one request at a time.",
+    "tags": [
+      "react",
+      "pagination",
+      "infinite-scroll",
+      "intersection-observer",
+      "loading-states",
+      "error-handling",
+      "deduplication",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-cursor-list-infinite-scroll"
+  },
+  {
     "id": "react-memory-card-game",
     "family": "question",
     "title": "Memory Card Game: Pairs, Moves and Restart",

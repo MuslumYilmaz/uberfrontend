@@ -9087,6 +9087,17 @@
       "companies": [],
       "reportCount": 0
     },
+    "react/react-cursor-list-infinite-scroll": {
+      "checks": {
+        "count": 10,
+        "first": "Requests the first page once with START_CURSOR, shows Loading… and then the people in API order"
+      },
+      "approaches": [
+        "One guarded load function, a sentinel watched by one observer"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,

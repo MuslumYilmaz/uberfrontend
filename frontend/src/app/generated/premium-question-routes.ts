@@ -135,6 +135,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-connect-four",
   "/react/coding/react-contact-form-starter",
   "/react/coding/react-countdown-timer",
+  "/react/coding/react-cursor-list-infinite-scroll",
   "/react/coding/react-debounced-search",
   "/react/coding/react-debug-api-misuse",
   "/react/coding/react-debug-double-render",
