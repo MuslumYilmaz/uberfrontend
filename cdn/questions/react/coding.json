@@ -52557,43 +52557,50 @@
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 0,
-            "text": "Full name"
+            "text": "Full name",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 1,
-            "text": "Email"
+            "text": "Email",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 2,
-            "text": "Seats"
+            "text": "Seats",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 3,
-            "text": "Track"
+            "text": "Track",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 4,
-            "text": "Notes"
+            "text": "Notes",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 5,
-            "text": "Send me the newsletter"
+            "text": "Send me the newsletter",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 6,
-            "text": "I accept the code of conduct"
+            "text": "I accept the code of conduct",
+            "match": "contains"
           },
           {
             "type": "expectAttribute",
@@ -52742,7 +52749,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 4
           },
           {
@@ -52840,13 +52847,18 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 1
           },
           {
             "type": "expectText",
             "selector": "#field-email-error",
             "text": "Enter a valid email address."
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
           },
           {
             "type": "setValue",
@@ -52859,7 +52871,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 1
           },
           {
@@ -52873,7 +52885,21 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@exa mple.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
             "count": 1
           },
           {
@@ -52887,7 +52913,21 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
             "count": 1
           },
           {
@@ -52901,8 +52941,13 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
           },
           {
             "type": "setValue",
@@ -52915,13 +52960,18 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
           },
           {
             "type": "expectCount",
             "selector": "#field-email[aria-invalid=\"true\"]",
             "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
           }
         ]
       },
@@ -52964,13 +53014,18 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 1
           },
           {
             "type": "expectText",
             "selector": "#field-seats-error",
             "text": "Enter a number of at least 1."
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
           },
           {
             "type": "setValue",
@@ -52987,6 +53042,11 @@
             "text": "Enter a number of at most 5."
           },
           {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          },
+          {
             "type": "setValue",
             "selector": "#field-seats",
             "value": "5"
@@ -52997,8 +53057,13 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
           },
           {
             "type": "setValue",
@@ -53015,6 +53080,11 @@
             "text": "This field is required."
           },
           {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
+          },
+          {
             "type": "setValue",
             "selector": "#field-seats",
             "value": "1"
@@ -53025,8 +53095,13 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 2"
           }
         ]
       },
@@ -53114,7 +53189,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
           },
           {
@@ -53123,7 +53198,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 4
           },
           {
@@ -53148,7 +53223,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 3
           },
           {
@@ -53163,13 +53238,101 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 2
           },
           {
             "type": "expectCount",
             "selector": "#field-seats[aria-invalid=\"true\"]",
             "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Design"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-track[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-terms-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-terms[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Frontend"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-email",
+            "attribute": "aria-invalid",
+            "expected": "true"
           }
         ]
       },
@@ -53232,7 +53395,7 @@
           {
             "type": "setValue",
             "selector": "#field-notes",
-            "value": "Window seat, please"
+            "value": "  Window seat, please  "
           },
           {
             "type": "setValue",
@@ -53279,7 +53442,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 2
           },
           {
@@ -53296,17 +53459,19 @@
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 0,
-            "text": "Rating"
+            "text": "Rating",
+            "match": "contains"
           },
           {
             "type": "expectText",
             "selector": ".schema-form .field label",
             "index": 3,
-            "text": "How did you hear about us?"
+            "text": "How did you hear about us?",
+            "match": "contains"
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
           },
           {
@@ -53330,7 +53495,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 1
           },
           {
@@ -53363,7 +53528,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 2
           },
           {
@@ -53387,7 +53552,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
           },
           {
@@ -53423,7 +53588,7 @@
           },
           {
             "type": "expectCount",
-            "selector": ".schema-form .error",
+            "selector": ".schema-form .field p.error",
             "count": 0
           },
           {

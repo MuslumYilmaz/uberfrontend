@@ -1,0 +1,52 @@
+{
+  "id": "react-schema-form-submit",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0c24a2cc984fe87a14d2b273d716b2211591fd92add201bf1ffaaba63b4404b0",
+  "pageHash": "dbaa779755cd6bd84e1cf26bbe7c58480ba2a324c8af5cb19023ae08689838ff",
+  "checksHash": "4945db2ef107b878977692a0ff4f4c6ac94f31b7694c3539e47bea181ed3a3c8",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

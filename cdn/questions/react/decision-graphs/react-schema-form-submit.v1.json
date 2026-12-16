@@ -39,7 +39,7 @@
             "lineEnd": 110,
             "snippet": "if (submitted) {"
           },
-          "why": "A message is a function of the value, so computing it in render keeps every message in step with every keystroke after the first submit, and nothing has to be cleared by hand.",
+          "why": "A message is a function of the value, so computing it in render keeps every message in step with every keystroke after the first submit, and nothing has to be cleared by hand. Selects and checkboxes follow the same rule, so their messages change as soon as the choice does.",
           "alternative": "An errors object in state, set on submit and patched in each onChange.",
           "tradeoff": "A stored copy goes stale on any path that forgets to update it, such as a checkbox or a reset."
         },
@@ -51,7 +51,7 @@
             "lineEnd": 61,
             "snippet": "const text = String(value).trim();"
           },
-          "why": "Spaces alone are not an answer, and an email with a space at the end is still a good email. Checking required before the shape means an empty field gets the message that tells the user what to do.",
+          "why": "Spaces alone are not an answer, and an email with a space at the end is still a good email. Checking required before the shape means an empty field gets the message that tells the user what to do. A bad format or a number out of range blocks onSubmit just like a missing value.",
           "alternative": "Validate the raw value.",
           "tradeoff": "Three spaces would pass as a name, and a pasted email with a trailing space would be rejected."
         },
