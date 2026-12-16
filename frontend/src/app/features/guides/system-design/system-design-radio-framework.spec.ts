@@ -46,7 +46,7 @@ describe('SystemDesignRadioFrameworkArticle', () => {
     expect(text).toContain('define core entities, API contracts, cache shape, and state ownership');
     expect(text).toContain('describe UI boundaries, component responsibilities, loading, error, and accessibility states');
     expect(text).toContain('Source and FrontendAtlas adaptation');
-    expect(text).toContain('The RADIO mnemonic was created by Yangshun Tay and published by GreatFrontEnd');
+    expect(text).toContain('The RADIO mnemonic was created by Yangshun Tay as a structured way');
     expect(text).toContain('FrontendAtlas does not redefine the mnemonic.');
     expect(text).toContain('45- and 60-minute timeboxes, copyable transition scripts, diagram outputs');
     expect(text).toContain('frontend system design interview preparation guide');
@@ -114,7 +114,7 @@ describe('SystemDesignRadioFrameworkArticle', () => {
       'a[href="https://www.greatfrontend.com/front-end-system-design-playbook/framework"]'
     );
     expect(sourceLink).toBeTruthy();
-    expect(sourceLink?.textContent?.trim()).toBe('GreatFrontEnd’s authoritative RADIO Framework guide');
+    expect(sourceLink?.textContent?.trim()).toBe('the original RADIO Framework guide');
     expect(sourceLink?.target).toBe('_blank');
     expect(sourceLink?.rel.split(/\s+/)).toContain('noopener');
     expect(sourceLink?.rel.split(/\s+/)).toContain('noreferrer');

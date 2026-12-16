@@ -8,7 +8,7 @@
   "checksHash": "f11f2511edbc530b0edbcfa50a2113a7f38750980675f678d38e878f33ec2e2e",
   "reviewedAt": "2026-12-13",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: the setTimeout(0) hop variant fails the 50,000-step check; what remains is check splitting, since the TypeError and ignore-after-first checks each cover several mistakes. B1: both sonnet solvers pass; haiku failed the 50,000-step load in round 5 and a different stated rule in each earlier round.",
+    "B1": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: the setTimeout(0) hop variant fails the 50,000-step check; what remains is check splitting, since the TypeError and ignore-after-first checks each cover several mistakes. B1: both sonnet solvers pass; haiku failed the 50,000-step load in round 5 and a different stated rule in each earlier round."
   }
 }

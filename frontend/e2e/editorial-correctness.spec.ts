@@ -123,6 +123,10 @@ const publicCopyCases = [
     expected: 'Expect live React with follow-ups, and a take-home you defend in detail',
   },
   {
+    path: '/companies/bloomberg/preview',
+    expected: 'Get a React build working fast, then make the JavaScript screen tasks routine',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

@@ -14,7 +14,8 @@ import { FooterComponent } from '../../../shared/components/footer/footer.compon
 import { GithubStarCtaComponent } from '../../../shared/components/github-star-cta/github-star-cta.component';
 import { LockedPreviewComponent } from '../../../shared/components/locked-preview/locked-preview.component';
 import { QuestionSourcesComponent } from '../../../shared/components/question-sources/question-sources.component';
-import { buildQuestionSourceCitations, normalizeQuestionSources } from '../../../core/utils/question-sources.util';
+import { buildQuestionSourceCitations } from '../../../core/utils/question-source-citations';
+import { normalizeQuestionSources } from '../../../core/utils/question-sources.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
 import { FaDialogComponent } from '../../../shared/ui/dialog/fa-dialog.component';
 import { SEO_SUPPRESS_TOKEN } from '../../../core/services/seo-context';

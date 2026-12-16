@@ -1083,6 +1083,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Currency Conversion over a Rate Graph",
+    "route": "/javascript/coding/js-currency-conversion-rates",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Curry Function",
     "route": "/javascript/coding/js-curry-function",
     "access": "premium"
@@ -1454,6 +1461,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Key-Value Store with Nested Transactions",
+    "route": "/javascript/coding/js-kv-store-transactions",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Keypad Steps and Square Detection",
     "route": "/javascript/coding/js-keypad-steps-and-square-points",
     "access": "premium"
@@ -1526,6 +1540,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Memoization",
     "route": "/javascript/coding/js-memoize-function",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Memoize an Async Function: Callbacks, Then Promises",
+    "route": "/javascript/coding/js-memoize-async-callback",
     "access": "premium"
   },
   {

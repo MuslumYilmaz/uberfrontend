@@ -23,6 +23,7 @@ const CHECKED_NOV_16 = '2026-11-16';
 const CHECKED_NOV_21 = '2026-11-21';
 const CHECKED_NOV_24 = '2026-11-24';
 const CHECKED_NOV_25 = '2026-11-25';
+const CHECKED_DEC_10 = '2026-12-10';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -186,7 +187,7 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       label: 'Interview tips (ByteDance early careers)',
       url: 'https://jobs.bytedance.com/en/campus/interview-tips',
       covers:
-        'Two to three interviews; technical interviews assess problem solving and computer science fundamentals through coding, algorithm and design skills, with advice to practise on HackerRank and Nowcoder, test solutions and think out loud.',
+        'Two to three interviews; technical interviews assess problem solving and computer science fundamentals through coding, algorithm and design skills, with advice to practise on online coding sites, test solutions and think out loud.',
       checkedAt: CHECKED,
     },
     {
@@ -597,6 +598,29 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       covers:
         'That Verkada may record and analyse interviews with AI tools that support human decision-making and make no hiring decisions, that it hosts video interviews on Zoom, and that it takes up reference, employment background and other checks before employment starts. Nothing on candidates using AI.',
       checkedAt: CHECKED_NOV_24,
+    },
+  ],
+  bloomberg: [
+    {
+      label: 'Engineering Experienced Hire',
+      url: 'https://www.bloomberg.com/company/careers/application-process/engineering-experienced-hire/',
+      covers:
+        'The process for experienced engineers: typically one or two phone interviews, among them a 45 to 60 minute technical conversation with one engineer, then in-house interviews from two hours to a full day, each round about an hour with two engineers from the hiring team. Open-ended questions with several solutions, in any language you are comfortable with, on paper, a whiteboard or a laptop. Nothing frontend-specific.',
+      checkedAt: CHECKED_DEC_10,
+    },
+    {
+      label: 'How we hire',
+      url: 'https://www.bloomberg.com/company/careers/how-we-hire/',
+      covers:
+        'The steps from application to offer, with assessments for certain entry-level roles and pre-recorded video interviews for certain roles; four pillars (data structures, algorithms, problem solving and communication), with more weight on problem solving and coding fluency than on the most optimal solution; and a rule that candidates represent their own abilities, which names AI among the resources it covers.',
+      checkedAt: CHECKED_DEC_10,
+    },
+    {
+      label: 'Bloomberg JS Blog: Intro',
+      url: 'https://bloomberg.github.io/js-blog/post/intro/',
+      covers:
+        "Context, not interview content: a 2026 post saying JavaScript has powered the Bloomberg Terminal for more than 20 years, and describing the company's work on the language's standard, with proposals such as Array.prototype.toSorted and Promise.withResolvers.",
+      checkedAt: CHECKED_DEC_10,
     },
   ],
 };

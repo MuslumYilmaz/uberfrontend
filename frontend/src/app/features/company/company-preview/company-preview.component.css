@@ -754,6 +754,20 @@
   padding-bottom: 8px;
 }
 
+.company-set-entry__text {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.company-set-entry__note {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--uf-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .company-set-entry__line {
   margin: 0;
   color: var(--uf-text-primary);

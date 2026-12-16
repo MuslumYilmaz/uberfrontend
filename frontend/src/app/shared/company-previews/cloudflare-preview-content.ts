@@ -25,13 +25,13 @@ const CLOUDFLARE_BENGALURU_2025_URL = 'https://leetcode.com/discuss/post/7396827
 const CLOUDFLARE_BENGALURU_2025_LABEL = 'Public report: LeetCode frontend-heavy full-stack loop in Bengaluru, 2025';
 const CLOUDFLARE_HM_DEBUGGING_2025_URL =
   'https://prachub.com/interview-experiences/cloudflare-software-engineer-interview-experience-two-month-wait-then-advanced-to-technical-the-same-night';
-const CLOUDFLARE_HM_DEBUGGING_2025_LABEL = 'Public report: PracHub software engineer hiring manager round, 2025';
+const CLOUDFLARE_HM_DEBUGGING_2025_LABEL = 'Public report: curated software engineer hiring manager round, 2025';
 // The 20-minute hiring manager round that asked "Explain DNS."; the process entry cites it on the DNS row.
 const CLOUDFLARE_HM_DNS_2024_URL = `${CLOUDFLARE_TARO}/software-development-engineer-united-states-november-1-2024-no-offer-negative-bddb091b/`;
 const CLOUDFLARE_HM_DNS_2024_LABEL = 'Public report: Taro hiring manager call in the United States, 2024';
 const CLOUDFLARE_AUSTIN_2026_URL =
   'https://prachub.com/interview-experiences/cloudflare-software-engineer-interview-with-battleship-coding-and-austin-office-tour-3f1fddb771';
-const CLOUDFLARE_AUSTIN_2026_LABEL = 'Public report: PracHub software engineer loop in Austin, 2026';
+const CLOUDFLARE_AUSTIN_2026_LABEL = 'Public report: curated software engineer loop in Austin, 2026';
 
 export const CLOUDFLARE_PREVIEW_TITLE = 'Cloudflare Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const CLOUDFLARE_PREVIEW_H1 = 'Cloudflare Frontend Interview Questions';
@@ -39,7 +39,7 @@ export const CLOUDFLARE_PREVIEW_DESCRIPTION =
   'Cloudflare frontend interview: the Orange Cloud Interview, the JavaScript screen, an hour of React and TypeScript coding, and {#questions} reported questions.';
 export const CLOUDFLARE_PREVIEW_CANONICAL_PATH = '/companies/cloudflare/preview';
 export const CLOUDFLARE_PREVIEW_TRUST_NOTE =
-  "Every question in the list was reported by a candidate on Taro, LeetCode, Blind or PracHub and is rephrased here. None is confirmed by Cloudflare, and every answer guide is ours. A 2024 frontend candidate signed an NDA and shared no questions, and a commenter with a Cloudflare badge wrote on Blind in 2025 that each team has its own set, so read each account as a single team's loop.";
+  "Every question in the list was reported by a candidate on Taro, LeetCode, Blind or a prep site and is rephrased here. None is confirmed by Cloudflare, and every answer guide is ours. A 2024 frontend candidate signed an NDA and shared no questions, and a commenter with a Cloudflare badge wrote on Blind in 2025 that each team has its own set, so read each account as a single team's loop.";
 
 export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'cloudflare',
@@ -70,7 +70,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'Frontend accounts are few; most rows come from other Cloudflare teams',
     paragraphs: [
-      "This guide draws on {reports} public reports from 2020 to 2026. The frontend rounds rest on a handful of them: a 2025 LeetCode post from a frontend-heavy full-stack loop in Bengaluru, the only frontend account that times its rounds; a 2026 PracHub account of a US frontend loop; and Taro pages for frontend roles in Portugal, the United Kingdom and the United States in 2024 and 2025. Taro dates many of its accounts only to the month, and PracHub marks its accounts as curated and edited.",
+      "This guide draws on {reports} public reports from 2020 to 2026. The frontend rounds rest on a handful of them: a 2025 LeetCode post from a frontend-heavy full-stack loop in Bengaluru, the only frontend account that times its rounds; a 2026 prep-site account of a US frontend loop; and Taro pages for frontend roles in Portugal, the United Kingdom and the United States in 2024 and 2025. Taro dates many of its accounts only to the month, and the prep site marks its accounts as curated and edited.",
       "Most rows of the question list come from software engineers on other teams and from intern and graduate loops, kept when what they ask is frontend or general; those teams' hiring manager screens are where the web fundamentals come up. Cloudflare's careers page gives the hiring steps and the behaviours it values, its post on 2026 internships the intern timeline, and a recruiting leader on Cloudflare TV in 2025 the C-level interview; none of them describes a frontend round. Before your loop, ask the recruiter what your own team's rounds are and which tools each of them allows.",
     ],
   },
@@ -117,7 +117,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Where this comes from',
           value:
-            "Cloudflare's careers page, read on 14 November 2026; LeetCode accounts from 2025; a 2024 Blind thread and a 2024 Taro account; accounts on PracHub from 2026; and the 2025 Cloudflare TV episode.",
+            "Cloudflare's careers page, read on 14 November 2026; LeetCode accounts from 2025; a 2024 Blind thread and a 2024 Taro account; prep-site accounts from 2026; and the 2025 Cloudflare TV episode.",
         },
       ],
       practiceLink: { label: 'Shape your stories with the STAR stories guide', path: '/guides/behavioral/stories' },
@@ -200,7 +200,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Where this comes from',
           value:
-            'A 2025 LeetCode account of a frontend-heavy full-stack loop in Bengaluru, Taro pages from Portugal and the United Kingdom in 2025, and 2026 PracHub accounts from the United States.',
+            'A 2025 LeetCode account of a frontend-heavy full-stack loop in Bengaluru, Taro pages from Portugal and the United Kingdom in 2025, and 2026 prep-site accounts from the United States.',
         },
       ],
       practiceLink: { label: 'Rehearse an hour of React with the free autocomplete task', path: '/react/coding/react-autocomplete-search-starter' },
@@ -517,7 +517,7 @@ export const CLOUDFLARE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these real Cloudflare interview questions?',
         answer:
-          "Only in the sense that candidates reported them: each row comes from an account on Taro, LeetCode, Blind or PracHub, in our words, and Cloudflare has confirmed none. Few come from frontend titles, and a 2024 frontend candidate had to sign an NDA, so most rows are from other teams' loops and from interns and graduates, kept when the question is frontend or general. Cloudflare-badged commenters on Blind wrote in 2024 and 2025 that the questions vary by team.",
+          "Only in the sense that candidates reported them: each row comes from an account on Taro, LeetCode, Blind or a prep site, in our words, and Cloudflare has confirmed none. Few come from frontend titles, and a 2024 frontend candidate had to sign an NDA, so most rows are from other teams' loops and from interns and graduates, kept when the question is frontend or general. Cloudflare-badged commenters on Blind wrote in 2024 and 2025 that the questions vary by team.",
       },
       {
         question: 'What does the hiring manager ask in the first call?',

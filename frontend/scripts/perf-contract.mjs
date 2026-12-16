@@ -104,7 +104,10 @@ const noWrite = process.argv.includes('--no-write');
 // bytes moved from 37,580 to 74,155).
 const THRESHOLDS = {
   initialBytes: 1_475_000,
-  eagerJsBytes: 1_260_000,
+  // Raised from 1_260_000 on 2026-12-14: the eager closure measured 1,260,491 bytes with the Bloomberg guide; the
+  // authored-company slug list and brand table grow by about 70 bytes per company, and the company practice counts
+  // by about 55.
+  eagerJsBytes: 1_265_000,
   // Raised from 820_000 on 2026-12-03: /coding was 813,011 bytes with 112 JavaScript tasks and each task adds about
   // 3.4 KB of card; wave 1 of the company practice plan adds 16 algorithm tasks.
   // Raised from 900_000 on 2026-12-05: waves 2 and 3 of that plan add 32 coding tasks, and /coding measured 957,272
@@ -118,7 +121,10 @@ const THRESHOLDS = {
   // Raised from 84_000_000 on 2026-12-11: the lock page v2 prerenders the company strip, the task card and the editor
   // shape on the 195 locked coding pages and transfers each task's evidence record; the total measured 84,117,572
   // bytes, a locked coding page is now 55 to 61 KB.
-  totalHtmlBytes: 86_000_000,
+  // Raised from 86_000_000 on 2026-12-14: the Bloomberg guide and the 205 newly linked company questions brought the
+  // total to 85,873,018 bytes. A company guide page is 175 to 250 KB, and the Coinbase guide with its three new
+  // practice items needs about 0.5 MB more.
+  totalHtmlBytes: 88_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

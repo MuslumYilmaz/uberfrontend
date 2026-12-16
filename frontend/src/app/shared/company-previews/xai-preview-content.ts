@@ -16,7 +16,7 @@ const XAI_SPECIALIST_REPORT_URL =
   'https://www.jointaro.com/interviews/companies/xai/experiences/software-engineer-specialist-yerevan-yerevan-august-1-2025-accepted-offer-negative-c940c932/';
 const XAI_SPECIALIST_REPORT_LABEL = 'Public report: xAI Software Engineer Specialist interview account on Taro, 2025 (Taro, approximate date)';
 const XAI_MTS_REPORT_URL = 'https://www.aced.io/experiences/x-ai-software-engineer-interview-7fbd12';
-const XAI_MTS_REPORT_LABEL = 'Public report: xAI Member of Technical Staff (L3) interview account on Aced, 2025';
+const XAI_MTS_REPORT_LABEL = 'Public report: xAI Member of Technical Staff (L3) interview account on a prep site, 2025';
 const XAI_GROK_API_POSTING_URL = 'https://builtin.com/job/react-frontend-engineer-grokcom-api/4446453';
 const XAI_GROK_API_POSTING_LABEL = 'Official posting: xAI React Frontend Engineer, grok.com & API, Built In, January 2026';
 const XAI_ENTERPRISE_POSTING_URL = 'https://builtin.com/job/frontend-engineer-enterprise/7383404';
@@ -35,7 +35,7 @@ export const XAI_PREVIEW_DESCRIPTION =
   'Prepare for an xAI (SpaceXSI) frontend interview with {#questions} reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.';
 export const XAI_PREVIEW_CANONICAL_PATH = '/companies/xai/preview';
 export const XAI_PREVIEW_TRUST_NOTE =
-  'The questions come from candidates\' public pages on Taro, Aced and FrontendLead and are given in our words, not leaked, confirmed or official xAI questions; the answer guide is our own. The frontend rounds rest on closed postings and one London account, and what the engineers running your process tell you outranks both.';
+  'The questions come from candidates\' public pages on Taro, a prep site and a candidate forum and are given in our words, not leaked, confirmed or official xAI questions; the answer guide is our own. The frontend rounds rest on closed postings and one London account, and what the engineers running your process tell you outranks both.';
 
 export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'xai',
@@ -65,7 +65,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked October 2026',
     title: 'What closed postings and a few accounts can show, and what to ask your interviewers',
     paragraphs: [
-      '{sources} public pages stand behind this guide, all listed under Sources. The frontend rounds come from closed official postings for London and Bay Area roles between March 2025 and February 2026, and from one Frontend Engineer account on Taro (August 2025) with a 15-minute phone interview and an hour of pair coding on a chat interface in React. Two short posts by frontend candidates on FrontendLead, from October and December 2025, add a stopwatch build, the flag of Iceland in CSS, an output question on object keys and a project question. The other questions come from a "Software Engineer Specialist" account with JavaScript and React interviews after a CodeSignal assessment; the behavioural questions also draw on general software-engineer accounts on Aced and Taro from 2025, none of them a frontend loop.',
+      '{sources} public pages stand behind this guide, all listed under Sources. The frontend rounds come from closed official postings for London and Bay Area roles between March 2025 and February 2026, and from one Frontend Engineer account on Taro (August 2025) with a 15-minute phone interview and an hour of pair coding on a chat interface in React. Two short posts by frontend candidates on a candidate forum, from October and December 2025, add a stopwatch build, the flag of Iceland in CSS, an output question on object keys and a project question. The other questions come from a "Software Engineer Specialist" account with JavaScript and React interviews after a CodeSignal assessment; the behavioural questions also draw on general software-engineer accounts on Taro and a prep site from 2025, none of them a frontend loop.',
       'Every posting with a loop is closed, so the table is a record of 2025 and early 2026, not of the merged company: on 21 October 2026 the job board at the xai slug listed one frontend-titled opening and no engineering posting with an interview section. The careers page says engineers rather than recruiters evaluate applications; ask whoever contacts you which of these rounds your team still runs, whether the CSS round expects Tailwind and whether AI tools are allowed.',
     ],
   },
@@ -155,7 +155,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real xAI questions?',
         answer:
-          'They are questions candidates reported on Taro, Aced and FrontendLead, given here in our words, not leaked or confirmed xAI questions. The React, JavaScript and CSS ones come from a London frontend loop, a senior frontend round posted on FrontendLead and a Specialist loop, the behavioural ones mostly from general software-engineer loops; the closed postings describe rounds, not questions. The answer guide and the practice tasks are FrontendAtlas\'s own.',
+          'They are questions candidates reported on Taro, a prep site and a candidate forum, given here in our words, not leaked or confirmed xAI questions. The React, JavaScript and CSS ones come from a London frontend loop, a senior frontend round posted on a candidate forum and a Specialist loop, the behavioural ones mostly from general software-engineer loops; the closed postings describe rounds, not questions. The answer guide and the practice tasks are FrontendAtlas\'s own.',
       },
       {
         question: 'Is xAI still called xAI?',
@@ -170,7 +170,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Is there a take-home?',
         answer:
-          'No frontend posting mentions one. A Member of Technical Staff loop from December 2025, on Aced, had a 15-minute recruiter chat, a four-hour take-home with AI coding assistants allowed, handed in as a repository and a Loom video within 24 hours, and a one-hour in-person coding round. A developer\'s blog post from October 2025 about a recruiter approach for a Grok role mentions a "4-hour intensive programming challenge". Ask whether your loop includes one.',
+          'No frontend posting mentions one. A Member of Technical Staff loop from December 2025, on a prep site, had a 15-minute recruiter chat, a four-hour take-home with AI coding assistants allowed, handed in as a repository and a Loom video within 24 hours, and a one-hour in-person coding round. A developer\'s blog post from October 2025 about a recruiter approach for a Grok role mentions a "4-hour intensive programming challenge". Ask whether your loop includes one.',
       },
       {
         question: 'Do I need Next.js or Tailwind?',

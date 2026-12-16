@@ -34,7 +34,7 @@ export const OPENAI_PREVIEW_DESCRIPTION =
   'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and {#questions} reported questions.';
 export const OPENAI_PREVIEW_CANONICAL_PATH = '/companies/openai/preview';
 export const OPENAI_TRUST_NOTE =
-  'The questions come from a senior frontend account on Taro, posts on Blind and FrontendLead, a full-stack account on Aced and software engineer and full-stack accounts that PracHub says it curated and edited, all written in our words; OpenAI has confirmed none of them. Its interview guide says formats vary by team, so prepare for the screen your recruiter describes.';
+  'The questions come from a senior frontend account on Taro, posts on Blind and a candidate forum, a full-stack account on a prep site and software engineer and full-stack accounts that another prep site says it curated and edited, all written in our words; OpenAI has confirmed none of them. Its interview guide says formats vary by team, so prepare for the screen your recruiter describes.';
 
 /** The page's prose outside the lists, in the order it renders. */
 export const OPENAI_COPY = {

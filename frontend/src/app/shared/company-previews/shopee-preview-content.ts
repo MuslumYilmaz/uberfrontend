@@ -15,19 +15,19 @@ const SHOPEE_HCMC_2025_LABEL = 'Public report: Viblo account of a Frontend Engin
 const SHOPEE_JUEJIN_2020_URL = 'https://juejin.cn/post/6880722165982429197';
 const SHOPEE_JUEJIN_2020_LABEL = 'Public report: Juejin record of two frontend loops, March 2020 (posted October 2020)';
 const SHOPEE_NOWCODER_2022_URL = 'https://www.nowcoder.com/discuss/353159545788768256';
-const SHOPEE_NOWCODER_2022_LABEL = 'Public report: Nowcoder frontend social-hire account, April 2022';
+const SHOPEE_NOWCODER_2022_LABEL = 'Public report: frontend social-hire account on a Chinese forum, April 2022';
 const SHOPEE_CAMPUS_AUGUST_2020_URL = 'https://www.nowcoder.com/discuss/353156758342410240';
-const SHOPEE_CAMPUS_AUGUST_2020_LABEL = 'Public report: Nowcoder frontend campus first and second rounds, August 2020';
+const SHOPEE_CAMPUS_AUGUST_2020_LABEL = 'Public report: frontend campus first and second rounds on a Chinese forum, August 2020';
 const SHOPEE_TAIPEI_2021_URL = 'https://www.goodjob.life/experiences/5ff7488233dedf001238f46c';
 const SHOPEE_TAIPEI_2021_LABEL = 'Public report: GoodJob frontend engineer written test and panels, Taipei, January 2021';
 const SHOPEE_TAIPEI_2023_URL = 'https://www.goodjob.life/experiences/6a38a65e0214e43e1c1c7ce6';
 const SHOPEE_TAIPEI_2023_LABEL = 'Public report: GoodJob senior software engineer loop, Taipei, June 2023';
 const SHOPEE_SG_CAMPUS_2020_URL = 'https://www.nowcoder.com/discuss/495162';
-const SHOPEE_SG_CAMPUS_2020_LABEL = 'Public report: Nowcoder first round for a Singapore frontend campus role, September 2020';
+const SHOPEE_SG_CAMPUS_2020_LABEL = 'Public report: first round for a Singapore frontend campus role on a Chinese forum, September 2020';
 const SHOPEE_CAMPUS_JULY_2020_URL = 'https://www.nowcoder.com/discuss/463919';
-const SHOPEE_CAMPUS_JULY_2020_LABEL = 'Public report: Nowcoder frontend campus interviews, July 2020';
+const SHOPEE_CAMPUS_JULY_2020_LABEL = 'Public report: frontend campus interviews on a Chinese forum, July 2020';
 const SHOPEE_CAMPUS_MARCH_2020_URL = 'https://www.nowcoder.com/discuss/353156107927494656';
-const SHOPEE_CAMPUS_MARCH_2020_LABEL = 'Public report: Nowcoder frontend campus first round, March 2020';
+const SHOPEE_CAMPUS_MARCH_2020_LABEL = 'Public report: frontend campus first round on a Chinese forum, March 2020';
 const SHOPEE_MEDIUM_CAMPUS_2020_URL = 'https://medium.com/@g4691821/2020-new-grad-面試心得-3-shopee-eaabf411c35b';
 const SHOPEE_MEDIUM_CAMPUS_2020_LABEL = 'Public report: Medium backend campus loop, Singapore, April 2020';
 const SHOPEE_MEDIUM_CAMPUS_2022_URL =
@@ -42,7 +42,7 @@ export const SHOPEE_PREVIEW_DESCRIPTION =
   'Shopee frontend interview rounds in Vietnam, Singapore, China and Taiwan, from a two-hour frontend round to a written test, with {#questions} reported questions.';
 export const SHOPEE_PREVIEW_CANONICAL_PATH = '/companies/shopee/preview';
 export const SHOPEE_PREVIEW_TRUST_NOTE =
-  'The questions come from candidates\' posts on Juejin, Nowcoder, GoodJob, Medium, PTT and LeetCode and from a Viblo interview in which a preparation course quotes a hire; most are written in Chinese about loops between 2019 and 2022 and are retold here in our words. Shopee has confirmed none of them, and the answer guides are FrontendAtlas\'s. Shopee\'s How we hire page says the number of rounds depends on the role and seniority, so ask your recruiter which rounds yours will have.';
+  'The questions come from candidates\' posts on Juejin, GoodJob, Medium, PTT, LeetCode and a Chinese prep forum and from a Viblo interview in which a preparation course quotes a hire; most are written in Chinese about loops between 2019 and 2022 and are retold here in our words. Shopee has confirmed none of them, and the answer guides are FrontendAtlas\'s. Shopee\'s How we hire page says the number of rounds depends on the role and seniority, so ask your recruiter which rounds yours will have.';
 
 export const SHOPEE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'shopee',
@@ -72,7 +72,7 @@ export const SHOPEE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'Who posted these Shopee accounts, and where they stop',
     paragraphs: [
-      '{reports} public accounts sit behind this guide. The fullest are a 2025 Viblo interview with a Frontend Engineer hired at Shopee Vietnam, published by a preparation course in the candidate\'s words; a 2020 Juejin record of two loops with different departments by a frontend engineer who joined the second; a 2022 Nowcoder account by a social hire turned down by two departments; a 2021 GoodJob account of a Taipei written test and panels; and six Nowcoder campus accounts from 2019 to 2021, one of them for a Singapore role. Singapore graduate loops for backend and platform roles on Medium and PTT, a 2023 Taipei account on GoodJob and LeetCode posts with online-assessment and interview problems fill in the rest.',
+      '{reports} public accounts sit behind this guide. The fullest are a 2025 Viblo interview with a Frontend Engineer hired at Shopee Vietnam, published by a preparation course in the candidate\'s words; a 2020 Juejin record of two loops with different departments by a frontend engineer who joined the second; a 2022 forum account by a social hire turned down by two departments; a 2021 GoodJob account of a Taipei written test and panels; and six forum campus accounts from 2019 to 2021, one of them for a Singapore role. Singapore graduate loops for backend and platform roles on Medium and PTT, a 2023 Taipei account on GoodJob and LeetCode posts with online-assessment and interview problems fill in the rest.',
       'They show what these candidates were asked; they cannot fix today\'s format. Most are from 2019 to 2022 and written in Chinese, the accounts in the mainland-China table name no city, and no full account of a Singapore loop for experienced frontend engineers was found. Shopee\'s How we hire page lists five steps and says the number of rounds varies with the role and seniority; a campus posting for 2027 graduates, reprinted in April 2026, gives the only official-origin frontend process line, for Beijing, Shanghai and Shenzhen. Ask the recruiter about the interview language, the assessment, the number of rounds and the tools.',
     ],
   },
@@ -155,7 +155,7 @@ export const SHOPEE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         id: 'function-cache-flatten-deep-clone-new',
         title: 'Implement a function cache keyed by its arguments, then flatten an array, deep-clone an object and implement new',
         statement:
-          'A 2020 Juejin record of two loops with different departments lists the handwritten tasks: a cache wrapper where f2 = cache(f1) returns the earlier result at once for the same arguments (f1("abc", 123, {b: 3}) took 1000 seconds to return 10; f2 with the same call returns 10 in 0 seconds), 拍平数组 (flatten an array), 深复制 (deep clone) and "new 的实现" (implement new). A 2022 Nowcoder social-hire account got 函数缓存 (a function cache) again in a second round. Implement each in plain JavaScript and say what each one does with its edge cases.',
+          'A 2020 Juejin record of two loops with different departments lists the handwritten tasks: a cache wrapper where f2 = cache(f1) returns the earlier result at once for the same arguments (f1("abc", 123, {b: 3}) took 1000 seconds to return 10; f2 with the same call returns 10 in 0 seconds), 拍平数组 (flatten an array), 深复制 (deep clone) and "new 的实现" (implement new). A 2022 social-hire account got 函数缓存 (a function cache) again in a second round. Implement each in plain JavaScript and say what each one does with its edge cases.',
         whatThisMeasures:
           'Closures and key derivation for a cache, recursion over nested arrays and objects, how the prototype chain and this binding work inside new, and whether you name the edge cases (object arguments, cycles, dates and functions in a clone, a constructor that returns an object) without being prompted.',
         clarifyFirst: [
@@ -178,7 +178,7 @@ export const SHOPEE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         id: 'http-caching-cookie-security-hour',
         title: 'Answer the HTTP, caching, cookie and security round',
         statement:
-          'The 2022 Nowcoder account lists its digital-bank frontend first round in order, and its first five questions are: given the URL and return body of a POST, write the HTTP message; strong versus negotiated caching; from HTTP to cookies and the SameSite attribute, then on to CSRF and XSS; cross-origin requests, which the candidate extended to simple versus preflighted requests; and how to keep an ID number safe when it must travel in a cookie. The 2020 Juejin record asks about the HTTPS and TLS handshakes, symmetric versus asymmetric encryption, the HttpOnly and Secure flags and the status codes behind each cache type, and the 2020 Singapore campus first round asks how HTTPS prevents a man-in-the-middle attack and how a session, a cookie and a token differ.',
+          'The 2022 social-hire account lists its digital-bank frontend first round in order, and its first five questions are: given the URL and return body of a POST, write the HTTP message; strong versus negotiated caching; from HTTP to cookies and the SameSite attribute, then on to CSRF and XSS; cross-origin requests, which the candidate extended to simple versus preflighted requests; and how to keep an ID number safe when it must travel in a cookie. The 2020 Juejin record asks about the HTTPS and TLS handshakes, symmetric versus asymmetric encryption, the HttpOnly and Secure flags and the status codes behind each cache type, and the 2020 Singapore campus first round asks how HTTPS prevents a man-in-the-middle attack and how a session, a cookie and a token differ.',
         whatThisMeasures:
           'Precise web-platform knowledge stated from memory: the shape of an HTTP response, cache headers and their status codes, cookie attributes and the attacks they limit, CORS mechanics, and transport-security reasoning for sensitive data.',
         clarifyFirst: [
@@ -201,7 +201,7 @@ export const SHOPEE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         id: 'written-test-and-css-questions',
         title: 'Clear the 90-minute written test and the CSS questions',
         statement:
-          'A 2021 Taipei account reproduces its 90-minute onsite written test, which the candidate rated junior level: sort an array and remove duplicates in decreasing order; the rules of CSS specificity; shallow versus deep copy; how to manage CSS in a large application; three ways to centre horizontally and vertically; optimise or debug a class component; and the console output of setTimeout inside a var loop. The same-day panels asked practical questions on cookie details, localStorage and sessionStorage, and the account\'s question list adds where computing load belongs and how the browser renders a page. A 2020 campus first round on Nowcoder asked for the centring methods and the caching headers as well. Answer all seven in writing with a clock running, then explain each answer aloud.',
+          'A 2021 Taipei account reproduces its 90-minute onsite written test, which the candidate rated junior level: sort an array and remove duplicates in decreasing order; the rules of CSS specificity; shallow versus deep copy; how to manage CSS in a large application; three ways to centre horizontally and vertically; optimise or debug a class component; and the console output of setTimeout inside a var loop. The same-day panels asked practical questions on cookie details, localStorage and sessionStorage, and the account\'s question list adds where computing load belongs and how the browser renders a page. A 2020 campus first round asked for the centring methods and the caching headers as well. Answer all seven in writing with a clock running, then explain each answer aloud.',
         whatThisMeasures:
           'Fast, correct fundamentals on paper: array methods, the specificity algorithm, copy semantics, CSS organisation at scale, layout techniques, class-to-hooks judgment and closure behaviour in loops, plus the ability to explain each answer to a product manager and a tech lead the same day.',
         clarifyFirst: [
@@ -290,7 +290,7 @@ export const SHOPEE_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       { label: SHOPEE_CAMPUS_AUGUST_2020_LABEL, url: SHOPEE_CAMPUS_AUGUST_2020_URL, note: 'A campus candidate\'s first and second frontend rounds, posted in August 2020 as a list of the questions asked; it gives no city and no result.', kind: 'report' },
       { label: SHOPEE_TAIPEI_2021_LABEL, url: SHOPEE_TAIPEI_2021_URL, note: 'A frontend engineer with four years of experience in Taipei, January 2021, who heard nothing afterwards: a 30-minute HR call, a 90-minute written test on site that the candidate rated junior level, and same-day panels with a product manager and a tech lead. The candidate adds that algorithms were hardly asked and that communication mattered.', kind: 'report' },
       { label: SHOPEE_TAIPEI_2023_LABEL, url: SHOPEE_TAIPEI_2023_URL, note: 'A senior software engineer in Taipei who received an offer, interviewed in June 2023 and posted in June 2026: an HR conversation, a manager round on technology, a peer round and a senior-manager chat. It does not say the role was frontend.', kind: 'report' },
-      { label: SHOPEE_SG_CAMPUS_2020_LABEL, url: SHOPEE_SG_CAMPUS_2020_URL, note: 'One first round for a Singapore frontend campus role, September 2020, posted on Nowcoder in Chinese: an algorithm problem, then CSS, React and web questions. It covers that round only.', kind: 'report' },
+      { label: SHOPEE_SG_CAMPUS_2020_LABEL, url: SHOPEE_SG_CAMPUS_2020_URL, note: 'One first round for a Singapore frontend campus role, September 2020, posted on a Chinese forum: an algorithm problem, then CSS, React and web questions. It covers that round only.', kind: 'report' },
       { label: SHOPEE_CAMPUS_JULY_2020_LABEL, url: SHOPEE_CAMPUS_JULY_2020_URL, note: 'A campus candidate\'s first and second frontend rounds, posted in July 2020: browser, security and JavaScript questions with a short coding task in the first; React, HTTP, performance and a debugging scenario in the second. It gives no city and no result.', kind: 'report' },
       { label: SHOPEE_CAMPUS_MARCH_2020_LABEL, url: SHOPEE_CAMPUS_MARCH_2020_URL, note: 'A spring 2020 campus first round, posted in March 2020: database and network questions, JavaScript, CSS and Vue questions, and an algorithm problem. A commenter whose profile names Shopee frontend corrects one of the candidate\'s answers.', kind: 'report' },
       { label: SHOPEE_MEDIUM_CAMPUS_2020_LABEL, url: SHOPEE_MEDIUM_CAMPUS_2020_URL, note: 'One Taiwanese new graduate\'s Singapore backend campus loop from spring 2020, read for the campus shape: an application on 23 March, an HR call on 14 April, three technical rounds of 90, 90 and 60 minutes on a shared editor with a design-concept question in each, and a verbal offer on 28 April. It is not a frontend loop.', kind: 'report' },

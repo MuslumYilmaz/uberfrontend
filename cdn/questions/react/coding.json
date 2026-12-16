@@ -4884,7 +4884,8 @@
     },
     "solutionAsset": "assets/sb/react/solution/react-dynamic-table-solution.v1.json",
     "companies": [
-      "datadog"
+      "datadog",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -5601,7 +5602,8 @@
       "google",
       "zalando",
       "booking-com",
-      "tesla"
+      "tesla",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -8678,7 +8680,8 @@
     "pressureModeAsset": "assets/questions/pressure-modes/dynamic-counter-buttons.v1.json",
     "solutionAsset": "assets/sb/react/solution/react-dynamic-counter-buttons-solution.v1.json",
     "companies": [
-      "amazon"
+      "amazon",
+      "bloomberg"
     ],
     "access": "premium",
     "updatedAt": "2026-01-30",
@@ -10361,7 +10364,8 @@
     "solutionAsset": "assets/sb/react/solution/react-chessboard-click-highlight-solution.v1.json",
     "companies": [
       "amazon",
-      "microsoft"
+      "microsoft",
+      "bloomberg"
     ],
     "access": "premium",
     "updatedAt": "2026-11-11",
@@ -19396,7 +19400,8 @@
       "images"
     ],
     "companies": [
-      "binance"
+      "binance",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -32786,7 +32791,7 @@
         "url": "https://prachub.com/interview-experiences/openai-full-stack-engineer-interview-experience-ship-a-working-app-not-just-leetcode",
         "publisher": "PracHub",
         "date": "2026-08",
-        "note": "An account that PracHub curated and edited describes a live build of a small app: a React frontend over an API, state and a bit of real-time updating, graded on loading, error and empty states. This item practises the frontend half; it is not the reported task.",
+        "note": "An account that a prep site curated and edited describes a live build of a small app: a React frontend over an API, state and a bit of real-time updating, graded on loading, error and empty states. This item practises the frontend half; it is not the reported task.",
         "company": "openai"
       }
     ],
@@ -35412,7 +35417,8 @@
       "typescript"
     ],
     "companies": [
-      "uber"
+      "uber",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -37235,7 +37241,8 @@
       "typescript"
     ],
     "companies": [
-      "capital-one"
+      "capital-one",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -38010,7 +38017,8 @@
       "typescript"
     ],
     "companies": [
-      "microsoft"
+      "microsoft",
+      "bloomberg"
     ],
     "sources": [
       {
@@ -45527,7 +45535,8 @@
       "typescript"
     ],
     "companies": [
-      "booking-com"
+      "booking-com",
+      "bloomberg"
     ],
     "description": {
       "summary": "Build a booking form and table in React: check four fields on submit against stated rules, add a valid booking as a row and empty the form, sort the table by name or by nights in either direction, remove rows, and show a message when the table is empty. The checks fill the form, submit it, and read the messages, the rows and the sort marks. A 2025 Booking.com online assessment set a single frontend task in plain JavaScript, mostly a form and a table graded by test cases; this practice version builds it in React. Concepts: react, forms, validation, tables, sorting.",
@@ -49240,6 +49249,9 @@
     "technology": "react",
     "difficulty": "easy",
     "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
     "estimatedMinutes": 20,
     "tags": [
       "react",
@@ -51402,6 +51414,9 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
+    "companies": [
+      "bloomberg"
+    ],
     "estimatedMinutes": 35,
     "tags": [
       "react",

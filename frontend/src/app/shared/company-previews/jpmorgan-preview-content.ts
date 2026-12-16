@@ -3,12 +3,12 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 /**
  * JPMorgan Chase frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the prompts here are the answer guides of several of them. The sources are public,
- * self-reported accounts from 2017 to 2026 on Taro, Aced, Blind, LeetCode Discuss, frontendgeek and Medium, plus the
+ * self-reported accounts from 2017 to 2026 on Taro, Blind, LeetCode Discuss, Medium and two prep sites, plus the
  * official hiring pages. Nothing here is a leaked, confirmed or official JPMorgan Chase question; each team runs its
  * own loop, and the accounts cannot establish a fixed format.
  */
 const JPMORGAN_ACED_2026_URL = 'https://www.aced.io/experiences/jp-morgan-chase-senior-frontend-engineer-interview-6faa4e';
-const JPMORGAN_ACED_2026_LABEL = 'Public report: Aced senior frontend engineer loop, 2026';
+const JPMORGAN_ACED_2026_LABEL = 'Public report: senior frontend engineer loop on a prep site, 2026';
 const JPMORGAN_HOUSTON_2022_URL =
   'https://www.jointaro.com/interviews/companies/jpmorgan-chase/experiences/react-developer-united-states-june-1-2022-no-offer-positive-87452f0d/';
 const JPMORGAN_HOUSTON_2022_LABEL = 'Public report: Taro React developer loop, June 2022 (approximate date)';
@@ -26,7 +26,7 @@ const JPMORGAN_UK_2025_URL =
 const JPMORGAN_UK_2025_LABEL = 'Public report: Taro associate software engineer interview, United Kingdom, February 2025';
 const JPMORGAN_FRONTENDGEEK_2024_URL =
   'https://www.frontendgeek.com/interview-experience/frontend-interview-experience-at-jp-morgan-refused-offer---9f684f90-12ee-45ec-ac82-e40d2010260e';
-const JPMORGAN_FRONTENDGEEK_2024_LABEL = 'Public report: frontendgeek SDE2 frontend loop, Bengaluru, April 2024';
+const JPMORGAN_FRONTENDGEEK_2024_LABEL = 'Public report: SDE2 frontend loop on a prep site, Bengaluru, April 2024';
 const JPMORGAN_LEETCODE_2021_URL = 'https://leetcode.com/discuss/post/1076639/';
 const JPMORGAN_LEETCODE_2021_LABEL = 'Public report: LeetCode onsite across several teams, New York, February 2021';
 const JPMORGAN_BLIND_2023_URL = 'https://www.teamblind.com/post/jp-morgan-interview-tips-ohvqbeuy';
@@ -41,7 +41,7 @@ export const JPMORGAN_PREVIEW_DESCRIPTION =
   'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with {#questions} reported questions.';
 export const JPMORGAN_PREVIEW_CANONICAL_PATH = '/companies/jpmorgan/preview';
 export const JPMORGAN_PREVIEW_TRUST_NOTE =
-  'The questions come from candidates\' own accounts on Taro, Aced, Blind, LeetCode Discuss, frontendgeek and Medium, written here in our words; none is a leaked, confirmed or official JPMorgan Chase question, and the answer guides are ours. Each team runs its own loop: {reports} public reports show what some JPMorgan Chase teams asked, not what yours will, so the recruiter\'s account of your rounds comes first.';
+  'The questions come from candidates\' own accounts on Taro, Blind, LeetCode Discuss, Medium and two prep sites, written here in our words; none is a leaked, confirmed or official JPMorgan Chase question, and the answer guides are ours. Each team runs its own loop: {reports} public reports show what some JPMorgan Chase teams asked, not what yours will, so the recruiter\'s account of your rounds comes first.';
 
 export const JPMORGAN_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'jpmorgan',
@@ -71,7 +71,7 @@ export const JPMORGAN_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked October 2026',
     title: 'What these accounts can tell you, and what to ask the recruiter',
     paragraphs: [
-      'The accounts behind this guide are candidates\' own posts on Taro, Aced, Blind, LeetCode Discuss, frontendgeek and Medium from 2017 to 2026, from the UK, the US and India, read beside JPMorgan Chase\'s own hiring pages. Most frontend accounts run to one to three lines; the fullest is a 2024 Bengaluru SDE2 loop with three rounds in one sitting. Taro dates on the first of a month are approximate, and two Taro entries re-host reviews first posted elsewhere. The accounts show which rounds and questions came up in some teams\' loops; they cannot give the exact wording, this year\'s format or how your team interviews.',
+      'The accounts behind this guide are candidates\' own posts on Taro, Blind, LeetCode Discuss, Medium and two prep sites from 2017 to 2026, from the UK, the US and India, read beside JPMorgan Chase\'s own hiring pages. Most frontend accounts run to one to three lines; the fullest is a 2024 Bengaluru SDE2 loop with three rounds in one sitting. Taro dates on the first of a month are approximate, and two Taro entries re-host reviews first posted elsewhere. The accounts show which rounds and questions came up in some teams\' loops; they cannot give the exact wording, this year\'s format or how your team interviews.',
       'Ask the recruiter how many rounds your team runs, how long each lasts, whether a HackerRank assessment or a recorded video interview comes first, and whether the coding round opens with a pull-request review. The hiring FAQs list structured live interviews, on-demand recorded interviews and virtual skills assessments, and describe technical assessments as online tests or live interviews; the Software Engineer Program page describes a Front-end Developer track that builds AI-powered interfaces with streaming responses and citations, design systems and accessibility standards, and secure authentication with React. Neither page describes a frontend interview.',
     ],
   },
@@ -274,7 +274,7 @@ export const JPMORGAN_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'Common JPMorgan Chase frontend interview preparation questions',
     items: [
       { question: 'What does the JPMorgan Chase React interview ask?', answer: 'In the frontend and React accounts from 2017 to 2026, two technical formats recur: about an hour of spoken JavaScript, React and browser questions, often split between two interviewers or put to a panel of three, and a live-coding round of 30 to 90 minutes with a small React build or paper coding. One 2024 Bengaluru loop added a security and React round, and the generic super day is unconfirmed for React-titled requisitions. The reported questions are listed above; the first, a generic memoization function, is open.' },
-      { question: 'Are these the real JPMorgan Chase questions?', answer: 'They come from candidates\' own accounts on Taro, Aced, Blind, LeetCode Discuss, frontendgeek and Medium and are written in our words, so no row is a leaked or confirmed JPMorgan Chase question. Most accounts name a question in a line or two; the answer guides and practice tasks are FrontendAtlas\'s.' },
+      { question: 'Are these the real JPMorgan Chase questions?', answer: 'They come from candidates\' own accounts on Taro, Blind, LeetCode Discuss, Medium and two prep sites and are written in our words, so no row is a leaked or confirmed JPMorgan Chase question. Most accounts name a question in a line or two; the answer guides and practice tasks are FrontendAtlas\'s.' },
       { question: 'Is there a standard JPMorgan loop?', answer: 'No. The official How we hire page says the interview process will differ for each position and that you can expect to meet several people in multiple rounds, and JPMorgan Chase-badged commenters on Blind say the format depends on the line of business and the team. The frontend accounts match that: a two-week senior loop with one live-coding round in 2026, three 60-minute rounds in one sitting in Bengaluru in 2024, three video interviews in 2022, a panel of three lead engineers in 2025. Ask how many rounds there are, how long each lasts and whether an online assessment comes first.' },
       { question: 'Will I get LeetCode-style problems?', answer: 'Some loops include them. A 2021 New York onsite mixed algorithm questions with JavaScript ones; in a 2025 lead-level panel one of three engineers asked three easy-to-medium LeetCode-style questions; in a 2022 React developer loop an interviewer assigned to a back-end Python role set a coding question; and the generic Software Engineer II and III accounts describe a HackerRank screen with two easy problems, then a coding round that opens with a pull-request review and moves to a medium problem, with a JPMorgan Chase-badged interviewer on Blind expecting medium difficulty. The frontend-titled accounts mostly describe concept questions and small builds. Ask the recruiter whether the team runs the super day.' },
       { question: 'Which spelling: JPMorgan Chase, JP Morgan or JPMC?', answer: 'The careers pages write the firm as JPMorganChase, one word, while the legal names stay JPMorgan Chase & Co. and JPMorgan Chase Bank, N.A. This guide uses JPMorgan Chase, the spelling candidates search for. Public interview reports write JP Morgan, JPMorgan, JPMC and Chase, and employees on Blind carry a JPMorgan Chase badge, so search for all of them when you look for more accounts.' },

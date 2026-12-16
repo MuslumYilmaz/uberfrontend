@@ -34,6 +34,7 @@ describe('company branding helpers', () => {
       'amazon',
       'apple',
       'binance',
+      'bloomberg',
       'booking-com',
       'bytedance',
       'capital-one',

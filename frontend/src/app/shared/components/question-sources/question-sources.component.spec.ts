@@ -16,9 +16,9 @@ class HostComponent {
 describe('QuestionSourcesComponent', () => {
   const sources: QuestionSource[] = [
     {
-      label: 'PracHub: Waymo senior frontend interview experience, May 2026',
-      url: 'https://prachub.com/interview-experiences/waymo-senior-frontend-engineer',
-      publisher: 'PracHub',
+      label: 'Taro: Waymo senior frontend interview experience, May 2026',
+      url: 'https://www.jointaro.com/interviews/companies/waymo/experiences/senior-frontend-engineer/',
+      publisher: 'Taro',
       date: '2026-05',
       note: 'One self-reported senior loop. It establishes the round list, not the wording.',
     },
@@ -54,7 +54,7 @@ describe('QuestionSourcesComponent', () => {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')).toBe('noopener noreferrer nofollow');
     }
-    expect(block.textContent).toContain('PracHub, May 2026');
+    expect(block.textContent).toContain('Taro, May 2026');
     expect(block.textContent).toContain('Glassdoor, August 12, 2025');
     expect(block.textContent).toContain('It establishes the round list, not the wording.');
     expect(host.querySelector('[data-testid="question-sources-compact"]')).toBeNull();
@@ -65,7 +65,7 @@ describe('QuestionSourcesComponent', () => {
     const line = host.querySelector('[data-testid="question-sources-compact"]') as HTMLElement;
     expect(line).not.toBeNull();
     expect(line.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      'Public interview reports: PracHub (May 2026), Glassdoor (August 12, 2025)',
+      'Public interview reports: Taro (May 2026), Glassdoor (August 12, 2025)',
     );
     expect(line.querySelectorAll('a').length).toBe(2);
     expect(line.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer nofollow');
@@ -108,7 +108,24 @@ describe('QuestionSourcesComponent', () => {
     expect(links[1].getAttribute('href')).toBe('/companies/waymo/preview');
     expect(links[1].getAttribute('rel')).toBeNull();
     expect(line.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      'Public interview reports: PracHub (May 2026) · Waymo frontend interview questions',
+      'Public interview reports: Taro (May 2026) · Waymo frontend interview questions',
+    );
+  });
+
+  it('names a competing prep site\'s account without linking to it, in both variants', () => {
+    const prep: QuestionSource = {
+      label: 'Candidate: Meta frontend screen',
+      url: 'https://frontendlead.com/discuss/t/meta-frontend-screen/1',
+      publisher: 'Candidate',
+      date: '2025-08',
+    };
+    const full = render([prep, sources[1]]).querySelector('[data-testid="question-sources"]') as HTMLElement;
+    expect(Array.from(full.querySelectorAll('a'), (link) => link.getAttribute('href'))).toEqual([sources[1].url]);
+    expect(full.textContent).toContain('Candidate: Meta frontend screen');
+    const compact = render([prep, sources[1]], 'compact').querySelector('[data-testid="question-sources-compact"]') as HTMLElement;
+    expect(compact.querySelectorAll('a').length).toBe(1);
+    expect(compact.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+      'Public interview reports: Candidate (August 2025), Glassdoor (August 12, 2025)',
     );
   });
 

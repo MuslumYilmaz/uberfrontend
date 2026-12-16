@@ -350,7 +350,7 @@ describe('CodingDetailComponent', () => {
         },
         {
           slug: 'meta',
-          reports: [{ label: 'FrontendLead: Meta screen', url: 'https://frontendlead.com/discuss/t/1', publisher: 'FrontendLead', date: '2025-08', note: 'One account lists throttle in the initial screen.' }],
+          reports: [{ label: 'LeetCode: Meta screen', url: 'https://leetcode.com/discuss/post/1/', publisher: 'LeetCode', date: '2025-08', note: 'One account lists throttle in the initial screen.' }],
           round: 'Initial technical screen',
           set: { total: 37 },
         },
@@ -523,7 +523,7 @@ describe('CodingDetailComponent', () => {
     describe('on a task the reader can open', () => {
       const debounceSources = [
         { label: 'Blind: Google thread, December 2020', url: 'https://www.teamblind.com/post/g', publisher: 'Blind', date: '2020-12', note: 'The thread lists a Google prompt.', company: 'google' },
-        { label: 'FrontendLead: Meta screen', url: 'https://frontendlead.com/discuss/t/1', publisher: 'FrontendLead', date: '2025-08', note: 'One account lists debounce in the initial screen.', company: 'meta' },
+        { label: 'LeetCode: Meta screen', url: 'https://leetcode.com/discuss/post/1/', publisher: 'LeetCode', date: '2025-08', note: 'One account lists debounce in the initial screen.', company: 'meta' },
       ];
       const openTask = (extra: Record<string, unknown> = {}) => ({
         ...freeSibling(),
@@ -545,13 +545,13 @@ describe('CodingDetailComponent', () => {
 
         // The strip replaces the reports block, as on the lock page: no second, half-locked list of the same reports.
         expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
-        expect(hrefs(host)).not.toContain('https://frontendlead.com/discuss/t/1');
+        expect(hrefs(host)).not.toContain('https://leetcode.com/discuss/post/1/');
         expect(host.textContent).not.toContain('One account lists debounce in the initial screen.');
 
         (host.querySelector('[data-testid="company-strip-toggle"]') as HTMLButtonElement).click();
         fixture.detectChanges();
         expect(hrefs(strip)).toContain('https://www.teamblind.com/post/g');
-        expect(hrefs(strip)).not.toContain('https://frontendlead.com/discuss/t/1');
+        expect(hrefs(strip)).not.toContain('https://leetcode.com/discuss/post/1/');
         expect(host.querySelector('[data-testid="company-strip-row-meta"]')?.hasAttribute('inert')).toBeTrue();
         // The strip's Premium button carries its own context, so the funnel tells it from the lock page.
         const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
@@ -576,7 +576,7 @@ describe('CodingDetailComponent', () => {
         (host.querySelector('[data-testid="company-strip-toggle"]') as HTMLButtonElement).click();
         fixture.detectChanges();
         const strip = host.querySelector('[data-testid="company-strip"]');
-        expect(hrefs(strip)).toContain('https://frontendlead.com/discuss/t/1');
+        expect(hrefs(strip)).toContain('https://leetcode.com/discuss/post/1/');
         expect(strip?.querySelectorAll('.premium-locked').length).toBe(0);
         expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
       });
@@ -4792,9 +4792,9 @@ describe('CodingDetailComponent', () => {
 
   describe('question sources', () => {
     const sources = [{
-      label: 'PracHub: Waymo senior frontend interview experience, May 2026',
-      url: 'https://prachub.com/interview-experiences/waymo-senior-frontend-engineer',
-      publisher: 'PracHub',
+      label: 'Taro: Waymo senior frontend interview experience, May 2026',
+      url: 'https://www.jointaro.com/interviews/companies/waymo/experiences/senior-frontend-engineer/',
+      publisher: 'Taro',
       date: '2026-05',
       note: 'One self-reported senior loop.',
     }];
@@ -4848,7 +4848,7 @@ describe('CodingDetailComponent', () => {
       expect(component.locked()).toBeTrue();
       expect(host.querySelector('[data-testid="question-sources-compact"]')).toBeNull();
       expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
-      expect(host.textContent).not.toContain('PracHub');
+      expect(host.textContent).not.toContain('Taro: Waymo');
       expect(host.textContent).not.toContain('One self-reported senior loop.');
     });
   });

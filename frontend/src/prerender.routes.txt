@@ -93,6 +93,7 @@
 /companies/anduril/preview
 /companies/apple/preview
 /companies/binance/preview
+/companies/bloomberg/preview
 /companies/booking-com/preview
 /companies/bytedance/preview
 /companies/capital-one/preview
@@ -282,6 +283,7 @@
 /javascript/coding/js-create-deferred-promise
 /javascript/coding/js-create-lru-cache
 /javascript/coding/js-create-spy-function
+/javascript/coding/js-currency-conversion-rates
 /javascript/coding/js-currency-to-cents
 /javascript/coding/js-curry-function
 /javascript/coding/js-debounce
@@ -333,6 +335,7 @@
 /javascript/coding/js-k-diff-pairs-and-longest-run
 /javascript/coding/js-keypad-steps-and-square-points
 /javascript/coding/js-keypad-words-and-letter-case
+/javascript/coding/js-kv-store-transactions
 /javascript/coding/js-landing-and-meeting-times
 /javascript/coding/js-linked-list-merge-and-reverse
 /javascript/coding/js-linked-list-toolkit
@@ -344,6 +347,7 @@
 /javascript/coding/js-maze-path
 /javascript/coding/js-measure-duration
 /javascript/coding/js-median-of-array
+/javascript/coding/js-memoize-async-callback
 /javascript/coding/js-memoize-function
 /javascript/coding/js-merge-sorted-arrays
 /javascript/coding/js-min-stack-and-sort-a-stack

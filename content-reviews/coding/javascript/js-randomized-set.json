@@ -3,23 +3,23 @@
   "tech": "javascript",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "c7fedbbbfb94cb2c039e6e512242dc25c905e0be6f9b2e2a359d4d18b530a46a",
+  "hash": "32bf8620d675c3018a7f277b40a31deaf742ee0ca8231cf8414c1545ef0dfed0",
   "pageHash": "8f7e1a5f73e8a1eef625c82527d727e62222e9132f22bb244cc644c3f3dcbfee",
-  "checksHash": "0fd70a04109fa7447eba8920cc08cd5ec4e2b9e47c1eb7a4d9a93d4b47cbbda5",
+  "checksHash": "63792707d7461e9c6e9c3b376ea6faafc4fca7fec25da7b29bc6fb05a1cf0102",
   "reviewedAt": "2026-12-14",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
     "A3": "pass",
     "A4": "review",
-    "A5": "review",
+    "A5": "pass",
     "B1": "pass",
     "B2": "review",
     "B3": "pass",
     "B4": "review",
-    "B5": "pass",
+    "B5": "review",
     "C1": "pass",
     "C2": "pass",
     "C3": "pass",
@@ -33,11 +33,11 @@
   },
   "variants": {
     "A3": {
-      "count": 8,
-      "passedAllChecks": 8
+      "count": 10,
+      "passedAllChecks": 10
     },
     "A4": {
-      "count": 6,
+      "count": 7,
       "passedAllChecks": 3
     }
   },
@@ -48,5 +48,12 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14. A4: an epsilon nudge inside Math.floor(random() * size) stays untested. B2: the page states the swap-with-last order because the checks read positions. B4: the 100,000-value draw size is not on the page. B5: difficulty and minutes stay as set; no solver timing in this run. C4: the 100,000-draw check name does not say it measures scale.",
+    "B2": "Owner ended the fix rounds on 2026-12-14. A4: an epsilon nudge inside Math.floor(random() * size) stays untested. B2: the page states the swap-with-last order because the checks read positions. B4: the 100,000-value draw size is not on the page. B5: difficulty and minutes stay as set; no solver timing in this run. C4: the 100,000-draw check name does not say it measures scale.",
+    "B4": "Owner ended the fix rounds on 2026-12-14. A4: an epsilon nudge inside Math.floor(random() * size) stays untested. B2: the page states the swap-with-last order because the checks read positions. B4: the 100,000-value draw size is not on the page. B5: difficulty and minutes stay as set; no solver timing in this run. C4: the 100,000-draw check name does not say it measures scale.",
+    "B5": "Owner ended the fix rounds on 2026-12-14. A4: an epsilon nudge inside Math.floor(random() * size) stays untested. B2: the page states the swap-with-last order because the checks read positions. B4: the 100,000-value draw size is not on the page. B5: difficulty and minutes stay as set; no solver timing in this run. C4: the 100,000-draw check name does not say it measures scale.",
+    "C4": "Owner ended the fix rounds on 2026-12-14. A4: an epsilon nudge inside Math.floor(random() * size) stays untested. B2: the page states the swap-with-last order because the checks read positions. B4: the 100,000-value draw size is not on the page. B5: difficulty and minutes stay as set; no solver timing in this run. C4: the 100,000-draw check name does not say it measures scale."
   }
 }

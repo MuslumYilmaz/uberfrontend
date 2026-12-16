@@ -8,7 +8,7 @@
   "checksHash": "a7a5fb02de80e0bb59d6bb060bd61cacee31c37c6aa65aadc53a88422dde869f",
   "reviewedAt": "2026-12-14",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,10 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: a hasOwnProperty plain-object map, combining marks kept at both edges and linear follower arrays (timing only) stay untested. B1: both sonnet solvers pass; haiku fails the any-script letters rule, which the page states. C4: the edge-stripping and any-script checks bundle several cases.",
+    "B1": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: a hasOwnProperty plain-object map, combining marks kept at both edges and linear follower arrays (timing only) stay untested. B1: both sonnet solvers pass; haiku fails the any-script letters rule, which the page states. C4: the edge-stripping and any-script checks bundle several cases.",
+    "C4": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: a hasOwnProperty plain-object map, combining marks kept at both edges and linear follower arrays (timing only) stay untested. B1: both sonnet solvers pass; haiku fails the any-script letters rule, which the page states. C4: the edge-stripping and any-script checks bundle several cases."
   }
 }

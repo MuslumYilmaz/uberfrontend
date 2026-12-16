@@ -23,7 +23,7 @@ const DISNEY_D29_URL = `${DISNEY_TARO}/software-engineer-canada-september-1-2019
 const DISNEY_D29_LABEL = 'Public report: Taro full-stack software engineer loop, 2019';
 const DISNEY_DC8_URL =
   'https://prachub.com/interview-experiences/disney-seniorplus-lead-software-engineer-interview-experience-four-part-onsite-with-a-code-review-and-whiteboard-system-design';
-const DISNEY_DC8_LABEL = 'Public report: PracHub lead software engineer (frontend) loop, 2025';
+const DISNEY_DC8_LABEL = 'Public report: curated lead software engineer (frontend) loop, 2025';
 
 export const DISNEY_PREVIEW_TITLE = 'Disney Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const DISNEY_PREVIEW_H1 = 'Disney Frontend Interview Questions';
@@ -31,7 +31,7 @@ export const DISNEY_PREVIEW_DESCRIPTION =
   'Disney frontend interview: a live React round or a take-home and the code review after it, STAR behavioural rounds, AI limits and {#questions} reported questions.';
 export const DISNEY_PREVIEW_CANONICAL_PATH = '/companies/disney/preview';
 export const DISNEY_PREVIEW_TRUST_NOTE =
-  "Each question here traces back to a candidate's account on Taro, Blind or PracHub: most are reviews that Taro re-hosts in its own wording, and the PracHub account is one that PracHub curated and edited. We retell each one in our own words, staying close to what its account says: they are candidates' reports, not leaked material, and Disney has neither confirmed nor published any of them. FrontendAtlas wrote every answer guide. Read an account as a record of one team's loop in one year, not as a process Disney runs everywhere.";
+  "Each question here traces back to a candidate's account on Taro, Blind or a prep site: most are reviews that Taro re-hosts in its own wording, and the prep-site account is one that the site curated and edited. We retell each one in our own words, staying close to what its account says: they are candidates' reports, not leaked material, and Disney has neither confirmed nor published any of them. FrontendAtlas wrote every answer guide. Read an account as a record of one team's loop in one year, not as a process Disney runs everywhere.";
 
 export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'disney',
@@ -62,7 +62,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What the Disney accounts cover, and what to settle with your recruiter',
     paragraphs: [
-      'The {reports} public reports behind this guide are mostly anonymous reviews that Taro re-hosts in its own wording, from 2015 to 2025, many of them dated to a month rather than a day; the rest are Blind posts and comments from 2022 and 2025 and a 2025 lead account that PracHub curated and edited. Many come from full-stack or general software titles, some of them cited only for algorithm or behavioural questions; most are from 2022 or earlier, and where an account names a place it is mostly in the United States, with single accounts from the United Kingdom, Canada and China.',
+      'The {reports} public reports behind this guide are mostly anonymous reviews that Taro re-hosts in its own wording, from 2015 to 2025, many of them dated to a month rather than a day; the rest are Blind posts and comments from 2022 and 2025 and a 2025 lead account that a prep site curated and edited. Many come from full-stack or general software titles, some of them cited only for algorithm or behavioural questions; most are from 2022 or earlier, and where an account names a place it is mostly in the United States, with single accounts from the United Kingdom, Canada and China.',
       "Disney's own pages, {official} of them read for this guide, describe a recruiter screen, interviews with the hiring team and a selection step, and suggest STAR answers to behavioural questions; none describes an engineering round. They cannot tell you how your team interviews, so confirm with the recruiter which team it is, whether the coding stage is live or a take-home, who reviews it and whether AI is allowed, as Disney's tips page itself advises confirming what an interview will cover.",
     ],
   },
@@ -104,7 +104,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Where this comes from',
           value:
-            "Reviews re-posted on Taro from 2020 to 2024, a 2022 Blind post by a Disney Streaming Services candidate, a 2025 Blind comment and the 2025 PracHub lead account; each one is listed, with its date, in the closing source list.",
+            "Reviews re-posted on Taro from 2020 to 2024, a 2022 Blind post by a Disney Streaming Services candidate, a 2025 Blind comment and the 2025 curated lead account; each one is listed, with its date, in the closing source list.",
         },
       ],
       practiceLink: { label: "Rehearse a review on a teammate's fetch helper with the free async race debug", path: '/javascript/debug/js-debug-async-race' },
@@ -147,7 +147,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Sources',
           value:
-            "Disney Careers' Candidate Resources, the Life at Disney tips page and recruiter podcast, and the accounts on Taro, Blind and PracHub from 2016 to 2025 that this decoder names, each account dated in the closing source list.",
+            "Disney Careers' Candidate Resources, the Life at Disney tips page and recruiter podcast, and the accounts on Taro, Blind and a prep site from 2016 to 2025 that this decoder names, each account dated in the closing source list.",
         },
       ],
       practiceLink: { label: 'Build a bank of STAR stories with the free stories guide', path: '/guides/behavioral/stories' },
@@ -158,11 +158,11 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         questions: [
           { id: 'built-something-with-a-team', text: 'Tell us about a time you developed something with a team.', source: 'Taro, 2021' },
           { id: 'why-disney', text: 'Why do you want to work for Disney, or why are you applying to this job?', source: 'Taro, 2016 to 2020', kind: 'view' },
-          { id: 'stakeholder-management', text: 'Tell me about your stakeholder management experience.', source: 'PracHub, 2025' },
+          { id: 'stakeholder-management', text: 'Tell me about your stakeholder management experience.', source: 'Curated account, 2025' },
           { id: 'roadblock', text: 'What would you do when you hit a roadblock?', source: 'Taro, 2023', kind: 'approach' },
           { id: 'approach-to-other-projects', text: 'Talk about your approach to other projects, with a focus on state management.', source: 'Taro, 2021', kind: 'approach' },
           { id: 'previous-work', text: 'Tell us about your previous work experience and the projects you worked on.', source: 'Taro, 2019 to 2024' },
-          { id: 'working-style', text: 'What is your working style, and how do you collaborate?', source: 'PracHub, 2025', kind: 'view' },
+          { id: 'working-style', text: 'What is your working style, and how do you collaborate?', source: 'Curated account, 2025', kind: 'view' },
           { id: 'greatest-strengths', text: 'What are your greatest strengths?', source: 'Taro, 2024', kind: 'view' },
           { id: 'environment', text: 'What kind of environment do you thrive in?', source: 'Taro, 2023', kind: 'view' },
           { id: 'motivation-to-code', text: 'What is your motivation for learning to code?', source: 'Taro, 2022', kind: 'view' },
@@ -465,7 +465,7 @@ export const DISNEY_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real Disney interview questions?',
         answer:
-          "They come from candidates' accounts dated 2015 to 2025: reviews that Taro re-hosts, Blind posts and comments, and an account that PracHub curated. FrontendAtlas retells them in its own words, staying close to what each account says, and wrote the answer guides; Disney has confirmed none. A question from one team's loop may never come up in another's: a Disney Streaming Services employee wrote in 2022 that each team decides how it interviews.",
+          "They come from candidates' accounts dated 2015 to 2025: reviews that Taro re-hosts, Blind posts and comments, and an account that a prep site curated. FrontendAtlas retells them in its own words, staying close to what each account says, and wrote the answer guides; Disney has confirmed none. A question from one team's loop may never come up in another's: a Disney Streaming Services employee wrote in 2022 that each team decides how it interviews.",
       },
       {
         question: 'Will I get a take-home or a live coding round?',

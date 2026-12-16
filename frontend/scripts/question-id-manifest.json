@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T07:25:52.896Z",
+  "generatedAt": "2026-12-16T10:04:44.290Z",
   "entries": [
     {
       "tech": "angular",
@@ -1061,6 +1061,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-currency-conversion-rates",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-currency-to-cents",
       "file": "javascript/coding.json"
     },
@@ -1367,6 +1373,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-kv-store-transactions",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-landing-and-meeting-times",
       "file": "javascript/coding.json"
     },
@@ -1428,6 +1440,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-median-of-array",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-memoize-async-callback",
       "file": "javascript/coding.json"
     },
     {

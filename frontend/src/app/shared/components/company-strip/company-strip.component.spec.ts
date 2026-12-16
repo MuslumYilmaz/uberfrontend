@@ -52,7 +52,7 @@ const apple: TaskEvidenceCompany = { slug: 'apple', reports: [], set: { total: 7
 const meta: TaskEvidenceCompany = { slug: 'meta', reports: [], set: { total: 37 } };
 const waymo: TaskEvidenceCompany = {
   slug: 'waymo',
-  reports: [report('PracHub', '2026-05', 'https://prachub.com/waymo', 'One self-reported senior loop describes an onsite exercise to build an autocomplete with debouncing.')],
+  reports: [report('Candidate', '2026-05', 'https://prachub.com/waymo', 'One self-reported senior loop describes an onsite exercise to build an autocomplete with debouncing.')],
   set: { total: 9 },
 };
 const zalando: TaskEvidenceCompany = {
@@ -62,7 +62,7 @@ const zalando: TaskEvidenceCompany = {
 };
 const booking: TaskEvidenceCompany = {
   slug: 'booking-com',
-  reports: [report('enginebogie', '2023-05', 'https://enginebogie.com/booking', 'One account lists debounce or throttle as a required part of a typeahead round.')],
+  reports: [report('Candidate', '2023-05', 'https://enginebogie.com/booking', 'One account lists debounce or throttle as a required part of a typeahead round.')],
   set: { total: 9 },
 };
 
@@ -200,6 +200,13 @@ describe('CompanyStripComponent', () => {
     expect(text(footer)).toContain('Apple and Meta list this task in their sets; no public report names it there.');
     expect(Array.from(footer.querySelectorAll('a')).map(text)).toEqual(['Apple set, 71', 'Meta set, 37']);
     expect(text(footer)).toContain('they are not official questions');
+  });
+
+  it('names a competing prep site\'s report without linking to it', () => {
+    const { host } = render(debounce, { mode: 'member', expanded: true });
+    const waymoRow = strip(host)!.querySelector('[data-testid="company-strip-row-waymo"]')!;
+    expect(waymoRow.querySelector('a[href^="https://prachub.com"]')).toBeNull();
+    expect(text(waymoRow.querySelector('.company-strip__report'))).toBe('Candidate, May 2026');
   });
 
   it('a logo renders as an image and a company without one as its monogram', () => {

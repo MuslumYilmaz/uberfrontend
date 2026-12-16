@@ -4242,6 +4242,27 @@
     "assetRef": "questions/javascript/coding.json#js-object-create"
   },
   {
+    "id": "js-currency-conversion-rates",
+    "family": "question",
+    "title": "Currency Conversion over a Rate Graph",
+    "route": "/javascript/coding/js-currency-conversion-rates",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "8 euros. Write a RateGraph class that reads the list once and then converts any amount between two currencies, going against a rate with its inverse and chaining rates when no direct one exists.",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "hash-map",
+      "traversal",
+      "classes"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-currency-conversion-rates"
+  },
+  {
     "id": "js-curry-function",
     "family": "question",
     "title": "Curry Function",
@@ -6171,6 +6192,26 @@
     "assetRef": "questions/javascript/coding.json#js-k-diff-pairs-and-longest-run"
   },
   {
+    "id": "js-kv-store-transactions",
+    "family": "question",
+    "title": "Key-Value Store with Nested Transactions",
+    "route": "/javascript/coding/js-kv-store-transactions",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a key-value store with transactions that nest: set, get and delete, then begin, commit and rollback, where an inner commit merges into the transaction below and a delete hides a value until it rolls back.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-kv-store-transactions"
+  },
+  {
     "id": "js-keypad-steps-and-square-points",
     "family": "question",
     "title": "Keypad Steps and Square Detection",
@@ -6413,6 +6454,28 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-memoize-function"
+  },
+  {
+    "id": "js-memoize-async-callback",
+    "family": "question",
+    "title": "Memoize an Async Function: Callbacks, Then Promises",
+    "route": "/javascript/coding/js-memoize-async-callback",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Memoize an async function twice: first for Node-style callbacks, where callers that arrive mid-run wait and successes are cached, then for promises, where callers share one promise and rejections are forgotten.",
+    "tags": [
+      "async",
+      "callbacks",
+      "promises",
+      "memoization",
+      "caching",
+      "closure"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-memoize-async-callback"
   },
   {
     "id": "js-merge-sorted-arrays",

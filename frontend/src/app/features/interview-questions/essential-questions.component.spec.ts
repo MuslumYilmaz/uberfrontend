@@ -24,25 +24,7 @@ describe('EssentialQuestionsComponent', () => {
                     title: 'FrontendAtlas Essential 60',
                     description: 'Curated shortlist.',
                     updatedAt: '2026-04-23',
-                    benchmarkSources: [
-                      { label: 'GreatFrontEnd GFE 75', url: 'https://www.greatfrontend.com/interviews/gfe75' },
-                      {
-                        label: 'Front End Interview Handbook: JavaScript coding',
-                        url: 'https://www.frontendinterviewhandbook.com/coding/javascript-utility-function',
-                      },
-                      {
-                        label: 'Front End Interview Handbook: UI machine coding',
-                        url: 'https://www.frontendinterviewhandbook.com/coding/build-front-end-user-interfaces',
-                      },
-                      {
-                        label: 'Front End Interview Handbook: frontend system design',
-                        url: 'https://www.frontendinterviewhandbook.com/front-end-system-design',
-                      },
-                      {
-                        label: 'BFE JavaScript questions',
-                        url: 'https://bigfrontend.dev/problem?sort=oldest&tags=JavaScript',
-                      },
-                    ],
+                    benchmarkSources: [],
                     items: [],
                   },
                   items: [
@@ -207,17 +189,14 @@ describe('EssentialQuestionsComponent', () => {
     expect(text).toContain('compact, curated practice list');
     expect(text).toContain('Why these 60?');
     expect(text).toContain('How to use Essential 60');
-    expect(text).toContain('Coverage references (5)');
-    expect(text).toContain(
-      'These references informed topic coverage; they do not verify company provenance or a numeric score.',
-    );
+    expect(text).not.toContain('Coverage references');
+    expect(host.querySelector('[data-testid="essential-coverage-references"]')).toBeNull();
     expect(text).toContain('7-day refresh');
     expect(text).toContain('14-day practice loop');
     expect(text).toContain('30-day baseline');
     expect(text).toContain('Essential 60 FAQ');
     expect(text.indexOf('Why these 60?')).toBeLessThan(text.indexOf('Sections'));
     expect(text.indexOf('How to use Essential 60')).toBeLessThan(text.indexOf('Sections'));
-    expect(text.indexOf('Coverage references (5)')).toBeLessThan(text.indexOf('Sections'));
 
     const groups = Array.from(host.querySelectorAll('[data-testid^="essential-group-"]')) as HTMLElement[];
     expect(groups.map((group) => group.getAttribute('data-testid'))).toEqual([
@@ -226,21 +205,6 @@ describe('EssentialQuestionsComponent', () => {
       'essential-group-system-design',
     ]);
 
-    const referenceLinks = Array.from(
-      host.querySelectorAll('[data-testid="essential-coverage-references"] a'),
-    ) as HTMLAnchorElement[];
-    expect(referenceLinks.length).toBe(5);
-    expect(referenceLinks.map((link) => link.getAttribute('href'))).toEqual([
-      'https://www.greatfrontend.com/interviews/gfe75',
-      'https://www.frontendinterviewhandbook.com/coding/javascript-utility-function',
-      'https://www.frontendinterviewhandbook.com/coding/build-front-end-user-interfaces',
-      'https://www.frontendinterviewhandbook.com/front-end-system-design',
-      'https://bigfrontend.dev/problem?sort=oldest&tags=JavaScript',
-    ]);
-    for (const link of referenceLinks) {
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
-    }
 
     const freeRow = host.querySelector('[data-testid="essential-row-js-debounce"]') as HTMLElement;
     const premiumRow = host.querySelector('[data-testid="essential-row-ui-debounced-search"]') as HTMLElement;

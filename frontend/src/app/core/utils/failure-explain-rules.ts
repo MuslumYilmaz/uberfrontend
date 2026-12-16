@@ -10625,7 +10625,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks send updates out of order and correct prices that were already counted, then read latest, high, low and symbols.'),
       actions: [
         'Keep each exact time and each price as given, never rounded, and let latest follow the greatest time, not the update received last, even when every time is negative.',
-        'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts.',
+        'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts. Keep that cheap when correction after correction lowers the highest price.',
         'Check every argument before storing anything, with typeof rather than Number, so null, true or [] is no time; accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
       ],
       confidence: 0.84,
@@ -10807,7 +10807,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Start with insert and size',
       why: buildProgressAwareWhy(snapshot, 'insert and remove return whether the set changed, and getRandom reads a position chosen by the random source.'),
       actions: [
-        'Store the random source, or Math.random when none is given, and throw a TypeError when it is not a function, 0, \'\', false and NaN included.',
+        'Store the random source, or Math.random when none is given, and call it on every pick. Throw a TypeError when it is not a function, 0, \'\', false and NaN included.',
         'Keep the values in an array and their positions in a Map, and make insert and size work first.',
         'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast, for strings as well as numbers.',
       ],
@@ -10939,6 +10939,114 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Make .search controlled and filter the rows by symbol or name.',
         'Keep the watched symbols in App and pass watched and onToggle to each InstrumentRow.',
         'Then take the change request: the ordered list, Clear, and saving in localStorage.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-currency-conversion-rates-rules',
+    questionId: 'js-currency-conversion-rates',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-conversion-rates-rules',
+      title: 'Fewest conversions first, ties to the rate listed first',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks compare short and long paths, repeat a pair of currencies, run through cycles, and change the input after the graph is built.'),
+      actions: [
+        'Visit currencies in order of the number of conversions from the source, and stop the first time you reach the target. A path you find first is not always the shortest.',
+        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction. Remember which currencies you reached, so a cycle cannot keep you searching.',
+        'Return the amount for a currency to itself before any other check, keep 0 as 0, and copy what you need from the list in the constructor.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-currency-conversion-rates-default',
+    questionId: 'js-currency-conversion-rates',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-conversion-rates-default',
+      title: 'Start with one direct rate',
+      why: buildProgressAwareWhy(snapshot, 'Each rate joins two currencies, and you can use it in either direction: forwards with the rate, backwards with 1 / rate.'),
+      actions: [
+        'In the constructor, record for each currency which currencies it converts to directly, and at what rate, in both directions. A Map takes any string as a key; a plain object does not.',
+        'In convert, start from the source currency and multiply the rates along the way until you reach the target.',
+        'Return null when the target cannot be reached, or when a currency appears in no rate.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-kv-store-transactions-rules',
+    questionId: 'js-kv-store-transactions',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kv-store-transactions-rules',
+      title: 'A commit belongs to the transaction below; a delete must hide what is below',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks nest transactions, commit an inner one and roll back the outer one, and delete keys that still have values further down.'),
+      actions: [
+        'After an inner commit, the outer transaction still owns those changes: rolling the outer one back must undo them as well.',
+        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through; at the outermost commit, a recorded delete removes the key.',
+        'Ask whether a key is present, not whether its value is truthy, and return false from commit and rollback when nothing is open.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kv-store-transactions-default',
+    questionId: 'js-kv-store-transactions',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kv-store-transactions-default',
+      title: 'Get set, get and delete right first',
+      why: buildProgressAwareWhy(snapshot, 'Before any transaction, the store is a plain key-value map. Transactions then add a record of changes on top of it.'),
+      actions: [
+        'Keep the data in a Map: any string is a key, and a plain object already has constructor and __proto__.',
+        'Make delete return whether the key had a value, and get return undefined for a missing key.',
+        'Then give each transaction its own record of the keys it changed, kept in a stack.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-memoize-async-callback-rules',
+    questionId: 'js-memoize-async-callback',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['calls fn once', 'answers later calls', 'never runs a callback', 'gives an error', 'keys calls', 'same promise', 'rejects every', 'own cache']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-memoize-async-callback-rules',
+      title: 'One run per key, successes cached, callbacks always later',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks call the memoized function several times while fn is still running, finish fn by hand, and read when and in which order each callback runs.'),
+      actions: [
+        'Remember a run that has started, not only its result, so callers that arrive during the run wait for it instead of starting another one.',
+        'Ask whether a key is cached, not whether its value is truthy, and keep errors and rejections out of the cache.',
+        'Make every callback run after the call that registered it has returned, cached or not. Keep the cache inside each memoized function.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-memoize-async-callback-default',
+    questionId: 'js-memoize-async-callback',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-memoize-async-callback-default',
+      title: 'Start with the key and one run',
+      why: buildProgressAwareWhy(snapshot, 'The last argument of a part 1 call is the callback; everything before it makes up the key.'),
+      actions: [
+        'Split the callback off the arguments and key the call by JSON.stringify of the rest.',
+        'Call fn with the arguments and a callback of your own, and pass its outcome on.',
+        'Return both functions on the default object, as the starter does.',
       ],
       confidence: 0.7,
     }),

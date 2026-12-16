@@ -479,18 +479,13 @@ test.describe('production/SSR public remediation smoke', () => {
     );
     expect(bodyText).toContain('Updated April 23, 2026');
     expect(bodyText).toContain('FrontendAtlas Editorial');
-    expect(bodyText).toContain('Coverage references (5)');
-    expect(bodyText).toContain(COVERAGE_REFERENCE_DISCLAIMER);
+    expect(bodyText).not.toContain('Coverage references');
+    expect(bodyText).not.toContain(COVERAGE_REFERENCE_DISCLAIMER);
     expect(bodyText).not.toContain('Updated May 21, 2026');
     expect(bodyText).not.toContain('reference surfaces checked');
     assertNoQuestionScoreOrCompanyBadge(bodyText, '/interview-questions/essential');
 
-    const references = page.getByTestId('essential-coverage-references').locator('a');
-    await expect(references).toHaveCount(5);
-    const referenceUrls = await references.evaluateAll((links) =>
-      links.map((link) => link.getAttribute('href') || ''),
-    );
-    expect(referenceUrls.every((url) => url.startsWith('https://'))).toBe(true);
+    await expect(page.getByTestId('essential-coverage-references')).toHaveCount(0);
     await expect(page.locator('[data-testid^="essential-group-"]')).not.toHaveCount(0);
     const essentialGroupsText = normalizeText(
       (await page.locator('[data-testid^="essential-group-"]').allInnerTexts()).join(' '),

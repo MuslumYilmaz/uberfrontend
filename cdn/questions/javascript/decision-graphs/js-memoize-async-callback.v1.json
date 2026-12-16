@@ -1,0 +1,139 @@
+{
+  "questionId": "js-memoize-async-callback",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function memoizeAsync(fn) {\n  const results = new Map();\n  // The callbacks waiting for a call that is still running, by key.\n  const waiting = new Map();\n\n  return function memoized(...argsAndCallback) {\n    const callback = argsAndCallback[argsAndCallback.length - 1];\n    const args = argsAndCallback.slice(0, -1);\n    const key = JSON.stringify(args);\n\n    if (results.has(key)) {\n      const result = results.get(key);\n      queueMicrotask(() => callback(null, result));\n      return;\n    }\n    if (waiting.has(key)) {\n      waiting.get(key).push(callback);\n      return;\n    }\n\n    waiting.set(key, [callback]);\n    let insideCall = true;\n    fn(...args, (error, result) => {\n      const deliver = () => {\n        const callbacks = waiting.get(key);\n        waiting.delete(key);\n        const failed = error !== null && error !== undefined;\n        if (!failed) {\n          results.set(key, result);\n        }\n        for (const waiter of callbacks) {\n          if (failed) {\n            waiter(error);\n          } else {\n            waiter(null, result);\n          }\n        }\n      };\n      if (insideCall) {\n        queueMicrotask(deliver);\n      } else {\n        deliver();\n      }\n    });\n    insideCall = false;\n  };\n}\n\nfunction memoizePromise(fn) {\n  const promises = new Map();\n\n  return function memoized(...args) {\n    const key = JSON.stringify(args);\n    if (!promises.has(key)) {\n      const promise = fn(...args);\n      promises.set(key, promise);\n      promise.catch(() => {\n        if (promises.get(key) === promise) {\n          promises.delete(key);\n        }\n      });\n    }\n    return promises.get(key);\n  };\n}\n\nconst memoize = { memoizeAsync, memoizePromise };\nexport default memoize;\n",
+      "nodes": [
+        {
+          "id": "d1-key-by-json",
+          "title": "Key by the JSON of the arguments",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "    const key = JSON.stringify(args);"
+          },
+          "why": "JSON.stringify keeps types and argument boundaries, so 1 and '1', or ('a,b') and ('a', 'b'), stay apart, while two objects with the same content share a key.",
+          "alternative": "args.join(',') or String(args).",
+          "tradeoff": "Cheaper, but different calls collide."
+        },
+        {
+          "id": "d2-cached-in-a-microtask",
+          "title": "Deliver a cached result in a microtask",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "queueMicrotask(() => callback(null, result));"
+          },
+          "why": "A callback that sometimes runs inside the call and sometimes later makes the caller's code run in two different orders. A microtask keeps it always after the call returns, at almost no delay.",
+          "alternative": "Call the callback at once.",
+          "tradeoff": "Faster by a tick, but the order now depends on whether the result was cached."
+        },
+        {
+          "id": "d3-join-the-waiting-list",
+          "title": "Later callers join the waiting list",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "waiting.get(key).push(callback);"
+          },
+          "why": "A run is already on its way, so the caller only needs to hear its outcome. The list keeps arrival order, which is the order of delivery.",
+          "alternative": "Start another run of fn.",
+          "tradeoff": "Simpler, but defeats the point of memoizing slow work."
+        },
+        {
+          "id": "d4-cache-only-successes",
+          "title": "Cache successes only",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "results.set(key, result);"
+          },
+          "why": "An error is often temporary, so the waiters get it and the next call tries again. results.has() rather than a truthiness test keeps 0 and undefined cached.",
+          "alternative": "Cache the whole outcome, error included.",
+          "tradeoff": "One failure would then be served forever."
+        },
+        {
+          "id": "d5-never-inside-the-call",
+          "title": "Defer delivery when fn calls back at once",
+          "anchor": {
+            "lineStart": 40,
+            "lineEnd": 40,
+            "snippet": "queueMicrotask(deliver);"
+          },
+          "why": "insideCall is true while fn runs synchronously, so a callback fn calls immediately is delivered in a microtask, like a cached one.",
+          "alternative": "Always deliver at once.",
+          "tradeoff": "Correct for fn that is truly async, but a synchronous fn would run callbacks inside the call."
+        },
+        {
+          "id": "d6-cache-the-promise",
+          "title": "Cache the promise, not its value",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "promises.set(key, promise);"
+          },
+          "why": "The promise exists as soon as fn is called, so every caller during the run gets the same one, and after it settles it still answers with the value.",
+          "alternative": "Await the value and cache it.",
+          "tradeoff": "Callers that arrive during the run would start their own runs."
+        },
+        {
+          "id": "d7-evict-only-the-same-promise",
+          "title": "Evict a rejected promise only if it is still cached",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "if (promises.get(key) === promise) {"
+          },
+          "why": "The handler runs after the rejection; by then a newer call may have started a fresh run under the same key. The identity check leaves that one alone. The catch also handles the rejection, so it is never reported as unhandled.",
+          "alternative": "Delete the key unconditionally.",
+          "tradeoff": "Can drop a newer, healthy run from the cache."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function memoizePromise(fn) {\n  const promises = new Map();\n\n  return function memoized(...args) {\n    const key = JSON.stringify(args);\n    let promise = promises.get(key);\n    if (promise === undefined) {\n      promise = fn(...args);\n      promises.set(key, promise);\n      promise.then(undefined, () => {\n        if (promises.get(key) === promise) {\n          promises.delete(key);\n        }\n      });\n    }\n    return promise;\n  };\n}\n\n// Part 1 on top of part 2: wrap fn in a promise, then hand each caller's callback to that shared promise.\nfunction memoizeAsync(fn) {\n  const shared = memoizePromise(\n    (...args) =>\n      new Promise((resolve, reject) => {\n        fn(...args, (error, result) => {\n          if (error !== null && error !== undefined) {\n            reject(error);\n          } else {\n            resolve(result);\n          }\n        });\n      }),\n  );\n\n  return function memoized(...argsAndCallback) {\n    const callback = argsAndCallback[argsAndCallback.length - 1];\n    shared(...argsAndCallback.slice(0, -1)).then(\n      (result) => callback(null, result),\n      (error) => callback(error),\n    );\n  };\n}\n\nconst memoize = { memoizeAsync, memoizePromise };\nexport default memoize;\n",
+      "nodes": [
+        {
+          "id": "d1-promise-version-first",
+          "title": "Write the promise version first",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "promises.set(key, promise);"
+          },
+          "why": "Caching promises already gives sharing, caching and eviction, so part 1 can reuse it.",
+          "alternative": "Two independent implementations.",
+          "tradeoff": "Each part is self-contained, but the waiting and eviction rules are written twice."
+        },
+        {
+          "id": "d2-wrap-fn-in-a-promise",
+          "title": "Turn the callback API into a promise",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "reject(error);"
+          },
+          "why": "A small wrapper rejects on an error and resolves otherwise, so the callback function looks like a promise function to the cache.",
+          "alternative": "A promisify helper.",
+          "tradeoff": "The same thing, written once for any callback function."
+        },
+        {
+          "id": "d3-callbacks-through-then",
+          "title": "Attach each callback with then",
+          "anchor": {
+            "lineStart": 38,
+            "lineEnd": 38,
+            "snippet": "(result) => callback(null, result),"
+          },
+          "why": "Promise reactions always run asynchronously and in the order they were attached, which is exactly the delivery rule of part 1.",
+          "alternative": "Keep a waiting list by hand.",
+          "tradeoff": "More control, more code."
+        }
+      ]
+    }
+  }
+}

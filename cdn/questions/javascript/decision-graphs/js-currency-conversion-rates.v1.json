@@ -1,0 +1,115 @@
+{
+  "questionId": "js-currency-conversion-rates",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default class RateGraph {\n  #neighbours = new Map();\n\n  constructor(rates) {\n    for (const [from, to, rate] of rates) {\n      this.#link(from, to, rate);\n      this.#link(to, from, 1 / rate);\n    }\n  }\n\n  #link(from, to, rate) {\n    let list = this.#neighbours.get(from);\n    if (list === undefined) {\n      list = [];\n      this.#neighbours.set(from, list);\n    }\n    list.push([to, rate]);\n  }\n\n  convert(amount, from, to) {\n    if (from === to) {\n      return amount;\n    }\n    if (!this.#neighbours.has(from) || !this.#neighbours.has(to)) {\n      return null;\n    }\n    const factor = new Map([[from, 1]]);\n    const queue = [from];\n    for (let head = 0; head < queue.length; head++) {\n      const currency = queue[head];\n      for (const [next, rate] of this.#neighbours.get(currency)) {\n        if (factor.has(next)) {\n          continue;\n        }\n        factor.set(next, factor.get(currency) * rate);\n        if (next === to) {\n          return amount * factor.get(next);\n        }\n        queue.push(next);\n      }\n    }\n    return null;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-both-directions",
+          "title": "Store both directions of every rate",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "this.#link(to, from, 1 / rate);"
+          },
+          "why": "Going against a rate uses its inverse, so storing both directions once lets every search walk the graph either way without looking rates up again.",
+          "alternative": "Store each rate once and check both ends of every rate during the search.",
+          "tradeoff": "Half the memory, but each step of the search has to scan every rate."
+        },
+        {
+          "id": "d2-lists-in-input-order",
+          "title": "Keep each currency's neighbours in a list, in input order",
+          "anchor": {
+            "lineStart": 17,
+            "lineEnd": 17,
+            "snippet": "list.push([to, rate]);"
+          },
+          "why": "The search meets neighbours in the order of the list, so of two equally short paths it keeps the one whose rate comes first, which is the tie rule. A list also keeps two rates between the same pair.",
+          "alternative": "A Map from neighbour to rate.",
+          "tradeoff": "One lookup per pair, but a later rate between the same pair overwrites the one listed first."
+        },
+        {
+          "id": "d3-same-currency-first",
+          "title": "Answer a currency to itself before anything else",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "if (from === to) {"
+          },
+          "why": "Converting a currency to itself needs no rate, so it returns the amount even for a currency the graph has never seen.",
+          "alternative": "Check that both currencies are known first.",
+          "tradeoff": "A currency missing from the list would then return null even to itself."
+        },
+        {
+          "id": "d4-breadth-first",
+          "title": "Search breadth first, with an index into the queue",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "for (let head = 0; head < queue.length; head++) {"
+          },
+          "why": "Breadth-first search reaches currencies in order of the number of conversions, so the first time it reaches the target it has a shortest path. Reading the queue with an index avoids the cost of shift().",
+          "alternative": "A depth-first search.",
+          "tradeoff": "Less memory, but the first path it finds can be much longer than the shortest."
+        },
+        {
+          "id": "d5-mark-on-first-reach",
+          "title": "Keep the first factor found for each currency",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "if (factor.has(next)) {"
+          },
+          "why": "A currency reached once is never queued again, which ends cycles and keeps the path found first. The factor Map is the visited set and the running product in one.",
+          "alternative": "Mark a currency when it leaves the queue.",
+          "tradeoff": "A currency can then be queued several times, and the path that wins is no longer the first one found."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default class RateGraph {\n  #neighbours = new Map();\n  #factorsBySource = new Map();\n\n  constructor(rates) {\n    for (const [from, to, rate] of rates) {\n      this.#link(from, to, rate);\n      this.#link(to, from, 1 / rate);\n    }\n  }\n\n  #link(from, to, rate) {\n    let list = this.#neighbours.get(from);\n    if (list === undefined) {\n      list = [];\n      this.#neighbours.set(from, list);\n    }\n    list.push([to, rate]);\n  }\n\n  convert(amount, from, to) {\n    if (from === to) {\n      return amount;\n    }\n    let factors = this.#factorsBySource.get(from);\n    if (factors === undefined) {\n      factors = this.#searchFrom(from);\n      this.#factorsBySource.set(from, factors);\n    }\n    const factor = factors.get(to);\n    return factor === undefined ? null : amount * factor;\n  }\n\n  #searchFrom(source) {\n    const factors = new Map([[source, 1]]);\n    const queue = [source];\n    for (let head = 0; head < queue.length; head++) {\n      const currency = queue[head];\n      for (const [next, rate] of this.#neighbours.get(currency) ?? []) {\n        if (!factors.has(next)) {\n          factors.set(next, factors.get(currency) * rate);\n          queue.push(next);\n        }\n      }\n    }\n    return factors;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-cache-per-source",
+          "title": "Cache one search per source currency",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "this.#factorsBySource.set(from, factors);"
+          },
+          "why": "One search from a currency gives the factor to every currency it can reach, so every later conversion from that source is one lookup.",
+          "alternative": "Search again for each conversion, as in approach 1.",
+          "tradeoff": "No memory beyond the graph, but each conversion pays for a search."
+        },
+        {
+          "id": "d2-search-everything",
+          "title": "Let the search run to the end",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "for (const [next, rate] of this.#neighbours.get(currency) ?? []) {"
+          },
+          "why": "The cached search does not stop at one target, so it covers every currency in the source's group. An unknown source has no neighbours and caches a Map holding only itself.",
+          "alternative": "Stop at the target and cache partial results.",
+          "tradeoff": "Faster first answers, but the cache then has to remember where each search stopped."
+        },
+        {
+          "id": "d3-null-for-no-path",
+          "title": "Tell a missing path from a zero amount",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "return factor === undefined ? null : amount * factor;"
+          },
+          "why": "Checking for undefined keeps an amount of 0 as 0; only a currency the search never reached returns null.",
+          "alternative": "return amount * factor || null.",
+          "tradeoff": "Shorter, but 0 becomes null."
+        }
+      ]
+    }
+  }
+}

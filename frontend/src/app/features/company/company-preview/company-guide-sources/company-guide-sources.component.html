@@ -41,7 +41,7 @@
         @for (row of sources(); track row.url) {
           <li>
             <p class="guide-sources__label">
-              @if (viewer() === 'guest') {
+              @if (viewer() === 'guest' || !linked(row.url)) {
                 {{ row.label }}
               } @else {
                 <a [href]="row.url" target="_blank" [attr.rel]="rel(row)">{{ row.label }}</a>
