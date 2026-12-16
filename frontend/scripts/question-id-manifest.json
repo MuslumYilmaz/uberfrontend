@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T16:27:42.760Z",
+  "generatedAt": "2026-12-15T19:17:43.484Z",
   "entries": [
     {
       "tech": "angular",
@@ -1452,6 +1452,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-named-task-scheduler",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-nested-list-iterator",
       "file": "javascript/coding.json"
     },
     {

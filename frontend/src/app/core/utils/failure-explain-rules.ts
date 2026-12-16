@@ -11253,6 +11253,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-nested-list-iterator-rules',
+    questionId: 'js-nested-list-iterator',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty lists', 'hasNext however often', 'next alone', 'RangeError', '1,000 levels', 'unchanged', 'frozen', 'two iterators', 'read inside a list', '0 and negative', 'not an array']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-iterator-rules',
+      title: 'Let hasNext find the next integer without taking it',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks call hasNext several times in a row, call next without hasNext, put empty lists at the very end, read past the end, reuse or freeze the input, or watch for lists read too early.'),
+      actions: [
+        'Make hasNext move past finished and empty lists until an integer is next, then stop in front of it without taking it; use a loop for the empty lists, not one recursive call per list. If you keep a value ahead, mark it with a flag, not its truthiness, so 0 counts.',
+        'Have next call hasNext itself, and throw a RangeError, never return undefined, when no integer is left.',
+        'Keep your own positions or stack per instance and only read the input: no shift, splice or pop on the caller\'s lists, and no copy or flatten of the whole input in the constructor.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-iterator-default',
+    questionId: 'js-nested-list-iterator',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-iterator-default',
+      title: 'Walk the lists depth-first, one integer at a time',
+      why: buildProgressAwareWhy(snapshot, 'next returns the integers in the order they are written, left to right through every level; hasNext says whether one is left.'),
+      actions: [
+        'Remember where you are in each list on the way down to the current integer, so you can come back up when an inner list ends.',
+        'Treat an element as a list when Array.isArray says so, and as an integer otherwise.',
+        'Throw a TypeError from the constructor when the input is not an array.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

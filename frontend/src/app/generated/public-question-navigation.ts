@@ -1552,6 +1552,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Nested List Iterator: Lazy hasNext and next over Nested Integers",
+    "route": "/javascript/coding/js-nested-list-iterator",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Next Greater Element and Daily Temperatures",
     "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
     "access": "free"

@@ -1,0 +1,55 @@
+{
+  "id": "js-nested-list-iterator",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "7bbd9eb77ae1613b7c4bc1c24af0559bf8365ee37ddfd71b12f34aeb300eb89e",
+  "pageHash": "3acf5bf0e64dd7c6e968d0e13e44efb66e3def4d3308188d88ec17a4a5214a7c",
+  "checksHash": "756bb2a6183c60156c28ef444419ef0a7a2fc4f95d87cb166396494bb35ff8f2",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 1,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner accepts an edge case: an iterator that flattens one whole top-level element when it reaches it still returns every integer in order and passes the laziness test, because the watched lists sit at the top level. It reads a few elements early but gives the right results; every other rule is tested and all three solvers passed 14/14."
+  }
+}

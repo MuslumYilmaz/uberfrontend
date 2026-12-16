@@ -6544,6 +6544,28 @@
     "assetRef": "questions/javascript/coding.json#js-named-task-scheduler"
   },
   {
+    "id": "js-nested-list-iterator",
+    "family": "question",
+    "title": "Nested List Iterator: Lazy hasNext and next over Nested Integers",
+    "route": "/javascript/coding/js-nested-list-iterator",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write a NestedIterator class over a list of integers in which any element can itself be a list, nested to any depth.",
+    "tags": [
+      "classes",
+      "iteration",
+      "recursion",
+      "traversal",
+      "arrays",
+      "flatten"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-nested-list-iterator"
+  },
+  {
     "id": "js-next-greater-and-daily-temperatures",
     "family": "question",
     "title": "Next Greater Element and Daily Temperatures",
