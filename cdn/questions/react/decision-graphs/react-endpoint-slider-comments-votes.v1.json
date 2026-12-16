@@ -87,7 +87,7 @@
             "lineEnd": 236,
             "snippet": "window.localStorage.setItem(REACTIONS_KEY, JSON.stringify(next));"
           },
-          "why": "Saving the whole map after each click keeps storage and state the same, and the lazy initial state reads it back on mount.",
+          "why": "Saving the whole map after each click keeps storage and state the same, so a choice on the second photo keeps the first photo's choice in storage, and the lazy initial state reads it back on mount.",
           "alternative": "Save in an effect on reactions.",
           "tradeoff": "The effect also runs on mount and writes back what it just read; harmless, but writing in the handler says when it happens."
         },
@@ -99,7 +99,7 @@
             "lineEnd": 239,
             "snippet": "const vote = (id: string, value: 1 | -1) => setVotes((all) => ({ ...all, [id]: value }));"
           },
-          "why": "One person has at most one vote per comment. Setting 1 or -1 makes a double click land on the same value instead of counting twice.",
+          "why": "One person has at most one vote per comment. Setting 1 or -1 makes a double click land on the same value instead of counting twice, and switching from up to down moves the score by two.",
           "alternative": "Add one to a counter per click.",
           "tradeoff": "Every extra click changes the score and the ranking."
         },
@@ -111,7 +111,7 @@
             "lineEnd": 151,
             "snippet": ".sort((a, b) => b.score - a.score || a.order - b.order);"
           },
-          "why": "The index in the server list is the posting order, so equal scores keep it and the list does not reshuffle on every render.",
+          "why": "The index in the server list is the posting order, so equal scores keep it and the list does not reshuffle on every render. Top 3 is the first three of this ranked list, not the first three posted.",
           "alternative": "Sort by score alone.",
           "tradeoff": "Array sort is stable, but an explicit tie rule says what is meant and survives a list rebuilt in another order."
         },

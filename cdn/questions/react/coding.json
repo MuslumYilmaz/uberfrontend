@@ -54445,7 +54445,7 @@
       },
       {
         "id": "ds-navigation",
-        "name": "Previous and Next move one photo, are disabled at the ends, and the arrow keys move a focused slider",
+        "name": "Previous and Next move one photo, are disabled at the ends, and the arrow keys do the same only while the slider has focus",
         "steps": [
           {
             "type": "waitForText",
@@ -54496,6 +54496,19 @@
           {
             "type": "focus",
             "selector": ".slider"
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6"
           },
           {
             "type": "key",
@@ -54575,6 +54588,23 @@
             "type": "expectText",
             "selector": ".slide-caption",
             "text": "Berry tart"
+          },
+          {
+            "type": "focus",
+            "selector": ".comment-input"
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6"
           }
         ]
       },
@@ -54965,7 +54995,7 @@
       },
       {
         "id": "ds-reactions",
-        "name": "Like and Dislike are one choice per photo, clicking the active one clears it, and every change is saved",
+        "name": "Like and Dislike are one choice per photo, clicking the active one clears it, and every change saves the choices of all photos",
         "steps": [
           {
             "type": "waitForText",
@@ -55063,6 +55093,50 @@
             "selector": ".dislike",
             "attribute": "aria-pressed",
             "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".like"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"like\"}"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".dislike"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"like\",\"p2\":\"dislike\"}"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "true"
           }
         ]
       },
@@ -55140,7 +55214,7 @@
       },
       {
         "id": "ds-comment-votes",
-        "name": "Comments sort by score with ties in posting order, a vote counts once, and Top 3 only shows three",
+        "name": "Comments sort by score with ties in posting order, a vote counts once and can switch, and Top 3 shows the three highest",
         "steps": [
           {
             "type": "waitForText",
@@ -55257,6 +55331,52 @@
           },
           {
             "type": "click",
+            "selector": ".vote-up",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 0,
+            "text": "4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "click",
+            "selector": ".vote-down",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "The steamer looks great."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 3,
+            "text": "A bit too doughy."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 3,
+            "text": "0"
+          },
+          {
+            "type": "click",
             "selector": ".top-only"
           },
           {
@@ -55268,19 +55388,25 @@
             "type": "expectText",
             "selector": ".comment-text",
             "index": 0,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
             "text": "Good with chili oil."
           },
           {
             "type": "expectText",
             "selector": ".comment-text",
             "index": 2,
-            "text": "A bit too doughy."
+            "text": "The steamer looks great."
           }
         ]
       },
       {
         "id": "ds-autoplay",
-        "name": "Autoplay moves on every AUTOPLAY_MS, waits while the comment box has focus, and stops on Pause and on the last photo",
+        "name": "Autoplay moves on one photo every AUTOPLAY_MS, not sooner, waits while the comment box has focus, and stops on Pause and on the last photo",
         "steps": [
           {
             "type": "waitForText",
@@ -55296,6 +55422,15 @@
             "type": "expectText",
             "selector": ".autoplay",
             "text": "Pause"
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6"
           },
           {
             "type": "waitForText",
