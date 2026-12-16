@@ -51,7 +51,7 @@
             "lineEnd": 29,
             "snippet": "results.set(key, result);"
           },
-          "why": "An error is often temporary, so the waiters get it and the next call tries again. results.has() rather than a truthiness test keeps 0 and undefined cached.",
+          "why": "An error is often temporary, so the waiters get it and the next call tries again. An error of null or undefined means success. A failure forgets only its own key, so other keys, cached or still running, are untouched. results.has() rather than a truthiness test keeps 0 and undefined cached.",
           "alternative": "Cache the whole outcome, error included.",
           "tradeoff": "One failure would then be served forever."
         },
@@ -117,7 +117,7 @@
             "lineEnd": 27,
             "snippet": "reject(error);"
           },
-          "why": "A small wrapper rejects on an error and resolves otherwise, so the callback function looks like a promise function to the cache.",
+          "why": "A small wrapper rejects when the error is neither null nor undefined and resolves otherwise, so the callback function looks like a promise function to the cache.",
           "alternative": "A promisify helper.",
           "tradeoff": "The same thing, written once for any callback function."
         },

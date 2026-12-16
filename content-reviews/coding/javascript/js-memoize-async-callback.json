@@ -1,0 +1,52 @@
+{
+  "id": "js-memoize-async-callback",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "51749f46a48dbe25d8888db30cc8a7e941f3e6c36822ebe067830a841b04f55b",
+  "pageHash": "64c47c93d2d4a020c43ed6407638501552fb8fb45dae9a40959f86941936a4cb",
+  "checksHash": "5a4ced68c2eeadf23adf6a1dd23f5191b6b4ce5ac7b53f937727e8e01d7273b8",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

@@ -6125,7 +6125,7 @@
     },
     "javascript/js-memoize-async-callback": {
       "checks": {
-        "count": 10,
+        "count": 13,
         "first": "part 1: calls fn once while it runs, and gives every waiting callback the result in call order"
       },
       "approaches": [
