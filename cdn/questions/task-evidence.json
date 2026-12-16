@@ -6111,6 +6111,18 @@
         "to": "2025-07"
       }
     },
+    "javascript/js-kv-store-transactions": {
+      "checks": {
+        "count": 13,
+        "first": "sets, gets and deletes outside any transaction"
+      },
+      "approaches": [
+        "A stack of change layers with a delete marker",
+        "Write through, with an undo log per transaction"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

@@ -1461,6 +1461,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Key-Value Store with Nested Transactions",
+    "route": "/javascript/coding/js-kv-store-transactions",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Keypad Steps and Square Detection",
     "route": "/javascript/coding/js-keypad-steps-and-square-points",
     "access": "premium"

@@ -77,6 +77,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-islands-as-land-is-added",
   "/javascript/coding/js-json-stringify",
   "/javascript/coding/js-keypad-steps-and-square-points",
+  "/javascript/coding/js-kv-store-transactions",
   "/javascript/coding/js-landing-and-meeting-times",
   "/javascript/coding/js-lodash-get",
   "/javascript/coding/js-longest-substring-without-repeating",

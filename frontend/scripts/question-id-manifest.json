@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T07:42:38.817Z",
+  "generatedAt": "2026-12-16T08:00:39.607Z",
   "entries": [
     {
       "tech": "angular",
@@ -1368,6 +1368,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-keypad-words-and-letter-case",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-kv-store-transactions",
       "file": "javascript/coding.json"
     },
     {

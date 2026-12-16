@@ -6192,6 +6192,26 @@
     "assetRef": "questions/javascript/coding.json#js-k-diff-pairs-and-longest-run"
   },
   {
+    "id": "js-kv-store-transactions",
+    "family": "question",
+    "title": "Key-Value Store with Nested Transactions",
+    "route": "/javascript/coding/js-kv-store-transactions",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a key-value store with transactions that nest: set, get and delete, then begin, commit and rollback, where an inner commit merges into the transaction below and a delete hides a value until it rolls back.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-kv-store-transactions"
+  },
+  {
     "id": "js-keypad-steps-and-square-points",
     "family": "question",
     "title": "Keypad Steps and Square Detection",

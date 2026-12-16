@@ -10979,6 +10979,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-kv-store-transactions-rules',
+    questionId: 'js-kv-store-transactions',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kv-store-transactions-rules',
+      title: 'A commit belongs to the transaction below; a delete must hide what is below',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks nest transactions, commit an inner one and roll back the outer one, and delete keys that still have values further down.'),
+      actions: [
+        'After an inner commit, the outer transaction still owns those changes: rolling the outer one back must undo them as well.',
+        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through; at the outermost commit, a recorded delete removes the key.',
+        'Ask whether a key is present, not whether its value is truthy, and return false from commit and rollback when nothing is open.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kv-store-transactions-default',
+    questionId: 'js-kv-store-transactions',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kv-store-transactions-default',
+      title: 'Get set, get and delete right first',
+      why: buildProgressAwareWhy(snapshot, 'Before any transaction, the store is a plain key-value map. Transactions then add a record of changes on top of it.'),
+      actions: [
+        'Keep the data in a Map: any string is a key, and a plain object already has constructor and __proto__.',
+        'Make delete return whether the key had a value, and get return undefined for a missing key.',
+        'Then give each transaction its own record of the keys it changed, kept in a stack.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
