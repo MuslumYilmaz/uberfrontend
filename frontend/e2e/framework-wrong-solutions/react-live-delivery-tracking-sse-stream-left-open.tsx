@@ -48,7 +48,7 @@ const SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {
     status(2000, 11, 'delivered'),
     { at: 2300, kind: 'end' },
   ],
-  // Events can arrive late: seq 2 after seq 3, and preparing again after picked_up.
+  // Events can arrive late: preparing again after picked_up, and seq 2 after seq 4.
   'out-of-order': [
     { at: 300, kind: 'open' },
     status(400, 1, 'placed'),
@@ -56,10 +56,10 @@ const SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {
     location(750, 3, 1, 2, 3, 12),
     status(900, 4, 'preparing'),
     location(1050, 5, 3, 5, 4, 7),
-    location(1200, 6, 2, 3, 3, 10),
-    status(1350, 7, 'picked_up'),
-    status(1500, 8, 'preparing'),
-    location(1650, 9, 4, 6, 6, 4),
+    status(1200, 6, 'picked_up'),
+    status(1350, 7, 'preparing'),
+    location(1500, 8, 4, 6, 6, 4),
+    location(1650, 9, 2, 3, 3, 10),
     status(1800, 10, 'arriving'),
     status(1950, 11, 'delivered'),
     { at: 2250, kind: 'end' },
@@ -81,7 +81,7 @@ const SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {
     status(2500, 11, 'delivered'),
     { at: 2800, kind: 'end' },
   ],
-  // Nothing arrives for 1.7 seconds after the second location.
+  // Nothing arrives for 2.3 seconds after the second location.
   stall: [
     { at: 300, kind: 'open' },
     status(400, 1, 'placed'),
@@ -89,12 +89,12 @@ const SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {
     location(750, 3, 1, 2, 3, 12),
     status(900, 4, 'preparing'),
     location(1050, 5, 2, 3, 3, 10),
-    status(2750, 6, 'picked_up'),
-    location(2900, 7, 3, 5, 4, 7),
-    status(3050, 8, 'arriving'),
-    location(3200, 9, 5, 8, 7, 1),
-    status(3350, 10, 'delivered'),
-    { at: 3650, kind: 'end' },
+    status(3350, 6, 'picked_up'),
+    location(3500, 7, 3, 5, 4, 7),
+    status(3650, 8, 'arriving'),
+    location(3800, 9, 5, 8, 7, 1),
+    status(4600, 10, 'delivered'),
+    { at: 4900, kind: 'end' },
   ],
 };
 

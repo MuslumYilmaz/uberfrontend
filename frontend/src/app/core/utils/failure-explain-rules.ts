@@ -11306,7 +11306,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       actions: [
         'Listen with addEventListener for status and location, and parse event.data as JSON.',
         'Add a step only when the status comes later in the fixed order than the furthest one so far, and mark the newest step with aria-current="step".',
-        'Apply a location only when its seq is newer than the newest one shown.',
+        'Apply a location only when its seq is newer than the newest one shown, so seq 2 arriving after seq 4 changes nothing.',
       ],
       confidence: 0.8,
     }),
@@ -11343,8 +11343,8 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'This check waits through a stall in the Stall scenario and reads the warning and its removal.'),
       actions: [
         'On each applied location, clear the warning, record the time, and restart a STALE_MS timeout that shows the warning.',
-        'Show the time of the last update in the warning.',
-        'Clear the timeout on delivered and in the effect cleanup.',
+        'Show the time the last location arrived in the warning, not the time the warning appears.',
+        'On delivered, clear the timeout and hide the warning; clear the timeout in the effect cleanup too.',
       ],
       confidence: 0.75,
     }),

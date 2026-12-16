@@ -1,0 +1,52 @@
+{
+  "id": "react-live-delivery-tracking-sse",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "23e33c1e67f71276bff4785248bc61dcbd955da2b78a731cb94e7e2acf7f09a4",
+  "pageHash": "cc66ea6097e6be34cbfabcc584e1fc6d6a434a4e1521556f5e7fe7814170f086",
+  "checksHash": "8e36900f702a5e7a92ec3cd9f0c808cfc31864f63500ca059d6f62cb7d6d9165",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 0
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}
