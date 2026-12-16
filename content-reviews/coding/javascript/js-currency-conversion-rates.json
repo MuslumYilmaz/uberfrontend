@@ -1,0 +1,52 @@
+{
+  "id": "js-currency-conversion-rates",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "b3e8e4afed8ebe72d1090c25db0f1510404cb79ae5ef3cc1d079f3b0d61335e8",
+  "pageHash": "060949df77b803f8c26c79460a8d6d4c2c5cc662b005e1a6466f621da7889ab1",
+  "checksHash": "0df37951a79e095c2f038cf4e21254fb547fb37fbfd065831b83e5e7efdbdcb8",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

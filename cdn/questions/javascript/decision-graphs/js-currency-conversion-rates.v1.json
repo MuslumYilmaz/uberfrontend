@@ -15,7 +15,7 @@
             "lineEnd": 7,
             "snippet": "this.#link(to, from, 1 / rate);"
           },
-          "why": "Going against a rate uses its inverse, so storing both directions once lets every search walk the graph either way without looking rates up again.",
+          "why": "Going against a rate uses its inverse, so storing both directions once lets every search walk the graph either way without looking rates up again. The Map keys are the codes as given, so usd and USD stay two currencies.",
           "alternative": "Store each rate once and check both ends of every rate during the search.",
           "tradeoff": "Half the memory, but each step of the search has to scan every rate."
         },
@@ -27,7 +27,7 @@
             "lineEnd": 17,
             "snippet": "list.push([to, rate]);"
           },
-          "why": "The search meets neighbours in the order of the list, so of two equally short paths it keeps the one whose rate comes first, which is the tie rule. A list also keeps two rates between the same pair.",
+          "why": "The search meets neighbours in the order of the list, so of two equally short paths it keeps the one whose rate comes first, which is the tie rule. Because the search starts at the source, two tied paths are told apart at their first conversion from the source, not at the target's end. A list also keeps two rates between the same pair.",
           "alternative": "A Map from neighbour to rate.",
           "tradeoff": "One lookup per pair, but a later rate between the same pair overwrites the one listed first."
         },

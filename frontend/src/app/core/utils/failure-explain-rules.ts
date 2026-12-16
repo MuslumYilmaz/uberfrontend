@@ -10949,15 +10949,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
+      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'tied paths', 'codes exactly', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
     buildHint: (snapshot) => ({
       ruleId: 'js-currency-conversion-rates-rules',
       title: 'Fewest conversions first, ties to the rate listed first',
       why: buildProgressAwareWhy(snapshot, 'The failing checks compare short and long paths, repeat a pair of currencies, run through cycles, and change the input after the graph is built.'),
       actions: [
         'Visit currencies in order of the number of conversions from the source, and stop the first time you reach the target. A path you find first is not always the shortest.',
-        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction. Remember which currencies you reached, so a cycle cannot keep you searching.',
-        'Return the amount for a currency to itself before any other check, keep 0 as 0, and copy what you need from the list in the constructor.',
+        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction, and compare tied paths from the source. Remember which currencies you reached, so a cycle cannot keep you searching.',
+        'Return the amount for a currency to itself before any other check, keep 0 as 0, use the codes exactly as given, and copy what you need from the list in the constructor.',
       ],
       confidence: 0.8,
     }),
