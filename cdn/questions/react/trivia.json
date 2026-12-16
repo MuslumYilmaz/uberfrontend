@@ -3353,7 +3353,8 @@
       "jpmorgan",
       "xai",
       "binance",
-      "airwallex"
+      "airwallex",
+      "coinbase"
     ],
     "description": "useMemo caches a computed value, useCallback a function reference. Explain when they prevent real work, when the dependency comparison and retained memory cost more than they save, and the pitfalls (stale closures, non-memoized children) that make memoization a no-op.",
     "seo": {

@@ -528,7 +528,7 @@
             ]
         },
         "access": "premium",
-        "companies": ["notion"],
+        "companies": ["notion", "coinbase"],
         "previewSample": {
             "label": "One of the four failing tests",
             "quote": "redraws only the block that changed",

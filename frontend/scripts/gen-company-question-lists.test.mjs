@@ -91,6 +91,18 @@ test('flags list problems: unknown stages, reused ids, official-only rows, bad d
     behaviouralQuestions: [{ id: 'why-acme', question: 'Why Acme?', sources: [OFFICIAL] }],
   });
   assert.deepEqual(behavioural, ['behavioural question why-acme: the id is used twice', 'behavioural question why-acme: only official pages back it']);
+  // An answer check is one sentence ending in a full stop; a question may go without one.
+  const checks = (answerCheck) => questionList.questionListProblems({
+    ...acme([{ id: 'one', kind: 'Algorithm', topic: 'Topic 8', question: 'Q', sources: [account('a', '2025-03')] }]),
+    behaviouralQuestions: [{ id: 'why-acme', question: 'Why Acme?', sources: [account('b', '2025-04')], ...(answerCheck === undefined ? {} : { answerCheck }) }],
+  });
+  assert.deepEqual(checks(undefined), []);
+  assert.deepEqual(checks('Show what was yours alone and the number it moved.'), []);
+  const tooLoose = 'behavioural question why-acme: the answer check must be one sentence of at most 240 characters, ending in a full stop';
+  assert.deepEqual(checks('show what was yours alone.'), [tooLoose]);
+  assert.deepEqual(checks('Show what was yours alone. Then the number it moved.'), [tooLoose]);
+  assert.deepEqual(checks('Show what was yours alone and the number it moved'), [tooLoose]);
+  assert.deepEqual(checks(`Show ${'a'.repeat(240)}.`), [tooLoose]);
 });
 
 test('the generated file carries practice access and rejects links to missing tasks or prompts', () => {
@@ -112,6 +124,35 @@ test('the generated file carries practice access and rejects links to missing ta
     () => buildCompanyQuestionLists({ processes, questionList, catalogAccess: new Map(), answerGuides: new Map() }),
     (error) => /no catalog task at \/react\/coding\/react-x/.test(error.message) && /the guide has no practice prompt "p1"/.test(error.message),
   );
+});
+
+test('a row\'s second Premium task reaches the generated file only when set, and must be a Premium catalog task', () => {
+  const withTask = (path) => ({
+    acme: acme([
+      { id: 'one', kind: 'React build', topic: 'Topic 6', question: 'Q', sources: [account('a', '2026-01')] },
+      { id: 'two', kind: 'React build', topic: 'Topic 7', question: 'Q', sources: [account('b', '2025-01')], practice: { label: 'X', path: '/react/coding/react-x' }, premiumTask: { label: 'Z', path } },
+    ]),
+  });
+  const catalogAccess = new Map([['/react/coding/react-x', 'premium'], ['/react/coding/react-z', 'premium'], ['/react/coding/react-free', 'free']]);
+  const payload = buildCompanyQuestionLists({ processes: withTask('/react/coding/react-z'), questionList, catalogAccess, answerGuides: new Map() });
+  assert.deepEqual(payload.companies.acme.questions.map((row) => row.premiumTask), [undefined, { route: '/react/coding/react-z', access: 'premium' }]);
+  assert.equal('premiumTask' in payload.companies.acme.questions[0], false);
+  assert.throws(
+    () => buildCompanyQuestionLists({ processes: withTask('/react/coding/react-free'), questionList, catalogAccess, answerGuides: new Map() }),
+    /question two: the Premium task \/react\/coding\/react-free is not Premium/,
+  );
+  assert.throws(
+    () => buildCompanyQuestionLists({ processes: withTask('/react/coding/react-gone'), questionList, catalogAccess, answerGuides: new Map() }),
+    /question two: the Premium task \/react\/coding\/react-gone is not in the catalog/,
+  );
+  // What a lock sells stays off open rows, and the second task is a different task.
+  const rows = withTask('/react/coding/react-x').acme;
+  assert.deepEqual(questionList.questionListProblems(rows), ['question two: the Premium task repeats the row\'s practice task']);
+  const open = { ...rows, questions: rows.questions.map((question) => ({ ...question, open: true, premiumTask: { label: 'Z', path: '/react/coding/react-z' } })) };
+  assert.deepEqual(questionList.questionListProblems(open), [
+    'question one: a row marked open cannot carry a Premium task',
+    'question two: a row marked open cannot carry a Premium task',
+  ]);
 });
 
 test('a row marked open leaves the lock count and cannot carry what a lock sells', () => {
@@ -168,9 +209,11 @@ test('rows from early-career and general loops follow the lead rows and stay out
   );
 });
 
-test('a guide that names no source gives a question its years, or says one account is all that backs it', () => {
+test('a guide that names no source gives a question its years and how many candidates report it, or says one account is all that backs it', () => {
   const groups = loadTsModule(path.resolve(here, '..', 'src', 'app', 'features', 'company', 'company-preview', 'company-question-groups.ts'));
-  assert.equal(groups.reportedYearsLine([account('a', '2026-01'), account('b', '2024-07'), account('c', '2026-03'), BANK]), 'Reported in 2024 and 2026');
+  assert.equal(groups.reportedYearsLine([account('a', '2026-01'), account('b', '2024-07'), account('c', '2026-03'), BANK]), 'Reported by 3 candidates, in 2024 and 2026');
+  // Counted by link: one candidate's account and a bank make one candidate.
+  assert.equal(groups.reportedYearsLine([account('a', '2026-01'), BANK]), 'Reported in 2026');
   assert.equal(groups.reportedYearsLine([account('a', '2025-11')]), 'Reported once, in 2025');
   assert.equal(groups.reportedYearsLine([account('a', '2025-11'), OFFICIAL]), 'Reported in 2025');
   assert.equal(groups.reportedYearsLine([BANK]), 'Listed in a candidate question bank');

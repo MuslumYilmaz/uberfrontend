@@ -117,6 +117,10 @@ const TOPIC_MAX = 48;
 /** One to six words up to the length limit, not ending in a full stop; one word is allowed for a concept ("Closures"). */
 const TOPIC = new RegExp(`^(?=.{1,${TOPIC_MAX}}$)\\S+(?: \\S+){0,5}(?<!\\.)$`);
 
+const ANSWER_CHECK_MAX = 240;
+/** One sentence: starts with a capital, ends in its only full stop, no line breaks. */
+const ANSWER_CHECK = new RegExp(`^(?=.{20,${ANSWER_CHECK_MAX}}$)[A-Z][^.\\n]*\\.$`);
+
 export function questionListProblems(process: CompanyInterviewProcess): string[] {
   const problems: string[] = [];
   const questions = process.questions ?? [];
@@ -148,9 +152,17 @@ export function questionListProblems(process: CompanyInterviewProcess): string[]
     if (index === 0 && question.promptNotShared) problems.push(`${at}: the open row must show a question, not a format`);
     // An answer guide is what a lock sells; a row that carries one stays locked. The generator checks Premium tasks.
     if (question.open && question.answerGuide) problems.push(`${at}: a row marked open cannot carry an answer guide`);
+    if (question.open && question.premiumTask) problems.push(`${at}: a row marked open cannot carry a Premium task`);
+    if (question.premiumTask && question.premiumTask.path === question.practice?.path) {
+      problems.push(`${at}: the Premium task repeats the row's practice task`);
+    }
   });
   (process.behaviouralQuestions ?? []).forEach((question, index) => {
-    check(`behavioural question ${question.id || index}`, question.id, question.question, question.sources);
+    const at = `behavioural question ${question.id || index}`;
+    check(at, question.id, question.question, question.sources);
+    if (question.answerCheck !== undefined && !ANSWER_CHECK.test(question.answerCheck)) {
+      problems.push(`${at}: the answer check must be one sentence of at most ${ANSWER_CHECK_MAX} characters, ending in a full stop`);
+    }
   });
   return problems;
 }

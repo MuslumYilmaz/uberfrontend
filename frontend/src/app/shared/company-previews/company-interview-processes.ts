@@ -74,6 +74,11 @@ export type ReportedQuestion = {
   readonly sources: readonly InterviewProcessSource[];
   /** A catalog task that practises it. */
   readonly practice?: { readonly label: string; readonly path: string };
+  /**
+   * A second, Premium task shown after `practice` under the same lock, for a task that rehearses more than this row,
+   * such as the whole format several rows share. A row marked open cannot carry one.
+   */
+  readonly premiumTask?: { readonly label: string; readonly path: string };
   /** The id of the guide's practice prompt whose answer outline covers it. */
   readonly answerGuide?: string;
   /**
@@ -91,6 +96,11 @@ export type ReportedBehaviouralQuestion = {
   readonly question: string;
   /** Every source that asks this same question, in any wording. */
   readonly sources: readonly InterviewProcessSource[];
+  /**
+   * One sentence, shown under the question, on what a strong answer should show, tied to the company's own stated
+   * values where it has them. Optional; a question without one shows only its frequency line.
+   */
+  readonly answerCheck?: string;
 };
 
 export type InterviewProcessPractice = {
@@ -4697,6 +4707,110 @@ const BLOOMBERG_MD1_2025: InterviewProcessSource = {
   role: 'Senior frontend engineer',
 }; // MD1
 const BLOOMBERG_FE_ROLE = 'Frontend, UI, web and JavaScript engineers in the accounts';
+
+// Coinbase, added 2026-12-16 from docs/references/coinbase-questions-and-process-2026-12.md (record ids in the trailing
+// comments: forum thread numbers, OF for official pages, BL and NK for the other two sites). The guide names no source
+// (sourceDisplay: 'year'): these constants feed the years, the counts and the checks, and no reporter, site or link
+// reaches the page. Every candidate account is labelled "Candidate". Rows cite first-hand accounts only, one source per
+// candidate: threads 3364 and 3365 are one candidate (record rule 7), so only 3364 is cited. The sixteen older posts
+// that read as translated retellings (S623 to S653) and a candidate's notes on a code host back no row and no stage;
+// the variant note names what they add. Dates are post months, except where an account gives the interview month
+// (thread 2283, NK1, the BL1 comment). The official pages were read on 2026-12-12.
+const COINBASE_HOW_TO_INTERVIEW: InterviewProcessSource = {
+  label: 'Coinbase blog: How to interview at Coinbase',
+  url: 'https://www.coinbase.com/blog/how-to-interview-at-coinbase',
+  kind: 'official',
+  date: '2026-12',
+}; // OF1, published 2024-03
+const COINBASE_ENGINEERING_INTERVIEWS_2021: InterviewProcessSource = {
+  label: 'Coinbase blog: How Coinbase interviews for engineering roles (2021)',
+  url: 'https://www.coinbase.com/blog/how-coinbase-interviews-for-engineering-roles',
+  kind: 'official',
+  date: '2026-12',
+}; // OF2, published 2021-09
+const COINBASE_CULTURE_2021: InterviewProcessSource = {
+  label: 'Coinbase blog: Culture at Coinbase (2021)',
+  url: 'https://www.coinbase.com/blog/culture-at-coinbase-2021',
+  kind: 'official',
+  date: '2026-12',
+}; // OF3, the ten tenets
+const COINBASE_CAREERS: InterviewProcessSource = {
+  label: 'Coinbase careers',
+  url: 'https://www.coinbase.com/careers',
+  kind: 'official',
+  date: '2026-12',
+}; // OF4, remote-first
+const COINBASE_PRIVACY_NOTICE: InterviewProcessSource = {
+  label: 'Coinbase applicant and candidate privacy notice',
+  url: 'https://static-assets.coinbase.com/growth/acquisition/pdf/Global_Applicant_and_Job_Candidate_Privacy_Notice_Web_PDF.pdf',
+  kind: 'official',
+  date: '2026-12',
+}; // OF5, updated 2025-10
+const coinbaseThread = (slug: string, id: number, date: string, role?: string, outcome?: InterviewOutcome): InterviewProcessSource => ({
+  ...report('Candidate', `https://frontendlead.com/discuss/t/${slug}/${id}`, date),
+  ...(role ? { role } : {}),
+  ...(outcome ? { outcome } : {}),
+});
+const COINBASE_T1631 = coinbaseThread('coinbase-recruiter-screening', 1631, '2025-03', 'Software engineer 2');
+const COINBASE_T1638 = coinbaseThread('coinbase-frontend-engineer-phone-interview', 1638, '2025-03', 'Frontend engineer, mid-level');
+const COINBASE_T1697 = coinbaseThread('coinbase-interview-experience', 1697, '2025-04', 'Software engineer (IC5)');
+const COINBASE_T1702: InterviewProcessSource = {
+  ...coinbaseThread('coinbase-front-end-accepted', 1702, '2025-04', 'Frontend engineer, five years of experience'),
+  location: 'India',
+};
+const COINBASE_T1729 = coinbaseThread('coinbase-software-engineer-frontend-codesignal-oa', 1729, '2025-04', 'Software engineer, frontend (IC4)');
+const COINBASE_T1781 = coinbaseThread('phone-screening-at-coinbase', 1781, '2025-04', 'Frontend engineer');
+const COINBASE_T1789 = coinbaseThread('coinbase-phone-screen', 1789, '2025-05', 'Software engineer, new graduate');
+const COINBASE_T1804 = coinbaseThread('coinbase-online-assessment', 1804, '2025-05', 'Software engineer, frontend');
+const COINBASE_T1837 = coinbaseThread('coinbase-phone-screen-interview', 1837, '2025-05', 'Frontend engineer, seven years of experience');
+const COINBASE_T1931 = coinbaseThread('coinbase-senior-frontend-engineer-cognitive-cultural-assessment', 1931, '2025-05', 'Senior frontend engineer');
+const COINBASE_T2072 = coinbaseThread('coinbase-software-engineer-fe-phone-screening', 2072, '2025-06', 'Software engineer, frontend (IC5)');
+const COINBASE_T2090 = coinbaseThread('coinbase-senior-frontend-engineer-tech-screen', 2090, '2025-06', 'Senior frontend engineer');
+const COINBASE_T2098 = coinbaseThread('coinbase-frontend-30minsonlineassessment', 2098, '2025-06', 'Frontend developer, mid-level');
+const COINBASE_T2205 = coinbaseThread('coinbase-frontend-engineer-phone-screen', 2205, '2025-07', 'Frontend engineer');
+const COINBASE_T2250 = coinbaseThread('coinbase-front-end-interview', 2250, '2025-07', 'SDE 2, frontend');
+// Posted 2025-07; the candidate interviewed in January 2024.
+const COINBASE_T2283 = coinbaseThread('coinbase-fe-interview-jan-2024', 2283, '2024-01', 'Frontend engineer');
+const COINBASE_T2314 = coinbaseThread('coinbase-onsite-interview-new-grad', 2314, '2025-07', 'Software engineer, new graduate');
+const COINBASE_T2447 = coinbaseThread('coinbase-software-engineer-frontend-interview', 2447, '2025-08', 'Frontend engineer, mid-level');
+const COINBASE_T2449 = coinbaseThread('coinbase-recruiter-screening-call', 2449, '2025-08', 'Frontend engineer, mid-level');
+const COINBASE_T2455 = coinbaseThread('coinbase-senior-frontend-engineer-codesignal', 2455, '2025-08', 'Senior frontend engineer');
+const COINBASE_T2473 = coinbaseThread('coinbase-30-minute-phone-screen', 2473, '2025-08', 'Software engineer, frontend');
+// 2494 and 2495 are one writer's posts on the two parts of the assessment.
+const COINBASE_T2494 = coinbaseThread('coinbase-front-end-phone-screen-personality-test', 2494, '2025-08', 'Senior frontend engineer');
+const COINBASE_T2495 = coinbaseThread('coinbase-front-end-critical-thinking-take-home', 2495, '2025-08', 'Senior frontend engineer');
+const COINBASE_T2653 = coinbaseThread('front-end-engineer-interview-questions', 2653, '2025-09', 'Frontend engineer');
+const COINBASE_T2655 = coinbaseThread('coinbase-front-end', 2655, '2025-09', 'Senior software engineer');
+const COINBASE_T2770 = coinbaseThread('coinbase-fee-role', 2770, '2025-10', 'Frontend engineer (E5)', 'no offer');
+const COINBASE_T2799 = coinbaseThread('coinbase-fe-phone-screen', 2799, '2025-10', 'Senior frontend engineer');
+const COINBASE_T2840 = coinbaseThread('codesignal-round', 2840, '2025-11', 'Senior frontend engineer');
+const COINBASE_T3012 = coinbaseThread('coinbase-forntend-interviewing', 3012, '2025-12', 'Frontend engineer, two years of experience');
+const COINBASE_T3059 = coinbaseThread('coinbase-online-assessment-for-sr-frontend-eng', 3059, '2026-01', 'Senior frontend engineer (IC5)');
+const COINBASE_T3094 = coinbaseThread('coinbase-interview-frontend-engineer', 3094, '2026-01', 'Frontend engineer');
+const COINBASE_T3095 = coinbaseThread('coinbase-on-site-interview', 3095, '2026-01');
+const COINBASE_T3175 = coinbaseThread('coinbase-senior-frontend-codesignal', 3175, '2026-02', 'Senior frontend engineer');
+const COINBASE_T3201 = coinbaseThread('coinbase-frontend-screen', 3201, '2026-02', 'Software engineer, frontend, mid-level');
+const COINBASE_T3363 = coinbaseThread('coinbase-frontend-engineer-tech-screening', 3363, '2026-03', 'Frontend engineer');
+// The same candidate's longer post (3365, the same day, the same three parts) gives the level; 3364 stands for both.
+const COINBASE_T3364 = coinbaseThread('coinbase-frontnend-engineer-onsite', 3364, '2026-03', 'Frontend engineer (L2)');
+const COINBASE_T3371 = coinbaseThread('coinbase-frontend-engineer-online-assessment', 3371, '2026-04', 'Frontend engineer (L2)');
+const COINBASE_T3403 = coinbaseThread('coinbase-senior-software-engineer-frontend-oa', 3403, '2026-04', 'Senior software engineer, frontend');
+const COINBASE_T3576 = coinbaseThread('coinbase-frontend-engineer-oa', 3576, '2026-08', 'Staff frontend engineer');
+const COINBASE_T3709 = coinbaseThread('coinbase-senior-software-engineer-frontend-online-assessment', 3709, '2026-12', 'Senior software engineer, frontend', 'no offer');
+// A commenter's own first round under another candidate's 2021 question post; the comment is from January 2022.
+const COINBASE_BL1_2022 = report('Candidate', 'https://www.teamblind.com/post/coinbase-frontend-virtual-onsite-pdqt60xs', '2022-01'); // BL1 (c)
+const COINBASE_BL2_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/coinbase-frontend-onsite-bar-lxqpsqz5', '2025-08'),
+  role: 'Frontend engineer (IC4)',
+}; // BL2, process facts only
+// Interviewed in May 2024, posted in February 2026.
+const COINBASE_NK1_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.naukri.com/code360/interview-experiences/coinbase/coinbase-interview-experience-may-2024-exp-0-2-years', '2024-05'),
+  role: 'Frontend software engineer, 0 to 2 years of experience',
+  location: 'India',
+  outcome: 'no offer',
+}; // NK1
+const COINBASE_FE_ROLE = 'Frontend engineers in the accounts';
 
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
@@ -23371,6 +23485,426 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: "Talk about the stack you use and your work in general, and the team's.",
         sources: [BLOOMBERG_BL1_2022],
       },
+    ],
+  },
+  coinbase: {
+    summary:
+      "Coinbase's 2024 hiring post describes six stages over about 60 days: an application review, a recruiter call, an assessment of about 30 minutes with CodeSignal added for engineers, up to four one-to-one interviews on video, live coding in place of the work trial, and an offer review. Frontend candidates from 2024 to 2026 report a recruiter call, a reasoning test and a culture questionnaire, a CodeSignal test in which one React app grows over four levels, live React screens, and a virtual onsite of one-hour rounds on React, debugging, utilities, frontend system design and past work.",
+    caveat:
+      'Most rows rest on short posts from one discussion forum, each about a single round, and no account from 2025 or 2026 walks through a whole onsite. Candidates give their levels as L2, IC4, IC5, E5 or Staff, which do not map to one system, and Coinbase publishes no frontend questions.',
+    checkedAt: '2026-12-12',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend engineers, mid-level to Staff, 2024 to 2026',
+        note: "Coinbase's 2021 engineering post adds that most candidates who fail its loop fail in pair programming, that its problems are built to outlast the time, and that an unfinished solution is not usually a fail. Older loops, from 2021 to 2024, are kept to this note: a React screen with an order book drawn from an image (2021), a first round that rebuilt part of an exchange screen (2022), and a virtual onsite of about four hours with debugging, a dropdown, a wallet design and a manager round (older posts, 2023 to 2024). One early-career candidate in 2024 opened with two algorithm problems.",
+        stages: [
+          {
+            stage: 'Recruiter screen',
+            format:
+              'About 30 minutes in the accounts: your background, why Coinbase, crypto and web3, working remotely, a conflict, and why you left your last role. Coinbase says its recruiters share the level and pay of the role, and ask how you connect with its mission and its cultural tenets.',
+            appliesTo: 'All candidates in the accounts',
+            sources: [
+              COINBASE_HOW_TO_INTERVIEW,
+              COINBASE_CULTURE_2021,
+              COINBASE_CAREERS,
+              COINBASE_T1631,
+              COINBASE_T1781,
+              COINBASE_T1789,
+              COINBASE_T1837,
+              COINBASE_T2072,
+              COINBASE_T2449,
+              COINBASE_T2473,
+            ],
+            practice: { label: 'Why Coinbase and the other conversation questions', path: '/companies/coinbase/preview', fragment: 'coinbase-round-virtual-onsite', drill: true },
+          },
+          {
+            stage: 'Assessments',
+            format:
+              "Coinbase describes a vendor test of about 30 minutes that measures cognitive ability and culture alignment, and its privacy notice says it may use AI in such assessments while a person takes part in every hiring decision. Candidates describe a timed reasoning test of about 50 questions and an untimed questionnaire that asks the same things in other words. In one 2025 loop the tests came before the recruiter call.",
+            appliesTo: 'All candidates in the accounts',
+            sources: [
+              COINBASE_HOW_TO_INTERVIEW,
+              COINBASE_PRIVACY_NOTICE,
+              COINBASE_T1804,
+              COINBASE_T1931,
+              COINBASE_T2098,
+              COINBASE_T2494,
+              COINBASE_T2495,
+              COINBASE_T3201,
+              COINBASE_T3403,
+            ],
+          },
+          {
+            stage: 'CodeSignal frontend test',
+            format:
+              'One React app built over four levels, from local data to a form, an API and a last feature; a level opens only after the one before it passes, automatic browser tests check the work, and one candidate reports a score out of 800 or 1000. Starter HTML and CSS are given and TypeScript is allowed. The app differs from candidate to candidate while the format stays; one IC4 candidate got an algorithm problem in its place.',
+            appliesTo: 'Engineering candidates',
+            sources: [
+              COINBASE_HOW_TO_INTERVIEW,
+              COINBASE_T1729,
+              COINBASE_T2283,
+              COINBASE_T2447,
+              COINBASE_T2455,
+              COINBASE_T2653,
+              COINBASE_T2655,
+              COINBASE_T2770,
+              COINBASE_T2840,
+              COINBASE_T3059,
+              COINBASE_T3175,
+              COINBASE_T3201,
+              COINBASE_T3371,
+              COINBASE_T3403,
+              COINBASE_T3576,
+              COINBASE_T3709,
+            ],
+            practice: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
+          },
+          {
+            stage: 'Technical screen',
+            format:
+              'Live React coding with an engineer, which Coinbase says engineering candidates do instead of a work trial. The accounts name an order book, buy and sell columns and an image carousel, and some screens reuse the four-level format of the CodeSignal test.',
+            appliesTo: 'Engineering candidates',
+            sources: [
+              COINBASE_HOW_TO_INTERVIEW,
+              COINBASE_ENGINEERING_INTERVIEWS_2021,
+              COINBASE_T1638,
+              COINBASE_T1697,
+              COINBASE_T2090,
+              COINBASE_T2205,
+              COINBASE_T2283,
+              COINBASE_T2799,
+              COINBASE_T3363,
+            ],
+          },
+          {
+            stage: 'Virtual onsite',
+            format:
+              'Up to four one-to-one interviews on Google Meet, each with a focus Coinbase says it shares in advance; a 2025 account gives an hour per round with about 50 minutes of coding. Accounts from 2024 to 2026 name a React component, a debugging or TypeScript round, coding utilities, frontend system design and frontend knowledge questions, and one 2025 loop counted five rounds from the phone screen to the manager.',
+            appliesTo: 'Candidates who pass the screens',
+            sources: [
+              COINBASE_HOW_TO_INTERVIEW,
+              COINBASE_ENGINEERING_INTERVIEWS_2021,
+              COINBASE_T1702,
+              COINBASE_T2250,
+              COINBASE_T2314,
+              COINBASE_T3364,
+              COINBASE_NK1_2024,
+              COINBASE_BL2_2025,
+            ],
+          },
+          {
+            stage: 'Manager round',
+            format:
+              'A conversation about past work: your hardest project, a technical deep dive on a feature you built and how you made it faster, and what you want from the next role. A 2026 candidate was pressed hard on the technical detail.',
+            appliesTo: 'Candidates who pass the screens',
+            sources: [COINBASE_T1702, COINBASE_T3095],
+            practice: { label: 'Manager questions and story drill', path: '/companies/coinbase/preview', fragment: 'coinbase-round-virtual-onsite', drill: true },
+          },
+          {
+            stage: 'Offer review',
+            format:
+              'Coinbase says the panel meets, a unanimous vote is not needed but any risk raised has to be answered, the hiring manager or an executive decides, and its CEO or COO reviews each offer. A 2025 frontend candidate reports a strong hire from all five rounds.',
+            appliesTo: 'Candidates who pass the onsite',
+            sources: [COINBASE_HOW_TO_INTERVIEW, COINBASE_T1702],
+          },
+        ],
+      },
+    ],
+    // Rows by record section 6: the lead rows A (row 12 was removed and its number is not reused), then G1 in the
+    // general group. The first row is open; 3g and 14 are open as well (record section 10, the lock table). The row
+    // numbers of the record are in the trailing comments.
+    questions: [
+      {
+        id: 'usecallback-vs-usememo',
+        round: 'Virtual onsite',
+        kind: 'React concepts',
+        topic: 'useCallback vs useMemo',
+        question:
+          'How do useCallback and useMemo differ, and when would you reach for each? A frontend knowledge question in a 2025 onsite for an SDE 2 frontend role.',
+        sources: [COINBASE_T2250],
+        practice: { label: 'useMemo vs useCallback: the difference, and when memoizing makes it slower (a full written answer)', path: '/react/trivia/react-usememo-vs-usecallback' },
+      }, // 13
+      {
+        id: 'four-level-task-app',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Four-level task app',
+        question:
+          'One React app in four levels on tasks: show a static task list, add tasks with a form, load the list from an API, then edit a row inline. Reported in 2025, in the CodeSignal test and in phone screens that used its format.',
+        sources: [COINBASE_T2205, COINBASE_T2455, COINBASE_T2655, COINBASE_T3012],
+        practice: { label: 'Live task list over a mock API', path: '/react/coding/react-live-task-list' },
+        premiumTask: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'four-level-app-pacing',
+      }, // 3a
+      {
+        id: 'four-level-book-catalogue',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Four-level book catalogue',
+        question:
+          'One React app in four levels on books: show books from a JSON file grouped by author, add books with a form, load them from an API, then sort them by title, author or year. Reported in 2025 and 2026, in the test and in a technical screen; an E5 candidate who got this app did not pass.',
+        sources: [COINBASE_T2447, COINBASE_T2770, COINBASE_T3363, COINBASE_T3371],
+        practice: { label: 'Bookings form and table: validation, sorting and removal', path: '/react/coding/react-form-and-table' },
+        premiumTask: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'book-catalogue-groups-and-sorts',
+      }, // 3b
+      {
+        id: 'four-level-blog-with-likes',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Four-level blog with likes',
+        question:
+          'One React app in four levels on a blog: render posts from a JSON file, load them from an API, then add like and dislike buttons to each post. A senior candidate\'s test in 2026.',
+        sources: [COINBASE_T3175],
+        practice: { label: 'React like button with a counter', path: '/react/coding/react-like-button' },
+        premiumTask: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'blog-likes-missing-field',
+      }, // 3c
+      {
+        id: 'four-level-food-orders',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Four-level food orders',
+        question:
+          'One React app in four levels on food orders: render order cards, add an order with a form, load the orders, the menu and the availability from separate APIs in sequence and merge them so that only available items show, then add a to-go option. Reported in 2025 and 2026; a senior candidate who ran out of time in 2026 called the chained calls the trickiest part.',
+        sources: [COINBASE_T2799, COINBASE_T3709],
+        practice: { label: 'Fetch and render a list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+        premiumTask: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'chained-calls-and-merge',
+      }, // 3d
+      {
+        id: 'four-level-inventory-table',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Four-level inventory table',
+        question:
+          'One React app in four levels on an inventory table: show hard-coded data, load it over HTTP, create, update and delete items, then join data from different responses and sort and filter it. A Staff candidate\'s test in 2026, whose advice was to keep the data layer apart from the table from the start.',
+        sources: [COINBASE_T3576],
+        practice: { label: 'Downloadable files table: select all across pages', path: '/react/coding/react-files-table-select-all' },
+        premiumTask: { label: 'Inventory table in four levels on a clock', path: '/react/coding/react-inventory-table-four-levels' },
+        answerGuide: 'inventory-crud-and-join',
+      }, // 3e
+      {
+        id: 'four-level-list-with-counters',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Four-level list with counters',
+        question:
+          'One React app in four levels on a list: render entries from a JSON file, keep a counter for each entry, sort the results, then load the entries from a real API. A senior candidate\'s test in 2025.',
+        sources: [COINBASE_T2840],
+        practice: { label: 'React dynamic counter buttons', path: '/react/coding/react-dynamic-counter-buttons' },
+        premiumTask: { label: 'Star catalogue in four levels on a clock', path: '/react/coding/react-star-catalogue-four-levels' },
+        answerGuide: 'counters-that-survive-sorting',
+      }, // 3f
+      {
+        id: 'search-feature-in-starter-app',
+        round: 'CodeSignal frontend test',
+        kind: 'React build',
+        topic: 'Search feature in a starter app',
+        question: 'Add a search feature to a starter app in the CodeSignal test. The 2024 account names the feature and leaves out the brief.',
+        promptNotShared: true,
+        open: true,
+        sources: [COINBASE_T2283],
+        practice: { label: 'Autocomplete search in a React starter (free)', path: '/react/coding/react-autocomplete-search-starter' },
+      }, // 3g
+      {
+        id: 'order-book',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Order book',
+        question:
+          'An order book in React: buy and sell orders in one table, sells above and buys below, new orders added with a button or a form, and the row that changed flashing for a moment. Follow-ups on memoization, virtualization, thousands of orders and production readiness. A mid-level phone screen in 2025 and a round in 2026.',
+        sources: [COINBASE_T1638, COINBASE_T3094],
+        practice: { label: 'Order book: add orders, flash changed rows, move streamed trades', path: '/react/coding/react-order-book-flash-and-stream' },
+        answerGuide: 'order-book-flashing-rows',
+      }, // 1
+      {
+        id: 'buy-and-sell-columns',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Buy and sell columns',
+        question:
+          'A stream keeps sending buys and sells: show them in two columns, with a button on each entry that moves it to the other column and back. A pair-programming phone screen for an IC5 role in 2025.',
+        sources: [COINBASE_T1697],
+        practice: { label: 'Transfer list: select and move items between two lists', path: '/react/coding/react-transfer-list' },
+        premiumTask: { label: 'Order book: its second task streams trades into buy and sell columns', path: '/react/coding/react-order-book-flash-and-stream' },
+        answerGuide: 'streaming-buys-and-sells-columns',
+      }, // 2
+      {
+        id: 'image-carousel',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Image carousel',
+        question:
+          'An image carousel that shows one image at a time with Next and Previous buttons and loops from the last image to the first and back; autoplay or keyboard navigation count as a bonus. A senior tech screen in 2025.',
+        sources: [COINBASE_T2090],
+        practice: { label: 'Looping image carousel: wrap-around, autoplay that pauses, arrow keys', path: '/react/coding/react-looping-image-carousel' },
+        answerGuide: 'carousel-that-wraps-around',
+      }, // 5
+      {
+        id: 'dropdown-component',
+        round: 'Virtual onsite',
+        kind: 'React build',
+        topic: 'Dropdown component',
+        question:
+          'A dropdown or select component in React: opening and closing, picking an option, keyboard and screen-reader support, with the CSS and the layout graded along with the code. Onsites in 2025 and 2026, and a first technical round in 2024.',
+        sources: [COINBASE_T3364, COINBASE_T2314, COINBASE_T2283],
+        practice: { label: 'Build a dropdown as a JavaScript class, then port it to React', path: '/react/coding/react-vanilla-dropdown-port' },
+        answerGuide: 'dropdown-where-css-is-graded',
+      }, // 4
+      {
+        id: 'throttle-utility',
+        round: 'Virtual onsite',
+        kind: 'JavaScript',
+        topic: 'Throttle utility',
+        question: 'Write a throttle utility from scratch. A coding round of a 2025 onsite for an SDE 2 frontend role.',
+        sources: [COINBASE_T2250],
+        practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+        answerGuide: 'throttle-from-scratch',
+      }, // 6
+      {
+        id: 'flatten-without-flat',
+        round: 'Virtual onsite',
+        kind: 'JavaScript',
+        topic: 'Flatten without .flat()',
+        question:
+          'Flatten a deeply nested array without calling .flat(), then take a follow-up in which plain objects are mixed in with the arrays. The same 2025 onsite as the throttle.',
+        sources: [COINBASE_T2250],
+        practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
+        answerGuide: 'flatten-without-flat-and-objects',
+      }, // 7
+      {
+        id: 'typed-string-check',
+        round: 'Virtual onsite',
+        kind: 'JavaScript',
+        topic: 'Typed string check',
+        question:
+          'In a round on debugging and TypeScript, write a typed method that checks a string holds only letters and digits, with questions on empty strings and special characters, and possibly an existing version to debug. An L2 onsite in 2026.',
+        sources: [COINBASE_T3364],
+        practice: { label: 'Validate a username: rules and edge cases', path: '/javascript/coding/js-validate-username' },
+        answerGuide: 'typed-alphanumeric-check',
+      }, // 8
+      {
+        id: 'debugging-failing-tests',
+        round: 'Virtual onsite',
+        kind: 'React debugging',
+        topic: 'Debugging a small project',
+        question:
+          'A small React project with failing unit tests: fix the code until as many tests pass as you can within the hour. A 2024 onsite for an early-career frontend role; older posts add that the last case uses a Promise inside a loop.',
+        sources: [COINBASE_NK1_2024],
+        practice: { label: 'Bug squash: failing tests, a slow path and messy code in a notes app', path: '/javascript/debug/js-debug-notes-app-repo' },
+        answerGuide: 'failing-tests-debugging-round',
+      }, // 9
+      {
+        id: 'responsive-price-chart',
+        round: 'Virtual onsite',
+        kind: 'Frontend system design',
+        topic: 'Responsive price chart design',
+        question:
+          'Design a crypto price chart that stays responsive under fast updates; the discussion covered debouncing, memoization, and canvas against SVG. The 2025 SDE 2 onsite.',
+        sources: [COINBASE_T2250],
+        practice: { label: 'Live chart rendering for high-frequency updates (system design)', path: '/system-design/live-chart-high-frequency-updates' },
+        answerGuide: 'responsive-crypto-price-chart',
+      }, // 10
+      {
+        id: 'design-from-a-screenshot',
+        round: 'Virtual onsite',
+        kind: 'Frontend system design',
+        topic: 'Design from a screenshot',
+        question:
+          'Given a screenshot of a product screen, design its components, its data flow and the API contract between the client and the server. A 2025 onsite for a frontend engineer with five years of experience.',
+        sources: [COINBASE_T1702],
+        practice: { label: 'UI component and state design from a mock (system design)', path: '/system-design/ui-component-state-from-mock' },
+        answerGuide: 'design-from-a-screenshot',
+      }, // 11
+      {
+        id: 'rendering-large-lists',
+        round: 'Virtual onsite',
+        kind: 'React concepts',
+        topic: 'Rendering large lists',
+        question:
+          'How would you render a large amount of data in React, for example with a virtual list? Another frontend knowledge question in the same 2025 onsite.',
+        open: true,
+        sources: [COINBASE_T2250],
+        practice: { label: 'Virtualized list: 10,000 rows, twenty nodes', path: '/react/coding/react-virtualized-list-recycling' },
+      }, // 14
+      {
+        id: 'coinbase-screen-from-a-mock',
+        round: 'Virtual onsite',
+        kind: 'UI build',
+        topic: 'A Coinbase screen from a mock',
+        question:
+          'Build part of a Coinbase screen from a mock-up or from the live site, with code ready for production. A 2022 first round gave an animated mock-up and 30 minutes; a 2024 third round asked for a component like one on the Coinbase website.',
+        sources: [COINBASE_BL1_2022, COINBASE_NK1_2024],
+        practice: { label: 'Event log from a design spec', path: '/react/coding/react-event-log-design-spec' },
+        answerGuide: 'exchange-screen-from-a-mock',
+      }, // 15
+      {
+        id: 'nested-list-iterator',
+        round: 'CodeSignal frontend test',
+        kind: 'Algorithm',
+        topic: 'Nested list iterator',
+        question:
+          'Write a class with hasNext() and next() that returns the integers of a list nested to any depth, in order; the focus was clean code, class design and recursion, with follow-ups on other data types and lazy evaluation. A 2025 CodeSignal test for an IC4 frontend role that set this instead of a React app.',
+        audience: 'general',
+        sources: [COINBASE_T1729],
+        practice: { label: 'Nested list iterator: lazy hasNext and next', path: '/javascript/coding/js-nested-list-iterator' },
+        answerGuide: 'nested-list-iterator',
+      }, // G1
+    ],
+    // D1 to D7 (record section 6 C), open. Each check names the tenets of the record's tenet table, then what the answer
+    // should show. The drill under the virtual onsite decoder asks the same questions.
+    behaviouralQuestions: [
+      {
+        id: 'why-coinbase',
+        question: 'Why do you want to work at Coinbase, and what do you know about crypto and web3?',
+        sources: [COINBASE_T1781, COINBASE_T1789, COINBASE_T1837, COINBASE_T2072, COINBASE_T2449, COINBASE_T2473],
+        answerCheck:
+          'Mission first and continuous learning: name a crypto product you have used and what you would change in it, then say why the mission matters to you in terms of your own work.',
+      }, // D1
+      {
+        id: 'feature-you-are-proud-of',
+        question: 'What is a recent product or feature you built that you are proud of, and how long did it take?',
+        sources: [COINBASE_T1837, COINBASE_T2449, COINBASE_T2473],
+        answerCheck:
+          'Act like an owner and efficient execution: say which part was yours alone, the small piece of work that gave most of the result, and the number that shows it.',
+      }, // D2
+      {
+        id: 'technical-deep-dive',
+        question: 'Walk me through a feature you built and the performance improvements you made.',
+        sources: [COINBASE_T3095],
+        answerCheck:
+          'Customer focus and efficient execution: give a measured before and after, the trade-off you chose, and why users noticed the difference.',
+      }, // D3
+      {
+        id: 'conflict-at-work',
+        question: 'How have you handled conflict in a previous team, why did you leave your last company, and are you comfortable working remotely?',
+        sources: [COINBASE_T1781, COINBASE_T2449, COINBASE_T2473],
+        answerCheck:
+          "Clear communication, positive energy and Coinbase's remote-first way of working: tell it directly and without blame, name the fix you reached together, and show how you work in writing across time zones.",
+      }, // D4
+      {
+        id: 'testing-and-priorities',
+        question: 'How would you test a feature, which metrics would you use, and how do you prioritise?',
+        sources: [COINBASE_T1631],
+        answerCheck:
+          'Customer focus and efficient execution: name one metric a user would feel, how you test before a release, and what you drop first when time runs short.',
+      }, // D5
+      {
+        id: 'hardest-project-and-next-role',
+        question: 'What was your most challenging project, and what do you expect from your next role?',
+        sources: [COINBASE_T1702],
+        answerCheck:
+          'Championship team and act like an owner: pick the hardest project and the result you were held to, then say how you want to grow in the next role.',
+      }, // D6
+      {
+        id: 'difficult-feedback',
+        question: 'Tell me about a time you received difficult feedback and what you did with it.',
+        sources: [COINBASE_T2250],
+        answerCheck:
+          'Continuous learning: put the feedback in one sentence, then say what you changed because of it and how you know the change worked.',
+      }, // D7
     ],
   },
 };

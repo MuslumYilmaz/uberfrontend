@@ -1778,7 +1778,8 @@
       "netflix",
       "meta",
       "booking-com",
-      "binance"
+      "binance",
+      "coinbase"
     ],
     "sources": [
       {
@@ -2169,7 +2170,8 @@
     "type": "coding",
     "technology": "javascript",
     "companies": [
-      "bytedance"
+      "bytedance",
+      "coinbase"
     ],
     "difficulty": "intermediate",
     "importance": 3,
@@ -19646,6 +19648,9 @@
       "traversal",
       "arrays",
       "flatten"
+    ],
+    "companies": [
+      "coinbase"
     ],
     "description": {
       "summary": "Write a NestedIterator class over a list of integers in which any element can itself be a list, nested to any depth. hasNext() says whether an integer is left and next() returns it, in the order the integers appear when the list is written out. The iterator works lazily: it reads the input as it goes instead of flattening it first, it never changes the input, and next() throws a RangeError once every integer has been returned.",

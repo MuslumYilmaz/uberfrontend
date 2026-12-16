@@ -19,7 +19,8 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   verkada: 'Reported once, in 2026',
   notion: 'Reported once, in 2023',
   airwallex: 'Reported once, in 2025',
-  bloomberg: 'Reported in 2020 and 2021',
+  bloomberg: 'Reported by 3 candidates, in 2020 and 2021',
+  coinbase: 'Reported once, in 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES = /FrontendLead|frontendlead\.com|jointaro|\bTaro\b|teamblind|PracHub|prachub/;
@@ -1501,6 +1502,34 @@ const AUTHORED_GUIDE_CASES = [
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl:
       'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
+  },
+  {
+    label: 'Coinbase',
+    path: '/companies/coinbase/preview',
+    title: 'Coinbase Frontend Interview Questions: 20 Reported + Prep Guide',
+    description:
+      'Coinbase frontend interview: the four-level CodeSignal React test, the cognitive and culture tests, the virtual onsite and 20 reported questions.',
+    h1: 'Coinbase Frontend Interview Questions',
+    kicker: 'Coinbase frontend prep guide',
+    headings: [
+      'Finish all four levels first, then the live-data screens, then the onsite',
+      'Many short accounts, one round each: how far the Coinbase evidence goes',
+      'questions candidates reported',
+      'A 7-day Coinbase frontend interview preparation plan',
+      'Common Coinbase frontend interview preparation questions',
+      'Free practice for the Coinbase rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Coinbase has confirmed none of it',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/coding/react-todo-list',
+      '/react/coding/react-virtualized-list-recycling',
+      '/react/trivia/react-usememo-vs-usecallback',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250',
   },
   {
     label: 'Notion',
@@ -4287,6 +4316,16 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-autocomplete-search-starter',
     },
     {
+      path: '/companies/coinbase/preview',
+      heading: 'Coinbase frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="coinbase-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250',
+      practicePath: '/react/coding/react-star-catalogue-four-levels',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4299,7 +4338,7 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'disney', 'elevenlabs', 'gitlab', 'google', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'walmart', 'waymo', 'xai', 'zalando',
   ];

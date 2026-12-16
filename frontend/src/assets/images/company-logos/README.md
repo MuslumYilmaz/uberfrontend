@@ -14,6 +14,8 @@ Added on 2026-11-26: `notion.svg`, from Simple Icons 16.36.0 (CC0 1.0). Simple I
 
 Checked on 2026-12-14: Simple Icons 16.36.0 has no Bloomberg mark, so Bloomberg keeps a monogram.
 
+Checked on 2026-12-16: Simple Icons 16.36.0's Coinbase mark is the wordmark, about 4 of 24 units tall, so it does not read at the 22-pixel logo size, and Coinbase keeps a monogram.
+
 Waymo, JPMorgan Chase, Agoda, Anduril, Capital One and CrowdStrike have no mark in these sets and keep a monogram. Walmart (its brand center forbids use without written consent) and ServiceNow (Simple Icons lists it as permission required) keep a monogram on purpose.
 
 Licence notices for the two MIT marks:

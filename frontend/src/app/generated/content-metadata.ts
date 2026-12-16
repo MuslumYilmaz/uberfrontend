@@ -1627,6 +1627,13 @@ export const SHOWCASE_STATS = {
       "system": 0,
       "debug": 1
     },
+    "coinbase": {
+      "all": 19,
+      "coding": 17,
+      "trivia": 1,
+      "system": 0,
+      "debug": 1
+    },
     "crowdstrike": {
       "all": 14,
       "coding": 3,

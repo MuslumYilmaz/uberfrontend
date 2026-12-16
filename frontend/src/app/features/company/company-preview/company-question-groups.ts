@@ -65,15 +65,18 @@ function listOf(parts: readonly string[]): string {
 }
 
 /**
- * When a question was reported, for a guide that names no source: "Reported in 2025", "Reported in 2024 and 2026",
- * or "Reported once, in 2025" when one account is all that backs it. A question only a question bank lists keeps
+ * When a question was reported, for a guide that names no source: "Reported in 2025", "Reported once, in 2025" when
+ * one account is all that backs it, or "Reported by 3 candidates, in 2024 and 2026" when several accounts do (counted
+ * by distinct link, so list one candidate's two posts as one source). A question only a question bank lists keeps
  * the line every guide gives it, since a bank's date is the month it was read.
  */
 export function reportedYearsLine(sources: readonly InterviewProcessSource[]): string {
   const accounts = sources.filter((source) => source.kind === 'report' && !source.reportForm);
   if (!accounts.length) return 'Listed in a candidate question bank';
   const years = [...new Set(accounts.map((source) => source.date.slice(0, 4)))].sort();
-  return sources.length === 1 ? `Reported once, in ${years[0]}` : `Reported in ${listOf(years)}`;
+  if (sources.length === 1) return `Reported once, in ${years[0]}`;
+  const candidates = new Set(accounts.map((source) => source.url)).size;
+  return candidates > 1 ? `Reported by ${candidates} candidates, in ${listOf(years)}` : `Reported in ${listOf(years)}`;
 }
 
 /** What is wrong with a process's groups: lead rows first, then early-career, then general; the open first row leads. */

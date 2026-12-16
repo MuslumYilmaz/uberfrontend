@@ -241,6 +241,12 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Bloomberg',
     monogram: 'B',
   },
+  // Simple Icons 16.36.0's Coinbase mark is the wordmark, about 4 of 24 units tall, so it does not read at logo size.
+  coinbase: {
+    slug: 'coinbase',
+    label: 'Coinbase',
+    monogram: 'C',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

@@ -13,6 +13,7 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   bloomberg: 'React phone screen',
   'booking-com': 'Fit interview',
   bytedance: 'Hiring manager round',
+  coinbase: 'Four-level CodeSignal test',
   'capital-one': 'Power Day',
   cloudflare: 'Orange Cloud Interview',
   crowdstrike: 'Take-home review',

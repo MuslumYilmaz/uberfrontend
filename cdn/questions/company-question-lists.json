@@ -7672,6 +7672,392 @@
         }
       ]
     },
+    "coinbase": {
+      "total": 20,
+      "rounds": [
+        {
+          "stage": "CodeSignal frontend test",
+          "count": 7
+        },
+        {
+          "stage": "Technical screen",
+          "count": 3
+        },
+        {
+          "stage": "Virtual onsite",
+          "count": 10
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-12",
+      "questions": [
+        {
+          "id": "usecallback-vs-usememo",
+          "round": "Virtual onsite",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-usememo-vs-usecallback",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "four-level-task-app",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2025-12",
+          "newUntil": "2026-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-live-task-list",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-star-catalogue-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "four-level-app-pacing"
+        },
+        {
+          "id": "four-level-book-catalogue",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2026-04",
+          "newUntil": "2026-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-form-and-table",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-star-catalogue-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "book-catalogue-groups-and-sorts"
+        },
+        {
+          "id": "four-level-blog-with-likes",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-02",
+          "newUntil": "2026-04-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-like-button",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-star-catalogue-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "blog-likes-missing-field"
+        },
+        {
+          "id": "four-level-food-orders",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-12",
+          "newUntil": "2027-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-star-catalogue-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "chained-calls-and-merge"
+        },
+        {
+          "id": "four-level-inventory-table",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-files-table-select-all",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-inventory-table-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "inventory-crud-and-join"
+        },
+        {
+          "id": "four-level-list-with-counters",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-dynamic-counter-buttons",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-star-catalogue-four-levels",
+            "access": "premium"
+          },
+          "answerGuide": "counters-that-survive-sorting"
+        },
+        {
+          "id": "search-feature-in-starter-app",
+          "round": "CodeSignal frontend test",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-01",
+          "newUntil": "2024-03-31",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-autocomplete-search-starter",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "order-book",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-order-book-flash-and-stream",
+            "access": "premium"
+          },
+          "answerGuide": "order-book-flashing-rows"
+        },
+        {
+          "id": "buy-and-sell-columns",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-04",
+          "newUntil": "2025-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-transfer-list",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-order-book-flash-and-stream",
+            "access": "premium"
+          },
+          "answerGuide": "streaming-buys-and-sells-columns"
+        },
+        {
+          "id": "image-carousel",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-looping-image-carousel",
+            "access": "premium"
+          },
+          "answerGuide": "carousel-that-wraps-around"
+        },
+        {
+          "id": "dropdown-component",
+          "round": "Virtual onsite",
+          "kind": "React build",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-vanilla-dropdown-port",
+            "access": "free"
+          },
+          "answerGuide": "dropdown-where-css-is-graded"
+        },
+        {
+          "id": "throttle-utility",
+          "round": "Virtual onsite",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-throttle",
+            "access": "premium"
+          },
+          "answerGuide": "throttle-from-scratch"
+        },
+        {
+          "id": "flatten-without-flat",
+          "round": "Virtual onsite",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-flatten-depth",
+            "access": "premium"
+          },
+          "answerGuide": "flatten-without-flat-and-objects"
+        },
+        {
+          "id": "typed-string-check",
+          "round": "Virtual onsite",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-validate-username",
+            "access": "free"
+          },
+          "answerGuide": "typed-alphanumeric-check"
+        },
+        {
+          "id": "debugging-failing-tests",
+          "round": "Virtual onsite",
+          "kind": "React debugging",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-05",
+          "newUntil": "2024-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/debug/js-debug-notes-app-repo",
+            "access": "premium"
+          },
+          "answerGuide": "failing-tests-debugging-round"
+        },
+        {
+          "id": "responsive-price-chart",
+          "round": "Virtual onsite",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/live-chart-high-frequency-updates",
+            "access": "premium"
+          },
+          "answerGuide": "responsive-crypto-price-chart"
+        },
+        {
+          "id": "design-from-a-screenshot",
+          "round": "Virtual onsite",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-04",
+          "newUntil": "2025-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/ui-component-state-from-mock",
+            "access": "premium"
+          },
+          "answerGuide": "design-from-a-screenshot"
+        },
+        {
+          "id": "rendering-large-lists",
+          "round": "Virtual onsite",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-virtualized-list-recycling",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "coinbase-screen-from-a-mock",
+          "round": "Virtual onsite",
+          "kind": "UI build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-05",
+          "newUntil": "2024-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-event-log-design-spec",
+            "access": "premium"
+          },
+          "answerGuide": "exchange-screen-from-a-mock"
+        },
+        {
+          "id": "nested-list-iterator",
+          "round": "CodeSignal frontend test",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-04",
+          "newUntil": "2025-06-29",
+          "open": false,
+          "unlockable": true,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-nested-list-iterator",
+            "access": "free"
+          },
+          "answerGuide": "nested-list-iterator"
+        }
+      ]
+    },
     "crowdstrike": {
       "total": 38,
       "rounds": [

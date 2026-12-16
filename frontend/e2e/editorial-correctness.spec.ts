@@ -127,6 +127,10 @@ const publicCopyCases = [
     expected: 'Get a React build working fast, then make the JavaScript screen tasks routine',
   },
   {
+    path: '/companies/coinbase/preview',
+    expected: 'Finish all four levels first, then the live-data screens, then the onsite',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

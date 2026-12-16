@@ -39,6 +39,7 @@ describe('company branding helpers', () => {
       'bytedance',
       'capital-one',
       'cloudflare',
+      'coinbase',
       'crowdstrike',
       'datadog',
       'disney',

@@ -5603,7 +5603,8 @@
       "zalando",
       "booking-com",
       "tesla",
-      "bloomberg"
+      "bloomberg",
+      "coinbase"
     ],
     "sources": [
       {
@@ -7406,7 +7407,8 @@
     "solutionAsset": "assets/sb/react/solution/react-like-button-solution.v2.json",
     "companies": [
       "amazon",
-      "tesla"
+      "tesla",
+      "coinbase"
     ],
     "sources": [
       {
@@ -8681,7 +8683,8 @@
     "solutionAsset": "assets/sb/react/solution/react-dynamic-counter-buttons-solution.v1.json",
     "companies": [
       "amazon",
-      "bloomberg"
+      "bloomberg",
+      "coinbase"
     ],
     "access": "premium",
     "updatedAt": "2026-01-30",
@@ -11656,7 +11659,8 @@
       "agoda",
       "xai",
       "verkada",
-      "airwallex"
+      "airwallex",
+      "coinbase"
     ],
     "sources": [
       {
@@ -14719,7 +14723,8 @@
     "decisionGraphAsset": "assets/questions/react/decision-graphs/react-vanilla-dropdown-port.v1.json",
     "companies": [
       "anduril",
-      "notion"
+      "notion",
+      "coinbase"
     ],
     "sources": [
       {
@@ -15424,7 +15429,8 @@
     "solutionAsset": "assets/sb/react/solution/react-files-table-select-all-solution.v1.json",
     "decisionGraphAsset": "assets/questions/react/decision-graphs/react-files-table-select-all.v1.json",
     "companies": [
-      "crowdstrike"
+      "crowdstrike",
+      "coinbase"
     ],
     "sources": [
       {
@@ -17470,7 +17476,8 @@
     ],
     "companies": [
       "binance",
-      "airwallex"
+      "airwallex",
+      "coinbase"
     ],
     "sources": [
       {
@@ -27569,7 +27576,7 @@
       ]
     },
     "access": "premium",
-    "companies": ["verkada"],
+    "companies": ["verkada", "coinbase"],
     "updatedAt": "2026-11-25",
     "seo": {
       "title": "React and CSS Design-to-UI Task: Event Log with Style Checks",
@@ -32783,7 +32790,8 @@
       "effects"
     ],
     "companies": [
-      "openai"
+      "openai",
+      "coinbase"
     ],
     "sources": [
       {
@@ -45536,7 +45544,8 @@
     ],
     "companies": [
       "booking-com",
-      "bloomberg"
+      "bloomberg",
+      "coinbase"
     ],
     "description": {
       "summary": "Build a booking form and table in React: check four fields on submit against stated rules, add a valid booking as a row and empty the form, sort the table by name or by nights in either direction, remove rows, and show a message when the table is empty. The checks fill the form, submit it, and read the messages, the rows and the sort marks. A 2025 Booking.com online assessment set a single frontend task in plain JavaScript, mostly a form and a table graded by test cases; this practice version builds it in React. Concepts: react, forms, validation, tables, sorting.",
@@ -52511,6 +52520,9 @@
       "state",
       "forms"
     ],
+    "companies": [
+      "coinbase"
+    ],
     "description": {
       "summary": "Build a small React order book in four steps: one row per price with the sells above the buys, an order form with validation, rows that flash when they change and render again on their own, and a trade stream in two columns whose entries the user can move. Concepts: derived state, row identity, render cost, timers, form validation, streamed updates.",
       "specs": {
@@ -54788,6 +54800,9 @@
       "state",
       "typescript"
     ],
+    "companies": [
+      "coinbase"
+    ],
     "description": {
       "summary": "Build a small React app in four levels on a 75-minute clock, the format of a timed online assessment: show a local catalogue, add stars with a validated form, load tonight's targets with two chained calls and merge them into the table, then edit a magnitude in its row with Save and Cancel. Concepts: lists from state, form validation, chained async calls, loading and error states, inline editing.",
       "specs": {
@@ -56491,6 +56506,9 @@
       "async",
       "state",
       "typescript"
+    ],
+    "companies": [
+      "coinbase"
     ],
     "description": {
       "summary": "Build a small React app in four levels on a 90-minute clock, the format of a timed online assessment: show a local inventory, replace it with the server's list, create, update and delete items through the API, then join the suppliers from a second request and filter by them. Concepts: lists from state, loading and error states, server-confirmed changes, inline editing, joining two responses.",
@@ -58530,6 +58548,9 @@
       "accessibility",
       "keyboard",
       "typescript"
+    ],
+    "companies": [
+      "coinbase"
     ],
     "description": {
       "summary": "Build an image carousel in React that loops: Previous, Next and dots that wrap around at both ends, an \"Image n of m\" label, autoplay that pauses while the pointer or focus is inside and starts the full interval again after every move by hand, arrow keys on the carousel itself, and sensible behavior with one image or none. Concepts: index arithmetic, timers in effects, pause state from two sources, keyboard support, live regions, cleanup.",
