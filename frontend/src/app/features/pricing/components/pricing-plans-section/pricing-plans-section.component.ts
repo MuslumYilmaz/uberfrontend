@@ -12,7 +12,8 @@ import {
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { FIRST_PURCHASE_REFUND_COPY, REFUND_POLICY_ROUTE } from '../../../../core/content/pricing-copy';
+import { CANCEL_ANYTIME_COPY, FIRST_PURCHASE_REFUND_COPY, REFUND_POLICY_ROUTE } from '../../../../core/content/pricing-copy';
+import { PUBLIC_EDITORIAL_FACTS } from '../../../../core/content/public-editorial-facts';
 import { AnalyticsService } from '../../../../core/services/analytics.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import {
@@ -276,7 +277,7 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
 
       <div class="pr-trust-strip" *ngIf="isOfferV2() && !countedLayout()" data-testid="pricing-trust-strip" aria-label="Checkout assurances">
         <span><i class="pi pi-check" aria-hidden="true"></i>{{ taxTrustCopy() }}</span>
-        <span><i class="pi pi-refresh" aria-hidden="true"></i>Cancel anytime</span>
+        <span><i class="pi pi-refresh" aria-hidden="true"></i>{{ cancelCopy }}</span>
         <span><i class="pi pi-lock" aria-hidden="true"></i>Secure checkout by Polar</span>
         <span><i class="pi pi-eye" aria-hidden="true"></i>Free examples available</span>
         <span class="pr-trust-strip__refund">
@@ -290,6 +291,12 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
         <p class="pr-assurance__terms">
           <a [routerLink]="[refundRoute]">{{ refundCopy }}</a>, no usage test.
           {{ taxTrustCopy() }}. {{ priceStabilityLine() }}
+        </p>
+        <!-- Who is behind the library, with the public record of the work: the one place a buyer looks for a person. -->
+        <p class="pr-assurance__maintainer" data-testid="pricing-maintainer">
+          Who is behind this: <b>{{ maintainer.name }}</b>, {{ maintainer.title }}.
+          Every coding task ships with runnable checks; all content carries regression tests and dated updates ·
+          <a [href]="maintainer.url" target="_blank" rel="author noopener">GitHub ↗</a>
         </p>
         <!-- A signed-in student's price status sits with the price terms; the terms themselves are in the FAQ. -->
         <p
@@ -527,7 +534,9 @@ const STUDENT_PRICE_MULTIPLIER = 0.6;
 })
 export class PricingPlansSectionComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
   readonly refundCopy = FIRST_PURCHASE_REFUND_COPY;
+  readonly cancelCopy = CANCEL_ANYTIME_COPY;
   readonly refundRoute = REFUND_POLICY_ROUTE;
+  readonly maintainer = PUBLIC_EDITORIAL_FACTS.maintainer;
   private static readonly SOURCE_PATTERN = /^[a-z0-9_-]{1,64}$/;
   private static readonly CAMPAIGN_ID_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
@@ -862,7 +871,7 @@ HTML and CSS tasks rely on the live preview instead, because visuals are the pri
     if (!detail) return 'Checkout unavailable';
     const price = this.formatMoney(detail.amountCents, detail.currency, false);
     if (detail.interval === 'one_time') return `One payment of ${price}. Never renews.`;
-    const sentences = [`Billed as ${price} today.`, `${this.renewalWords(detail)}.`, 'Cancel anytime.'];
+    const sentences = [`Billed as ${price} today.`, `${this.renewalWords(detail)}.`, `${CANCEL_ANYTIME_COPY}.`];
     const monthToMonth = this.monthToMonthTotal(planId, detail);
     if (monthToMonth) sentences.push(`${price} instead of ${monthToMonth} month to month.`);
     return sentences.join(' ');

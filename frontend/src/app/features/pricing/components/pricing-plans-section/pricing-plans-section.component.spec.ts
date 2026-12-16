@@ -262,6 +262,13 @@ describe('PricingPlansSectionComponent', () => {
       'First purchase: full refund within 14 days, no usage test. Taxes included. No sale prices, no countdowns.',
     );
     expect(page.querySelector('[data-testid="pricing-assurance"] a')?.getAttribute('href')).toBe('/legal/refund');
+    // The person behind the library stands with the terms, in the same words as the lock card, with the public record.
+    expect(text('[data-testid="pricing-maintainer"]')).toBe(
+      'Who is behind this: Müslüm Yılmaz, senior frontend engineer. '
+      + 'Every coding task ships with runnable checks; all content carries regression tests and dated updates · GitHub ↗',
+    );
+    expect(page.querySelector('[data-testid="pricing-maintainer"] a')?.getAttribute('href')).toBe('https://github.com/MuslumYilmaz');
+    expect(page.querySelector('[data-testid="pricing-maintainer"] a')?.getAttribute('rel')).toBe('author noopener');
     expect(text('[data-testid="pricing-lifetime-secondary"]')).toContain(
       'Prefer one payment? $250 once, never renews, future questions included.',
     );

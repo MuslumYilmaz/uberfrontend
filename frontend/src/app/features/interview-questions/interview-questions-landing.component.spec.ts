@@ -931,7 +931,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(text).toContain('React Interview Questions and Answers');
     expect(text).toContain('Updated August 13, 2026');
-    expect(text).toContain('FrontendAtlas Editorial');
+    expect(text).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(text).toContain('66 visible React questions across answers, scenarios, modern React, rendering internals, React 19, server-first React, testing, state, and performance');
     expect(text).not.toContain('65 visible React questions');
     expect(fixture.nativeElement.querySelectorAll('h1').length).toBe(1);
@@ -1309,6 +1309,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     )).toBeTrue();
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(faqPage).toBeTruthy();
     expect(faqPage?.name).toBe('Top React interview questions and short answers, beginner to advanced');
     expect(Array.isArray(faqPage?.mainEntity)).toBeTrue();
@@ -1382,7 +1383,7 @@ describe('InterviewQuestionsLandingComponent', () => {
       'Review 41 JavaScript interview questions and answers for beginner-to-experienced frontend developers, covering closures, Promises, async/await, the event loop, output tracing, DOM APIs, browser security, and coding scenarios.'
     );
     expect(text).toContain('Updated August 14, 2026');
-    expect(text).toContain('FrontendAtlas Editorial');
+    expect(text).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(text).toContain('25 answers, 8 output questions, and 8 browser/DOM/security questions');
     expect(text).toContain('On this page');
     expect(text).toContain('JavaScript interview questions and answers: beginner to advanced');
@@ -1595,6 +1596,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     )).toBeTrue();
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(faqPage).toBeTruthy();
     expect(faqPage?.name).toBe('JavaScript interview questions and answers: beginner to advanced');
     expect(Array.isArray(faqPage?.mainEntity)).toBeTrue();
@@ -1915,6 +1917,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     const faqPage = graph.find((entry: any) => entry?.['@type'] === 'FAQPage');
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     const schemaNames = [
       ...(collection?.about || []),
       ...(collection?.mentions || []),
@@ -2034,7 +2037,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     expect(text).toContain('HTML and CSS Interview Questions and Answers');
     expect(text).toContain('Practice HTML and CSS together for frontend UI rounds: connect semantic markup, accessible forms, component structure, layout behavior, and browser defaults in realistic code scenarios.');
     expect(text).toContain('Updated August 20, 2026');
-    expect(text).toContain('FrontendAtlas Editorial');
+    expect(text).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(text).toContain('65 visible joint HTML and CSS questions across semantic structure, forms, accessibility, layout implementation, browser behavior, responsive UI, and code scenarios');
     expect(text).toContain('On this page');
     expect(text).toContain('Popular HTML and CSS interview question clusters');
@@ -2169,6 +2172,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     expect(payload.canonical).toBe('/html-css/interview-questions');
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect((collection?.about || []).some((entry: any) =>
       String(entry?.name || '').includes('HTML CSS interview questions')
     )).toBeTrue();
@@ -2281,7 +2285,7 @@ describe('InterviewQuestionsLandingComponent', () => {
       'Review 65 Vue.js interview questions and answers for beginner-to-experienced frontend developers, covering Vue 3, Composition API, reactivity, Router, Pinia, testing, performance, and code scenarios.'
     );
     expect(text).toContain('Updated August 13, 2026');
-    expect(text).toContain('FrontendAtlas Editorial');
+    expect(text).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(text).toContain('65 visible Vue.js questions across reactivity, Composition API, component contracts, Router, Pinia/Vuex, scenarios, modern Vue, testing, security, and performance');
     expect(fixture.nativeElement.querySelectorAll('h1').length).toBe(1);
     expect(fixture.nativeElement.querySelector('h1')?.textContent?.trim()).toBe('Vue.js Interview Questions and Answers');
@@ -2487,6 +2491,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect((collection?.about || []).some((entry: any) =>
       String(entry?.name || '').includes('Vue.js interview questions')
     )).toBeTrue();
@@ -2776,6 +2781,7 @@ describe('InterviewQuestionsLandingComponent', () => {
 
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect((collection?.about || []).some((entry: any) =>
       String(entry?.name || '').includes('HTML interview questions and answers')
     )).toBeTrue();
@@ -3070,6 +3076,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     expect(payload.canonical).toBe('/css/interview-questions');
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect((collection?.about || []).some((entry: any) =>
       String(entry?.name || '').includes('CSS interview questions and answers')
     )).toBeTrue();
@@ -3222,7 +3229,7 @@ describe('InterviewQuestionsLandingComponent', () => {
       'Review 65 Angular interview questions and answers for beginner-to-experienced frontend developers, covering RxJS, signals, change detection, dependency injection, testing, performance, and code scenarios.'
     );
     expect(text).toContain('Updated August 14, 2026');
-    expect(text).toContain('FrontendAtlas Editorial');
+    expect(text).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(text).toContain('65 visible Angular questions across answers, scenarios, modern Angular, testing, security, routing, and performance');
     expect(text).toContain('On this page');
     expect(text).toContain('Popular Angular interview question clusters');
@@ -3554,6 +3561,7 @@ describe('InterviewQuestionsLandingComponent', () => {
     )).toBeTrue();
     expect(collection?.dateModified).toBe(seoContentDateModified(collection.url));
     expect(collection?.author?.name).toBe('FrontendAtlas Editorial');
+    expect(collection?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(faqPage).toBeTruthy();
     expect(faqPage?.name).toBe('Angular interview questions and answers: beginner to advanced');
     expect(Array.isArray(faqPage?.mainEntity)).toBeTrue();

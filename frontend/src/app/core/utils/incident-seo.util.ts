@@ -1,7 +1,7 @@
 import { seoContentDateModified } from './seo-content-date.util';
 import { SeoMeta } from '../services/seo.service';
 import { IncidentScenario } from '../models/incident.model';
-import { publicEditorialAuthorSchema } from '../content/public-editorial-facts';
+import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../content/public-editorial-facts';
 import {
   isContentAccessibleForFree,
   robotsForContentAccess,
@@ -85,6 +85,7 @@ export function buildIncidentSeoMeta(
     keywords: meta.tags.join(', '),
     ...(dateModified ? { dateModified } : {}),
     author: publicEditorialAuthorSchema(),
+    editor: publicEditorialEditorSchema(),
     publisher: {
       '@type': 'Organization',
       name: 'FrontendAtlas',

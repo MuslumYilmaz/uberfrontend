@@ -32,7 +32,8 @@ import type {
   PressureModeRound,
   PressureModeScenario,
 } from '../../../core/models/pressure-mode.model';
-import { PUBLIC_EDITORIAL_FACTS, publicEditorialAuthorSchema } from '../../../core/content/public-editorial-facts';
+import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../../../core/content/public-editorial-facts';
+import { PREMIUM_LOCK_EXPLAIN_SAMPLE } from '../../../core/content/premium-lock-sample';
 import { premiumPreviewForQuestion } from '../../../core/content/premium-preview-catalog';
 import { AccessLevel, isQuestionLockedForTier } from '../../../core/models/question.model';
 import { checkSelectors, frameworkCheckCoverage } from '../../../core/utils/framework-check-coverage.util';
@@ -65,6 +66,7 @@ import { splitterKeyRatio } from '../../../core/utils/splitter-keys.util';
 import { sanitizeRedirectTarget } from '../../../core/utils/redirect.util';
 import { CompanyStripComponent, type CompanyStripMode } from '../../../shared/components/company-strip/company-strip.component';
 import { PremiumTaskCardComponent, type PremiumTaskCardPlans } from '../../../shared/components/premium-task-card/premium-task-card.component';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 import type { TaskEvidence } from '../../../core/models/task-evidence.model';
 import { TaskEvidenceService } from '../../../core/services/task-evidence.service';
 import { checkNames } from '../../../core/utils/check-names.util';
@@ -79,7 +81,6 @@ import { BugReportService } from '../../../core/services/bug-report.service';
 import { DailyService } from '../../../core/services/daily.service';
 import { QuestionDetailResolved, SolutionSnapshot } from '../../../core/resolvers/question-detail.resolver';
 import { AnalyticsService } from '../../../core/services/analytics.service';
-import { ExperimentService } from '../../../core/services/experiment.service';
 import { OnboardingService } from '../../../core/services/onboarding.service';
 import { LifecycleMilestoneId, LifecyclePromptService } from '../../../core/services/lifecycle-prompt.service';
 import { SEO_SUPPRESS_TOKEN } from '../../../core/services/seo-context';
@@ -88,6 +89,7 @@ import { UserProgressService } from '../../../core/services/user-progress.servic
 import { writeHtmlToIframe } from '../../../core/utils/iframe-preview.util';
 import { isProActive } from '../../../core/utils/entitlements.util';
 import {
+  frameworkFromTech,
   freeChallengeForFramework,
   frameworkLabel,
   preferredFramework,
@@ -218,6 +220,7 @@ const SEO_DESCRIPTION_MAX_LEN = 240;
         CodingJsPanelComponent, CodingWebPanelComponent, CodingFrameworkPanelComponent,
         CompanyStripComponent,
         PremiumTaskCardComponent,
+        EditorialBylineComponent,
         LoginRequiredDialogComponent,
         ReviewModePanelComponent,
         RehearsalPanelComponent,
@@ -824,16 +827,16 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
   lifecyclePromptSolvedTotal = 0;
   private lifecyclePromptQuestionId: string | null = null;
   private onboardingPromptReason: 'first_pass' | 'save_prompt' = 'first_pass';
-  private premiumGateVariant: 'control' | 'value' = 'control';
   loginPromptContext: AuthPromptContext = 'coding_submit';
   loginPromptTitle = 'Save this result';
   loginPromptBody = 'Create a free account to save solved status and continue with personalized next steps. Already have an account? Sign in.';
   loginPromptSignupLabel = 'Create free account';
   loginPromptLoginLabel = 'Sign in';
-  lockedMemberCopy = "You're on the free tier. Upgrade to unlock this challenge.";
-  lockedGuestCopy = 'Upgrade to FrontendAtlas Premium to unlock this challenge. Already upgraded? Sign in to continue.';
+  /** The saved plan, named on the lock page only when it is this task's framework. */
   lockedPersonalizationLine = '';
   lockedPaths: LockedPath[] = [];
+  /** One Explain failure hint from a free task, so the lock page shows the feature rather than naming it. */
+  readonly explainSample = PREMIUM_LOCK_EXPLAIN_SAMPLE;
 
   // computed
   passedCount = computed(() => this.testResults().filter(r => r.passed).length);
@@ -1255,7 +1258,6 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     private progress: UserProgressService,
     public auth: AuthService,
     private bugReport: BugReportService,
-    private experiments: ExperimentService,
     private onboarding: OnboardingService,
     private lifecyclePrompts: LifecyclePromptService,
     private pressureModes: PressureModeService,
@@ -1463,9 +1465,6 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       .pipe(takeUntil(this.destroy$), filter(() => !this.questionId))
       .subscribe(() => this.syncRouteContextsFromRoute());
     this.syncRouteContextsFromRoute();
-
-    this.premiumGateVariant = this.experiments.variant('premium_gate_copy_v1', 'coding_detail');
-    this.applyPremiumGateCopy();
 
     if (this.questionId) {
       this.initDirectQuestion();
@@ -1847,10 +1846,6 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     }
   }
 
-  private resolveAuthor(_q: Question): string {
-    return PUBLIC_EDITORIAL_FACTS.author.name;
-  }
-
   private resolveUpdatedIso(q: Question): string | null {
     const raw = (q as any).updatedAt;
     if (!raw) return null;
@@ -1880,11 +1875,6 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
         : 20;
     const minutes = Number.isFinite(raw) && raw > 0 ? Math.max(5, Math.round(raw)) : byDifficulty;
     return `PT${minutes}M`;
-  }
-
-  authorLabel(q?: Question | null): string {
-    if (!q) return PUBLIC_EDITORIAL_FACTS.author.name;
-    return this.resolveAuthor(q);
   }
 
   updatedLabel(q?: Question | null): string | null {
@@ -1970,6 +1960,7 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       mainEntityOfPage: canonical,
       inLanguage: 'en',
       author: publicEditorialAuthorSchema(),
+      editor: publicEditorialEditorSchema(),
       publisher: {
         '@type': 'Organization',
         name: 'FrontendAtlas',
@@ -2177,14 +2168,6 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
     this.trackChallengeViewed(q);
     this.maybePromptOnboardingFromPending(q.id);
     this.refreshLockedPersonalization();
-    if (isQuestionLockedForTier(q, this.auth.user())) {
-      this.experiments.expose(
-        'premium_gate_copy_v1',
-        this.premiumGateVariant,
-        `coding_locked_${q.id}`,
-        'coding_detail',
-      );
-    }
     this.updateSeoForQuestion(q);
 
     // reset solution files for new question before loading
@@ -3549,33 +3532,12 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
       : 'Create a free account to save solved status and continue with personalized next steps. Already have an account? Sign in.';
   }
 
-  private applyPremiumGateCopy() {
-    const profile = this.onboarding.getProfile();
-    const framework = preferredFramework(profile, this.tech);
-    const personalizedMember = profile
-      ? `You’re on the ${frameworkLabel(framework)} ${timelineLabel(profile.timeline)}. Upgrade to unlock the full workflow and premium depth for that path.`
-      : "You're on the free tier. Upgrade to unlock this challenge.";
-    const personalizedGuest = profile
-      ? `This challenge is premium for your ${frameworkLabel(framework)} path. Upgrade to unlock it, or sign in if you already upgraded.`
-      : 'Upgrade to FrontendAtlas Premium to unlock this challenge. Already upgraded? Sign in to continue.';
-
-    if (this.premiumGateVariant === 'value') {
-      this.lockedMemberCopy = profile
-        ? `You’re previewing premium depth for your ${frameworkLabel(framework)} path. Upgrade to unlock the full challenge workflow and complete solution context.`
-        : 'You’re viewing a premium preview. Upgrade to unlock the full challenge workflow and complete solution context.';
-      this.lockedGuestCopy = personalizedGuest;
-      return;
-    }
-
-    this.lockedMemberCopy = personalizedMember;
-    this.lockedGuestCopy = personalizedGuest;
-  }
-
   private refreshLockedPersonalization() {
     const profile = this.onboarding.getProfile();
     const framework = preferredFramework(profile, this.tech);
     const free = freeChallengeForFramework(framework);
-    this.lockedPersonalizationLine = profile
+    // The saved plan is named only under a task of its own framework: a React plan on an Angular task reads as a mix-up.
+    this.lockedPersonalizationLine = profile && profile.framework === frameworkFromTech(this.tech)
       ? `Selected path: ${frameworkLabel(framework)} · ${timelineLabel(profile.timeline)}.`
       : '';
     this.lockedPaths = [
@@ -3598,7 +3560,6 @@ export class CodingDetailComponent implements OnInit, OnChanges, AfterViewInit, 
         queryParams: { src: `coding_locked_${this.tech || 'javascript'}` },
       },
     ];
-    this.applyPremiumGateCopy();
   }
 
   lifecyclePromptTitle(): string {

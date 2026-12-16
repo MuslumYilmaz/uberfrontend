@@ -266,6 +266,7 @@ describe('EssentialQuestionsComponent', () => {
       '@type': 'Organization',
       name: 'FrontendAtlas Editorial',
     });
+    expect((collectionPage as any).editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(collectionPage.mainEntity['@type']).toBe('ItemList');
     expect(itemList.itemListElement.length).toBe(3);
     expect(collectionPage.about.map((entity) => entity.name)).toEqual(jasmine.arrayContaining([

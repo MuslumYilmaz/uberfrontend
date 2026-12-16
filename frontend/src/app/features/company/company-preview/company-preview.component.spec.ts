@@ -252,6 +252,12 @@ describe('CompanyPreviewComponent', () => {
       expect(host.querySelector('h1')?.textContent?.trim()).toBe(acme.h1);
       expect(host.querySelector('.preview-kicker')?.textContent?.trim()).toBe(acme.hero?.kicker);
       expect(host.querySelector('.preview-subtitle')?.textContent?.trim()).toBe(acme.hero?.subtitle);
+      // The reader of the sources is named once, under the summary, with the public record of the work.
+      const maintainers = host.querySelectorAll('[data-testid="company-guide-maintainer"]');
+      expect(maintainers.length).toBe(1);
+      expect(maintainers[0].textContent?.replace(/\s+/g, ' ').trim())
+        .toBe('Sources read and maintained by Müslüm Yılmaz, senior frontend engineer · GitHub ↗');
+      expect(maintainers[0].querySelector('a')?.getAttribute('href')).toBe('https://github.com/MuslumYilmaz');
       expect(host.querySelector('.preview-breadcrumb span:last-child')?.textContent?.trim()).toBe(acme.h1);
       expect(text).not.toContain('Review a FrontendAtlas editorial practice grouping');
       expect(payload.title).toBe(acme.title);

@@ -28,6 +28,7 @@
       <p class="preview-kicker">Public OpenAI prep guide</p>
       <h1>{{ openAiH1 }}</h1>
       <p class="preview-subtitle">{{ openAiCopy.subtitle }}</p>
+      <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
       <div class="preview-meta" aria-label="OpenAI preview coverage">
         <span class="preview-chip">{{ reportedQuestionsChip() }}</span>
         <span class="preview-chip">{{ openAiCopy.chip }}</span>
@@ -141,6 +142,7 @@
       <p class="preview-kicker">Public Google prep guide</p>
       <h1>{{ googleH1 }}</h1>
       <p class="preview-subtitle">{{ fillInline(googleCopy.subtitle) }}</p>
+      <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
       <p class="preview-caveat">{{ googleCopy.caveat }}</p>
       <div class="preview-meta" aria-label="Google guide coverage">
         <span class="preview-chip" *ngFor="let chip of googleCopy.chips">{{ fillInline(chip) }}</span>
@@ -289,6 +291,7 @@
       <p class="preview-kicker">Public Netflix prep guide</p>
       <h1>{{ netflixH1 }}</h1>
       <p class="preview-subtitle">{{ netflixCopy.subtitle }}</p>
+      <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
       <p class="preview-caveat">{{ netflixCopy.caveat }}</p>
       <div class="preview-meta" aria-label="Netflix guide coverage">
         <span class="preview-chip">{{ reportedQuestionsChip() }}</span>
@@ -480,6 +483,7 @@
       <p class="preview-kicker">{{ preview.hero.kicker }}</p>
       <h1>{{ preview.h1 }}</h1>
       <p class="preview-subtitle">{{ preview.hero.subtitle }}</p>
+      <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
       <p class="preview-caveat">{{ preview.hero.caveat }}</p>
       <div class="preview-meta" [attr.aria-label]="preview.label + ' guide coverage'">
         <span class="preview-chip" *ngFor="let chip of preview.hero.chips" [class.preview-chip--locked-set]="chip === lockChip">{{ chip }}</span>
@@ -681,6 +685,7 @@
         Review a FrontendAtlas editorial practice grouping across coding, concept questions, and system design before choosing the full practice set.
       </p>
     </ng-template>
+    <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
 
     <ng-container>
       <div class="preview-meta">
@@ -932,5 +937,12 @@
   <!-- The one line every guide carries, after its title rather than before it. -->
   <ng-template #practiceDisclaimer>
     <p class="preview-caveat preview-caveat--disclaimer" data-testid="company-practice-disclaimer">{{ companyPracticeDisclaimer }}</p>
+  </ng-template>
+  <!-- Who read the sources, under every hero's summary: a guide built from public accounts needs a reader with a name. -->
+  <ng-template #maintainerLine>
+    <p class="preview-caveat preview-maintainer" data-testid="company-guide-maintainer">
+      Sources read and maintained by <b>{{ maintainer.name }}</b>, {{ maintainer.title }} ·
+      <a [href]="maintainer.url" target="_blank" rel="author noopener">GitHub ↗</a>
+    </p>
   </ng-template>
 </section>

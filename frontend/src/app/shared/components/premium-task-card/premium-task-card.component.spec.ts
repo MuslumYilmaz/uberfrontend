@@ -86,9 +86,20 @@ describe('PremiumTaskCardComponent', () => {
     expect(text(byTestId(host, 'premium-task-card-price'))).toBe('Premium is $24 a month or $99 a year, less in many countries.');
     expect(text(byTestId(host, 'premium-task-card-refund'))).toBe('First purchase: full refund within 14 days');
     expect(byTestId(host, 'premium-task-card-refund')!.getAttribute('href')).toBe('/legal/refund');
+    // The two promises the pricing page makes, in the pricing page's words, before the plan line.
+    expect(text(host.querySelector('.premium-task-card__terms'))).toBe(
+      'First purchase: full refund within 14 days · Cancel anytime. '
+      + 'Interview this month? Monthly covers it. Preparing longer: Quarterly $49, Annual $99. Compare plans',
+    );
     expect(text(byTestId(host, 'premium-task-card-plans'))).toBe('Interview this month? Monthly covers it. Preparing longer: Quarterly $49, Annual $99.');
     expect(byTestId(host, 'premium-task-card-compare')!.getAttribute('href')).toBe('/pricing?src=coding_locked_javascript');
     expect(text(byTestId(host, 'premium-task-card-library'))).toContain(`the ${PREMIUM_CODING_TASK_COUNT} Premium coding tasks with guided solutions`);
+    // The person behind the checks, with the public record of the work, in a new tab and without a referrer handle.
+    const maintainer = byTestId(host, 'premium-task-card-maintainer')!;
+    expect(text(maintainer)).toBe('Checks and walkthroughs maintained by Müslüm Yılmaz, senior frontend engineer · GitHub ↗');
+    expect(maintainer.querySelector('a')?.getAttribute('href')).toBe('https://github.com/MuslumYilmaz');
+    expect(maintainer.querySelector('a')?.getAttribute('rel')).toBe('author noopener');
+    expect(maintainer.querySelector('a')?.getAttribute('target')).toBe('_blank');
     // The card never holds the task's code or a check's body.
     expect(host.textContent).not.toMatch(/function|=>|expect\(/);
 

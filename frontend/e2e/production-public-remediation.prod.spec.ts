@@ -478,7 +478,7 @@ test.describe('production/SSR public remediation smoke', () => {
       'FrontendAtlas Essential 60',
     );
     expect(bodyText).toContain('Updated April 23, 2026');
-    expect(bodyText).toContain('FrontendAtlas Editorial');
+    expect(bodyText).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(bodyText).not.toContain('Coverage references');
     expect(bodyText).not.toContain(COVERAGE_REFERENCE_DISCLAIMER);
     expect(bodyText).not.toContain('Updated May 21, 2026');
@@ -532,7 +532,7 @@ test.describe('production/SSR public remediation smoke', () => {
       await expect(preview).toBeVisible();
       await expect(page.getByTestId('premium-preview')).toHaveCount(0);
       await expect(page.locator('.locked-shell')).toBeVisible();
-      await expect(page.locator('.locked-meta')).toContainText('By FrontendAtlas Editorial');
+      await expect(page.locator('.locked-meta')).toContainText('FrontendAtlas · maintained by Müslüm Yılmaz');
       await expect(page.getByTestId('premium-preview-unlock')).toHaveText(previewCase.unlock);
       await expect(preview.getByRole('heading', { name: 'Challenge summary' })).toBeVisible();
       await expect(preview.getByRole('heading', { name: "What you'll practice" })).toBeVisible();
@@ -620,7 +620,7 @@ test.describe('production/SSR public remediation smoke', () => {
       const bodyText = await openHydratedRoute(page, lockedCase.path, lockedCase.h1);
       await expect(page.locator('.locked-shell')).toBeVisible();
       await expect(page.getByTestId('coding-locked-chip')).toHaveText('Premium');
-      await expect(page.locator('.locked-meta')).toContainText('By FrontendAtlas Editorial');
+      await expect(page.locator('.locked-meta')).toContainText('FrontendAtlas · maintained by Müslüm Yılmaz');
       await expect(page.getByTestId('premium-preview')).toHaveCount(0);
       await expect(page.getByTestId('premium-preview-rich')).toHaveCount(0);
 

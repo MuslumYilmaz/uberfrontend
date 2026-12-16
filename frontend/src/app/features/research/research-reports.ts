@@ -35,7 +35,7 @@ export const ONPUSH_READINESS_REPORT: ResearchReport = {
     'Angular change detection',
     'zoneless Angular',
   ],
-  author: { name: 'Müslim Yılmaz', url: 'https://github.com/MuslumYilmaz' },
+  author: { name: 'Müslüm Yılmaz', url: 'https://github.com/MuslumYilmaz' },
   sourceUrl: 'https://github.com/MuslumYilmaz/onpush-census',
 };
 

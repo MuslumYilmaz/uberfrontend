@@ -8,7 +8,7 @@ import { CardModule } from 'primeng/card';
 import 'prismjs/plugins/line-numbers/prism-line-numbers.js';
 import { Subscription, combineLatest, firstValueFrom, map, of, switchMap, tap } from 'rxjs';
 import { PrismHighlightDirective } from '../../../core/directives/prism-highlight.directive';
-import { PUBLIC_EDITORIAL_FACTS, publicEditorialAuthorSchema } from '../../../core/content/public-editorial-facts';
+import { PUBLIC_EDITORIAL_FACTS, publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../../../core/content/public-editorial-facts';
 import { premiumPreviewForQuestion } from '../../../core/content/premium-preview-catalog';
 import {
   Question,
@@ -50,6 +50,7 @@ import { DialogModule } from 'primeng/dialog';
 import { LoginRequiredDialogComponent } from '../../../shared/components/login-required-dialog/login-required-dialog.component';
 import { LockedPreviewComponent } from '../../../shared/components/locked-preview/locked-preview.component';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 import { SafeHtmlPipe } from '../../../core/pipes/safe-html.pipe';
 import { FaGlyphComponent } from '../../../shared/ui/icon/fa-glyph.component';
 import {
@@ -624,6 +625,7 @@ function buildTagRegex(tag: string): RegExp {
         FooterComponent, GithubStarCtaComponent, SiteFooterComponent,
         LockedPreviewComponent,
         FaButtonComponent,
+        EditorialBylineComponent,
         InlineCodeComponent,
         PrismHighlightDirective,
         SafeHtmlPipe,
@@ -1367,10 +1369,6 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
     );
   }
 
-  private resolveAuthor(_q: Question): string {
-    return PUBLIC_EDITORIAL_FACTS.author.name;
-  }
-
   private resolveUpdatedIso(q: Question): string | null {
     const raw = (q as any).updatedAt;
     if (!raw) return null;
@@ -1407,10 +1405,8 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
     return this.seo.buildCanonicalUrl('/assets/images/frontend-atlas-logo.png');
   }
 
-  authorLabel(q?: Question | null): string {
-    if (!q) return PUBLIC_EDITORIAL_FACTS.author.name;
-    return this.resolveAuthor(q);
-  }
+  /** Named in the forms comparator's proof strip; the byline component names them everywhere else. */
+  readonly maintainerName = PUBLIC_EDITORIAL_FACTS.maintainer.name;
 
   updatedLabel(q?: Question | null): string | null {
     if (!q) return null;
@@ -1482,6 +1478,7 @@ export class TriviaDetailComponent implements OnInit, OnDestroy, AfterViewInit {
       mainEntityOfPage: canonical,
       inLanguage: 'en',
       author: publicEditorialAuthorSchema(),
+      editor: publicEditorialEditorSchema(),
       publisher: {
         '@type': 'Organization',
         name: 'FrontendAtlas',

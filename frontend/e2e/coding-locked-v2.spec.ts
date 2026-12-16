@@ -30,12 +30,25 @@ test('a guest on a desktop reads the facts, the companies and what Premium opens
   await expect(lockedRow).toBeVisible();
   await expect(lockedRow.locator('a')).toHaveCount(0);
 
-  // The card: the checks by count and first name, the approaches, the price from the same figures as the plan cards.
+  // The byline names who keeps the task, linked to the public record of the work.
+  const byline = page.locator('.locked-meta');
+  await expect(byline).toContainText('FrontendAtlas · maintained by Müslüm Yılmaz');
+  await expect(byline.getByRole('link', { name: 'Müslüm Yılmaz' })).toHaveAttribute('href', 'https://github.com/MuslumYilmaz');
+
+  // The card: the checks by count and first name, the approaches, the price from the same figures as the plan cards,
+  // the two promises in the pricing page's words, and the person behind the checks.
   const card = page.getByTestId('premium-task-card');
   await expect(card.getByRole('heading', { name: 'What Premium opens on this task' })).toBeVisible();
   await expect(page.getByTestId('premium-task-card-checks')).toContainText(/\d+ checks that run on your code: “/);
   await expect(page.getByTestId('premium-task-card-approaches')).toContainText('solution walkthrough');
   await expect(page.getByTestId('premium-task-card-price')).toContainText('Premium is $');
+  await expect(card.locator('.premium-task-card__terms')).toContainText('First purchase: full refund within 14 days · Cancel anytime.');
+  await expect(page.getByTestId('premium-task-card-maintainer'))
+    .toHaveText(/Checks and walkthroughs maintained by Müslüm Yılmaz, senior frontend engineer · GitHub ↗/);
+
+  // The rare actions are one line of text; the card's button stays the only primary one on the left.
+  await expect(page.getByTestId('coding-locked-actions-line')).toHaveText('Report access issue · Already Premium? Sign in');
+  await expect(page.getByTestId('coding-locked-sign-in')).not.toHaveClass(/fa-btn/);
 
   // The workspace skeleton: the first check in clear, the others blurred, inert and out of snippets' reach.
   await expect(page.getByTestId('coding-locked-side')).toBeVisible();
@@ -45,6 +58,13 @@ test('a guest on a desktop reads the facts, the companies and what Premium opens
   await expect(checks.nth(1).locator('.premium-locked[data-nosnippet][aria-hidden="true"]')).toHaveCount(1);
   await expect(checks.nth(1)).toHaveAttribute('inert', '');
   await expect(page.getByTestId('coding-locked-overlay')).toContainText('The editor, the checks and Explain failure open with Premium.');
+  // Explain failure shown on a free task's check, kept out of snippets; nothing of this task's own checks or hints.
+  const sample = page.getByTestId('coding-locked-explain-sample');
+  await expect(sample).toBeVisible();
+  await expect(sample).toHaveAttribute('data-nosnippet', '');
+  await expect(sample).toContainText('Example from the free Debounce task');
+  await expect(sample).toContainText('rapid calls only run the latest argument after the final delay');
+  await expect(sample).toContainText('Latest call is not winning the debounce window.');
 
   // No workspace and no solution controls on a lock page.
   await expect(page.getByTestId('coding-workspace-panel')).toHaveCount(0);
@@ -69,6 +89,8 @@ test('on a phone the lock page is one column with its note; the workspace skelet
   await expect(page.getByTestId('coding-locked-side')).toBeHidden();
   await expect(page.getByTestId('coding-locked-phone-note')).toHaveText(PHONE_NOTE);
   await expect(page.getByTestId('premium-task-card-cta')).toBeVisible();
+  await expect(page.getByTestId('premium-task-card-maintainer')).toBeVisible();
+  await expect(page.getByTestId('coding-locked-actions-line')).toBeVisible();
   await expect(page.getByTestId('company-strip-lead')).toBeVisible();
   expect(await overflow(page)).toBe(0);
 });

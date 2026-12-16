@@ -1,6 +1,6 @@
 import { seoContentDateModified } from '../../core/utils/seo-content-date.util';
 import { SeoMeta, SeoService } from '../../core/services/seo.service';
-import { PUBLIC_EDITORIAL_FACTS } from '../../core/content/public-editorial-facts';
+import { PUBLIC_EDITORIAL_FACTS, publicEditorialEditorSchema } from '../../core/content/public-editorial-facts';
 import { GuideAuthor, GuideEntry, GuideSeo } from '../../shared/guides/guide.registry';
 
 const DESCRIPTION_MAX_LEN = 158;
@@ -232,6 +232,7 @@ export function buildGuideDetailSeo(
     inLanguage: 'en',
     isAccessibleForFree: true,
     author,
+    editor: publicEditorialEditorSchema(),
     publisher: {
       '@type': 'Organization',
       name: 'FrontendAtlas',
