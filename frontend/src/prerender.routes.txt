@@ -283,6 +283,7 @@
 /javascript/coding/js-create-deferred-promise
 /javascript/coding/js-create-lru-cache
 /javascript/coding/js-create-spy-function
+/javascript/coding/js-currency-conversion-rates
 /javascript/coding/js-currency-to-cents
 /javascript/coding/js-curry-function
 /javascript/coding/js-debounce

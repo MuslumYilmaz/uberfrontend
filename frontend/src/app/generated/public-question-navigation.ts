@@ -1083,6 +1083,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Currency Conversion over a Rate Graph",
+    "route": "/javascript/coding/js-currency-conversion-rates",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Curry Function",
     "route": "/javascript/coding/js-curry-function",
     "access": "premium"

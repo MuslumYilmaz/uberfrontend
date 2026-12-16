@@ -10943,6 +10943,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-currency-conversion-rates-rules',
+    questionId: 'js-currency-conversion-rates',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-conversion-rates-rules',
+      title: 'Fewest conversions first, ties to the rate listed first',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks compare short and long paths, repeat a pair of currencies, run through cycles, and change the input after the graph is built.'),
+      actions: [
+        'Visit currencies in order of the number of conversions from the source, and stop the first time you reach the target. A path you find first is not always the shortest.',
+        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction. Remember which currencies you reached, so a cycle cannot keep you searching.',
+        'Return the amount for a currency to itself before any other check, keep 0 as 0, and copy what you need from the list in the constructor.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-currency-conversion-rates-default',
+    questionId: 'js-currency-conversion-rates',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-conversion-rates-default',
+      title: 'Start with one direct rate',
+      why: buildProgressAwareWhy(snapshot, 'Each rate joins two currencies, and you can use it in either direction: forwards with the rate, backwards with 1 / rate.'),
+      actions: [
+        'In the constructor, record for each currency which currencies it converts to directly, and at what rate, in both directions. A Map takes any string as a key; a plain object does not.',
+        'In convert, start from the source currency and multiply the rates along the way until you reach the target.',
+        'Return null when the target cannot be reached, or when a currency appears in no rate.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
