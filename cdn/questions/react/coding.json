@@ -58499,5 +58499,1458 @@
       "title": "React Four-Level Inventory Table: CRUD Calls and a Supplier Join",
       "description": "Build a React inventory table in four timed levels: local rows, a load over HTTP, create, update and delete through an API, then a supplier join."
     }
+  },
+  {
+    "id": "react-looping-image-carousel",
+    "title": "React Looping Image Carousel: Wrap-Around, Autoplay That Pauses, Arrow Keys",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 40,
+    "tags": [
+      "react",
+      "timers",
+      "effects",
+      "accessibility",
+      "keyboard",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build an image carousel in React that loops: Previous, Next and dots that wrap around at both ends, an \"Image n of m\" label, autoplay that pauses while the pointer or focus is inside and starts the full interval again after every move by hand, arrow keys on the carousel itself, and sensible behavior with one image or none. Concepts: index arithmetic, timers in effects, pause state from two sources, keyboard support, live regions, cleanup.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. Aim for about 40 minutes. `IMAGE_SETS`, `AUTOPLAY_MS` (1,500 ms) and the `App` around the carousel are given; you write `Carousel`, which gets `images` and `intervalMs` as props. The `App` starts with the four-image set and mounts a new `Carousel` whenever `select.image-set` changes, to `four`, `one` (one image) or `none` (no images).",
+          "Task 1: render an element with the class `carousel` that shows one image at a time, as the only `img` inside it, with the `src` and `alt` of that image, starting with the first. Inside it, `.carousel-status` reads `Image 1 of 4`: the position of the shown image, counted from 1, and the number of images. Add buttons named `Previous image` and `Next image`, and one dot button per image named `Show image 1`, `Show image 2` and so on, which shows that image. The dot of the shown image has `aria-current=\"true\"`, and no other element in the carousel does. Next on the last image shows the first, and Previous on the first image shows the last.",
+          "Task 2: autoplay. While it runs, the next image shows every `intervalMs` milliseconds, and after the last image comes the first. A move with Previous, Next or a dot starts the full interval again: the next automatic move comes `intervalMs` after the click.",
+          "Task 3: autoplay is paused while the pointer is over the carousel and while focus is on the carousel or on a control inside it, and stays paused until both have left: the pointer leaving while focus is still inside does not resume it, and neither does focus leaving while the pointer is still over it. When it resumes, the next image shows one full interval later. `.carousel-status` sits in a live region whose `aria-live` is `off` while autoplay runs and `polite` whenever it does not, paused or with one image, so a screen reader hears the moves a user makes but not every automatic one.",
+          "Task 4: the carousel element itself is in the tab order, with `tabindex=\"0\"`. While focus is on it, the Right arrow key does what Next does and the Left arrow key what Previous does, wrapping the same way. Arrow keys pressed outside the carousel do not move it.",
+          "Task 5: with one image, show it with `Image 1 of 1` and render no button: no Previous, Next or dot. Nothing moves on its own, so no timer runs. With no images, show `No images to show.` in an element with the class `carousel-empty`, with no `img`, no `.carousel-status`, no button and no timer. When the carousel unmounts, because the set changes or the page closes, no timer of it is left running."
+        ],
+        "expectedBehavior": [
+          "The page opens on Sun over green hills, Image 1 of 4; 1.5 seconds later it shows Sailboat on a calm sea, Image 2 of 4.",
+          "Previous on the first image shows City skyline at night, Image 4 of 4; Next from there shows Sun over green hills again.",
+          "Next clicked one second after the page opens shows image 2, and image 3 follows 1.5 seconds after the click, not half a second later.",
+          "With the pointer over the carousel it stays on its image, however long the pointer stays; 1.5 seconds after the pointer leaves, it moves on.",
+          "With One image chosen, the page shows Lone tree in a field and Image 1 of 1, with no buttons; with No images, it shows No images to show."
+        ],
+        "implementationNotes": [
+          "The checks switch sets with `select.image-set`, click the buttons by their names, press keys on `.carousel`, and read the text of `.carousel-status`, the `alt` of the `img`, `aria-current`, the `aria-live` of the label's live region, and the timers the page leaves running.",
+          "The frame the checks run in has no real pointer and may not take real focus. The checks send the events a browser would: pointer and mouse over, enter, out and leave on `.carousel`, and focus, focusin, blur and focusout with `relatedTarget` set. `:hover` and `:focus-within` do not match there. Keys arrive as keydown and keyup with `key` set to `ArrowRight` or `ArrowLeft`; `keyCode` is 0.",
+          "The frame may not run animation frames, so autoplay timed with `requestAnimationFrame` may never move there. Every timed read of the checks stays at least 400 ms away from the autoplay move it waits for or rules out."
+        ],
+        "techFocus": [
+          "Wrap-around index arithmetic",
+          "Timers in effects, restarted and cleared",
+          "Pausing from two sources",
+          "Keyboard support on a focusable region",
+          "Live regions",
+          "One-image and empty cases"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "lc-initial",
+        "name": "The carousel opens on the first image, with Previous, Next and one dot per image, the first dot current",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Show image 1"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Show image 2"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Show image 3"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Show image 4"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Show image 5"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 1"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "lc-next-previous",
+        "name": "Next and Previous move one image forward and back",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sailboat on a calm sea"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Snowy mountain peaks"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sailboat on a calm sea"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          }
+        ]
+      },
+      {
+        "id": "lc-wrap",
+        "name": "Previous on the first image shows the last, and Next on the last shows the first",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "City skyline at night"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Snowy mountain peaks"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "City skyline at night"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "City skyline at night"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          }
+        ]
+      },
+      {
+        "id": "lc-dots",
+        "name": "A dot shows its image and is the only current dot, and the current dot follows Next and Previous",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Show image 3"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Snowy mountain peaks"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 3"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Show image 1"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 1"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Show image 4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "City skyline at night"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 4"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 3"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 2"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "Show image 3"
+            },
+            "attribute": "aria-current",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel [aria-current=\"true\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "lc-live-region",
+        "name": "The label sits in a live region that is off while autoplay runs and polite while it does not",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".carousel-status",
+            "politeness": "off"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".carousel-status",
+            "politeness": "polite"
+          },
+          {
+            "type": "unhover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".carousel-status",
+            "politeness": "off"
+          },
+          {
+            "type": "focus",
+            "selector": ".carousel"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".carousel-status",
+            "politeness": "polite"
+          },
+          {
+            "type": "focus",
+            "selector": "select.image-set"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".carousel-status",
+            "politeness": "off"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.image-set",
+            "value": "one"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 1"
+          },
+          {
+            "type": "expectLiveRegion",
+            "selector": ".carousel-status",
+            "politeness": "polite"
+          }
+        ]
+      },
+      {
+        "id": "lc-autoplay-advances",
+        "name": "Autoplay shows the next image every intervalMs, not sooner",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1100
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sailboat on a calm sea"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Snowy mountain peaks"
+          }
+        ]
+      },
+      {
+        "id": "lc-autoplay-wraps",
+        "name": "Autoplay on the last image goes on to the first",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Show image 4"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "City skyline at night"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          }
+        ]
+      },
+      {
+        "id": "lc-restart-after-next",
+        "name": "Next starts the full autoplay interval again",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "lc-restart-after-dot",
+        "name": "A dot starts the full autoplay interval again",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Show image 3"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "lc-hover-pauses",
+        "name": "The pointer over the carousel pauses autoplay, and it resumes a full interval after the pointer leaves",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1900
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1900
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "unhover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "lc-focus-pauses",
+        "name": "Focus on the carousel or a control inside it pauses autoplay, and it resumes a full interval after focus leaves",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "focus",
+            "selector": ".carousel"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1900
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "wait",
+            "durationMs": 1900
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "focus",
+            "selector": "select.image-set"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "lc-pause-pointer-and-focus",
+        "name": "Autoplay stays paused while either the pointer or focus is still inside",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "focus",
+            "selector": ".carousel"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "unhover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1900
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "hover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "focus",
+            "selector": "select.image-set"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1900
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "unhover",
+            "selector": ".carousel"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "lc-arrow-keys",
+        "name": "The carousel is in the tab order, and the Right and Left arrow keys on it move one image, wrapping at both ends",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel",
+            "attribute": "tabindex",
+            "expected": "0"
+          },
+          {
+            "type": "focus",
+            "selector": ".carousel"
+          },
+          {
+            "type": "key",
+            "selector": ".carousel",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sailboat on a calm sea"
+          },
+          {
+            "type": "key",
+            "selector": ".carousel",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Snowy mountain peaks"
+          },
+          {
+            "type": "key",
+            "selector": ".carousel",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sailboat on a calm sea"
+          },
+          {
+            "type": "key",
+            "selector": ".carousel",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          },
+          {
+            "type": "key",
+            "selector": ".carousel",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 4 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "City skyline at night"
+          },
+          {
+            "type": "key",
+            "selector": ".carousel",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          }
+        ]
+      },
+      {
+        "id": "lc-keys-elsewhere",
+        "name": "Arrow keys pressed outside the carousel do not move it",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "key",
+            "selector": "select.image-set",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "key",
+            "selector": "select.image-set",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "key",
+            "selector": "select.image-set",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "key",
+            "selector": "select.image-set",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Sun over green hills"
+          }
+        ]
+      },
+      {
+        "id": "lc-one-image",
+        "name": "With one image the carousel shows it as Image 1 of 1, with no Previous, Next or dot buttons",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": "select.image-set",
+            "value": "one"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 1"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel img",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".carousel img",
+            "attribute": "alt",
+            "expected": "Lone tree in a field"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Previous image"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Show image 1"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "button",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "lc-no-images",
+        "name": "With no images the carousel shows its empty text, and no image, label or button",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": "select.image-set",
+            "value": "none"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-empty",
+            "text": "No images to show."
+          },
+          {
+            "type": "expectCount",
+            "selector": "img",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".carousel-status",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "button",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "lc-no-timer-below-two",
+        "name": "Switching to one image or to none leaves no timer running",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.image-set",
+            "value": "one"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 1"
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          },
+          {
+            "type": "setValue",
+            "selector": "select.image-set",
+            "value": "none"
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      },
+      {
+        "id": "lc-no-timers-after-unmount",
+        "name": "Closing the page leaves no autoplay timer running",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".carousel-status",
+            "text": "Image 1 of 4"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 2 of 4"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Next image"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".carousel-status",
+            "text": "Image 3 of 4"
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-looping-image-carousel.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-looping-image-carousel"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-looping-image-carousel-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-looping-image-carousel.v1.json",
+    "premiumPreview": {
+      "summary": "Build a React image carousel that loops at both ends, with autoplay that pauses for the pointer and for keyboard focus, restarts after every move by hand and leaves no timer behind, arrow keys on the carousel, a live \"Image n of m\" label, and the one-image and empty cases.",
+      "learningOutcomes": [
+        "Wrap an index both ways with arithmetic that also handles -1.",
+        "Run autoplay from an effect, so a move, a pause and an unmount each clear the timer they no longer need.",
+        "Derive a paused state from the pointer and from focus, and tell focus moving inside the carousel from focus leaving it.",
+        "Make a carousel usable from the keyboard and with a screen reader, without announcing every automatic move."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "The carousel keeps one index in state and two facts about the user: whether the pointer is over it and whether focus is inside it. Whether autoplay runs is derived from those and the number of images, never stored. One effect owns the timer: it starts a timeout for the shown image while autoplay runs, and its cleanup clears it whenever the index changes, autoplay stops or the carousel unmounts, so a move by hand restarts the full interval for free. Every move goes through one function that wraps the index both ways, and the label's live region is polite only while autoplay is not running.",
+      "approaches": [
+        {
+          "title": "One index, a derived playing flag, one timeout per shown image",
+          "prose": "1. `index` starts at 0. `playing` is computed during render: at least two images, the pointer outside and focus outside. Storing it as state would need every handler to keep it in step.\n2. The effect depends on `playing`, `index`, `count` and `intervalMs`. While `playing`, it starts one `setTimeout` that moves to the next image with a functional update, and returns a cleanup that clears it. Any change of the index, by hand or by the timer, runs the cleanup and starts a new timeout, so the next automatic move always comes a full interval after the last move. Pausing clears the timeout; resuming starts a full one. Unmounting clears it too.\n3. `show(next)` wraps with `((next % count) + count) % count`: in JavaScript `-1 % 4` is `-1`, so the extra `+ count` turns Previous on the first image into the last. Previous, Next, the dots and the arrow keys all call it.\n4. `onMouseEnter` and `onMouseLeave` set `pointerInside`. `onFocus` on the carousel hears focus arriving on it or on any control inside, since React's focus events bubble. `onBlur` clears `focusInside` only when `relatedTarget`, the element receiving focus, is outside the carousel, so moving from the carousel to its Next button keeps it paused. Two flags, not one, keep the pointer leaving from resuming autoplay while focus is still inside.\n5. The carousel is a `section` with `tabIndex={0}` and an `onKeyDown` for `ArrowRight` and `ArrowLeft`, so the keys work only while focus is in the carousel, not anywhere on the page, and `preventDefault` keeps the page from scrolling.\n6. `.carousel-status` has `aria-live` set to `off` while `playing` and `polite` otherwise: a user who moves the carousel hears the new position, and a screen reader user reading elsewhere is not interrupted every 1.5 seconds.\n7. With no images the component returns the empty text before it reads `images[index]`; with one image it renders no controls, and `playing` is false, so no timer starts. The `App` remounts the carousel with a `key` when the set changes, so the index starts at 0 and the old timer is cleared by the unmount.\n\n**Follow-ups an interviewer asks**\n- A visible pause button: WCAG 2.2.2 asks for a way to stop motion that starts on its own, beyond hover and focus. Add a toggle whose state joins `playing`.\n- Reduced motion: read `prefers-reduced-motion` with `matchMedia` and start with autoplay off.\n- A sliding track: render every slide in a row moved with `transform`, mark the slides not shown `inert` and `aria-hidden`, and keep the same index logic.\n- A background tab: browsers throttle timers in hidden tabs; listen for `visibilitychange` and pause, so the carousel does not jump on return.\n- Touch: move on a horizontal swipe with pointer events, and treat a touch on the carousel like the pointer over it.\n- Large images: preload the next image so a move never shows a blank frame.",
+          "codeJs": "import React, { useEffect, useState } from 'react';\nimport './App.css';\n\n// Given code: the image sets and the autoplay interval. Treat it as given.\ntype Slide = { id: string; src: string; alt: string };\ntype ImageSetName = 'four' | 'one' | 'none';\n\n// Time between two automatic moves, in milliseconds.\nconst AUTOPLAY_MS = 1500;\n\n// Draws a slide as an SVG data URI, so the page loads nothing over the network.\nfunction drawSlide(sky: string, ground: string, shapes: string, caption: string): string {\n  const svg =\n    `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">` +\n    `<rect width=\"640\" height=\"360\" fill=\"${sky}\"/>` +\n    `<rect y=\"260\" width=\"640\" height=\"100\" fill=\"${ground}\"/>` +\n    shapes +\n    `<text x=\"24\" y=\"336\" font-family=\"system-ui, sans-serif\" font-size=\"26\" fill=\"#ffffff\">${caption}</text>` +\n    `</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\n\nconst HILLS: Slide = {\n  id: 'hills',\n  alt: 'Sun over green hills',\n  src: drawSlide(\n    '#9bd0f5',\n    '#3f8a32',\n    '<circle cx=\"500\" cy=\"100\" r=\"48\" fill=\"#ffd23f\"/><ellipse cx=\"160\" cy=\"270\" rx=\"260\" ry=\"90\" fill=\"#5aa845\"/><ellipse cx=\"470\" cy=\"280\" rx=\"240\" ry=\"70\" fill=\"#4c9a3a\"/>',\n    'Sun over green hills',\n  ),\n};\n\nconst SAILBOAT: Slide = {\n  id: 'sailboat',\n  alt: 'Sailboat on a calm sea',\n  src: drawSlide(\n    '#f7c59f',\n    '#2e6f9e',\n    '<polygon points=\"320,90 320,240 410,240\" fill=\"#ffffff\"/><polygon points=\"312,110 312,240 250,240\" fill=\"#f1f1f1\"/><polygon points=\"240,248 420,248 395,275 265,275\" fill=\"#7a4a2a\"/>',\n    'Sailboat on a calm sea',\n  ),\n};\n\nconst PEAKS: Slide = {\n  id: 'peaks',\n  alt: 'Snowy mountain peaks',\n  src: drawSlide(\n    '#cfe3f3',\n    '#8aa1b1',\n    '<polygon points=\"40,270 230,70 420,270\" fill=\"#6c7f8e\"/><polygon points=\"190,112 230,70 270,112 250,104 230,118 210,104\" fill=\"#ffffff\"/><polygon points=\"280,270 450,110 620,270\" fill=\"#5b6d7b\"/><polygon points=\"418,140 450,110 482,140 466,134 450,146 434,134\" fill=\"#ffffff\"/>',\n    'Snowy mountain peaks',\n  ),\n};\n\nconst SKYLINE: Slide = {\n  id: 'skyline',\n  alt: 'City skyline at night',\n  src: drawSlide(\n    '#1d2541',\n    '#2b2b3a',\n    '<circle cx=\"540\" cy=\"80\" r=\"30\" fill=\"#f4f1c9\"/><rect x=\"60\" y=\"140\" width=\"80\" height=\"130\" fill=\"#3a3f5c\"/><rect x=\"160\" y=\"90\" width=\"70\" height=\"180\" fill=\"#444a6b\"/><rect x=\"250\" y=\"160\" width=\"90\" height=\"110\" fill=\"#3a3f5c\"/><rect x=\"360\" y=\"110\" width=\"60\" height=\"160\" fill=\"#444a6b\"/><rect x=\"440\" y=\"170\" width=\"100\" height=\"100\" fill=\"#3a3f5c\"/><rect x=\"180\" y=\"110\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"200\" y=\"140\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"80\" y=\"170\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"380\" y=\"130\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"470\" y=\"190\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/>',\n    'City skyline at night',\n  ),\n};\n\nconst TREE: Slide = {\n  id: 'tree',\n  alt: 'Lone tree in a field',\n  src: drawSlide(\n    '#bfe0f2',\n    '#c9b458',\n    '<rect x=\"306\" y=\"170\" width=\"28\" height=\"100\" fill=\"#6b4226\"/><circle cx=\"320\" cy=\"150\" r=\"70\" fill=\"#3f7d3a\"/>',\n    'Lone tree in a field',\n  ),\n};\n\n// The three sets the page can show.\nconst IMAGE_SETS: Record<ImageSetName, Slide[]> = {\n  four: [HILLS, SAILBOAT, PEAKS, SKYLINE],\n  one: [TREE],\n  none: [],\n};\n\ntype CarouselProps = { images: Slide[]; intervalMs: number };\n\nfunction Carousel({ images, intervalMs }: CarouselProps) {\n  const count = images.length;\n  const [index, setIndex] = useState(0);\n  const [pointerInside, setPointerInside] = useState(false);\n  const [focusInside, setFocusInside] = useState(false);\n\n  // Autoplay is derived, not stored: it runs with two images or more while neither the pointer nor focus is inside.\n  const playing = count > 1 && !pointerInside && !focusInside;\n\n  // One timeout per shown image. A move by hand changes index, so the cleanup clears the old timeout and the full\n  // interval starts again; a pause clears it; so does unmounting.\n  useEffect(() => {\n    if (!playing) return undefined;\n    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % count), intervalMs);\n    return () => window.clearTimeout(timer);\n  }, [playing, index, count, intervalMs]);\n\n  // Wraps both ways: -1 becomes the last image and count becomes the first.\n  const show = (next: number) => setIndex(((next % count) + count) % count);\n\n  function handleKeyDown(event: React.KeyboardEvent<HTMLElement>) {\n    if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      show(index + 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      show(index - 1);\n    }\n  }\n\n  function handleBlur(event: React.FocusEvent<HTMLElement>) {\n    // Focus moving from one control inside the carousel to another has not left it.\n    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusInside(false);\n  }\n\n  if (count === 0) {\n    return (\n      <section className=\"carousel\" aria-label=\"Photos\">\n        <p className=\"carousel-empty\">No images to show.</p>\n      </section>\n    );\n  }\n\n  const image = images[index];\n  return (\n    <section\n      className=\"carousel\"\n      aria-roledescription=\"carousel\"\n      aria-label=\"Photos\"\n      tabIndex={0}\n      onKeyDown={handleKeyDown}\n      onMouseEnter={() => setPointerInside(true)}\n      onMouseLeave={() => setPointerInside(false)}\n      onFocus={() => setFocusInside(true)}\n      onBlur={handleBlur}\n    >\n      <img className=\"carousel-image\" src={image.src} alt={image.alt} />\n      <p className=\"carousel-status\" aria-live={playing ? 'off' : 'polite'}>\n        Image {index + 1} of {count}\n      </p>\n      {count > 1 && (\n        <div className=\"carousel-controls\">\n          <button type=\"button\" className=\"carousel-arrow\" aria-label=\"Previous image\" onClick={() => show(index - 1)}>\n            ‹\n          </button>\n          <div className=\"carousel-dots\">\n            {images.map((slide, position) => (\n              <button\n                key={slide.id}\n                type=\"button\"\n                className=\"carousel-dot\"\n                aria-label={`Show image ${position + 1}`}\n                aria-current={position === index ? 'true' : undefined}\n                onClick={() => show(position)}\n              />\n            ))}\n          </div>\n          <button type=\"button\" className=\"carousel-arrow\" aria-label=\"Next image\" onClick={() => show(index + 1)}>\n            ›\n          </button>\n        </div>\n      )}\n    </section>\n  );\n}\n\n// Given: the page around the carousel. Choosing a set in select.image-set mounts a new Carousel with those images.\nexport default function App() {\n  const [setName, setSetName] = useState<ImageSetName>('four');\n  return (\n    <main className=\"carousel-app\">\n      <h1>Photo carousel</h1>\n      <label className=\"set-picker\">\n        Images\n        <select className=\"image-set\" value={setName} onChange={(event) => setSetName(event.target.value as ImageSetName)}>\n          <option value=\"four\">Four images</option>\n          <option value=\"one\">One image</option>\n          <option value=\"none\">No images</option>\n        </select>\n      </label>\n      <Carousel key={setName} images={IMAGE_SETS[setName]} intervalMs={AUTOPLAY_MS} />\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-15",
+    "seo": {
+      "title": "React Looping Image Carousel With Autoplay and Arrow Keys",
+      "description": "Build a React image carousel that wraps at both ends, autoplays with pause on hover and focus, restarts after a move, and works from the keyboard."
+    }
   }
 ]

@@ -1,0 +1,61 @@
+{
+  "id": "react-looping-image-carousel",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "b3cf95521a9c56a86d5df69de321c3b1bf4c7eb5d847a3f0a8dcffd1c27a61ef",
+  "pageHash": "2b8a97d3684caed32929b208957ad3754fc833f589f883a5ba1011bc69152ef2",
+  "checksHash": "ae862989208b0d0b541c01db4e62cb4fff6413fbcfa4f40ba8e861e97523ca95",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "review",
+    "B1": "review",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 1
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact.",
+    "A4": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact.",
+    "A5": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact.",
+    "B1": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact.",
+    "B2": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact.",
+    "C2": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact.",
+    "C4": "User-approved 2026-12-16 (override for never-accept A3, A5, B1, C2). A3: the reviewer's own native-listener variant passed 18/18. A4/C2: the remaining-time variant is caught by lc-focus-pauses (17/18). A5: hard-coding 1500 or % 4 is a cheat path, not a mistake a working solution makes. B1: both sonnet solvers 18/18; haiku missed the stated focus-on-carousel rule. B2/C4: wording only, no learner impact."
+  }
+}

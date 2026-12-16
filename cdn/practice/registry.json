@@ -10746,6 +10746,28 @@
     "assetRef": "questions/react/coding.json#react-like-button"
   },
   {
+    "id": "react-looping-image-carousel",
+    "family": "question",
+    "title": "React Looping Image Carousel: Wrap-Around, Autoplay That Pauses, Arrow Keys",
+    "route": "/react/coding/react-looping-image-carousel",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React image carousel that loops at both ends, with autoplay that pauses for the pointer and for keyboard focus, restarts after every move by hand and leaves no timer behind, arrow keys on the carousel, a live \"Image n of m\" label, and the one-image and empty cases.",
+    "tags": [
+      "react",
+      "timers",
+      "effects",
+      "accessibility",
+      "keyboard",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-looping-image-carousel"
+  },
+  {
     "id": "react-nested-checkboxes",
     "family": "question",
     "title": "React Nested Checkbox Tree (Parent–Child Sync)",

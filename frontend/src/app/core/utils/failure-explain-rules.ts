@@ -11289,6 +11289,115 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-looping-image-carousel-moves',
+    questionId: 'react-looping-image-carousel',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['opens on the first image', 'Next and Previous move one image', 'shows the last', 'A dot shows its image']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-moves',
+      title: "Send every move through one function that wraps",
+      why: buildProgressAwareWhy(snapshot, "These checks click Previous, Next and the dots, and read the label, the alt of the one img and aria-current."),
+      actions: [
+        "Keep one index in state and compute the next one as ((next % count) + count) % count, so -1 becomes the last image.",
+        "Show the label as the index plus 1, and give only the shown dot aria-current=\"true\"."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-autoplay',
+    questionId: 'react-looping-image-carousel',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Autoplay shows', 'Autoplay on the last', 'full autoplay interval']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-autoplay',
+      title: "Let one effect own the autoplay timer",
+      why: buildProgressAwareWhy(snapshot, "These checks wait about 1.1 seconds to see nothing moved, then up to one more second for the move, also after a click."),
+      actions: [
+        "Start the timer in an effect with intervalMs, and clear it in the cleanup.",
+        "Make a move by hand restart it, for example by listing the index among the dependencies.",
+        "Move with a functional update, so the timer never reads an old index."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-pause',
+    questionId: 'react-looping-image-carousel',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['pauses autoplay', 'stays paused', 'live region']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-pause',
+      title: "Pause for the pointer and for focus separately",
+      why: buildProgressAwareWhy(snapshot, "These checks hover the carousel, focus it and a button inside it, move focus out to the select, and read aria-live on the label."),
+      actions: [
+        "Keep one flag for the pointer and one for focus, and run autoplay only when both are clear.",
+        "On blur, check relatedTarget: focus moving to a control inside the carousel has not left it.",
+        "Set aria-live to off while autoplay runs and to polite otherwise."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-keys',
+    questionId: 'react-looping-image-carousel',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['arrow keys']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-keys',
+      title: "Handle the arrow keys on the focusable carousel",
+      why: buildProgressAwareWhy(snapshot, "These checks focus .carousel and press the arrow keys on it, then press them on the select outside."),
+      actions: [
+        "Give the carousel element tabIndex={0} and an onKeyDown for ArrowRight and ArrowLeft that moves like Next and Previous.",
+        "Do not listen on window: keys pressed elsewhere must not move it."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-edges',
+    questionId: 'react-looping-image-carousel',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With one image the carousel', 'With no images', 'no timer', 'Closing the page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-edges',
+      title: "Handle one image, no images and the unmount",
+      why: buildProgressAwareWhy(snapshot, "These checks switch to the one-image and empty sets, count the timers left running, and close the page."),
+      actions: [
+        "Return the empty text before reading images[index] when there are no images.",
+        "With one image render no buttons, and do not start autoplay.",
+        "Clear the timer in the effect cleanup, so an unmount leaves nothing running."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-default',
+    questionId: 'react-looping-image-carousel',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-default',
+      title: 'Start with the image and the label',
+      why: buildProgressAwareWhy(snapshot, 'Most checks first wait for .carousel-status to read Image 1 of 4.'),
+      actions: [
+        'Render the first image as the only img in .carousel, with Image 1 of 4 in .carousel-status.',
+        'Then Previous, Next and the dots, then autoplay, then pausing and the keys.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

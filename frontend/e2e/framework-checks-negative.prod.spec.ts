@@ -126,6 +126,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-order-book-flash-and-stream', 'premium'],
   ['react', 'react-star-catalogue-four-levels', 'premium'],
   ['react', 'react-inventory-table-four-levels', 'premium'],
+  ['react', 'react-looping-image-carousel', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1389,6 +1390,26 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-inventory-table-four-levels', premium: true, fixture: 'react-inventory-table-filter-ids-not-names.tsx', fails: ['iv-filter'] },
   { framework: 'react', id: 'react-inventory-table-four-levels', premium: true, fixture: 'react-inventory-table-local-next-id.tsx', fails: ['iv-create-validate'] },
   { framework: 'react', id: 'react-inventory-table-four-levels', premium: true, fixture: 'react-inventory-table-delete-with-rollback.tsx', fails: ['iv-delete'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-clamps-at-the-ends.tsx', fails: ['lc-wrap', 'lc-arrow-keys'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-negative-remainder.tsx', fails: ['lc-wrap', 'lc-arrow-keys'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-label-counts-from-zero.tsx', fails: ['lc-initial', 'lc-next-previous', 'lc-wrap', 'lc-dots', 'lc-live-region', 'lc-autoplay-advances', 'lc-autoplay-wraps', 'lc-restart-after-next', 'lc-restart-after-dot', 'lc-hover-pauses', 'lc-focus-pauses', 'lc-pause-pointer-and-focus', 'lc-arrow-keys', 'lc-keys-elsewhere', 'lc-one-image', 'lc-no-timer-below-two', 'lc-no-timers-after-unmount'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-dots-named-from-zero.tsx', fails: ['lc-initial', 'lc-dots', 'lc-autoplay-wraps', 'lc-restart-after-dot'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-autoplay-stops-at-the-last.tsx', fails: ['lc-autoplay-wraps'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-interval-not-restarted.tsx', fails: ['lc-restart-after-next', 'lc-restart-after-dot'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-dots-do-not-restart.tsx', fails: ['lc-restart-after-dot'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-stale-index-in-interval.tsx', fails: ['lc-autoplay-advances', 'lc-autoplay-wraps', 'lc-restart-after-next', 'lc-restart-after-dot'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-fixed-interval.tsx', fails: ['lc-autoplay-advances', 'lc-autoplay-wraps', 'lc-restart-after-next', 'lc-restart-after-dot', 'lc-hover-pauses', 'lc-focus-pauses', 'lc-pause-pointer-and-focus'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-hover-does-not-pause.tsx', fails: ['lc-live-region', 'lc-hover-pauses', 'lc-pause-pointer-and-focus'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-focus-does-not-pause.tsx', fails: ['lc-live-region', 'lc-focus-pauses', 'lc-pause-pointer-and-focus'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-one-pause-flag.tsx', fails: ['lc-pause-pointer-and-focus'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-label-not-live.tsx', fails: ['lc-live-region'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-label-always-polite.tsx', fails: ['lc-live-region'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-not-focusable.tsx', fails: ['lc-live-region', 'lc-focus-pauses', 'lc-pause-pointer-and-focus', 'lc-arrow-keys'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-keys-on-window.tsx', fails: ['lc-keys-elsewhere'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-controls-with-one-image.tsx', fails: ['lc-one-image'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-autoplay-with-one-image.tsx', fails: ['lc-live-region', 'lc-no-timer-below-two'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-no-empty-state.tsx', fails: ['lc-no-images'] },
+  { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-timer-outlives-carousel.tsx', fails: ['lc-no-timer-below-two', 'lc-no-timers-after-unmount'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

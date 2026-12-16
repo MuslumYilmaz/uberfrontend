@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T19:17:43.484Z",
+  "generatedAt": "2026-12-16T07:25:52.896Z",
   "entries": [
     {
       "tech": "angular",
@@ -2814,6 +2814,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-living-room-home",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-looping-image-carousel",
       "file": "react/coding.json"
     },
     {

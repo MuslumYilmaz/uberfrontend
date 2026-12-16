@@ -8379,6 +8379,17 @@
       "companies": [],
       "reportCount": 0
     },
+    "react/react-looping-image-carousel": {
+      "checks": {
+        "count": 18,
+        "first": "The carousel opens on the first image, with Previous, Next and one dot per image, the first dot current"
+      },
+      "approaches": [
+        "One index, a derived playing flag, one timeout per shown image"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,
