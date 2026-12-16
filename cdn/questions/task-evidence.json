@@ -6123,6 +6123,18 @@
       "companies": [],
       "reportCount": 0
     },
+    "javascript/js-memoize-async-callback": {
+      "checks": {
+        "count": 10,
+        "first": "part 1: calls fn once while it runs, and gives every waiting callback the result in call order"
+      },
+      "approaches": [
+        "A results map and a waiting list per key",
+        "Part 1 built on top of part 2"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

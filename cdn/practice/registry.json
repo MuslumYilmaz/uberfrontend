@@ -6456,6 +6456,28 @@
     "assetRef": "questions/javascript/coding.json#js-memoize-function"
   },
   {
+    "id": "js-memoize-async-callback",
+    "family": "question",
+    "title": "Memoize an Async Function: Callbacks, Then Promises",
+    "route": "/javascript/coding/js-memoize-async-callback",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Memoize an async function twice: first for Node-style callbacks, where callers that arrive mid-run wait and successes are cached, then for promises, where callers share one promise and rejections are forgotten.",
+    "tags": [
+      "async",
+      "callbacks",
+      "promises",
+      "memoization",
+      "caching",
+      "closure"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-memoize-async-callback"
+  },
+  {
     "id": "js-merge-sorted-arrays",
     "family": "question",
     "title": "Merge Two Sorted Arrays",

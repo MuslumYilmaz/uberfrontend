@@ -11015,6 +11015,42 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-memoize-async-callback-rules',
+    questionId: 'js-memoize-async-callback',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['calls fn once', 'answers later calls', 'never runs a callback', 'gives an error', 'keys calls', 'same promise', 'rejects every', 'own cache']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-memoize-async-callback-rules',
+      title: 'One run per key, successes cached, callbacks always later',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks call the memoized function several times while fn is still running, finish fn by hand, and read when and in which order each callback runs.'),
+      actions: [
+        'Remember a run that has started, not only its result, so callers that arrive during the run wait for it instead of starting another one.',
+        'Ask whether a key is cached, not whether its value is truthy, and keep errors and rejections out of the cache.',
+        'Make every callback run after the call that registered it has returned, cached or not. Keep the cache inside each memoized function.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-memoize-async-callback-default',
+    questionId: 'js-memoize-async-callback',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-memoize-async-callback-default',
+      title: 'Start with the key and one run',
+      why: buildProgressAwareWhy(snapshot, 'The last argument of a part 1 call is the callback; everything before it makes up the key.'),
+      actions: [
+        'Split the callback off the arguments and key the call by JSON.stringify of the rest.',
+        'Call fn with the arguments and a callback of your own, and pass its outcome on.',
+        'Return both functions on the default object, as the starter does.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

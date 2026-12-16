@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T08:00:39.607Z",
+  "generatedAt": "2026-12-16T08:21:15.385Z",
   "entries": [
     {
       "tech": "angular",
@@ -1440,6 +1440,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-median-of-array",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-memoize-async-callback",
       "file": "javascript/coding.json"
     },
     {

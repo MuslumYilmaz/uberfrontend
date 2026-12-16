@@ -1545,6 +1545,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Memoize an Async Function: Callbacks, Then Promises",
+    "route": "/javascript/coding/js-memoize-async-callback",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Merge Two Sorted Arrays",
     "route": "/javascript/coding/js-merge-sorted-arrays",
     "access": "premium"

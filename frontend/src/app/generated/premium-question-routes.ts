@@ -85,6 +85,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/coding/js-max-char",
   "/javascript/coding/js-maze-path",
   "/javascript/coding/js-median-of-array",
+  "/javascript/coding/js-memoize-async-callback",
   "/javascript/coding/js-memoize-function",
   "/javascript/coding/js-merge-sorted-arrays",
   "/javascript/coding/js-min-stack-and-sort-a-stack",
