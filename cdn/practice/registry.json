@@ -10548,6 +10548,30 @@
     "assetRef": "questions/react/coding.json#react-order-book-socket-feed"
   },
   {
+    "id": "react-endpoint-slider-comments-votes",
+    "family": "question",
+    "title": "Photo Slider from an API, with Comments and Votes",
+    "route": "/react/coding/react-endpoint-slider-comments-votes",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a photo slider from an endpoint, then extend it with cached comments, optimistic posts, persisted likes, ranked comment votes and autoplay, and find the bug hidden in a given fetch helper.",
+    "tags": [
+      "react",
+      "images",
+      "fetch",
+      "error-handling",
+      "caching",
+      "local-storage",
+      "timers",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 75,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-endpoint-slider-comments-votes"
+  },
+  {
     "id": "react-accordion-faq",
     "family": "question",
     "title": "React Accordion / FAQ Component",

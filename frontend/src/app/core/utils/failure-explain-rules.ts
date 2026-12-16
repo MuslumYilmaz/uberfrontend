@@ -11199,6 +11199,99 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-slider',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['loading photos', 'previous and next', 'no photos yet', 'could not load photos']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-slider',
+      title: 'Load the photos, cover every state, and check the response status',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the loading, empty and error lines, Photo n of N, the alt text and the buttons, press the arrow keys and count the photo list requests.'),
+      actions: [
+        'Fix getJson: fetch resolves for an error status too, so throw when response.ok is false.',
+        'Keep a load status and an attempt counter; Retry sets loading and bumps the counter, so one effect sends one request.',
+        'Disable Previous on the first photo and Next on the last, and handle ArrowLeft and ArrowRight in onKeyDown on the focusable slider.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-comments',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['comments of a photo', 'arrive after', 'posting ignores']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-comments',
+      title: 'Keep comments by photo id and post them at once',
+      why: buildProgressAwareWhy(snapshot, 'These checks go back and forth between photos, read the comments and the request log, and post through the form.'),
+      actions: [
+        'Store comments in an object keyed by photo id, and remember which ids you already requested.',
+        'Write each answer under the id it was requested for, never under the photo shown when it arrives.',
+        'On submit, ignore blank text, add a pending comment with a temporary id, then swap it for the saved one or remove it and show Could not post.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-votes',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['like and dislike', 'restores saved', 'sort by score']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-votes',
+      title: 'Toggle likes, save them, and rank comments with a tie rule',
+      why: buildProgressAwareWhy(snapshot, 'These checks read aria-pressed, the photo-reactions entry in localStorage and the order and scores of the comments.'),
+      actions: [
+        'Keep likes as a map from photo id to like or dislike; clicking the active one deletes the key; save the whole map after each change and read it on mount.',
+        'Store each comment vote as 1 or -1, not as a count, so a second click changes nothing.',
+        'Sort by server score plus your vote, highest first, and by posting order for equal scores.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-autoplay',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['autoplay moves', 'no timer running']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-autoplay',
+      title: 'Schedule autoplay in an effect and clear it in the cleanup',
+      why: buildProgressAwareWhy(snapshot, 'These checks press Play and Pause, focus the comment box, wait, and unmount the preview to count timers still running.'),
+      actions: [
+        'Start one timeout in an effect that depends on the play state, the photo and whether the comment box has focus.',
+        'Clear it in the effect cleanup, which also runs on unmount.',
+        'Stop playing when the last photo is reached.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-default',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-default',
+      title: 'Start with the first photo',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for Photo 1 of 6.'),
+      actions: [
+        'Load the list with getJson in an effect and keep it in state with a loading status.',
+        'Render the photo at the current index with its caption as alt text, and Photo n of N.',
+        'Add Previous and Next buttons that change the index.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

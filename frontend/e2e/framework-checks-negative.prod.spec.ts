@@ -125,6 +125,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-watchlist-change-request', 'premium'],
   ['react', 'react-schema-form-submit', 'premium'],
   ['react', 'react-cursor-list-infinite-scroll', 'premium'],
+  ['react', 'react-endpoint-slider-comments-votes', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1338,6 +1339,25 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-ignores-is-intersecting.tsx', fails: ['cl-observer'] },
   { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-disconnect.tsx', fails: ['cl-unmount'] },
   { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-scroll-listener.tsx', fails: ['cl-no-listeners', 'cl-observer', 'cl-one-in-flight', 'cl-unmount'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-keeps-getjson-bug.tsx', fails: ['ds-failure-retry'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-retry-sends-two.tsx', fails: ['ds-failure-retry'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-no-empty-state.tsx', fails: ['ds-empty'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-no-alt-text.tsx', fails: ['ds-first-paint'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-no-arrow-keys.tsx', fails: ['ds-navigation'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-next-never-disabled.tsx', fails: ['ds-navigation'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-comments-refetched.tsx', fails: ['ds-comments-cache'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-late-answer-under-shown-photo.tsx', fails: ['ds-stale-comments'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-posts-blank-text.tsx', fails: ['ds-post-comment'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-waits-for-the-server.tsx', fails: ['ds-post-comment'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-failed-post-stays.tsx', fails: ['ds-post-comment'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-likes-not-saved.tsx', fails: ['ds-reactions'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-likes-not-restored.tsx', fails: ['ds-reactions-restore'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-like-never-clears.tsx', fails: ['ds-reactions'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-votes-stack.tsx', fails: ['ds-comment-votes'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-ties-newest-first.tsx', fails: ['ds-comment-votes'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-autoplay-ignores-focus.tsx', fails: ['ds-autoplay'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-autoplay-never-stops.tsx', fails: ['ds-autoplay'] },
+  { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-timer-outlives-slider.tsx', fails: ['ds-no-timers'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

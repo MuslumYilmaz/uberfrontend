@@ -54136,5 +54136,1102 @@
       "title": "React Infinite Scroll: Cursor Paging, IntersectionObserver",
       "description": "Build a cursor-paged React list: Load more, then infinite scroll with one IntersectionObserver, no scroll listener, no duplicates, one request at a time."
     }
+  },
+  {
+    "id": "react-endpoint-slider-comments-votes",
+    "title": "Photo Slider from an API, with Comments and Votes",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 75,
+    "tags": [
+      "react",
+      "images",
+      "fetch",
+      "error-handling",
+      "caching",
+      "local-storage",
+      "timers",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build PhotoSlider in four parts that grow from one screen: a slider that loads photos from an endpoint, with loading, empty and error states and keyboard control; comments per photo, cached and posted at once; likes and comment votes, kept and ranked; then autoplay that leaves no timer behind. A given helper hides one bug for you to find. Concepts: react, fetch, caching, optimistic updates, local storage, effect cleanup.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. The given code answers `fetch` for `GET /api/photos`, `GET /api/photos/<id>/comments` and `POST /api/photos/<id>/comments` from a fake server, lists every request under Requests, and offers four servers in the `.scenario` select: Normal, Slow, Fails once and Empty. Each scenario mounts a new `PhotoSlider`. Fill in `PhotoSlider`. The given helper `getJson` has one bug that a scenario brings out: fix it.",
+          "Part 1, the slider: load the photos with `getJson('/api/photos')`. Show `Loading photos…` in a `p.loading` until they arrive. Then show one photo at a time in a focusable `.slider`: an `img.slide-image` whose `alt` is the caption, the caption in a `p.slide-caption`, and `Photo n of N` in a `p.slide-counter`. `button.prev` (Previous) and `button.next` (Next) move one photo and are disabled at the ends; while the slider has focus, the left and right arrow keys do the same. An empty list shows `No photos yet.` in a `p.empty`. A failed load shows `Could not load photos.` in a `p.error` with a `button.retry` that sends exactly one new request.",
+          "Part 2, comments: load the comments of a photo from `/api/photos/<id>/comments` the first time it shows, and keep them by photo, so coming back shows them without a request and an answer that arrives after you moved on never shows under another photo. Show each as an `li.comment` with its text in a `.comment-text`. Posting through `form.comment-form` and its `input.comment-input` ignores blank text; otherwise it clears the box, shows the comment at once with the class `pending`, sends a `POST` with the JSON body `{ \"text\": \"...\" }`, and swaps in the saved comment. If the post fails, remove the comment and show `Could not post.` in a `p.post-error`.",
+          "Part 3, votes: each photo has `button.like` and `button.dislike` with `aria-pressed`. One choice at a time, and clicking the active one clears it. After every change, save all choices in `localStorage` under `photo-reactions` as a JSON object from photo id to `like` or `dislike`, `{}` when there is none, and read them back on mount. Each comment has `button.vote-up` and `button.vote-down` and shows its score, the server score plus your vote, in a `.comment-score`. Your vote on a comment is up, down or none, so clicking the same button again changes nothing. Sort comments by score, highest first, with equal scores in posting order. An `input.top-only` checkbox shows only the first three.",
+          "Part 4, autoplay: `button.autoplay` reads Play or Pause. While playing, move on one photo every `AUTOPLAY_MS`, wait while the comment box has focus, and stop by yourself on the last photo. No timer may outlive the slider."
+        ],
+        "expectedBehavior": [
+          "Normal shows Photo 1 of 6, Tomato soup with basil and two comments. Next shows Green salad with seeds and loads its comments; Previous shows the soup comments again with no new request.",
+          "Fails once shows Could not load photos.; Retry loads the photos with one more request.",
+          "On Dumplings in a steamer, the comments read Best dumplings in town. and Good with chili oil. (3 each, in posting order), then A bit too doughy. (1), then The steamer looks great. (0).",
+          "Posting a comment that contains \"fail\" shows it greyed out, then removes it and shows Could not post."
+        ],
+        "implementationNotes": [
+          "The checks click the buttons, focus the slider and press the arrow keys, switch `.scenario`, submit `form.comment-form`, read the request log and `.list-requests`, read and preset `localStorage`, and unmount the preview to look for timers still running.",
+          "In this preview a click on a submit button does not submit the form, so the checks send a submit event to `form.comment-form`: handle `onSubmit` on the form."
+        ],
+        "techFocus": [
+          "Fetching with loading, empty and error states",
+          "Caching by key and late responses",
+          "Optimistic updates with rollback",
+          "Persisted UI state and effect cleanup"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "ds-first-paint",
+        "name": "Shows Loading photos… and then photo 1 with its caption as alt text and Photo 1 of 6",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".loading",
+            "text": "Loading photos…"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".loading",
+            "count": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".slide-image",
+            "attribute": "alt",
+            "expected": "Tomato soup with basil"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 0,
+            "text": "GET /api/photos"
+          }
+        ]
+      },
+      {
+        "id": "ds-navigation",
+        "name": "Previous and Next move one photo, are disabled at the ends, and the arrow keys move a focused slider",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": true
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".next",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-caption",
+            "text": "Green salad with seeds"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "focus",
+            "selector": ".slider"
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 3 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".next",
+            "disabled": true
+          },
+          {
+            "type": "focus",
+            "selector": ".slider"
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6"
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-caption",
+            "text": "Berry tart"
+          }
+        ]
+      },
+      {
+        "id": "ds-empty",
+        "name": "Shows No photos yet. for an empty list",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "empty"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".empty",
+            "text": "No photos yet.",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".slide-counter",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".error",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ds-failure-retry",
+        "name": "Fails once shows Could not load photos. instead of a broken slider, and Retry sends exactly one request",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "fails-once"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".error",
+            "text": "Could not load photos.",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".slide-counter",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".list-requests",
+            "text": "Photo list requests: 1"
+          },
+          {
+            "type": "click",
+            "selector": ".retry"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".list-requests",
+            "text": "Photo list requests: 2"
+          }
+        ]
+      },
+      {
+        "id": "ds-comments-cache",
+        "name": "Loads the comments of a photo the first time it shows, and shows them again without a request",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "The basil makes it."
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Crunchy and fresh."
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "The basil makes it."
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 1,
+            "text": "GET /api/photos/p1/comments"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 2,
+            "text": "GET /api/photos/p2/comments"
+          }
+        ]
+      },
+      {
+        "id": "ds-stale-comments",
+        "name": "Comments that arrive after you moved on never show under another photo",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "slow"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Crunchy and fresh."
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Crunchy and fresh."
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "The basil makes it."
+          }
+        ]
+      },
+      {
+        "id": "ds-post-comment",
+        "name": "Posting ignores blank text, shows the comment at once as pending, keeps it when saved and removes it with Could not post. when not",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".comment-input",
+            "value": "   "
+          },
+          {
+            "type": "submit",
+            "selector": "form.comment-form"
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": ".comment-input",
+            "value": "Looks tasty"
+          },
+          {
+            "type": "submit",
+            "selector": "form.comment-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment.pending",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment.pending .comment-text",
+            "text": "Looks tasty"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".comment-input",
+            "value": ""
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment.pending",
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 3
+          },
+          {
+            "type": "setValue",
+            "selector": ".comment-input",
+            "value": "This should fail"
+          },
+          {
+            "type": "submit",
+            "selector": "form.comment-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment.pending",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment.pending",
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 3
+          },
+          {
+            "type": "waitForText",
+            "selector": ".post-error",
+            "text": "Could not post.",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "ds-reactions",
+        "name": "Like and Dislike are one choice per photo, clicking the active one clears it, and every change is saved",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".like"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"like\"}"
+          },
+          {
+            "type": "click",
+            "selector": ".dislike"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"dislike\"}"
+          },
+          {
+            "type": "click",
+            "selector": ".dislike"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{}"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          }
+        ]
+      },
+      {
+        "id": "ds-reactions-restore",
+        "name": "Restores saved Like and Dislike choices on mount",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "photo-reactions": "{\"p2\":\"dislike\",\"p4\":\"like\"}"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 4 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "ds-comment-votes",
+        "name": "Comments sort by score with ties in posting order, a vote counts once, and Top 3 only shows three",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 4 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 4,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "A bit too doughy."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 3,
+            "text": "The steamer looks great."
+          },
+          {
+            "type": "click",
+            "selector": ".vote-down",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 1,
+            "text": "2"
+          },
+          {
+            "type": "click",
+            "selector": ".vote-up",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".vote-up",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "A bit too doughy."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 3,
+            "text": "The steamer looks great."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 3,
+            "text": "1"
+          },
+          {
+            "type": "click",
+            "selector": ".top-only"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "A bit too doughy."
+          }
+        ]
+      },
+      {
+        "id": "ds-autoplay",
+        "name": "Autoplay moves on every AUTOPLAY_MS, waits while the comment box has focus, and stops on Pause and on the last photo",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".autoplay",
+            "text": "Pause"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "focus",
+            "selector": ".comment-input"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6"
+          },
+          {
+            "type": "focus",
+            "selector": ".slider"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 3 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".autoplay",
+            "text": "Play"
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 3 of 6"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 5 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectText",
+            "selector": ".autoplay",
+            "text": "Play"
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6"
+          }
+        ]
+      },
+      {
+        "id": "ds-no-timers",
+        "name": "Leaves no timer running after the slider unmounts during autoplay",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-endpoint-slider-comments-votes.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-endpoint-slider-comments-votes"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-endpoint-slider-comments-votes-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-endpoint-slider-comments-votes.v1.json",
+    "premiumPreview": {
+      "summary": "Build a photo slider from an endpoint, then extend it with cached comments, optimistic posts, persisted likes, ranked comment votes and autoplay, and find the bug hidden in a given fetch helper.",
+      "learningOutcomes": [
+        "Treat an error status as a failure, not as data, and retry with exactly one request.",
+        "Cache per-photo data by id so a late answer cannot land under the wrong photo.",
+        "Show a post at once and take it back cleanly when the server refuses it.",
+        "Keep votes as state, rank with a stable tie rule, and stop every timer on unmount."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "First the given getJson is fixed: it handed back the JSON of an error response as if it were the photo list, so Fails once looked like a broken slider instead of an error. PhotoSlider then keeps the photos with a load status, and an attempt counter that Retry bumps. Comments live in one object keyed by photo id, filled the first time a photo shows, so a late answer lands under its own photo and a return needs no request. Posts go in at once as pending and are swapped or removed when the server answers. Likes are saved to localStorage on every change, votes are one state per comment, and autoplay is a single timeout that its effect cleans up.",
+      "approaches": [
+        {
+          "title": "A fixed helper, comments keyed by photo, and one timeout for autoplay",
+          "prose": "1. `getJson` checks `response.ok` and throws otherwise. Before the fix, Fails once handed the error body `{ error }` to the slider, which then had no photos to show.\n2. The photo list loads in an effect that depends on `attempt`. Retry sets the status to loading and adds one to `attempt`, so the effect runs once more and sends exactly one request. A `current` flag drops an answer for an attempt that was replaced.\n3. `comments` is an object from photo id to its list, and `requested` remembers which ids were asked for. The effect for the shown photo returns at once for a known id, so coming back is instant and costs no request. Each answer is written under the id it was requested for, so the slow first photo can never fill the second photo's list.\n4. A post adds a `pending` comment with a temporary id right away, then swaps it for the saved comment, or removes it and sets `Could not post.` when the server answers with an error.\n5. Likes are a map from photo id to like or dislike. Clicking the active choice deletes the key, and every change is written to `localStorage` in full; the first state is read from it. A comment vote is `1` or `-1` per comment id, so a second click on the same button sets the same value.\n6. `rank` adds each vote to the server score and sorts by score, then by the original index, which is posting order. Top 3 slices the ranked list.\n7. Autoplay schedules one timeout per photo while playing and while the comment box does not have focus, and the effect's cleanup clears it. Pause, focus, a new photo and unmount all run that cleanup, so no timer is left behind.\n\n**Follow-ups an interviewer asks**\n- Preloading the next image and reserving its space with width and height so the layout does not jump.\n- Accessibility of a carousel: the roledescription, a polite live region for Photo n of N, and a visible pause control.\n- Sending votes to a server: optimistic counts, a rollback on failure, and an idempotent PUT of the user's vote instead of a POST per click.\n- Long comment threads: paging by cursor and keeping the ranking stable as new votes arrive.\n- Top k of many comments: a partial sort or a small heap instead of sorting everything.",
+          "codeJs": "import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport interface Photo {\n  id: string;\n  caption: string;\n  src: string;\n}\n\nexport interface Comment {\n  id: string;\n  text: string;\n  /** The votes of everyone else, as the server counts them. */\n  score: number;\n}\n\nexport type Scenario = 'normal' | 'slow' | 'fails-once' | 'empty';\n\n/** How long autoplay shows each photo. Shortened for the preview; a real slider would wait about 3 seconds. */\nexport const AUTOPLAY_MS = 600;\n\nfunction dish(plate: string, food: string, garnish: string): string {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 320\"><rect width=\"480\" height=\"320\" fill=\"#f4efe6\"/><circle cx=\"240\" cy=\"160\" r=\"120\" fill=\"${plate}\"/><circle cx=\"240\" cy=\"160\" r=\"84\" fill=\"${food}\"/><circle cx=\"205\" cy=\"135\" r=\"16\" fill=\"${garnish}\"/><circle cx=\"270\" cy=\"182\" r=\"12\" fill=\"${garnish}\"/></svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\n\nconst PHOTOS: Photo[] = [\n  { id: 'p1', caption: 'Tomato soup with basil', src: dish('#ffffff', '#d9482b', '#3f8f3a') },\n  { id: 'p2', caption: 'Green salad with seeds', src: dish('#e8eef2', '#7fb04a', '#e3c16f') },\n  { id: 'p3', caption: 'Lemon pasta', src: dish('#ffffff', '#f2d16b', '#f7f1c4') },\n  { id: 'p4', caption: 'Dumplings in a steamer', src: dish('#c99a5b', '#f3ead8', '#5e8c3a') },\n  { id: 'p5', caption: 'Grilled corn', src: dish('#2f3437', '#f0b429', '#8a5a2b') },\n  { id: 'p6', caption: 'Berry tart', src: dish('#ffffff', '#c98a4b', '#6b2d5c') },\n];\n\n/** Each photo's comments in posting order, oldest first. */\nconst COMMENTS: Record<string, Comment[]> = {\n  p1: [\n    { id: 'c1', text: 'The basil makes it.', score: 2 },\n    { id: 'c2', text: 'Needs more pepper.', score: 0 },\n  ],\n  p2: [{ id: 'c3', text: 'Crunchy and fresh.', score: 1 }],\n  p3: [],\n  p4: [\n    { id: 'c4', text: 'Best dumplings in town.', score: 3 },\n    { id: 'c5', text: 'A bit too doughy.', score: 1 },\n    { id: 'c6', text: 'Good with chili oil.', score: 3 },\n    { id: 'c7', text: 'The steamer looks great.', score: 0 },\n  ],\n  p5: [{ id: 'c8', text: 'Smoky and sweet.', score: 1 }],\n  p6: [],\n};\n\n/** Given: what the request log shows. Nothing in your code needs to read or write it. */\ntype Log = { lines: string[]; version: number; listeners: Set<() => void> };\nconst log: Log = { lines: [], version: 0, listeners: new Set() };\nfunction logChanged() {\n  log.version += 1;\n  log.listeners.forEach((listener) => listener());\n}\n\ntype Handler = (method: string, path: string, body: string) => Promise<Response>;\n\n/**\n * Given: a fake server for one scenario. GET /api/photos takes 250 ms, a photo's comments 150 ms, and a POST 250 ms.\n * Slow makes the first photo's comments take 900 ms. Fails once answers the first GET /api/photos with a 500 and\n * an error body. Empty has no photos. A POST whose text contains \"fail\" is answered with a 500.\n */\nfunction createPhotoServer(scenario: Scenario): Handler {\n  const comments: Record<string, Comment[]> = Object.fromEntries(Object.entries(COMMENTS).map(([id, list]) => [id, list.map((comment) => ({ ...comment }))]));\n  let photoCalls = 0;\n  let saved = 0;\n  const json = (status: number, body: unknown, ms: number) =>\n    new Promise<Response>((resolve) => {\n      window.setTimeout(() => resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })), ms);\n    });\n  return (method, path, body) => {\n    log.lines = [...log.lines, `${method} ${path}`];\n    logChanged();\n    if (method === 'GET' && path === '/api/photos') {\n      photoCalls += 1;\n      if (scenario === 'fails-once' && photoCalls === 1) return json(500, { error: 'Server error' }, 250);\n      return json(200, scenario === 'empty' ? [] : PHOTOS, 250);\n    }\n    const match = path.match(/^\\/api\\/photos\\/([^/]+)\\/comments$/);\n    if (!match || !comments[match[1]]) return json(404, { error: 'Not found' }, 100);\n    const id = match[1];\n    if (method === 'GET') return json(200, comments[id], scenario === 'slow' && id === 'p1' ? 900 : 150);\n    if (method === 'POST') {\n      const text = String(JSON.parse(body || '{}').text ?? '').trim();\n      if (!text || /fail/i.test(text)) return json(500, { error: 'Could not save' }, 250);\n      saved += 1;\n      const comment = { id: `srv-${saved}`, text, score: 0 };\n      comments[id] = [...comments[id], comment];\n      return json(201, comment, 250);\n    }\n    return json(405, { error: 'Method not allowed' }, 100);\n  };\n}\n\nlet server = createPhotoServer('normal');\nfunction switchServer(scenario: Scenario) {\n  server = createPhotoServer(scenario);\n  log.lines = [];\n  logChanged();\n}\n\n/** Given: fetch answers /api/ paths from the fake server. The preview has no network, so any other URL fails. */\nwindow.fetch = (input: RequestInfo | URL, init?: RequestInit) => {\n  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;\n  const path = url.startsWith(window.location.origin) ? url.slice(window.location.origin.length) : url;\n  if (!path.startsWith('/api/')) return Promise.reject(new TypeError(`No network in this preview: ${url}`));\n  return server((init?.method ?? 'GET').toUpperCase(), path, typeof init?.body === 'string' ? init.body : '');\n};\n\n/** Given helper: GETs a path and resolves with its JSON body. */\nexport function getJson<T>(path: string): Promise<T> {\n  return fetch(path).then((response) => {\n    if (!response.ok) throw new Error(`GET ${path} failed with ${response.status}`);\n    return response.json();\n  });\n}\n\nconst subscribe = (listener: () => void) => {\n  log.listeners.add(listener);\n  return () => {\n    log.listeners.delete(listener);\n  };\n};\nconst readVersion = () => log.version;\n\ntype LoadStatus = 'loading' | 'ready' | 'failed';\ntype Reaction = 'like' | 'dislike';\ntype ShownComment = Comment & { pending?: true };\n\nconst REACTIONS_KEY = 'photo-reactions';\n\nfunction readReactions(): Record<string, Reaction> {\n  try {\n    const parsed: unknown = JSON.parse(window.localStorage.getItem(REACTIONS_KEY) ?? '{}');\n    return parsed && typeof parsed === 'object' ? (parsed as Record<string, Reaction>) : {};\n  } catch {\n    return {};\n  }\n}\n\n/** Highest score first; equal scores keep posting order. */\nfunction rank(comments: ShownComment[], votes: Record<string, 1 | -1>) {\n  return comments\n    .map((comment, order) => ({ comment, order, score: comment.score + (votes[comment.id] ?? 0) }))\n    .sort((a, b) => b.score - a.score || a.order - b.order);\n}\n\nexport function PhotoSlider() {\n  const [photos, setPhotos] = useState<Photo[]>([]);\n  const [status, setStatus] = useState<LoadStatus>('loading');\n  const [attempt, setAttempt] = useState(0);\n  const [index, setIndex] = useState(0);\n  const [comments, setComments] = useState<Record<string, ShownComment[]>>({});\n  const requested = useRef(new Set<string>());\n  const [draft, setDraft] = useState('');\n  const [postError, setPostError] = useState<string | null>(null);\n  const nextTemp = useRef(1);\n  const [votes, setVotes] = useState<Record<string, 1 | -1>>({});\n  const [topOnly, setTopOnly] = useState(false);\n  const [reactions, setReactions] = useState<Record<string, Reaction>>(readReactions);\n  const [playing, setPlaying] = useState(false);\n  const [typing, setTyping] = useState(false);\n\n  // Part 1: the photo list, and again after Retry.\n  useEffect(() => {\n    let current = true;\n    getJson<Photo[]>('/api/photos').then(\n      (list) => {\n        if (!current) return;\n        setPhotos(list);\n        setIndex(0);\n        setStatus('ready');\n      },\n      () => {\n        if (current) setStatus('failed');\n      },\n    );\n    return () => {\n      current = false;\n    };\n  }, [attempt]);\n\n  const last = photos.length - 1;\n  const photo = status === 'ready' ? photos[index] : undefined;\n  const photoId = photo?.id;\n\n  // Part 2: a photo's comments load the first time it shows and are kept by photo id, so a late answer lands under\n  // its own photo and coming back needs no request.\n  useEffect(() => {\n    if (!photoId || requested.current.has(photoId)) return;\n    requested.current.add(photoId);\n    getJson<Comment[]>(`/api/photos/${photoId}/comments`).then(\n      (list) => setComments((all) => ({ ...all, [photoId]: [...list, ...(all[photoId] ?? [])] })),\n      () => requested.current.delete(photoId),\n    );\n  }, [photoId]);\n\n  // Part 4: autoplay moves on one photo at a time, waits while the comment box has focus, and stops on the last one.\n  useEffect(() => {\n    if (!playing || typing || index >= last) return undefined;\n    const timer = window.setTimeout(() => {\n      setIndex(index + 1);\n      if (index + 1 >= last) setPlaying(false);\n    }, AUTOPLAY_MS);\n    return () => window.clearTimeout(timer);\n  }, [playing, typing, index, last]);\n\n  const go = (to: number) => setIndex(Math.max(0, Math.min(last, to)));\n\n  const onKeyDown = (event: React.KeyboardEvent) => {\n    if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      go(index + 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      go(index - 1);\n    }\n  };\n\n  const retry = () => {\n    setStatus('loading');\n    setAttempt((count) => count + 1);\n  };\n\n  const react = (id: string, choice: Reaction) => {\n    const next = { ...reactions };\n    if (next[id] === choice) delete next[id];\n    else next[id] = choice;\n    setReactions(next);\n    window.localStorage.setItem(REACTIONS_KEY, JSON.stringify(next));\n  };\n\n  const vote = (id: string, value: 1 | -1) => setVotes((all) => ({ ...all, [id]: value }));\n\n  const post = (event: React.FormEvent) => {\n    event.preventDefault();\n    const text = draft.trim();\n    if (!photoId || !text) return;\n    const target = photoId;\n    const tempId = `tmp-${nextTemp.current}`;\n    nextTemp.current += 1;\n    setDraft('');\n    setPostError(null);\n    setComments((all) => ({ ...all, [target]: [...(all[target] ?? []), { id: tempId, text, score: 0, pending: true }] }));\n    fetch(`/api/photos/${target}/comments`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ text }),\n    })\n      .then((response) => {\n        if (!response.ok) throw new Error(`POST failed with ${response.status}`);\n        return response.json() as Promise<Comment>;\n      })\n      .then(\n        (saved) => setComments((all) => ({ ...all, [target]: (all[target] ?? []).map((comment) => (comment.id === tempId ? saved : comment)) })),\n        () => {\n          setComments((all) => ({ ...all, [target]: (all[target] ?? []).filter((comment) => comment.id !== tempId) }));\n          setPostError('Could not post.');\n        },\n      );\n  };\n\n  if (status === 'loading') {\n    return (\n      <section className=\"photo-slider\">\n        <p className=\"loading\" role=\"status\">\n          Loading photos…\n        </p>\n      </section>\n    );\n  }\n  if (status === 'failed') {\n    return (\n      <section className=\"photo-slider\">\n        <div className=\"load-failed\" role=\"alert\">\n          <p className=\"error\">Could not load photos.</p>\n          <button type=\"button\" className=\"retry\" onClick={retry}>\n            Retry\n          </button>\n        </div>\n      </section>\n    );\n  }\n  if (!photo) {\n    return (\n      <section className=\"photo-slider\">\n        <p className=\"empty\">No photos yet.</p>\n      </section>\n    );\n  }\n\n  const list = comments[photo.id];\n  const ranked = list ? rank(list, votes) : [];\n  const shown = topOnly ? ranked.slice(0, 3) : ranked;\n  const reaction = reactions[photo.id];\n\n  return (\n    <section className=\"photo-slider\">\n      <div className=\"slider\" role=\"group\" aria-roledescription=\"carousel\" aria-label=\"Dish photos\" tabIndex={0} onKeyDown={onKeyDown}>\n        <img className=\"slide-image\" src={photo.src} alt={photo.caption} width={480} height={320} />\n        <p className=\"slide-caption\">{photo.caption}</p>\n        <div className=\"slide-controls\">\n          <button type=\"button\" className=\"prev\" onClick={() => go(index - 1)} disabled={index === 0}>\n            Previous\n          </button>\n          <p className=\"slide-counter\" aria-live=\"polite\">\n            Photo {index + 1} of {photos.length}\n          </p>\n          <button type=\"button\" className=\"next\" onClick={() => go(index + 1)} disabled={index === last}>\n            Next\n          </button>\n          <button type=\"button\" className=\"autoplay\" onClick={() => setPlaying((on) => !on && index < last)}>\n            {playing ? 'Pause' : 'Play'}\n          </button>\n        </div>\n        <div className=\"reactions\">\n          <button type=\"button\" className=\"like\" aria-pressed={reaction === 'like'} onClick={() => react(photo.id, 'like')}>\n            Like\n          </button>\n          <button type=\"button\" className=\"dislike\" aria-pressed={reaction === 'dislike'} onClick={() => react(photo.id, 'dislike')}>\n            Dislike\n          </button>\n        </div>\n      </div>\n      <section className=\"comments\" aria-label=\"Comments\">\n        <div className=\"comments-header\">\n          <h2>Comments</h2>\n          <label className=\"top-label\">\n            <input type=\"checkbox\" className=\"top-only\" checked={topOnly} onChange={(event) => setTopOnly(event.target.checked)} />\n            Top 3 only\n          </label>\n        </div>\n        {!list && <p className=\"comments-loading\">Loading comments…</p>}\n        {list && list.length === 0 && <p className=\"no-comments\">No comments yet.</p>}\n        <ul className=\"comment-list\">\n          {shown.map(({ comment, score }) => (\n            <li key={comment.id} className={comment.pending ? 'comment pending' : 'comment'}>\n              <span className=\"comment-text\">{comment.text}</span>\n              <span className=\"comment-score\">{score}</span>\n              <button type=\"button\" className=\"vote-up\" aria-label=\"Vote up\" aria-pressed={votes[comment.id] === 1} onClick={() => vote(comment.id, 1)}>\n                ▲\n              </button>\n              <button type=\"button\" className=\"vote-down\" aria-label=\"Vote down\" aria-pressed={votes[comment.id] === -1} onClick={() => vote(comment.id, -1)}>\n                ▼\n              </button>\n            </li>\n          ))}\n        </ul>\n        {postError && (\n          <p className=\"post-error\" role=\"alert\">\n            {postError}\n          </p>\n        )}\n        <form className=\"comment-form\" onSubmit={post}>\n          <input\n            className=\"comment-input\"\n            aria-label=\"Add a comment\"\n            placeholder=\"Add a comment\"\n            value={draft}\n            onChange={(event) => setDraft(event.target.value)}\n            onFocus={() => setTyping(true)}\n            onBlur={() => setTyping(false)}\n          />\n          <button type=\"submit\" className=\"post\">\n            Post\n          </button>\n        </form>\n      </section>\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['normal', 'Normal'],\n  ['slow', 'Slow'],\n  ['fails-once', 'Fails once'],\n  ['empty', 'Empty'],\n];\n\n/** Given: the scenario switch and the request log. Each scenario gets a new server and a new slider. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  useSyncExternalStore(subscribe, readVersion);\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Dish photos</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select\n            className=\"scenario\"\n            value={scenario}\n            onChange={(event) => {\n              const next = event.target.value as Scenario;\n              switchServer(next);\n              setScenario(next);\n            }}\n          >\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <PhotoSlider key={scenario} />\n      <section className=\"requests\" aria-label=\"Requests\">\n        <h2>Requests</h2>\n        <p className=\"list-requests\">Photo list requests: {log.lines.filter((line) => line === 'GET /api/photos').length}</p>\n        <ol className=\"request-log\">\n          {log.lines.map((line, index) => (\n            <li key={index}>{line}</li>\n          ))}\n        </ol>\n      </section>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Image Slider from an API: Comments, Votes, Autoplay",
+      "description": "Build a React photo slider from an endpoint: loading and error states, keyboard navigation, cached comments, optimistic posts, saved votes and autoplay."
+    }
   }
 ]

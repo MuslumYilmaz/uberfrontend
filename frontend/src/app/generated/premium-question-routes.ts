@@ -144,6 +144,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-drag-drop-board",
   "/react/coding/react-dynamic-counter-buttons",
   "/react/coding/react-dynamic-table",
+  "/react/coding/react-endpoint-slider-comments-votes",
   "/react/coding/react-event-log-design-spec",
   "/react/coding/react-file-explorer",
   "/react/coding/react-file-upload-dropzone-progress",
