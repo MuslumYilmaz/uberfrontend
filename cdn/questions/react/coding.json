@@ -53656,7 +53656,7 @@
       "typescript"
     ],
     "description": {
-      "summary": "Build CursorList, a React list fed by an API paged by cursor, in three stages: the first page with its loading, empty and error states; a Load more button that adds the next page without showing anyone twice; then infinite scroll driven by an IntersectionObserver, with no scroll listener, one request at a time and a clean unmount. Concepts: react, pagination, intersection observer, refs, effects.",
+      "summary": "Build CursorList, a React list fed by an API paged by cursor, in three stages: the first page with its loading, empty and error states; a Load more button that adds the next page without showing anyone twice; then infinite scroll driven by an IntersectionObserver, with no scroll listener, one request at a time and a clean unmount. Concepts: react, pagination, intersection observer, effects.",
       "specs": {
         "requirements": [
           "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. The given code is the code you start from, so read it first. `createFeedApi` makes a fake server whose `fetchItems(cursor)` resolves after 200 to 350 ms with `{ items, nextCursor }`, where each item is `{ id, title }` and `nextCursor` is `null` on the last page. The first page needs the exported `START_CURSOR`, and an unknown cursor rejects. `App` switches scenarios with the `.scenario` select, which mounts a new list, and shows a test panel. Fill in `CursorList`.",
@@ -53666,14 +53666,14 @@
           "Task 3: add infinite scroll. While there is a next page, render a sentinel element after the last person, watch it with one `IntersectionObserver`, and request the next page when it intersects. Add no `scroll`, `wheel` or `resize` listener, and no `onScroll` prop. Keep Load more as a fallback. Never have more than one request in flight, even when the observer reports twice in a row. When the list unmounts, disconnect the observer."
         ],
         "expectedBehavior": [
-          "In Normal, the list shows Ada to Eli, then Load more. Load more requests c2 and adds Fay to Jun.",
-          "The third page starts with Jun again: the list shows Jun once and grows to 14 people, then 16, then shows You have reached the end.",
-          "In Second page fails once, Load more shows Could not load people. under the first five people; Retry requests c2 again and adds the next five.",
+          "In Normal, the list shows Ada to Eli, then Load more. Load more requests mango, the nextCursor of the first page, and adds Fay to Jun.",
+          "The third page starts with Jun again and also lists Hana in its middle: the list shows each of them once and grows to 14 people, then 16, then shows You have reached the end.",
+          "In Second page fails once, Load more shows Could not load people. under the first five people; Retry requests mango again and adds the next five.",
           "Reach the end twice sends one request. Hide the list makes Observed 0, and Reach the end then requests nothing."
         ],
         "implementationNotes": [
           "The checks read `.item`, `.loading`, `.empty`, `.error`, `.end` and whether `.load-more` is disabled, click `.load-more`, `.retry` and the panel buttons, switch `.scenario`, and read the panel lines `.request-log`, `.max-in-flight`, `.observed-count` and `.listener-count`.",
-          "An observer callback is created once and runs much later, so whatever it reads must not be a copy frozen in the render that created it."
+          "The observer is created once, and its callback runs much later, after the list has changed, sometimes twice in the same moment and sometimes while a Load more request runs."
         ],
         "techFocus": [
           "Cursor-based pagination",
@@ -53689,9 +53689,10 @@
         "name": "Requests the first page once with START_CURSOR, shows Loading… and then the people in API order",
         "steps": [
           {
-            "type": "expectText",
+            "type": "waitForText",
             "selector": ".cursor-list .loading",
-            "text": "Loading…"
+            "text": "Loading…",
+            "timeoutMs": 250
           },
           {
             "type": "waitForText",
@@ -53804,6 +53805,7 @@
             "type": "waitForText",
             "selector": ".cursor-list .error",
             "text": "Could not load people.",
+            "match": "contains",
             "timeoutMs": 2000
           },
           {
@@ -53861,6 +53863,7 @@
             "type": "waitForText",
             "selector": ".cursor-list .error",
             "text": "Could not load people.",
+            "match": "contains",
             "timeoutMs": 2000
           },
           {
@@ -53871,7 +53874,7 @@
           {
             "type": "expectText",
             "selector": ".request-log",
-            "text": "Requests: start, c2"
+            "text": "Requests: start, mango"
           },
           {
             "type": "click",
@@ -53891,7 +53894,7 @@
           {
             "type": "expectText",
             "selector": ".request-log",
-            "text": "Requests: start, c2, c2"
+            "text": "Requests: start, mango, mango"
           }
         ]
       },
@@ -53922,7 +53925,7 @@
           {
             "type": "waitForText",
             "selector": ".request-log",
-            "text": "Requests: start, c2",
+            "text": "Requests: start, mango",
             "timeoutMs": 1000
           },
           {
@@ -53976,36 +53979,42 @@
             "selector": ".cursor-list .load-more"
           },
           {
-            "type": "waitForCount",
-            "selector": ".cursor-list .loading",
-            "count": 0,
-            "timeoutMs": 2000
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
           },
           {
             "type": "click",
             "selector": ".cursor-list .load-more"
-          },
-          {
-            "type": "waitForCount",
-            "selector": ".cursor-list .loading",
-            "count": 0,
-            "timeoutMs": 2000
-          },
-          {
-            "type": "click",
-            "selector": ".cursor-list .load-more"
-          },
-          {
-            "type": "waitForCount",
-            "selector": ".cursor-list .loading",
-            "count": 0,
-            "timeoutMs": 2000
           },
           {
             "type": "waitForText",
             "selector": ".request-log",
-            "text": "Requests: start, c2, c3, c4",
+            "text": "Requests: start, mango, olive",
             "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive, pecan",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
           },
           {
             "type": "expectCount",
@@ -54044,15 +54053,25 @@
             "selector": ".cursor-list .load-more"
           },
           {
-            "type": "waitForCount",
-            "selector": ".cursor-list .loading",
-            "count": 0,
-            "timeoutMs": 2000
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
           },
           {
             "type": "expectCount",
             "selector": ".cursor-list .item",
             "count": 14
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 7,
+            "text": "Hana"
           },
           {
             "type": "expectText",
@@ -54065,6 +54084,12 @@
             "selector": ".cursor-list .item",
             "index": 10,
             "text": "Kai"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 11,
+            "text": "Lea"
           },
           {
             "type": "expectText",
@@ -54087,12 +54112,6 @@
           {
             "type": "click",
             "selector": ".cursor-list .load-more"
-          },
-          {
-            "type": "waitForCount",
-            "selector": ".cursor-list .loading",
-            "count": 0,
-            "timeoutMs": 2000
           },
           {
             "type": "waitForCount",
@@ -54152,7 +54171,7 @@
           {
             "type": "waitForText",
             "selector": ".request-log",
-            "text": "Requests: start, c2",
+            "text": "Requests: start, mango",
             "timeoutMs": 1000
           },
           {
@@ -54174,15 +54193,19 @@
           {
             "type": "waitForText",
             "selector": ".request-log",
-            "text": "Requests: start, c2, c3",
+            "text": "Requests: start, mango, olive",
             "timeoutMs": 1000
           }
         ]
       },
       {
         "id": "cl-one-in-flight",
-        "name": "Sends one request when the observer reports twice in a row",
+        "name": "Keeps one request in flight: during the first page, when the observer reports twice in a row, and when it reports during Load more",
         "steps": [
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
           {
             "type": "waitForCount",
             "selector": ".cursor-list .item",
@@ -54194,6 +54217,15 @@
             "selector": ".observed-count",
             "text": "Observed: 1",
             "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
           },
           {
             "type": "click",
@@ -54212,7 +54244,35 @@
           {
             "type": "expectText",
             "selector": ".request-log",
-            "text": "Requests: start, c2"
+            "text": "Requests: start, mango"
+          },
+          {
+            "type": "expectText",
+            "selector": ".max-in-flight",
+            "text": "Most requests at once: 1"
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive"
           },
           {
             "type": "expectText",
@@ -54291,7 +54351,7 @@
         {
           "title": "One guarded load function, a sentinel watched by one observer",
           "prose": "1. State holds the people, `nextCursor` and a status of loading, ready or failed. `nextCursor` starts at `START_CURSOR`, so the first request and a Retry of a failed first page are the same call as any later page.\n2. `load(cursor)` returns at once while `busy.current` is true. A ref changes the moment it is set, so a second report in the same event already sees it; state would still read the old value until the next render.\n3. On success it merges the page with `appendNew`, which skips ids already on the list, so a person on two pages stays where they first appeared. It also moves `cursorRef` and `nextCursor` to the page's `nextCursor`. On failure it only sets the status, so the people stay and Retry asks for the same cursor.\n4. While there is a next page a sentinel `div` sits after the list. An effect that depends on `hasMore` creates one observer for it, and its callback loads only when an entry is intersecting. The callback reads the cursor from a ref, because it was created in an earlier render.\n5. The effect returns `observer.disconnect()`. It runs when the last page removes the sentinel and when the list unmounts, so nothing is left watching. `mounted` stops a late answer from setting state after unmount.\n6. Load more stays as a fallback for keyboard users and for anyone whose screen is too tall to scroll.\n\n**Follow-ups an interviewer asks**\n- The scroll-listener version: a throttled handler that measures the sentinel on every scroll. The observer moves that work off the main thread and fires only when the answer changes.\n- Loading earlier with `rootMargin: '200px'`, so the next page arrives before the user reaches the end.\n- Pulling the logic into a `useCursorList(fetchPage)` hook that returns the people, the status and `loadMore`.\n- Coming back to the list: keep the pages and the scroll position in a cache keyed by the query, and restore both.\n- Thousands of rows: virtualize the list so only the visible rows are in the DOM.",
-          "codeJs": "import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport interface Item {\n  id: string;\n  title: string;\n}\n\nexport interface Page {\n  items: Item[];\n  /** The cursor of the page after this one, or null when this is the last page. */\n  nextCursor: string | null;\n}\n\nexport interface FeedApi {\n  /** Resolves with the page that starts at cursor. The first page needs START_CURSOR; an unknown cursor rejects. */\n  fetchItems(cursor: string): Promise<Page>;\n}\n\n/** The cursor of the first page. */\nexport const START_CURSOR = 'start';\n\nexport type Scenario = 'normal' | 'empty' | 'down' | 'flaky';\n\nconst PEOPLE = ['Ada', 'Ben', 'Chen', 'Dee', 'Eli', 'Fay', 'Gus', 'Hana', 'Ivo', 'Jun', 'Kai', 'Lea', 'Mo', 'Nia', 'Omar', 'Pia'];\nconst person = (n: number): Item => ({ id: `p${n}`, title: PEOPLE[n - 1] });\nconst range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => person(from + i));\n\n/** The pages, by cursor. The third page starts with the last person of the second, as pages of a live list can. */\nconst PAGES: Record<string, Page & { ms: number }> = {\n  [START_CURSOR]: { items: range(1, 5), nextCursor: 'c2', ms: 300 },\n  c2: { items: range(6, 10), nextCursor: 'c3', ms: 250 },\n  c3: { items: range(10, 14), nextCursor: 'c4', ms: 350 },\n  c4: { items: range(15, 16), nextCursor: null, ms: 200 },\n};\n\n/** Given: what the panel shows. Nothing in your code needs to read or write it. */\ninterface Stats {\n  requests: string[];\n  inFlight: number;\n  maxInFlight: number;\n  scrollListeners: number;\n  observed: number;\n}\n\ntype Spy = { stats: Stats; version: number; listeners: Set<() => void>; observers: Set<FakeIntersectionObserver> };\nconst spyWindow = window as unknown as { __cursorListSpy?: Spy };\nconst spy: Spy = (spyWindow.__cursorListSpy ??= {\n  stats: { requests: [], inFlight: 0, maxInFlight: 0, scrollListeners: 0, observed: 0 },\n  version: 0,\n  listeners: new Set(),\n  observers: new Set(),\n});\n// A preview that keeps its window between edits runs this file again: each run starts from zero.\nspy.stats = { requests: [], inFlight: 0, maxInFlight: 0, scrollListeners: 0, observed: 0 };\nspy.observers.clear();\n\nfunction changed() {\n  spy.version += 1;\n  spy.listeners.forEach((listener) => listener());\n}\n\n/**\n * Given: a fake server for one scenario. Each request takes the page's own time, from 200 to 350 ms. Down fails the\n * first request for the first page, and Flaky fails the first request for the second page; both work on a retry.\n */\nexport function createFeedApi(scenario: Scenario): FeedApi {\n  const failOnce = new Set(scenario === 'down' ? [START_CURSOR] : scenario === 'flaky' ? ['c2'] : []);\n  spy.stats = { ...spy.stats, requests: [], inFlight: 0, maxInFlight: 0 };\n  return {\n    fetchItems(cursor) {\n      const stats = spy.stats;\n      stats.requests.push(cursor);\n      stats.inFlight += 1;\n      stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);\n      changed();\n      const page = scenario === 'empty' && cursor === START_CURSOR ? { items: [], nextCursor: null, ms: 300 } : PAGES[cursor];\n      return new Promise((resolve, reject) => {\n        window.setTimeout(\n          () => {\n            stats.inFlight -= 1;\n            changed();\n            if (!page) reject(new Error(`Unknown cursor: ${cursor}`));\n            else if (failOnce.delete(cursor)) reject(new Error('Request failed'));\n            else resolve({ items: page.items.map((item) => ({ ...item })), nextCursor: page.nextCursor });\n          },\n          page ? page.ms : 100,\n        );\n      });\n    },\n  };\n}\n\n/**\n * Given: this preview replaces IntersectionObserver with a stand-in, because a preview frame does not scroll the way a\n * page does. It is used exactly like the real one. Like the real one, it reports each element once soon after\n * observe(), as not intersecting here. After that it reports only when you press Reach the end (every observed\n * element intersects), Reach the end twice (the same report twice in a row) or Leave the end (none intersects).\n */\nclass FakeIntersectionObserver {\n  readonly root = null;\n  readonly rootMargin: string;\n  readonly thresholds: ReadonlyArray<number>;\n  private readonly callback: IntersectionObserverCallback;\n  private readonly targets = new Set<Element>();\n\n  constructor(callback: IntersectionObserverCallback, options: IntersectionObserverInit = {}) {\n    this.callback = callback;\n    this.rootMargin = options.rootMargin ?? '0px';\n    this.thresholds = ([] as number[]).concat(options.threshold ?? 0);\n    spy.observers.add(this);\n  }\n\n  observe(target: Element) {\n    if (this.targets.has(target)) return;\n    this.targets.add(target);\n    countObserved();\n    queueMicrotask(() => {\n      if (this.targets.has(target)) this.callback([entry(target, false)], this as unknown as IntersectionObserver);\n    });\n  }\n\n  unobserve(target: Element) {\n    this.targets.delete(target);\n    countObserved();\n  }\n\n  disconnect() {\n    this.targets.clear();\n    countObserved();\n  }\n\n  takeRecords(): IntersectionObserverEntry[] {\n    return [];\n  }\n\n  report(isIntersecting: boolean) {\n    if (this.targets.size === 0) return;\n    this.callback(\n      [...this.targets].map((target) => entry(target, isIntersecting)),\n      this as unknown as IntersectionObserver,\n    );\n  }\n\n  get size() {\n    return this.targets.size;\n  }\n}\n\nfunction entry(target: Element, isIntersecting: boolean): IntersectionObserverEntry {\n  const box = target.getBoundingClientRect();\n  return {\n    target,\n    isIntersecting,\n    intersectionRatio: isIntersecting ? 1 : 0,\n    boundingClientRect: box,\n    intersectionRect: isIntersecting ? box : new DOMRect(),\n    rootBounds: null,\n    time: performance.now(),\n  };\n}\n\nfunction countObserved() {\n  spy.stats.observed = [...spy.observers].reduce((sum, observer) => sum + observer.size, 0);\n  changed();\n}\n\nfunction reportAll(isIntersecting: boolean) {\n  spy.observers.forEach((observer) => observer.report(isIntersecting));\n}\n\n(window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = FakeIntersectionObserver;\n\n/**\n * Given: counts every scroll, wheel or resize listener added from now on, on window, on document or on any element,\n * outside React's own root.\n */\ntype AddListener = (type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions) => void;\nconst spyState = window as unknown as { __cursorListSpied?: true; __cursorListInside?: boolean };\nfunction spied(add: AddListener, fixedTarget?: EventTarget): AddListener {\n  return function (this: EventTarget, type, listener, options) {\n    const target = fixedTarget ?? this;\n    if (!spyState.__cursorListInside && (type === 'scroll' || type === 'wheel' || type === 'resize') && target !== document.getElementById('root')) {\n      spy.stats.scrollListeners += 1;\n      changed();\n    }\n    const outer = spyState.__cursorListInside;\n    spyState.__cursorListInside = true;\n    try {\n      return add.call(target, type, listener, options);\n    } finally {\n      spyState.__cursorListInside = outer;\n    }\n  };\n}\nif (!spyState.__cursorListSpied) {\n  spyState.__cursorListSpied = true;\n  EventTarget.prototype.addEventListener = spied(EventTarget.prototype.addEventListener);\n  // A preview may give window and document their own addEventListener; those are watched too.\n  for (const target of [window, document] as EventTarget[]) {\n    if (Object.prototype.hasOwnProperty.call(target, 'addEventListener')) target.addEventListener = spied(target.addEventListener, target);\n  }\n}\n\nconst subscribe = (listener: () => void) => {\n  spy.listeners.add(listener);\n  return () => {\n    spy.listeners.delete(listener);\n  };\n};\nconst readVersion = () => spy.version;\n\ntype Status = 'loading' | 'ready' | 'failed';\n\n/** Adds the people of a page who are not on the list yet, each where they first appeared. */\nfunction appendNew(current: Item[], incoming: Item[]): Item[] {\n  const seen = new Set(current.map((item) => item.id));\n  const added = incoming.filter((item) => {\n    if (seen.has(item.id)) return false;\n    seen.add(item.id);\n    return true;\n  });\n  return added.length > 0 ? [...current, ...added] : current;\n}\n\nexport function CursorList({ api }: { api: FeedApi }) {\n  const [items, setItems] = useState<Item[]>([]);\n  const [nextCursor, setNextCursor] = useState<string | null>(START_CURSOR);\n  const [status, setStatus] = useState<Status>('loading');\n  const busy = useRef(false);\n  const mounted = useRef(true);\n  const cursorRef = useRef<string | null>(START_CURSOR);\n  const sentinel = useRef<HTMLDivElement>(null);\n\n  const load = useCallback(\n    (cursor: string) => {\n      if (busy.current) return;\n      busy.current = true;\n      setStatus('loading');\n      api.fetchItems(cursor).then(\n        (page) => {\n          busy.current = false;\n          if (!mounted.current) return;\n          cursorRef.current = page.nextCursor;\n          setItems((current) => appendNew(current, page.items));\n          setNextCursor(page.nextCursor);\n          setStatus('ready');\n        },\n        () => {\n          busy.current = false;\n          if (!mounted.current) return;\n          setStatus('failed');\n        },\n      );\n    },\n    [api],\n  );\n\n  useEffect(() => {\n    mounted.current = true;\n    load(START_CURSOR);\n    return () => {\n      mounted.current = false;\n    };\n  }, [load]);\n\n  const hasMore = nextCursor !== null;\n  useEffect(() => {\n    const target = sentinel.current;\n    if (!hasMore || !target) return undefined;\n    const observer = new IntersectionObserver(\n      (entries) => {\n        const cursor = cursorRef.current;\n        if (cursor !== null && entries.some((entry) => entry.isIntersecting)) load(cursor);\n      },\n      { rootMargin: '200px' },\n    );\n    observer.observe(target);\n    return () => observer.disconnect();\n  }, [hasMore, load]);\n\n  const loadNext = () => {\n    if (nextCursor !== null) load(nextCursor);\n  };\n\n  return (\n    <section className=\"cursor-list\" aria-label=\"People\">\n      <ul className=\"items\">\n        {items.map((item) => (\n          <li key={item.id} className=\"item\">\n            {item.title}\n          </li>\n        ))}\n      </ul>\n      {hasMore && <div ref={sentinel} className=\"sentinel\" aria-hidden=\"true\" />}\n      {status === 'loading' && (\n        <p className=\"loading\" role=\"status\">\n          Loading…\n        </p>\n      )}\n      {status === 'failed' && (\n        <div className=\"load-failed\" role=\"alert\">\n          <p className=\"error\">Could not load people.</p>\n          <button type=\"button\" className=\"retry\" onClick={loadNext}>\n            Retry\n          </button>\n        </div>\n      )}\n      {status !== 'failed' && hasMore && items.length > 0 && (\n        <button type=\"button\" className=\"load-more\" onClick={loadNext} disabled={status === 'loading'}>\n          Load more\n        </button>\n      )}\n      {status === 'ready' && !hasMore && items.length > 0 && <p className=\"end\">You have reached the end.</p>}\n      {status === 'ready' && !hasMore && items.length === 0 && <p className=\"empty\">No people yet.</p>}\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['normal', 'Normal'],\n  ['empty', 'No people'],\n  ['down', 'First page fails once'],\n  ['flaky', 'Second page fails once'],\n];\n\n/**\n * Given: the scenario switch, the buttons that drive the observer stand-in, and a panel that shows the requests, the\n * most requests in flight at once, how many elements are observed, and how many scroll listeners were added. Each\n * scenario gets a new server and a new list; Hide the list unmounts CursorList.\n */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  const [shown, setShown] = useState(true);\n  const api = useMemo(() => createFeedApi(scenario), [scenario]);\n  useSyncExternalStore(subscribe, readVersion);\n  const { requests, maxInFlight, observed, scrollListeners } = spy.stats;\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Team directory</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select className=\"scenario\" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <section className=\"panel\" aria-label=\"Test panel\">\n        <div className=\"panel-buttons\">\n          <button type=\"button\" className=\"reach-end\" onClick={() => reportAll(true)}>\n            Reach the end\n          </button>\n          <button\n            type=\"button\"\n            className=\"reach-end-twice\"\n            onClick={() => {\n              reportAll(true);\n              reportAll(true);\n            }}\n          >\n            Reach the end twice\n          </button>\n          <button type=\"button\" className=\"leave-end\" onClick={() => reportAll(false)}>\n            Leave the end\n          </button>\n          <button type=\"button\" className=\"toggle-list\" onClick={() => setShown((value) => !value)}>\n            {shown ? 'Hide the list' : 'Show the list'}\n          </button>\n        </div>\n        <p className=\"request-log\">Requests: {requests.length ? requests.join(', ') : 'none'}</p>\n        <p className=\"max-in-flight\">Most requests at once: {maxInFlight}</p>\n        <p className=\"observed-count\">Observed: {observed}</p>\n        <p className=\"listener-count\">Scroll listeners added: {scrollListeners}</p>\n      </section>\n      {shown && <CursorList key={scenario} api={api} />}\n    </main>\n  );\n}\n"
+          "codeJs": "import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport interface Item {\n  id: string;\n  title: string;\n}\n\nexport interface Page {\n  items: Item[];\n  /** The cursor of the page after this one, or null when this is the last page. */\n  nextCursor: string | null;\n}\n\nexport interface FeedApi {\n  /** Resolves with the page that starts at cursor. The first page needs START_CURSOR; an unknown cursor rejects. */\n  fetchItems(cursor: string): Promise<Page>;\n}\n\n/** The cursor of the first page. */\nexport const START_CURSOR = 'start';\n\nexport type Scenario = 'normal' | 'empty' | 'down' | 'flaky';\n\nconst PEOPLE = ['Ada', 'Ben', 'Chen', 'Dee', 'Eli', 'Fay', 'Gus', 'Hana', 'Ivo', 'Jun', 'Kai', 'Lea', 'Mo', 'Nia', 'Omar', 'Pia'];\nconst person = (n: number): Item => ({ id: `p${n}`, title: PEOPLE[n - 1] });\nconst range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => person(from + i));\n\n/**\n * The pages, by cursor. A cursor is a name the server picks, so only nextCursor tells you the next one. The third page\n * repeats two people of the second, at its start and in its middle, as pages of a live list can.\n */\nconst PAGES: Record<string, Page & { ms: number }> = {\n  [START_CURSOR]: { items: range(1, 5), nextCursor: 'mango', ms: 300 },\n  mango: { items: range(6, 10), nextCursor: 'olive', ms: 250 },\n  olive: { items: [person(10), person(11), person(8), ...range(12, 14)], nextCursor: 'pecan', ms: 350 },\n  pecan: { items: range(15, 16), nextCursor: null, ms: 200 },\n};\n\n/** Given: what the panel shows. Nothing in your code needs to read or write it. */\ninterface Stats {\n  requests: string[];\n  inFlight: number;\n  maxInFlight: number;\n  scrollListeners: number;\n  observed: number;\n}\n\ntype Spy = { stats: Stats; version: number; listeners: Set<() => void>; observers: Set<FakeIntersectionObserver> };\nconst spyWindow = window as unknown as { __cursorListSpy?: Spy };\nconst spy: Spy = (spyWindow.__cursorListSpy ??= {\n  stats: { requests: [], inFlight: 0, maxInFlight: 0, scrollListeners: 0, observed: 0 },\n  version: 0,\n  listeners: new Set(),\n  observers: new Set(),\n});\n// A preview that keeps its window between edits runs this file again: each run starts from zero.\nspy.stats = { requests: [], inFlight: 0, maxInFlight: 0, scrollListeners: 0, observed: 0 };\nspy.observers.clear();\n\nfunction changed() {\n  spy.version += 1;\n  spy.listeners.forEach((listener) => listener());\n}\n\n/**\n * Given: a fake server for one scenario. Each request takes the page's own time, from 200 to 350 ms. Down fails the\n * first request for the first page, and Flaky fails the first request for the second page; both work on a retry.\n */\nexport function createFeedApi(scenario: Scenario): FeedApi {\n  const failOnce = new Set(scenario === 'down' ? [START_CURSOR] : scenario === 'flaky' ? ['mango'] : []);\n  spy.stats = { ...spy.stats, requests: [], inFlight: 0, maxInFlight: 0 };\n  return {\n    fetchItems(cursor) {\n      const stats = spy.stats;\n      stats.requests.push(cursor);\n      stats.inFlight += 1;\n      stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);\n      changed();\n      const page = scenario === 'empty' && cursor === START_CURSOR ? { items: [], nextCursor: null, ms: 300 } : PAGES[cursor];\n      return new Promise((resolve, reject) => {\n        window.setTimeout(\n          () => {\n            stats.inFlight -= 1;\n            changed();\n            if (!page) reject(new Error(`Unknown cursor: ${cursor}`));\n            else if (failOnce.delete(cursor)) reject(new Error('Request failed'));\n            else resolve({ items: page.items.map((item) => ({ ...item })), nextCursor: page.nextCursor });\n          },\n          page ? page.ms : 100,\n        );\n      });\n    },\n  };\n}\n\n/**\n * Given: this preview replaces IntersectionObserver with a stand-in, because a preview frame does not scroll the way a\n * page does. It is used exactly like the real one. Like the real one, it reports each element once soon after\n * observe(), as not intersecting here. After that it reports only when you press Reach the end (every observed\n * element intersects), Reach the end twice (the same report twice in a row) or Leave the end (none intersects).\n */\nclass FakeIntersectionObserver {\n  readonly root = null;\n  readonly rootMargin: string;\n  readonly thresholds: ReadonlyArray<number>;\n  private readonly callback: IntersectionObserverCallback;\n  private readonly targets = new Set<Element>();\n\n  constructor(callback: IntersectionObserverCallback, options: IntersectionObserverInit = {}) {\n    this.callback = callback;\n    this.rootMargin = options.rootMargin ?? '0px';\n    this.thresholds = ([] as number[]).concat(options.threshold ?? 0);\n    spy.observers.add(this);\n  }\n\n  observe(target: Element) {\n    if (this.targets.has(target)) return;\n    this.targets.add(target);\n    countObserved();\n    queueMicrotask(() => {\n      if (this.targets.has(target)) this.callback([entry(target, false)], this as unknown as IntersectionObserver);\n    });\n  }\n\n  unobserve(target: Element) {\n    this.targets.delete(target);\n    countObserved();\n  }\n\n  disconnect() {\n    this.targets.clear();\n    countObserved();\n  }\n\n  takeRecords(): IntersectionObserverEntry[] {\n    return [];\n  }\n\n  report(isIntersecting: boolean) {\n    if (this.targets.size === 0) return;\n    this.callback(\n      [...this.targets].map((target) => entry(target, isIntersecting)),\n      this as unknown as IntersectionObserver,\n    );\n  }\n\n  get size() {\n    return this.targets.size;\n  }\n}\n\nfunction entry(target: Element, isIntersecting: boolean): IntersectionObserverEntry {\n  const box = target.getBoundingClientRect();\n  return {\n    target,\n    isIntersecting,\n    intersectionRatio: isIntersecting ? 1 : 0,\n    boundingClientRect: box,\n    intersectionRect: isIntersecting ? box : new DOMRect(),\n    rootBounds: null,\n    time: performance.now(),\n  };\n}\n\nfunction countObserved() {\n  spy.stats.observed = [...spy.observers].reduce((sum, observer) => sum + observer.size, 0);\n  changed();\n}\n\nfunction reportAll(isIntersecting: boolean) {\n  spy.observers.forEach((observer) => observer.report(isIntersecting));\n}\n\n(window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = FakeIntersectionObserver;\n\n/**\n * Given: counts every scroll, wheel or resize listener added from now on, on window, on document or on any element,\n * outside React's own root.\n */\ntype AddListener = (type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions) => void;\nconst spyState = window as unknown as { __cursorListSpied?: true; __cursorListInside?: boolean };\nfunction spied(add: AddListener, fixedTarget?: EventTarget): AddListener {\n  return function (this: EventTarget, type, listener, options) {\n    const target = fixedTarget ?? this;\n    if (!spyState.__cursorListInside && (type === 'scroll' || type === 'wheel' || type === 'resize') && target !== document.getElementById('root')) {\n      spy.stats.scrollListeners += 1;\n      changed();\n    }\n    const outer = spyState.__cursorListInside;\n    spyState.__cursorListInside = true;\n    try {\n      return add.call(target, type, listener, options);\n    } finally {\n      spyState.__cursorListInside = outer;\n    }\n  };\n}\nif (!spyState.__cursorListSpied) {\n  spyState.__cursorListSpied = true;\n  EventTarget.prototype.addEventListener = spied(EventTarget.prototype.addEventListener);\n  // A preview may give window and document their own addEventListener; those are watched too.\n  for (const target of [window, document] as EventTarget[]) {\n    if (Object.prototype.hasOwnProperty.call(target, 'addEventListener')) target.addEventListener = spied(target.addEventListener, target);\n  }\n}\n\nconst subscribe = (listener: () => void) => {\n  spy.listeners.add(listener);\n  return () => {\n    spy.listeners.delete(listener);\n  };\n};\nconst readVersion = () => spy.version;\n\ntype Status = 'loading' | 'ready' | 'failed';\n\n/** Adds the people of a page who are not on the list yet, each where they first appeared. */\nfunction appendNew(current: Item[], incoming: Item[]): Item[] {\n  const seen = new Set(current.map((item) => item.id));\n  const added = incoming.filter((item) => {\n    if (seen.has(item.id)) return false;\n    seen.add(item.id);\n    return true;\n  });\n  return added.length > 0 ? [...current, ...added] : current;\n}\n\nexport function CursorList({ api }: { api: FeedApi }) {\n  const [items, setItems] = useState<Item[]>([]);\n  const [nextCursor, setNextCursor] = useState<string | null>(START_CURSOR);\n  const [status, setStatus] = useState<Status>('loading');\n  const busy = useRef(false);\n  const mounted = useRef(true);\n  const cursorRef = useRef<string | null>(START_CURSOR);\n  const sentinel = useRef<HTMLDivElement>(null);\n\n  const load = useCallback(\n    (cursor: string) => {\n      if (busy.current) return;\n      busy.current = true;\n      setStatus('loading');\n      api.fetchItems(cursor).then(\n        (page) => {\n          busy.current = false;\n          if (!mounted.current) return;\n          cursorRef.current = page.nextCursor;\n          setItems((current) => appendNew(current, page.items));\n          setNextCursor(page.nextCursor);\n          setStatus('ready');\n        },\n        () => {\n          busy.current = false;\n          if (!mounted.current) return;\n          setStatus('failed');\n        },\n      );\n    },\n    [api],\n  );\n\n  useEffect(() => {\n    mounted.current = true;\n    load(START_CURSOR);\n    return () => {\n      mounted.current = false;\n    };\n  }, [load]);\n\n  const hasMore = nextCursor !== null;\n  useEffect(() => {\n    const target = sentinel.current;\n    if (!hasMore || !target) return undefined;\n    const observer = new IntersectionObserver(\n      (entries) => {\n        const cursor = cursorRef.current;\n        if (cursor !== null && entries.some((entry) => entry.isIntersecting)) load(cursor);\n      },\n      { rootMargin: '200px' },\n    );\n    observer.observe(target);\n    return () => observer.disconnect();\n  }, [hasMore, load]);\n\n  const loadNext = () => {\n    if (nextCursor !== null) load(nextCursor);\n  };\n\n  return (\n    <section className=\"cursor-list\" aria-label=\"People\">\n      <ul className=\"items\">\n        {items.map((item) => (\n          <li key={item.id} className=\"item\">\n            {item.title}\n          </li>\n        ))}\n      </ul>\n      {hasMore && <div ref={sentinel} className=\"sentinel\" aria-hidden=\"true\" />}\n      {status === 'loading' && (\n        <p className=\"loading\" role=\"status\">\n          Loading…\n        </p>\n      )}\n      {status === 'failed' && (\n        <div className=\"load-failed\" role=\"alert\">\n          <p className=\"error\">Could not load people.</p>\n          <button type=\"button\" className=\"retry\" onClick={loadNext}>\n            Retry\n          </button>\n        </div>\n      )}\n      {status !== 'failed' && hasMore && items.length > 0 && (\n        <button type=\"button\" className=\"load-more\" onClick={loadNext} disabled={status === 'loading'}>\n          Load more\n        </button>\n      )}\n      {status === 'ready' && !hasMore && items.length > 0 && <p className=\"end\">You have reached the end.</p>}\n      {status === 'ready' && !hasMore && items.length === 0 && <p className=\"empty\">No people yet.</p>}\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['normal', 'Normal'],\n  ['empty', 'No people'],\n  ['down', 'First page fails once'],\n  ['flaky', 'Second page fails once'],\n];\n\n/**\n * Given: the scenario switch, the buttons that drive the observer stand-in, and a panel that shows the requests, the\n * most requests in flight at once, how many elements are observed, and how many scroll listeners were added. Each\n * scenario gets a new server and a new list; Hide the list unmounts CursorList.\n */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  const [shown, setShown] = useState(true);\n  const api = useMemo(() => createFeedApi(scenario), [scenario]);\n  useSyncExternalStore(subscribe, readVersion);\n  const { requests, maxInFlight, observed, scrollListeners } = spy.stats;\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Team directory</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select className=\"scenario\" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <section className=\"panel\" aria-label=\"Test panel\">\n        <div className=\"panel-buttons\">\n          <button type=\"button\" className=\"reach-end\" onClick={() => reportAll(true)}>\n            Reach the end\n          </button>\n          <button\n            type=\"button\"\n            className=\"reach-end-twice\"\n            onClick={() => {\n              reportAll(true);\n              reportAll(true);\n            }}\n          >\n            Reach the end twice\n          </button>\n          <button type=\"button\" className=\"leave-end\" onClick={() => reportAll(false)}>\n            Leave the end\n          </button>\n          <button type=\"button\" className=\"toggle-list\" onClick={() => setShown((value) => !value)}>\n            {shown ? 'Hide the list' : 'Show the list'}\n          </button>\n        </div>\n        <p className=\"request-log\">Requests: {requests.length ? requests.join(', ') : 'none'}</p>\n        <p className=\"max-in-flight\">Most requests at once: {maxInFlight}</p>\n        <p className=\"observed-count\">Observed: {observed}</p>\n        <p className=\"listener-count\">Scroll listeners added: {scrollListeners}</p>\n      </section>\n      {shown && <CursorList key={scenario} api={api} />}\n    </main>\n  );\n}\n"
         }
       ]
     },

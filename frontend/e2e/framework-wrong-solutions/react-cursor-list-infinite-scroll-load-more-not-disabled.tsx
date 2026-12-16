@@ -27,12 +27,15 @@ const PEOPLE = ['Ada', 'Ben', 'Chen', 'Dee', 'Eli', 'Fay', 'Gus', 'Hana', 'Ivo',
 const person = (n: number): Item => ({ id: `p${n}`, title: PEOPLE[n - 1] });
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => person(from + i));
 
-/** The pages, by cursor. The third page starts with the last person of the second, as pages of a live list can. */
+/**
+ * The pages, by cursor. A cursor is a name the server picks, so only nextCursor tells you the next one. The third page
+ * repeats two people of the second, at its start and in its middle, as pages of a live list can.
+ */
 const PAGES: Record<string, Page & { ms: number }> = {
-  [START_CURSOR]: { items: range(1, 5), nextCursor: 'c2', ms: 300 },
-  c2: { items: range(6, 10), nextCursor: 'c3', ms: 250 },
-  c3: { items: range(10, 14), nextCursor: 'c4', ms: 350 },
-  c4: { items: range(15, 16), nextCursor: null, ms: 200 },
+  [START_CURSOR]: { items: range(1, 5), nextCursor: 'mango', ms: 300 },
+  mango: { items: range(6, 10), nextCursor: 'olive', ms: 250 },
+  olive: { items: [person(10), person(11), person(8), ...range(12, 14)], nextCursor: 'pecan', ms: 350 },
+  pecan: { items: range(15, 16), nextCursor: null, ms: 200 },
 };
 
 /** Given: what the panel shows. Nothing in your code needs to read or write it. */
@@ -66,7 +69,7 @@ function changed() {
  * first request for the first page, and Flaky fails the first request for the second page; both work on a retry.
  */
 export function createFeedApi(scenario: Scenario): FeedApi {
-  const failOnce = new Set(scenario === 'down' ? [START_CURSOR] : scenario === 'flaky' ? ['c2'] : []);
+  const failOnce = new Set(scenario === 'down' ? [START_CURSOR] : scenario === 'flaky' ? ['mango'] : []);
   spy.stats = { ...spy.stats, requests: [], inFlight: 0, maxInFlight: 0 };
   return {
     fetchItems(cursor) {

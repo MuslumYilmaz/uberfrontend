@@ -11157,7 +11157,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'These checks click Load more, read the request log and the order of the people, and look for the end line.'),
       actions: [
         'Disable Load more while a request runs, and append the new page after the people already shown.',
-        'Skip any id already on the list, so an overlapping person stays where they first appeared.',
+        'Skip any id already anywhere on the list, not only on the last page, so an overlapping person stays where they first appeared.',
         'When nextCursor is null, remove Load more and show p.end.',
       ],
       confidence: 0.8,
@@ -11176,7 +11176,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'These checks press the panel buttons that make the observer report, and read the requests, the observed count and the listener count.'),
       actions: [
         'Render a sentinel after the list and observe it in an effect; load only when an entry is intersecting, and add no scroll listener.',
-        'Guard the load with a ref, not state, so two reports in a row start one request.',
+        'Guard every load with one ref, not state, shared by Load more and the observer, so two reports in a row or a report during Load more start no second request.',
         'Return observer.disconnect() from the effect, and read the latest cursor from a ref inside the callback.',
       ],
       confidence: 0.78,

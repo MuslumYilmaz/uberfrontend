@@ -1332,6 +1332,8 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-email-dot-right-after-at.tsx', fails: ['sf-email'] },
   { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-choices-frozen-at-submit.tsx', fails: ['sf-live'] },
   { framework: 'react', id: 'react-schema-form-submit', premium: true, fixture: 'react-schema-form-submit-quiet-after-success.tsx', fails: ['sf-live'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-dedupes-against-last-only.tsx', fails: ['cl-dedupe'] },
+  { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-separate-guards.tsx', fails: ['cl-one-in-flight'] },
   { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-start-cursor.tsx', fails: ['cl-first-page', 'cl-empty', 'cl-error-retry', 'cl-load-more', 'cl-end', 'cl-dedupe', 'cl-no-listeners', 'cl-observer', 'cl-one-in-flight', 'cl-unmount'] },
   { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-no-empty-state.tsx', fails: ['cl-empty'] },
   { framework: 'react', id: 'react-cursor-list-infinite-scroll', premium: true, fixture: 'react-cursor-list-infinite-scroll-retry-restarts.tsx', fails: ['cl-error-retry'] },
