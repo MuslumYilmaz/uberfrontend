@@ -126,6 +126,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-schema-form-submit', 'premium'],
   ['react', 'react-cursor-list-infinite-scroll', 'premium'],
   ['react', 'react-endpoint-slider-comments-votes', 'premium'],
+  ['react', 'react-live-delivery-tracking-sse', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1358,6 +1359,17 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-autoplay-ignores-focus.tsx', fails: ['ds-autoplay'] },
   { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-autoplay-never-stops.tsx', fails: ['ds-autoplay'] },
   { framework: 'react', id: 'react-endpoint-slider-comments-votes', premium: true, fixture: 'react-endpoint-slider-comments-votes-timer-outlives-slider.tsx', fails: ['ds-no-timers'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-no-current-mark.tsx', fails: ['lt-timeline'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-older-location-applied.tsx', fails: ['lt-location'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-status-moves-backwards.tsx', fails: ['lt-timeline'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-replayed-status-added.tsx', fails: ['lt-resume'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-open-after-delivered.tsx', fails: ['lt-delivered'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-reopens-on-error.tsx', fails: ['lt-resume'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-retry-opens-nothing.tsx', fails: ['lt-unavailable'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-refusal-as-reconnect.tsx', fails: ['lt-unavailable'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stream-left-open.tsx', fails: ['lt-switch', 'lt-no-timers'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stale-timer-left.tsx', fails: ['lt-no-timers'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stale-never-clears.tsx', fails: ['lt-stale'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

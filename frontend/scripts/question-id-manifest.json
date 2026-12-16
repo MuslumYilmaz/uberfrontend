@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T11:42:11.120Z",
+  "generatedAt": "2026-12-16T12:06:15.676Z",
   "entries": [
     {
       "tech": "angular",
@@ -2820,6 +2820,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-listing-booking-widget",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-live-delivery-tracking-sse",
       "file": "react/coding.json"
     },
     {

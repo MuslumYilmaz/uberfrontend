@@ -10388,6 +10388,30 @@
     "assetRef": "questions/react/coding.json#react-listing-booking-widget"
   },
   {
+    "id": "react-live-delivery-tracking-sse",
+    "family": "question",
+    "title": "Live Delivery Tracking over Server-Sent Events",
+    "route": "/react/coding/react-live-delivery-tracking-sse",
+    "tech": "react",
+    "difficulty": "hard",
+    "summary": "Build a live order tracker over Server-Sent Events in four milestones: a status timeline, the courier position with late events ignored, the connection states of an EventSource, and a stale-location warning, with no stream or timer left behind.",
+    "tags": [
+      "react",
+      "real-time",
+      "streams",
+      "effects",
+      "deduplication",
+      "timers",
+      "error-handling",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-live-delivery-tracking-sse"
+  },
+  {
     "id": "react-live-task-list",
     "family": "question",
     "title": "Live Task List over a Mock API",

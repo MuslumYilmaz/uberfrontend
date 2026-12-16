@@ -11292,6 +11292,80 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-timeline',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['newest marked current', 'older seq']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-timeline',
+      title: 'Apply status and location events only when they move forward',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the steps in order with aria-current, the courier text, the ETA and the marker, also in the Out of order scenario.'),
+      actions: [
+        'Listen with addEventListener for status and location, and parse event.data as JSON.',
+        'Add a step only when the status comes later in the fixed order than the furthest one so far, and mark the newest step with aria-current="step".',
+        'Apply a location only when its seq is newer than the newest one shown.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-connection',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['reconnecting…', 'closes the stream on delivered', 'tracking unavailable', 'switching scenario', 'stops its timers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-connection',
+      title: 'Let readyState decide, apply ids once, and close the stream',
+      why: buildProgressAwareWhy(snapshot, 'These checks drop and refuse the stream, read the connection text and the step count, and count the open streams.'),
+      actions: [
+        'In onerror, show Reconnecting… when readyState is CONNECTING and Tracking unavailable. with Retry when it is CLOSED; onopen shows Live.',
+        'Keep a set of applied event ids for the stream, so the events sent again after a reconnect change nothing.',
+        'Close the stream on delivered and in the effect cleanup, and let Retry bump a counter the effect depends on.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-stale',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['out of date']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-stale',
+      title: 'Re-arm one timeout on every applied location',
+      why: buildProgressAwareWhy(snapshot, 'This check waits through a stall in the Stall scenario and reads the warning and its removal.'),
+      actions: [
+        'On each applied location, clear the warning, record the time, and restart a STALE_MS timeout that shows the warning.',
+        'Show the time of the last update in the warning.',
+        'Clear the timeout on delivered and in the effect cleanup.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-default',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-default',
+      title: 'Start by opening the stream',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for Live or for the first courier position.'),
+      actions: [
+        'Open the stream with openOrderStream(orderId) in an effect, and close it in the cleanup.',
+        'Set Live in onopen.',
+        'Add a listener for status events that appends a step.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

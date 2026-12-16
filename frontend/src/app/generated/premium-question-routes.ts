@@ -160,6 +160,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-json-tree-viewer",
   "/react/coding/react-like-button",
   "/react/coding/react-listing-booking-widget",
+  "/react/coding/react-live-delivery-tracking-sse",
   "/react/coding/react-live-task-list",
   "/react/coding/react-living-room-home",
   "/react/coding/react-memory-card-game",

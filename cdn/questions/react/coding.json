@@ -55233,5 +55233,587 @@
       "title": "React Image Slider from an API: Comments, Votes, Autoplay",
       "description": "Build a React photo slider from an endpoint: loading and error states, keyboard navigation, cached comments, optimistic posts, saved votes and autoplay."
     }
+  },
+  {
+    "id": "react-live-delivery-tracking-sse",
+    "title": "Live Delivery Tracking over Server-Sent Events",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "hard",
+    "importance": 4,
+    "estimatedMinutes": 60,
+    "tags": [
+      "react",
+      "real-time",
+      "streams",
+      "effects",
+      "deduplication",
+      "timers",
+      "error-handling",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build DeliveryTracker, a live order screen fed by Server-Sent Events, in four milestones: a timeline of named status events; the courier position with late events ignored; the connection states of an EventSource, from a reconnect with replayed events to closing on delivery and retrying a refused stream; then a warning when the location goes stale. Concepts: react, server-sent events, effects, de-duplication, timers.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `openOrderStream(orderId)` is given: it returns a `MockEventSource`, a stand-in with the surface of the browser's `EventSource` (`onopen`, `onerror`, `addEventListener(type, listener)`, `readyState` and `close()`), driven by the `.scenario` select: Steady, Out of order, Drop and resume, Stall and Unavailable. It sends named events, `status` with `{ \"status\": ... }` and `location` with `{ seq, x, y, etaMinutes }`, as JSON in `event.data`, each with an id in `event.lastEventId`. The panel shows how many streams are open and how many this scenario opened. Each scenario mounts a new `DeliveryTracker`; fill it in.",
+          "Milestone 1, the timeline: open the stream when the tracker mounts. Show `Connecting…` in a `p.connection` until it opens, then `Live`. Add each status as an `li.step` of `ol.timeline`, labelled Order placed, Confirmed, Preparing, Picked up, Arriving or Delivered, in the order they arrive, and mark the newest with `aria-current=\"step\"`.",
+          "Milestone 2, the courier: show `Courier at x, y` in a `p.courier`, `ETA n min` in a `p.eta`, and a `.marker` with `data-x` and `data-y` on a 10 × 10 grid. Events can arrive late: ignore a location whose `seq` is not newer than the newest one applied, and a status that would move the order backwards.",
+          "Milestone 3, the connection: when the stream reports an error and reconnects by itself (`readyState` is CONNECTING), show `Reconnecting…`, then `Live` again when it opens. After a reconnect the server sends its last two events again: apply each event id once, so no step is added twice. On `delivered`, close the stream, show `Delivered`, and do not reconnect. When the server refuses the stream (`readyState` is CLOSED), show `Tracking unavailable.` in a `p.unavailable` with a `button.retry` that opens exactly one new stream. Close the stream when the tracker unmounts.",
+          "Milestone 4, staleness: when no new location has arrived for `STALE_MS` since the last one, show `Location may be out of date.` with the time of the last update in a `p.stale`. Remove it when the next location arrives, and stop watching once the order is delivered. No timer may outlive the tracker."
+        ],
+        "expectedBehavior": [
+          "Steady shows Connecting…, then Live, then six steps from Order placed to Delivered, while the courier moves from 2, 3 to 8, 7.",
+          "Out of order shows the courier at 5, 4 with ETA 7 min and keeps that when seq 2 arrives after seq 3; the late Preparing adds no step.",
+          "Drop and resume shows Reconnecting… after Picked up, then Live, still with four steps.",
+          "Stall shows Location may be out of date. about a second after the courier reached 3, 3, and removes it when the courier moves on to 5, 4."
+        ],
+        "implementationNotes": [
+          "The checks switch `.scenario`, read `.connection`, the steps and their `aria-current`, `.courier`, `.eta`, the marker data attributes, `.stale`, `.unavailable` and the panel lines `.open-streams` and `.streams-opened`, click `.retry`, and unmount the preview to look for timers still running.",
+          "A real `EventSource` behaves the same way: it reconnects by itself after a dropped connection, sends `Last-Event-ID`, and stops only when you call `close()` or the server refuses the stream."
+        ],
+        "techFocus": [
+          "Server-Sent Events and EventSource states",
+          "Ordering and de-duplicating live events",
+          "Effect cleanup for streams and timers",
+          "Staleness and connection status in the UI"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "lt-timeline",
+        "name": "Shows Connecting… then Live, and each status once as a timeline step in order with the newest marked current",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Connecting…"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 0,
+            "text": "Order placed"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 1,
+            "text": "Confirmed"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 2,
+            "text": "Preparing"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 3,
+            "text": "Picked up"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 4,
+            "text": "Arriving"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 5,
+            "text": "Delivered"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".timeline .step",
+            "index": 5,
+            "attribute": "aria-current",
+            "expected": "step"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".timeline .step",
+            "index": 4,
+            "attribute": "aria-current",
+            "expected": false
+          },
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "out-of-order"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Delivered",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 3,
+            "text": "Picked up"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 4,
+            "text": "Arriving"
+          }
+        ]
+      },
+      {
+        "id": "lt-location",
+        "name": "Shows the newest courier position, ETA and marker, and keeps them when an older seq arrives late",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 2, 3",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectText",
+            "selector": ".eta",
+            "text": "ETA 12 min"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-x",
+            "expected": "2"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-y",
+            "expected": "3"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 8, 7",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectText",
+            "selector": ".eta",
+            "text": "ETA 1 min"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-x",
+            "expected": "8"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "out-of-order"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 5, 4",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "wait",
+            "durationMs": 350
+          },
+          {
+            "type": "expectText",
+            "selector": ".courier",
+            "text": "Courier at 5, 4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".eta",
+            "text": "ETA 7 min"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-y",
+            "expected": "4"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 6, 6",
+            "timeoutMs": 1500
+          }
+        ]
+      },
+      {
+        "id": "lt-resume",
+        "name": "Shows Reconnecting… during a drop, then Live, and adds no step for events sent again",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "drop"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 4,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Reconnecting…",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 4
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Delivered",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          }
+        ]
+      },
+      {
+        "id": "lt-delivered",
+        "name": "Closes the stream on delivered and stays Delivered without reconnecting",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Delivered",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".open-streams",
+            "text": "Open streams: 0",
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Delivered"
+          },
+          {
+            "type": "expectText",
+            "selector": ".open-streams",
+            "text": "Open streams: 0"
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 5,
+            "text": "Delivered"
+          }
+        ]
+      },
+      {
+        "id": "lt-stale",
+        "name": "Warns Location may be out of date after STALE_MS without a location, and clears on the next one",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "stall"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 3, 3",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stale",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stale",
+            "text": "Location may be out of date.",
+            "match": "contains",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".stale",
+            "text": "Last update at",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".courier",
+            "text": "Courier at 3, 3"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stale",
+            "count": 0,
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectText",
+            "selector": ".courier",
+            "text": "Courier at 5, 4"
+          }
+        ]
+      },
+      {
+        "id": "lt-unavailable",
+        "name": "Shows Tracking unavailable. when the stream is refused, and Retry opens exactly one new stream",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "unavailable"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".unavailable",
+            "text": "Tracking unavailable.",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".connection",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          },
+          {
+            "type": "click",
+            "selector": ".retry"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".unavailable",
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 2"
+          }
+        ]
+      },
+      {
+        "id": "lt-switch",
+        "name": "Switching scenario mid-stream starts clean with one open stream",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 2,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "stall"
+          },
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Connecting…"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".courier",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".open-streams",
+            "text": "Open streams: 1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "wait",
+            "durationMs": 500
+          },
+          {
+            "type": "expectText",
+            "selector": ".open-streams",
+            "text": "Open streams: 1"
+          }
+        ]
+      },
+      {
+        "id": "lt-no-timers",
+        "name": "Closes the stream and stops its timers on unmount",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 2, 3",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-live-delivery-tracking-sse.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-live-delivery-tracking-sse"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-live-delivery-tracking-sse-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-live-delivery-tracking-sse.v1.json",
+    "premiumPreview": {
+      "summary": "Build a live order tracker over Server-Sent Events in four milestones: a status timeline, the courier position with late events ignored, the connection states of an EventSource, and a stale-location warning, with no stream or timer left behind.",
+      "learningOutcomes": [
+        "Read named SSE events with addEventListener and parse their JSON data.",
+        "Keep live state monotonic: ignore older sequence numbers and backward statuses, and apply each event id once.",
+        "Tell a reconnect from a refusal by readyState, close the stream on a terminal event, and retry with one new stream.",
+        "Arm and clear a staleness timer, and clean up the stream and the timer when the component unmounts."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "One effect owns the stream: it opens it, keeps what this stream has applied (event ids, the furthest status and the newest location seq) in local variables, and closes it in its cleanup. Status events add a step only when they move the order forward, location events only when their seq is newer, and both skip an id already applied, which is what makes a reconnect with replayed events harmless. readyState tells a reconnect from a refusal. Delivered closes the stream. A staleness timer is re-armed on every applied location and cleared on delivery and unmount.",
+      "approaches": [
+        {
+          "title": "One effect per stream, monotonic rules, readyState for the connection",
+          "prose": "1. The effect depends on the order id and an attempt counter. It opens the stream and returns a cleanup that closes it and clears the stale timer, so a new scenario, a Retry or an unmount never leaves a stream open.\n2. The memory of one stream lives in the effect: a set of applied event ids, the index of the furthest status and the newest seq. Local variables are enough because only the stream's own listeners read them, and they reset with each new stream.\n3. A status adds a step only when its index in the fixed order is higher than the furthest so far, so a late Preparing after Picked up is dropped. A location is applied only when its seq is newer. Both first skip an id already applied: after a reconnect the server sends its last two events again.\n4. `onerror` reads `readyState`. CONNECTING means the stream is reconnecting by itself, so the screen says Reconnecting… and `onopen` puts back Live. CLOSED means the server refused it, so the screen offers Retry, which bumps the attempt and opens exactly one new stream.\n5. On delivered the effect marks itself finished, closes the stream and shows Delivered. Closing matters: a server that ends the response would otherwise make the stream reconnect and replay.\n6. Every applied location sets the courier, records the time and re-arms a `STALE_MS` timeout that shows the warning. The next location clears it; delivery and cleanup clear the timer.\n\n**Follow-ups an interviewer asks**\n- SSE, WebSocket or polling for this screen: one-way updates over plain HTTP favour SSE; chat-like two-way traffic favours a socket.\n- `Last-Event-ID` and the `retry:` field: how the server resumes, and how it tells the client when to reconnect.\n- The browser's limit of about six connections per host over HTTP/1.1, and why HTTP/2 removes it.\n- Background tabs: pause the stream on `visibilitychange` and resume from the last id.\n- Smoothing the marker between updates, and how you would split these milestones into prompts for an AI assistant and check each change with a test first.",
+          "codeJs": "import React, { useEffect, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport type OrderStatus = 'placed' | 'confirmed' | 'preparing' | 'picked_up' | 'arriving' | 'delivered';\n\n/** The data of a location event: the courier on a 10 × 10 block grid, newest seq last. */\nexport interface LocationUpdate {\n  seq: number;\n  x: number;\n  y: number;\n  etaMinutes: number;\n}\n\nexport type Scenario = 'steady' | 'out-of-order' | 'drop' | 'stall' | 'unavailable';\n\n/** How long without a new location before it may be out of date. Shortened for the preview. */\nexport const STALE_MS = 1000;\n\n/** The order this screen tracks. */\nexport const ORDER_ID = 'A-1042';\n\ntype Step =\n  | { at: number; kind: 'open' }\n  | { at: number; kind: 'status'; id: string; status: OrderStatus }\n  | { at: number; kind: 'location'; id: string; update: LocationUpdate }\n  | { at: number; kind: 'drop' }\n  | { at: number; kind: 'fail' }\n  | { at: number; kind: 'end' };\n\nconst status = (at: number, id: number, value: OrderStatus): Step => ({ at, kind: 'status', id: String(id), status: value });\nconst location = (at: number, id: number, seq: number, x: number, y: number, etaMinutes: number): Step => ({ at, kind: 'location', id: String(id), update: { seq, x, y, etaMinutes } });\n\n/** What the server sends in each scenario, in milliseconds after the stream is opened. */\nconst SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {\n  steady: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(1200, 6, 'picked_up'),\n    location(1350, 7, 3, 5, 4, 7),\n    location(1550, 8, 4, 6, 6, 4),\n    status(1700, 9, 'arriving'),\n    location(1850, 10, 5, 8, 7, 1),\n    status(2000, 11, 'delivered'),\n    { at: 2300, kind: 'end' },\n  ],\n  // Events can arrive late: seq 2 after seq 3, and preparing again after picked_up.\n  'out-of-order': [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 3, 5, 4, 7),\n    location(1200, 6, 2, 3, 3, 10),\n    status(1350, 7, 'picked_up'),\n    status(1500, 8, 'preparing'),\n    location(1650, 9, 4, 6, 6, 4),\n    status(1800, 10, 'arriving'),\n    status(1950, 11, 'delivered'),\n    { at: 2250, kind: 'end' },\n  ],\n  // The connection drops after picked_up; the stream reconnects by itself 400 ms later and sends the last two events again.\n  drop: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(1200, 6, 'picked_up'),\n    { at: 1300, kind: 'drop' },\n    location(1850, 7, 3, 5, 4, 7),\n    location(2050, 8, 4, 6, 6, 4),\n    status(2200, 9, 'arriving'),\n    location(2350, 10, 5, 8, 7, 1),\n    status(2500, 11, 'delivered'),\n    { at: 2800, kind: 'end' },\n  ],\n  // Nothing arrives for 1.7 seconds after the second location.\n  stall: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(2750, 6, 'picked_up'),\n    location(2900, 7, 3, 5, 4, 7),\n    status(3050, 8, 'arriving'),\n    location(3200, 9, 5, 8, 7, 1),\n    status(3350, 10, 'delivered'),\n    { at: 3650, kind: 'end' },\n  ],\n};\n\nconst RECONNECT_MS = 400;\n\ntype Listener = (event: MessageEvent<string>) => void;\n\n/** Given: the stream counts the panel shows. Nothing in your code needs to read or write them. */\ntype Streams = { open: Set<MockEventSource>; opened: number; scenario: Scenario; version: number; listeners: Set<() => void> };\nconst streams: Streams = { open: new Set(), opened: 0, scenario: 'steady', version: 0, listeners: new Set() };\nfunction streamsChanged() {\n  streams.version += 1;\n  streams.listeners.forEach((listener) => listener());\n}\n\n/**\n * Given: a stand-in for the browser's EventSource, with the same surface. It sends named events, status and location,\n * each with a lastEventId. When the connection drops, or the server ends the response, it fires error with readyState\n * CONNECTING, reconnects by itself 400 ms later, fires open, and sends the last two events again, as a server resuming\n * from Last-Event-ID with some overlap would. When the server refuses the stream, it fires error with readyState CLOSED\n * and does not reconnect. Its timers stop only when it is closed.\n */\nexport class MockEventSource {\n  static readonly CONNECTING = 0;\n  static readonly OPEN = 1;\n  static readonly CLOSED = 2;\n  readyState: number = MockEventSource.CONNECTING;\n  onopen: ((event: Event) => void) | null = null;\n  onerror: ((event: Event) => void) | null = null;\n  onmessage: Listener | null = null;\n  private readonly listeners = new Map<string, Set<Listener>>();\n  private readonly timers = new Set<number>();\n  private readonly sent: Array<{ type: string; id: string; data: string }> = [];\n\n  constructor(steps: Step[]) {\n    streams.open.add(this);\n    streams.opened += 1;\n    streamsChanged();\n    for (const step of steps) this.later(step.at, () => this.run(step));\n  }\n\n  addEventListener(type: string, listener: Listener) {\n    if (!this.listeners.has(type)) this.listeners.set(type, new Set());\n    this.listeners.get(type)!.add(listener);\n  }\n\n  removeEventListener(type: string, listener: Listener) {\n    this.listeners.get(type)?.delete(listener);\n  }\n\n  close() {\n    if (this.readyState === MockEventSource.CLOSED) return;\n    this.readyState = MockEventSource.CLOSED;\n    this.timers.forEach((timer) => window.clearTimeout(timer));\n    this.timers.clear();\n    streams.open.delete(this);\n    streamsChanged();\n  }\n\n  private later(ms: number, run: () => void) {\n    const timer = window.setTimeout(() => {\n      this.timers.delete(timer);\n      run();\n    }, ms);\n    this.timers.add(timer);\n  }\n\n  private run(step: Step) {\n    if (this.readyState === MockEventSource.CLOSED) return;\n    if (step.kind === 'open') this.open();\n    else if (step.kind === 'status') this.send('status', step.id, { status: step.status });\n    else if (step.kind === 'location') this.send('location', step.id, step.update);\n    else if (step.kind === 'fail') {\n      this.close();\n      this.onerror?.(new Event('error'));\n      this.dispatch('error', new MessageEvent('error'));\n    } else this.drop(step.kind === 'end');\n  }\n\n  private open() {\n    this.readyState = MockEventSource.OPEN;\n    this.onopen?.(new Event('open'));\n    this.dispatch('open', new MessageEvent('open'));\n  }\n\n  private drop(ended: boolean) {\n    this.readyState = MockEventSource.CONNECTING;\n    this.onerror?.(new Event('error'));\n    this.dispatch('error', new MessageEvent('error'));\n    this.later(RECONNECT_MS, () => {\n      this.open();\n      this.sent.slice(-2).forEach((event, index) => this.later(20 * (index + 1), () => this.dispatch(event.type, new MessageEvent(event.type, { data: event.data, lastEventId: event.id }))));\n      // A server that has nothing more to send ends the response again; a real EventSource would keep reconnecting.\n      if (ended) this.later(300, () => this.drop(true));\n    });\n  }\n\n  private send(type: string, id: string, data: unknown) {\n    const event = { type, id, data: JSON.stringify(data) };\n    this.sent.push(event);\n    this.dispatch(type, new MessageEvent(type, { data: event.data, lastEventId: id }));\n  }\n\n  private dispatch(type: string, event: MessageEvent<string>) {\n    if (this.readyState === MockEventSource.CLOSED && type !== 'error') return;\n    if (type === 'message') this.onmessage?.(event);\n    this.listeners.get(type)?.forEach((listener) => listener(event));\n  }\n}\n\n/**\n * Given: opens the event stream of an order, as new EventSource(`/api/orders/${orderId}/events`) would. In Unavailable,\n * the server refuses the first stream; any later one works like Steady.\n */\nexport function openOrderStream(orderId: string): MockEventSource {\n  if (orderId !== ORDER_ID) throw new Error(`Unknown order ${orderId}`);\n  const scenario = streams.scenario;\n  if (scenario === 'unavailable') {\n    const refused = streams.opened === 0;\n    return new MockEventSource(refused ? [{ at: 300, kind: 'fail' }] : SCRIPTS.steady);\n  }\n  return new MockEventSource(SCRIPTS[scenario]);\n}\n\nfunction switchScenario(scenario: Scenario) {\n  streams.scenario = scenario;\n  streams.opened = 0;\n  streamsChanged();\n}\n\nconst subscribe = (listener: () => void) => {\n  streams.listeners.add(listener);\n  return () => {\n    streams.listeners.delete(listener);\n  };\n};\nconst readVersion = () => streams.version;\n\ntype Connection = 'connecting' | 'live' | 'reconnecting' | 'delivered' | 'unavailable';\n\nconst ORDER: OrderStatus[] = ['placed', 'confirmed', 'preparing', 'picked_up', 'arriving', 'delivered'];\n\nconst LABELS: Record<OrderStatus, string> = {\n  placed: 'Order placed',\n  confirmed: 'Confirmed',\n  preparing: 'Preparing',\n  picked_up: 'Picked up',\n  arriving: 'Arriving',\n  delivered: 'Delivered',\n};\n\nconst CONNECTION_TEXT: Record<Exclude<Connection, 'unavailable'>, string> = {\n  connecting: 'Connecting…',\n  live: 'Live',\n  reconnecting: 'Reconnecting…',\n  delivered: 'Delivered',\n};\n\nexport function DeliveryTracker({ orderId }: { orderId: string }) {\n  const [connection, setConnection] = useState<Connection>('connecting');\n  const [steps, setSteps] = useState<OrderStatus[]>([]);\n  const [courier, setCourier] = useState<LocationUpdate | null>(null);\n  const [lastUpdate, setLastUpdate] = useState<number | null>(null);\n  const [stale, setStale] = useState(false);\n  const [attempt, setAttempt] = useState(0);\n\n  useEffect(() => {\n    const source = openOrderStream(orderId);\n    // One stream's memory: the event ids already applied, the furthest status and the newest location.\n    const seen = new Set<string>();\n    let furthest = -1;\n    let newestSeq = -1;\n    let staleTimer: number | undefined;\n    let finished = false;\n\n    const watchForStale = () => {\n      window.clearTimeout(staleTimer);\n      staleTimer = window.setTimeout(() => setStale(true), STALE_MS);\n    };\n\n    source.onopen = () => {\n      if (!finished) setConnection('live');\n    };\n    source.onerror = () => {\n      if (finished) return;\n      if (source.readyState === MockEventSource.CLOSED) {\n        window.clearTimeout(staleTimer);\n        setConnection('unavailable');\n      } else {\n        setConnection('reconnecting');\n      }\n    };\n    source.addEventListener('status', (event) => {\n      if (seen.has(event.lastEventId)) return;\n      seen.add(event.lastEventId);\n      const next = (JSON.parse(event.data) as { status: OrderStatus }).status;\n      const rank = ORDER.indexOf(next);\n      if (rank <= furthest) return;\n      furthest = rank;\n      setSteps((list) => [...list, next]);\n      if (next === 'delivered') {\n        finished = true;\n        source.close();\n        window.clearTimeout(staleTimer);\n        setStale(false);\n        setConnection('delivered');\n      }\n    });\n    source.addEventListener('location', (event) => {\n      if (seen.has(event.lastEventId)) return;\n      seen.add(event.lastEventId);\n      const update = JSON.parse(event.data) as LocationUpdate;\n      if (update.seq <= newestSeq) return;\n      newestSeq = update.seq;\n      setCourier(update);\n      setLastUpdate(Date.now());\n      setStale(false);\n      watchForStale();\n    });\n\n    return () => {\n      finished = true;\n      window.clearTimeout(staleTimer);\n      source.close();\n    };\n  }, [orderId, attempt]);\n\n  const retry = () => {\n    setConnection('connecting');\n    setAttempt((count) => count + 1);\n  };\n\n  return (\n    <section className=\"tracker\" aria-label={`Delivery of order ${orderId}`}>\n      {connection === 'unavailable' ? (\n        <div className=\"unavailable-box\" role=\"alert\">\n          <p className=\"unavailable\">Tracking unavailable.</p>\n          <button type=\"button\" className=\"retry\" onClick={retry}>\n            Retry\n          </button>\n        </div>\n      ) : (\n        <p className={`connection connection-${connection}`} role=\"status\">\n          {CONNECTION_TEXT[connection]}\n        </p>\n      )}\n      <ol className=\"timeline\">\n        {steps.map((step, index) => {\n          const current = index === steps.length - 1;\n          return (\n            <li key={step} className={current ? 'step current' : 'step'} aria-current={current ? 'step' : undefined}>\n              {LABELS[step]}\n            </li>\n          );\n        })}\n      </ol>\n      {courier && (\n        <div className=\"where\">\n          <p className=\"courier\">\n            Courier at {courier.x}, {courier.y}\n          </p>\n          <p className=\"eta\">ETA {courier.etaMinutes} min</p>\n          <div className=\"grid\" role=\"img\" aria-label={`Courier at block ${courier.x}, ${courier.y} of a 10 by 10 grid`}>\n            <span className=\"marker\" data-x={courier.x} data-y={courier.y} style={{ left: `${courier.x * 10}%`, top: `${courier.y * 10}%` }} />\n          </div>\n        </div>\n      )}\n      {stale && lastUpdate !== null && (\n        <p className=\"stale\" role=\"status\">\n          Location may be out of date. Last update at {new Date(lastUpdate).toLocaleTimeString()}.\n        </p>\n      )}\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['steady', 'Steady'],\n  ['out-of-order', 'Out of order'],\n  ['drop', 'Drop and resume'],\n  ['stall', 'Stall'],\n  ['unavailable', 'Unavailable'],\n];\n\n/** Given: the scenario switch and the stream counts. Each scenario mounts a new tracker. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('steady');\n  useSyncExternalStore(subscribe, readVersion);\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Order {ORDER_ID}</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select\n            className=\"scenario\"\n            value={scenario}\n            onChange={(event) => {\n              const next = event.target.value as Scenario;\n              switchScenario(next);\n              setScenario(next);\n            }}\n          >\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <section className=\"panel\" aria-label=\"Streams\">\n        <p className=\"open-streams\">Open streams: {streams.open.size}</p>\n        <p className=\"streams-opened\">Streams opened in this scenario: {streams.opened}</p>\n      </section>\n      <DeliveryTracker key={scenario} orderId={ORDER_ID} />\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Live Delivery Tracking with Server-Sent Events",
+      "description": "Build a live order tracker in React over Server-Sent Events: a status timeline, late events ignored, reconnects without duplicates and a stale warning."
+    }
   }
 ]
