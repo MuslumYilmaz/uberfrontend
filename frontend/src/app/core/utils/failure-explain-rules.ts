@@ -10985,15 +10985,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
+      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'three transactions', 'return nothing', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
     buildHint: (snapshot) => ({
       ruleId: 'js-kv-store-transactions-rules',
       title: 'A commit belongs to the transaction below; a delete must hide what is below',
       why: buildProgressAwareWhy(snapshot, 'The failing checks nest transactions, commit an inner one and roll back the outer one, and delete keys that still have values further down.'),
       actions: [
-        'After an inner commit, the outer transaction still owns those changes: rolling the outer one back must undo them as well.',
+        'An inner commit hands its changes to the transaction directly below it, at any depth, and the outer transaction then owns them: rolling it back must undo them as well.',
         'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through; at the outermost commit, a recorded delete removes the key.',
-        'Ask whether a key is present, not whether its value is truthy, and return false from commit and rollback when nothing is open.',
+        'Ask whether a key is present, not whether its value is truthy, return false from commit and rollback when nothing is open, and return nothing from set and begin.',
       ],
       confidence: 0.8,
     }),

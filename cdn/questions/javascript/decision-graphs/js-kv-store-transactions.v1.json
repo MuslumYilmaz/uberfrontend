@@ -51,7 +51,7 @@
             "lineEnd": 43,
             "snippet": "this.#top().set(key, value);"
           },
-          "why": "An inner commit belongs to the outer transaction from then on, so a later rollback of the outer transaction drops it too. Markers are copied as they are.",
+          "why": "An inner commit belongs to the outer transaction from then on, so a later rollback of the outer transaction drops it too. Only the newest layer is merged, into the one directly below it, so with three open the outermost one is untouched until its own commit. Markers are copied as they are.",
           "alternative": "Write every open layer into the store.",
           "tradeoff": "That is \"commit everything\": simpler, but an outer rollback can no longer undo anything."
         },
@@ -105,7 +105,7 @@
             "lineEnd": 35,
             "snippet": "if (!parent.has(key)) {"
           },
-          "why": "The parent's entry is older: it is the value a rollback of the parent must restore. The child's entry only fills keys the parent never touched.",
+          "why": "The parent's entry is older: it is the value a rollback of the parent must restore. The child's entry only fills keys the parent never touched. The parent is the log directly below, at any depth.",
           "alternative": "Copy the child's entries over the parent's.",
           "tradeoff": "A rollback of the parent would then restore a value written inside it."
         },

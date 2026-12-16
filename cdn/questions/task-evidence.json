@@ -6113,7 +6113,7 @@
     },
     "javascript/js-kv-store-transactions": {
       "checks": {
-        "count": 13,
+        "count": 15,
         "first": "sets, gets and deletes outside any transaction"
       },
       "approaches": [

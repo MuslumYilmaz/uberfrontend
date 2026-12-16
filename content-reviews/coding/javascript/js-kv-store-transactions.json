@@ -1,0 +1,52 @@
+{
+  "id": "js-kv-store-transactions",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "be45953e40837cc37356cf463cf9b45fed6f00f560fcb7ad841c029f70ed369a",
+  "pageHash": "1100d8e2aed771848ece23c4bbeb43d624cd12981a71c807f4228680f544b1a1",
+  "checksHash": "28496f339e96bce08540bbf83120954a451d1ab78861abf5af9d65fc18231a6c",
+  "reviewedAt": "2026-12-16",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}
