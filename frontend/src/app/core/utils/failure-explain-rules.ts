@@ -11305,7 +11305,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'These checks read the steps in order with aria-current, the courier text, the ETA and the marker, also in the Out of order scenario.'),
       actions: [
         'Listen with addEventListener for status and location, and parse event.data as JSON.',
-        'Add a step only when the status comes later in the fixed order than the furthest one so far, and mark the newest step with aria-current="step".',
+        'Add a step only when the status comes later in the fixed order than the furthest one so far, and mark only the newest step with aria-current="step".',
         'Apply a location only when its seq is newer than the newest one shown, so seq 2 arriving after seq 4 changes nothing.',
       ],
       confidence: 0.8,
@@ -11323,7 +11323,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Let readyState decide, apply ids once, and close the stream',
       why: buildProgressAwareWhy(snapshot, 'These checks drop and refuse the stream, read the connection text and the step count, and count the open streams.'),
       actions: [
-        'In onerror, show Reconnecting… when readyState is CONNECTING and Tracking unavailable. with Retry when it is CLOSED; onopen shows Live.',
+        'In onerror, read readyState from the stream or from event.target: show Reconnecting… when it is CONNECTING and Tracking unavailable. with Retry when it is CLOSED; onopen shows Live.',
         'Keep a set of applied event ids for the stream, so the events sent again after a reconnect change nothing.',
         'Close the stream on delivered and in the effect cleanup, and let Retry bump a counter the effect depends on.',
       ],

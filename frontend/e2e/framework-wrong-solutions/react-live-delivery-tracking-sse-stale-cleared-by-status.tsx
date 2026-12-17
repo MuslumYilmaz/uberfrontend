@@ -81,7 +81,7 @@ const SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {
     status(2500, 11, 'delivered'),
     { at: 2800, kind: 'end' },
   ],
-  // Nothing arrives for 2.3 seconds after the second location.
+  // No location arrives for 2.35 seconds after the second one; a status comes in between.
   stall: [
     { at: 300, kind: 'open' },
     status(400, 1, 'placed'),
@@ -89,12 +89,12 @@ const SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {
     location(750, 3, 1, 2, 3, 12),
     status(900, 4, 'preparing'),
     location(1050, 5, 2, 3, 3, 10),
-    status(3350, 6, 'picked_up'),
-    location(3500, 7, 3, 5, 4, 7),
-    status(3650, 8, 'arriving'),
-    location(3800, 9, 5, 8, 7, 1),
-    status(4600, 10, 'delivered'),
-    { at: 4900, kind: 'end' },
+    status(2700, 6, 'picked_up'),
+    location(3400, 7, 3, 5, 4, 7),
+    status(3550, 8, 'arriving'),
+    location(3700, 9, 5, 8, 7, 1),
+    status(4500, 10, 'delivered'),
+    { at: 4800, kind: 'end' },
   ],
 };
 
@@ -154,6 +154,12 @@ export class MockEventSource {
     streamsChanged();
   }
 
+  /** Gives an event this stream as its target, as the browser's EventSource does. */
+  private own<E extends Event>(event: E): E {
+    Object.defineProperties(event, { target: { value: this }, currentTarget: { value: this } });
+    return event;
+  }
+
   private later(ms: number, run: () => void) {
     const timer = window.setTimeout(() => {
       this.timers.delete(timer);
@@ -169,20 +175,20 @@ export class MockEventSource {
     else if (step.kind === 'location') this.send('location', step.id, step.update);
     else if (step.kind === 'fail') {
       this.close();
-      this.onerror?.(new Event('error'));
+      this.onerror?.(this.own(new Event('error')));
       this.dispatch('error', new MessageEvent('error'));
     } else this.drop(step.kind === 'end');
   }
 
   private open() {
     this.readyState = MockEventSource.OPEN;
-    this.onopen?.(new Event('open'));
+    this.onopen?.(this.own(new Event('open')));
     this.dispatch('open', new MessageEvent('open'));
   }
 
   private drop(ended: boolean) {
     this.readyState = MockEventSource.CONNECTING;
-    this.onerror?.(new Event('error'));
+    this.onerror?.(this.own(new Event('error')));
     this.dispatch('error', new MessageEvent('error'));
     this.later(RECONNECT_MS, () => {
       this.open();
@@ -200,6 +206,7 @@ export class MockEventSource {
 
   private dispatch(type: string, event: MessageEvent<string>) {
     if (this.readyState === MockEventSource.CLOSED && type !== 'error') return;
+    this.own(event);
     if (type === 'message') this.onmessage?.(event);
     this.listeners.get(type)?.forEach((listener) => listener(event));
   }
