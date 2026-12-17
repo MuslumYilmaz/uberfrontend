@@ -27,7 +27,7 @@
             "lineEnd": 13,
             "snippet": "queueMicrotask(() => callback(null, result));"
           },
-          "why": "A callback that sometimes runs inside the call and sometimes later makes the caller's code run in two different orders. A microtask keeps it always after the call returns, at almost no delay.",
+          "why": "A callback that sometimes runs inside the call and sometimes later makes the caller's code run in two different orders. A microtask keeps it always after the call returns, at almost no delay. A later task, such as setTimeout(…, 0), meets the rule too; a microtask is only the shortest wait.",
           "alternative": "Call the callback at once.",
           "tradeoff": "Faster by a tick, but the order now depends on whether the result was cached."
         },
@@ -75,7 +75,7 @@
             "lineEnd": 56,
             "snippet": "promises.set(key, promise);"
           },
-          "why": "The promise exists as soon as fn is called, so every caller during the run gets the same one, and after it settles it still answers with the value.",
+          "why": "The promise exists as soon as fn is called, so every caller during the run gets the same one, and after it settles it still answers with the value, null and undefined included.",
           "alternative": "Await the value and cache it.",
           "tradeoff": "Callers that arrive during the run would start their own runs."
         },
