@@ -52659,6 +52659,18 @@
             "selector": "#field-terms"
           },
           {
+            "type": "expectLabelled",
+            "selector": "#field-email"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-seats"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-newsletter"
+          },
+          {
             "type": "expectCount",
             "selector": ".schema-form [aria-required=\"true\"]",
             "count": 5
@@ -53161,6 +53173,18 @@
           {
             "type": "expectFocused",
             "selector": "#field-track"
+          },
+          {
+            "type": "focus",
+            "selector": "#field-notes"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-track"
           }
         ]
       },
@@ -53485,6 +53509,19 @@
             "value": "Search"
           },
           {
+            "type": "expectText",
+            "selector": "#field-source option",
+            "index": 0,
+            "text": "Choose one"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-source option",
+            "index": 0,
+            "attribute": "value",
+            "expected": ""
+          },
+          {
             "type": "expectChecked",
             "selector": "#field-followUp",
             "expected": false
@@ -53558,8 +53595,7 @@
           {
             "type": "expectText",
             "selector": ".last-submit",
-            "text": "\"source\":\"Search\"",
-            "match": "contains"
+            "text": "{\"followUp\":false,\"rating\":7,\"source\":\"Search\"}"
           },
           {
             "type": "setValue",

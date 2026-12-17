@@ -63,7 +63,7 @@
             "lineEnd": 124,
             "snippet": "document.getElementById(controlId(firstInvalid))?.focus();"
           },
-          "why": "The control already exists, so it can be focused inside the submit handler. Schema order is the order a user reads the form in.",
+          "why": "The control already exists, so it can be focused inside the submit handler, on every submit, even when the same field is first again. Schema order is the order a user reads the form in.",
           "alternative": "A map of refs, one per control.",
           "tradeoff": "Refs avoid a document lookup, at the cost of a ref callback per field; with ids that labels need anyway, the lookup is simpler."
         },
@@ -87,7 +87,7 @@
             "lineEnd": 90,
             "snippet": "payload[field.name] = field.type === 'number' ? Number(text) : text;"
           },
-          "why": "The inputs hold strings while the user types, so converting at submit keeps typing natural and hands onSubmit numbers, booleans and trimmed text. Empty optional fields are skipped, and checkboxes are always sent.",
+          "why": "The inputs hold strings while the user types, so converting at submit keeps typing natural and hands onSubmit numbers, booleans and trimmed text. Empty optional fields are skipped whatever their type, and checkboxes are always sent.",
           "alternative": "Store numbers in state as the user types.",
           "tradeoff": "An empty or half-typed number has no number value, so the input would fight the user."
         }
