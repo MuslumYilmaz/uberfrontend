@@ -10956,8 +10956,8 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks compare short and long paths, repeat a pair of currencies, run through cycles, and change the input after the graph is built.'),
       actions: [
         'Visit currencies in order of the number of conversions from the source, and stop the first time you reach the target. A path you find first is not always the shortest.',
-        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction, and compare tied paths from the source. Remember which currencies you reached, so a cycle cannot keep you searching.',
-        'Return the amount for a currency to itself before any other check, keep 0 as 0, use the codes exactly as given, and copy what you need from the list in the constructor.',
+        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction, and compare tied paths from the source, conversion by conversion, however long they are. Remember which currencies you reached, so a cycle cannot keep you searching.',
+        'Return the amount for a currency to itself before any other check, keep 0 as 0, use the codes exactly as given and never join two of them into one key, and copy what you need from the list in the constructor.',
       ],
       confidence: 0.8,
     }),
