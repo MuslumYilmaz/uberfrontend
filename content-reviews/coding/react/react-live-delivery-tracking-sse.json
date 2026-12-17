@@ -3,10 +3,10 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "23e33c1e67f71276bff4785248bc61dcbd955da2b78a731cb94e7e2acf7f09a4",
-  "pageHash": "cc66ea6097e6be34cbfabcc584e1fc6d6a434a4e1521556f5e7fe7814170f086",
-  "checksHash": "8e36900f702a5e7a92ec3cd9f0c808cfc31864f63500ca059d6f62cb7d6d9165",
-  "reviewedAt": "2026-12-16",
+  "hash": "834a24123cee9874ef97826c31fe100d421a9a47a0f7ed775289b8a3b0bed583",
+  "pageHash": "1d7a5edd8b131a1220fef6dfd9c7bde2b9c67e04aa9de354878825873ce1c736",
+  "checksHash": "d74625ca08af7034969cc6132b318cd44ca1380e7ee9061e0c8f358b368c6bda",
+  "reviewedAt": "2026-12-17",
   "mode": "full",
   "result": "needs-attention",
   "rules": {
@@ -14,7 +14,7 @@
     "A2": "pass",
     "A3": "review",
     "A4": "review",
-    "A5": "pass",
+    "A5": "review",
     "B1": "review",
     "B2": "review",
     "B3": "pass",
@@ -22,7 +22,7 @@
     "B5": "pass",
     "C1": "pass",
     "C2": "pass",
-    "C3": "pass",
+    "C3": "review",
     "C4": "pass",
     "C5": "not-run"
   },
@@ -33,7 +33,7 @@
   },
   "variants": {
     "A3": {
-      "count": 1,
+      "count": 2,
       "passedAllChecks": 0
     },
     "A4": {

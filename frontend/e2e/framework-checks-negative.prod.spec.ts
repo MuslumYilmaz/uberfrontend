@@ -1387,6 +1387,7 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stream-left-open.tsx', fails: ['lt-switch', 'lt-no-timers'] },
   { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stale-timer-left.tsx', fails: ['lt-no-timers'] },
   { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stale-never-clears.tsx', fails: ['lt-stale'] },
+  { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stale-cleared-by-status.tsx', fails: ['lt-stale'] },
   { framework: 'react', id: 'react-live-delivery-tracking-sse', premium: true, fixture: 'react-live-delivery-tracking-sse-stale-after-delivered.tsx', fails: ['lt-delivered'] },
 ];
 

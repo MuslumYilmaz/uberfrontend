@@ -87,7 +87,7 @@
             "lineEnd": 274,
             "snippet": "staleTimer = window.setTimeout(() => setStale(true), STALE_MS);"
           },
-          "why": "Re-arming a single timeout on each applied location fires only after STALE_MS of silence, and the next location both clears the warning and re-arms it.",
+          "why": "Re-arming a single timeout on each applied location fires only after STALE_MS without a location, and the next location both clears the warning and re-arms it. A status in between changes neither.",
           "alternative": "An interval that compares the time of the last update every second.",
           "tradeoff": "It runs all the time, warns up to a tick late, and is one more timer to stop."
         },

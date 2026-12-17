@@ -55682,14 +55682,14 @@
           "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `openOrderStream(orderId)` is given: it returns a `MockEventSource`, a stand-in with the surface of the browser's `EventSource` (`onopen`, `onerror`, `addEventListener(type, listener)`, `readyState` and `close()`), driven by the `.scenario` select: Steady, Out of order, Drop and resume, Stall and Unavailable. It sends named events, `status` with `{ \"status\": ... }` and `location` with `{ seq, x, y, etaMinutes }`, as JSON in `event.data`, each with an id in `event.lastEventId`. The panel shows how many streams are open and how many this scenario opened. Each scenario mounts a new `DeliveryTracker`; fill it in.",
           "Milestone 1, the timeline: open the stream when the tracker mounts. Show `Connecting…` in a `p.connection` until it opens, then `Live`. Add each status as an `li.step` of `ol.timeline`, labelled Order placed, Confirmed, Preparing, Picked up, Arriving or Delivered, in the order they arrive, and mark the newest with `aria-current=\"step\"`.",
           "Milestone 2, the courier: show `Courier at x, y` in a `p.courier`, `ETA n min` in a `p.eta`, and a `.marker` with `data-x` and `data-y` on a 10 × 10 grid. Events can arrive late: ignore a location whose `seq` is not newer than the newest one applied, and a status that would move the order backwards.",
-          "Milestone 3, the connection: when the stream reports an error and reconnects by itself (`readyState` is CONNECTING), show `Reconnecting…`, then `Live` again when it opens. After a reconnect the server sends its last two events again: they must not add a step twice or move the courier back. On `delivered`, close the stream, show `Delivered`, and do not reconnect. When the server refuses the stream (`readyState` is CLOSED), show `Tracking unavailable.` in a `p.unavailable` with a `button.retry` that opens exactly one new stream. Close the stream when the tracker unmounts.",
+          "Milestone 3, the connection: when the stream reports an error and reconnects by itself (`readyState` is CONNECTING), show `Reconnecting…`, then `Live` again when it opens. After a reconnect the server sends its last two events again: they must not add a step twice. On `delivered`, close the stream, show `Delivered`, and do not reconnect. When the server refuses the stream (`readyState` is CLOSED), show `Tracking unavailable.` in a `p.unavailable` with a `button.retry` that opens exactly one new stream. Close the stream when the tracker unmounts.",
           "Milestone 4, staleness: when no new location has arrived for `STALE_MS` since the last one, show `Location may be out of date. Last update at <time>.` in a `p.stale`, where `<time>` is the time the last location arrived, such as `toLocaleTimeString()` gives. Remove it when the next location arrives, and stop watching once the order is delivered. No timer may outlive the tracker."
         ],
         "expectedBehavior": [
           "Steady shows Connecting…, then Live, then six steps from Order placed to Delivered, while the courier moves from 2, 3 to 8, 7.",
           "Out of order ends with the courier at 6, 6 and ETA 4 min, and keeps that when seq 2 arrives after seq 4; the late Preparing adds no step.",
           "Drop and resume shows Reconnecting… after Picked up, then Live, still with four steps.",
-          "Stall shows Location may be out of date. about a second after the courier reached 3, 3, and removes it when the courier moves on to 5, 4."
+          "Stall shows Location may be out of date. about a second after the courier reached 3, 3, keeps it when Picked up arrives, and removes it when the courier moves on to 5, 4."
         ],
         "implementationNotes": [
           "The checks switch `.scenario`, read `.connection`, the steps and their `aria-current`, `.courier`, `.eta`, the marker data attributes, `.stale`, `.unavailable` and the panel lines `.open-streams` and `.streams-opened`, click `.retry`, and unmount the preview to look for timers still running.",
@@ -56055,9 +56055,20 @@
           },
           {
             "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 4,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stale",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
             "selector": ".stale",
             "count": 0,
-            "timeoutMs": 2500
+            "timeoutMs": 1300
           },
           {
             "type": "expectText",
@@ -56085,6 +56096,7 @@
             "type": "waitForText",
             "selector": ".unavailable",
             "text": "Tracking unavailable.",
+            "match": "contains",
             "timeoutMs": 1500
           },
           {

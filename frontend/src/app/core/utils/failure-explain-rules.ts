@@ -11342,7 +11342,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       title: 'Re-arm one timeout on every applied location',
       why: buildProgressAwareWhy(snapshot, 'This check waits through a stall in the Stall scenario and reads the warning and its removal.'),
       actions: [
-        'On each applied location, clear the warning, record the time, and restart a STALE_MS timeout that shows the warning.',
+        'On each applied location, and only then, clear the warning, record the time, and restart a STALE_MS timeout that shows the warning; a status leaves it alone.',
         'Show the time the last location arrived in the warning, not the time the warning appears.',
         'On delivered, clear the timeout and hide the warning; clear the timeout in the effect cleanup too.',
       ],
