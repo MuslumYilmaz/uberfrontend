@@ -101,6 +101,7 @@
 /companies/crowdstrike/preview
 /companies/datadog/preview
 /companies/disney/preview
+/companies/doordash/preview
 /companies/elevenlabs/preview
 /companies/gitlab/preview
 /companies/google/preview
@@ -112,6 +113,7 @@
 /companies/notion/preview
 /companies/openai/preview
 /companies/revolut/preview
+/companies/rippling/preview
 /companies/servicenow/preview
 /companies/shopee/preview
 /companies/spotify/preview

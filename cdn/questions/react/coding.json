@@ -9303,7 +9303,8 @@
       "openai",
       "intuit",
       "xai",
-      "elevenlabs"
+      "elevenlabs",
+      "doordash"
     ],
     "sources": [
       {
@@ -11656,7 +11657,9 @@
       "agoda",
       "xai",
       "verkada",
-      "airwallex"
+      "airwallex",
+      "rippling",
+      "doordash"
     ],
     "sources": [
       {
@@ -13547,7 +13550,8 @@
     "decisionGraphAsset": "assets/questions/react/decision-graphs/react-file-explorer.v1.json",
     "companies": [
       "walmart",
-      "anduril"
+      "anduril",
+      "rippling"
     ],
     "sources": [
       {
@@ -32783,7 +32787,8 @@
       "effects"
     ],
     "companies": [
-      "openai"
+      "openai",
+      "doordash"
     ],
     "sources": [
       {
@@ -43718,7 +43723,8 @@
       "css"
     ],
     "companies": [
-      "verkada"
+      "verkada",
+      "doordash"
     ],
     "description": {
       "summary": "Build a camera dashboard in React whose four controlled filters combine: a name search, a status select, a site select and an Offline only checkbox. Show how many cameras match, an empty state with a Clear filters button, and a grid that drops from three columns to one on narrow screens. The checks set the filters and read the cards, the count and the grid's columns at two widths. A question bank lists a React dashboard with filters for a 2026 Verkada new-grad onsite; no candidate account confirms it. Concepts: react, forms, state, filtering, responsive layout.",
@@ -45536,7 +45542,8 @@
     ],
     "companies": [
       "booking-com",
-      "bloomberg"
+      "bloomberg",
+      "rippling"
     ],
     "description": {
       "summary": "Build a booking form and table in React: check four fields on submit against stated rules, add a valid booking as a row and empty the form, sort the table by name or by nights in either direction, remove rows, and show a message when the table is empty. The checks fill the form, submit it, and read the messages, the rows and the sort marks. A 2025 Booking.com online assessment set a single frontend task in plain JavaScript, mostly a form and a table graded by test cases; this practice version builds it in React. Concepts: react, forms, validation, tables, sorting.",
@@ -53666,6 +53673,9 @@
         }
       ]
     },
+    "companies": [
+      "rippling"
+    ],
     "access": "premium",
     "updatedAt": "2026-12-16",
     "seo": {
@@ -54395,6 +54405,9 @@
         }
       ]
     },
+    "companies": [
+      "rippling"
+    ],
     "access": "premium",
     "updatedAt": "2026-12-16",
     "seo": {
@@ -55650,6 +55663,9 @@
         }
       ]
     },
+    "companies": [
+      "doordash"
+    ],
     "access": "premium",
     "updatedAt": "2026-12-16",
     "seo": {
@@ -56243,6 +56259,9 @@
         }
       ]
     },
+    "companies": [
+      "doordash"
+    ],
     "access": "premium",
     "updatedAt": "2026-12-16",
     "seo": {

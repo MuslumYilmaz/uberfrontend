@@ -9,6 +9,9 @@
     "frontend-architecture",
     "accessibility"
   ],
+  "companies": [
+    "rippling"
+  ],
   "type": "system-design",
   "sections": [
     {
@@ -61,6 +64,14 @@
     "uniqueAngle": "Design a component library with semantic tokens, accessible interaction contracts, composable APIs, release governance, migration paths, and measurable adoption.",
     "factCheckedAt": "2026-08-06",
     "reviewedBy": "FrontendAtlas editorial",
-    "companyEvidence": []
+    "companyEvidence": [
+      {
+        "company": "rippling",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://www.teamblind.com/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft",
+        "sourceTitle": "Rippling Frontend Engineer 1 onsite architecture round, January 2026 (candidate comment)",
+        "checkedAt": "2026-12-15"
+      }
+    ]
   }
 }

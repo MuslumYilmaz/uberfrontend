@@ -28,7 +28,7 @@ export interface PricingCounts {
 
 export const PRICING_COUNTS: PricingCounts = {
   "updatedMonth": "2026-12",
-  "companyGuides": 37,
+  "companyGuides": 39,
   "premiumRehearsals": 5,
   "areas": {
     "react": {

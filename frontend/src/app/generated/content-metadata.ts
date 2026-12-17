@@ -1648,6 +1648,13 @@ export const SHOWCASE_STATS = {
       "system": 2,
       "debug": 0
     },
+    "doordash": {
+      "all": 10,
+      "coding": 9,
+      "trivia": 1,
+      "system": 0,
+      "debug": 0
+    },
     "elevenlabs": {
       "all": 15,
       "coding": 11,
@@ -1724,6 +1731,13 @@ export const SHOWCASE_STATS = {
       "trivia": 4,
       "system": 0,
       "debug": 0
+    },
+    "rippling": {
+      "all": 15,
+      "coding": 12,
+      "trivia": 1,
+      "system": 1,
+      "debug": 1
     },
     "servicenow": {
       "all": 14,

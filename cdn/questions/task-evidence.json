@@ -587,6 +587,10 @@
           "set": {
             "total": 42
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
         }
       ],
       "reportCount": 10,
@@ -718,6 +722,10 @@
           "set": {
             "total": 91
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -1686,6 +1694,10 @@
           "set": {
             "total": 23
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
         }
       ],
       "reportCount": 3,
@@ -2151,6 +2163,10 @@
           "set": {
             "total": 67
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -2554,6 +2570,10 @@
           "set": {
             "total": 72
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 2,
@@ -3498,6 +3518,10 @@
           "set": {
             "total": 12
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
         }
       ],
       "reportCount": 7,
@@ -6111,6 +6135,23 @@
         "to": "2025-07"
       }
     },
+    "javascript/js-currency-conversion-rates": {
+      "checks": {
+        "count": 17,
+        "first": "converts with a direct rate and with its inverse"
+      },
+      "approaches": [
+        "Adjacency lists built once, a breadth-first search per conversion",
+        "One full search per source currency, cached"
+      ],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": []
+        }
+      ],
+      "reportCount": 0
+    },
     "javascript/js-kv-store-transactions": {
       "checks": {
         "count": 15,
@@ -6120,7 +6161,12 @@
         "A stack of change layers with a delete marker",
         "Write through, with an undo log per transaction"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "javascript/js-memoize-async-callback": {
@@ -6132,7 +6178,12 @@
         "A results map and a waiting list per key",
         "Part 1 built on top of part 2"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "react/react-contact-form-starter": {
@@ -7064,6 +7115,10 @@
           "set": {
             "total": 12
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 6,
@@ -7360,6 +7415,14 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 9,
@@ -7627,6 +7690,10 @@
           "set": {
             "total": 67
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
         }
       ],
       "reportCount": 4,
@@ -8536,6 +8603,10 @@
           "set": {
             "total": 15
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -8898,6 +8969,10 @@
           "set": {
             "total": 10
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 0
@@ -8961,6 +9036,10 @@
           "set": {
             "total": 23
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": []
         }
       ],
       "reportCount": 1,
@@ -9084,7 +9163,12 @@
       "approaches": [
         "Values in one object, messages derived, a reset when the schema changes"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "react/react-cursor-list-infinite-scroll": {
@@ -9095,7 +9179,12 @@
       "approaches": [
         "One guarded load function, a sentinel watched by one observer"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "react/react-endpoint-slider-comments-votes": {
@@ -9106,7 +9195,12 @@
       "approaches": [
         "A fixed helper, comments keyed by photo, and one timeout for autoplay"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "doordash",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "react/react-live-delivery-tracking-sse": {
@@ -9117,7 +9211,12 @@
       "approaches": [
         "One effect per stream, monotonic rules, readyState for the connection"
       ],
-      "companies": [],
+      "companies": [
+        {
+          "slug": "doordash",
+          "reports": []
+        }
+      ],
       "reportCount": 0
     },
     "angular/angular-contact-form-starter": {
@@ -10257,6 +10356,10 @@
           "set": {
             "total": 7
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": []
         }
       ],
       "reportCount": 1,

@@ -483,7 +483,8 @@
             "unlockDescription": "Premium unlocks the junior's code, the sample review, the one-pass rewrite and the tests that check yours."
         },
         "companies": [
-            "elevenlabs"
+            "elevenlabs",
+            "rippling"
         ],
         "sources": [
             {
