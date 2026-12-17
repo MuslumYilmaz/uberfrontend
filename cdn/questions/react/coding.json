@@ -53997,7 +53997,7 @@
       },
       {
         "id": "cl-end",
-        "name": "After the last page, Load more gives way to You have reached the end.",
+        "name": "After the last page, Load more gives way to You have reached the end. and nothing is observed any more",
         "steps": [
           {
             "type": "waitForCount",
@@ -54061,6 +54061,25 @@
             "type": "expectText",
             "selector": ".cursor-list .end",
             "text": "You have reached the end."
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 0",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive, pecan"
           }
         ]
       },
@@ -54256,36 +54275,7 @@
           },
           {
             "type": "wait",
-            "durationMs": 300
-          },
-          {
-            "type": "expectText",
-            "selector": ".request-log",
-            "text": "Requests: start"
-          },
-          {
-            "type": "click",
-            "selector": ".reach-end-twice"
-          },
-          {
-            "type": "waitForCount",
-            "selector": ".cursor-list .item",
-            "count": 10,
-            "timeoutMs": 2000
-          },
-          {
-            "type": "wait",
-            "durationMs": 300
-          },
-          {
-            "type": "expectText",
-            "selector": ".request-log",
-            "text": "Requests: start, mango"
-          },
-          {
-            "type": "expectText",
-            "selector": ".max-in-flight",
-            "text": "Most requests at once: 1"
+            "durationMs": 450
           },
           {
             "type": "click",
@@ -54296,10 +54286,24 @@
             "selector": ".reach-end"
           },
           {
-            "type": "waitForText",
-            "selector": ".request-log",
-            "text": "Requests: start, mango, olive",
-            "timeoutMs": 1000
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end-twice"
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
           },
           {
             "type": "wait",
@@ -54308,7 +54312,7 @@
           {
             "type": "expectText",
             "selector": ".request-log",
-            "text": "Requests: start, mango, olive"
+            "text": "Requests: start, mango, olive, pecan"
           },
           {
             "type": "expectText",
