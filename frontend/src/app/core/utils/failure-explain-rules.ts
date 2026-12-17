@@ -10992,7 +10992,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       why: buildProgressAwareWhy(snapshot, 'The failing checks nest transactions, commit an inner one and roll back the outer one, and delete keys that still have values further down.'),
       actions: [
         'An inner commit hands its changes to the transaction directly below it, at any depth, and the outer transaction then owns them: rolling it back must undo them as well.',
-        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through; at the outermost commit, a recorded delete removes the key.',
+        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through, and read every open transaction, newest first, for get and for what delete returns; at the outermost commit, a recorded delete removes the key.',
         'Ask whether a key is present, not whether its value is truthy, return false from commit and rollback when nothing is open, and return nothing from set and begin.',
       ],
       confidence: 0.8,

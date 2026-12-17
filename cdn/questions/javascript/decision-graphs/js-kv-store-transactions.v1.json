@@ -27,7 +27,7 @@
             "lineEnd": 13,
             "snippet": "for (let i = this.#layers.length - 1; i >= 0; i--) {"
           },
-          "why": "The innermost transaction that touched the key holds its newest value, so the first layer that knows the key answers. has() rather than a truthiness test keeps 0 and false visible.",
+          "why": "The innermost transaction that touched the key holds its newest value, so the first layer that knows the key answers, however many transactions are open. has() rather than a truthiness test keeps 0 and false visible.",
           "alternative": "Merge every layer into one Map on each read.",
           "tradeoff": "Simple, but O(all changes) per read instead of O(depth)."
         },
@@ -39,7 +39,7 @@
             "lineEnd": 27,
             "snippet": "this.#top().set(key, DELETED);"
           },
-          "why": "Removing the key from the top layer would let the value below show through. The marker hides it until the layer is rolled back.",
+          "why": "Removing the key from the top layer would let the value below show through. The marker hides it until the layer is rolled back. What delete returns comes from the same newest-first walk, so a key set or deleted in a middle transaction gets the right answer.",
           "alternative": "Remove the key from the top layer.",
           "tradeoff": "Correct only when no layer below has the key."
         },
