@@ -1,4 +1,4 @@
-// Wrong (task 1): listens for the arrow keys on document, so they move the slider while you type a comment.
+// Wrong (task 1): listens for the arrow keys on document, so they move the slider while focus is elsewhere on the page.
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import './App.css';
 

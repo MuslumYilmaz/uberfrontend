@@ -39,7 +39,7 @@
             "lineEnd": 196,
             "snippet": "if (!photoId || requested.current.has(photoId)) return;"
           },
-          "why": "A ref of requested ids answers \"already asked?\" at once, before the answer is in, so going back and forth never sends a second request.",
+          "why": "A ref of requested ids answers \"already asked?\" at once, before the answer is in, so going back and forth never sends a second request, even when the first answer arrived after you moved on.",
           "alternative": "Check whether comments[photoId] is filled.",
           "tradeoff": "That is empty until the answer arrives, so quick back-and-forth would request again."
         },

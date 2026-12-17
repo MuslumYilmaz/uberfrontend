@@ -54631,7 +54631,7 @@
           },
           {
             "type": "focus",
-            "selector": ".comment-input"
+            "selector": ".scenario"
           },
           {
             "type": "key",
@@ -54923,6 +54923,11 @@
             "selector": ".comment-text",
             "index": 0,
             "text": "The basil makes it."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 3
           }
         ]
       },
@@ -55001,6 +55006,12 @@
             "count": 3
           },
           {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 2,
+            "text": "POST /api/photos/p1/comments"
+          },
+          {
             "type": "setValue",
             "selector": ".comment-input",
             "value": "This should fail"
@@ -55030,6 +55041,17 @@
             "selector": ".post-error",
             "text": "Could not post.",
             "timeoutMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 3,
+            "text": "POST /api/photos/p1/comments"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 4
           }
         ]
       },
@@ -55465,7 +55487,7 @@
           },
           {
             "type": "wait",
-            "durationMs": 450
+            "durationMs": 350
           },
           {
             "type": "expectText",
@@ -55544,9 +55566,10 @@
             "timeoutMs": 1500
           },
           {
-            "type": "expectText",
+            "type": "waitForText",
             "selector": ".autoplay",
-            "text": "Play"
+            "text": "Play",
+            "timeoutMs": 500
           },
           {
             "type": "wait",
