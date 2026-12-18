@@ -5,7 +5,7 @@
 import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { GuideShellComponent } from '../../../shared/components/guide/guide-shell.component';
-import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-facts';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 
 type ApiSurfaceTradeoff = 'prop-heavy' | 'composed' | 'controlled';
 
@@ -16,7 +16,7 @@ interface ApiSurfaceTradeoffExample {
 }
 
 @Component({
-    imports: [GuideShellComponent, RouterModule],
+    imports: [GuideShellComponent, RouterModule, EditorialBylineComponent],
     styles: [`
     a {
       color: #7cc2ff;
@@ -353,7 +353,7 @@ interface ApiSurfaceTradeoffExample {
     [readerPromise]="readerPromise || undefined"
   >
     <div class="freshness" data-testid="api-guide-freshness">
-      Last updated: June 2026 | Author: {{ editorialAuthor }}
+      Last updated: June 2026 | <app-editorial-byline></app-editorial-byline>
     </div>
 
     <p>
@@ -1005,7 +1005,6 @@ type SelectEvent&lt;T&gt; = &#123;
   `
 })
 export class ComponentApiDesignArticle {
-  readonly editorialAuthor = PUBLIC_EDITORIAL_FACTS.author.name;
   @Input() prev: any[] | null = null;
   @Input() next: any[] | null = null;
   @Input() leftNav: any;

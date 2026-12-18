@@ -42,10 +42,10 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 58,
+      "react": 64,
       "angular": 23,
       "vue": 23,
-      "javascript": 87,
+      "javascript": 93,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -177,6 +177,16 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/bloomberg/preview#bloomberg-round-hr-and-managers": {
+      "id": "/companies/bloomberg/preview#bloomberg-round-hr-and-managers",
+      "title": "Manager questions and story drill",
+      "route": "/companies/bloomberg/preview",
+      "fragment": "bloomberg-round-hr-and-managers",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/companies/cloudflare/preview#cloudflare-round-orange-cloud-interview": {
       "id": "/companies/cloudflare/preview#cloudflare-round-orange-cloud-interview",
       "title": "Orange Cloud questions and story drill",
@@ -192,6 +202,16 @@
       "title": "Behavioural questions and story drill",
       "route": "/companies/disney/preview",
       "fragment": "disney-round-behavioural",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/doordash/preview#doordash-round-values-and-hiring-manager": {
+      "id": "/companies/doordash/preview#doordash-round-values-and-hiring-manager",
+      "title": "Values questions and story drill",
+      "route": "/companies/doordash/preview",
+      "fragment": "doordash-round-values-and-hiring-manager",
       "drill": true,
       "kind": "guide",
       "access": "free",
@@ -242,6 +262,16 @@
       "title": "What the Bar Raiser covers",
       "route": "/companies/revolut/preview",
       "fragment": "revolut-round-bar-raiser",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/rippling/preview#rippling-round-onsite-and-hiring-manager": {
+      "id": "/companies/rippling/preview#rippling-round-onsite-and-hiring-manager",
+      "title": "Hiring manager questions and story drill",
+      "route": "/companies/rippling/preview",
+      "fragment": "rippling-round-onsite-and-hiring-manager",
+      "drill": true,
       "kind": "guide",
       "access": "free",
       "minutes": 15
@@ -1066,6 +1096,19 @@
         "algo"
       ]
     },
+    "js-array-polyfill-read-and-explain": {
+      "id": "js-array-polyfill-read-and-explain",
+      "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+      "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-array-prototype-filter": {
       "id": "js-array-prototype-filter",
       "title": "Implement Array.prototype.filter",
@@ -1404,6 +1447,19 @@
         "algo"
       ]
     },
+    "js-currency-conversion-rates": {
+      "id": "js-currency-conversion-rates",
+      "title": "Currency Conversion over a Rate Graph",
+      "route": "/javascript/coding/js-currency-conversion-rates",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-currency-to-cents": {
       "id": "js-currency-to-cents",
       "title": "Convert a Dollar String to Integer Cents by Hand",
@@ -1490,6 +1546,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 45,
+      "focus": [
+        "debug",
+        "js"
+      ]
+    },
+    "js-debug-missing-return-map-filter": {
+      "id": "js-debug-missing-return-map-filter",
+      "title": "Fix missing return in `map` / `filter`",
+      "route": "/javascript/debug/js-debug-missing-return-map-filter",
+      "kind": "debug",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
       "focus": [
         "debug",
         "js"
@@ -1885,6 +1954,19 @@
         "js"
       ]
     },
+    "js-flag-suspicious-transactions": {
+      "id": "js-flag-suspicious-transactions",
+      "title": "Suspicious Transactions: Flag a Text Log by Amount and Location",
+      "route": "/javascript/coding/js-flag-suspicious-transactions",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-flatten-depth": {
       "id": "js-flatten-depth",
       "title": "Flatten with Depth",
@@ -1919,6 +2001,19 @@
       "tech": "javascript",
       "access": "free",
       "minutes": 15,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
+    "js-flow-steps-in-order": {
+      "id": "js-flow-steps-in-order",
+      "title": "Flow Class: Run step(next) Callbacks in Order",
+      "route": "/javascript/coding/js-flow-steps-in-order",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
       "focus": [
         "js",
         "algo"
@@ -1987,6 +2082,19 @@
       "focus": [
         "js",
         "algo"
+      ]
+    },
+    "js-group-equivalence-classes": {
+      "id": "js-group-equivalence-classes",
+      "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
+      "route": "/javascript/coding/js-group-equivalence-classes",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 15,
+      "focus": [
+        "algo",
+        "js"
       ]
     },
     "js-hash-map-class": {
@@ -2127,6 +2235,19 @@
       "tech": "javascript",
       "access": "free",
       "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-kv-store-transactions": {
+      "id": "js-kv-store-transactions",
+      "title": "Key-Value Store with Nested Transactions",
+      "route": "/javascript/coding/js-kv-store-transactions",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 35,
       "focus": [
         "algo",
         "js"
@@ -2288,6 +2409,19 @@
         "js"
       ]
     },
+    "js-memoize-async-callback": {
+      "id": "js-memoize-async-callback",
+      "title": "Memoize an Async Function: Callbacks, Then Promises",
+      "route": "/javascript/coding/js-memoize-async-callback",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-memoize-function": {
       "id": "js-memoize-function",
       "title": "Memoization",
@@ -2361,6 +2495,19 @@
       "tech": "javascript",
       "access": "free",
       "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-next-word-predictor": {
+      "id": "js-next-word-predictor",
+      "title": "Next-Word Predictor: Most Frequent Follower from Training Sentences",
+      "route": "/javascript/coding/js-next-word-predictor",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 20,
       "focus": [
         "algo",
         "js"
@@ -2496,6 +2643,19 @@
         "js"
       ]
     },
+    "js-prototypal-inheritance": {
+      "id": "js-prototypal-inheritance",
+      "title": "How does prototypal inheritance work in JavaScript?",
+      "route": "/javascript/trivia/js-prototypal-inheritance",
+      "kind": "trivia",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "js-querystring-parse-1": {
       "id": "js-querystring-parse-1",
       "title": "Querystring Helper 1: Implement `parseQueryString`",
@@ -2517,6 +2677,19 @@
       "tech": "javascript",
       "access": "free",
       "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-randomized-set": {
+      "id": "js-randomized-set",
+      "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
+      "route": "/javascript/coding/js-randomized-set",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 20,
       "focus": [
         "algo",
         "js"
@@ -2695,6 +2868,19 @@
       "id": "js-stack-queue-implementation",
       "title": "Implement Stack and Queue in JavaScript",
       "route": "/javascript/coding/js-stack-queue-implementation",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
+    "js-stock-price-stream": {
+      "id": "js-stock-price-stream",
+      "title": "Stock Price Stream: Latest, High and Low per Symbol",
+      "route": "/javascript/coding/js-stock-price-stream",
       "kind": "coding",
       "tech": "javascript",
       "access": "premium",
@@ -3349,6 +3535,18 @@
         "ui"
       ]
     },
+    "react-cursor-list-infinite-scroll": {
+      "id": "react-cursor-list-infinite-scroll",
+      "title": "Load More, Then Infinite Scroll: a Cursor-Paged React List",
+      "route": "/react/coding/react-cursor-list-infinite-scroll",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-dashboard-with-filters": {
       "id": "react-dashboard-with-filters",
       "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
@@ -3479,6 +3677,18 @@
       ],
       "family": "dynamic-table"
     },
+    "react-endpoint-slider-comments-votes": {
+      "id": "react-endpoint-slider-comments-votes",
+      "title": "Photo Slider from an API, with Comments and Votes",
+      "route": "/react/coding/react-endpoint-slider-comments-votes",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 75,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-event-log-design-spec": {
       "id": "react-event-log-design-spec",
       "title": "Event Log from a Design Spec",
@@ -3575,6 +3785,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 50,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-game-of-life-board": {
+      "id": "react-game-of-life-board",
+      "title": "Game of Life Board With a Next Step and Cell Toggles",
+      "route": "/react/coding/react-game-of-life-board",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 20,
       "focus": [
         "ui"
       ]
@@ -3690,6 +3912,18 @@
       "access": "premium",
       "minutes": 30,
       "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-live-delivery-tracking-sse": {
+      "id": "react-live-delivery-tracking-sse",
+      "title": "Live Delivery Tracking over Server-Sent Events",
+      "route": "/react/coding/react-live-delivery-tracking-sse",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
       "focus": [
         "ui"
       ]
@@ -3841,6 +4075,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-schema-form-submit": {
+      "id": "react-schema-form-submit",
+      "title": "React Form from a Schema: Fields, Validation and Submit",
+      "route": "/react/coding/react-schema-form-submit",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -4100,6 +4346,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-watchlist-change-request": {
+      "id": "react-watchlist-change-request",
+      "title": "Extend a React Watchlist: Search, Watch Toggles and a Change Request",
+      "route": "/react/coding/react-watchlist-change-request",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
       "focus": [
         "ui"
       ]
@@ -4560,6 +4818,19 @@
       ],
       "family": "transfer-list"
     },
+    "web-accessibility-make-page-accessible": {
+      "id": "web-accessibility-make-page-accessible",
+      "title": "How would you make a page accessible?",
+      "route": "/html/trivia/web-accessibility-make-page-accessible",
+      "kind": "trivia",
+      "tech": "html",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "web-file-browser": {
       "id": "web-file-browser",
       "title": "Design a Web File Browser for Large Shared Folders",
@@ -4917,7 +5188,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 }
               ]
@@ -4953,7 +5224,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 },
                 {
@@ -4980,7 +5251,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 },
                 {
@@ -5016,7 +5287,7 @@
                   "date": "2025-06"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2025-05"
                 },
                 {
@@ -5051,7 +5322,7 @@
             {
               "id": "car-rental-booking-frontend",
               "report": {
-                "publisher": "Code360",
+                "publisher": "Candidate",
                 "date": "2025-05"
               },
               "rounds": [
@@ -5062,7 +5333,7 @@
             {
               "id": "react-fetch-list-states",
               "report": {
-                "publisher": "Code360",
+                "publisher": "Candidate",
                 "date": "2025-05"
               },
               "rounds": [
@@ -5110,9 +5381,9 @@
       "signature": "UI coding round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 27,
       "promptCount": 0,
-      "questionCount": 16,
+      "questionCount": 18,
       "variants": [
         {
           "id": "main",
@@ -5164,7 +5435,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-08"
                 },
                 {
@@ -5402,7 +5673,7 @@
             {
               "id": "react-listing-booking-widget",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2025-08"
               },
               "rounds": [
@@ -6032,9 +6303,9 @@
         "AWS"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 42,
+      "sourceCount": 66,
       "promptCount": 7,
-      "questionCount": 48,
+      "questionCount": 84,
       "variants": [
         {
           "id": "experienced",
@@ -6751,7 +7022,7 @@
             {
               "id": "react-memory-card-game",
               "report": {
-                "publisher": "FrontendLead",
+                "publisher": "Candidate",
                 "date": "2025-03"
               }
             },
@@ -6922,9 +7193,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 34,
+      "sourceCount": 40,
       "promptCount": 0,
-      "questionCount": 71,
+      "questionCount": 84,
       "variants": [
         {
           "id": "main",
@@ -7753,6 +8024,651 @@
         }
       ]
     },
+    "bloomberg": {
+      "name": "Bloomberg",
+      "signature": "React phone screen",
+      "framework": "react",
+      "aliases": [
+        "Bloomberg LP",
+        "Bloomberg L.P."
+      ],
+      "checkedAt": "2026-12-10",
+      "sourceCount": 45,
+      "promptCount": 19,
+      "questionCount": 23,
+      "variants": [
+        {
+          "id": "experienced",
+          "title": "Experienced frontend, UI, web and JavaScript roles, 2019 to 2026",
+          "from": "experienced frontend, UI, web and JavaScript loops from 2019 to 2026, most of them senior",
+          "ask": "Interviewing for an experienced frontend role?",
+          "default": true,
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "experienced engineers, most of them senior"
+          },
+          "sourceCount": 34,
+          "newestReport": "2026-06",
+          "rounds": [
+            {
+              "id": "recruiter-or-hr-screen",
+              "name": "Recruiter or HR screen",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "Officially, a video or phone interview with Talent Acquisition, or a call with HR or an engineer about your interests.",
+              "focus": [
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2021",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "technical-phone-screen",
+              "name": "Technical phone screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "45 to 60 minutes with one engineer on HackerRank or CoderPad: mostly a React build or a JavaScript task.",
+              "focus": [
+                "algo",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2019",
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "team-specific-loops",
+              "name": "Team-specific loops",
+              "kinds": [
+                "other"
+              ],
+              "note": "Each team can run its own screen and onsite, and the number of rounds and the language rules differ.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2020",
+                "2021",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-coding",
+              "name": "Onsite: coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Rounds of about an hour with two engineers: a React build, theory or LeetCode-style problems.",
+              "focus": [
+                "algo",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2020",
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-system-design",
+              "name": "Onsite: system design",
+              "kinds": [
+                "design"
+              ],
+              "note": "One or two design rounds: two in a 2020 loop, and two hours in a 2022 London loop.",
+              "sources": [],
+              "years": [
+                "2020",
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "team-round",
+              "name": "Team round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A round the team sets; one 2022 frontend loop asked many questions on SEO and accessibility.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022"
+              ]
+            },
+            {
+              "id": "manager-and-senior-leaders",
+              "name": "Manager and senior leaders",
+              "kinds": [
+                "people"
+              ],
+              "note": "A manager round on your stack and your work, and the team's, in a 2022 loop.",
+              "sources": [],
+              "years": [
+                "2020",
+                "2022"
+              ]
+            },
+            {
+              "id": "team-matching",
+              "name": "Team matching",
+              "kinds": [
+                "outcome"
+              ],
+              "note": "After the onsite in some loops: a search for a team, or a second team's interviews.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "final-hr-call",
+              "name": "Final HR call",
+              "kinds": [
+                "outcome"
+              ],
+              "note": "The last step in loops from 2020 to 2022.",
+              "sources": [],
+              "years": [
+                "2020",
+                "2022"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "/companies/bloomberg/preview#bloomberg-round-hr-and-managers",
+              "lead": true,
+              "rounds": [
+                "recruiter-or-hr-screen",
+                "manager-and-senior-leaders"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter",
+              "lead": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "web-file-browser",
+              "lead": true,
+              "rounds": [
+                "onsite-system-design"
+              ]
+            },
+            {
+              "id": "web-accessibility-make-page-accessible",
+              "lead": true,
+              "rounds": [
+                "team-round"
+              ]
+            },
+            {
+              "id": "react-watchlist-change-request",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-equivalence-classes",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-by",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flow-steps-in-order",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-promise-all",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-named-task-scheduler",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-array-polyfill-read-and-explain",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-tabs-switcher",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-journey-date-calendar",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-game-of-life-board",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-curry-function",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "image-upload-preview",
+              "prompt": true,
+              "rounds": [
+                "onsite-system-design"
+              ]
+            },
+            {
+              "id": "react-dynamic-table",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-minesweeper",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-min-stack-and-sort-a-stack",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-next-word-predictor",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-connect-four",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flag-suspicious-transactions",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "js-stock-price-stream",
+              "prompt": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "html-head-seo-basics"
+            },
+            {
+              "id": "js-array-prototype-map"
+            },
+            {
+              "id": "js-array-prototype-reduce"
+            },
+            {
+              "id": "js-autocomplete-engine"
+            },
+            {
+              "id": "js-dependency-task-runner"
+            },
+            {
+              "id": "js-implement-bind"
+            },
+            {
+              "id": "js-promise-any"
+            },
+            {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "react-file-upload-dropzone-progress"
+            },
+            {
+              "id": "js-array-foreach"
+            },
+            {
+              "id": "js-card-transaction-validation"
+            },
+            {
+              "id": "js-chainable-ride-queue"
+            },
+            {
+              "id": "js-compose"
+            },
+            {
+              "id": "js-randomized-set"
+            },
+            {
+              "id": "js-tree-right-view-and-deepest-leaves"
+            },
+            {
+              "id": "js-valid-parentheses"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "js-maze-path"
+            },
+            {
+              "id": "react-chessboard-click-highlight"
+            },
+            {
+              "id": "react-dynamic-counter-buttons"
+            }
+          ]
+        },
+        {
+          "id": "older-2016-2018",
+          "title": "Older loops, 2016 to 2018",
+          "from": "web, UI, JavaScript and full-stack loops from 2016 to 2018",
+          "ask": "Interviewing with a take-home before the phone screen?",
+          "sourceCount": 4,
+          "newestReport": "2018-08",
+          "rounds": [
+            {
+              "id": "take-home-before-phone-screen",
+              "name": "Take-home before the phone screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "A simple trading app in any MVC framework, sent by email with no HR call first and due a day before the phone screen.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2016"
+              ]
+            },
+            {
+              "id": "screens-and-coding-rounds",
+              "name": "Screens and coding rounds",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Questions on JavaScript inheritance, equality and React state, and algorithm problems such as balanced brackets.",
+              "focus": [
+                "algo",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2016",
+                "2018"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "js-prototypal-inheritance",
+              "lead": true,
+              "rounds": [
+                "screens-and-coding-rounds"
+              ]
+            },
+            {
+              "id": "react-watchlist-change-request",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-equivalence-classes",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-group-by",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flow-steps-in-order",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-promise-all",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-named-task-scheduler",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-array-polyfill-read-and-explain",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-tabs-switcher",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-journey-date-calendar",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-game-of-life-board",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-curry-function",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-dynamic-table",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-minesweeper",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-min-stack-and-sort-a-stack",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-next-word-predictor",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-connect-four",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-flag-suspicious-transactions",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "js-stock-price-stream",
+              "prompt": true,
+              "rounds": [
+                "take-home-before-phone-screen"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter"
+            },
+            {
+              "id": "html-head-seo-basics"
+            },
+            {
+              "id": "js-array-prototype-map"
+            },
+            {
+              "id": "js-array-prototype-reduce"
+            },
+            {
+              "id": "js-autocomplete-engine"
+            },
+            {
+              "id": "js-dependency-task-runner"
+            },
+            {
+              "id": "js-implement-bind"
+            },
+            {
+              "id": "js-promise-any"
+            },
+            {
+              "id": "js-promise-polyfill"
+            },
+            {
+              "id": "react-file-upload-dropzone-progress"
+            },
+            {
+              "id": "js-array-foreach"
+            },
+            {
+              "id": "js-card-transaction-validation"
+            },
+            {
+              "id": "js-chainable-ride-queue"
+            },
+            {
+              "id": "js-compose"
+            },
+            {
+              "id": "js-randomized-set"
+            },
+            {
+              "id": "js-tree-right-view-and-deepest-leaves"
+            },
+            {
+              "id": "js-valid-parentheses"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "js-maze-path"
+            },
+            {
+              "id": "react-chessboard-click-highlight"
+            },
+            {
+              "id": "react-dynamic-counter-buttons"
+            }
+          ]
+        }
+      ]
+    },
     "booking-com": {
       "name": "Booking.com",
       "signature": "Fit interview",
@@ -7817,7 +8733,7 @@
                   "date": "2025-09"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2023-04"
                 }
               ],
@@ -7879,7 +8795,7 @@
             {
               "id": "js-autocomplete-engine",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -7915,7 +8831,7 @@
             {
               "id": "js-debounce",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -7925,7 +8841,7 @@
             {
               "id": "js-throttle",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -7935,7 +8851,7 @@
             {
               "id": "react-autocomplete-search-starter",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -7945,7 +8861,7 @@
             {
               "id": "realtime-search-debounce-cache",
               "report": {
-                "publisher": "enginebogie",
+                "publisher": "Candidate",
                 "date": "2023-05"
               },
               "rounds": [
@@ -7985,9 +8901,9 @@
         "TikTok"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 40,
+      "sourceCount": 54,
       "promptCount": 0,
-      "questionCount": 71,
+      "questionCount": 91,
       "variants": [
         {
           "id": "us",
@@ -8665,9 +9581,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-10-23",
-      "sourceCount": 25,
+      "sourceCount": 27,
       "promptCount": 5,
-      "questionCount": 20,
+      "questionCount": 23,
       "variants": [
         {
           "id": "senior",
@@ -9212,7 +10128,7 @@
               "note": "The first round in four of the five frontend accounts: a conversation about your background.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -9261,7 +10177,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -9284,7 +10200,7 @@
               "note": "A one-hour design discussion with an interviewer in a 2025 account.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -9306,7 +10222,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -9328,7 +10244,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -9350,7 +10266,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-02"
                 },
                 {
@@ -9393,7 +10309,7 @@
             {
               "id": "react-webhook-deliveries-four-tasks",
               "report": {
-                "publisher": "PracHub (curated)",
+                "publisher": "Candidate",
                 "date": "2026-02"
               },
               "rounds": [
@@ -9471,7 +10387,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 },
                 {
@@ -9479,7 +10395,7 @@
                   "date": "2026-03"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-12"
                 }
               ],
@@ -9494,7 +10410,7 @@
               "note": "One 2025 account had an HR screen about two weeks after the hiring manager round.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-10"
                 }
               ]
@@ -9538,7 +10454,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 },
                 {
@@ -9546,7 +10462,7 @@
                   "date": "2026-01"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-12"
                 }
               ],
@@ -9567,7 +10483,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 },
                 {
@@ -9607,7 +10523,7 @@
               "note": "One 2026 account: a second hiring manager conversation that included an AI-assisted coding challenge.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 }
               ]
@@ -9629,7 +10545,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-04"
                 }
               ],
@@ -9644,7 +10560,7 @@
               "note": "Announced to a 2025 candidate: a hiring manager call on which team fits you, then an offer round.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-12"
                 }
               ]
@@ -10389,9 +11305,9 @@
       "signature": "React live coding",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 15,
+      "sourceCount": 16,
       "promptCount": 5,
-      "questionCount": 19,
+      "questionCount": 21,
       "variants": [
         {
           "id": "main",
@@ -11083,7 +11999,7 @@
               "note": "A half-hour chat with a Senior TPM, the first of the second round's four parts.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11097,7 +12013,7 @@
               "note": "The second part: a code review with a Principal Engineer, on frontend code.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11111,7 +12027,7 @@
               "note": "The third and fourth parts: two frontend-focused system design sessions, drawn on a whiteboard.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11125,7 +12041,7 @@
               "note": "A further conversation that the hiring manager asked for by email a few days after the round.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2025-11"
                 }
               ]
@@ -11276,6 +12192,271 @@
         }
       ]
     },
+    "doordash": {
+      "name": "DoorDash",
+      "signature": "Slider screen, extended onsite",
+      "framework": "react",
+      "aliases": [
+        "Door Dash"
+      ],
+      "checkedAt": "2026-12-15",
+      "sourceCount": 31,
+      "promptCount": 11,
+      "questionCount": 9,
+      "variants": [
+        {
+          "id": "main",
+          "title": "Experienced frontend roles, 2022 to 2026",
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "the accounts that give a level, E4 to E6"
+          },
+          "sourceCount": 22,
+          "newestReport": "2026-11",
+          "rounds": [
+            {
+              "id": "recruiter-call",
+              "name": "Recruiter call",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "Background and fit, and the technical screen is set up.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "technical-phone-screen",
+              "name": "Technical phone screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "About an hour on Zoom, 45 minutes of it a live fetch-and-render build in a browser CodeSandbox.",
+              "focus": [
+                "ui",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "onsite-feature-coding",
+              "name": "Onsite: feature coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "The screen's UI grows: comments and votes per image, or like and dislike buttons; 75 minutes in one account.",
+              "focus": [
+                "css",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-domain-knowledge",
+              "name": "Onsite: domain knowledge",
+              "kinds": [
+                "people",
+                "coding"
+              ],
+              "note": "About an hour on a past project in depth, then client-side data, JavaScript, testing and optimization.",
+              "focus": [
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-system-design",
+              "name": "Onsite: system design",
+              "kinds": [
+                "design"
+              ],
+              "note": "About an hour on a frontend product, with follow-ups that reach into the backend.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-hiring-manager-and-values",
+              "name": "Onsite: hiring manager and values",
+              "kinds": [
+                "people"
+              ],
+              "note": "45 to 60 minutes of behavioural questions built on the values; officially a values round for all candidates.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "ai-assisted-working-session",
+              "name": "AI-assisted working session",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Officially 60 minutes in your own IDE with an AI assistant; the one account is from a full-stack loop.",
+              "focus": [
+                "debug",
+                "ui",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2026"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-fetch-list-states",
+              "lead": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-endpoint-slider-comments-votes",
+              "lead": true,
+              "rounds": [
+                "onsite-feature-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-state-management-redux",
+              "lead": true,
+              "rounds": [
+                "onsite-domain-knowledge"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "messaging-inbox-frontend",
+              "lead": true,
+              "rounds": [
+                "onsite-system-design"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/doordash/preview#doordash-round-values-and-hiring-manager",
+              "lead": true,
+              "rounds": [
+                "onsite-hiring-manager-and-values"
+              ]
+            },
+            {
+              "id": "react-live-delivery-tracking-sse",
+              "lead": true,
+              "rounds": [
+                "ai-assisted-working-session"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-debug-missing-return-map-filter",
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "css-grid-card-gallery",
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-dashboard-with-filters",
+              "rounds": [
+                "technical-phone-screen"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-shopping-cart",
+              "rounds": [
+                "onsite-feature-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "css-flexbox-navbar",
+              "rounds": [
+                "onsite-feature-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "offline-email-client",
+              "rounds": [
+                "onsite-domain-knowledge"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "sse-vs-websocket-real-time",
+              "rounds": [
+                "ai-assisted-working-session"
+              ]
+            },
+            {
+              "id": "react-chat-streaming-ui",
+              "rounds": [
+                "ai-assisted-working-session"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "news-feed-timeline",
+              "prompt": true,
+              "rounds": [
+                "onsite-system-design"
+              ]
+            },
+            {
+              "id": "react-live-task-list"
+            },
+            {
+              "id": "js-valid-anagram"
+            },
+            {
+              "id": "js-palindrome-check"
+            }
+          ]
+        }
+      ]
+    },
     "elevenlabs": {
       "name": "ElevenLabs",
       "signature": "Timed coding assessment",
@@ -11318,7 +12499,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-07"
                 }
               ],
@@ -11342,7 +12523,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-07"
                 },
                 {
@@ -11364,7 +12545,7 @@
               ],
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-11"
                 },
                 {
@@ -11387,7 +12568,7 @@
               "note": "A product discussion, a product decomposition or a system design interview.",
               "sources": [
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-11"
                 },
                 {
@@ -11414,7 +12595,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-11"
                 },
                 {
@@ -11429,7 +12610,7 @@
             {
               "id": "js-debug-async-race",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-07"
               },
               "rounds": [
@@ -11440,7 +12621,7 @@
             {
               "id": "react-autocomplete-search-starter",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-07"
               },
               "rounds": [
@@ -11452,57 +12633,12 @@
             {
               "id": "ai-ux-considerations",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-11"
               },
               "prompt": true,
               "rounds": [
                 "product-or-design-round"
-              ]
-            },
-            {
-              "id": "js-dubbing-review-status",
-              "report": {
-                "publisher": "Aced",
-                "date": "2025-05"
-              },
-              "rounds": [
-                "live-technical-round"
-              ],
-              "prompt": true
-            },
-            {
-              "id": "js-folder-access-over-time",
-              "report": {
-                "publisher": "Aced",
-                "date": "2026-11"
-              },
-              "rounds": [
-                "live-technical-round"
-              ]
-            },
-            {
-              "id": "js-poll-until",
-              "report": {
-                "publisher": "Aced",
-                "date": "2026-11"
-              }
-            },
-            {
-              "id": "js-timer-manager",
-              "report": {
-                "publisher": "Aced",
-                "date": "2026-11"
-              }
-            },
-            {
-              "id": "js-text-editor-undo-redo",
-              "report": {
-                "publisher": "Personal blog",
-                "date": "2026-11"
-              },
-              "rounds": [
-                "live-technical-round"
               ]
             },
             {
@@ -11519,7 +12655,52 @@
             {
               "id": "js-debug-spoken-prefix-review",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
+                "date": "2026-11"
+              },
+              "rounds": [
+                "live-technical-round"
+              ]
+            },
+            {
+              "id": "js-dubbing-review-status",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2025-05"
+              },
+              "rounds": [
+                "live-technical-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-folder-access-over-time",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2026-11"
+              },
+              "rounds": [
+                "live-technical-round"
+              ]
+            },
+            {
+              "id": "js-poll-until",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2026-11"
+              }
+            },
+            {
+              "id": "js-timer-manager",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2026-11"
+              }
+            },
+            {
+              "id": "js-text-editor-undo-redo",
+              "report": {
+                "publisher": "Personal blog",
                 "date": "2026-11"
               },
               "rounds": [
@@ -11529,7 +12710,7 @@
             {
               "id": "react-debug-transcript-sync",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-07"
               },
               "rounds": [
@@ -12055,9 +13236,9 @@
       "signature": "Hiring committee",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 38,
+      "sourceCount": 54,
       "promptCount": 5,
-      "questionCount": 35,
+      "questionCount": 65,
       "variants": [
         {
           "id": "main",
@@ -12366,9 +13547,9 @@
       "signature": "Craft demonstration",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 29,
+      "sourceCount": 31,
       "promptCount": 5,
-      "questionCount": 42,
+      "questionCount": 46,
       "variants": [
         {
           "id": "main",
@@ -12725,9 +13906,9 @@
         "JP Morgan"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 31,
+      "sourceCount": 32,
       "promptCount": 5,
-      "questionCount": 30,
+      "questionCount": 31,
       "variants": [
         {
           "id": "main",
@@ -12748,7 +13929,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-05"
                 },
                 {
@@ -12825,7 +14006,7 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2026-05"
                 },
                 {
@@ -12853,7 +14034,7 @@
               ],
               "sources": [
                 {
-                  "label": "frontendgeek",
+                  "label": "Candidate",
                   "date": "2024-04"
                 }
               ]
@@ -12903,7 +14084,7 @@
                   "date": "2025-10"
                 },
                 {
-                  "label": "frontendgeek",
+                  "label": "Candidate",
                   "date": "2024-04"
                 }
               ],
@@ -12950,7 +14131,7 @@
             {
               "id": "react-fetch-list-states",
               "report": {
-                "publisher": "Aced",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -12961,7 +14142,7 @@
             {
               "id": "js-array-prototype-reduce",
               "report": {
-                "publisher": "frontendgeek",
+                "publisher": "Candidate",
                 "date": "2024-04"
               },
               "rounds": [
@@ -12972,7 +14153,7 @@
             {
               "id": "js-memoize-function",
               "report": {
-                "publisher": "frontendgeek",
+                "publisher": "Candidate",
                 "date": "2024-04"
               },
               "rounds": [
@@ -13020,9 +14201,9 @@
         "Instagram"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 41,
+      "sourceCount": 73,
       "promptCount": 7,
-      "questionCount": 37,
+      "questionCount": 72,
       "variants": [
         {
           "id": "ic4-ic6",
@@ -13538,9 +14719,9 @@
       "signature": "Machine coding",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 32,
       "promptCount": 0,
-      "questionCount": 53,
+      "questionCount": 74,
       "variants": [
         {
           "id": "frontend",
@@ -13996,9 +15177,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 21,
+      "sourceCount": 25,
       "promptCount": 5,
-      "questionCount": 17,
+      "questionCount": 24,
       "variants": [
         {
           "id": "experienced",
@@ -14021,11 +15202,11 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 },
                 {
@@ -14047,7 +15228,7 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
@@ -14078,11 +15259,11 @@
                   "date": "2025-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 }
               ],
@@ -14130,15 +15311,15 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-12"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2024-09"
                 }
               ],
@@ -14911,9 +16092,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 21,
+      "sourceCount": 22,
       "promptCount": 0,
-      "questionCount": 14,
+      "questionCount": 15,
       "variants": [
         {
           "id": "main",
@@ -14952,7 +16133,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-04"
                 }
               ],
@@ -14975,7 +16156,7 @@
                   "date": "2025-04"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-04"
                 },
                 {
@@ -15026,11 +16207,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-07"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-04"
                 }
               ],
@@ -15362,6 +16543,253 @@
               "rounds": [
                 "hackerrank-assessment"
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "rippling": {
+      "name": "Rippling",
+      "signature": "Web fundamentals round",
+      "framework": "react",
+      "checkedAt": "2026-12-15",
+      "sourceCount": 19,
+      "promptCount": 10,
+      "questionCount": 10,
+      "variants": [
+        {
+          "id": "main",
+          "title": "Experienced frontend and frontend-leaning full-stack roles, 2024 to 2026",
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "mid-level and senior engineers"
+          },
+          "sourceCount": 9,
+          "newestReport": "2025-10",
+          "rounds": [
+            {
+              "id": "recruiter-screen",
+              "name": "Recruiter screen",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "Officially the first step in Rippling's interview kit for all roles.",
+              "sources": [],
+              "years": [
+                "2024"
+              ]
+            },
+            {
+              "id": "technical-screen",
+              "name": "Technical screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "About an hour of pair programming: a React list that grows into infinite scroll, or a key-value store with transactions.",
+              "focus": [
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "hiring-manager",
+              "name": "Hiring manager (departmental screen)",
+              "kinds": [
+                "people"
+              ],
+              "note": "Officially a talk with the hiring manager about the role, the team and the company.",
+              "focus": [
+                "algo",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "web-fundamentals",
+              "name": "Web fundamentals",
+              "kinds": [
+                "coding"
+              ],
+              "note": "An onsite React build in 2024 and 2025: a form whose fields come from data rather than from markup.",
+              "focus": [
+                "ui",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "frontend-system-design",
+              "name": "Frontend system design",
+              "kinds": [
+                "design"
+              ],
+              "note": "Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.",
+              "sources": [],
+              "years": [
+                "2024"
+              ]
+            },
+            {
+              "id": "algorithm-round",
+              "name": "Algorithm round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Officially two coding rounds, with a tip to work through about 50 algorithm problems beforehand.",
+              "focus": [
+                "algo"
+              ],
+              "sources": [],
+              "years": [
+                "2024"
+              ]
+            },
+            {
+              "id": "javascript-coding",
+              "name": "JavaScript coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Where a loop asks for it, async utilities in plain JavaScript, such as a task runner with a concurrency limit.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-cursor-list-infinite-scroll",
+              "lead": true,
+              "rounds": [
+                "technical-screen"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/rippling/preview#rippling-round-onsite-and-hiring-manager",
+              "lead": true,
+              "rounds": [
+                "hiring-manager"
+              ]
+            },
+            {
+              "id": "react-schema-form-submit",
+              "lead": true,
+              "rounds": [
+                "web-fundamentals"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "infinite-scroll-list",
+              "lead": true,
+              "rounds": [
+                "frontend-system-design"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-currency-conversion-rates",
+              "lead": true,
+              "rounds": [
+                "algorithm-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-concurrency-map-limit",
+              "lead": true,
+              "rounds": [
+                "javascript-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-throttle",
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "schema-driven-admin-forms",
+              "rounds": [
+                "web-fundamentals"
+              ]
+            },
+            {
+              "id": "js-flatten-depth",
+              "rounds": [
+                "javascript-coding"
+              ]
+            },
+            {
+              "id": "js-implement-bind",
+              "rounds": [
+                "javascript-coding"
+              ]
+            },
+            {
+              "id": "js-kv-store-transactions",
+              "prompt": true,
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "prompt": true,
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "js-memoize-async-callback",
+              "prompt": true,
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "hotel-search-page-frontend",
+              "prompt": true,
+              "rounds": [
+                "frontend-system-design"
+              ]
+            },
+            {
+              "id": "js-text-editor-undo-redo"
+            },
+            {
+              "id": "react-file-explorer"
+            },
+            {
+              "id": "js-debug-spoken-prefix-review"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "component-design-system-architecture"
             }
           ]
         }
@@ -15939,7 +17367,7 @@
                   "date": "2021-02"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-09"
                 }
               ],
@@ -15975,7 +17403,7 @@
             {
               "id": "js-word-abbreviation",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2020-09"
               },
               "rounds": [
@@ -16069,15 +17497,15 @@
               ],
               "sources": [
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2022-04"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2021-03"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-08"
                 }
               ],
@@ -16095,15 +17523,15 @@
               ],
               "sources": [
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2022-04"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-08"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2020-07"
                 }
               ],
@@ -16125,7 +17553,7 @@
                   "date": "2026-04"
                 },
                 {
-                  "label": "Nowcoder",
+                  "label": "Candidate",
                   "date": "2022-04"
                 },
                 {
@@ -16146,7 +17574,7 @@
             {
               "id": "js-linked-list-merge-and-reverse",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2022-04"
               },
               "rounds": [
@@ -16157,7 +17585,7 @@
             {
               "id": "js-memoize-function",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2022-04"
               },
               "rounds": [
@@ -16169,7 +17597,7 @@
             {
               "id": "js-valid-parentheses",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2022-04"
               },
               "rounds": [
@@ -16180,7 +17608,7 @@
             {
               "id": "js-binary-search-toolkit",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -16190,7 +17618,7 @@
             {
               "id": "js-quicksort-ranks-and-k-smallest",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -16200,7 +17628,7 @@
             {
               "id": "js-trim-by-hand",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2020-08"
               },
               "rounds": [
@@ -16211,7 +17639,7 @@
             {
               "id": "js-thousands-separator",
               "report": {
-                "publisher": "Nowcoder",
+                "publisher": "Candidate",
                 "date": "2020-07"
               },
               "rounds": [
@@ -16733,9 +18161,9 @@
       "signature": "Bug squash",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 29,
+      "sourceCount": 33,
       "promptCount": 0,
-      "questionCount": 19,
+      "questionCount": 22,
       "variants": [
         {
           "id": "main",
@@ -17069,9 +18497,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 22,
+      "sourceCount": 25,
       "promptCount": 0,
-      "questionCount": 26,
+      "questionCount": 31,
       "variants": [
         {
           "id": "engineers",
@@ -17553,9 +18981,9 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 26,
+      "sourceCount": 38,
       "promptCount": 0,
-      "questionCount": 35,
+      "questionCount": 55,
       "variants": [
         {
           "id": "main",
@@ -18328,9 +19756,9 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 35,
+      "sourceCount": 36,
       "promptCount": 0,
-      "questionCount": 65,
+      "questionCount": 67,
       "variants": [
         {
           "id": "sde3-ui",
@@ -18635,7 +20063,7 @@
                   "date": "2024-11"
                 },
                 {
-                  "label": "Code360",
+                  "label": "Candidate",
                   "date": "2021-03"
                 }
               ]
@@ -18681,7 +20109,7 @@
             {
               "id": "js-circular-linked-list",
               "report": {
-                "publisher": "Code360",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -18691,7 +20119,7 @@
             {
               "id": "js-stack-queue-implementation",
               "report": {
-                "publisher": "Naukri Code360",
+                "publisher": "Candidate",
                 "date": "2021-03"
               },
               "rounds": [
@@ -19082,7 +20510,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-05"
                 },
                 {
@@ -19112,7 +20540,7 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "PracHub (curated)",
+                  "label": "Candidate (curated)",
                   "date": "2026-05"
                 },
                 {
@@ -19126,7 +20554,7 @@
             {
               "id": "js-filter-tree-render-indented",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19145,7 +20573,7 @@
             {
               "id": "ai-chat-textarea-design",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19156,7 +20584,7 @@
             {
               "id": "angular-autocomplete-search-starter",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19167,7 +20595,7 @@
             {
               "id": "angular-debounced-search",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19177,7 +20605,7 @@
             {
               "id": "js-create-deferred-promise",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19188,7 +20616,7 @@
             {
               "id": "js-debounce",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19198,7 +20626,7 @@
             {
               "id": "js-fetch-json-timeout",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19208,7 +20636,7 @@
             {
               "id": "js-promise-all",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19218,7 +20646,7 @@
             {
               "id": "ng-debug-fleet-status-bug-reports",
               "report": {
-                "publisher": "PracHub",
+                "publisher": "Candidate",
                 "date": "2026-05"
               },
               "rounds": [
@@ -19497,7 +20925,7 @@
                   "date": "2025-04"
                 },
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-11"
                 }
               ]
@@ -19572,7 +21000,7 @@
               ],
               "sources": [
                 {
-                  "label": "Aced",
+                  "label": "Candidate",
                   "date": "2025-12"
                 }
               ]

@@ -1,0 +1,57 @@
+{
+  "id": "js-flag-suspicious-transactions",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "93ca6392d3b5135f210a4103ba0d3c0e8f3075c12a0ea54cf2e5656f11aee63d",
+  "pageHash": "5900c127aeb603ca7117cd55502836b390199c335f7a6cd41f1ff86e51a8b490",
+  "checksHash": "8f4d03dd67b078e1d3ff26c12019878155d0412a074723855833a221ff65cba1",
+  "reviewedAt": "2026-12-14",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14. A4: a minute written +5 and a name of only spaces stay untested. B4: the constructor, __proto__ and toString names, negative limits, the dropped trailing carriage return and out-of-order logs are tested but not spelled out on the page. C4: the TypeError check covers both the log and the limit.",
+    "B4": "Owner ended the fix rounds on 2026-12-14. A4: a minute written +5 and a name of only spaces stay untested. B4: the constructor, __proto__ and toString names, negative limits, the dropped trailing carriage return and out-of-order logs are tested but not spelled out on the page. C4: the TypeError check covers both the log and the limit.",
+    "C4": "Owner ended the fix rounds on 2026-12-14. A4: a minute written +5 and a name of only spaces stay untested. B4: the constructor, __proto__ and toString names, negative limits, the dropped trailing carriage return and out-of-order logs are tested but not spelled out on the page. C4: the TypeError check covers both the log and the limit."
+  }
+}

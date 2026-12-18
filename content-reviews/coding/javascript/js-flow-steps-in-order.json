@@ -1,0 +1,56 @@
+{
+  "id": "js-flow-steps-in-order",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "35c2f750975ce84665c091155f2614f36836261694a1662ccb6a3785ac8d0311",
+  "pageHash": "d1babe4df344040182a8409e9f6cd657abe1889ca48bf7828d730d09c76c8985",
+  "checksHash": "f11f2511edbc530b0edbcfa50a2113a7f38750980675f678d38e878f33ec2e2e",
+  "reviewedAt": "2026-12-13",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 1,
+      "passedAllChecks": 0
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: the setTimeout(0) hop variant fails the 50,000-step check; what remains is check splitting, since the TypeError and ignore-after-first checks each cover several mistakes. B1: both sonnet solvers pass; haiku failed the 50,000-step load in round 5 and a different stated rule in each earlier round.",
+    "B1": "Owner ended the fix rounds on 2026-12-14 and accepted B1. A4: the setTimeout(0) hop variant fails the 50,000-step check; what remains is check splitting, since the TypeError and ignore-after-first checks each cover several mistakes. B1: both sonnet solvers pass; haiku failed the 50,000-step load in round 5 and a different stated rule in each earlier round."
+  }
+}

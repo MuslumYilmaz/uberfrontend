@@ -48,7 +48,7 @@ describe('FeSystemDesignFastFrameworkArticle', () => {
 
     expect(h1?.textContent?.trim()).toBe('Frontend System Design Interview Preparation Guide');
     expect(freshness?.textContent || '').toContain('Last updated: August 2026');
-    expect(freshness?.textContent || '').toContain('Author: FrontendAtlas Editorial');
+    expect(freshness?.textContent || '').toContain('| FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(hostText).toContain('Custom preparation guide promise.');
   });
 

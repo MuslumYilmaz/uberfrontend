@@ -52,7 +52,7 @@ const apple: TaskEvidenceCompany = { slug: 'apple', reports: [], set: { total: 7
 const meta: TaskEvidenceCompany = { slug: 'meta', reports: [], set: { total: 37 } };
 const waymo: TaskEvidenceCompany = {
   slug: 'waymo',
-  reports: [report('PracHub', '2026-05', 'https://prachub.com/waymo', 'One self-reported senior loop describes an onsite exercise to build an autocomplete with debouncing.')],
+  reports: [report('Candidate', '2026-05', 'https://prachub.com/waymo', 'One self-reported senior loop describes an onsite exercise to build an autocomplete with debouncing.')],
   set: { total: 9 },
 };
 const zalando: TaskEvidenceCompany = {
@@ -62,7 +62,7 @@ const zalando: TaskEvidenceCompany = {
 };
 const booking: TaskEvidenceCompany = {
   slug: 'booking-com',
-  reports: [report('enginebogie', '2023-05', 'https://enginebogie.com/booking', 'One account lists debounce or throttle as a required part of a typeahead round.')],
+  reports: [report('Candidate', '2023-05', 'https://enginebogie.com/booking', 'One account lists debounce or throttle as a required part of a typeahead round.')],
   set: { total: 9 },
 };
 
@@ -108,7 +108,11 @@ describe('CompanyStripComponent', () => {
     const marks = Array.from(section.querySelectorAll('.company-strip__stack .company-strip__mark'));
     expect(marks.length).toBe(5);
     expect(marks.filter((mark) => mark.classList.contains('company-strip__mark--locked')).length).toBe(4);
-    expect(section.querySelectorAll('a').length).toBe(0);
+    // The one link of the closed strip is the open company's guide, in the server-rendered line, so search still
+    // reaches the guide from the task; no locked company gets a link.
+    const links = Array.from(section.querySelectorAll('a'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/companies/google/preview']);
+    expect(text(section.querySelector('[data-testid="company-strip-guide"]'))).toBe('Google frontend interview questions');
   });
 
   it('open, a visitor gets the first company in full and the others as blurred, inert rows without links, then the lock card', () => {
@@ -146,8 +150,15 @@ describe('CompanyStripComponent', () => {
     const netflixRow = rows[1];
     expect(text(netflixRow.querySelector('.company-strip__name'))).toBe('Netflix');
     expect(text(netflixRow.querySelector('.company-strip__where'))).toBe('· Nov 2024 · Taro');
-    expect(text(netflixRow.querySelector('.company-strip__text span:first-child'))).toBe('One senior Netflix');
-    expect(text(netflixRow.querySelector('.company-strip__text .premium-locked'))).toContain('200 millisecond debounce');
+    // A note that names its company stops reading before the name, or the first words would unlock the row.
+    expect(text(netflixRow.querySelector('.company-strip__text span:first-child'))).toBe('One senior');
+    expect(text(netflixRow.querySelector('.company-strip__text .premium-locked'))).toMatch(/^Netflix account .*200 millisecond debounce/);
+    for (const row of rows.slice(1)) {
+      const readable = text(row.querySelector('.company-strip__text span:first-child')).toLowerCase();
+      const name = text(row.querySelector('.company-strip__name')).toLowerCase();
+      expect(readable).not.toContain(name.split(/\s+/)[0]);
+    }
+    expect(text(rows[2].querySelector('.company-strip__text span:first-child'))).toBe('One self-reported senior');
 
     const card = section.querySelector('[data-testid="company-strip-lock"]')!;
     expect(text(card.querySelector('.company-strip__card-title'))).toBe('Premium shows the other four companies');
@@ -169,6 +180,7 @@ describe('CompanyStripComponent', () => {
     expect(text(closed.querySelector('[data-testid="company-strip-lead"]'))).toBe('Reported in interviews at Google, Netflix, Waymo, Zalando and Booking.com');
     expect(text(closed.querySelector('.company-strip__meta'))).toContain('also in our Apple and Meta sets');
     expect(text(closed.querySelector('[data-testid="company-strip-toggle"]'))).toBe('How it was asked');
+    expect(closed.querySelector('[data-testid="company-strip-guide"]')?.getAttribute('href')).toBe('/companies/google/preview');
 
     const { host: openHost } = render(debounce, { mode: 'member', expanded: true });
     const section = strip(openHost)!;
@@ -188,6 +200,13 @@ describe('CompanyStripComponent', () => {
     expect(text(footer)).toContain('Apple and Meta list this task in their sets; no public report names it there.');
     expect(Array.from(footer.querySelectorAll('a')).map(text)).toEqual(['Apple set, 71', 'Meta set, 37']);
     expect(text(footer)).toContain('they are not official questions');
+  });
+
+  it('names a competing prep site\'s report without linking to it', () => {
+    const { host } = render(debounce, { mode: 'member', expanded: true });
+    const waymoRow = strip(host)!.querySelector('[data-testid="company-strip-row-waymo"]')!;
+    expect(waymoRow.querySelector('a[href^="https://prachub.com"]')).toBeNull();
+    expect(text(waymoRow.querySelector('.company-strip__report'))).toBe('Candidate, May 2026');
   });
 
   it('a logo renders as an image and a company without one as its monogram', () => {
@@ -245,6 +264,8 @@ describe('CompanyStripComponent', () => {
     const set = section.querySelector('[data-testid="company-strip-set"]')!;
     expect(text(set)).toBe('Apple set, 71 questions →');
     expect(set.getAttribute('href')).toBe('/companies/apple/preview');
+    // The set link already leads to the guide, so the static line carries no second link to it.
+    expect(section.querySelector('[data-testid="company-strip-guide"]')).toBeNull();
     expect(section.querySelectorAll('.company-strip__stack .company-strip__mark').length).toBe(1);
   });
 

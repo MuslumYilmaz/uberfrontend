@@ -1,3 +1,4 @@
+import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
 import { ChangeDetectionStrategy, Component, Input, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FaButtonComponent } from '../../ui/button/fa-button.component';
@@ -189,6 +190,11 @@ export class CompanyInterviewProcessComponent {
   /** Reports carry their month in the link text so several links from one site stay distinguishable. */
   sourceText(source: InterviewProcessSource): string {
     return source.kind === 'report' ? `${source.label}, ${this.formatMonth(source.date)}` : source.label;
+  }
+
+  /** A competing prep site's account keeps its label and date but no link. */
+  linked(url: string): boolean {
+    return !isUnlinkedSourceUrl(url);
   }
 
   rel(source: InterviewProcessSource): string {

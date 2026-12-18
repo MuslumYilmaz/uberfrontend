@@ -8,6 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadTsModule } from './load-ts-module.mjs';
+
+// A competing prep site's account reaches every page under a neutral name; the question file keeps the site's own.
+const { neutralizeUnlinkedSource } = loadTsModule(
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'app', 'core', 'utils', 'unlinked-source-names.ts'),
+);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..', '..');
@@ -22,12 +28,12 @@ function readJsonIfExists(filePath) {
 }
 
 function projectSource(source) {
-  return {
+  return neutralizeUnlinkedSource({
     label: String(source.label || '').trim(),
     url: String(source.url || '').trim(),
     publisher: String(source.publisher || '').trim(),
     date: String(source.date || '').trim(),
-  };
+  });
 }
 
 function sourcesByCompany(entry) {

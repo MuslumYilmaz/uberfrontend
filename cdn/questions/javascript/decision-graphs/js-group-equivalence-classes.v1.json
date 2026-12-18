@@ -1,0 +1,103 @@
+{
+  "questionId": "js-group-equivalence-classes",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default function groupEquivalent(items, areEquivalent) {\n  if (!Array.isArray(items)) {\n    throw new TypeError('groupEquivalent expects an array of items');\n  }\n  if (typeof areEquivalent !== 'function') {\n    throw new TypeError('groupEquivalent expects areEquivalent to be a function');\n  }\n  const groups = [];\n  for (const item of items) {\n    let home = null;\n    for (const group of groups) {\n      if (areEquivalent(group[0], item)) {\n        home = group;\n        break;\n      }\n    }\n    if (home === null) {\n      groups.push([item]);\n    } else {\n      home.push(item);\n    }\n  }\n  return groups;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-check-before-any-call",
+          "title": "Check the arguments before any work",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "if (typeof areEquivalent !== 'function') {"
+          },
+          "why": "For an empty array or a single item the loop never calls the test, so without this check a test that is not a function would go unnoticed.",
+          "alternative": "Let the first call throw.",
+          "tradeoff": "Shorter, but [] and single-item inputs return a result for a test that cannot run."
+        },
+        {
+          "id": "d2-one-member-per-group",
+          "title": "Compare with one member of each group",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "if (areEquivalent(group[0], item)) {"
+          },
+          "why": "Every member of a group is equivalent to every other, so the first member answers for the whole group and one call per group is enough. The result goes straight into the if, so any truthy value means equivalent and undefined, NaN or BigInt(0) means not; a hand-written list of falsy values misses some. A value seen before gets its calls too, since only the test decides: under Object.is, 0 and -0 differ, and under a test that is always false the same value twice makes two groups.",
+          "alternative": "Compare with every member of the group.",
+          "tradeoff": "The same groups for a real equivalence relation, at up to one call per member instead of one per group. Testing a second member, even only when the first says no, already makes two calls for one item and group."
+        },
+        {
+          "id": "d3-stop-at-the-first-match",
+          "title": "Stop at the first group that matches",
+          "anchor": {
+            "lineStart": 14,
+            "lineEnd": 14,
+            "snippet": "break;"
+          },
+          "why": "An item can belong to only one group, so once it has found its group the later groups need no call.",
+          "alternative": "Ask every group.",
+          "tradeoff": "Still within one call per group, but it wastes calls whenever an early group matches."
+        },
+        {
+          "id": "d4-new-groups-at-the-end",
+          "title": "Append a new group at the end",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "groups.push([item]);"
+          },
+          "why": "A group is created when its first item is seen, so appending keeps the groups in order of first appearance without any sorting. Each group starts as a new array, so even when every item joins one group, the result is never the input itself, and an empty input gets a new empty array too.",
+          "alternative": "Insert new groups at the front with unshift.",
+          "tradeoff": "The newest group would come first, so the groups would no longer follow the input."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "export default function groupEquivalent(items, areEquivalent) {\n  if (!Array.isArray(items)) {\n    throw new TypeError('groupEquivalent expects an array of items');\n  }\n  if (typeof areEquivalent !== 'function') {\n    throw new TypeError('groupEquivalent expects areEquivalent to be a function');\n  }\n  const groups = [];\n  // Nothing below writes to rest, so the caller's array is only read.\n  let rest = items;\n  while (rest.length > 0) {\n    const [first, ...others] = rest;\n    const group = [first];\n    const left = [];\n    for (const item of others) {\n      if (areEquivalent(first, item)) {\n        group.push(item);\n      } else {\n        left.push(item);\n      }\n    }\n    groups.push(group);\n    rest = left;\n  }\n  return groups;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-first-remaining-item-leads",
+          "title": "Let the first remaining item start the next group",
+          "anchor": {
+            "lineStart": 12,
+            "lineEnd": 12,
+            "snippet": "const [first, ...others] = rest;"
+          },
+          "why": "The first item left is the earliest item of a group not built yet, so taking it first emits the groups in order of their first items.",
+          "alternative": "Pick any remaining item.",
+          "tradeoff": "Any pick finds the same groups, but they come out in a different order."
+        },
+        {
+          "id": "d2-split-into-group-and-rest",
+          "title": "Split the rest into this group and the next round",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "if (areEquivalent(first, item)) {"
+          },
+          "why": "One pass decides every remaining item against one representative, and both sides keep input order.",
+          "alternative": "Remove matches from the array with splice.",
+          "tradeoff": "Each splice shifts the elements after it, and on the caller's array it would change their data."
+        },
+        {
+          "id": "d3-repeat-on-what-is-left",
+          "title": "Repeat on the items that matched nothing",
+          "anchor": {
+            "lineStart": 23,
+            "lineEnd": 23,
+            "snippet": "rest = left;"
+          },
+          "why": "The items left over are exactly those whose groups are not built yet, still in input order.",
+          "alternative": "Recurse on the rest.",
+          "tradeoff": "The same work, but one stack frame per group, which fails on inputs with many thousands of groups."
+        }
+      ]
+    }
+  }
+}

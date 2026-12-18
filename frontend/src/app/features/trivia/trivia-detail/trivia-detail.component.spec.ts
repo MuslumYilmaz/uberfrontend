@@ -1306,6 +1306,7 @@ describe('TriviaDetailComponent', () => {
     const { article } = expectCommonTriviaSchema(payload);
 
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(article?.headline).toBe(
       'Async Race Conditions and Stale UI Updates - Frontend interview practice question',
     );
@@ -1708,6 +1709,7 @@ describe('TriviaDetailComponent', () => {
 
     expect(article?.headline).toBe(`${question.title} - Frontend interview practice question`);
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
 
     const quickAnswerText = String(
       fixture.nativeElement.querySelector('.card .content')?.textContent || ''
@@ -2059,6 +2061,7 @@ describe('TriviaDetailComponent', () => {
     );
     expect(article?.headline).toBe(`${question.title} - Frontend interview practice question`);
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
   });
 
   it('renders the Angular forms flow comparator only for the target question', async () => {
@@ -2086,7 +2089,7 @@ describe('TriviaDetailComponent', () => {
     expect(comparator?.textContent || '').toContain('Angular form flow comparator');
     expect(comparator?.textContent || '').toContain('valueChanges');
     expect(comparator?.textContent || '').toContain('test assertion');
-    expect(comparator?.textContent || '').toContain('Maintained by FrontendAtlas Editorial');
+    expect(comparator?.textContent || '').toContain('Maintained by Müslüm Yılmaz');
     expect(comparator?.textContent || '').toContain('Cross-checked with Angular forms docs');
     expect(comparator?.textContent || '').toContain('State transitions mapped to testable assertions');
 

@@ -3,28 +3,7 @@
   "title": "FrontendAtlas Essential 60",
   "description": "A curated shortlist of high-signal frontend interview prompts selected from the shipped FrontendAtlas question bank.",
   "updatedAt": "2026-04-23",
-  "benchmarkSources": [
-    {
-      "label": "GreatFrontEnd GFE 75",
-      "url": "https://www.greatfrontend.com/interviews/gfe75"
-    },
-    {
-      "label": "Front End Interview Handbook: JavaScript coding",
-      "url": "https://www.frontendinterviewhandbook.com/coding/javascript-utility-function"
-    },
-    {
-      "label": "Front End Interview Handbook: UI machine coding",
-      "url": "https://www.frontendinterviewhandbook.com/coding/build-front-end-user-interfaces"
-    },
-    {
-      "label": "Front End Interview Handbook: frontend system design",
-      "url": "https://www.frontendinterviewhandbook.com/front-end-system-design"
-    },
-    {
-      "label": "BFE JavaScript questions",
-      "url": "https://bigfrontend.dev/problem?sort=oldest&tags=JavaScript"
-    }
-  ],
+  "benchmarkSources": [],
   "items": [
     {
       "id": "js-debounce",

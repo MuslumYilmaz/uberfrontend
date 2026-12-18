@@ -38,16 +38,3 @@ export function formatQuestionSourceDate(date: string | undefined | null): strin
   if (day < 1 || day > 31) return '';
   return `${monthName} ${day}, ${year}`;
 }
-
-/** schema.org `citation` entries for a question's public interview reports. */
-export function buildQuestionSourceCitations(
-  sources: QuestionSource[] | null | undefined,
-): Array<Record<string, unknown>> {
-  return normalizeQuestionSources(sources).map((source) => ({
-    '@type': 'CreativeWork',
-    name: source.label,
-    url: source.url,
-    ...(source.publisher ? { publisher: { '@type': 'Organization', name: source.publisher } } : {}),
-    ...(source.date ? { datePublished: source.date } : {}),
-  }));
-}

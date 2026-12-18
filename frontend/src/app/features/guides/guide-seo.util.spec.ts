@@ -94,6 +94,7 @@ describe('guide-seo.util', () => {
       '@type': 'Organization',
       name: 'FrontendAtlas Editorial',
     });
+    expect(article.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(article.datePublished).toBe('2025-02-10T00:00:00.000Z');
     expect(article.dateModified).toBe(seoContentDateModified(article.url));
   });

@@ -176,3 +176,6 @@ refetched
 Typenames
 urql
 useeffect
+Pinia
+Vuex
+Nuxt

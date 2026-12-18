@@ -10540,6 +10540,832 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-group-equivalence-classes-rules',
+    questionId: 'js-group-equivalence-classes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['within the call limit', 'orders groups', 'one group per item', 'if statement', 'falsy', 'unchanged', 'known by construction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-group-equivalence-classes-rules',
+      title: 'One call per existing group, groups in order of first appearance',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks count the calls to areEquivalent, compare the order of groups and members, and place every value, falsy ones included.'),
+      actions: [
+        'Count your calls: placing an item may call areEquivalent at most once for each group that already exists.',
+        'Append members and new groups at the end, build a new result and a new array for every group, even for an empty input or when all items end up in one, and never sort the input or the result.',
+        'Use the result of areEquivalent as an if condition rather than a list of falsy values, so undefined, NaN and BigInt(0) mean not equivalent, and let the test place every item, falsy and repeated values included.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-group-equivalence-classes-default',
+    questionId: 'js-group-equivalence-classes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-group-equivalence-classes-default',
+      title: 'Start with the shape of the result',
+      why: buildProgressAwareWhy(snapshot, 'groupEquivalent returns a new array of groups, each a new array of the original items, and throws a TypeError for arguments it cannot use.'),
+      actions: [
+        'Return [] for an empty array and one group for a single item, before any comparison.',
+        'Throw a TypeError when items is not an array or areEquivalent is not a function, even for an empty array.',
+        'Put each item into the group of an item it is equivalent to, or into a new group.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-flow-steps-in-order-rules',
+    questionId: 'js-flow-steps-in-order',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['in order', 'unchanged', 'every run from undefined', 'however long', 'ignores every call', 'several positions', 'two runs', 'had when execute', 'never calls next', '50,000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flow-steps-in-order-rules',
+      title: "Start each step from the previous step's next, and keep each run to itself",
+      why: buildProgressAwareWhy(snapshot, 'The failing checks follow one run step by step: when each step starts, which call to next counts, and whether two runs of one flow stay apart.'),
+      actions: [
+        "Start a step only from the previous step's next, hand on exactly the value it got, 0, '' and false included, and ignore every call to a step's next after its first, even one that comes after later steps have started, so the callback runs once.",
+        'Keep the step index and the value in variables of the run, not on this, so every run starts from undefined, and copy the steps when execute starts.',
+        'Start the next step from a microtask, not a timer, so thousands of steps that call next at once neither nest on the stack nor wait 4 ms each.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flow-steps-in-order-default',
+    questionId: 'js-flow-steps-in-order',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flow-steps-in-order-default',
+      title: 'Start with step and execute',
+      why: buildProgressAwareWhy(snapshot, 'step stores a function and returns the flow; execute runs the stored steps one by one and hands the last value to its callback.'),
+      actions: [
+        'Push fn onto a list in step and return this.',
+        'In execute, call the first step with a next function and undefined, and call callback once the last step calls next.',
+        'Throw a TypeError for a step or a callback that is not a function.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-stock-price-stream-rules',
+    questionId: 'js-stock-price-stream',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['greatest time', 'correction', 'finite time', 'first seen', 'non-empty string', 'highest and lowest', 'corrected price', 'price of 0', 'changes nothing', 'generated stream']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-stock-price-stream-rules',
+      title: 'Order by quote time, and let a correction replace the old price everywhere',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks send updates out of order and correct prices that were already counted, then read latest, high, low and symbols.'),
+      actions: [
+        'Keep each exact time and each price as given, never rounded, and let latest follow the greatest time, not the update received last, even when every time is negative.',
+        'Compute high and low from the current prices, so a corrected price stops counting, also after the same update came twice, while the same price at another time still counts. Keep that cheap when correction after correction lowers the highest price.',
+        'Check every argument before storing anything, with typeof rather than Number, so null, true or [] is no time; accept any finite time, negative and fractional ones included, and return 0 as a price, not null.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-stock-price-stream-default',
+    questionId: 'js-stock-price-stream',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-stock-price-stream-default',
+      title: 'Start with one symbol',
+      why: buildProgressAwareWhy(snapshot, 'update stores a price for a symbol and time; latest, high and low answer for one symbol, and null for a symbol never seen.'),
+      actions: [
+        'Store each symbol\'s prices by time in a Map, with the symbol exactly as given: a plain object turns __proto__ into its prototype and lists 10 before MSFT. Return null for a symbol you have not stored.',
+        'Return a new array from symbols(), in the order the symbols first appeared.',
+        'Throw a TypeError for an empty or non-string symbol, a price that is not a finite number of 0 or more, or a time that is not finite.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-flag-suspicious-transactions-parsing',
+    questionId: 'js-flag-suspicious-transactions',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['malformed', 'Windows line endings', 'TypeError']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flag-suspicious-transactions-parsing',
+      title: 'Read every line before applying a rule',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks feed blank lines, Windows line endings, spaces around fields and lines that are not transactions.'),
+      actions: [
+        'Split the log into lines without trimming it first, Windows line endings included, skip blank lines, lines of only spaces or tabs among them, and number the lines from 1 with the blank ones counted.',
+        'Trim each field, and match minute and amount against digit patterns: Number(\'\') is 0, Number(\'0x1F\') is 31 and Number(\'1e3\') is 1000; the minute takes digits only, leading zeros included, and the amount no sign.',
+        'Put each line that does not parse into malformed as { line, text }, with the text as written, and keep it out of both rules, even when only its minute, its amount or its location is wrong.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-flag-suspicious-transactions-rules',
+    questionId: 'js-flag-suspicious-transactions',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['over the limit', '1000 by default', 'two places', 'exactly 60', 'same location', 'case included', 'not in time order', 'both reasons', 'repeated line', 'known by construction']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flag-suspicious-transactions-rules',
+      title: 'Compare one person\'s transactions, and flag both sides of a conflict',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks put transactions right at the limits, out of time order, and in the same or different places.'),
+      actions: [
+        'Compare the amount itself with the limit, not a value rounded to cents, and flag it only when it is over, so an amount equal to the limit is not flagged; a negative limit is valid too.',
+        'Group by the name as written, in a Map so that constructor or __proto__ is an ordinary name, then flag both transactions of a pair in different locations, compared as written too, at most 60 minutes apart, whichever comes first.',
+        'Build the result in one walk over the input order, so each line appears once with all of its reasons.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-flag-suspicious-transactions-default',
+    questionId: 'js-flag-suspicious-transactions',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-flag-suspicious-transactions-default',
+      title: 'Start with one line',
+      why: buildProgressAwareWhy(snapshot, 'Each line is name,minute,amount,location, and the result is { flagged, malformed }.'),
+      actions: [
+        'Parse one line into { line, name, minute, amount, location }, and flag it with reasons [\'amount\'] when the amount is over the limit.',
+        'Then add the location rule: the same name in a different location within 60 minutes.',
+        'Throw a TypeError when the log is not a string or the limit is not a finite number.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-next-word-predictor-words',
+    questionId: 'js-next-word-predictor',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['without case', 'any script', 'no letters or digits', 'no sentence has two words']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-word-predictor-words',
+      title: 'Turn each sentence into clean words first',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks mix cases, punctuation, words in other scripts, unusual whitespace and tokens that hold no word.'),
+      actions: [
+        'Split on any run of whitespace, a no-break space included, lowercase each token, and strip every character that is not a letter or digit of any script from its edges only, symbols such as $ and < included and a whole run such as (( at once, invisible characters such as a zero-width space included, while e-mail and 3.14 keep their inner punctuation, so don\'t keeps its apostrophe; at the end keep combining marks, so été keeps its accents even when they are separate characters.',
+        'Walk a token by code point, not by UTF-16 unit, so a letter outside the Basic Multilingual Plane such as 𩸽 stays whole.',
+        'Drop tokens that end up empty, such as a dash, !!!, + or ©.',
+        'Normalize the word passed to predict the same way before looking it up.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-next-word-predictor-counts',
+    questionId: 'js-next-word-predictor',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['most often followed', 'first came after', 'never saw', 'constructor', 'first word of the next', 'own training', 'generated corpus', '100,000 queries']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-word-predictor-counts',
+      title: 'Count followers per word, inside each sentence',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks look at ties, sentence boundaries, unknown words, the word constructor, a large vocabulary and changes made after the build.'),
+      actions: [
+        'Count pairs of neighbouring words within one sentence only, never across two sentences.',
+        'Keep each word\'s followers in a Map, which remembers the order they first appeared, and on a tie keep the earlier one.',
+        'Do all the counting when the predictor is built, in Maps, so each query is one lookup, constructor is an ordinary word, trained or not, and later changes to the array do not matter.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-next-word-predictor-default',
+    questionId: 'js-next-word-predictor',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-next-word-predictor-default',
+      title: 'Start with one sentence',
+      why: buildProgressAwareWhy(snapshot, 'buildPredictor counts which word follows which, and predict returns the most frequent follower or null.'),
+      actions: [
+        'For one sentence, count each word\'s followers, and return the most frequent one from predict.',
+        'Return null for a word that has no follower.',
+        'Throw a TypeError when sentences is not an array of strings, or when predict gets a word that is not a string.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'js-randomized-set-positions',
+    questionId: 'js-randomized-set',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one per position', 'stated order', 'last position']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-randomized-set-positions',
+      title: 'Keep the values packed in an array, and fill gaps from the end',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks read every position after inserts and removals.'),
+      actions: [
+        'Push new values at the end, and store each value\'s position in a Map.',
+        'On remove, move the last value into the removed value\'s position, update the moved value\'s entry, then pop.',
+        'Delete the removed value\'s entry after updating the moved one, so removing the last value does not write it back.',
+      ],
+      confidence: 0.84,
+    }),
+  },
+  {
+    ruleId: 'js-randomized-set-contract',
+    questionId: 'js-randomized-set',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['changed the set', 'way a Set does', 'RangeError', 'once per pick', 'equal share', 'mixed operations', 'no random source', '100,000 times']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-randomized-set-contract',
+      title: 'Let a Map decide membership, and pick with Math.floor',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks look at return values, how values compare, empty sets and how picks are made.'),
+      actions: [
+        'Return false from insert for a value already there, and from remove for a value that is not.',
+        'Keep positions in a Map, so 1 and \'1\' are different values, NaN finds itself, and null and undefined are values like any other.',
+        'In getRandom, throw a RangeError on an empty set before calling the random source, call it once even when one value is left, then read position Math.floor(random() * size) straight from the array, without copying it.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-randomized-set-default',
+    questionId: 'js-randomized-set',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-randomized-set-default',
+      title: 'Start with insert and size',
+      why: buildProgressAwareWhy(snapshot, 'insert and remove return whether the set changed, and getRandom reads a position chosen by the random source.'),
+      actions: [
+        'Store the random source, or Math.random when none is given, and call it on every pick. Throw a TypeError when it is not a function, 0, \'\', false and NaN included.',
+        'Keep the values in an array and their positions in a Map, and make insert and size work first.',
+        'Then add remove and getRandom, each without a loop, indexOf or lastIndexOf, so 100,000 removals from either end stay fast, for strings as well as numbers.',
+      ],
+      confidence: 0.72,
+    }),
+  },
+  {
+    ruleId: 'react-game-of-life-board-updates',
+    questionId: 'react-game-of-life-board',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['app starts', 'random numbers', 'Next applies', 'Clicking a cell', 'Next steps from', 'Randomize draws', 'Randomize drew', 'does not change']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-game-of-life-board-updates',
+      title: 'Give React a new board on every change, and draw only when asked',
+      why: buildProgressAwareWhy(snapshot, 'These checks start from different random numbers, click Next twice, toggle cells before and after a step, and click Randomize twice, reading data-alive on every cell and the .generation text.'),
+      actions: [
+        'Draw the first board in a useState initializer, () => randomBoard(ROWS, COLS), so later renders do not call randomBoard.',
+        'Update from the current board with setBoard((current) => ...), and return a new array: a board changed in place does not re-render.',
+        'Next adds 1 to the generation on every click, even when the board does not change, a cell click leaves it as it is at any generation, and Randomize draws once with randomBoard(ROWS, COLS), rows first so the board stays 6 by 8, and sets it back to 0; keep that board in the same state Next and clicks read, not in a ref only they update.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-game-of-life-board-cells',
+    questionId: 'react-game-of-life-board',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['look different', 'named by its row', 'still says']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-game-of-life-board-cells',
+      title: 'Mark, style and name every cell',
+      why: buildProgressAwareWhy(snapshot, 'One check compares live cells with dead ones, the label check reads aria-label and aria-pressed and clicks a cell by its name, and another compares aria-pressed with data-alive on every cell after a click, Next and Randomize.'),
+      actions: [
+        'Give every .cell data-alive and aria-pressed, both "true" or "false", taken from the board on every render rather than kept in state inside the cell.',
+        'Add a rule for .cell[data-alive="true"] to App.css, such as a dark background, so a cell looks alive whenever its data-alive says so, not only on the first board.',
+        'Name each cell Row R, column C, counting both from 1.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-game-of-life-board-default',
+    questionId: 'react-game-of-life-board',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-game-of-life-board-default',
+      title: 'Render the board from state, row by row',
+      why: buildProgressAwareWhy(snapshot, 'Every check waits for the 48 .cell buttons of a 6 by 8 board and reads data-alive on them.'),
+      actions: [
+        'Keep the board in state, drawn once with randomBoard(ROWS, COLS), and the generation next to it.',
+        'Render one .row per board row inside .board, and one button.cell per cell.',
+        'Show the generation as Generation N in .generation.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-search',
+    questionId: 'react-watchlist-change-request',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['search box filters', 'not in sectors']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-search',
+      title: 'Filter the full list during render, by symbol or name only',
+      why: buildProgressAwareWhy(snapshot, 'The search checks type ms, HARBOR with spaces around it, valley row, a word that matches nothing, and sector words such as health.'),
+      actions: [
+        'Keep the search text in state, controlled with value and onChange.',
+        'Trim and lowercase it once, keeping the spaces inside it, and keep an instrument when its lowercased symbol or its lowercased name contains it, not the two joined with or without a space, and not with their spaces removed. Leave the sector out.',
+        'When no instrument is left, render No instruments match your search. in a p.empty.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-watch',
+    questionId: 'react-watchlist-change-request',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['nothing watched', 'Watch marks', 'stay watched']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-watch',
+      title: 'Keep the watched symbols in App and pass each row what it needs',
+      why: buildProgressAwareWhy(snapshot, 'These checks click Watch QFS and the other Watch buttons by name, also while the search hides rows, and read aria-pressed, data-watched and .watch-count.'),
+      actions: [
+        'Store symbols, not row positions, so a watch survives any search.',
+        'Pass each InstrumentRow watched and onToggle, and render aria-pressed on the button and data-watched on the row from watched.',
+        'Show Watching N and the ordered list from all watched symbols, the hidden ones included.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-change-request',
+    questionId: 'react-watchlist-change-request',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['order they were watched', 'Clear empties', 'Clear also', 'next load', 'Every change is saved', 'cannot be read', 'not a list', 'counts once']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-change-request',
+      title: 'Keep the watched symbols in watch order, and save them in an effect',
+      why: buildProgressAwareWhy(snapshot, 'These checks watch, unwatch and rewatch, press Clear, also while the search hides watched rows, start from a saved value, and read localStorage under watchlist.'),
+      actions: [
+        'Append a new watch to the end of the array and remove an unwatch, so a rewatch goes last; render the array as the ol.watched-list.',
+        'A button labelled Clear sets the one watched state to an empty array, hidden rows included, and is disabled while it is empty.',
+        'Read the saved value once inside try, use it only when it is an array, keep only its known symbols, matched exactly and each once, in their saved order, so the next save drops the rest, and save JSON.stringify(watched), unsorted, in an effect that depends on watched.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-watchlist-change-request-default',
+    questionId: 'react-watchlist-change-request',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-watchlist-change-request-default',
+      title: 'Start with the search, then the Watch buttons',
+      why: buildProgressAwareWhy(snapshot, 'Every check reads the .instrument rows in order; most also type into .search or click a Watch button.'),
+      actions: [
+        'Make .search controlled and filter the rows by symbol or name.',
+        'Keep the watched symbols in App and pass watched and onToggle to each InstrumentRow.',
+        'Then take the change request: the ordered list, Clear, and saving in localStorage.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-currency-conversion-rates-rules',
+    questionId: 'js-currency-conversion-rates',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'tied paths', 'codes exactly', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-conversion-rates-rules',
+      title: 'Fewest conversions first, ties to the rate listed first',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks compare short and long paths, repeat a pair of currencies, run through cycles, and change the input after the graph is built.'),
+      actions: [
+        'Visit currencies in order of the number of conversions from the source, and stop the first time you reach the target. A path you find first is not always the shortest.',
+        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction, and compare tied paths from the source, conversion by conversion, however long they are. Remember which currencies you reached, so a cycle cannot keep you searching.',
+        'Return the amount for a currency to itself before any other check, keep 0 as 0, use the codes exactly as given and never join two of them into one key, and copy what you need from the list in the constructor.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-currency-conversion-rates-default',
+    questionId: 'js-currency-conversion-rates',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-currency-conversion-rates-default',
+      title: 'Start with one direct rate',
+      why: buildProgressAwareWhy(snapshot, 'Each rate joins two currencies, and you can use it in either direction: forwards with the rate, backwards with 1 / rate.'),
+      actions: [
+        'In the constructor, record for each currency which currencies it converts to directly, and at what rate, in both directions. A Map takes any string as a key; a plain object does not.',
+        'In convert, start from the source currency and multiply the rates along the way until you reach the target.',
+        'Return null when the target cannot be reached, or when a currency appears in no rate.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-kv-store-transactions-rules',
+    questionId: 'js-kv-store-transactions',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'three transactions', 'return nothing', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kv-store-transactions-rules',
+      title: 'A commit belongs to the transaction below; a delete must hide what is below',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks nest transactions, commit an inner one and roll back the outer one, and delete keys that still have values further down.'),
+      actions: [
+        'An inner commit hands its changes to the transaction directly below it, at any depth, and the outer transaction then owns them: rolling it back must undo them as well.',
+        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through, and read every open transaction, newest first, for get and for what delete returns; at the outermost commit, a recorded delete removes the key.',
+        'Ask whether a key is present, not whether its value is truthy, return false from commit and rollback when nothing is open, and return nothing from set and begin.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-kv-store-transactions-default',
+    questionId: 'js-kv-store-transactions',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-kv-store-transactions-default',
+      title: 'Get set, get and delete right first',
+      why: buildProgressAwareWhy(snapshot, 'Before any transaction, the store is a plain key-value map. Transactions then add a record of changes on top of it.'),
+      actions: [
+        'Keep the data in a Map: any string is a key, and a plain object already has constructor and __proto__.',
+        'Make delete return whether the key had a value, and get return undefined for a missing key.',
+        'Then give each transaction its own record of the keys it changed, kept in a stack.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-memoize-async-callback-rules',
+    questionId: 'js-memoize-async-callback',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['calls fn once', 'answers later calls', 'never runs a callback', 'gives an error', 'keys calls', 'same promise', 'rejects every', 'own cache', 'undefined as the error', 'own key']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-memoize-async-callback-rules',
+      title: 'One run per key, successes cached, callbacks always later',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks call the memoized function several times while fn is still running, finish fn by hand, and read when and in which order each callback runs.'),
+      actions: [
+        'Remember a run that has started, not only its result, so callers that arrive during the run wait for it instead of starting another one.',
+        'Ask whether a key is cached, not whether its value is truthy, so null and undefined results stay cached too; treat an error of null or undefined as success, and on a failure forget only that key.',
+        'Make every callback run after the call that registered it has returned, cached or not, error or not. Keep the cache inside each memoized function.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-memoize-async-callback-default',
+    questionId: 'js-memoize-async-callback',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-memoize-async-callback-default',
+      title: 'Start with the key and one run',
+      why: buildProgressAwareWhy(snapshot, 'The last argument of a part 1 call is the callback; everything before it makes up the key.'),
+      actions: [
+        'Split the callback off the arguments and key the call by JSON.stringify of the rest.',
+        'Call fn with the arguments and a callback of your own, and pass its outcome on.',
+        'Return both functions on the default object, as the starter does.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-render',
+    questionId: 'react-schema-form-submit',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['labelled control', 'from its default']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-render',
+      title: 'One labelled control per field, with the id field-<name>',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the labels in order, the type of each control, the select options, the defaults and aria-required.'),
+      actions: [
+        'Map the schema to div.field elements in order, each with a label whose htmlFor is the control id field-<name>.',
+        'Pick the element by type: an input of that type, a textarea, a checkbox input, or a select that starts with Choose one.',
+        'Start from defaultValue, as a string for inputs and a boolean for checkboxes, and put aria-required="true" on required controls.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-validation',
+    questionId: 'react-schema-form-submit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty required', 'email needs', 'number must', 'focus moves', 'before the first submit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-validation',
+      title: 'Check trimmed values, show messages after the first submit, focus the first problem',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit the form with problems, read each p.error by its id and the control\'s aria attributes, then fix fields one by one.'),
+      actions: [
+        'Trim before checking. Required comes first, then the email shape or the number bounds, with min and max allowed.',
+        'Recompute the messages from the current values on every render after the first submit, so they change as the user types.',
+        'On a submit with problems, focus the first invalid control in schema order and return without calling onSubmit.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-submit',
+    questionId: 'react-schema-form-submit',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['once per submit', 'new schema']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-submit',
+      title: 'Send typed values, and start over on a new schema',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the JSON App shows after each submit, and switch the schema with .schema-switch.'),
+      actions: [
+        'Build the payload at submit time: Number for number fields, a boolean for checkboxes, trimmed text, and no key for an empty optional field.',
+        'Call onSubmit exactly once per valid submit.',
+        'Keep the schema your state was built from; when the prop differs, reset the values, the messages and the submitted flag.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-default',
+    questionId: 'react-schema-form-submit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-default',
+      title: 'Start by rendering the fields',
+      why: buildProgressAwareWhy(snapshot, 'Every check first waits for one div.field per schema entry.'),
+      actions: [
+        'Keep the values in one state object keyed by field name, built from the schema.',
+        'Render each field as a labelled control with the id field-<name>.',
+        'Handle the form\'s submit event and prevent the default.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-first-page',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['start_cursor', 'no people yet', 'could not load']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-first-page',
+      title: 'Request START_CURSOR once on mount, and cover loading, empty and failed',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the request log, Loading…, the people in order, the empty line, and the error with its Retry.'),
+      actions: [
+        'Keep the next cursor in state, starting at START_CURSOR, and request it once from an effect.',
+        'Show p.loading while a request runs, p.empty when the first page is empty and has no next page, and p.error with button.retry when a request fails.',
+        'On a failure, keep the people you have and let Retry request the same cursor again.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-load-more',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['load more asks', 'reached the end', 'on two pages']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-load-more',
+      title: 'Load more requests nextCursor, appends without duplicates, then ends',
+      why: buildProgressAwareWhy(snapshot, 'These checks click Load more, read the request log and the order of the people, and look for the end line.'),
+      actions: [
+        'Disable Load more while a request runs, and append the new page after the people already shown.',
+        'Skip any id already anywhere on the list, not only on the last page, so an overlapping person stays where they first appeared.',
+        'When nextCursor is null, remove Load more and show p.end.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-observer',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['scroll, wheel or resize', 'one sentinel', 'reports twice', 'list goes away']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-observer',
+      title: 'One observer on a sentinel, a ref guard, and a disconnect',
+      why: buildProgressAwareWhy(snapshot, 'These checks press the panel buttons that make the observer report, and read the requests, the observed count and the listener count.'),
+      actions: [
+        'Render a sentinel after the list and observe it in an effect; load only when an entry is intersecting, and add no scroll listener.',
+        'Guard every load with one ref, not state, shared by Load more and the observer, so two reports in a row or a report during Load more start no second request.',
+        'Return observer.disconnect() from the effect, and read the latest cursor from a ref inside the callback.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-default',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-default',
+      title: 'Start with the first page',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for the five people of the first page.'),
+      actions: [
+        'Call api.fetchItems(START_CURSOR) once when the list mounts.',
+        'Render each person as an li.item inside ul.items, with the title as its text.',
+        'Keep nextCursor from the response for the next request.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-slider',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['loading photos', 'previous and next', 'no photos yet', 'could not load photos']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-slider',
+      title: 'Load the photos, cover every state, and check the response status',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the loading, empty and error lines, Photo n of N, the alt text and the buttons, press the arrow keys and count the photo list requests.'),
+      actions: [
+        'Fix getJson: fetch resolves for an error status too, so throw when response.ok is false.',
+        'Keep a load status and an attempt counter; Retry sets loading and bumps the counter, so one effect sends one request.',
+        'Disable Previous on the first photo and Next on the last, and handle ArrowLeft and ArrowRight in onKeyDown on the focusable slider.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-comments',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['comments of a photo', 'arrive after', 'posting ignores']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-comments',
+      title: 'Keep comments by photo id and post them at once',
+      why: buildProgressAwareWhy(snapshot, 'These checks go back and forth between photos, read the comments and the request log, and post through the form.'),
+      actions: [
+        'Store comments in an object keyed by photo id, and remember which ids you already requested.',
+        'Write each answer under the id it was requested for, never under the photo shown when it arrives.',
+        'On submit, ignore blank text, add a pending comment with a temporary id, then swap it for the saved one or remove it and show Could not post.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-votes',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['like and dislike', 'restores saved', 'sort by score']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-votes',
+      title: 'Toggle likes, save them, and rank comments with a tie rule',
+      why: buildProgressAwareWhy(snapshot, 'These checks read aria-pressed, the photo-reactions entry in localStorage and the order and scores of the comments.'),
+      actions: [
+        'Keep likes as a map from photo id to like or dislike; clicking the active one deletes the key; save the whole map after each change and read it on mount.',
+        'Store each comment vote as 1 or -1, not as a count, so a second click changes nothing.',
+        'Sort by server score plus your vote, highest first, and by posting order for equal scores.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-autoplay',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['autoplay moves', 'no timer running']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-autoplay',
+      title: 'Schedule autoplay in an effect and clear it in the cleanup',
+      why: buildProgressAwareWhy(snapshot, 'These checks press Play and Pause, focus the comment box, wait, and unmount the preview to count timers still running.'),
+      actions: [
+        'Start one timeout in an effect that depends on the play state, the photo and whether the comment box has focus.',
+        'Clear it in the effect cleanup, which also runs on unmount.',
+        'Stop playing when the last photo is reached.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-default',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-default',
+      title: 'Start with the first photo',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for Photo 1 of 6.'),
+      actions: [
+        'Load the list with getJson in an effect and keep it in state with a loading status.',
+        'Render the photo at the current index with its caption as alt text, and Photo n of N.',
+        'Add Previous and Next buttons that change the index.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-timeline',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['newest marked current', 'older seq']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-timeline',
+      title: 'Apply status and location events only when they move forward',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the steps in order with aria-current, the courier text, the ETA and the marker, also in the Out of order scenario.'),
+      actions: [
+        'Listen with addEventListener for status and location, and parse event.data as JSON.',
+        'Add a step only when the status comes later in the fixed order than the furthest one so far, and mark only the newest step with aria-current="step".',
+        'Apply a location only when its seq is newer than the newest one shown, so seq 2 arriving after seq 4 changes nothing.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-connection',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['reconnecting…', 'closes the stream on delivered', 'tracking unavailable', 'switching scenario', 'stops its timers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-connection',
+      title: 'Let readyState decide, apply ids once, and close the stream',
+      why: buildProgressAwareWhy(snapshot, 'These checks drop and refuse the stream, read the connection text and the step count, and count the open streams.'),
+      actions: [
+        'In onerror, read readyState from the stream or from event.target: show Reconnecting… when it is CONNECTING and Tracking unavailable. with Retry when it is CLOSED; onopen shows Live.',
+        'Keep a set of applied event ids for the stream, so the events sent again after a reconnect change nothing.',
+        'Close the stream on delivered and in the effect cleanup, and let Retry bump a counter the effect depends on.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-stale',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['out of date']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-stale',
+      title: 'Re-arm one timeout on every applied location',
+      why: buildProgressAwareWhy(snapshot, 'This check waits through a stall in the Stall scenario and reads the warning and its removal.'),
+      actions: [
+        'On each applied location, and only then, clear the warning, record the time, and restart a STALE_MS timeout that shows the warning; a status leaves it alone.',
+        'Show the time the last location arrived in the warning, not the time the warning appears.',
+        'On delivered, clear the timeout and hide the warning; clear the timeout in the effect cleanup too.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-default',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-default',
+      title: 'Start by opening the stream',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for Live or for the first courier position.'),
+      actions: [
+        'Open the stream with openOrderStream(orderId) in an effect, and close it in the cleanup.',
+        'Set Live in onopen.',
+        'Add a listener for status events that appends a step.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

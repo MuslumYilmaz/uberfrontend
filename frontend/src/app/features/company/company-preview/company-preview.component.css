@@ -169,6 +169,21 @@
   font-size: 14px;
 }
 
+/* Who read the sources: one quiet line under the summary, the name a shade stronger, the link inheriting its color. */
+.preview-maintainer {
+  font-size: 13px;
+}
+.preview-maintainer b {
+  font-weight: 600;
+  color: var(--uf-text-primary);
+}
+.preview-maintainer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
 /* The shared one-line disclaimer closes the hero in small type, so the title and summary come first. */
 .preview-caveat--disclaimer {
   margin-top: 6px;
@@ -752,6 +767,20 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   padding-bottom: 8px;
+}
+
+.company-set-entry__text {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.company-set-entry__note {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--uf-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .company-set-entry__line {

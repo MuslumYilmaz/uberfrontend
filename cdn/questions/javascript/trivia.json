@@ -735,7 +735,8 @@
       "google",
       "apple",
       "meta",
-      "spotify"
+      "spotify",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -1060,7 +1061,8 @@
       "walmart",
       "shopee",
       "crowdstrike",
-      "cloudflare"
+      "cloudflare",
+      "rippling"
     ],
     "answer": {
       "blocks": [
@@ -2500,7 +2502,8 @@
     "importance": 4,
     "companies": [
       "google",
-      "apple"
+      "apple",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -4016,7 +4019,8 @@
       "google",
       "netflix",
       "apple",
-      "zalando"
+      "zalando",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -5124,7 +5128,8 @@
     "importance": 3,
     "companies": [
       "google",
-      "walmart"
+      "walmart",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -6640,7 +6645,9 @@
       "error-handling"
     ],
     "importance": 5,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -10701,7 +10708,8 @@
     ],
     "importance": 4,
     "companies": [
-      "agoda"
+      "agoda",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -14400,7 +14408,8 @@
     ],
     "importance": 4,
     "companies": [
-      "amazon"
+      "amazon",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [
@@ -15585,7 +15594,9 @@
       "best-practices"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -15838,7 +15849,9 @@
       "frameworks"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -16073,7 +16086,9 @@
       "async"
     ],
     "importance": 3,
-    "companies": [],
+    "companies": [
+      "bloomberg"
+    ],
     "answer": {
       "blocks": [
         {
@@ -16355,6 +16370,468 @@
       "readerPromise": "You can explain how a normalized cache turns a response into records, references and argument-keyed fields, reproduce the three common cache bugs with a small normalizer, and pick a fix, a cache type and a fetch policy for each case.",
       "uniqueAngle": "Vendor-neutral and built on a normalizer of about 60 lines that runs in Node: each bug is reproduced in plain JavaScript first, then mapped to the matching Apollo Client 4.3, urql 5 with Graphcache 9, and Relay 21 API.",
       "factCheckedAt": "2026-12-08",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-array-polyfill-read-and-explain",
+    "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+    "description": "A forEach polyfill that follows the specification reads like a checklist: refuse null and undefined, wrap primitives with Object(this), read the length once with >>> 0, check the callback, skip holes with k in O and pass thisArg through callback.call. map, filter and reduce change only what they build.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "polyfills",
+      "array-methods",
+      "arrays",
+      "prototypes",
+      "this-binding",
+      "callbacks",
+      "higher-order-functions",
+      "type-coercion"
+    ],
+    "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>The scenario</strong>\n\nIn the last part of a one-hour round, the interviewer pastes a block of code and asks two things: what does it do, and why is each line there? The code is an array polyfill, the kind that libraries shipped when older browsers lacked `forEach`:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "(function () {\n  'use strict';\n\n  if (typeof Array.prototype.forEach === 'function') return;\n\n  Object.defineProperty(Array.prototype, 'forEach', {\n    configurable: true,\n    writable: true,\n    value: function forEach(callback, thisArg) {\n      if (this == null) {\n        throw new TypeError('Array.prototype.forEach called on null or undefined');\n      }\n      var O = Object(this);\n      var len = O.length >>> 0;\n      if (typeof callback !== 'function') {\n        throw new TypeError(callback + ' is not a function');\n      }\n      for (var k = 0; k < len; k++) {\n        if (k in O) {\n          callback.call(thisArg, O[k], k, O);\n        }\n      }\n    },\n  });\n})();"
+        },
+        {
+          "type": "text",
+          "text": "A good answer names the method, then gives each guard the input it exists for."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\nIt installs `Array.prototype.forEach` in an engine that lacks it, and each line follows a step of the specification.\n\n- `this == null` refuses `null` and `undefined`, the two values that cannot become objects.\n- `Object(this)` wraps a string, number or boolean in an object, so `k in O` works and the callback gets an object as its third argument. Arrays come back unchanged.\n- `O.length >>> 0` reads the length once and turns it into a whole number from 0 to 2^32 − 1.\n- `typeof callback` throws a TypeError before the loop, so even an empty array rejects a missing callback.\n- `k in O` skips holes in sparse arrays.\n- `callback.call(thisArg, O[k], k, O)` passes the optional second argument as `this`, then the value, the index and the object.\n\nA map, filter or reduce polyfill opens with the same lines. They differ in what they build: an array of the same length, a dense array of the values kept, or one accumulated value."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-magnifying-glass'></i> <strong>Line by line</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Line",
+            "What it handles",
+            "What goes wrong without it"
+          ],
+          "rows": [
+            [
+              "`if (this == null) throw …`",
+              "`forEach.call(null, fn)` and `forEach.call(undefined, fn)`",
+              "`Object(null)` returns an empty object, so the call quietly does nothing where the built-in throws."
+            ],
+            [
+              "`var O = Object(this)`",
+              "A string, number or boolean passed as `this`",
+              "In strict mode `this` stays a primitive, and `0 in 'hi'` throws a TypeError."
+            ],
+            [
+              "`var len = O.length >>> 0`",
+              "A length that is missing, a string, a fraction or negative",
+              "With `k < 3.5` the loop also visits index 3, which the built-in never does."
+            ],
+            [
+              "`typeof callback !== 'function'`",
+              "`forEach(null)`, or a forgotten argument",
+              "The error would only come from `callback.call` at the first present element, so `[].forEach(null)` would pass silently."
+            ],
+            [
+              "`if (k in O)`",
+              "Holes such as index 1 of `[1, , 3]`",
+              "The callback runs for the hole and receives `undefined`."
+            ],
+            [
+              "`callback.call(thisArg, …)`",
+              "The optional second argument of forEach",
+              "thisArg is lost: the callback runs with `this` as `undefined`, or the global object in sloppy code. Arrow callbacks ignore thisArg either way."
+            ],
+            [
+              "`Object.defineProperty`",
+              "Keeping the new method out of loops",
+              "A plain assignment creates an enumerable property, so `for (const key in ['x'])` also lists `forEach`."
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The `'use strict'` at the top matters more than it looks. In sloppy mode, a function called with `null` as `this` receives the global object instead, so `this == null` never fires. That is why some hand-written polyfills compare `this` with `window`. Strict mode removes the need: `this` arrives exactly as it was passed.\n\nThe order of the first lines also follows the specification: convert `this`, read the length, then check the callback. You can see it with a length getter. `Array.prototype.forEach.call({ get length() { console.log('length'); return 0; } }, null)` logs `length` before it throws."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-calculator'></i> <strong>Why an unsigned shift and not Math.floor</strong>\n\n`>>> 0` is an unsigned right shift by zero bits. It moves nothing, but it forces the value through ToUint32, which yields a whole number from 0 to 2^32 − 1. ES5 defined array lengths that way, so polyfills written against ES5 use it. ES2015 switched to ToLength, which clamps to the range 0 to 2^53 − 1 instead of wrapping. The two agree on ordinary lengths and disagree on a negative one:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "'3' >>> 0;       // 3\n3.9 >>> 0;       // 3: truncated, not rounded\nundefined >>> 0; // 0: a missing length\n-1 >>> 0;        // 4294967295: wrapped, not clamped\n2 ** 32 >>> 0;   // 0\n\nlet calls = 0;\nArray.prototype.forEach.call({ length: -1, 0: 'a' }, () => calls++);\ncalls; // 0 in a current engine, where ToLength turns -1 into 0"
+        },
+        {
+          "type": "text",
+          "text": "The ES5 polyfill calls the callback once for index 0 here, then checks about 4.3 billion missing indexes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>forEach, map, filter and reduce compared</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What differs",
+            "forEach",
+            "map",
+            "filter",
+            "reduce"
+          ],
+          "rows": [
+            [
+              "Returns",
+              "`undefined`",
+              "A new array with the same length",
+              "A new array of the values kept",
+              "The final accumulator"
+            ],
+            [
+              "How the result is built",
+              "Nothing is built",
+              "`A[k] = result` at the same index, so holes stay holes",
+              "The value read before the call is pushed when the callback returns a truthy value, so holes disappear",
+              "`acc = callback(acc, O[k], k, O)`"
+            ],
+            [
+              "Second argument",
+              "thisArg",
+              "thisArg",
+              "thisArg",
+              "The initial value; there is no thisArg"
+            ],
+            [
+              "Extra TypeError",
+              "None",
+              "None",
+              "None",
+              "No initial value and no present element"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The reduce polyfill has the only branch that needs care:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "function reduce(callback /* , initialValue */) {\n  if (this == null) throw new TypeError('Array.prototype.reduce called on null or undefined');\n  var O = Object(this);\n  var len = O.length >>> 0;\n  if (typeof callback !== 'function') throw new TypeError(callback + ' is not a function');\n  var k = 0;\n  var acc;\n  if (arguments.length >= 2) {\n    acc = arguments[1]; // an explicit undefined still counts\n  } else {\n    while (k < len && !(k in O)) k++; // the first present element is the start value\n    if (k >= len) throw new TypeError('Reduce of empty array with no initial value');\n    acc = O[k++];\n  }\n  for (; k < len; k++) {\n    if (k in O) acc = callback(acc, O[k], k, O);\n  }\n  return acc;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Only `arguments.length` can tell `reduce(fn)` from `reduce(fn, undefined)`. A polyfill that tests `initialValue === undefined` never calls `fn` for `['a'].reduce(fn, undefined)`: it takes `'a'` as the start value and returns it, while the built-in calls `fn(undefined, 'a', 0, array)` once. Leading holes are skipped too: `[, , 5, 6].reduce((a, b) => a + b)` is 11, and `[, ,].reduce((a, b) => a + b)` throws."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Try it</strong>\n\nPaste this into a browser console. The built-in forEach follows the same steps, so each line shows what one guard is for:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const indexes = [];\n[1, , 3].forEach((value, index) => indexes.push(index));\nindexes; // [0, 2]: index 1 is a hole, so 1 in the array is false\n\nconst withUndefined = [];\n[1, undefined, 3].forEach((value, index) => withUndefined.push(index));\nwithUndefined; // [0, 1, 2]: undefined is a value, not a hole\n\nArray.prototype.forEach.call('hi', (ch, i, obj) => console.log(ch, i, typeof obj));\n// h 0 object, then i 1 object: Object(this) wrapped the string\n\nconst counter = { total: 0, add(n) { this.total += n; } };\n[1, 2, 3].forEach(counter.add, counter);\ncounter.total; // 6: thisArg became this inside add\n\n[].forEach(null); // TypeError, although there is nothing to visit"
+        },
+        {
+          "type": "text",
+          "text": "To run the polyfill itself in a current browser, rename the property, for example to `forEachPolyfill`, and drop the early return. To practice writing one, try [arrayForEach without touching the prototype](/javascript/coding/js-array-foreach) or [includes, forEach, map and reduce by hand](/javascript/coding/js-includes-and-array-callbacks)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>How to answer it</strong>\n\n- Say what the code is first: a forEach polyfill that follows the specification and installs itself only when the method is missing.\n- Walk the lines in order and give each one its input: null, a primitive, an odd length, a missing callback, a hole, a thisArg.\n- Trace one call aloud, for example `[1, , 3]` with a thisArg.\n- Finish with what changes for map, filter and reduce."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common pitfalls</strong>\n\n- Saying `k in O` checks for `undefined`. It checks whether the index exists: `[undefined]` has an index 0, and the callback runs for it.\n- Saying `Object(this)` copies the array. For an object it returns the same object. It only wraps primitives, and it turns `null` and `undefined` into an empty object, which is why the null check comes first.\n- Calling `>>> 0` rounding. It truncates, and it wraps a negative number to a large one.\n- Writing the method as an arrow function. Its `this` comes from the surrounding code, not from the array: in a module the call throws, and in a classic script `this` is `window`.\n- Installing with `Array.prototype.myForEach = function …`, which makes the method enumerable.\n- Comparing `this` with `window` instead of running in strict mode.\n- Testing `initialValue === undefined` or `initialValue == null` in reduce."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n**\"Why not loop with for...of or Array.from inside the polyfill?\"** Both rely on iterators, which arrived in ES2015, so an engine old enough to lack forEach lacks them too. And `for...of` reads a hole as `undefined`, so it would visit index 1 of `[1, , 3]`.\n\n**\"What happens if the callback changes the array?\"** The length is read once, so elements pushed during the loop are not visited. An element deleted before its turn is skipped, because `k in O` is checked when the loop reaches it. A changed value is seen with its new value.\n\n**\"Can you stop a forEach early?\"** Only by throwing. Use `some`, `every` or a plain `for` loop when you need to stop.\n\n**\"Does forEach wait for an async callback?\"** No. It ignores the promise each call returns, so the loop finishes before any callback resumes. Use `for...of` with `await` for one at a time, or `Promise.all` over `map` for all at once.\n\n**\"Would you ship this today?\"** No. forEach, map, filter and reduce have been in the language since ES5 (2009) and in every browser still in use. Reading the polyfill is the exercise; when a real gap exists, add core-js through the build instead of writing one by hand.\n\n**\"What does a hand-written map still get wrong?\"** The specification creates the result with the array's species, so `class MyArray extends Array` gets a `MyArray` back from `map`, while `new Array(len)` always returns a plain array.\n\nFor how `this` and `.call` work, see [call, apply and bind](/javascript/trivia/js-call-apply-bind); for what strict mode changes, see [what 'use strict' does](/javascript/trivia/js-use-strict-describe)."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-12",
+    "publishedAt": "2026-12-12",
+    "seo": {
+      "title": "Array polyfill explained: Object(this), >>> 0 and k in O",
+      "description": "Interview answer reading a forEach array polyfill line by line: Object(this), length >>> 0, k in O, callback.call, and how map, filter and reduce differ."
+    },
+    "incidentCard": {
+      "title": "Hole or Undefined",
+      "scenario": "A teammate edits the forEach polyfill and replaces if (k in O) with if (O[k] !== undefined), saying the two checks mean the same thing. What changes for [1, , 3] and for [1, undefined, 3]?",
+      "options": [
+        {
+          "id": "nothing-changes",
+          "label": "Nothing changes: a hole reads as undefined, so both checks skip index 1 in both arrays, exactly as the built-in forEach does."
+        },
+        {
+          "id": "skips-a-real-undefined",
+          "label": "Holes are still skipped, but index 1 of [1, undefined, 3] is now skipped too, although the built-in visits it because that index exists."
+        },
+        {
+          "id": "visits-the-hole",
+          "label": "Both arrays now visit index 1, because O[k] reads a hole through the prototype chain and finds a value to pass to the callback."
+        }
+      ],
+      "correctOptionId": "skips-a-real-undefined",
+      "rereadPrompt": "Not quite. k in O asks whether the index exists, not what it holds: [1, undefined, 3] has an index 1 whose value is undefined, so the built-in calls the callback for it. Reread Line by line."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can read an Array method polyfill line by line and say what each guard is for: Object(this), length >>> 0, k in O, callback.call and the TypeError checks.",
+      "tests": [
+        "Why the null check, Object(this) and strict mode belong together",
+        "What length >>> 0 does to odd lengths, and where ES5's ToUint32 and today's ToLength disagree",
+        "Why k in O skips holes but not undefined values, and how map, filter and reduce build their results"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-array-polyfill-read-and-explain.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-array-polyfill-read-and-explain.json",
+      "primaryKeyword": "array polyfill",
+      "searchIntent": "A candidate was shown, or expects to be shown, an Array method polyfill in an interview and wants to know why it uses Object(this), length >>> 0, k in O and callback.call.",
+      "readerPromise": "You can walk through a forEach polyfill line by line, name the input each guard handles, and say how map, filter and reduce polyfills build their results.",
+      "uniqueAngle": "Each line is paired with the input that goes wrong without it, checked in a current engine, including how ES5's ToUint32 and today's ToLength disagree on a negative length.",
+      "factCheckedAt": "2026-12-12",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
+  },
+  {
+    "id": "js-angular-vs-react-vs-vue",
+    "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
+    "description": "Angular is a full framework, React a UI library and Vue a progressive framework. Compare what each decides for you, how each updates the screen, where state lives and what each costs a team, then answer Angular or React with criteria and the cost of your pick.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "frameworks",
+      "react",
+      "angular",
+      "vue",
+      "comparison",
+      "change-detection",
+      "virtual-dom",
+      "signals",
+      "state-management",
+      "frontend-architecture"
+    ],
+    "importance": 3,
+    "companies": [
+      "bloomberg"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>The scenario</strong>\n\nIn a phone screen, the interviewer moves from your projects to theory: what are the differences between the frontend frameworks you have used, and would you prefer Angular or React, and why? There is no correct framework to name. The question checks two things: whether you know how each one works, and whether you can choose with reasons that hold up when the interviewer pushes back. An Angular vs React answer built on taste fails both."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Quick answer</strong>\n\n- **React is a UI library.** A component is a function that returns JSX. When its state changes, React calls it again and changes only the DOM nodes that differ. Routing, data loading and forms come from a framework such as Next.js or React Router, or from libraries the team picks.\n- **Angular is a full framework.** The router, forms, HTTP client, dependency injection and CLI ship as one versioned set, apps are written in TypeScript, and templates are HTML with Angular syntax. Signals tell Angular what changed; new apps have run without zone.js since v21, and components are OnPush by default since v22.\n- **Vue is a progressive framework.** Its core renders HTML-based templates and tracks reactive reads at runtime, and the official Vue Router and Pinia cover routing and shared state.\n- **For \"Angular or React\", answer with criteria:** how long the app will live, how many teams and forms it has, whether server rendering matters, who is on the team and what code already exists. Then pick, and name what the pick costs."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>What each one decides for you</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Concern",
+            "React",
+            "Angular",
+            "Vue"
+          ],
+          "rows": [
+            [
+              "Routing",
+              "A framework (Next.js, React Router) or a library you add",
+              "`@angular/router`",
+              "Vue Router, the official router"
+            ],
+            [
+              "Forms",
+              "Form actions in React 19, or a library",
+              "Reactive, template-driven and signal forms in `@angular/forms`",
+              "`v-model`, or a library"
+            ],
+            [
+              "HTTP and server data",
+              "`fetch`, framework loaders, or a library such as TanStack Query",
+              "`HttpClient`, and `resource` or `httpResource` for signals",
+              "`fetch`, or a library"
+            ],
+            [
+              "Passing values down the tree",
+              "Context",
+              "Dependency injection",
+              "`provide` and `inject`"
+            ],
+            [
+              "Shared app state",
+              "Context with `useReducer`, or a library such as Redux Toolkit or Zustand",
+              "Services that hold signals, or NgRx",
+              "Pinia, maintained by the Vue core team"
+            ],
+            [
+              "Project setup and upgrades",
+              "The framework's CLI, or Vite",
+              "Angular CLI, with `ng update` code migrations",
+              "`create-vue`, built on Vite"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "The more a framework decides, the less a team argues about and the more it has to accept. Angular's choices come made and are upgraded together. A React team assembles its own stack, which fits unusual needs but means no two React codebases look quite alike. Vue sits between: an official router and store, with the rest left open."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-gears'></i> <strong>How each one updates the screen</strong>\n\n- **React re-renders.** A state change calls the component again, and its children too unless they are memoized. React compares the new result with the previous one and touches only the DOM nodes that differ. React Compiler 1.0 (October 2025) adds at build time the memoization teams used to write by hand with `memo`, `useMemo` and `useCallback`.\n- **Angular checks bindings.** Templates compile to instructions that update their own bindings. With zone.js, Angular ran a check after every click, timer or response. A signal read in a template marks that view for checking when the signal changes, so Angular knows when to check and where. Zoneless is the default from v21, and from v22 a component without a `changeDetection` setting is OnPush; `ChangeDetectionStrategy.Eager` is the old check-every-time mode.\n- **Vue tracks reads.** Reactive objects are Proxies, and refs use getters and setters. While a component renders, Vue records which reactive values it read, and a change re-renders only the components that read it. Rendering goes through a virtual DOM that the compiler annotates, so static parts are skipped. Vapor Mode, an opt-in way to compile components without the virtual DOM, ships in Vue 3.6, which is still a release candidate.\n\nThe same search feature built with React hooks, Vue refs and Svelte runes is in [Svelte runes vs React hooks vs Vue refs](/javascript/trivia/js-svelte-runes-vs-react-hooks-vs-vue-refs), and [how Vue differs from React conceptually](/vue/trivia/vue-reactivity-vs-react-concepts) maps one model onto the other."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Templates or JSX, and TypeScript</strong>\n\n- **React** writes markup in JavaScript with JSX: a condition is `&&` or a ternary, and a list is `items.map(...)`. TypeScript is optional and widely used.\n- **Angular** writes HTML templates with bindings and built-in control flow such as `@if` and `@for`. The CLI creates TypeScript projects, and components, inputs and dependency injection are all typed.\n- **Vue** writes HTML-based templates in single-file components, with `v-if` and `v-for`, and supports JSX for teams that want it. Vue itself is written in TypeScript, and `<script setup lang=\"ts\">` gives typed components.\n\nTemplates keep markup close to HTML and give the compiler more to optimize. JSX keeps everything in one language, so a component is just a function you can compose like any other."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-database'></i> <strong>Where state lives, and when a store is needed</strong>\n\nStart each piece of state as close to where it is used as you can: `useState` in React, a signal in an Angular component, a `ref` in Vue. When two siblings need it, move it to their parent. When a whole subtree needs it, provide it: Context in React, a service in Angular's injector, `provide` and `inject` in Vue.\n\nData from the server is a cache, not app state. TanStack Query, framework loaders or Angular's `httpResource` handle loading, errors and refetching, which a store would make you write by hand.\n\nA store earns its place when many distant components change the same data, when you need devtools to see who changed what, or when the update rules are complex enough to want one home. The usual picks are Redux Toolkit or Zustand in React, NgRx in Angular and Pinia in Vue. NgRx and Redux are community projects, not part of Angular or React. Pinia is the store the Vue docs recommend, and Vuex is in maintenance mode. For the Angular side, see [NgRx Store vs local component state](/angular/trivia/ngrx-store-vs-component-state-angular-when-to-use); for React, see [when a React app needs Redux](/react/trivia/react-state-management-redux)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-building'></i> <strong>Team factors</strong>\n\n- **Upgrades.** Angular ships a major release every year from v22; until v22 it shipped one every six months. Each major gets 12 months of active support and 12 of long-term support, and `ng update` applies code migrations. React's current major, 19, came out in December 2024, and minor releases since have added features such as stable View Transitions in 19.3. Vue 2 reached its end of life on December 31, 2023, so an app still on it gets no upstream fixes.\n- **Long-lived code.** Angular's conventions make two Angular codebases look alike, which helps when people move between teams. React codebases differ in their router, data and state choices, so a new hire learns the stack as well as the library.\n- **Hiring.** React was the most used of the three in the 2025 Stack Overflow Developer Survey, with Angular and Vue.js well behind and close to each other. Check job posts in your own market before leaning on that."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>One component in each framework</strong>\n\nThe same small component in each framework shows the template and state differences: a search box that filters a product list."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "// React 19\nimport { useState } from 'react';\n\nexport function ProductFilter({ products }) {\n  const [query, setQuery] = useState('');\n  const visible = products.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));\n  return (\n    <>\n      <input value={query} onChange={(e) => setQuery(e.target.value)} />\n      <ul>\n        {visible.map((p) => (\n          <li key={p.id}>{p.name}</li>\n        ))}\n      </ul>\n    </>\n  );\n}"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "// Angular 22: standalone and OnPush by default\nimport { Component, computed, input, signal } from '@angular/core';\n\n@Component({\n  selector: 'app-product-filter',\n  template: `\n    <input #box [value]=\"query()\" (input)=\"query.set(box.value)\" />\n    <ul>\n      @for (p of visible(); track p.id) {\n        <li>{{ p.name }}</li>\n      }\n    </ul>\n  `,\n})\nexport class ProductFilter {\n  readonly products = input.required<{ id: number; name: string }[]>();\n  readonly query = signal('');\n  readonly visible = computed(() =>\n    this.products().filter((p) => p.name.toLowerCase().includes(this.query().toLowerCase())),\n  );\n}"
+        },
+        {
+          "type": "code",
+          "language": "vue",
+          "code": "<!-- Vue 3.5 -->\n<script setup>\nimport { computed, ref } from 'vue';\n\nconst props = defineProps({ products: Array });\nconst query = ref('');\nconst visible = computed(() =>\n  props.products.filter((p) => p.name.toLowerCase().includes(query.value.toLowerCase())),\n);\n</script>\n\n<template>\n  <input v-model=\"query\" />\n  <ul>\n    <li v-for=\"p in visible\" :key=\"p.id\">{{ p.name }}</li>\n  </ul>\n</template>"
+        },
+        {
+          "type": "text",
+          "text": "React recomputes `visible` on every render unless React Compiler or `useMemo` memoizes it; Angular's and Vue's `computed` recompute only when a value they read changes."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>How to answer \"Angular or React, and why\"</strong>\n\n1. Turn the question into criteria: how long the app lives, how many teams and forms it has, whether server rendering and search traffic matter, what the team knows and what code already exists.\n2. Say which framework those criteria favour, in two or three sentences.\n3. Name the cost of your pick and how you would contain it.\n4. If the question left the team or the product open, ask; the answer may change.\n\nA sample answer: \"It depends on the product, so here are my criteria. For a long-lived internal app with many forms and several teams, I'd lean Angular: the router, forms, HTTP and dependency injection come as one versioned set with migrations, and the conventions keep teams consistent. The cost is a steeper start for people new to dependency injection and RxJS. For a public, content-heavy site where server rendering and hiring matter most, I'd lean React with a framework such as Next.js; the cost is that we choose and maintain our own data and state libraries. With an existing codebase, I'd keep its framework and fix the specific pain instead.\""
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Situation",
+            "Lean",
+            "Why",
+            "Cost to name"
+          ],
+          "rows": [
+            [
+              "A back-office app with dozens of forms, several teams and years of life",
+              "Angular",
+              "Forms, router, HTTP and dependency injection in one set, `ng update` migrations, one structure across teams",
+              "A slower start for people new to dependency injection and RxJS"
+            ],
+            [
+              "A public site with many pages, server rendering and search traffic",
+              "React with Next.js, or Vue with Nuxt",
+              "Server rendering handled by the framework, and a large ecosystem",
+              "The team picks and maintains its own data and state libraries"
+            ],
+            [
+              "Interactive widgets added to server-rendered pages",
+              "Vue",
+              "Can be adopted one page or widget at a time",
+              "Two rendering approaches side by side until the move ends"
+            ],
+            [
+              "An existing app that works",
+              "Its current framework",
+              "A rewrite stops feature work and rarely pays back on its own",
+              "Name the concrete pain you would fix instead"
+            ]
+          ],
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common pitfalls</strong>\n\n- Answering with taste. \"I just like React more\" says nothing about how you decide.\n- Quoting facts from before signals. \"Angular checks the whole app after every event\" describes zone.js; zoneless is the default from v21 and OnPush from v22.\n- Saying the virtual DOM makes React fast. It is a way to find what changed, not a speed guarantee; Angular has none, and Vue's Vapor Mode drops it.\n- Making speed claims without a measurement or a cited benchmark.\n- Calling NgRx or Redux part of Angular or React, or Vuex the current Vue store.\n- Ignoring the team and the code that already exist."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>Likely follow-ups</strong>\n\n**\"Is the virtual DOM faster than updating the DOM directly?\"** Not by itself. It is a way to work out what changed after a component runs again. Svelte, Solid and Vue's Vapor Mode update the DOM nodes that depend on a changed value without diffing a tree, and Angular checks the bindings of the views a signal marked. How fast an app feels depends more on how much code runs again than on the diff.\n\n**\"What did signals change in Angular?\"** They tell Angular which views depend on a value, which made zone.js unnecessary: new apps are zoneless from v21, and components are OnPush by default from v22. Code that changed a plain field from a timer or a callback and relied on zone.js to refresh the view now needs a signal or `markForCheck()`.\n\n**\"Would you migrate an app from one to the other?\"** Rarely, and never all at once. If it is worth it, move one route or one micro-frontend at a time behind a shared shell, and keep shipping features while it runs.\n\n**\"How do two distant components share state in each?\"** A Context provider in React, a service provided in Angular's injector, and `provide` and `inject` or a Pinia store in Vue. Reach for a store library when the update rules get complex.\n\n**\"Where do Svelte and Solid fit?\"** They update only the DOM nodes that depend on a changed value, with no virtual DOM; the Svelte runes comparison linked above shows the same feature in Svelte, React and Vue."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-12",
+    "publishedAt": "2026-12-12",
+    "seo": {
+      "title": "Angular vs React vs Vue: interview answer with criteria",
+      "description": "Interview answer comparing Angular, React and Vue: what each one decides, how each updates the screen, where state lives, and how to pick with criteria."
+    },
+    "incidentCard": {
+      "title": "Stale Value After a Timer",
+      "scenario": "In a new Angular 22 app, a teammate's component sets a plain count field inside a setTimeout callback, and the template never shows the new value. Nothing else in the component changes. What is going on?",
+      "options": [
+        {
+          "id": "templates-cannot-read-timer-fields",
+          "label": "Templates cannot read a field that a timer callback changes; the value has to move into an injectable service before Angular can display it."
+        },
+        {
+          "id": "virtual-dom-skips-timers",
+          "label": "Angular diffs its virtual DOM only after user events, so timer changes are skipped; calling detectChanges on the root after each timer fixes it."
+        },
+        {
+          "id": "zoneless-and-onpush",
+          "label": "The app runs without zone.js and the component is OnPush by default, so nothing asks Angular to check it; a signal or markForCheck fixes it."
+        }
+      ],
+      "correctOptionId": "zoneless-and-onpush",
+      "rereadPrompt": "Not quite. Angular has no virtual DOM, and templates can read any field. A new v22 app runs without zone.js and its components default to OnPush, so a plain field changed in a timer schedules no check. Reread How each one updates the screen."
+    },
+    "interviewFocus": {
+      "summary": "This JavaScript interview question tests whether you can compare Angular, React and Vue on how they work rather than on taste, and answer Angular or React with criteria and the cost of your pick.",
+      "tests": [
+        "What a library and a framework each decide for you: routing, forms, HTTP, dependency injection and shared state",
+        "How React re-renders, how Angular checks bindings with signals, zoneless and OnPush, and how Vue tracks reads",
+        "How to turn Angular or React into criteria, make a pick and name what it costs"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-angular-vs-react-vs-vue.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-angular-vs-react-vs-vue.json",
+      "primaryKeyword": "angular vs react",
+      "searchIntent": "A candidate expects a theory question comparing frontend frameworks, often phrased as Angular vs React and why, and wants an answer built on how the frameworks work rather than on preference.",
+      "readerPromise": "You can explain what Angular, React and Vue each decide for you, how each one updates the screen, where state lives in each, and give a criteria-based answer to Angular or React, with the cost of your pick.",
+      "uniqueAngle": "Current to Angular 22, React 19.3 and Vue 3.5: zoneless by default from v21 and OnPush by default from v22, React Compiler 1.0, and Vapor Mode still in a release candidate, plus a scripted answer that names the cost of the pick.",
+      "factCheckedAt": "2026-12-12",
       "reviewedBy": "FrontendAtlas editorial"
     }
   }

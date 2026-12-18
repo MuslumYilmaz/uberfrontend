@@ -1,0 +1,159 @@
+{
+  "contentId": "js-array-polyfill-read-and-explain",
+  "tech": "javascript",
+  "query": "array polyfill",
+  "reviewedAt": "2026-12-12",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": false,
+    "greatFrontendReasonIfOmitted": "A site-restricted search on 2026-12-12 found GreatFrontEnd's quiz What are JavaScript polyfills for? (what polyfills are and when to load them), its premium Array.prototype.map coding task (write the method) and blog posts whose sample map skips holes with an in check. None of the results reads an existing polyfill line by line or covers Object(this) or length >>> 0, which is the question this page answers. greatfrontend.com refuses automated fetches from this machine (HTTP 429), so the pages could not be read; they are left out rather than judged from search snippets."
+  },
+  "competitors": [
+    {
+      "label": "MDN: Array.prototype.forEach()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach",
+      "category": "canonical_docs",
+      "selectionReason": "The reference that states the forEach behaviour a polyfill has to copy (holes, thisArg, array-likes, no early exit) and the page polyfill answers are checked against; it was last modified on 2026-10-26.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "MDN is the authority on what forEach does and shows more everyday uses than our page, so realWorldUseCases stays a tie. It shows no polyfill code and sends readers to core-js and es-shims, while ours shows the polyfill, the reduce branch and a console check for each guard. Ours also answers the questions a reader of polyfill code asks: why the null check needs strict mode, why the length is read before the callback check, and how ES5's ToUint32 differs from ToLength.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Paste this into a browser console. The built-in forEach follows the same steps, so each line shows what one guard is for",
+          "To run the polyfill itself in a current browser, rename the property"
+        ],
+        "followUpConfusion": [
+          "In sloppy mode, a function called with `null` as `this` receives the global object instead",
+          "The order of the first lines also follows the specification: convert `this`, read the length, then check the callback."
+        ]
+      },
+      "theirStrengths": [
+        "States the behaviour precisely: the callback runs only for indexes that have assigned values, thisArg sets this, and forEach.call works on array-like objects.",
+        "Covers practical cautions our page treats only as follow-ups: there is no way to stop early except throwing, and forEach does not wait for promises returned by an async callback."
+      ],
+      "theirGaps": [
+        "No polyfill code: the page links to core-js and es-shims instead.",
+        "Does not explain Object(this), length >>> 0, the TypeError checks or their order, and says nothing about reduce or how map and filter build their results."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Shows forEach on array-like objects through call, on sparse arrays and with thisArg, and warns that async callbacks are not awaited. These are everyday uses, wider than our interview reading scenario."
+        ],
+        "actionableExamples": [
+          "Has short examples of calling forEach, but no polyfill and nothing that shows why a polyfill line exists; the polyfill section is two links."
+        ],
+        "followUpConfusion": [
+          "Answers the stop-early and async questions, but not the questions about polyfill lines: Object(this), >>> 0, strict mode, the order of the checks or the reduce initial value."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add one line to Try it that calls forEach on an array-like object such as { length: 2, 0: 'a', 1: 'b' }, next to the string example, since MDN shows array-likes and our page shows only a string."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "HackerNoon: Polyfill This! Flat, Map, Filter & Reduce, the Hard Way",
+      "url": "https://hackernoon.com/polyfill-this-flat-map-filter-and-reduce-the-hard-way",
+      "category": "tutorial_reference",
+      "selectionReason": "A recent (2025-08-06) walkthrough that writes four Array method polyfills with hole checks and thisArg, the closest tutorial to the code an interviewer would show.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The walkthrough writes map, filter and reduce in full, which our page describes in a table, so actionableExamples stays a tie. It gives no context for when a polyfill is needed or what to ship, while ours says when to reach for core-js instead. It also explains none of its own guards, and its code returns Error objects instead of throwing them, while ours gives each line the input it exists for.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "Reading the polyfill is the exercise; when a real gap exists, add core-js through the build instead of writing one by hand."
+        ],
+        "followUpConfusion": [
+          "It checks whether the index exists",
+          "It truncates, and it wraps a negative number to a large one."
+        ]
+      },
+      "theirStrengths": [
+        "Full code for flat, map, filter and reduce, with an in check that skips holes in map, filter and reduce.",
+        "Detects a reduce initial value with arguments.length, the correct test."
+      ],
+      "theirGaps": [
+        "The null and callback checks return new Error(...) instead of throwing, the callback check's message says Not an array, and the empty reduce throws a plain Error rather than a TypeError.",
+        "No Object(this) or length >>> 0, methods installed by plain assignment, and none of the in checks is explained.",
+        "The flat polyfill has no default depth: called with no argument it does not flatten, although its comment says the default depth is 1."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "A code walkthrough with example outputs; it does not say when a polyfill is needed, how to load one or what an interviewer is checking."
+        ],
+        "actionableExamples": [
+          "Four complete polyfills with usage examples, including map and filter, which our page covers in a comparison table rather than in code; the error handling in that code does not match the built-ins."
+        ],
+        "followUpConfusion": [
+          "Explains none of its guards and never mentions holes, strict mode, array-likes or the order of the checks."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add the map and filter polyfill loops as one short code block under the comparison table, so the table's How the result is built row has code to point at."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "DEV Community: Javascript Polyfills: forEach, map, filter and reduce",
+      "url": "https://dev.to/shraddha319/javascript-polyfills-foreach-map-filter-and-reduce-1016",
+      "category": "interview_prep",
+      "selectionReason": "An interview-prep post (2021-10-23) that writes the same four polyfills with TypeError checks and thisArg, the version candidates often memorize.",
+      "verdicts": {
+        "realWorldUseCases": "tie",
+        "actionableExamples": "ours",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "The post frames polyfills for interviews and motivates its this check with a standalone call, so realWorldUseCases stays a tie. Its code visits holes and treats a null or undefined initial value as missing, while ours has runnable checks that show the built-in skipping holes and counting an explicit undefined. Ours also explains the strict-mode reason behind the window comparison it uses.",
+      "ourEvidence": {
+        "actionableExamples": [
+          "Trace one call aloud, for example `[1, , 3]` with a thisArg.",
+          "The value read before the call is pushed when the callback returns a truthy value, so holes disappear"
+        ],
+        "followUpConfusion": [
+          "That is why some hand-written polyfills compare `this` with `window`. Strict mode removes the need",
+          "An element deleted before its turn is skipped"
+        ]
+      },
+      "theirStrengths": [
+        "All four methods throw a TypeError for a missing callback and pass thisArg with call in forEach, map and filter.",
+        "Explains the standalone-call case that the this check is for."
+      ],
+      "theirGaps": [
+        "Loops with this.length and this[i] and no in check, so holes are visited; no Object(this) or >>> 0.",
+        "Treats initialValue == null as no initial value, so reduce(fn, undefined) and reduce(fn, null) behave like reduce(fn), and an array whose first element is null or undefined throws when no initial value is given.",
+        "Compares this with window instead of using strict mode, and installs the methods by plain assignment."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Presents the four polyfills as an interview topic and says why the this check exists (a standalone call gets window in sloppy mode, undefined in strict mode)."
+        ],
+        "actionableExamples": [
+          "Code for all four methods, but it differs from the built-ins on holes and on an explicit undefined or null initial value, and there are no checks a reader can run to see the difference."
+        ],
+        "followUpConfusion": [
+          "Does not discuss holes, array-likes or strings, the order of the checks, or the ES5 and ES2015 length rules."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [
+          "Add a detached call such as const each = [].forEach; each(fn) to the strict-mode paragraph as the everyday way this arrives as undefined, which is the case the post uses to motivate its check."
+        ],
+        "actionableExamples": [],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

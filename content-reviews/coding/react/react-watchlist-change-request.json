@@ -1,0 +1,56 @@
+{
+  "id": "react-watchlist-change-request",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "aea58298c0d5dd32a6ba9887ed9d1434a73c6791d123775416e5b3ceab75f188",
+  "pageHash": "997e3205ff4c9b296e63607e173b1e9fa9b542ada653a70ae7a64801b2955902",
+  "checksHash": "2b5054bc3c21635fead0ff4f461f618986c0e61da1e79790a4d2e2b55ffb1fda",
+  "reviewedAt": "2026-12-14",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner ended the fix rounds on 2026-12-14. A4: a load that keeps the last repeat instead of the first and a search built on an unescaped RegExp stay untested. B4: no check tells a first repeat from a last one.",
+    "B4": "Owner ended the fix rounds on 2026-12-14. A4: a load that keeps the last repeat instead of the first and a search built on an unescaped RegExp stay untested. B4: no check tells a first repeat from a last one."
+  }
+}

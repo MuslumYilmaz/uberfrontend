@@ -1,0 +1,133 @@
+{
+  "questionId": "react-endpoint-slider-comments-votes",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport interface Photo {\n  id: string;\n  caption: string;\n  src: string;\n}\n\nexport interface Comment {\n  id: string;\n  text: string;\n  /** The votes of everyone else, as the server counts them. */\n  score: number;\n}\n\nexport type Scenario = 'normal' | 'slow' | 'fails-once' | 'empty';\n\n/** How long autoplay shows each photo. Shortened for the preview; a real slider would wait about 3 seconds. */\nexport const AUTOPLAY_MS = 600;\n\nfunction dish(plate: string, food: string, garnish: string): string {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 320\"><rect width=\"480\" height=\"320\" fill=\"#f4efe6\"/><circle cx=\"240\" cy=\"160\" r=\"120\" fill=\"${plate}\"/><circle cx=\"240\" cy=\"160\" r=\"84\" fill=\"${food}\"/><circle cx=\"205\" cy=\"135\" r=\"16\" fill=\"${garnish}\"/><circle cx=\"270\" cy=\"182\" r=\"12\" fill=\"${garnish}\"/></svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\n\nconst PHOTOS: Photo[] = [\n  { id: 'p1', caption: 'Tomato soup with basil', src: dish('#ffffff', '#d9482b', '#3f8f3a') },\n  { id: 'p2', caption: 'Green salad with seeds', src: dish('#e8eef2', '#7fb04a', '#e3c16f') },\n  { id: 'p3', caption: 'Lemon pasta', src: dish('#ffffff', '#f2d16b', '#f7f1c4') },\n  { id: 'p4', caption: 'Dumplings in a steamer', src: dish('#c99a5b', '#f3ead8', '#5e8c3a') },\n  { id: 'p5', caption: 'Grilled corn', src: dish('#2f3437', '#f0b429', '#8a5a2b') },\n  { id: 'p6', caption: 'Berry tart', src: dish('#ffffff', '#c98a4b', '#6b2d5c') },\n];\n\n/** Each photo's comments in posting order, oldest first. */\nconst COMMENTS: Record<string, Comment[]> = {\n  p1: [\n    { id: 'c1', text: 'The basil makes it.', score: 2 },\n    { id: 'c2', text: 'Needs more pepper.', score: 0 },\n  ],\n  p2: [{ id: 'c3', text: 'Crunchy and fresh.', score: 1 }],\n  p3: [],\n  p4: [\n    { id: 'c4', text: 'Best dumplings in town.', score: 3 },\n    { id: 'c5', text: 'A bit too doughy.', score: 1 },\n    { id: 'c6', text: 'Good with chili oil.', score: 3 },\n    { id: 'c7', text: 'The steamer looks great.', score: 0 },\n  ],\n  p5: [{ id: 'c8', text: 'Smoky and sweet.', score: 1 }],\n  p6: [],\n};\n\n/** Given: what the request log shows. Nothing in your code needs to read or write it. */\ntype Log = { lines: string[]; version: number; listeners: Set<() => void> };\nconst log: Log = { lines: [], version: 0, listeners: new Set() };\nfunction logChanged() {\n  log.version += 1;\n  log.listeners.forEach((listener) => listener());\n}\n\ntype Handler = (method: string, path: string, body: string) => Promise<Response>;\n\n/**\n * Given: a fake server for one scenario. GET /api/photos takes 250 ms, a photo's comments 150 ms, and a POST 250 ms.\n * Slow makes the first photo's comments take 900 ms. Fails once answers the first GET /api/photos with a 500 and\n * an error body. Empty has no photos. A POST whose text contains \"fail\" is answered with a 500.\n */\nfunction createPhotoServer(scenario: Scenario): Handler {\n  const comments: Record<string, Comment[]> = Object.fromEntries(Object.entries(COMMENTS).map(([id, list]) => [id, list.map((comment) => ({ ...comment }))]));\n  let photoCalls = 0;\n  let saved = 0;\n  const json = (status: number, body: unknown, ms: number) =>\n    new Promise<Response>((resolve) => {\n      window.setTimeout(() => resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })), ms);\n    });\n  return (method, path, body) => {\n    log.lines = [...log.lines, `${method} ${path}`];\n    logChanged();\n    if (method === 'GET' && path === '/api/photos') {\n      photoCalls += 1;\n      if (scenario === 'fails-once' && photoCalls === 1) return json(500, { error: 'Server error' }, 250);\n      return json(200, scenario === 'empty' ? [] : PHOTOS, 250);\n    }\n    const match = path.match(/^\\/api\\/photos\\/([^/]+)\\/comments$/);\n    if (!match || !comments[match[1]]) return json(404, { error: 'Not found' }, 100);\n    const id = match[1];\n    if (method === 'GET') return json(200, comments[id], scenario === 'slow' && id === 'p1' ? 900 : 150);\n    if (method === 'POST') {\n      const text = String(JSON.parse(body || '{}').text ?? '').trim();\n      if (!text || /fail/i.test(text)) return json(500, { error: 'Could not save' }, 250);\n      saved += 1;\n      const comment = { id: `srv-${saved}`, text, score: 0 };\n      comments[id] = [...comments[id], comment];\n      return json(201, comment, 250);\n    }\n    return json(405, { error: 'Method not allowed' }, 100);\n  };\n}\n\nlet server = createPhotoServer('normal');\nfunction switchServer(scenario: Scenario) {\n  server = createPhotoServer(scenario);\n  log.lines = [];\n  logChanged();\n}\n\n/** Given: fetch answers /api/ paths from the fake server. The preview has no network, so any other URL fails. */\nwindow.fetch = (input: RequestInfo | URL, init?: RequestInit) => {\n  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;\n  const path = url.startsWith(window.location.origin) ? url.slice(window.location.origin.length) : url;\n  if (!path.startsWith('/api/')) return Promise.reject(new TypeError(`No network in this preview: ${url}`));\n  return server((init?.method ?? 'GET').toUpperCase(), path, typeof init?.body === 'string' ? init.body : '');\n};\n\n/** Given helper: GETs a path and resolves with its JSON body. */\nexport function getJson<T>(path: string): Promise<T> {\n  return fetch(path).then((response) => {\n    if (!response.ok) throw new Error(`GET ${path} failed with ${response.status}`);\n    return response.json();\n  });\n}\n\nconst subscribe = (listener: () => void) => {\n  log.listeners.add(listener);\n  return () => {\n    log.listeners.delete(listener);\n  };\n};\nconst readVersion = () => log.version;\n\ntype LoadStatus = 'loading' | 'ready' | 'failed';\ntype Reaction = 'like' | 'dislike';\ntype ShownComment = Comment & { pending?: true };\n\nconst REACTIONS_KEY = 'photo-reactions';\n\nfunction readReactions(): Record<string, Reaction> {\n  try {\n    const parsed: unknown = JSON.parse(window.localStorage.getItem(REACTIONS_KEY) ?? '{}');\n    return parsed && typeof parsed === 'object' ? (parsed as Record<string, Reaction>) : {};\n  } catch {\n    return {};\n  }\n}\n\n/** Highest score first; equal scores keep posting order. */\nfunction rank(comments: ShownComment[], votes: Record<string, 1 | -1>) {\n  return comments\n    .map((comment, order) => ({ comment, order, score: comment.score + (votes[comment.id] ?? 0) }))\n    .sort((a, b) => b.score - a.score || a.order - b.order);\n}\n\nexport function PhotoSlider() {\n  const [photos, setPhotos] = useState<Photo[]>([]);\n  const [status, setStatus] = useState<LoadStatus>('loading');\n  const [attempt, setAttempt] = useState(0);\n  const [index, setIndex] = useState(0);\n  const [comments, setComments] = useState<Record<string, ShownComment[]>>({});\n  const requested = useRef(new Set<string>());\n  const [draft, setDraft] = useState('');\n  const [postError, setPostError] = useState<string | null>(null);\n  const nextTemp = useRef(1);\n  const [votes, setVotes] = useState<Record<string, 1 | -1>>({});\n  const [topOnly, setTopOnly] = useState(false);\n  const [reactions, setReactions] = useState<Record<string, Reaction>>(readReactions);\n  const [playing, setPlaying] = useState(false);\n  const [typing, setTyping] = useState(false);\n\n  // Part 1: the photo list, and again after Retry.\n  useEffect(() => {\n    let current = true;\n    getJson<Photo[]>('/api/photos').then(\n      (list) => {\n        if (!current) return;\n        setPhotos(list);\n        setIndex(0);\n        setStatus('ready');\n      },\n      () => {\n        if (current) setStatus('failed');\n      },\n    );\n    return () => {\n      current = false;\n    };\n  }, [attempt]);\n\n  const last = photos.length - 1;\n  const photo = status === 'ready' ? photos[index] : undefined;\n  const photoId = photo?.id;\n\n  // Part 2: a photo's comments load the first time it shows and are kept by photo id, so a late answer lands under\n  // its own photo and coming back needs no request.\n  useEffect(() => {\n    if (!photoId || requested.current.has(photoId)) return;\n    requested.current.add(photoId);\n    getJson<Comment[]>(`/api/photos/${photoId}/comments`).then(\n      (list) => setComments((all) => ({ ...all, [photoId]: [...list, ...(all[photoId] ?? [])] })),\n      () => requested.current.delete(photoId),\n    );\n  }, [photoId]);\n\n  // Part 4: autoplay moves on one photo at a time, waits while the comment box has focus, and stops on the last one.\n  useEffect(() => {\n    if (!playing || typing || index >= last) return undefined;\n    const timer = window.setTimeout(() => {\n      setIndex(index + 1);\n      if (index + 1 >= last) setPlaying(false);\n    }, AUTOPLAY_MS);\n    return () => window.clearTimeout(timer);\n  }, [playing, typing, index, last]);\n\n  const go = (to: number) => setIndex(Math.max(0, Math.min(last, to)));\n\n  const onKeyDown = (event: React.KeyboardEvent) => {\n    if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      go(index + 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      go(index - 1);\n    }\n  };\n\n  const retry = () => {\n    setStatus('loading');\n    setAttempt((count) => count + 1);\n  };\n\n  const react = (id: string, choice: Reaction) => {\n    const next = { ...reactions };\n    if (next[id] === choice) delete next[id];\n    else next[id] = choice;\n    setReactions(next);\n    window.localStorage.setItem(REACTIONS_KEY, JSON.stringify(next));\n  };\n\n  const vote = (id: string, value: 1 | -1) => setVotes((all) => ({ ...all, [id]: value }));\n\n  const post = (event: React.FormEvent) => {\n    event.preventDefault();\n    const text = draft.trim();\n    if (!photoId || !text) return;\n    const target = photoId;\n    const tempId = `tmp-${nextTemp.current}`;\n    nextTemp.current += 1;\n    setDraft('');\n    setPostError(null);\n    setComments((all) => ({ ...all, [target]: [...(all[target] ?? []), { id: tempId, text, score: 0, pending: true }] }));\n    fetch(`/api/photos/${target}/comments`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ text }),\n    })\n      .then((response) => {\n        if (!response.ok) throw new Error(`POST failed with ${response.status}`);\n        return response.json() as Promise<Comment>;\n      })\n      .then(\n        (saved) => setComments((all) => ({ ...all, [target]: (all[target] ?? []).map((comment) => (comment.id === tempId ? saved : comment)) })),\n        () => {\n          setComments((all) => ({ ...all, [target]: (all[target] ?? []).filter((comment) => comment.id !== tempId) }));\n          setPostError('Could not post.');\n        },\n      );\n  };\n\n  if (status === 'loading') {\n    return (\n      <section className=\"photo-slider\">\n        <p className=\"loading\" role=\"status\">\n          Loading photos…\n        </p>\n      </section>\n    );\n  }\n  if (status === 'failed') {\n    return (\n      <section className=\"photo-slider\">\n        <div className=\"load-failed\" role=\"alert\">\n          <p className=\"error\">Could not load photos.</p>\n          <button type=\"button\" className=\"retry\" onClick={retry}>\n            Retry\n          </button>\n        </div>\n      </section>\n    );\n  }\n  if (!photo) {\n    return (\n      <section className=\"photo-slider\">\n        <p className=\"empty\">No photos yet.</p>\n      </section>\n    );\n  }\n\n  const list = comments[photo.id];\n  const ranked = list ? rank(list, votes) : [];\n  const shown = topOnly ? ranked.slice(0, 3) : ranked;\n  const reaction = reactions[photo.id];\n\n  return (\n    <section className=\"photo-slider\">\n      <div className=\"slider\" role=\"group\" aria-roledescription=\"carousel\" aria-label=\"Dish photos\" tabIndex={0} onKeyDown={onKeyDown}>\n        <img className=\"slide-image\" src={photo.src} alt={photo.caption} width={480} height={320} />\n        <p className=\"slide-caption\">{photo.caption}</p>\n        <div className=\"slide-controls\">\n          <button type=\"button\" className=\"prev\" onClick={() => go(index - 1)} disabled={index === 0}>\n            Previous\n          </button>\n          <p className=\"slide-counter\" aria-live=\"polite\">\n            Photo {index + 1} of {photos.length}\n          </p>\n          <button type=\"button\" className=\"next\" onClick={() => go(index + 1)} disabled={index === last}>\n            Next\n          </button>\n          <button type=\"button\" className=\"autoplay\" onClick={() => setPlaying((on) => !on && index < last)}>\n            {playing ? 'Pause' : 'Play'}\n          </button>\n        </div>\n        <div className=\"reactions\">\n          <button type=\"button\" className=\"like\" aria-pressed={reaction === 'like'} onClick={() => react(photo.id, 'like')}>\n            Like\n          </button>\n          <button type=\"button\" className=\"dislike\" aria-pressed={reaction === 'dislike'} onClick={() => react(photo.id, 'dislike')}>\n            Dislike\n          </button>\n        </div>\n      </div>\n      <section className=\"comments\" aria-label=\"Comments\">\n        <div className=\"comments-header\">\n          <h2>Comments</h2>\n          <label className=\"top-label\">\n            <input type=\"checkbox\" className=\"top-only\" checked={topOnly} onChange={(event) => setTopOnly(event.target.checked)} />\n            Top 3 only\n          </label>\n        </div>\n        {!list && <p className=\"comments-loading\">Loading comments…</p>}\n        {list && list.length === 0 && <p className=\"no-comments\">No comments yet.</p>}\n        <ul className=\"comment-list\">\n          {shown.map(({ comment, score }) => (\n            <li key={comment.id} className={comment.pending ? 'comment pending' : 'comment'}>\n              <span className=\"comment-text\">{comment.text}</span>\n              <span className=\"comment-score\">{score}</span>\n              <button type=\"button\" className=\"vote-up\" aria-label=\"Vote up\" aria-pressed={votes[comment.id] === 1} onClick={() => vote(comment.id, 1)}>\n                ▲\n              </button>\n              <button type=\"button\" className=\"vote-down\" aria-label=\"Vote down\" aria-pressed={votes[comment.id] === -1} onClick={() => vote(comment.id, -1)}>\n                ▼\n              </button>\n            </li>\n          ))}\n        </ul>\n        {postError && (\n          <p className=\"post-error\" role=\"alert\">\n            {postError}\n          </p>\n        )}\n        <form className=\"comment-form\" onSubmit={post}>\n          <input\n            className=\"comment-input\"\n            aria-label=\"Add a comment\"\n            placeholder=\"Add a comment\"\n            value={draft}\n            onChange={(event) => setDraft(event.target.value)}\n            onFocus={() => setTyping(true)}\n            onBlur={() => setTyping(false)}\n          />\n          <button type=\"submit\" className=\"post\">\n            Post\n          </button>\n        </form>\n      </section>\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['normal', 'Normal'],\n  ['slow', 'Slow'],\n  ['fails-once', 'Fails once'],\n  ['empty', 'Empty'],\n];\n\n/** Given: the scenario switch and the request log. Each scenario gets a new server and a new slider. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  useSyncExternalStore(subscribe, readVersion);\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Dish photos</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select\n            className=\"scenario\"\n            value={scenario}\n            onChange={(event) => {\n              const next = event.target.value as Scenario;\n              switchServer(next);\n              setScenario(next);\n            }}\n          >\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <PhotoSlider key={scenario} />\n      <section className=\"requests\" aria-label=\"Requests\">\n        <h2>Requests</h2>\n        <p className=\"list-requests\">Photo list requests: {log.lines.filter((line) => line === 'GET /api/photos').length}</p>\n        <ol className=\"request-log\">\n          {log.lines.map((line, index) => (\n            <li key={index}>{line}</li>\n          ))}\n        </ol>\n      </section>\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-ok-check",
+          "title": "The fixed helper treats an error status as a failure",
+          "anchor": {
+            "lineStart": 119,
+            "lineEnd": 119,
+            "snippet": "if (!response.ok) throw new Error(`GET ${path} failed with ${response.status}`);"
+          },
+          "why": "fetch resolves for a 500 too. Without the check, the error body becomes the photo list, so the screen shows a broken slider or an empty state instead of the error with its Retry.",
+          "alternative": "Check the shape of the data instead, such as Array.isArray.",
+          "tradeoff": "A shape check catches this body but not an error that happens to look like data; the status says what happened."
+        },
+        {
+          "id": "n2-attempt",
+          "title": "Retry bumps an attempt counter",
+          "anchor": {
+            "lineStart": 228,
+            "lineEnd": 228,
+            "snippet": "setAttempt((count) => count + 1);"
+          },
+          "why": "The load lives in one effect that depends on attempt, so Retry runs it once more: exactly one request, with the same cancel flag as the first load.",
+          "alternative": "Call getJson again from the Retry handler.",
+          "tradeoff": "Two places now load the list, and each needs its own handling of a late answer."
+        },
+        {
+          "id": "n3-request-once",
+          "title": "Comments are requested once per photo",
+          "anchor": {
+            "lineStart": 196,
+            "lineEnd": 196,
+            "snippet": "if (!photoId || requested.current.has(photoId)) return;"
+          },
+          "why": "A ref of requested ids answers \"already asked?\" at once, before the answer is in, so going back and forth never sends a second request, even when the first answer arrived after you moved on.",
+          "alternative": "Check whether comments[photoId] is filled.",
+          "tradeoff": "That is empty until the answer arrives, so quick back-and-forth would request again."
+        },
+        {
+          "id": "n4-keyed-by-id",
+          "title": "Each answer is stored under the photo it was asked for",
+          "anchor": {
+            "lineStart": 199,
+            "lineEnd": 199,
+            "snippet": "(list) => setComments((all) => ({ ...all, [photoId]: [...list, ...(all[photoId] ?? [])] })),"
+          },
+          "why": "The photo id is captured when the request starts, so a slow answer for the first photo fills the first photo's list even while the second is shown. Pending posts made before the answer are kept after the server's list.",
+          "alternative": "One comments list for whatever photo is shown.",
+          "tradeoff": "The last answer to arrive wins, which shows the first photo's comments under the second."
+        },
+        {
+          "id": "n5-pending",
+          "title": "A post shows at once as pending",
+          "anchor": {
+            "lineStart": 250,
+            "lineEnd": 250,
+            "snippet": "{ id: tempId, text, score: 0, pending: true }"
+          },
+          "why": "The user sees the comment right away. A temporary id lets the answer find it to swap in the saved comment or take it out.",
+          "alternative": "Add the comment when the server answers.",
+          "tradeoff": "Simpler, but the box clears and nothing appears for the length of the request."
+        },
+        {
+          "id": "n6-rollback",
+          "title": "A refused post is taken back with a message",
+          "anchor": {
+            "lineStart": 264,
+            "lineEnd": 264,
+            "snippet": "setPostError('Could not post.');"
+          },
+          "why": "The pending comment is removed by its temporary id and the message explains why it vanished.",
+          "alternative": "Leave it marked as failed with a resend button.",
+          "tradeoff": "Kinder for long texts, but it needs a failed state and a retry path for each comment."
+        },
+        {
+          "id": "n7-save-reactions",
+          "title": "Every like change is saved in full",
+          "anchor": {
+            "lineStart": 236,
+            "lineEnd": 236,
+            "snippet": "window.localStorage.setItem(REACTIONS_KEY, JSON.stringify(next));"
+          },
+          "why": "Saving the whole map after each click keeps storage and state the same, so a choice on the second photo keeps the first photo's choice in storage, and the lazy initial state reads it back on mount.",
+          "alternative": "Save in an effect on reactions.",
+          "tradeoff": "The effect also runs on mount and writes back what it just read; harmless, but writing in the handler says when it happens."
+        },
+        {
+          "id": "n8-vote-state",
+          "title": "A vote is a value, not an increment",
+          "anchor": {
+            "lineStart": 239,
+            "lineEnd": 239,
+            "snippet": "const vote = (id: string, value: 1 | -1) => setVotes((all) => ({ ...all, [id]: value }));"
+          },
+          "why": "One person has at most one vote per comment. Setting 1 or -1 makes a double click land on the same value instead of counting twice, and switching from up to down moves the score by two.",
+          "alternative": "Add one to a counter per click.",
+          "tradeoff": "Every extra click changes the score and the ranking."
+        },
+        {
+          "id": "n9-rank",
+          "title": "Sort by score, then by posting order",
+          "anchor": {
+            "lineStart": 151,
+            "lineEnd": 151,
+            "snippet": ".sort((a, b) => b.score - a.score || a.order - b.order);"
+          },
+          "why": "The index in the server list is the posting order, so equal scores keep it and the list does not reshuffle on every render. Top 3 is the first three of this ranked list, not the first three posted.",
+          "alternative": "Sort by score alone.",
+          "tradeoff": "Array sort is stable, but an explicit tie rule says what is meant and survives a list rebuilt in another order."
+        },
+        {
+          "id": "n10-autoplay",
+          "title": "Autoplay is one timeout per photo, cleaned up by its effect",
+          "anchor": {
+            "lineStart": 207,
+            "lineEnd": 207,
+            "snippet": "const timer = window.setTimeout(() => {"
+          },
+          "why": "The effect runs again when the photo, play state or focus changes, and its cleanup clears the timeout each time, on unmount too, so pause and focus need no extra code.",
+          "alternative": "One setInterval started by the Play button.",
+          "tradeoff": "An interval in a handler has to be stopped by hand on pause, on the last photo, on focus and on unmount, and one missed path leaks it."
+        }
+      ]
+    }
+  }
+}

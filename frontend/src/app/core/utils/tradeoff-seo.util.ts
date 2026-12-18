@@ -1,4 +1,4 @@
-import { publicEditorialAuthorSchema } from '../content/public-editorial-facts';
+import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../content/public-editorial-facts';
 import { TradeoffBattleListItem } from '../models/tradeoff-battle.model';
 import { SeoMeta } from '../services/seo.service';
 import {
@@ -90,6 +90,7 @@ export function buildTradeoffSeoMeta(
     keywords: meta.tags.join(', '),
     ...(dateModified ? { dateModified } : {}),
     author: publicEditorialAuthorSchema(),
+    editor: publicEditorialEditorSchema(),
     publisher: {
       '@type': 'Organization',
       name: 'FrontendAtlas',

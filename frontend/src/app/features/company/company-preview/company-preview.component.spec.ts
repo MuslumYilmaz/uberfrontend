@@ -31,6 +31,7 @@ import { COMPANY_EDITORIAL_NOTES, type CompanyEditorialNotesRegistry } from '../
 import { buildCompanyEditorialNotesFixture } from '../../../shared/company-previews/company-editorial-notes.spec-fixture';
 import { COMPANY_INTERVIEW_PROCESSES, type CompanyInterviewProcess } from '../../../shared/company-previews/company-interview-processes';
 import { summariseQuestionList } from '../../../shared/company-previews/company-question-list';
+import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
 
 describe('CompanyPreviewComponent', () => {
   let fixture: ComponentFixture<CompanyPreviewComponent>;
@@ -251,6 +252,12 @@ describe('CompanyPreviewComponent', () => {
       expect(host.querySelector('h1')?.textContent?.trim()).toBe(acme.h1);
       expect(host.querySelector('.preview-kicker')?.textContent?.trim()).toBe(acme.hero?.kicker);
       expect(host.querySelector('.preview-subtitle')?.textContent?.trim()).toBe(acme.hero?.subtitle);
+      // The reader of the sources is named once, under the summary, with the public record of the work.
+      const maintainers = host.querySelectorAll('[data-testid="company-guide-maintainer"]');
+      expect(maintainers.length).toBe(1);
+      expect(maintainers[0].textContent?.replace(/\s+/g, ' ').trim())
+        .toBe('Sources read and maintained by Müslüm Yılmaz, senior frontend engineer · GitHub ↗');
+      expect(maintainers[0].querySelector('a')?.getAttribute('href')).toBe('https://github.com/MuslumYilmaz');
       expect(host.querySelector('.preview-breadcrumb span:last-child')?.textContent?.trim()).toBe(acme.h1);
       expect(text).not.toContain('Review a FrontendAtlas editorial practice grouping');
       expect(payload.title).toBe(acme.title);
@@ -863,6 +870,10 @@ describe('CompanyPreviewComponent', () => {
         const line = entry.querySelector('.company-set-entry__line')?.textContent;
         expect(line).withContext(slug).toMatch(new RegExp(`^The FrontendAtlas ${label} practice set: \\d+ questions \\(`));
         expect(line).withContext(slug).toBe(companySetLine([{ name: label, counts: COMPANY_SET_COUNTS[slug] }]));
+        // The set is practice, not the reported questions, and the line says so where a member could read it as a count.
+        expect(entry.querySelector('[data-testid="company-set-entry-note"]')?.textContent?.trim()).withContext(slug)
+          .toBe(`Practice tasks we tagged for ${label} prep. They are not the reported questions${
+            fixture.componentInstance.questionSummary() ? '; those are in the list above' : ''}.`);
         const link = entry.querySelector('a') as HTMLAnchorElement;
         expect(link.getAttribute('href')).withContext(slug).toBe(`/companies/${slug}/all`);
         expect(link.textContent?.trim()).withContext(slug).toBe(`Open the ${label} set →`);
@@ -1055,8 +1066,11 @@ describe('CompanyPreviewComponent', () => {
       expect(host().querySelectorAll('.cq-row--locked').length).toBe(summary.locked);
       expect(host().querySelector('.company-prep-sequence__body.premium-locked')).toBeNull();
       expect(host().querySelector('.company-prep-body.premium-locked')).not.toBeNull();
+      // Every source is linked except a competing prep site's account, which keeps its label but no link.
       const links = host().querySelectorAll('[data-testid="company-guide-sources"] a[href^="http"]');
-      expect(links.length).toBe(fixture.componentInstance.guideSourceRows.length);
+      const rows = fixture.componentInstance.guideSourceRows;
+      expect(rows.some((row) => isUnlinkedSourceUrl(row.url))).toBeTrue();
+      expect(Array.from(links, (link) => link.getAttribute('href'))).toEqual(rows.filter((row) => !isUnlinkedSourceUrl(row.url)).map((row) => row.url));
     });
 
     it('keeps a visitor\'s choice of free unlock for after they sign up', async () => {

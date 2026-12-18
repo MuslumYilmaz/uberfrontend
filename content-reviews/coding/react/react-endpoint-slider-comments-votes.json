@@ -1,0 +1,56 @@
+{
+  "id": "react-endpoint-slider-comments-votes",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "39bdfd89e28b2a96439e11a9215bedcc763b0ca138a58403de4b38c4e7cbf871",
+  "pageHash": "7dd4b3cd0d6f108f986ee65853aed70590562f9abef1f388452e2e473fde718b",
+  "checksHash": "2a38ee861240208c1bf03c2b34b9258e6da138e9f0f99cf009385bfde2e8208e",
+  "reviewedAt": "2026-12-17",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gaps: getJson left unfixed behind a component guard, a hard-coded 1000 ms autoplay, posts always going to the first photo, and a rollback from a submit-time snapshot each pass (variants a4-7, a4-8, a4-9, a4-10). Add a post on another photo and a tighter autoplay bound in a later revision.",
+    "A5": "Owner override: autoplay is bounded to about 450 to 1450 ms and posting is tested on the first photo only. The page states AUTOPLAY_MS and the photo being shown; tighter checks are deferred."
+  }
+}

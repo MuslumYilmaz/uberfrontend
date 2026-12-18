@@ -1643,7 +1643,7 @@
     "technology": "react",
     "difficulty": "intermediate",
     "importance": 4,
-    "companies": ["notion"],
+    "companies": ["notion", "bloomberg"],
     "description": "Explain what useState is for through the lens of render snapshots, immutable updates, functional setters, and the production bugs caused by stale reads or direct mutation.",
     "answer": {
       "blocks": [
@@ -4095,7 +4095,8 @@
       "control-flow"
     ],
     "companies": [
-      "binance"
+      "binance",
+      "bloomberg"
     ],
     "updatedAt": "2026-04-10",
     "seo": {
@@ -4782,7 +4783,8 @@
     "difficulty": "hard",
     "importance": 4,
     "companies": [
-      "walmart"
+      "walmart",
+      "bloomberg"
     ],
     "description": "Explain why Context updates can trigger re-renders across many consumers (especially when the Provider value identity changes), common pitfalls (inline objects/functions), and practical fixes: memoizing Provider values, splitting contexts, narrowing provider scope, memoizing consumers, and using selector-based patterns when needed.",
     "answer": {
@@ -5494,7 +5496,8 @@
       "bytedance",
       "apple",
       "walmart",
-      "notion"
+      "notion",
+      "bloomberg"
     ],
     "difficulty": "intermediate",
     "importance": 3,
@@ -5736,7 +5739,9 @@
       "agoda",
       "capital-one",
       "disney",
-      "binance"
+      "binance",
+      "bloomberg",
+      "doordash"
     ],
     "difficulty": "intermediate",
     "importance": 4,

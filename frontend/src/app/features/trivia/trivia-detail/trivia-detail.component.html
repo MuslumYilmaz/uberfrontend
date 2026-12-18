@@ -152,8 +152,7 @@
                     <span class="chip chip-premium" *ngIf="locked()">Premium</span>
                 </div>
                 <div class="meta-byline">
-                    By {{ authorLabel(q) }}
-                    <ng-container *ngIf="updatedLabel(q) as updated"> · Updated {{ updated }}</ng-container>
+                    <app-editorial-byline [updated]="updatedLabel(q)"></app-editorial-byline>
                 </div>
             </header>
 
@@ -649,7 +648,7 @@
                     </div>
 
                     <div class="async-race-proof-strip angular-forms-flow__proof-strip" aria-label="Angular forms comparator proof signals">
-                        <span>Maintained by {{ authorLabel(q) }}</span>
+                        <span>Maintained by {{ maintainerName }}</span>
                         <span>Cross-checked with Angular forms docs</span>
                         <span>State transitions mapped to testable assertions</span>
                     </div>
@@ -993,8 +992,7 @@
                         <span class="locked-title__question">{{ lockedTitle() }}</span>
                     </h1>
                     <div class="locked-meta">
-                        By {{ authorLabel(question()) }}
-                        <ng-container *ngIf="updatedLabel(question()) as updated"> · Updated {{ updated }}</ng-container>
+                        <app-editorial-byline [updated]="updatedLabel(question())"></app-editorial-byline>
                     </div>
                     <app-locked-preview *ngIf="lockedPreview()" [data]="lockedPreview()!">
                         <button lockedPreviewCta faButton variant="primary" type="button" data-testid="locked-preview-pricing-cta" (click)="goToPricing()">View pricing</button>

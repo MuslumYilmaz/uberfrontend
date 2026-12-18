@@ -495,6 +495,64 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  bloomberg: {
+    variants: [
+      {
+        id: 'experienced',
+        title: 'Experienced frontend, UI, web and JavaScript roles, 2019 to 2026',
+        from: 'experienced frontend, UI, web and JavaScript loops from 2019 to 2026, most of them senior',
+        ask: 'Interviewing for an experienced frontend role?',
+        default: true,
+        reported: { levels: ['mid', 'senior'], who: 'experienced engineers, most of them senior' },
+        rounds: [
+          { id: 'recruiter-or-hr-screen', stage: 'Recruiter or HR screen', kinds: ['recruiter'] },
+          {
+            id: 'technical-phone-screen',
+            stage: 'Technical phone screen',
+            kinds: ['coding'],
+            note: '45 to 60 minutes with one engineer on HackerRank or CoderPad: mostly a React build or a JavaScript task.',
+          },
+          {
+            id: 'team-specific-loops',
+            stage: 'Team-specific loops',
+            kinds: ['other'],
+            note: 'Each team can run its own screen and onsite, and the number of rounds and the language rules differ.',
+          },
+          {
+            id: 'onsite-coding',
+            stage: 'Onsite: coding',
+            kinds: ['coding'],
+            note: 'Rounds of about an hour with two engineers: a React build, theory or LeetCode-style problems.',
+          },
+          { id: 'onsite-system-design', stage: 'Onsite: system design', kinds: ['design'] },
+          {
+            id: 'team-round',
+            stage: 'Team round',
+            kinds: ['coding'],
+            note: 'A round the team sets; one 2022 frontend loop asked many questions on SEO and accessibility.',
+          },
+          { id: 'manager-and-senior-leaders', stage: 'Manager and senior leaders', kinds: ['people'] },
+          { id: 'team-matching', stage: 'Team matching', kinds: ['outcome'] },
+          { id: 'final-hr-call', stage: 'Final HR call', kinds: ['outcome'] },
+        ],
+      },
+      {
+        id: 'older-2016-2018',
+        title: 'Older loops, 2016 to 2018',
+        from: 'web, UI, JavaScript and full-stack loops from 2016 to 2018',
+        ask: 'Interviewing with a take-home before the phone screen?',
+        rounds: [
+          { id: 'take-home-before-phone-screen', stage: 'Take-home before the phone screen', kinds: ['coding'] },
+          {
+            id: 'screens-and-coding-rounds',
+            stage: 'Screens and coding rounds',
+            kinds: ['coding'],
+            note: 'Questions on JavaScript inheritance, equality and React state, and algorithm problems such as balanced brackets.',
+          },
+        ],
+      },
+    ],
+  },
   'booking-com': {
     variants: [
       {
@@ -2011,6 +2069,107 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
           { id: 'final-coding', stage: 'Final: coding', kinds: ['coding'] },
           { id: 'final-system-design', stage: 'Final: system design', kinds: ['design'] },
           { id: 'final-engineering-manager-or-hr', stage: 'Final: engineering manager or HR', kinds: ['people'] },
+        ],
+      },
+    ],
+  },
+  // Both guides name no source, so no catalog task carries a report for them and `reportRounds` would bind nothing.
+  // The picks put on its round each task the page packages (records, 2026-12-16) assign to one, which the generator
+  // would otherwise leave unbound or file under the first round of its kind.
+  rippling: {
+    variants: [
+      {
+        id: 'main',
+        title: 'Experienced frontend and frontend-leaning full-stack roles, 2024 to 2026',
+        reported: { levels: ['mid', 'senior'], who: 'mid-level and senior engineers' },
+        rounds: [
+          { id: 'recruiter-screen', stage: 'Recruiter screen', kinds: ['recruiter'] },
+          {
+            id: 'technical-screen',
+            stage: 'Technical screen',
+            kinds: ['coding'],
+            note: 'About an hour of pair programming: a React list that grows into infinite scroll, or a key-value store with transactions.',
+            picks: ['/javascript/coding/js-throttle'],
+          },
+          {
+            id: 'hiring-manager',
+            stage: 'Hiring manager (departmental screen)',
+            kinds: ['people'],
+            note: 'Officially a talk with the hiring manager about the role, the team and the company.',
+          },
+          {
+            id: 'web-fundamentals',
+            stage: 'Web fundamentals',
+            kinds: ['coding'],
+            note: 'An onsite React build in 2024 and 2025: a form whose fields come from data rather than from markup.',
+            picks: ['/system-design/schema-driven-admin-forms'],
+          },
+          {
+            id: 'frontend-system-design',
+            stage: 'Frontend system design',
+            kinds: ['design'],
+            note: 'Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.',
+          },
+          { id: 'algorithm-round', stage: 'Algorithm round', kinds: ['coding'] },
+          {
+            id: 'javascript-coding',
+            stage: 'JavaScript coding',
+            kinds: ['coding'],
+            note: 'Where a loop asks for it, async utilities in plain JavaScript, such as a task runner with a concurrency limit.',
+            picks: ['/javascript/coding/js-flatten-depth', '/javascript/coding/js-implement-bind'],
+          },
+        ],
+      },
+    ],
+  },
+  doordash: {
+    variants: [
+      {
+        id: 'main',
+        title: 'Experienced frontend roles, 2022 to 2026',
+        reported: { levels: ['mid', 'senior'], who: 'the accounts that give a level, E4 to E6' },
+        rounds: [
+          { id: 'recruiter-call', stage: 'Recruiter call', kinds: ['recruiter'] },
+          {
+            id: 'technical-phone-screen',
+            stage: 'Technical phone screen',
+            kinds: ['coding'],
+            note: 'About an hour on Zoom, 45 minutes of it a live fetch-and-render build in a browser CodeSandbox.',
+            picks: ['/javascript/debug/js-debug-missing-return-map-filter', '/css/coding/css-grid-card-gallery', '/react/coding/react-dashboard-with-filters'],
+          },
+          {
+            id: 'onsite-feature-coding',
+            stage: 'Onsite: feature coding',
+            kinds: ['coding'],
+            note: "The screen's UI grows: comments and votes per image, or like and dislike buttons; 75 minutes in one account.",
+            picks: ['/react/coding/react-shopping-cart', '/css/coding/css-flexbox-navbar'],
+          },
+          {
+            id: 'onsite-domain-knowledge',
+            stage: 'Onsite: domain knowledge',
+            kinds: ['people', 'coding'],
+            note: 'About an hour on a past project in depth, then client-side data, JavaScript, testing and optimization.',
+            picks: ['/system-design/offline-email-client'],
+          },
+          {
+            id: 'onsite-system-design',
+            stage: 'Onsite: system design',
+            kinds: ['design'],
+            note: 'About an hour on a frontend product, with follow-ups that reach into the backend.',
+          },
+          {
+            id: 'onsite-hiring-manager-and-values',
+            stage: 'Onsite: hiring manager and values',
+            kinds: ['people'],
+            note: '45 to 60 minutes of behavioural questions built on the values; officially a values round for all candidates.',
+          },
+          {
+            id: 'ai-assisted-working-session',
+            stage: 'AI-assisted working session',
+            kinds: ['coding'],
+            note: 'Officially 60 minutes in your own IDE with an AI assistant; the one account is from a full-stack loop.',
+            picks: ['/javascript/trivia/sse-vs-websocket-real-time', '/react/coding/react-chat-streaming-ui'],
+          },
         ],
       },
     ],

@@ -963,6 +963,8 @@
 }
 .pr-assurance p{margin:0}
 .pr-assurance__terms a{color:var(--uf-text-primary);font-weight:700;text-underline-offset:2px}
+.pr-assurance__maintainer b{color:var(--uf-text-primary);font-weight:700}
+.pr-assurance__maintainer a{color:var(--uf-text-primary);text-underline-offset:2px;white-space:nowrap}
 .pr-assurance__lifetime{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 .pr-assurance__lifetime p{flex:1 1 420px;min-width:0}
 .pr-assurance__lifetime strong{color:var(--uf-text-primary)}

@@ -2,7 +2,7 @@ import { seoContentDateModified } from '../../core/utils/seo-content-date.util';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { PUBLIC_EDITORIAL_FACTS, publicEditorialAuthorSchema } from '../../core/content/public-editorial-facts';
+import { PUBLIC_EDITORIAL_BYLINE, publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../../core/content/public-editorial-facts';
 import { EssentialQuestionsResolved, EssentialResolvedItem, EssentialSection, EssentialTier } from '../../core/models/essential-questions.model';
 import { isQuestionLockedForTier } from '../../core/models/question.model';
 import { AuthService } from '../../core/services/auth.service';
@@ -47,7 +47,7 @@ type EssentialFaqItem = {
 };
 
 const ESSENTIAL_EDITORIAL_SIGNAL: EssentialEditorialSignal = {
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '60 curated frontend interview prompts across JavaScript utilities, UI coding, system design, and concepts',
 };
 
@@ -389,6 +389,7 @@ export class EssentialQuestionsComponent implements OnInit {
           description: this.data.collection.description,
           ...(dateModified ? { dateModified } : {}),
           author: publicEditorialAuthorSchema(),
+          editor: publicEditorialEditorSchema(),
           about: schemaEntities,
           mentions: [
             ...schemaEntities,

@@ -11,7 +11,7 @@ const AGODA_BANGKOK_2026_URL = 'https://leetcode.com/discuss/post/8459009/';
 const AGODA_BANGKOK_2026_LABEL = 'Public report: LeetCode senior frontend engineer loop, Bangkok, July 2026';
 const AGODA_GURGAON_2025_URL =
   'https://www.naukri.com/code360/interview-experiences/agoda/agoda-interview-experience-by-brijesh-verma-may-2025-exp-0-2-years';
-const AGODA_GURGAON_2025_LABEL = 'Public report: Code360 frontend engineer loop, Gurgaon, May 2025';
+const AGODA_GURGAON_2025_LABEL = 'Public report: frontend engineer loop on a prep site, Gurgaon, May 2025';
 const AGODA_OFFER_2025_URL =
   'https://kr-viku.medium.com/%EF%B8%8F-my-agoda-interview-journey-from-first-call-to-offer-086385b03d33';
 const AGODA_OFFER_2025_LABEL = 'Public report: Medium senior software engineer offer, Bangkok, September 2025';
@@ -21,7 +21,7 @@ const AGODA_BLIND_GURGAON_2025_URL = 'https://www.teamblind.com/post/my-intervie
 const AGODA_BLIND_GURGAON_2025_LABEL = 'Public report: Blind senior software engineer loop, Gurgaon, June 2025';
 const AGODA_BANGALORE_2025_URL =
   'https://www.frontendgeek.com/interview-experience/staff-frontend-interview-experience-at-agoda-rejected-thailand-relocation---f13f1824-08d9-4385-a219-269aaeb3d301';
-const AGODA_BANGALORE_2025_LABEL = 'Public report: frontendgeek staff frontend engineer loop, Bangalore, July 2025';
+const AGODA_BANGALORE_2025_LABEL = 'Public report: staff frontend engineer loop on a prep site, Bangalore, July 2025';
 const AGODA_HOW_WE_HIRE_TECH_URL = 'https://careersatagoda.com/blog/how-we-hire-agodas-tech-team-interview-process/';
 // The re-apply rule (research record AO2, quoted from a 2025-07-15 archive capture of the 2021-11-08 post).
 const AGODA_HOW_WE_HIRE_2021_URL = 'https://careersatagoda.com/blog/how-we-hire-for-tech-roles-at-agoda/';
@@ -63,7 +63,7 @@ export const AGODA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What these Agoda accounts cover, and what only the recruiter can tell you',
     paragraphs: [
-      'The accounts are candidates\' own posts on LeetCode, Medium, Blind, Code360, Substack, frontendgeek and Taro from 2024 to 2026: mostly Senior and Staff front-end loops for Bangkok with relocation, many interviewed from India, plus Gurgaon loops and a few full-stack loops and one new-graduate loop kept for their front-end questions. Agoda\'s interview-process page and an interviewer\'s guide on its engineering blog give the round names and what the Platform round is for; neither names a question.',
+      'The accounts are candidates\' own posts on LeetCode, Medium, Blind, Substack, Taro and two prep sites from 2024 to 2026: mostly Senior and Staff front-end loops for Bangkok with relocation, many interviewed from India, plus Gurgaon loops and a few full-stack loops and one new-graduate loop kept for their front-end questions. Agoda\'s interview-process page and an interviewer\'s guide on its engineering blog give the round names and what the Platform round is for; neither names a question.',
       'None of these accounts can settle the wording a candidate heard, the format in force this year or a particular team\'s habits, and the Platform hour in particular changed with the interviewer. Ask the recruiter whether a HackerRank test opens your loop and whether you are on the Senior or Staff track. Agoda\'s interview guide says live system design, technical Q&A and behavioural interviews must be done without AI tools unless you are asked to use them.',
     ],
   },
@@ -286,8 +286,8 @@ export const AGODA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Preparation FAQ',
     title: 'Common Agoda frontend interview preparation questions',
     items: [
-      { question: 'Are these the real Agoda questions?', answer: 'They are what candidates wrote about their own Agoda loops on LeetCode, Medium, Blind, Code360, Taro and similar public pages, retold in our words. Agoda has not confirmed any of them, and the answer guides and practice tasks are FrontendAtlas\'s own.' },
-      { question: 'Is every round on HackerRank?', answer: 'The two Bangkok accounts that describe the tooling say so: the July 2026 account reports that all of its rounds were online on HackerRank with a week between them, and the September 2025 offer account says the Frontend Platform interview was also conducted through HackerRank. Agoda\'s process page describes a HackerRank online test as the coding assessment. One Gurgaon account names HackerRank for its coding round only, and the Code360 account names no tool, so confirm the tool for each round with the recruiter.' },
+      { question: 'Are these the real Agoda questions?', answer: 'They are what candidates wrote about their own Agoda loops on LeetCode, Medium, Blind, Taro and similar public pages, retold in our words. Agoda has not confirmed any of them, and the answer guides and practice tasks are FrontendAtlas\'s own.' },
+      { question: 'Is every round on HackerRank?', answer: 'The two Bangkok accounts that describe the tooling say so: the July 2026 account reports that all of its rounds were online on HackerRank with a week between them, and the September 2025 offer account says the Frontend Platform interview was also conducted through HackerRank. Agoda\'s process page describes a HackerRank online test as the coding assessment. One Gurgaon account names HackerRank for its coding round only, and the prep-site account names no tool, so confirm the tool for each round with the recruiter.' },
       { question: 'What is the Platform interview at Agoda?', answer: 'Agoda\'s process page lists it as the second of four rounds, after Coding and before System Design and Culture Fit. The interviewer\'s guide on the Agoda Engineering blog says the Platform round typically asks candidates to implement something related to Agoda and often includes reviewing, fixing and improving a given code snippet, playing the role of a lint tool. The front-end accounts describe three shapes: a spoken question-and-answer hour on web fundamentals with no code in July 2026, a JavaScript implementation grown out of a resume item and followed by behavioural questions in February 2025, and a front-end architecture discussion in September 2025. Prepare for all three.' },
       { question: 'Is there a cooling-off period after an Agoda rejection?', answer: 'Agoda\'s 2021 post on hiring for tech roles says a rejected candidate can re-apply to the same role after six months. One account, posted in February 2026, shows the wait in practice: a senior front-end candidate rejected in the second round of a Gurgaon loop applied again after the six-month cooling period and received an offer from a Bangkok loop. Neither source says whether another role or office can be tried sooner, so ask your recruiter.' },
       { question: 'Can I be down- or up-levelled?', answer: 'In the accounts used here the level is set after the Platform round. The July 2026 candidate applied for Staff and was moved to Senior after the second round; the September 2025 Senior candidate was moved to the Staff track and got an extra hour, a BE Platform interview on backend design; a commenter on the June 2025 Blind thread describes the same path: Staff consideration after the platform round, then one architecture round, then culture fit. Ask the recruiter which track you are on before the architecture round.' },

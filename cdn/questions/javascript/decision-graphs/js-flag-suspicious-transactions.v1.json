@@ -1,0 +1,127 @@
+{
+  "questionId": "js-flag-suspicious-transactions",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const WINDOW_MINUTES = 60;\nconst WHOLE_NUMBER = /^\\d+$/;\nconst AMOUNT = /^\\d+(\\.\\d+)?$/;\n\n// Returns the transaction on a line, or null when the line is malformed.\nfunction parseLine(text, line) {\n  const fields = text.split(',').map((field) => field.trim());\n  if (fields.length !== 4) {\n    return null;\n  }\n  const [name, minute, amount, location] = fields;\n  // Number('') is 0 and Number('0x1F') is 31, so the numbers must match a pattern first.\n  if (name === '' || location === '' || !WHOLE_NUMBER.test(minute) || !AMOUNT.test(amount)) {\n    return null;\n  }\n  return { line, name, minute: Number(minute), amount: Number(amount), location };\n}\n\nexport default function flagSuspicious(log, limit = 1000) {\n  if (typeof log !== 'string') {\n    throw new TypeError('flagSuspicious expects the log as a string');\n  }\n  if (typeof limit !== 'number' || !Number.isFinite(limit)) {\n    throw new TypeError('flagSuspicious expects the limit as a finite number');\n  }\n  const transactions = [];\n  const malformed = [];\n  log.split(/\\r?\\n/).forEach((text, index) => {\n    // Blank lines are skipped, but they still count for line numbers.\n    if (text.trim() === '') {\n      return;\n    }\n    const transaction = parseLine(text, index + 1);\n    if (transaction === null) {\n      malformed.push({ line: index + 1, text });\n    } else {\n      transactions.push(transaction);\n    }\n  });\n\n  // Only one person's transactions can conflict, so compare within each name.\n  const byName = new Map();\n  for (const transaction of transactions) {\n    const own = byName.get(transaction.name);\n    if (own === undefined) {\n      byName.set(transaction.name, [transaction]);\n    } else {\n      own.push(transaction);\n    }\n  }\n  const elsewhere = new Set();\n  for (const own of byName.values()) {\n    for (let i = 0; i < own.length; i++) {\n      for (let j = i + 1; j < own.length; j++) {\n        const a = own[i];\n        const b = own[j];\n        if (a.location !== b.location && Math.abs(a.minute - b.minute) <= WINDOW_MINUTES) {\n          elsewhere.add(a);\n          elsewhere.add(b);\n        }\n      }\n    }\n  }\n\n  // Walk the input order once, so each line appears once with every reason it has.\n  const flagged = [];\n  for (const transaction of transactions) {\n    const reasons = [];\n    if (transaction.amount > limit) {\n      reasons.push('amount');\n    }\n    if (elsewhere.has(transaction)) {\n      reasons.push('location');\n    }\n    if (reasons.length > 0) {\n      flagged.push({ ...transaction, reasons });\n    }\n  }\n  return { flagged, malformed };\n}\n",
+      "nodes": [
+        {
+          "id": "d1-blank-lines-still-count",
+          "title": "Skip blank lines but keep counting them",
+          "anchor": {
+            "lineStart": 30,
+            "lineEnd": 30,
+            "snippet": "if (text.trim() === '') {"
+          },
+          "why": "A trailing line break leaves an empty last line, and a line of spaces or tabs is just as empty. Neither is a transaction, and the line numbers after a blank line must still match the log. Splitting the log as it is, without trimming it first, keeps blank lines at the start in the count and a malformed line's leading spaces in its text.",
+          "alternative": "Remove blank lines before numbering.",
+          "tradeoff": "The numbers would no longer point at the right lines of the log."
+        },
+        {
+          "id": "d2-patterns-before-number",
+          "title": "Match the numbers against digit patterns",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "if (name === '' || location === '' || !WHOLE_NUMBER.test(minute) || !AMOUNT.test(amount)) {"
+          },
+          "why": "Number('') is 0 and Number('0x1F') is 31, so Number alone accepts fields that are not numbers. A pattern accepts only what the log format allows, so 1.0, 1e3 and 0x1F minutes and -5, +5, .5 and 5. amounts are turned away too, and a line with any bad field is malformed as a whole and joins no rule.",
+          "alternative": "Convert with Number or parseFloat and check for NaN.",
+          "tradeoff": "Shorter, but an empty amount becomes 0, parseFloat('12abc') is 12 and Number('1e3') is 1000."
+        },
+        {
+          "id": "d3-group-by-name",
+          "title": "Group by name before comparing",
+          "anchor": {
+            "lineStart": 42,
+            "lineEnd": 42,
+            "snippet": "const byName = new Map();"
+          },
+          "why": "Only one person's transactions can conflict, so comparing within each name skips every pair of different people. The Map key is the name as written, so ana and Ana stay apart and a name such as constructor or __proto__ is an ordinary key, and locations are compared as written too.",
+          "alternative": "Compare every transaction with every other one.",
+          "tradeoff": "It needs a name check in the loop and does n² work instead of k² per person."
+        },
+        {
+          "id": "d4-flag-both-sides",
+          "title": "Flag both sides of a conflict",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "if (a.location !== b.location && Math.abs(a.minute - b.minute) <= WINDOW_MINUTES) {"
+          },
+          "why": "The rule looks before and after, so the earlier transaction is as suspicious as the later one. Math.abs gives the same gap in both orders, and <= keeps exactly 60 minutes in.",
+          "alternative": "Flag only the later transaction of each pair.",
+          "tradeoff": "Natural for a stream, but here it misses half of every conflict."
+        },
+        {
+          "id": "d5-one-entry-per-line",
+          "title": "Collect every reason in one walk over the input",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": "const reasons = [];"
+          },
+          "why": "Walking the transactions in input order keeps the output order, and one entry per line carries both reasons when a line breaks both rules.",
+          "alternative": "Report the amount rule and the location rule in two passes.",
+          "tradeoff": "A line that breaks both rules would appear twice."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const WINDOW_MINUTES = 60;\nconst WHOLE_NUMBER = /^\\d+$/;\nconst AMOUNT = /^\\d+(\\.\\d+)?$/;\n\n// Returns the transaction on a line, or null when the line is malformed.\nfunction parseLine(text, line) {\n  const fields = text.split(',').map((field) => field.trim());\n  if (fields.length !== 4) {\n    return null;\n  }\n  const [name, minute, amount, location] = fields;\n  // Number('') is 0 and Number('0x1F') is 31, so the numbers must match a pattern first.\n  if (name === '' || location === '' || !WHOLE_NUMBER.test(minute) || !AMOUNT.test(amount)) {\n    return null;\n  }\n  return { line, name, minute: Number(minute), amount: Number(amount), location };\n}\n\nexport default function flagSuspicious(log, limit = 1000) {\n  if (typeof log !== 'string') {\n    throw new TypeError('flagSuspicious expects the log as a string');\n  }\n  if (typeof limit !== 'number' || !Number.isFinite(limit)) {\n    throw new TypeError('flagSuspicious expects the limit as a finite number');\n  }\n  const transactions = [];\n  const malformed = [];\n  log.split(/\\r?\\n/).forEach((text, index) => {\n    // Blank lines are skipped, but they still count for line numbers.\n    if (text.trim() === '') {\n      return;\n    }\n    const transaction = parseLine(text, index + 1);\n    if (transaction === null) {\n      malformed.push({ line: index + 1, text });\n    } else {\n      transactions.push(transaction);\n    }\n  });\n\n  // Only one person's transactions can conflict, so compare within each name.\n  const byName = new Map();\n  for (const transaction of transactions) {\n    const own = byName.get(transaction.name);\n    if (own === undefined) {\n      byName.set(transaction.name, [transaction]);\n    } else {\n      own.push(transaction);\n    }\n  }\n  const elsewhere = new Set();\n  for (const own of byName.values()) {\n    const sorted = [...own].sort((a, b) => a.minute - b.minute);\n    // Counts per location of the transactions within 60 minutes of the current one, itself included.\n    const inWindow = new Map();\n    let start = 0;\n    let end = 0;\n    for (const transaction of sorted) {\n      while (end < sorted.length && sorted[end].minute <= transaction.minute + WINDOW_MINUTES) {\n        const { location } = sorted[end];\n        inWindow.set(location, (inWindow.get(location) ?? 0) + 1);\n        end += 1;\n      }\n      while (sorted[start].minute < transaction.minute - WINDOW_MINUTES) {\n        const { location } = sorted[start];\n        const count = inWindow.get(location) - 1;\n        if (count === 0) {\n          inWindow.delete(location);\n        } else {\n          inWindow.set(location, count);\n        }\n        start += 1;\n      }\n      // The window holds this transaction's own location, so a second one means another place within 60 minutes.\n      if (inWindow.size > 1) {\n        elsewhere.add(transaction);\n      }\n    }\n  }\n\n  // Walk the input order once, so each line appears once with every reason it has.\n  const flagged = [];\n  for (const transaction of transactions) {\n    const reasons = [];\n    if (transaction.amount > limit) {\n      reasons.push('amount');\n    }\n    if (elsewhere.has(transaction)) {\n      reasons.push('location');\n    }\n    if (reasons.length > 0) {\n      flagged.push({ ...transaction, reasons });\n    }\n  }\n  return { flagged, malformed };\n}\n",
+      "nodes": [
+        {
+          "id": "d1-sort-each-person",
+          "title": "Sort each person's transactions by minute",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "const sorted = [...own].sort((a, b) => a.minute - b.minute);"
+          },
+          "why": "Once sorted, the transactions within 60 minutes of one transaction sit next to it, so a window can hold them.",
+          "alternative": "Compare every pair, as in approach 1.",
+          "tradeoff": "Simpler, but O(k²) for a person with k transactions."
+        },
+        {
+          "id": "d2-grow-the-window",
+          "title": "Grow the window to 60 minutes ahead",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 59,
+            "snippet": "while (end < sorted.length && sorted[end].minute <= transaction.minute + WINDOW_MINUTES) {"
+          },
+          "why": "The front pointer only moves forward, so over the whole walk it adds each transaction once.",
+          "alternative": "Scan forward from each transaction until the gap passes 60 minutes.",
+          "tradeoff": "Also correct, but a busy hour makes it O(k²) again."
+        },
+        {
+          "id": "d3-shrink-the-window",
+          "title": "Drop transactions more than 60 minutes behind",
+          "anchor": {
+            "lineStart": 64,
+            "lineEnd": 64,
+            "snippet": "while (sorted[start].minute < transaction.minute - WINDOW_MINUTES) {"
+          },
+          "why": "With both ends moved, the window holds exactly the transactions within 60 minutes before or after the current one, itself included.",
+          "alternative": "Keep only a window ahead of each transaction.",
+          "tradeoff": "Then the later transaction of a pair is never flagged by its own window."
+        },
+        {
+          "id": "d4-count-locations",
+          "title": "Count locations, not transactions",
+          "anchor": {
+            "lineStart": 75,
+            "lineEnd": 75,
+            "snippet": "if (inWindow.size > 1) {"
+          },
+          "why": "The window always holds the current transaction's location, so a second key in the counts means a different place within 60 minutes, found in O(1).",
+          "alternative": "Scan the window for a different location each time.",
+          "tradeoff": "O(window) per transaction instead of O(1)."
+        }
+      ]
+    }
+  }
+}

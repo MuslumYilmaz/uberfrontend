@@ -1,0 +1,139 @@
+{
+  "questionId": "js-kv-store-transactions",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "// Marks a key deleted inside a transaction, so it hides a value from the layers below.\nconst DELETED = Symbol('deleted');\n\nexport default class TransactionalStore {\n  #data = new Map();\n  #layers = [];\n\n  set(key, value) {\n    this.#top().set(key, value);\n  }\n\n  get(key) {\n    for (let i = this.#layers.length - 1; i >= 0; i--) {\n      if (this.#layers[i].has(key)) {\n        const value = this.#layers[i].get(key);\n        return value === DELETED ? undefined : value;\n      }\n    }\n    return this.#data.get(key);\n  }\n\n  delete(key) {\n    const had = this.#has(key);\n    if (this.#layers.length === 0) {\n      this.#data.delete(key);\n    } else {\n      this.#top().set(key, DELETED);\n    }\n    return had;\n  }\n\n  begin() {\n    this.#layers.push(new Map());\n  }\n\n  commit() {\n    if (this.#layers.length === 0) {\n      return false;\n    }\n    const layer = this.#layers.pop();\n    for (const [key, value] of layer) {\n      if (this.#layers.length > 0) {\n        this.#top().set(key, value);\n      } else if (value === DELETED) {\n        this.#data.delete(key);\n      } else {\n        this.#data.set(key, value);\n      }\n    }\n    return true;\n  }\n\n  rollback() {\n    if (this.#layers.length === 0) {\n      return false;\n    }\n    this.#layers.pop();\n    return true;\n  }\n\n  #top() {\n    return this.#layers.length > 0 ? this.#layers[this.#layers.length - 1] : this.#data;\n  }\n\n  #has(key) {\n    for (let i = this.#layers.length - 1; i >= 0; i--) {\n      if (this.#layers[i].has(key)) {\n        return this.#layers[i].get(key) !== DELETED;\n      }\n    }\n    return this.#data.has(key);\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-delete-marker",
+          "title": "Mark deletes with a Symbol",
+          "anchor": {
+            "lineStart": 2,
+            "lineEnd": 2,
+            "snippet": "const DELETED = Symbol('deleted');"
+          },
+          "why": "A transaction must be able to say \"this key is gone\" while the key still has a value below it. A Symbol can never collide with a stored value, falsy values and null included.",
+          "alternative": "Use undefined or null as the marker.",
+          "tradeoff": "A stored null would then read as deleted."
+        },
+        {
+          "id": "d2-read-from-the-top",
+          "title": "Read from the innermost layer down",
+          "anchor": {
+            "lineStart": 13,
+            "lineEnd": 13,
+            "snippet": "for (let i = this.#layers.length - 1; i >= 0; i--) {"
+          },
+          "why": "The innermost transaction that touched the key holds its newest value, so the first layer that knows the key answers, however many transactions are open. has() rather than a truthiness test keeps 0 and false visible.",
+          "alternative": "Merge every layer into one Map on each read.",
+          "tradeoff": "Simple, but O(all changes) per read instead of O(depth)."
+        },
+        {
+          "id": "d3-delete-writes-a-marker",
+          "title": "A delete inside a transaction writes the marker",
+          "anchor": {
+            "lineStart": 27,
+            "lineEnd": 27,
+            "snippet": "this.#top().set(key, DELETED);"
+          },
+          "why": "Removing the key from the top layer would let the value below show through. The marker hides it until the layer is rolled back. What delete returns comes from the same newest-first walk, so a key set or deleted in a middle transaction gets the right answer.",
+          "alternative": "Remove the key from the top layer.",
+          "tradeoff": "Correct only when no layer below has the key."
+        },
+        {
+          "id": "d4-merge-into-the-layer-below",
+          "title": "Commit copies the changes into the layer below",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "this.#top().set(key, value);"
+          },
+          "why": "An inner commit belongs to the outer transaction from then on, so a later rollback of the outer transaction drops it too. Only the newest layer is merged, into the one directly below it, so with three open the outermost one is untouched until its own commit. Markers are copied as they are.",
+          "alternative": "Write every open layer into the store.",
+          "tradeoff": "That is \"commit everything\": simpler, but an outer rollback can no longer undo anything."
+        },
+        {
+          "id": "d5-marker-becomes-a-delete",
+          "title": "At the bottom, a marker becomes a real delete",
+          "anchor": {
+            "lineStart": 44,
+            "lineEnd": 44,
+            "snippet": "} else if (value === DELETED) {"
+          },
+          "why": "The store holds only real values, so the outermost commit turns each marker into a delete.",
+          "alternative": "Store the marker in the data as well.",
+          "tradeoff": "get would return the Symbol, and delete would report a value that is not there."
+        },
+        {
+          "id": "d6-rollback-pops",
+          "title": "Rollback only drops the top layer",
+          "anchor": {
+            "lineStart": 57,
+            "lineEnd": 57,
+            "snippet": "this.#layers.pop();"
+          },
+          "why": "All the changes of the transaction live in its layer, so discarding them is O(1).",
+          "alternative": "Undo each change one by one.",
+          "tradeoff": "That is the undo-log design, which pays at rollback to make get O(1)."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Stands for \"the key had no value\" in an undo log.\nconst MISSING = Symbol('missing');\n\nexport default class TransactionalStore {\n  #data = new Map();\n  // One undo log per open transaction: each key it touched, with the value it had before.\n  #undo = [];\n\n  set(key, value) {\n    this.#remember(key);\n    this.#data.set(key, value);\n  }\n\n  get(key) {\n    return this.#data.get(key);\n  }\n\n  delete(key) {\n    this.#remember(key);\n    return this.#data.delete(key);\n  }\n\n  begin() {\n    this.#undo.push(new Map());\n  }\n\n  commit() {\n    const log = this.#undo.pop();\n    if (log === undefined) {\n      return false;\n    }\n    const parent = this.#undo[this.#undo.length - 1];\n    if (parent !== undefined) {\n      for (const [key, before] of log) {\n        if (!parent.has(key)) {\n          parent.set(key, before);\n        }\n      }\n    }\n    return true;\n  }\n\n  rollback() {\n    const log = this.#undo.pop();\n    if (log === undefined) {\n      return false;\n    }\n    for (const [key, before] of log) {\n      if (before === MISSING) {\n        this.#data.delete(key);\n      } else {\n        this.#data.set(key, before);\n      }\n    }\n    return true;\n  }\n\n  #remember(key) {\n    const log = this.#undo[this.#undo.length - 1];\n    if (log !== undefined && !log.has(key)) {\n      log.set(key, this.#data.has(key) ? this.#data.get(key) : MISSING);\n    }\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-first-value-only",
+          "title": "Remember a key only on its first change in the transaction",
+          "anchor": {
+            "lineStart": 60,
+            "lineEnd": 60,
+            "snippet": "if (log !== undefined && !log.has(key)) {"
+          },
+          "why": "A rollback must restore the value from before the transaction began, so only the first old value counts. MISSING records that the key had no value at all.",
+          "alternative": "Save the old value on every write.",
+          "tradeoff": "A key written twice would roll back to the value in between."
+        },
+        {
+          "id": "d2-keep-the-parent-entry",
+          "title": "On commit, keep the entry the parent already has",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "if (!parent.has(key)) {"
+          },
+          "why": "The parent's entry is older: it is the value a rollback of the parent must restore. The child's entry only fills keys the parent never touched. The parent is the log directly below, at any depth.",
+          "alternative": "Copy the child's entries over the parent's.",
+          "tradeoff": "A rollback of the parent would then restore a value written inside it."
+        },
+        {
+          "id": "d3-replay-on-rollback",
+          "title": "Rollback puts every remembered value back",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "if (before === MISSING) {"
+          },
+          "why": "Keys that had no value before the transaction are deleted again; the others get their old value back.",
+          "alternative": "Keep a full copy of the data at begin and restore it.",
+          "tradeoff": "Simple and correct, but begin costs O(size of the store)."
+        },
+        {
+          "id": "d4-get-is-one-lookup",
+          "title": "Reads go straight to the data",
+          "anchor": {
+            "lineStart": 15,
+            "lineEnd": 15,
+            "snippet": "return this.#data.get(key);"
+          },
+          "why": "Writes are applied at once, so the data always holds the newest visible value and get is O(1) at any depth.",
+          "alternative": "Layers that reads fall through.",
+          "tradeoff": "Cheaper rollback, but get costs O(depth)."
+        }
+      ]
+    }
+  }
+}

@@ -1083,6 +1083,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Currency Conversion over a Rate Graph",
+    "route": "/javascript/coding/js-currency-conversion-rates",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Curry Function",
     "route": "/javascript/coding/js-curry-function",
     "access": "premium"
@@ -1202,6 +1209,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
+    "route": "/javascript/coding/js-group-equivalence-classes",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Escape HTML for Safe Text",
     "route": "/javascript/coding/js-escape-html",
     "access": "free"
@@ -1295,6 +1309,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Flatten with Depth",
     "route": "/javascript/coding/js-flatten-depth",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Flow Class: Run step(next) Callbacks in Order",
+    "route": "/javascript/coding/js-flow-steps-in-order",
     "access": "premium"
   },
   {
@@ -1440,6 +1461,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Key-Value Store with Nested Transactions",
+    "route": "/javascript/coding/js-kv-store-transactions",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Keypad Steps and Square Detection",
     "route": "/javascript/coding/js-keypad-steps-and-square-points",
     "access": "premium"
@@ -1517,6 +1545,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Memoize an Async Function: Callbacks, Then Promises",
+    "route": "/javascript/coding/js-memoize-async-callback",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Merge Two Sorted Arrays",
     "route": "/javascript/coding/js-merge-sorted-arrays",
     "access": "premium"
@@ -1540,6 +1575,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Next Greater Element and Daily Temperatures",
     "route": "/javascript/coding/js-next-greater-and-daily-temperatures",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Next-Word Predictor: Most Frequent Follower from Training Sentences",
+    "route": "/javascript/coding/js-next-word-predictor",
     "access": "free"
   },
   {
@@ -1638,6 +1680,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Quicksort, Smaller Counts and the K Smallest Values",
     "route": "/javascript/coding/js-quicksort-ranks-and-k-smallest",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
+    "route": "/javascript/coding/js-randomized-set",
     "access": "free"
   },
   {
@@ -1769,6 +1818,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Stock Price Stream: Latest, High and Low per Symbol",
+    "route": "/javascript/coding/js-stock-price-stream",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Storage TTL Cache (localStorage/sessionStorage)",
     "route": "/javascript/coding/js-storage-ttl-cache",
     "access": "free"
@@ -1813,6 +1869,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Sum Tree with Node Changes",
     "route": "/javascript/coding/js-sum-tree-values",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Suspicious Transactions: Flag a Text Log by Amount and Location",
+    "route": "/javascript/coding/js-flag-suspicious-transactions",
     "access": "premium"
   },
   {
@@ -2009,6 +2072,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "AI UX in Frontend Apps: handling latency, streaming, trust, and failures",
     "route": "/javascript/trivia/ai-ux-integration-challenges",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
+    "route": "/javascript/trivia/js-angular-vs-react-vs-vue",
     "access": "free"
   },
   {
@@ -2324,6 +2394,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "prototype vs __proto__ in JavaScript (Prototype Chain, new, and Object.getPrototypeOf)",
     "route": "/javascript/trivia/js-prototype-vs-proto",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+    "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
     "access": "free"
   },
   {

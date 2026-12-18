@@ -50,6 +50,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     aliases: ['幣安', '币安'],
     evidence: 'Every round-by-round frontend account names React; a 2026 frontend posting asks for React and Vue, and two accounts were asked Vue questions.',
   },
+  bloomberg: {
+    framework: 'react',
+    aliases: ['Bloomberg LP', 'Bloomberg L.P.'],
+    evidence: 'The frontend builds that name a framework, from 2020 to 2025, name React; a 2026 recruiter said they prefer JavaScript in coding rounds.',
+  },
   'booking-com': {
     framework: 'react',
     evidence: 'The assessment includes a React component and coding rounds use plain JavaScript or React.',
@@ -82,6 +87,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     mixed: true,
     aliases: ['Walt Disney', 'Disney+', 'Disney Streaming', 'Hulu', 'ESPN'],
     evidence: 'Frontend accounts and the current frontend postings name React, while some teams post Angular or Vue roles and each team runs its own loop.',
+  },
+  doordash: {
+    framework: 'react',
+    aliases: ['Door Dash'],
+    evidence: 'The official web screen opens a React sandbox by default, and the frontend accounts that name a framework use React; other frameworks are allowed on request.',
   },
   elevenlabs: {
     framework: 'react',
@@ -130,6 +140,10 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
   revolut: {
     framework: 'react',
     evidence: 'An hour of React and TypeScript live coding.',
+  },
+  rippling: {
+    framework: 'react',
+    evidence: "Rippling's engineering blog says React is behind almost all of its user interfaces (2024), and the frontend builds reported in 2024 and 2025 are React.",
   },
   servicenow: {
     framework: 'javascript',

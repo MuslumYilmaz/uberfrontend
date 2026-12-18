@@ -49,6 +49,7 @@ describe('incident-seo.util', () => {
     const breadcrumb = graph.find((entry: any) => entry?.['@type'] === 'BreadcrumbList');
     const resource = graph.find((entry: any) => entry?.['@type'] === 'LearningResource');
     expect(resource?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(resource?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(resource?.dateModified).toBe(seoContentDateModified(resource.url));
 
     expect(breadcrumb).toBeTruthy();

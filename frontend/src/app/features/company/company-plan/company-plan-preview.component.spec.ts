@@ -151,7 +151,7 @@ describe('CompanyPlanPreviewComponent', () => {
       expect(text('#company-plan-open-title')).toBe('Try these 3 tasks for free');
       expect(text('.preview__section-sub')).toBe('They run in your browser. No account needed.');
       expect(rows[0].getAttribute('href')).toMatch(/^\/(javascript|react)\/(coding|debug)\//);
-      expect(rows[0].textContent).toMatch(/Modelled on a report: Aced, (Jul|Oct) 2026 · Coding assessment/);
+      expect(rows[0].textContent).toMatch(/Modelled on a report: Candidate, (Jul|Oct) 2026 · Coding assessment/);
       // A phone shows each row's minutes in its line, so the rows still add up to the plan's total there.
       const times = fixture.componentInstance.openTasks().map((row) => ` · ${row.time}`);
       expect(rows.map((row) => row.querySelector('[data-testid="company-plan-open-task-time"]')?.textContent)).toEqual(times);

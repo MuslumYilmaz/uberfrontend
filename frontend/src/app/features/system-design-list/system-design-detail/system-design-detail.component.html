@@ -21,8 +21,7 @@
                         </button>
                     </div>
                     <div class="title-meta">
-                        By {{ authorLabel(q()) }}
-                        <ng-container *ngIf="updatedLabel(q()) as updated"> · Updated {{ updated }}</ng-container>
+                        <app-editorial-byline [updated]="updatedLabel(q())"></app-editorial-byline>
                     </div>
                 </div>
 
@@ -597,8 +596,7 @@
             <div class="locked-pill">Premium</div>
             <h1 class="locked-title">{{ lockedTitle() }}</h1>
             <div class="locked-meta">
-                By {{ authorLabel(q()) }}
-                <ng-container *ngIf="updatedLabel(q()) as updated"> · Updated {{ updated }}</ng-container>
+                <app-editorial-byline [updated]="updatedLabel(q())"></app-editorial-byline>
             </div>
             <section class="sd-locked-prompt-preview" data-testid="sd-locked-prompt-preview" aria-labelledby="sd-locked-prompt-title">
                 <div class="sd-locked-prompt-preview__head">

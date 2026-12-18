@@ -420,8 +420,10 @@ describe('SystemDesignDetailComponent', () => {
     expect(payload.canonical).toBe('/system-design/endless-short-video-feed');
     expect(article?.isAccessibleForFree).toBeFalse();
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(learningResource?.isAccessibleForFree).toBeFalse();
     expect(learningResource?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(learningResource?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(typeNames).not.toContain('FAQPage');
     expect(component.locked()).toBeFalse();
   });
@@ -1199,9 +1201,9 @@ describe('SystemDesignDetailComponent', () => {
 
   describe('question sources', () => {
     const sources = [{
-      label: 'PracHub: Waymo senior frontend interview experience, May 2026',
-      url: 'https://prachub.com/interview-experiences/waymo-senior-frontend-engineer',
-      publisher: 'PracHub',
+      label: 'Taro: Waymo senior frontend interview experience, May 2026',
+      url: 'https://www.jointaro.com/interviews/companies/waymo/experiences/senior-frontend-engineer/',
+      publisher: 'Taro',
       date: '2026-05',
       note: 'One self-reported senior loop.',
     }];
@@ -1215,7 +1217,7 @@ describe('SystemDesignDetailComponent', () => {
       const block = host.querySelector('[data-testid="question-sources"]') as HTMLElement;
       expect(block).not.toBeNull();
       expect(block.textContent).toContain('Public interview reports');
-      expect(block.textContent).toContain('PracHub, May 2026');
+      expect(block.textContent).toContain('Taro, May 2026');
       const link = block.querySelector('a') as HTMLAnchorElement;
       expect(link.getAttribute('href')).toBe(sources[0].url);
       expect(link.getAttribute('rel')).toBe('noopener noreferrer nofollow');
@@ -1272,7 +1274,7 @@ describe('SystemDesignDetailComponent', () => {
       expect(component.locked()).toBeTrue();
       const compact = host.querySelector('[data-testid="question-sources-compact"]') as HTMLElement;
       expect(compact).not.toBeNull();
-      expect(compact.textContent).toContain('PracHub (May 2026)');
+      expect(compact.textContent).toContain('Taro (May 2026)');
       expect(host.querySelector('[data-testid="question-sources"]')).toBeNull();
       expect(host.textContent).not.toContain('One self-reported senior loop.');
     });

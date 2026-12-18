@@ -1,3 +1,4 @@
+import { isUnlinkedSourceUrl } from '../../../../core/utils/unlinked-source-hosts';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { AuthoredSectionCopy } from '../../../../shared/company-previews/authored-company-preview.model';
@@ -47,6 +48,11 @@ export class CompanyGuideSourcesComponent {
   when(row: GuideSourceRow): string {
     const match = row.date ? /^(\d{4})-(\d{2})/.exec(row.date) : null;
     return match ? `${MONTHS[Number(match[2]) - 1]} ${match[1]}` : '';
+  }
+
+  /** A competing prep site's account keeps its label and date but no link. */
+  linked(url: string): boolean {
+    return !isUnlinkedSourceUrl(url);
   }
 
   rel(row: GuideSourceRow): string {

@@ -73,7 +73,11 @@
     </div>
   </section>
 
-  <section class="essential-section essential-section--references" aria-labelledby="essential-references-title">
+  <section
+    *ngIf="data.collection.benchmarkSources.length"
+    class="essential-section essential-section--references"
+    aria-labelledby="essential-references-title"
+  >
     <div class="essential-section__head">
       <p class="essential-section__eyebrow">Source context</p>
       <h2 id="essential-references-title">

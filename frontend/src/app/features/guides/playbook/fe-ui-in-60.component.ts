@@ -6,10 +6,10 @@
 import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { GuideShellComponent } from '../../../shared/components/guide/guide-shell.component';
-import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-facts';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 
 @Component({
-    imports: [GuideShellComponent, RouterModule],
+    imports: [GuideShellComponent, RouterModule, EditorialBylineComponent],
     styles: [`
     a {
       color: #7cc2ff;
@@ -244,7 +244,7 @@ import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-f
     [readerPromise]="readerPromise || undefined"
   >
     <div class="freshness" data-testid="ui-guide-freshness">
-      Last updated: June 2026 | Author: {{ editorialAuthor }}
+      Last updated: June 2026 | <app-editorial-byline></app-editorial-byline>
     </div>
 
     <p>
@@ -661,7 +661,6 @@ import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-f
   `
 })
 export class FeUiIn60Article {
-  readonly editorialAuthor = PUBLIC_EDITORIAL_FACTS.author.name;
   // Keep enhancer-owned code markup outside Angular's hydrated child-node tree.
   readonly confirmDialogExample = `<pre><code>let isOpen = false;
 let lastFocus = null;

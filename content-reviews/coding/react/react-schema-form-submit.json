@@ -1,0 +1,59 @@
+{
+  "id": "react-schema-form-submit",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "6f9c5f99be9a5d82c3f3bf8740ec4bd81af7e0b55da56497a983991daca2acc7",
+  "pageHash": "dbaa779755cd6bd84e1cf26bbe7c58480ba2a324c8af5cb19023ae08689838ff",
+  "checksHash": "58dc46e05c467600c58a0a3f042e0fd950970d4b4cef36e7780b42b46ff10767",
+  "reviewedAt": "2026-12-17",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 8,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gaps: a hard-coded min of 1 and an empty optional select kept as an empty string both pass (variants a4-11, a4-12). Both break rules the page states; add a field with another min and a cleared optional select in a later revision.",
+    "B2": "Concepts and Tech focus name the topics (derived state, resetting state when a prop changes), not the code; kept.",
+    "B4": "Untested: a cleared optional select, a checkbox as the first invalid field, and a trimmed number value. Same gaps as A4; kept for now.",
+    "A5": "Owner override: every number field has min 1, so a hard-coded 1 passes (variant a4-11). The page states min per field; a schema with another min is the fix, deferred.",
+    "C2": "Owner override: the schema-switch check reads the settled DOM, so a useEffect reset that shows old errors for one commit likely passes. The page and the reference ask for the render-time reset; a check for the one-commit flash is not written yet."
+  }
+}

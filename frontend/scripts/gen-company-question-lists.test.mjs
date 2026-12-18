@@ -134,7 +134,7 @@ test('a row marked open leaves the lock count and cannot carry what a lock sells
   assert.doesNotThrow(() => buildCompanyQuestionLists({ processes: { acme: acme(rows) }, questionList, catalogAccess, answerGuides: new Map() }));
 });
 
-test('rows from early-career and general loops follow the lead rows and stay out of every count', () => {
+test('question-bank, early-career and general rows follow the lead rows and stay out of every count', () => {
   const groups = loadTsModule(path.resolve(here, '..', 'src', 'app', 'features', 'company', 'company-preview', 'company-question-groups.ts'));
   const row = (id, round, extra = {}) => ({ id, ...(round ? { round } : {}), kind: 'JavaScript', topic: `Topic ${id}`, question: 'Q', sources: [account(id, '2025-03')], ...extra });
   const rows = [
@@ -157,10 +157,16 @@ test('rows from early-career and general loops follow the lead rows and stay out
   assert.deepEqual(payload.companies.acme.questions.map((entry) => entry.audience ?? null), [null, null, 'early-career', 'general']);
 
   const unordered = [rows[0], rows[2], rows[1]];
-  assert.deepEqual(groups.questionGroupProblems(acme(unordered)), ['question lead-locked: a lead row follows a later group; lead rows come first, then early-career, then general']);
+  assert.deepEqual(groups.questionGroupProblems(acme(unordered)), ['question lead-locked: a lead row follows a later group; lead rows come first, then question-bank, early-career and general rows']);
   assert.deepEqual(groups.questionGroupProblems(acme([rows[3], rows[0]])), [
-    'question lead-open: a lead row follows a later group; lead rows come first, then early-career, then general',
+    'question lead-open: a lead row follows a later group; lead rows come first, then question-bank, early-career and general rows',
     'question swe: the first row is open to everyone, so it must come from an experienced frontend loop',
+  ]);
+  // Question-bank items come straight after the lead rows, before the early-career and general groups.
+  const bank = row('bank', undefined, { audience: 'question-bank' });
+  assert.deepEqual(groups.questionGroupProblems(acme([rows[0], bank, rows[2], rows[3]])), []);
+  assert.deepEqual(groups.questionGroupProblems(acme([rows[0], rows[2], bank])), [
+    'question bank: a question-bank row follows a later group; lead rows come first, then question-bank, early-career and general rows',
   ]);
   assert.throws(
     () => buildCompanyQuestionLists({ processes: { acme: acme(unordered) }, questionList, catalogAccess: new Map([['/react/coding/react-x', 'premium']]), answerGuides: new Map() }),

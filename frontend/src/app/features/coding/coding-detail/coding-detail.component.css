@@ -1305,6 +1305,11 @@
   border-radius: 12px;
   background: color-mix(in srgb, var(--uf-surface) 86%, transparent);
 }
+/* On a task the reader can open, the strip sits between the level line and the byline. */
+.detail-company-strip {
+  display: block;
+  margin-bottom: 8px;
+}
 .locked-meta {
   margin: 8px 0 14px;
   font-size: 12px;
@@ -1352,11 +1357,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  gap: 4px 12px;
   margin-top: 14px;
 }
 .locked-actions a {
   text-decoration: none;
+}
+/* The two rare actions read as one line of small text; each is still a real button for keyboards and readers. */
+.locked-actions__line {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--uf-text-tertiary);
+}
+.locked-actions__link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--uf-accent);
+  cursor: pointer;
+}
+.locked-actions__link:hover,
+.locked-actions__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.locked-actions__link:focus-visible {
+  outline: 2px solid var(--uf-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* The right pane: editor bar, blurred stand-in code, the lock over it, the results frame. */
@@ -1450,6 +1481,41 @@
 .locked-overlay__text span {
   font-size: 12px;
   color: var(--uf-text-tertiary);
+}
+/* The Explain failure sample: a full-width row under the card's line and button, set off like a results hint. */
+.locked-overlay__sample {
+  flex: 1 1 100%;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin-top: 2px;
+  padding: 8px 0 2px 12px;
+  border-left: 2px solid var(--uf-accent);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--uf-text-secondary);
+  overflow-wrap: anywhere;
+}
+.locked-overlay__sample p {
+  margin: 0;
+}
+.locked-overlay__sample-label {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  color: var(--uf-text-tertiary);
+}
+.locked-overlay__sample-check {
+  color: var(--uf-text-primary);
+}
+.locked-overlay__sample-x {
+  display: inline-block;
+  margin-right: 6px;
+  font-weight: 700;
+  color: var(--uf-status-danger);
+}
+.locked-overlay__sample-hint b {
+  font-weight: 600;
+  color: var(--uf-text-primary);
 }
 .locked-results {
   flex: 1 1 auto;

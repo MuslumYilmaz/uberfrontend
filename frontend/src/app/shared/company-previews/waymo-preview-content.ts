@@ -35,7 +35,7 @@ export const WAYMO_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     subtitle:
       'Waymo\'s hiring page sets out a sourcer or recruiter call, one or two phone or video interviews and a virtual onsite with up to five interviewers, each meeting lasting about 45 minutes, with AI tools barred unless the instructions say otherwise. A senior frontend candidate\'s loop from May 2026 shows what those rounds held for a frontend role. Under the round table are the {questions} questions candidates reported; anyone can read the first.',
     caveat:
-      'One complete frontend loop, curated and edited by PracHub before it went up, stands behind most of this page. The other accounts come from a software engineer, an intern and a Waymo-badged commenter who says it depends on the interviewer.',
+      'One complete frontend loop, curated and edited by a prep site before it went up, stands behind most of this page. The other accounts come from a software engineer, an intern and a Waymo-badged commenter who says it depends on the interviewer.',
     chips: ['{#questions} reported questions', '{#reports} public accounts, 2022–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
@@ -50,7 +50,7 @@ export const WAYMO_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What these Waymo accounts show, and what they leave to the recruiter',
     paragraphs: [
-      'The frontend rounds come from one senior candidate\'s account on PracHub of a May 2026 loop for the simulation team, published in August 2026 and marked as curated and edited by PracHub. {reports} public accounts sit behind the page in all: that loop, a software engineer on the fleet response team whose April 2026 loop had one JavaScript UI round, a Waymo-badged engineer answering a 2023 Blind thread, and a 2022 intern loop on Taro. None of them can tell you how a question was worded or whether other teams run the same rounds.',
+      'The frontend rounds come from one senior candidate\'s account, on a prep site, of a May 2026 loop for the simulation team, published in August 2026 and marked as curated and edited by that site. {reports} public accounts sit behind the page in all: that loop, a software engineer on the fleet response team whose April 2026 loop had one JavaScript UI round, a Waymo-badged engineer answering a 2023 Blind thread, and a 2022 intern loop on Taro. None of them can tell you how a question was worded or whether other teams run the same rounds.',
       'Ask the recruiter which framework the onsite uses and who will interview you: the senior candidate recalls the job description asking for production-level Angular, and one of their interviewers only knew Angular. Waymo\'s hiring page bars AI tools and LLMs unless the instructions allow them, and runs every live interview, technical, behavioural or design, without AI help.',
     ],
   },
@@ -346,7 +346,7 @@ export const WAYMO_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         label: WAYMO_REPORT_LABEL,
         url: WAYMO_REPORT_URL,
         note:
-          'A senior frontend candidate\'s account of a May 2026 loop for the simulation team, published in August 2026 and marked as curated and edited by PracHub: a technical screen in two parts, then a virtual onsite of four frontend rounds. With another offer pending, the candidate pressed for a decision two days after the onsite and was turned down 30 minutes later.',
+          'A senior frontend candidate\'s account of a May 2026 loop for the simulation team, published in August 2026 and marked as curated and edited by a prep site: a technical screen in two parts, then a virtual onsite of four frontend rounds. With another offer pending, the candidate pressed for a decision two days after the onsite and was turned down 30 minutes later.',
         kind: 'report',
       },
       {

@@ -4,6 +4,7 @@ import { parse, serialize, DefaultTreeAdapterMap } from 'parse5';
 import { PRIORITY_LINK_SURFACES, priorityLinksFor, type PriorityLinkSurface } from './priority-links';
 import { PREP_MENU_ROUTES } from './prep-menu';
 import { readFileSync } from 'node:fs';
+import { readableVisitorText } from '../scripts/seo-premium-lock-contract.mjs';
 import { resolve as resolvePath } from 'node:path';
 
 // Guides whose process lists reported questions take the redesigned layout: no source link above the end of the page,
@@ -18,9 +19,13 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   verkada: 'Reported once, in 2026',
   notion: 'Reported once, in 2023',
   airwallex: 'Reported once, in 2025',
+  bloomberg: 'Reported in 2020 and 2021',
+  rippling: 'Reported once, in 2026',
+  doordash: 'Reported once, in 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
-const SOURCE_SITE_NAMES = /FrontendLead|frontendlead\.com|jointaro|\bTaro\b|teamblind|PracHub|prachub/;
+const SOURCE_SITE_NAMES =
+  /FrontendLead|frontendlead\.com|jointaro|\bTaro\b|teamblind|PracHub|prachub|aced\.io|fastprep|Front End Interview Handbook|frontendinterviewhandbook|devtools\.tech|learnersbucket/;
 
 const WEB_HOST = process.env.PLAYWRIGHT_HOST || '127.0.0.1';
 const WEB_PORT = process.env.PLAYWRIGHT_PORT || '4200';
@@ -630,9 +635,9 @@ const RAW_HTML_CASES: Array<{
 const HOME_TITLE = 'Frontend Interview Prep: Questions, Coding & System Design';
 
 const GOOGLE_PREVIEW_PATH = '/companies/google/preview';
-const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 35 Reported + Prep Guide';
+const GOOGLE_PREVIEW_TITLE = 'Google Frontend Interview Questions: 65 Reported + Prep Guide';
 const GOOGLE_PREVIEW_DESCRIPTION =
-  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 35 reported questions and the behavioural questions asked.';
+  'Google frontend interview: the screens, the loop and the Googleyness round explained, with 65 reported questions and the behavioural questions asked.';
 const GOOGLE_PREVIEW_H1 = 'Google Frontend Interview Questions';
 // The free practice list; the reported-question list replaced the prompt cards and their ItemList.
 const GOOGLE_PREVIEW_RESOURCES = [
@@ -650,9 +655,9 @@ const GOOGLE_PREVIEW_INBOUND_PAGES = [
 ] as const;
 
 const NETFLIX_PREVIEW_PATH = '/companies/netflix/preview';
-const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 17 Reported';
+const NETFLIX_PREVIEW_TITLE = 'Netflix Frontend and UI Engineer Interview Questions: 24 Reported';
 const NETFLIX_PREVIEW_DESCRIPTION =
-  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 17 questions candidates reported.';
+  'Netflix frontend and UI interview: recruiter and manager calls, a live screen or a take-home, the onsite, and 24 questions candidates reported.';
 const NETFLIX_PREVIEW_H1 = 'Netflix Frontend Interview Questions';
 // The free practice list; the reported-question list replaced the prompt cards and their ItemList.
 const NETFLIX_PREVIEW_RESOURCES = [
@@ -939,9 +944,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Datadog',
     path: '/companies/datadog/preview',
-    title: 'Datadog Frontend Interview Questions: 19 Reported + Prep Guide',
+    title: 'Datadog Frontend Interview Questions: 21 Reported + Prep Guide',
     description:
-      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 19 reported questions.',
+      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 21 reported questions.',
     h1: 'Datadog Frontend Interview Questions',
     kicker: 'Public Datadog prep guide',
     headings: [
@@ -971,7 +976,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/intuit/preview',
     title: 'Intuit Frontend Interview Questions and Craft Demo Guide',
     description:
-      'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and 42 reported questions from public reports.',
+      'Intuit frontend interview: the Craft Demo explained (the brief, the length, what the panel grades), the AI round, and 46 reported questions from public reports.',
     h1: 'Intuit Frontend Interview Questions',
     kicker: 'Public Intuit prep guide',
     headings: [
@@ -1023,9 +1028,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Amazon',
     path: '/companies/amazon/preview',
-    title: 'Amazon Front End Developer Interview Questions: 48 Reported + Guide',
+    title: 'Amazon Front End Developer Interview Questions: 84 Reported + Guide',
     description:
-      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 48 reported questions and the Leadership Principles questions asked.',
+      'Amazon front end engineer interview: the assessment, phone screen and loop explained, 84 reported questions and the Leadership Principles questions asked.',
     h1: 'Amazon Front End Developer Interview Questions',
     kicker: 'Public Amazon prep guide',
     headings: [
@@ -1053,9 +1058,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Meta',
     path: '/companies/meta/preview',
-    title: 'Meta Frontend Interview Questions: 37 Reported + Prep Guide',
+    title: 'Meta Frontend Interview Questions: 72 Reported + Prep Guide',
     description:
-      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 37 reported questions.',
+      'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and 72 reported questions.',
     h1: 'Meta Frontend Interview Questions',
     kicker: 'Public Meta prep guide',
     headings: [
@@ -1165,7 +1170,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/jpmorgan/preview',
     title: 'JPMorgan Chase Frontend Interview Questions and React Round Guide',
     description:
-      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 30 reported questions.',
+      'JPMorgan Chase frontend interview: the React and JavaScript conversation, live coding, the Bengaluru security round and the super day, with 31 reported questions.',
     h1: 'JPMorgan Chase Frontend Interview Questions',
     kicker: 'Public JPMorgan Chase prep guide',
     headings: [
@@ -1309,7 +1314,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/capital-one/preview',
     title: 'Capital One Frontend Interview Questions and Power Day Guide',
     description:
-      'Capital One frontend interview: Power Day explained (frontend design, React or Angular technical, case and behavioral hours), CodeSignal and 20 reported questions.',
+      'Capital One frontend interview: Power Day explained (frontend design, React or Angular technical, case and behavioral hours), CodeSignal and 23 reported questions.',
     h1: 'Capital One Frontend Interview Questions',
     kicker: 'Public Capital One prep guide',
     headings: [
@@ -1471,6 +1476,90 @@ const AUTHORED_GUIDE_CASES = [
     // A source the guide's process cites: a guide that names no source must not link it.
     reportUrl:
       'https://frontendlead.com/discuss/t/verkada-senior-fe-phone/2916',
+  },
+  {
+    label: 'Bloomberg',
+    path: '/companies/bloomberg/preview',
+    title: 'Bloomberg Frontend Interview Questions: 23 Reported + Prep Guide',
+    description:
+      'Bloomberg frontend interview: React builds on a short clock, JavaScript tasks in the phone screen, rounds each team sets and 23 reported questions.',
+    h1: 'Bloomberg Frontend Interview Questions',
+    kicker: 'Public Bloomberg prep guide',
+    headings: [
+      'Get a React build working fast, then make the JavaScript screen tasks routine',
+      'Many teams, mostly senior accounts: how far the Bloomberg evidence goes',
+      'questions candidates reported',
+      'A 7-day Bloomberg frontend interview preparation plan',
+      'Common Bloomberg frontend interview preparation questions',
+      'Free practice for the Bloomberg rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'Bloomberg has confirmed none of them',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/javascript/coding/js-implement-bind',
+      '/javascript/trivia/js-angular-vs-react-vs-vue',
+      '/html/trivia/web-accessibility-make-page-accessible',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
+  },
+  {
+    label: 'Rippling',
+    path: '/companies/rippling/preview',
+    title: 'Rippling Frontend Interview Questions: 10 Reported + Prep Guide',
+    description:
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 10 reported questions.',
+    h1: 'Rippling Frontend Interview Questions',
+    kicker: 'Public Rippling prep guide',
+    headings: [
+      'Rehearse both technical screens, then a React form that comes from data',
+      'Few frontend loops, many full-stack ones: how far the Rippling evidence goes',
+      'questions candidates reported',
+      'A 7-day Rippling frontend interview preparation plan',
+      'Common Rippling frontend interview preparation questions',
+      'Free practice for the Rippling rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'None of it is leaked or confirmed by Rippling',
+    resources: [
+      '/javascript/trivia/js-lazy-loading-intersection-observer',
+      '/javascript/trivia/js-memoization',
+      '/javascript/debug/js-debug-async-race',
+      '/javascript/coding/js-build-tree-from-flat-list',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/',
+  },
+  {
+    label: 'DoorDash',
+    path: '/companies/doordash/preview',
+    title: 'DoorDash Frontend Interview Questions: 9 Reported + Prep Guide',
+    description:
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 9 reported questions.',
+    h1: 'DoorDash Frontend Interview Questions',
+    kicker: 'Public DoorDash prep guide',
+    headings: [
+      'Make the fetch-and-render screen routine, then rehearse growing your own code',
+      'Mostly second-hand, one full-stack account: how far the DoorDash evidence goes',
+      'questions candidates reported',
+      'A 7-day DoorDash frontend interview preparation plan',
+      'Common DoorDash frontend interview preparation questions',
+      'Free practice for the DoorDash rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'DoorDash has confirmed none of it',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/system-design/ai-chat-textarea-design',
+      '/javascript/debug/js-debug-missing-return-map-filter',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029',
   },
   {
     label: 'Notion',
@@ -2496,6 +2585,28 @@ test.describe('seo-ssr', () => {
         );
       }
     }
+  });
+
+  test('a free coding task names its first company in the strip and keeps the other companies and their report links for Premium', async ({ request }) => {
+    // The task-page gating rule: a visitor reads one company; the strip is the page's one place for the reports, as
+    // on the lock page, so no reports block repeats them half locked.
+    const html = await readRawHtml(request, '/javascript/coding/js-debounce');
+    expect(normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '')).not.toContain('noindex');
+    expect(html).toContain('data-testid="company-strip"');
+    expect(html).not.toContain('data-testid="question-sources"');
+    // normalizeText lowercases, so every expectation below is lowercase too.
+    const readable = normalizeText(readableVisitorText(html));
+    expect(readable).toMatch(/reported in interviews at google and \w+ more companies/);
+    for (const name of ['netflix', 'waymo', 'zalando', 'booking']) {
+      expect(readable, `${name} readable on the free task page`).not.toContain(name);
+    }
+    for (const locked of ['https://www.jointaro.com/', 'https://prachub.com/', 'https://enginebogie.com/', 'https://leetcode.com/discuss/interview-experience/5501338/']) {
+      expect(html, `report link ${locked} on the free task page`).not.toContain(`href="${locked}`);
+    }
+    expect(html).not.toContain('href="/companies/netflix/preview"');
+    // The open company's guide keeps its link from the task in the server-rendered strip.
+    expect(html).toContain('href="/companies/google/preview"');
+    expect(readable).toContain('google frontend interview questions');
   });
 
   test('rewritten premium system designs expose exact SEO and schema without leaking the answer', async ({ request }) => {
@@ -3686,9 +3797,9 @@ test.describe('seo-ssr', () => {
     const robots = normalizeText(extractRawMeta(html, 'robots')).replace(/\s+/g, '');
     const schemaTypes = extractRawJsonLdTypes(html);
 
-    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 14 Reported Questions + Prep Guide');
+    expect(extractRawTitle(html)).toBe('OpenAI Frontend Interview: 15 Reported Questions + Prep Guide');
     expect(extractRawMeta(html, 'description')).toBe(
-      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 14 reported questions.',
+      'OpenAI frontend interview: the recruiter call, a two-part screen with a ChatGPT-in-a-text-area design, the agentic option and 15 reported questions.',
     );
     expect(extractRawH1(html)).toBe('OpenAI Frontend Interview Questions');
     expect(extractRawCanonical(html)).toBe(expectedCanonical('/companies/openai/preview'));
@@ -3744,7 +3855,7 @@ test.describe('seo-ssr', () => {
 
     [
       'Public Google prep guide',
-      '35 reported questions',
+      '65 reported questions',
       'What to study first for a Google frontend interview',
       'questions candidates reported',
       'Google Googleyness interview for front-end engineers: what it is and what was asked',
@@ -4225,6 +4336,36 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-fetch-list-states',
     },
     {
+      path: '/companies/bloomberg/preview',
+      heading: 'Bloomberg frontend interview process',
+      tables: 2,
+      after: '<h1',
+      before: 'id="bloomberg-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
+      practicePath: '/react/coding/react-autocomplete-search-starter',
+    },
+    {
+      path: '/companies/rippling/preview',
+      heading: 'Rippling frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="rippling-prep-faq"',
+      reportUrl:
+        'https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/',
+      practicePath: '/javascript/coding/js-currency-conversion-rates',
+    },
+    {
+      path: '/companies/doordash/preview',
+      heading: 'DoorDash frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="doordash-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029',
+      practicePath: '/react/coding/react-fetch-list-states',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4237,8 +4378,8 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'elevenlabs', 'gitlab', 'google', 'intuit',
-    'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'walmart', 'waymo', 'xai', 'zalando',
   ];
 

@@ -91,15 +91,27 @@
 }
 
 .premium-task-card__terms,
-.premium-task-card__library {
+.premium-task-card__library,
+.premium-task-card__maintainer {
   margin: 8px 0 0;
   font-size: 12px;
   line-height: 1.5;
   color: var(--uf-text-tertiary);
 }
 
-.premium-task-card__library {
+.premium-task-card__library,
+.premium-task-card__maintainer {
   margin-top: 4px;
+}
+
+.premium-task-card__maintainer b {
+  font-weight: 600;
+  color: var(--uf-text-secondary);
+}
+
+/* "GitHub ↗" stays on one line; the arrow alone on a new line reads as a stray mark. */
+.premium-task-card__maintainer a {
+  white-space: nowrap;
 }
 
 .premium-task-card__link {

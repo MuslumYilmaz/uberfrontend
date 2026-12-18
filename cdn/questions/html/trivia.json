@@ -2978,7 +2978,8 @@
     "difficulty": "intermediate",
     "importance": 5,
     "companies": [
-      "zalando"
+      "zalando",
+      "bloomberg"
     ],
     "description": "ARIA roles describe element purpose for assistive technologies. They improve accessibility when native semantics aren't available, but should not replace proper HTML tags. The common mistake is treating ARIA like a shortcut: roles can label a custom widget, but they do not add keyboard support, focus management, or state updates for you.",
     "seo": {
@@ -3277,7 +3278,8 @@
     "importance": 5,
     "companies": [
       "apple",
-      "tesla"
+      "tesla",
+      "bloomberg"
     ],
     "answer": {
       "blocks": [

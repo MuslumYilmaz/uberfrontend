@@ -3468,6 +3468,32 @@
     "assetRef": "questions/javascript/trivia.json#ai-ux-integration-challenges"
   },
   {
+    "id": "js-angular-vs-react-vs-vue",
+    "family": "question",
+    "title": "Angular vs React vs Vue: how to compare frontend frameworks in an interview",
+    "route": "/javascript/trivia/js-angular-vs-react-vs-vue",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Angular is a full framework, React a UI library and Vue a progressive framework.",
+    "tags": [
+      "frameworks",
+      "react",
+      "angular",
+      "vue",
+      "comparison",
+      "change-detection",
+      "virtual-dom",
+      "signals",
+      "state-management",
+      "frontend-architecture"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-angular-vs-react-vs-vue"
+  },
+  {
     "id": "js-array-warm-ups",
     "family": "question",
     "title": "Array Warm-Ups: Second Largest, Equal-Sum Split, Sort 0-1-2",
@@ -4216,6 +4242,27 @@
     "assetRef": "questions/javascript/coding.json#js-object-create"
   },
   {
+    "id": "js-currency-conversion-rates",
+    "family": "question",
+    "title": "Currency Conversion over a Rate Graph",
+    "route": "/javascript/coding/js-currency-conversion-rates",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "8 euros. Write a RateGraph class that reads the list once and then converts any amount between two currencies, going against a rate with its inverse and chaining rates when no direct one exists.",
+    "tags": [
+      "algorithms",
+      "data-structures",
+      "hash-map",
+      "traversal",
+      "classes"
+    ],
+    "access": "free",
+    "estimatedMinutes": 30,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-currency-conversion-rates"
+  },
+  {
     "id": "js-curry-function",
     "family": "question",
     "title": "Curry Function",
@@ -4611,6 +4658,27 @@
     "updatedAt": "2026-11-22",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-dubbing-review-status"
+  },
+  {
+    "id": "js-group-equivalence-classes",
+    "family": "question",
+    "title": "Equivalence Classes: Group an Array With Only a Pairwise Test",
+    "route": "/javascript/coding/js-group-equivalence-classes",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Split an array into groups of equivalent items when the only tool is a function that says whether two items belong together, keeping groups in order of first appearance and calling the test as few times as an equivalence relation allows.",
+    "tags": [
+      "algorithms",
+      "grouping",
+      "equality",
+      "arrays",
+      "higher-order-functions"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-group-equivalence-classes"
   },
   {
     "id": "js-escape-html",
@@ -5113,6 +5181,28 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-flatten-depth"
+  },
+  {
+    "id": "js-flow-steps-in-order",
+    "family": "question",
+    "title": "Flow Class: Run step(next) Callbacks in Order",
+    "route": "/javascript/coding/js-flow-steps-in-order",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write a Flow class whose chained steps run strictly in order: each step receives next and the previous value, the following step starts only when next is called, even from a timer, and execute hands the last value to a callback.",
+    "tags": [
+      "async",
+      "callbacks",
+      "control-flow",
+      "classes",
+      "promises",
+      "timers"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-flow-steps-in-order"
   },
   {
     "id": "js-folder-access-over-time",
@@ -6102,6 +6192,26 @@
     "assetRef": "questions/javascript/coding.json#js-k-diff-pairs-and-longest-run"
   },
   {
+    "id": "js-kv-store-transactions",
+    "family": "question",
+    "title": "Key-Value Store with Nested Transactions",
+    "route": "/javascript/coding/js-kv-store-transactions",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a key-value store with transactions that nest: set, get and delete, then begin, commit and rollback, where an inner commit merges into the transaction below and a delete hides a value until it rolls back.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-kv-store-transactions"
+  },
+  {
     "id": "js-keypad-steps-and-square-points",
     "family": "question",
     "title": "Keypad Steps and Square Detection",
@@ -6346,6 +6456,28 @@
     "assetRef": "questions/javascript/coding.json#js-memoize-function"
   },
   {
+    "id": "js-memoize-async-callback",
+    "family": "question",
+    "title": "Memoize an Async Function: Callbacks, Then Promises",
+    "route": "/javascript/coding/js-memoize-async-callback",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Memoize an async function twice: first for Node-style callbacks, where callers that arrive mid-run wait and successes are cached, then for promises, where callers share one promise and rejections are forgotten.",
+    "tags": [
+      "async",
+      "callbacks",
+      "promises",
+      "memoization",
+      "caching",
+      "closure"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-memoize-async-callback"
+  },
+  {
     "id": "js-merge-sorted-arrays",
     "family": "question",
     "title": "Merge Two Sorted Arrays",
@@ -6493,6 +6625,27 @@
     "updatedAt": "2026-12-03",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-next-greater-and-daily-temperatures"
+  },
+  {
+    "id": "js-next-word-predictor",
+    "family": "question",
+    "title": "Next-Word Predictor: Most Frequent Follower from Training Sentences",
+    "route": "/javascript/coding/js-next-word-predictor",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write buildPredictor(sentences), which learns from a list of training sentences and returns a predictor. predict(word) returns the word that most often came right after word in training, or null when no word ever did.",
+    "tags": [
+      "strings",
+      "hash-map",
+      "parsing",
+      "data-structures",
+      "algorithms"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-next-word-predictor"
   },
   {
     "id": "js-islands-as-land-is-added",
@@ -6954,6 +7107,51 @@
     "assetRef": "questions/javascript/coding.json#js-quicksort-ranks-and-k-smallest"
   },
   {
+    "id": "js-randomized-set",
+    "family": "question",
+    "title": "Randomized Set: Insert, Remove and Get a Random Value in O(1)",
+    "route": "/javascript/coding/js-randomized-set",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a RandomizedSet class whose insert, remove and getRandom each run in O(1) on average.",
+    "tags": [
+      "data-structures",
+      "hash-map",
+      "arrays",
+      "sets",
+      "classes"
+    ],
+    "access": "free",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-randomized-set"
+  },
+  {
+    "id": "js-array-polyfill-read-and-explain",
+    "family": "question",
+    "title": "Read an Array polyfill and explain it: Object(this), length >>> 0 and k in O",
+    "route": "/javascript/trivia/js-array-polyfill-read-and-explain",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "call. map, filter and reduce change only what they build.",
+    "tags": [
+      "polyfills",
+      "array-methods",
+      "arrays",
+      "prototypes",
+      "this-binding",
+      "callbacks",
+      "higher-order-functions",
+      "type-coercion"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-array-polyfill-read-and-explain"
+  },
+  {
     "id": "js-recover-bst-swapped-nodes",
     "family": "question",
     "title": "Recover a BST with Two Swapped Nodes",
@@ -7397,6 +7595,28 @@
     "assetRef": "questions/javascript/trivia.json#js-queue-vs-stack"
   },
   {
+    "id": "js-stock-price-stream",
+    "family": "question",
+    "title": "Stock Price Stream: Latest, High and Low per Symbol",
+    "route": "/javascript/coding/js-stock-price-stream",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Build a PriceBoard class for a stream of stock prices that arrive out of order and get corrected: the latest price by quote time, the highest and lowest current prices per symbol, and the symbols in first-seen order.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "streaming",
+      "algorithms",
+      "validation"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-stock-price-stream"
+  },
+  {
     "id": "js-debug-mutating-input",
     "family": "question",
     "title": "Stop mutating caller data in `unique`",
@@ -7583,6 +7803,28 @@
     "updatedAt": "2026-12-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-sum-tree-values"
+  },
+  {
+    "id": "js-flag-suspicious-transactions",
+    "family": "question",
+    "title": "Suspicious Transactions: Flag a Text Log by Amount and Location",
+    "route": "/javascript/coding/js-flag-suspicious-transactions",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Parse a multi-line transaction log and flag suspicious lines: amounts over a limit, and one person in two places within 60 minutes, with reasons, input order and unreadable lines reported separately.",
+    "tags": [
+      "parsing",
+      "strings",
+      "validation",
+      "hash-map",
+      "sorting",
+      "algorithms"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 18,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-flag-suspicious-transactions"
   },
   {
     "id": "js-svelte-runes-vs-react-hooks-vs-vue-refs",
@@ -9564,6 +9806,29 @@
     "assetRef": "questions/react/coding.json#react-event-log-design-spec"
   },
   {
+    "id": "react-watchlist-change-request",
+    "family": "question",
+    "title": "Extend a React Watchlist: Search, Watch Toggles and a Change Request",
+    "route": "/react/coding/react-watchlist-change-request",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Extend a working React watchlist on a 35-minute clock: search by symbol or name, a Watch toggle passed down as props, then a change request for an ordered watched list, Clear, and saving in localStorage.",
+    "tags": [
+      "react",
+      "state",
+      "props",
+      "lifting-state",
+      "derived-state",
+      "hooks",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-watchlist-change-request"
+  },
+  {
     "id": "react-file-explorer",
     "family": "question",
     "title": "File Explorer Tree with Keyboard Navigation",
@@ -9652,6 +9917,29 @@
     "updatedAt": "2026-01-31",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-functional-vs-class-components"
+  },
+  {
+    "id": "react-game-of-life-board",
+    "family": "question",
+    "title": "Game of Life Board With a Next Step and Cell Toggles",
+    "route": "/react/coding/react-game-of-life-board",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Build the React front end of the Game of Life around a given rule: a board drawn once when the app starts, Next, cells that toggle on click, Randomize, and cells that a screen reader can name.",
+    "tags": [
+      "react",
+      "state",
+      "hooks",
+      "immutability",
+      "grid",
+      "event-handlers",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-12",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-game-of-life-board"
   },
   {
     "id": "react-grid-rectangle-selection",
@@ -10100,6 +10388,30 @@
     "assetRef": "questions/react/coding.json#react-listing-booking-widget"
   },
   {
+    "id": "react-live-delivery-tracking-sse",
+    "family": "question",
+    "title": "Live Delivery Tracking over Server-Sent Events",
+    "route": "/react/coding/react-live-delivery-tracking-sse",
+    "tech": "react",
+    "difficulty": "hard",
+    "summary": "Build a live order tracker over Server-Sent Events in four milestones: a status timeline, the courier position with late events ignored, the connection states of an EventSource, and a stale-location warning, with no stream or timer left behind.",
+    "tags": [
+      "react",
+      "real-time",
+      "streams",
+      "effects",
+      "deduplication",
+      "timers",
+      "error-handling",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-live-delivery-tracking-sse"
+  },
+  {
     "id": "react-live-task-list",
     "family": "question",
     "title": "Live Task List over a Mock API",
@@ -10122,6 +10434,30 @@
     "updatedAt": "2026-11-28",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-live-task-list"
+  },
+  {
+    "id": "react-cursor-list-infinite-scroll",
+    "family": "question",
+    "title": "Load More, Then Infinite Scroll: a Cursor-Paged React List",
+    "route": "/react/coding/react-cursor-list-infinite-scroll",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a cursor-paged React list in three stages: the first page with loading, empty and error states, Load more without duplicates, then infinite scroll with one IntersectionObserver, no scroll listener and one request at a time.",
+    "tags": [
+      "react",
+      "pagination",
+      "infinite-scroll",
+      "intersection-observer",
+      "loading-states",
+      "error-handling",
+      "deduplication",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-cursor-list-infinite-scroll"
   },
   {
     "id": "react-memory-card-game",
@@ -10234,6 +10570,30 @@
     "updatedAt": "2026-11-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-order-book-socket-feed"
+  },
+  {
+    "id": "react-endpoint-slider-comments-votes",
+    "family": "question",
+    "title": "Photo Slider from an API, with Comments and Votes",
+    "route": "/react/coding/react-endpoint-slider-comments-votes",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a photo slider from an endpoint, then extend it with cached comments, optimistic posts, persisted likes, ranked comment votes and autoplay, and find the bug hidden in a given fetch helper.",
+    "tags": [
+      "react",
+      "images",
+      "fetch",
+      "error-handling",
+      "caching",
+      "local-storage",
+      "timers",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 75,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-endpoint-slider-comments-votes"
   },
   {
     "id": "react-accordion-faq",
@@ -10455,6 +10815,30 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-filterable-user-list"
+  },
+  {
+    "id": "react-schema-form-submit",
+    "family": "question",
+    "title": "React Form from a Schema: Fields, Validation and Submit",
+    "route": "/react/coding/react-schema-form-submit",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Render a React form from a schema: one labelled control per field, validation on submit with accessible messages and focus on the first problem, typed values handed back, and a fresh start when the schema changes.",
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "controlled-inputs",
+      "accessibility",
+      "focus",
+      "dynamic-ui",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-schema-form-submit"
   },
   {
     "id": "react-like-button",

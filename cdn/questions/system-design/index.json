@@ -1389,6 +1389,9 @@
       "frontend-architecture",
       "accessibility"
     ],
+    "companies": [
+      "rippling"
+    ],
     "type": "system-design",
     "access": "premium",
     "updatedAt": "2026-08-06",

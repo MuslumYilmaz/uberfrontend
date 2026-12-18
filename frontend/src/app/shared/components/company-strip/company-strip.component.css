@@ -180,6 +180,11 @@
   text-underline-offset: 2px;
 }
 
+.company-strip__report {
+  color: var(--uf-text-secondary);
+  white-space: nowrap;
+}
+
 .company-strip__dead {
   display: inline-flex;
   align-items: center;

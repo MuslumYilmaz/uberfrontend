@@ -1,0 +1,115 @@
+{
+  "questionId": "js-stock-price-stream",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "function checkUpdate(symbol, price, time) {\n  if (typeof symbol !== 'string' || symbol === '') {\n    throw new TypeError('update expects a non-empty string symbol');\n  }\n  if (typeof price !== 'number' || !Number.isFinite(price) || price < 0) {\n    throw new TypeError('update expects a finite price of 0 or more');\n  }\n  if (typeof time !== 'number' || !Number.isFinite(time)) {\n    throw new TypeError('update expects a finite time');\n  }\n}\n\nexport default class PriceBoard {\n  // symbol -> { prices: Map of time -> price, latestTime }; a Map keeps symbols in first-seen order.\n  #bySymbol = new Map();\n\n  update(symbol, price, time) {\n    checkUpdate(symbol, price, time);\n    let stock = this.#bySymbol.get(symbol);\n    if (stock === undefined) {\n      stock = { prices: new Map(), latestTime: time };\n      this.#bySymbol.set(symbol, stock);\n    }\n    // A second update at the same time replaces the first: that is a correction.\n    stock.prices.set(time, price);\n    if (time > stock.latestTime) {\n      stock.latestTime = time;\n    }\n  }\n\n  latest(symbol) {\n    const stock = this.#bySymbol.get(symbol);\n    return stock === undefined ? null : stock.prices.get(stock.latestTime);\n  }\n\n  high(symbol) {\n    return this.#extreme(symbol, (price, best) => price > best);\n  }\n\n  low(symbol) {\n    return this.#extreme(symbol, (price, best) => price < best);\n  }\n\n  // Scans the current price of every time, so a corrected price never lingers.\n  #extreme(symbol, beats) {\n    const stock = this.#bySymbol.get(symbol);\n    if (stock === undefined) {\n      return null;\n    }\n    let best = null;\n    for (const price of stock.prices.values()) {\n      if (best === null || beats(price, best)) {\n        best = price;\n      }\n    }\n    return best;\n  }\n\n  symbols() {\n    return [...this.#bySymbol.keys()];\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-check-before-writing",
+          "title": "Check the update before writing anything",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "checkUpdate(symbol, price, time);"
+          },
+          "why": "With all three arguments checked first, a rejected update leaves no trace: no new symbol and no price. Only these checks reject: any finite time passes, negative and fractional ones included.",
+          "alternative": "Check each value while writing it.",
+          "tradeoff": "A bad price would be found after the symbol had already been added to the list."
+        },
+        {
+          "id": "d2-a-correction-is-a-write",
+          "title": "Key prices by time",
+          "anchor": {
+            "lineStart": 25,
+            "lineEnd": 25,
+            "snippet": "stock.prices.set(time, price);"
+          },
+          "why": "With prices keyed by time, a correction overwrites the old price, so nothing computed later can still see it, while the same price at another time stays. The key is the exact time, so 10.2 and 10.7 stay two prices, and so do epoch times that differ only above 32 bits. The same price sent twice for one time is still one price, so a later correction removes it.",
+          "alternative": "Append every update to a list.",
+          "tradeoff": "The list keeps the corrected price too, so every reader has to find and skip it."
+        },
+        {
+          "id": "d3-latest-time-only-moves-forward",
+          "title": "Move the latest time only forward",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (time > stock.latestTime) {"
+          },
+          "why": "The latest price is the one with the greatest time, so a late update for an older time leaves the latest alone. The greatest time starts from the first update, not from 0, so a symbol whose times are all negative still has a latest price.",
+          "alternative": "Set the latest on every update.",
+          "tradeoff": "The update received last would win, even when it was quoted earlier."
+        },
+        {
+          "id": "d4-scan-the-current-prices",
+          "title": "Scan the current prices for high and low",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "for (const price of stock.prices.values()) {"
+          },
+          "why": "The map holds only current prices, so a scan gives the right high and low after any correction. A cache that rescans only when the corrected price was the highest or lowest still costs O(n) when every correction removes the current highest, as the load check does by lowering the latest price again and again.",
+          "alternative": "Keep a running high and low.",
+          "tradeoff": "O(1) per query, but a correction that lowers the highest price can never be undone."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "function checkUpdate(symbol, price, time) {\n  if (typeof symbol !== 'string' || symbol === '') {\n    throw new TypeError('update expects a non-empty string symbol');\n  }\n  if (typeof price !== 'number' || !Number.isFinite(price) || price < 0) {\n    throw new TypeError('update expects a finite price of 0 or more');\n  }\n  if (typeof time !== 'number' || !Number.isFinite(time)) {\n    throw new TypeError('update expects a finite time');\n  }\n}\n\n// A binary heap of [price, time] pairs; `before(a, b)` is true when a belongs nearer the top.\nclass Heap {\n  #items = [];\n\n  constructor(before) {\n    this.before = before;\n  }\n\n  get size() {\n    return this.#items.length;\n  }\n\n  peek() {\n    return this.#items[0];\n  }\n\n  push(item) {\n    const items = this.#items;\n    items.push(item);\n    let i = items.length - 1;\n    while (i > 0) {\n      const parent = (i - 1) >> 1;\n      if (!this.before(items[i], items[parent])) {\n        break;\n      }\n      [items[i], items[parent]] = [items[parent], items[i]];\n      i = parent;\n    }\n  }\n\n  pop() {\n    const items = this.#items;\n    const top = items[0];\n    const last = items.pop();\n    if (items.length > 0) {\n      items[0] = last;\n      let i = 0;\n      for (;;) {\n        const left = 2 * i + 1;\n        const right = left + 1;\n        let best = i;\n        if (left < items.length && this.before(items[left], items[best])) {\n          best = left;\n        }\n        if (right < items.length && this.before(items[right], items[best])) {\n          best = right;\n        }\n        if (best === i) {\n          break;\n        }\n        [items[i], items[best]] = [items[best], items[i]];\n        i = best;\n      }\n    }\n    return top;\n  }\n}\n\nexport default class PriceBoard {\n  #bySymbol = new Map();\n\n  update(symbol, price, time) {\n    checkUpdate(symbol, price, time);\n    let stock = this.#bySymbol.get(symbol);\n    if (stock === undefined) {\n      stock = {\n        prices: new Map(),\n        latestTime: time,\n        highs: new Heap((a, b) => a[0] > b[0]),\n        lows: new Heap((a, b) => a[0] < b[0]),\n      };\n      this.#bySymbol.set(symbol, stock);\n    }\n    stock.prices.set(time, price);\n    if (time > stock.latestTime) {\n      stock.latestTime = time;\n    }\n    // Old pairs stay in the heaps; a pair is dropped when it reaches the top and its price is no longer current.\n    stock.highs.push([price, time]);\n    stock.lows.push([price, time]);\n  }\n\n  latest(symbol) {\n    const stock = this.#bySymbol.get(symbol);\n    return stock === undefined ? null : stock.prices.get(stock.latestTime);\n  }\n\n  high(symbol) {\n    const stock = this.#bySymbol.get(symbol);\n    return stock === undefined ? null : PriceBoard.#currentTop(stock.highs, stock.prices);\n  }\n\n  low(symbol) {\n    const stock = this.#bySymbol.get(symbol);\n    return stock === undefined ? null : PriceBoard.#currentTop(stock.lows, stock.prices);\n  }\n\n  symbols() {\n    return [...this.#bySymbol.keys()];\n  }\n\n  static #currentTop(heap, prices) {\n    while (prices.get(heap.peek()[1]) !== heap.peek()[0]) {\n      heap.pop();\n    }\n    return heap.peek()[0];\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-one-heap-per-direction",
+          "title": "A max-heap for high and a min-heap for low",
+          "anchor": {
+            "lineStart": 81,
+            "lineEnd": 81,
+            "snippet": "highs: new Heap((a, b) => a[0] > b[0]),"
+          },
+          "why": "Each heap keeps its best pair on top, so high and low read one element once the stale tops are gone.",
+          "alternative": "A sorted array of prices.",
+          "tradeoff": "Binary search finds the place, but every insert shifts up to k elements."
+        },
+        {
+          "id": "d2-push-without-removing",
+          "title": "Push the new pair and leave the old one",
+          "anchor": {
+            "lineStart": 91,
+            "lineEnd": 91,
+            "snippet": "stock.highs.push([price, time]);"
+          },
+          "why": "Finding the old pair of a corrected time inside a heap costs O(k), so it stays in the heap until it reaches the top.",
+          "alternative": "Remove the old pair from the heap at once.",
+          "tradeoff": "Needs an index of heap positions or a linear search."
+        },
+        {
+          "id": "d3-drop-stale-tops",
+          "title": "Drop a top pair whose price is no longer current",
+          "anchor": {
+            "lineStart": 115,
+            "lineEnd": 115,
+            "snippet": "while (prices.get(heap.peek()[1]) !== heap.peek()[0]) {"
+          },
+          "why": "A pair counts only while its price is still the price at its time, so a correction at one time leaves a pair with the same price at another time in place. Each stale pair is popped once, so queries cost amortised O(log k).",
+          "alternative": "Rebuild the heap after every correction.",
+          "tradeoff": "O(k) per correction instead of amortised O(log k)."
+        },
+        {
+          "id": "d4-latest-from-the-map",
+          "title": "Answer latest from the map, not a heap",
+          "anchor": {
+            "lineStart": 87,
+            "lineEnd": 87,
+            "snippet": "if (time > stock.latestTime) {"
+          },
+          "why": "The greatest time and the map give the latest price in O(1), so it needs no heap.",
+          "alternative": "A third heap ordered by time.",
+          "tradeoff": "It works, at O(log k) per update for nothing gained."
+        }
+      ]
+    }
+  }
+}

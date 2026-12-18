@@ -467,12 +467,12 @@ I would ship the simple path first, instrument the risky flow, and use metrics t
 
       <h2 id="source-and-frontendatlas-adaptation">Source and FrontendAtlas adaptation</h2>
       <p>
-        The RADIO mnemonic was created by Yangshun Tay and published by GreatFrontEnd as a structured way to
+        The RADIO mnemonic was created by Yangshun Tay as a structured way to
         approach system design interviews. Read
         <a
           href="https://www.greatfrontend.com/front-end-system-design-playbook/framework"
           target="_blank"
-          rel="noopener noreferrer">GreatFrontEnd’s authoritative RADIO Framework guide</a>.
+          rel="noopener noreferrer">the original RADIO Framework guide</a>.
       </p>
       <p>
         FrontendAtlas does not redefine the mnemonic. This guide adds a frontend interview practice layer:
