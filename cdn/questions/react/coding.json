@@ -49449,6 +49449,10 @@
             "count": 48
           },
           {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
             "type": "waitForCount",
             "selector": ".board .cell[data-alive='true']",
             "count": 9
@@ -49730,6 +49734,10 @@
             "type": "waitForCount",
             "selector": ".board .cell",
             "count": 48
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
           },
           {
             "type": "waitForCount",
@@ -51165,6 +51173,10 @@
             "type": "waitForCount",
             "selector": ".board .cell",
             "count": 48
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
           },
           {
             "type": "expectAttribute",

@@ -1,4 +1,5 @@
 import { PUBLIC_CHANGELOG_ENTRIES } from '../src/app/core/content/public-changelog';
+import { PUBLIC_EDITORIAL_FACTS } from '../src/app/core/content/public-editorial-facts';
 import { PRERENDER_PLAN_DETAILS } from '../src/app/generated/pricing-defaults';
 import { PREMIUM_QUESTION_ROUTES } from '../src/app/generated/premium-question-routes';
 import { PRICING_COUNTS } from '../src/app/generated/pricing-counts';
@@ -117,7 +118,11 @@ const PUBLIC_COPY_GUARDS: readonly RegExp[] = [
   /FrontendAtlas Team/i,
   /FrontendAtlas Editor\b/i,
   /\binternal review\b/i,
-  /\bsenior frontend engineer\b/i,
+  // The maintainer's title is public, but only right after their name ("Müslüm Yılmaz, senior frontend engineer").
+  new RegExp(
+    `(?<!${escapeRegExp(PUBLIC_EDITORIAL_FACTS.maintainer.name)},\\s)\\b${escapeRegExp(PUBLIC_EDITORIAL_FACTS.maintainer.title)}\\b`,
+    'i',
+  ),
   /\b8\+ years\b/i,
   /crawlable focus links/i,
   /thin keyword pages/i,
@@ -588,7 +593,7 @@ test.describe('production/SSR public remediation smoke', () => {
 
       await expect(
         page.locator(
-          '[data-testid*="solution"], [data-testid*="editor"], [data-testid*="run-tests"], [data-testid*="run-checks"]',
+          '[data-testid*="solution"], [data-testid*="editor"]:not([data-testid^="editorial-"]), [data-testid*="run-tests"], [data-testid*="run-checks"]',
         ),
       ).toHaveCount(0);
       await expect(page.getByRole('button', { name: /show|reveal|view solution/i })).toHaveCount(0);
@@ -659,7 +664,7 @@ test.describe('production/SSR public remediation smoke', () => {
       expect(bodyText).not.toMatch(/\bGoogle\s*\+\d+\b/i);
       await expect(
         page.locator(
-          '[data-testid*="solution"], [data-testid*="editor"], [data-testid*="run-tests"], [data-testid*="run-checks"]',
+          '[data-testid*="solution"], [data-testid*="editor"]:not([data-testid^="editorial-"]), [data-testid*="run-tests"], [data-testid*="run-checks"]',
         ),
       ).toHaveCount(0);
       await expect(page.getByRole('button', { name: /show|reveal|view solution/i })).toHaveCount(0);
@@ -734,7 +739,7 @@ test.describe('production/SSR public remediation smoke', () => {
         expect(body, `blurred checks carry data-nosnippet on ${previewCase.path}`).toMatch(/premium-locked[^>]*data-nosnippet|data-nosnippet[^>]*premium-locked/);
       }
       expect(body, `no paid editor/test UI on ${previewCase.path}`).not.toMatch(
-        /data-testid=["'][^"']*(?:solution|editor|run-tests|run-checks)[^"']*["']/i,
+        /data-testid=["'][^"']*(?:solution|editor(?!ial)|run-tests|run-checks)[^"']*["']/i,
       );
       expect(body, `no solution controls on ${previewCase.path}`).not.toMatch(
         /\b(?:Show|Reveal|View) solution\b/i,

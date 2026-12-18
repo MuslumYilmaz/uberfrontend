@@ -3,17 +3,17 @@
   "tech": "react",
   "kind": "coding",
   "hashVersion": 1,
-  "hash": "595b594c3a0d40eb7b4d019fdf011dc49cbbe7a03ad3a50b60b69b5c7e52d97e",
+  "hash": "8311d71d42360bf29fe6021ffc1975fb9a9b44f91207cdf7c1b8954f5bac259a",
   "pageHash": "16b1fcfdd38e532270fcb2c62ce0723884abd857dc4ab6bf14be90ed04f84bd7",
-  "checksHash": "08a2a4e40dec32fcb417180d0d034d917105d648df7b3ed751b896341ba9f806",
-  "reviewedAt": "2026-12-14",
+  "checksHash": "caf3c7599c0ab08c761a6276841ef7283aaf84e784bd6748911fe4d038e8ad64",
+  "reviewedAt": "2026-12-18",
   "mode": "full",
   "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
     "A3": "pass",
-    "A4": "pass",
+    "A4": "review",
     "A5": "pass",
     "B1": "pass",
     "B2": "pass",
@@ -23,7 +23,7 @@
     "C1": "pass",
     "C2": "pass",
     "C3": "pass",
-    "C4": "pass",
+    "C4": "review",
     "C5": "not-run"
   },
   "solvers": {
@@ -33,12 +33,12 @@
   },
   "variants": {
     "A3": {
-      "count": 7,
-      "passedAllChecks": 7
+      "count": 10,
+      "passedAllChecks": 10
     },
     "A4": {
-      "count": 3,
-      "passedAllChecks": 0
+      "count": 6,
+      "passedAllChecks": 3
     }
   },
   "models": {
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The open variants are a non-lazy useState (it fails life-randomize), a hand-rolled generator with the same draws, a board drawn at module load, and a row changed in place with a new outer array. In a fresh frame per check, each of these renders the same boards as a correct app, so a learner sees no wrong behaviour. The checks cannot tell them apart without reading the source. This round only adds a 200 ms wait to three first-board checks.",
+    "C4": "The per-render redraw fails under 'Randomize draws a new board…', and the hint rule react-game-of-life-board-updates matches that check. Its first action already says to draw the first board in a useState initializer so later renders do not call randomBoard. The reviewer could not see the hint rules."
   }
 }
