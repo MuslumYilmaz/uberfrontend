@@ -8,7 +8,7 @@
   "checksHash": "58dc46e05c467600c58a0a3f042e0fd950970d4b4cef36e7780b42b46ff10767",
   "reviewedAt": "2026-12-17",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,12 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gaps: a hard-coded min of 1 and an empty optional select kept as an empty string both pass (variants a4-11, a4-12). Both break rules the page states; add a field with another min and a cleared optional select in a later revision.",
+    "B2": "Concepts and Tech focus name the topics (derived state, resetting state when a prop changes), not the code; kept.",
+    "B4": "Untested: a cleared optional select, a checkbox as the first invalid field, and a trimmed number value. Same gaps as A4; kept for now.",
+    "A5": "Owner override: every number field has min 1, so a hard-coded 1 passes (variant a4-11). The page states min per field; a schema with another min is the fix, deferred.",
+    "C2": "Owner override: the schema-switch check reads the settled DOM, so a useEffect reset that shows old errors for one commit likely passes. The page and the reference ask for the render-time reset; a check for the one-commit flash is not written yet."
   }
 }

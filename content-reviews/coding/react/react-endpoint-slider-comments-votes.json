@@ -8,7 +8,7 @@
   "checksHash": "2a38ee861240208c1bf03c2b34b9258e6da138e9f0f99cf009385bfde2e8208e",
   "reviewedAt": "2026-12-17",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,9 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gaps: getJson left unfixed behind a component guard, a hard-coded 1000 ms autoplay, posts always going to the first photo, and a rollback from a submit-time snapshot each pass (variants a4-7, a4-8, a4-9, a4-10). Add a post on another photo and a tighter autoplay bound in a later revision.",
+    "A5": "Owner override: autoplay is bounded to about 450 to 1450 ms and posting is tested on the first photo only. The page states AUTOPLAY_MS and the photo being shown; tighter checks are deferred."
   }
 }

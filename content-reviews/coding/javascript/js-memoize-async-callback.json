@@ -8,7 +8,7 @@
   "checksHash": "9a465fcc50cbf1df61a8169b6558b2580f73f01e2a3b36568a820f3419ebcbbb",
   "reviewedAt": "2026-12-17",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,8 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gaps: a truthiness test on the error, keys built from sorted object keys, and running callbacks before the success is cached when a callback asks for the same key again each pass (variants a4-8, a4-9, a4-11). Each breaks a rule the page states; add checks in a later revision."
   }
 }

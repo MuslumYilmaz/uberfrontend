@@ -9443,7 +9443,7 @@
     },
     "react/react-live-delivery-tracking-sse": {
       "checks": {
-        "count": 8,
+        "count": 7,
         "first": "Shows Connecting… then Live, and each status once as a timeline step in order with the newest marked current"
       },
       "approaches": [

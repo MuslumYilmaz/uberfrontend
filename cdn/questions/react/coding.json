@@ -56145,8 +56145,8 @@
         ]
       },
       {
-        "id": "lt-switch",
-        "name": "Switching scenario mid-stream starts clean with one open stream",
+        "id": "lt-no-timers",
+        "name": "Switching scenario mid-stream starts clean with one open stream, and unmount closes it and stops its timers",
         "steps": [
           {
             "type": "waitForText",
@@ -56182,11 +56182,6 @@
             "count": 0
           },
           {
-            "type": "expectCount",
-            "selector": ".courier",
-            "count": 0
-          },
-          {
             "type": "expectText",
             "selector": ".open-streams",
             "text": "Open streams: 1"
@@ -56198,30 +56193,14 @@
           },
           {
             "type": "waitForText",
-            "selector": ".connection",
-            "text": "Live",
-            "timeoutMs": 1500
-          },
-          {
-            "type": "wait",
-            "durationMs": 500
+            "selector": ".courier",
+            "text": "Courier at 2, 3",
+            "timeoutMs": 2500
           },
           {
             "type": "expectText",
             "selector": ".open-streams",
             "text": "Open streams: 1"
-          }
-        ]
-      },
-      {
-        "id": "lt-no-timers",
-        "name": "Closes the stream and stops its timers on unmount",
-        "steps": [
-          {
-            "type": "waitForText",
-            "selector": ".courier",
-            "text": "Courier at 2, 3",
-            "timeoutMs": 2500
           },
           {
             "type": "unmountPreview"

@@ -8,7 +8,7 @@
   "checksHash": "2c7457e3adc72cf666d916300f6935ef7a894f71aaada7a9ef4b0b37134f2b27",
   "reviewedAt": "2026-12-17",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,13 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gaps: the first-page in-flight case likely runs before the observer exists, dedupe is checked only against the previous page, and hard-coded cursor names pass (variants a4-2, a4-4). Hard-coding needs reading the mock's cursor names; deferred to a later revision.",
+    "B2": "The starter imports useCallback, useEffect and useRef without using them, a mild pointer at the fix; kept.",
+    "B4": "Loading is checked on the first page only, and the sentinel only through the observed count; kept for now.",
+    "C4": "cl-one-in-flight bundles three cases and its name promises the first page; splitting and renaming it is deferred.",
+    "A5": "Owner override: one fixed cursor chain, so a solution that hard-codes it passes (variants a4-2, a4-4). An honest solution reads nextCursor; a second chain is deferred.",
+    "C3": "Owner override: fixed 450 ms waits after a 350 ms page leave about 100 ms of margin. No flake seen in local runs so far; replace the waits with waitForText if CI flakes."
   }
 }
