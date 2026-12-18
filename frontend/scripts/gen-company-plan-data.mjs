@@ -431,8 +431,8 @@ function buildCompany(slug, context) {
     }
 
     const reportDates = [
-      // A press report dates no candidate's loop.
-      ...variant.stages.flatMap((stage) => stage.sources.filter((source) => source.kind === 'report' && source.reportForm !== 'press').map((source) => source.date)),
+      // A press report dates no candidate's loop, and a question bank is dated by the month it was read.
+      ...variant.stages.flatMap((stage) => stage.sources.filter((source) => source.kind === 'report' && !source.reportForm).map((source) => source.date)),
       ...inList.filter(({ hidden }) => !hidden).map(({ newest }) => newest.date),
     ];
 

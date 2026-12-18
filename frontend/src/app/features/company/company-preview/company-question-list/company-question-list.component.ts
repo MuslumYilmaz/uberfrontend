@@ -115,8 +115,8 @@ function whoLine(sources: readonly InterviewProcessSource[]): string {
  * A guide's reported questions: the first, and any marked open, open to everyone, the rest with their round, kind,
  * reporter and frequency in view and the question itself under a Premium lock, which stays in the page for search under
  * `.premium-locked`.
- * Clicking a locked row offers the reader's one free unlock beside Premium. Rows from early-career and general loops
- * follow in closed groups of their own, and behavioural questions follow, open.
+ * Clicking a locked row offers the reader's one free unlock beside Premium. Question-bank items and rows from
+ * early-career and general loops follow in closed groups of their own, and behavioural questions follow, open.
  */
 @Component({
   selector: 'app-company-question-list',

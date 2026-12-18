@@ -582,6 +582,10 @@ test('each list dates its own reports and ignores official pages', () => {
   const [engineers, interns] = build().companies.acme.variants;
   assert.equal(engineers.newestReport, '2026-04');
   assert.equal(interns.newestReport, '2020-01');
+  // A question bank on a stage is dated by the month it was read, so it never makes a list look fresher.
+  const withBank = baseProcess();
+  withBank.variants[0].stages[0].sources = [...withBank.variants[0].stages[0].sources, { ...tableSource('bank', '2026-12'), reportForm: 'question-bank' }];
+  assert.equal(build({ processes: { acme: withBank } }).companies.acme.variants[0].newestReport, '2026-04');
 });
 
 test('broken joins fail with a message that names the problem', () => {

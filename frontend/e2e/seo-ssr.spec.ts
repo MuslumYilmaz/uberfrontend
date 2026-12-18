@@ -20,9 +20,12 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   notion: 'Reported once, in 2023',
   airwallex: 'Reported once, in 2025',
   bloomberg: 'Reported in 2020 and 2021',
+  rippling: 'Reported once, in 2026',
+  doordash: 'Reported once, in 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
-const SOURCE_SITE_NAMES = /FrontendLead|frontendlead\.com|jointaro|\bTaro\b|teamblind|PracHub|prachub/;
+const SOURCE_SITE_NAMES =
+  /FrontendLead|frontendlead\.com|jointaro|\bTaro\b|teamblind|PracHub|prachub|aced\.io|fastprep|Front End Interview Handbook|frontendinterviewhandbook|devtools\.tech|learnersbucket/;
 
 const WEB_HOST = process.env.PLAYWRIGHT_HOST || '127.0.0.1';
 const WEB_PORT = process.env.PLAYWRIGHT_PORT || '4200';
@@ -1501,6 +1504,62 @@ const AUTHORED_GUIDE_CASES = [
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl:
       'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
+  },
+  {
+    label: 'Rippling',
+    path: '/companies/rippling/preview',
+    title: 'Rippling Frontend Interview Questions: 11 Reported + Prep Guide',
+    description:
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 11 reported questions.',
+    h1: 'Rippling Frontend Interview Questions',
+    kicker: 'Public Rippling prep guide',
+    headings: [
+      'Rehearse both technical screens, then a React form that comes from data',
+      'Few frontend loops, many full-stack ones: how far the Rippling evidence goes',
+      'questions candidates reported',
+      'A 7-day Rippling frontend interview preparation plan',
+      'Common Rippling frontend interview preparation questions',
+      'Free practice for the Rippling rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'None of it is leaked or confirmed by Rippling',
+    resources: [
+      '/javascript/trivia/js-lazy-loading-intersection-observer',
+      '/javascript/trivia/js-memoization',
+      '/javascript/debug/js-debug-async-race',
+      '/javascript/coding/js-build-tree-from-flat-list',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/',
+  },
+  {
+    label: 'DoorDash',
+    path: '/companies/doordash/preview',
+    title: 'DoorDash Frontend Interview Questions: 14 Reported + Prep Guide',
+    description:
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 14 reported questions.',
+    h1: 'DoorDash Frontend Interview Questions',
+    kicker: 'Public DoorDash prep guide',
+    headings: [
+      'Make the fetch-and-render screen routine, then rehearse growing your own code',
+      'Mostly second-hand, one full-stack account: how far the DoorDash evidence goes',
+      'questions candidates reported',
+      'A 7-day DoorDash frontend interview preparation plan',
+      'Common DoorDash frontend interview preparation questions',
+      'Free practice for the DoorDash rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'DoorDash has confirmed none of it',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/system-design/ai-chat-textarea-design',
+      '/javascript/debug/js-debug-missing-return-map-filter',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029',
   },
   {
     label: 'Notion',
@@ -4287,6 +4346,26 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-autocomplete-search-starter',
     },
     {
+      path: '/companies/rippling/preview',
+      heading: 'Rippling frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="rippling-prep-faq"',
+      reportUrl:
+        'https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/',
+      practicePath: '/javascript/coding/js-currency-conversion-rates',
+    },
+    {
+      path: '/companies/doordash/preview',
+      heading: 'DoorDash frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="doordash-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029',
+      practicePath: '/react/coding/react-fetch-list-states',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4299,8 +4378,8 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'elevenlabs', 'gitlab', 'google', 'intuit',
-    'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'crowdstrike', 'datadog', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'walmart', 'waymo', 'xai', 'zalando',
   ];
 

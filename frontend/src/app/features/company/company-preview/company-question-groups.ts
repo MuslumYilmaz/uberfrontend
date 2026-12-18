@@ -7,7 +7,8 @@ import type { QuestionListSummary } from '../../../shared/company-previews/compa
 
 /**
  * A guide's reported questions with their groups. Rows from experienced frontend loops lead the list and carry its
- * counts; rows a process marks as early-career or general loops follow in groups of their own, outside every count.
+ * counts; rows a process marks as question-bank items, early-career loops or general loops follow in groups of their
+ * own, outside every count.
  * A process that names no source (`sourceDisplay: 'year'`) says when a question was reported by its years alone.
  * No Angular import here: the generators load this module in Node. It lives beside the component, not under
  * shared/company-previews, because the SEO content inventory would otherwise date every company guide by it, and it
@@ -18,6 +19,11 @@ export type QuestionAudience = NonNullable<ReportedQuestion['audience']>;
 
 /** The groups that follow the lead rows, in page order, with the heading and the line each one shows. */
 export const QUESTION_GROUPS: readonly { readonly audience: QuestionAudience; readonly title: string; readonly intro: string }[] = [
+  {
+    audience: 'question-bank',
+    title: 'Question-bank tasks',
+    intro: 'Listed by question banks for this company, with no candidate account behind them. They are not counted in the questions above.',
+  },
   {
     audience: 'early-career',
     title: 'Early-career loops',
@@ -76,7 +82,10 @@ export function reportedYearsLine(sources: readonly InterviewProcessSource[]): s
   return sources.length === 1 ? `Reported once, in ${years[0]}` : `Reported in ${listOf(years)}`;
 }
 
-/** What is wrong with a process's groups: lead rows first, then early-career, then general; the open first row leads. */
+/**
+ * What is wrong with a process's groups: lead rows first, then question-bank items, early-career and general rows in
+ * that order; the open first row leads.
+ */
 export function questionGroupProblems(process: CompanyInterviewProcess): string[] {
   const problems: string[] = [];
   const questions = process.questions ?? [];
@@ -85,11 +94,11 @@ export function questionGroupProblems(process: CompanyInterviewProcess): string[
     const at = `question ${question.id || index}`;
     const rank = AUDIENCE_ORDER.indexOf(question.audience);
     if (rank < 0) {
-      problems.push(`${at}: the audience "${question.audience}" is not early-career or general`);
+      problems.push(`${at}: the audience "${question.audience}" is not question-bank, early-career or general`);
       return;
     }
     if (rank < reached) {
-      problems.push(`${at}: ${question.audience ? `an ${question.audience} row` : 'a lead row'} follows a later group; lead rows come first, then early-career, then general`);
+      problems.push(`${at}: ${question.audience ? `${question.audience === 'question-bank' ? 'a' : 'an'} ${question.audience} row` : 'a lead row'} follows a later group; lead rows come first, then question-bank, early-career and general rows`);
     }
     reached = Math.max(reached, rank);
   });

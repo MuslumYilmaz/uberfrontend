@@ -241,6 +241,18 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     label: 'Bloomberg',
     monogram: 'B',
   },
+  // Simple Icons 16.36.0 has no Rippling mark, so Rippling keeps its monogram.
+  rippling: {
+    slug: 'rippling',
+    label: 'Rippling',
+    monogram: 'R',
+  },
+  doordash: {
+    slug: 'doordash',
+    label: 'DoorDash',
+    logoUrl: `${COMPANY_LOGO_BASE}/doordash.svg`,
+    monogram: 'D',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

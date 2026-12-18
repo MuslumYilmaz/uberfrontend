@@ -127,6 +127,14 @@ const publicCopyCases = [
     expected: 'Get a React build working fast, then make the JavaScript screen tasks routine',
   },
   {
+    path: '/companies/rippling/preview',
+    expected: 'Rehearse both technical screens, then a React form that comes from data',
+  },
+  {
+    path: '/companies/doordash/preview',
+    expected: 'Make the fetch-and-render screen routine, then rehearse growing your own code',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

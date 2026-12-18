@@ -24,6 +24,7 @@ const CHECKED_NOV_21 = '2026-11-21';
 const CHECKED_NOV_24 = '2026-11-24';
 const CHECKED_NOV_25 = '2026-11-25';
 const CHECKED_DEC_10 = '2026-12-10';
+const CHECKED_DEC_15 = '2026-12-15';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -621,6 +622,65 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       covers:
         "Context, not interview content: a 2026 post saying JavaScript has powered the Bloomberg Terminal for more than 20 years, and describing the company's work on the language's standard, with proposals such as Array.prototype.toSorted and Promise.withResolvers.",
       checkedAt: CHECKED_DEC_10,
+    },
+  ],
+  rippling: [
+    {
+      label: 'Engineering interview kit',
+      url: 'https://www.rippling.com/careers/eng-interview-kit',
+      covers:
+        'Four stages for engineering candidates: a technical screen run as pair programming with an engineer from the hiring team, a departmental screen with the hiring manager, two coding rounds, and a system design interview that compares approaches. The tips ask for a clear spoken thought process, stated trade-offs and real variable names, and suggest about 50 algorithm practice problems; the kit warns that a given schedule may differ. Nothing frontend-specific.',
+      checkedAt: CHECKED_DEC_15,
+    },
+    {
+      label: 'Interview kit',
+      url: 'https://www.rippling.com/careers/interview-kit',
+      covers:
+        'The process for all roles: a recruiter screen, a departmental screen, a skills assessment for many roles, and a panel of about three team members that uses behavioural interviewing, with a request to bring specific examples of past work.',
+      checkedAt: CHECKED_DEC_15,
+    },
+    {
+      label: 'Life at Rippling',
+      url: 'https://www.rippling.com/careers/life',
+      covers:
+        'The nine leadership principles Rippling points to for behavioural preparation, among them go and see, take ownership of problems outside your lane, decide quickly and be right a lot.',
+      checkedAt: CHECKED_DEC_15,
+    },
+  ],
+  doordash: [
+    {
+      label: 'Interview Preparation: Web (PDF)',
+      url: 'https://assets.website-files.com/62f57607512f156e6e9ae03f/648b336eae86981634f9830b_DoorDash%20_%20Interview%20Preparation%20_%20Web.pdf',
+      covers:
+        'The web technical phone screen: 60 minutes on Zoom, five of them introductions, 45 of live coding in a browser CodeSandbox and ten for your questions; React by default, another framework if you ask at the start, and documentation allowed. It assesses code quality and problem solving, clear communication, and JavaScript, HTML and CSS. The PDF carries no date and appears to date from 2023.',
+      checkedAt: CHECKED_DEC_15,
+    },
+    {
+      label: 'How to Prepare for a Technical Interview (2021)',
+      url: 'https://careersatdoordash.com/blog/technical-interview-preparation/',
+      covers:
+        'A 2021 engineering post on the interview modules: coding scored on fundamentals, code and communication; a values round for every candidate; system design from L4 up, which for web roles centres on the contracts between the client and the backend APIs; domain knowledge as a project deep dive with questions; and, in some loops, a coding round that extends your take-home. It links an example coding question.',
+      checkedAt: CHECKED_DEC_15,
+    },
+    {
+      label: 'Why DoorDash is rebuilding its engineering interviews around AI (2026)',
+      url: 'https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/',
+      covers:
+        'A March 2026 post on the 60-minute AI-assisted working session that replaces traditional coding rounds: your own machine and IDE, an editor-integrated AI assistant you must use (the free tiers of Cursor, Claude Code or Codex are enough), starter code in your language, and scoring on getting oriented, using and checking the AI, debugging, scope and trade-offs. It names no roles and describes what its pilots changed.',
+      checkedAt: CHECKED_DEC_15,
+    },
+    {
+      label: 'Our stance on AI and Interviewing (2025)',
+      url: 'https://careersatdoordash.com/blog/doordash-stance-ai-interviewing/',
+      covers:
+        'An October 2025 post: no AI or transcription tools in live interviews unless the interviewer invites them; take-homes and working sessions follow their own instructions, and you should be ready to explain how you used AI.',
+      checkedAt: CHECKED_DEC_15,
+    },
+    {
+      label: 'Mission & Values',
+      url: 'https://careersatdoordash.com/mission-and-values/',
+      covers: "DoorDash's 14 operating principles, shared with Deliveroo and Wolt, which the values round now draws on.",
+      checkedAt: CHECKED_DEC_15,
     },
   ],
 };

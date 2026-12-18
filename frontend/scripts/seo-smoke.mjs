@@ -707,6 +707,62 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/bloomberg-front-end-phone-screen/3471',
   },
   {
+    label: 'Rippling',
+    route: '/companies/rippling/preview',
+    title: 'Rippling Frontend Interview Questions: 11 Reported + Prep Guide',
+    description:
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 11 reported questions.',
+    h1: 'Rippling Frontend Interview Questions',
+    kicker: 'Public Rippling prep guide',
+    headings: [
+      'Rehearse both technical screens, then a React form that comes from data',
+      'Few frontend loops, many full-stack ones: how far the Rippling evidence goes',
+      'questions candidates reported',
+      'A 7-day Rippling frontend interview preparation plan',
+      'Common Rippling frontend interview preparation questions',
+      'Free practice for the Rippling rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'None of it is leaked or confirmed by Rippling',
+    resources: [
+      '/javascript/trivia/js-lazy-loading-intersection-observer',
+      '/javascript/trivia/js-memoization',
+      '/javascript/debug/js-debug-async-race',
+      '/javascript/coding/js-build-tree-from-flat-list',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/',
+  },
+  {
+    label: 'DoorDash',
+    route: '/companies/doordash/preview',
+    title: 'DoorDash Frontend Interview Questions: 14 Reported + Prep Guide',
+    description:
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 14 reported questions.',
+    h1: 'DoorDash Frontend Interview Questions',
+    kicker: 'Public DoorDash prep guide',
+    headings: [
+      'Make the fetch-and-render screen routine, then rehearse growing your own code',
+      'Mostly second-hand, one full-stack account: how far the DoorDash evidence goes',
+      'questions candidates reported',
+      'A 7-day DoorDash frontend interview preparation plan',
+      'Common DoorDash frontend interview preparation questions',
+      'Free practice for the DoorDash rounds',
+      'How we collected these questions',
+    ],
+    trustFragment: 'DoorDash has confirmed none of it',
+    resources: [
+      '/react/coding/react-fetch-list-states',
+      '/javascript/trivia/sse-vs-websocket-real-time',
+      '/system-design/ai-chat-textarea-design',
+      '/javascript/debug/js-debug-missing-return-map-filter',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 12 Reported + Prep Guide',

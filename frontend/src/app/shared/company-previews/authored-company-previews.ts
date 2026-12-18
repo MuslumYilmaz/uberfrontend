@@ -21,6 +21,8 @@ import { VERKADA_COMPANY_PREVIEW } from './verkada-preview-content';
 import { NOTION_COMPANY_PREVIEW } from './notion-preview-content';
 import { AIRWALLEX_COMPANY_PREVIEW } from './airwallex-preview-content';
 import { BLOOMBERG_COMPANY_PREVIEW } from './bloomberg-preview-content';
+import { RIPPLING_COMPANY_PREVIEW } from './rippling-preview-content';
+import { DOORDASH_COMPANY_PREVIEW } from './doordash-preview-content';
 import { SPOTIFY_COMPANY_PREVIEW } from './spotify-preview-content';
 import { WAYMO_COMPANY_PREVIEW } from './waymo-preview-content';
 import { XAI_COMPANY_PREVIEW } from './xai-preview-content';
@@ -57,6 +59,8 @@ export const AUTHORED_COMPANY_PREVIEWS: Readonly<Record<string, AuthoredCompanyP
   notion: NOTION_COMPANY_PREVIEW,
   airwallex: AIRWALLEX_COMPANY_PREVIEW,
   bloomberg: BLOOMBERG_COMPANY_PREVIEW,
+  rippling: RIPPLING_COMPANY_PREVIEW,
+  doordash: DOORDASH_COMPANY_PREVIEW,
 };
 
 export type AuthoredCompanyPreviewRegistry = Readonly<Record<string, AuthoredCompanyPreview>>;
