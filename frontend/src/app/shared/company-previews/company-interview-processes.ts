@@ -23701,7 +23701,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Dynamic form in React',
         question: 'Build a dynamic form in React, in the first of four announced onsite rounds.',
         sources: [RIPPLING_S14_2025],
-        practice: { label: 'Design schema-driven forms for a back-office console (system design)', path: '/system-design/schema-driven-admin-forms' },
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
         answerGuide: 'dynamic-form-react',
       },
       {
@@ -23774,6 +23774,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Task runner with a limit',
         question: 'Write an async task runner that lets at most n tasks run at once and queues the rest until a slot frees.',
+        audience: 'question-bank',
         sources: [RIPPLING_S4_BANK],
         practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
         answerGuide: 'concurrency-limited-task-runner',
@@ -24010,9 +24011,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
     ],
-    // Package of 2026-12-16 (record section 2): 14 headline rows, then the entry-level row and five general-loop rows.
-    // Rows that rest only on a question bank say so in their wording. A general row with a Premium task is locked
-    // (owner, 12-17); the other grouped rows stay open and link free practice or none. Record rows 13 and 26 and the
+    // Package of 2026-12-16 (record section 2): 9 headline rows, then five rows that rest only on a question bank
+    // (moved out of the headline after the blind read, owner 12-18), the entry-level row and five general-loop rows.
+    // A grouped row with a Premium task or an answer guide is locked (owner, 12-17); the other grouped rows stay open
+    // and link free practice or none. Record rows 13 and 26 and the
     // take-home loops are notes, not rows.
     questions: [
       {
@@ -24044,19 +24046,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Fetch products from a REST API into a responsive card grid, with separate loading, empty and error states and prices in a currency format. Follow-ups: reusing the card, caching, filtered requests that cannot show stale results, and typing the API boundary. A 2026 full-stack candidate had it as a 45-minute frontend screen on a hosted coding platform; a question bank lists it as an onsite task.',
         sources: [DOORDASH_S33_2026, DOORDASH_S5_BANK],
-        practice: { label: 'Live task list over a mock API', path: '/react/coding/react-live-task-list' },
+        practice: { label: 'Camera dashboard: combined filters, empty state and a responsive grid', path: '/react/coding/react-dashboard-with-filters' },
         answerGuide: 'product-card-grid-screen',
-      },
-      {
-        id: 'product-cards-from-an-api',
-        round: 'Technical phone screen',
-        kind: 'UI build',
-        topic: 'Product cards from an API',
-        question:
-          "Render a list of product cards from an API: the second common form of the fetch-and-render screen. Question-bank item: a page that summarises candidates' reports lists it, with no dated account.",
-        open: true,
-        sources: [DOORDASH_LIST_UI],
-        practice: { label: 'Grid: card gallery', path: '/css/coding/css-grid-card-gallery' },
       },
       {
         id: 'process-given-data-render-ui',
@@ -24082,26 +24073,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         answerGuide: 'slider-onsite-extension',
       },
       {
-        id: 'product-catalog-with-cart',
-        kind: 'React build',
-        topic: 'Product catalog with a cart',
-        question:
-          'Question-bank item. Build a React product catalog with a cart: update items by ID without mutating them, derive prices and totals, keep stale search results off the screen, and explain how the list would scale.',
-        sources: [DOORDASH_S3_BANK],
-        practice: { label: 'React shopping cart mini', path: '/react/coding/react-shopping-cart' },
-        answerGuide: 'catalog-cart-stale-search',
-      },
-      {
-        id: 'utility-css-without-framework',
-        kind: 'Web fundamentals',
-        topic: 'Utility CSS without a framework',
-        question:
-          'Question-bank item. Without a CSS framework, write a mobile-first utility system (a grid with gutters and nesting, breakpoints, spacing and text helpers), then use it for an accessible responsive page with a navbar and a form that validates asynchronously and shows its errors.',
-        sources: [DOORDASH_S12_BANK],
-        practice: { label: 'Flexbox: responsive navbar', path: '/css/coding/css-flexbox-navbar' },
-        answerGuide: 'utility-css-system',
-      },
-      {
         id: 'project-deep-dive-client-data',
         round: 'Onsite: domain knowledge',
         kind: 'React concepts',
@@ -24111,16 +24082,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [DOORDASH_S6_2025],
         practice: { label: 'When does a React app need Redux? Local state vs Context vs external stores', path: '/react/trivia/react-state-management-redux' },
         answerGuide: 'project-deep-dive-client-data',
-      },
-      {
-        id: 'client-and-server-state-strategy',
-        kind: 'React concepts',
-        topic: 'Client and server state strategy',
-        question:
-          'Question-bank item. Compare Redux with newer client-state and server-state tools, then plan the data layer of a React app that talks to several APIs: caching and invalidation, pagination, offline use, optimistic updates, retries and a step-by-step move off Redux.',
-        sources: [DOORDASH_S11_BANK],
-        practice: { label: 'Offline email client frontend system design', path: '/system-design/offline-email-client' },
-        answerGuide: 'client-server-state-strategy',
       },
       {
         id: 'food-feed-with-detail-modal',
@@ -24156,11 +24117,57 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         answerGuide: 'delivery-tracking-ai-session',
       },
       {
+        id: 'product-cards-from-an-api',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Product cards from an API',
+        question:
+          "Render a list of product cards from an API: the second common form of the fetch-and-render screen. Question-bank item: a page that summarises candidates' reports lists it, with no dated account.",
+        open: true,
+        audience: 'question-bank',
+        sources: [DOORDASH_LIST_UI],
+        practice: { label: 'Grid: card gallery', path: '/css/coding/css-grid-card-gallery' },
+      },
+      {
+        id: 'product-catalog-with-cart',
+        kind: 'React build',
+        topic: 'Product catalog with a cart',
+        question:
+          'Question-bank item. Build a React product catalog with a cart: update items by ID without mutating them, derive prices and totals, keep stale search results off the screen, and explain how the list would scale.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S3_BANK],
+        practice: { label: 'React shopping cart mini', path: '/react/coding/react-shopping-cart' },
+        answerGuide: 'catalog-cart-stale-search',
+      },
+      {
+        id: 'utility-css-without-framework',
+        kind: 'Web fundamentals',
+        topic: 'Utility CSS without a framework',
+        question:
+          'Question-bank item. Without a CSS framework, write a mobile-first utility system (a grid with gutters and nesting, breakpoints, spacing and text helpers), then use it for an accessible responsive page with a navbar and a form that validates asynchronously and shows its errors.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S12_BANK],
+        practice: { label: 'Flexbox: responsive navbar', path: '/css/coding/css-flexbox-navbar' },
+        answerGuide: 'utility-css-system',
+      },
+      {
+        id: 'client-and-server-state-strategy',
+        kind: 'React concepts',
+        topic: 'Client and server state strategy',
+        question:
+          'Question-bank item. Compare Redux with newer client-state and server-state tools, then plan the data layer of a React app that talks to several APIs: caching and invalidation, pagination, offline use, optimistic updates, retries and a step-by-step move off Redux.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S11_BANK],
+        practice: { label: 'Offline email client frontend system design', path: '/system-design/offline-email-client' },
+        answerGuide: 'client-server-state-strategy',
+      },
+      {
         id: 'sse-event-ui-with-ai-chat',
         kind: 'React build',
         topic: 'SSE event UI with AI chat',
         question:
           'Question-bank item. Build an event UI that loads over REST and then follows Server-Sent Events, with an AI chat whose requests run start to finish. Discuss stream framing, replaying missed events, dropping duplicates, cleanup, partial failures, and how you checked the parts an AI wrote.',
+        audience: 'question-bank',
         sources: [DOORDASH_S4_BANK],
         practice: { label: 'Chat UI with a streaming response', path: '/react/coding/react-chat-streaming-ui' },
         answerGuide: 'sse-event-ui-replay',

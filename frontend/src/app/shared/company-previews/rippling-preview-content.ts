@@ -2,8 +2,8 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Rippling frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its ten locked headline rows, one prompt per
- * row. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the
+ * (company-interview-processes.ts), and the prompts here are the answer guides of its nine locked headline rows and of
+ * the question-bank task runner, one prompt per row. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the
  * method note says how the questions were collected. The research record is docs/references/company-questions/rippling.md
  * (its page package of 2026-12-16). Question-bank items and early-career rows follow the headline rows in groups of
  * their own, outside the count. Open sections (decoders, FAQ, free practice, plan intro) name a locked row by its topic
@@ -15,7 +15,7 @@ export const RIPPLING_PREVIEW_DESCRIPTION =
   'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and {#questions} reported questions.';
 export const RIPPLING_PREVIEW_CANONICAL_PATH = '/companies/rippling/preview';
 export const RIPPLING_PREVIEW_TRUST_NOTE =
-  "Each headline row retells, in our words, a task a candidate reported from a Rippling interview; one async task comes only from a question bank and is marked that way. None of it is leaked or confirmed by Rippling, and we wrote the answer guides ourselves. Rippling posts most frontend work under full-stack titles, so read a row as one loop's task rather than a fixed script.";
+  "Each headline row retells, in our words, a task a candidate reported from a Rippling interview; the tasks that only question banks list sit in a group below the headline rows. None of it is leaked or confirmed by Rippling, and we wrote the answer guides ourselves. Rippling posts most frontend work under full-stack titles, so read a row as one loop's task rather than a fixed script.";
 
 export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'rippling',
@@ -206,7 +206,7 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked Rippling questions',
     intro:
-      'Every locked row in the headline list opens onto an answer guide of ours, not of Rippling\'s. Seven of the guides finish on a coding task with automatic checks and a worked solution; the other three finish on a system design walkthrough, two of which are free.',
+      'Every locked row in the headline list opens onto an answer guide of ours, not of Rippling\'s, and so does the task runner that only a question bank lists, whose guide comes last. Eight of the ten guides finish on a coding task with automatic checks and a worked solution, two of them on the same schema form; the other two finish on a system design walkthrough, one of which is free.',
     itemListName: 'Rippling frontend interview answer guides',
     items: [
       {
@@ -356,8 +356,8 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           'In the 2025 account the form worked and the interviewer seemed satisfied, yet a rejection came two days later with no feedback. Nobody knows why; what you can control past a working form is the list above.',
         ],
         commonMiss: 'Stopping once the happy path submits, with no validation messages, no keyboard check and no word on why the state has the shape it has.',
-        resourceLabel: 'Design schema-driven forms for a back-office console (free system design; the design behind such forms, not the React code)',
-        resourcePath: '/system-design/schema-driven-admin-forms',
+        resourceLabel: 'React form from a schema: fields, validation and submit (Premium; the same task as the schema form guide: fields from a config, validation and focus, not fields that appear from earlier answers; checks and a reference solution)',
+        resourcePath: '/react/coding/react-schema-form-submit',
       },
       {
         id: 'image-search-site-design',
@@ -604,7 +604,7 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   cta: {
     kicker: 'Full company practice',
     title: 'Continue with the full Rippling practice set',
-    copy: 'Premium opens every locked Rippling row and the answer guides of the headline rows, and the schema form, the cursor-paged list, the key-value store and the async memoize as tasks with checks and reference solutions.',
+    copy: 'Premium opens every locked Rippling row and all ten answer guides, and the schema form, the cursor-paged list, the key-value store and the async memoize as tasks with checks and reference solutions.',
     buttonLabel: 'Unlock the full Rippling practice set',
     src: 'company_preview_rippling',
   },

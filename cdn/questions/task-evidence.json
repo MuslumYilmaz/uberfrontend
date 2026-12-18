@@ -593,7 +593,7 @@
           "reports": [],
           "round": "Technical screen",
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -731,7 +731,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -1706,7 +1706,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -2185,7 +2185,7 @@
             }
           ],
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
@@ -2602,7 +2602,7 @@
             }
           ],
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
@@ -3553,7 +3553,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -6194,7 +6194,7 @@
             "title": "Exchange rates as a graph"
           },
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -6230,7 +6230,7 @@
             "title": "A key-value store that can take back its writes"
           },
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -6266,7 +6266,7 @@
             "title": "Caching calls that have not finished yet"
           },
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -7214,7 +7214,7 @@
             "title": "Server-Sent Events without duplicates"
           },
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
@@ -7529,7 +7529,7 @@
             "title": "Pacing a four-step list screen in one hour"
           },
           "set": {
-            "total": 11
+            "total": 10
           }
         },
         {
@@ -7544,7 +7544,7 @@
           ],
           "round": "Technical phone screen",
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
@@ -7818,7 +7818,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -8732,28 +8732,16 @@
         },
         {
           "slug": "doordash",
-          "reports": [
-            {
-              "label": "Candidate",
-              "url": "https://leetcode.com/discuss/post/8594536/",
-              "publisher": "Candidate",
-              "date": "2026-10"
-            }
-          ],
-          "round": "Technical phone screen",
-          "followUp": {
-            "id": "product-card-grid-screen",
-            "title": "Product cards from a REST API, typed and priced"
-          },
+          "reports": [],
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 1,
       "range": {
         "from": "2026-08",
-        "to": "2026-10"
+        "to": "2026-08"
       }
     },
     "react/react-dice-roller": {
@@ -9109,14 +9097,24 @@
           "reports": [
             {
               "label": "Candidate",
+              "url": "https://leetcode.com/discuss/post/8594536/",
+              "publisher": "Candidate",
+              "date": "2026-10"
+            },
+            {
+              "label": "Candidate",
               "url": "https://www.teamblind.com/post/doordash-front-end-technical-interview-buepc1ap",
               "publisher": "Candidate",
               "date": "2022-09"
             }
           ],
           "round": "Technical phone screen",
+          "followUp": {
+            "id": "product-card-grid-screen",
+            "title": "Product cards from a REST API, typed and priced"
+          },
           "set": {
-            "total": 14
+            "total": 9
           }
         },
         {
@@ -9127,10 +9125,10 @@
           }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2022-09",
-        "to": "2022-09"
+        "to": "2026-10"
       }
     },
     "react/react-article-translations-editor": {
@@ -9197,7 +9195,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -9328,6 +9326,12 @@
           "reports": [
             {
               "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/7135917/",
+              "publisher": "Discuss post",
+              "date": "2025-10"
+            },
+            {
+              "label": "Discuss post",
               "url": "https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/",
               "publisher": "Discuss post",
               "date": "2024-06"
@@ -9335,18 +9339,18 @@
           ],
           "round": "Web fundamentals",
           "followUp": {
-            "id": "schema-form-web-fundamentals",
-            "title": "From a data schema to a submitted form"
+            "id": "dynamic-form-react",
+            "title": "When the form works and the round still fails"
           },
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2024-06",
-        "to": "2024-06"
+        "to": "2025-10"
       }
     },
     "react/react-cursor-list-infinite-scroll": {
@@ -9380,7 +9384,7 @@
             "title": "From Load more to an observer, with no listener added"
           },
           "set": {
-            "total": 11
+            "total": 10
           }
         }
       ],
@@ -9427,7 +9431,7 @@
             "title": "The 45-minute slider screen"
           },
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
@@ -9468,7 +9472,7 @@
             "title": "Rehearsing the AI-assisted session as a frontend engineer"
           },
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],
@@ -10621,7 +10625,7 @@
           "reports": [],
           "round": "Technical phone screen",
           "set": {
-            "total": 14
+            "total": 9
           }
         }
       ],

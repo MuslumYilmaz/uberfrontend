@@ -2,11 +2,11 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * DoorDash frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its eleven locked headline rows, one prompt per
- * row. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the
+ * (company-interview-processes.ts), and the prompts here are the answer guides of its seven locked headline rows and of four
+ * locked question-bank rows, one prompt per row. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the
  * method note says how the questions were collected. The research record is docs/references/company-questions/doordash.md
- * (its page package of 2026-12-16). Rows that rest only on a question bank say so; the entry-level row and the
- * general-loop algorithm rows follow the headline rows in groups of their own. Open sections (decoders, FAQ, free
+ * (its page package of 2026-12-16). Rows that rest only on a question bank, the entry-level row and the general-loop
+ * algorithm rows follow the headline rows in groups of their own, outside the count. Open sections (decoders, FAQ, free
  * practice, plan intro) name a locked row by its topic only and never link its practice task. Nothing here is a leaked,
  * confirmed or official DoorDash question.
  */
@@ -16,7 +16,7 @@ export const DOORDASH_PREVIEW_DESCRIPTION =
   'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and {#questions} reported questions.';
 export const DOORDASH_PREVIEW_CANONICAL_PATH = '/companies/doordash/preview';
 export const DOORDASH_PREVIEW_TRUST_NOTE =
-  "Each row retells in our words a task that a candidate, a community tip or a question bank reported from a DoorDash interview, and a row that rests only on a question bank says so. Nothing is leaked, DoorDash has confirmed none of it, and FrontendAtlas wrote the answer guides. Much of the frontend detail arrives second-hand, so read a row as one candidate's task rather than the script for yours.";
+  "Each row retells in our words a task that a candidate, a community tip or a question bank reported from a DoorDash interview; the tasks only a question bank lists are grouped apart from the headline rows. Nothing is leaked, DoorDash has confirmed none of it, and FrontendAtlas wrote the answer guides. Much of the frontend detail arrives second-hand, so read a row as one candidate's task rather than the script for yours.";
 
 export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'doordash',
@@ -29,7 +29,7 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public DoorDash prep guide',
     subtitle:
-      "In the frontend accounts from 2022 to 2026 a recruiter call comes first, then a screen of about an hour with 45 minutes of live coding that fetches data and renders it, then an onsite that grows the screen's UI and adds domain knowledge, system design and a hiring manager and values round. Since 2026 DoorDash has also run an AI-assisted working session. All {questions} reported questions in the table's list come from experienced frontend loops; an entry-level row and algorithm rows from general loops are listed after them and not counted.",
+      "In the frontend accounts from 2022 to 2026 a recruiter call comes first, then a screen of about an hour with 45 minutes of live coding that fetches data and renders it, then an onsite that grows the screen's UI and adds domain knowledge, system design and a hiring manager and values round. Since 2026 DoorDash has also run an AI-assisted working session. Each of the {questions} reported questions in the table's list comes from an experienced frontend or full-stack loop. After them, in groups of their own and outside that count, come the tasks that only a question bank lists, an entry-level row, and algorithm rows from general loops.",
     caveat:
       "Much of the frontend detail comes through community tips, question banks and posts written before the round, and the one full first-hand account of a recent loop is a full-stack one. DoorDash's screen guide dates from about 2023, and its 2026 post on the AI-assisted session names no role. The system design round leans on backend knowledge, and no take-home is reported after 2021.",
     chips: ['{#questions} reported questions', 'Reported 2022–2026', 'Full practice set requires Premium'],
@@ -47,7 +47,7 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked December 2026',
     title: 'Mostly second-hand, one full-stack account: how far the DoorDash evidence goes',
     paragraphs: [
-      'The DoorDash evidence is {reports} public reports: forum posts written before and after a loop, tips candidates left on a community page, a newsletter\'s account, write-ups that question banks keep, and their task lists. Only a handful come from frontend-titled loops, and the one full first-hand account of a recent loop is a full-stack one. Rows that rest only on a question bank carry that label; the entry-level row and the general-loop algorithm rows sit apart from the headline count; and the behavioural questions come from full-stack and general loops.',
+      'The DoorDash evidence is {reports} public reports: forum posts written before and after a loop, tips candidates left on a community page, a newsletter\'s account, write-ups that question banks keep, and their task lists. Only a handful come from frontend-titled loops, and the one full first-hand account of a recent loop is a full-stack one. Rows that rest only on a question bank, the entry-level row and the general-loop algorithm rows sit in groups after the headline rows and outside their count, and the behavioural questions come from full-stack and general loops.',
       "DoorDash's own pages, {official} of them, give the web screen guide, a 2021 preparation post, the 2026 post on the AI-assisted session, the 2025 rules on AI in interviews, and the operating principles. The screen guide carries no date and may predate the newer rounds. The 2021 post also links an example coding question, the time spent in each room worked out from enter and exit events; no candidate account reports it, so it is not a row here.",
       'From 2017 to 2021 candidates published a chat-app take-home built against a mock API in any framework, and the 2021 post describes a coding round in which you add or change a feature in the app you built. No take-home is reported after 2021.',
     ],
@@ -223,7 +223,7 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked DoorDash questions',
     intro:
-      'Each locked headline row has an answer guide that FrontendAtlas wrote, not DoorDash, with a practice task to finish on. Eight of those tasks test your code against checks and include our reference solution, two are system design walkthroughs and one is a written concept answer. The two slider guides share a task, which covers the screen and the onsite.',
+      'Each locked headline row has an answer guide that FrontendAtlas wrote, not DoorDash, with a practice task to finish on, and so do the four locked tasks that only a question bank lists; their guides come last. Seven of the eleven tasks test your code against checks and include our reference solution, three are system design walkthroughs and one is a written concept answer. The two slider guides share a task, which covers the screen and the onsite.',
     itemListName: 'DoorDash frontend interview answer guides',
     items: [
       {
@@ -320,53 +320,8 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           'The 2026 candidate had about 45 minutes for this on a hosted coding platform, in a full-stack loop; a question bank lists the same task as an onsite one.',
         ],
         commonMiss: 'Showing a price with toFixed(2) and a hard-coded dollar sign, or letting a slow response for an old filter overwrite the newer list.',
-        resourceLabel: 'Live task list over a mock API (Premium; the request states and retry, not the grid or currency; checks and a reference solution)',
-        resourcePath: '/react/coding/react-live-task-list',
-      },
-      {
-        id: 'catalog-cart-stale-search',
-        title: 'Cart state that stays correct',
-        statement:
-          'Question-bank item. Build a React product catalog with a cart: update items by ID without mutating them, derive prices and totals, keep stale search results off the screen, and explain how the list would scale.',
-        whatThisMeasures: 'Whether you keep one source of truth, derive what can be derived, and handle requests that finish out of order.',
-        clarifyFirst: [
-          'Ask whether quantities can change in the cart, and whether a quantity of zero removes the item.',
-          'Ask whether prices can change while an item sits in the cart.',
-          'Ask whether search runs on the server, and how fast results come back.',
-        ],
-        strongAnswer: [
-          'Keep the cart as a map from product id to quantity, and update it with copies rather than changing an item in place.',
-          'Derive line totals and the cart total from the catalog and the quantities during render, or in a memo, instead of storing totals that can drift.',
-          'Show only the response to the latest search: abort the previous request with an AbortController, or compare a request token before setting state.',
-          'For scale, virtualise the list, key rows by id, and keep row components pure so one quantity change re-renders one row.',
-          "This task rests on a question bank's page, which lists it as an onsite task with no loop around it, so treat it as a likely shape rather than a reported round.",
-        ],
-        commonMiss: 'Keeping a total in state and missing one path that should update it, or showing the results of an older search that happened to resolve last.',
-        resourceLabel: 'React shopping cart mini (Premium; checks and a reference solution)',
-        resourcePath: '/react/coding/react-shopping-cart',
-      },
-      {
-        id: 'sse-event-ui-replay',
-        title: 'Server-Sent Events without duplicates',
-        statement:
-          'Question-bank item. Build an event UI that loads over REST and then follows Server-Sent Events, with an AI chat whose requests run start to finish. Discuss stream framing, replaying missed events, dropping duplicates, cleanup, partial failures, and how you checked the parts an AI wrote.',
-        whatThisMeasures: 'Whether you join a snapshot and a live stream without gaps or repeats, and can show how you checked code you did not write yourself.',
-        clarifyFirst: [
-          'Ask whether events carry ids, and whether the server honours Last-Event-ID on reconnect.',
-          'Ask how the REST snapshot and the stream line up: a cursor, a timestamp or a version.',
-          'Ask what the chat should do when a request fails halfway.',
-        ],
-        strongAnswer: [
-          'Load the snapshot, note its last id or version, open the stream from there, and drop any event the snapshot already holds.',
-          'Read frames the way the format defines them, data lines joined, an event name and an id, and keep a Set of seen ids so a replay after a reconnect adds nothing twice.',
-          'Close the EventSource and abort chat requests on unmount, and do not reconnect after a terminal event.',
-          'Show a chat answer as it streams, mark a partial failure clearly, and let the user retry that one turn.',
-          'For the AI question, show your checks: a test for duplicates, a test for reconnecting, and the line you rewrote because the generated code got it wrong.',
-          'A question bank lists this as an onsite task with no loop around it; the one first-hand account of a streaming task at DoorDash is the AI-assisted session.',
-        ],
-        commonMiss: 'Opening the stream before the snapshot has arrived and rendering both, so the first events appear twice.',
-        resourceLabel: 'Chat UI with a streaming response (Premium; checks and a reference solution)',
-        resourcePath: '/react/coding/react-chat-streaming-ui',
+        resourceLabel: 'Camera dashboard: combined filters, empty state and a responsive grid (free; the grid, its empty state and filters that combine, not the fetch or prices; checks and a reference solution)',
+        resourcePath: '/react/coding/react-dashboard-with-filters',
       },
       {
         id: 'project-deep-dive-client-data',
@@ -388,51 +343,6 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         commonMiss: 'Telling the project as a list of features with no data flow, or defending one state library for everything.',
         resourceLabel: 'When does a React app need Redux? (free concept answer)',
         resourcePath: '/react/trivia/react-state-management-redux',
-      },
-      {
-        id: 'client-server-state-strategy',
-        title: 'A data strategy for a React app on several APIs',
-        statement:
-          'Question-bank item. Compare Redux with newer client-state and server-state tools, then plan the data layer of a React app that talks to several APIs: caching and invalidation, pagination, offline use, optimistic updates, retries and a step-by-step move off Redux.',
-        whatThisMeasures: 'Whether you separate server state from client state and can turn that into rules for caching, failure and migration.',
-        clarifyFirst: [
-          'Ask how fresh each kind of data must be, and which screens share it.',
-          'Ask whether offline use means reading only, or writing too.',
-          'Ask how large the Redux store is today and who owns its slices.',
-        ],
-        strongAnswer: [
-          'Split server state from client state first: fetched data goes to a cache with keys, staleness and refetching, and client state stays in components, context or a small store.',
-          'Define invalidation per change: which keys a mutation touches, and whether to refetch them or update the cache directly.',
-          'Page with cursors and cache pages by key; for offline use, persist the cache and queue mutations with ids, so a replay does not apply twice.',
-          'Make optimistic updates reversible by keeping the previous value, retry idempotent requests with backoff, and retry the rest only with an idempotency key.',
-          'Move off Redux one slice at a time, fetched data first, behind the same selectors, and delete each slice once its screens have moved.',
-          "This rests on a question bank's page that lists it as onsite; a 2025 domain round asked about client-side data in the same spirit.",
-        ],
-        commonMiss: 'Putting every API response into one global store by hand, so invalidation turns into a list of manual dispatches.',
-        resourceLabel: 'Offline email client frontend system design (free; normalised state, sync and optimistic sends)',
-        resourcePath: '/system-design/offline-email-client',
-      },
-      {
-        id: 'utility-css-system',
-        title: 'A small utility CSS system, no framework',
-        statement:
-          'Question-bank item. Without a CSS framework, write a mobile-first utility system (a grid with gutters and nesting, breakpoints, spacing and text helpers), then use it for an accessible responsive page with a navbar and a form that validates asynchronously and shows its errors.',
-        whatThisMeasures: 'Whether you design a small system before writing classes, write mobile-first, and keep accessibility when the page uses your helpers.',
-        clarifyFirst: [
-          'Ask which breakpoints and spacing scale to use, or whether you set them.',
-          'Ask whether class names may include escaped characters, such as md:p-4, or should stay plain.',
-          'Ask which browsers matter, since that decides between grid with gap and older flex tricks.',
-        ],
-        strongAnswer: [
-          'Decide the naming and the scale first: a spacing scale in rem, named breakpoints, and one pattern for every helper.',
-          'Build the grid with CSS grid or flex and a gap variable, and let a grid nest inside a cell without doubling its gutters.',
-          'Write mobile-first: base styles with no media query, then min-width queries per breakpoint, generated from one list so they stay in step.',
-          'Use it on a real page: a navbar that collapses to a button with aria-expanded, a form whose async check shows an error linked through aria-describedby, and focus that stays visible.',
-          "This task rests on a question bank's page with no loop around it, so weigh it below the slider sequence.",
-        ],
-        commonMiss: 'Starting from desktop styles and overriding them downwards, or writing helpers the page never uses.',
-        resourceLabel: 'Flexbox responsive navbar (free; the navbar part only)',
-        resourcePath: '/css/coding/css-flexbox-navbar',
       },
       {
         id: 'food-feed-detail-modal',
@@ -479,6 +389,96 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         commonMiss: 'Redrawing the diagram from scratch instead of finishing it, or naming GraphQL without saying what it costs.',
         resourceLabel: 'Design a real-time messaging inbox (Premium system design)',
         resourcePath: '/system-design/messaging-inbox-frontend',
+      },
+      {
+        id: 'catalog-cart-stale-search',
+        title: 'Cart state that stays correct',
+        statement:
+          'Question-bank item. Build a React product catalog with a cart: update items by ID without mutating them, derive prices and totals, keep stale search results off the screen, and explain how the list would scale.',
+        whatThisMeasures: 'Whether you keep one source of truth, derive what can be derived, and handle requests that finish out of order.',
+        clarifyFirst: [
+          'Ask whether quantities can change in the cart, and whether a quantity of zero removes the item.',
+          'Ask whether prices can change while an item sits in the cart.',
+          'Ask whether search runs on the server, and how fast results come back.',
+        ],
+        strongAnswer: [
+          'Keep the cart as a map from product id to quantity, and update it with copies rather than changing an item in place.',
+          'Derive line totals and the cart total from the catalog and the quantities during render, or in a memo, instead of storing totals that can drift.',
+          'Show only the response to the latest search: abort the previous request with an AbortController, or compare a request token before setting state.',
+          'For scale, virtualise the list, key rows by id, and keep row components pure so one quantity change re-renders one row.',
+          "This task rests on a question bank's page, which lists it as an onsite task with no loop around it, so treat it as a likely shape rather than a reported round.",
+        ],
+        commonMiss: 'Keeping a total in state and missing one path that should update it, or showing the results of an older search that happened to resolve last.',
+        resourceLabel: 'React shopping cart mini (Premium; checks and a reference solution)',
+        resourcePath: '/react/coding/react-shopping-cart',
+      },
+      {
+        id: 'utility-css-system',
+        title: 'A small utility CSS system, no framework',
+        statement:
+          'Question-bank item. Without a CSS framework, write a mobile-first utility system (a grid with gutters and nesting, breakpoints, spacing and text helpers), then use it for an accessible responsive page with a navbar and a form that validates asynchronously and shows its errors.',
+        whatThisMeasures: 'Whether you design a small system before writing classes, write mobile-first, and keep accessibility when the page uses your helpers.',
+        clarifyFirst: [
+          'Ask which breakpoints and spacing scale to use, or whether you set them.',
+          'Ask whether class names may include escaped characters, such as md:p-4, or should stay plain.',
+          'Ask which browsers matter, since that decides between grid with gap and older flex tricks.',
+        ],
+        strongAnswer: [
+          'Decide the naming and the scale first: a spacing scale in rem, named breakpoints, and one pattern for every helper.',
+          'Build the grid with CSS grid or flex and a gap variable, and let a grid nest inside a cell without doubling its gutters.',
+          'Write mobile-first: base styles with no media query, then min-width queries per breakpoint, generated from one list so they stay in step.',
+          'Use it on a real page: a navbar that collapses to a button with aria-expanded, a form whose async check shows an error linked through aria-describedby, and focus that stays visible.',
+          "This task rests on a question bank's page with no loop around it, so weigh it below the slider sequence.",
+        ],
+        commonMiss: 'Starting from desktop styles and overriding them downwards, or writing helpers the page never uses.',
+        resourceLabel: 'Flexbox responsive navbar (free; the navbar part only)',
+        resourcePath: '/css/coding/css-flexbox-navbar',
+      },
+      {
+        id: 'client-server-state-strategy',
+        title: 'A data strategy for a React app on several APIs',
+        statement:
+          'Question-bank item. Compare Redux with newer client-state and server-state tools, then plan the data layer of a React app that talks to several APIs: caching and invalidation, pagination, offline use, optimistic updates, retries and a step-by-step move off Redux.',
+        whatThisMeasures: 'Whether you separate server state from client state and can turn that into rules for caching, failure and migration.',
+        clarifyFirst: [
+          'Ask how fresh each kind of data must be, and which screens share it.',
+          'Ask whether offline use means reading only, or writing too.',
+          'Ask how large the Redux store is today and who owns its slices.',
+        ],
+        strongAnswer: [
+          'Split server state from client state first: fetched data goes to a cache with keys, staleness and refetching, and client state stays in components, context or a small store.',
+          'Define invalidation per change: which keys a mutation touches, and whether to refetch them or update the cache directly.',
+          'Page with cursors and cache pages by key; for offline use, persist the cache and queue mutations with ids, so a replay does not apply twice.',
+          'Make optimistic updates reversible by keeping the previous value, retry idempotent requests with backoff, and retry the rest only with an idempotency key.',
+          'Move off Redux one slice at a time, fetched data first, behind the same selectors, and delete each slice once its screens have moved.',
+          "This rests on a question bank's page that lists it as onsite; a 2025 domain round asked about client-side data in the same spirit.",
+        ],
+        commonMiss: 'Putting every API response into one global store by hand, so invalidation turns into a list of manual dispatches.',
+        resourceLabel: 'Offline email client frontend system design (free; normalised state, sync and optimistic sends)',
+        resourcePath: '/system-design/offline-email-client',
+      },
+      {
+        id: 'sse-event-ui-replay',
+        title: 'Server-Sent Events without duplicates',
+        statement:
+          'Question-bank item. Build an event UI that loads over REST and then follows Server-Sent Events, with an AI chat whose requests run start to finish. Discuss stream framing, replaying missed events, dropping duplicates, cleanup, partial failures, and how you checked the parts an AI wrote.',
+        whatThisMeasures: 'Whether you join a snapshot and a live stream without gaps or repeats, and can show how you checked code you did not write yourself.',
+        clarifyFirst: [
+          'Ask whether events carry ids, and whether the server honours Last-Event-ID on reconnect.',
+          'Ask how the REST snapshot and the stream line up: a cursor, a timestamp or a version.',
+          'Ask what the chat should do when a request fails halfway.',
+        ],
+        strongAnswer: [
+          'Load the snapshot, note its last id or version, open the stream from there, and drop any event the snapshot already holds.',
+          'Read frames the way the format defines them, data lines joined, an event name and an id, and keep a Set of seen ids so a replay after a reconnect adds nothing twice.',
+          'Close the EventSource and abort chat requests on unmount, and do not reconnect after a terminal event.',
+          'Show a chat answer as it streams, mark a partial failure clearly, and let the user retry that one turn.',
+          'For the AI question, show your checks: a test for duplicates, a test for reconnecting, and the line you rewrote because the generated code got it wrong.',
+          'A question bank lists this as an onsite task with no loop around it; the one first-hand account of a streaming task at DoorDash is the AI-assisted session.',
+        ],
+        commonMiss: 'Opening the stream before the snapshot has arrived and rendering both, so the first events appear twice.',
+        resourceLabel: 'Chat UI with a streaming response (Premium; checks and a reference solution)',
+        resourcePath: '/react/coding/react-chat-streaming-ui',
       },
     ],
   },
@@ -649,14 +649,14 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Method',
     title: 'How we collected these questions',
     paragraphs: [
-      "DoorDash's frontend loop is mostly described second-hand, so we read widely: posts candidates wrote before and after their rounds, tips left on a community page, write-ups and task lists in question banks, and DoorDash's own preparation pages and engineering posts. A row stands for one task, and a row that rests only on a question bank says so in its text.",
-      "Rows show the years of their accounts instead of where they came from. The entry-level row and the general-loop algorithm questions sit apart from the count, and the behavioural drill says which loops its questions come from. Everything is in our own words; no candidate's code, no starter and no DoorDash material is reproduced.",
+      "DoorDash's frontend loop is mostly described second-hand, so we read widely: posts candidates wrote before and after their rounds, tips left on a community page, write-ups and task lists in question banks, and DoorDash's own preparation pages and engineering posts. A row stands for one task, and a row that rests only on a question bank says so in its text and sits in a group of its own.",
+      "Rows show the years of their accounts instead of where they came from. The question-bank rows, the entry-level row and the general-loop algorithm questions sit apart from the count, and the behavioural drill says which loops its questions come from. Everything is in our own words; no candidate's code, no starter and no DoorDash material is reproduced.",
     ],
   },
   cta: {
     kicker: 'Full company practice',
     title: 'Continue with the full DoorDash practice set',
-    copy: 'Premium unlocks each locked DoorDash row, an answer guide for every headline task, and the slider from screen to onsite and the live delivery tracking task with checks and reference solutions.',
+    copy: 'Premium unlocks each locked DoorDash row, the eleven answer guides, and the slider from screen to onsite and the live delivery tracking task with checks and reference solutions.',
     buttonLabel: 'Unlock the full DoorDash practice set',
     src: 'company_preview_doordash',
   },

@@ -9066,11 +9066,11 @@
       ]
     },
     "doordash": {
-      "total": 14,
+      "total": 9,
       "rounds": [
         {
           "stage": "Technical phone screen",
-          "count": 5
+          "count": 4
         },
         {
           "stage": "Onsite: feature coding",
@@ -9089,7 +9089,7 @@
           "count": 1
         }
       ],
-      "roundNotStated": 4,
+      "roundNotStated": 0,
       "newestAccount": "2026-11",
       "questions": [
         {
@@ -9135,26 +9135,10 @@
           "open": false,
           "unlockable": true,
           "practice": {
-            "route": "/react/coding/react-live-task-list",
-            "access": "premium"
-          },
-          "answerGuide": "product-card-grid-screen"
-        },
-        {
-          "id": "product-cards-from-an-api",
-          "round": "Technical phone screen",
-          "kind": "UI build",
-          "accounts": 0,
-          "banks": 1,
-          "latest": null,
-          "newUntil": null,
-          "open": true,
-          "unlockable": false,
-          "practice": {
-            "route": "/css/coding/css-grid-card-gallery",
+            "route": "/react/coding/react-dashboard-with-filters",
             "access": "free"
           },
-          "answerGuide": null
+          "answerGuide": "product-card-grid-screen"
         },
         {
           "id": "process-given-data-render-ui",
@@ -9189,38 +9173,6 @@
           "answerGuide": "slider-onsite-extension"
         },
         {
-          "id": "product-catalog-with-cart",
-          "round": null,
-          "kind": "React build",
-          "accounts": 0,
-          "banks": 1,
-          "latest": null,
-          "newUntil": null,
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/react/coding/react-shopping-cart",
-            "access": "premium"
-          },
-          "answerGuide": "catalog-cart-stale-search"
-        },
-        {
-          "id": "utility-css-without-framework",
-          "round": null,
-          "kind": "Web fundamentals",
-          "accounts": 0,
-          "banks": 1,
-          "latest": null,
-          "newUntil": null,
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/css/coding/css-flexbox-navbar",
-            "access": "free"
-          },
-          "answerGuide": "utility-css-system"
-        },
-        {
           "id": "project-deep-dive-client-data",
           "round": "Onsite: domain knowledge",
           "kind": "React concepts",
@@ -9235,22 +9187,6 @@
             "access": "free"
           },
           "answerGuide": "project-deep-dive-client-data"
-        },
-        {
-          "id": "client-and-server-state-strategy",
-          "round": null,
-          "kind": "React concepts",
-          "accounts": 0,
-          "banks": 1,
-          "latest": null,
-          "newUntil": null,
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/system-design/offline-email-client",
-            "access": "free"
-          },
-          "answerGuide": "client-server-state-strategy"
         },
         {
           "id": "food-feed-with-detail-modal",
@@ -9301,6 +9237,74 @@
           "answerGuide": "delivery-tracking-ai-session"
         },
         {
+          "id": "product-cards-from-an-api",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": true,
+          "unlockable": false,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/css/coding/css-grid-card-gallery",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "product-catalog-with-cart",
+          "round": null,
+          "kind": "React build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/react/coding/react-shopping-cart",
+            "access": "premium"
+          },
+          "answerGuide": "catalog-cart-stale-search"
+        },
+        {
+          "id": "utility-css-without-framework",
+          "round": null,
+          "kind": "Web fundamentals",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/css/coding/css-flexbox-navbar",
+            "access": "free"
+          },
+          "answerGuide": "utility-css-system"
+        },
+        {
+          "id": "client-and-server-state-strategy",
+          "round": null,
+          "kind": "React concepts",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/system-design/offline-email-client",
+            "access": "free"
+          },
+          "answerGuide": "client-server-state-strategy"
+        },
+        {
           "id": "sse-event-ui-with-ai-chat",
           "round": null,
           "kind": "React build",
@@ -9310,6 +9314,7 @@
           "newUntil": null,
           "open": false,
           "unlockable": true,
+          "audience": "question-bank",
           "practice": {
             "route": "/react/coding/react-chat-streaming-ui",
             "access": "premium"
@@ -16090,7 +16095,7 @@
       ]
     },
     "rippling": {
-      "total": 11,
+      "total": 10,
       "rounds": [
         {
           "stage": "Technical screen",
@@ -16109,7 +16114,7 @@
           "count": 1
         }
       ],
-      "roundNotStated": 2,
+      "roundNotStated": 1,
       "newestAccount": "2026-01",
       "questions": [
         {
@@ -16171,8 +16176,8 @@
           "open": false,
           "unlockable": true,
           "practice": {
-            "route": "/system-design/schema-driven-admin-forms",
-            "access": "free"
+            "route": "/react/coding/react-schema-form-submit",
+            "access": "premium"
           },
           "answerGuide": "dynamic-form-react"
         },
@@ -16282,6 +16287,7 @@
           "newUntil": null,
           "open": false,
           "unlockable": true,
+          "audience": "question-bank",
           "practice": {
             "route": "/javascript/coding/js-concurrency-map-limit",
             "access": "premium"

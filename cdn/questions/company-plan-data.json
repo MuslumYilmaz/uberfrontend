@@ -12202,7 +12202,7 @@
       "checkedAt": "2026-12-15",
       "sourceCount": 31,
       "promptCount": 11,
-      "questionCount": 14,
+      "questionCount": 9,
       "variants": [
         {
           "id": "main",
@@ -12400,7 +12400,8 @@
               "id": "react-dashboard-with-filters",
               "rounds": [
                 "technical-phone-screen"
-              ]
+              ],
+              "prompt": true
             },
             {
               "id": "react-shopping-cart",
@@ -12437,18 +12438,14 @@
               "prompt": true
             },
             {
-              "id": "react-live-task-list",
-              "prompt": true,
-              "rounds": [
-                "technical-phone-screen"
-              ]
-            },
-            {
               "id": "news-feed-timeline",
               "prompt": true,
               "rounds": [
                 "onsite-system-design"
               ]
+            },
+            {
+              "id": "react-live-task-list"
             },
             {
               "id": "js-valid-anagram"
@@ -16558,7 +16555,7 @@
       "checkedAt": "2026-12-15",
       "sourceCount": 19,
       "promptCount": 10,
-      "questionCount": 11,
+      "questionCount": 10,
       "variants": [
         {
           "id": "main",
@@ -16737,8 +16734,7 @@
               "id": "schema-driven-admin-forms",
               "rounds": [
                 "web-fundamentals"
-              ],
-              "prompt": true
+              ]
             },
             {
               "id": "js-flatten-depth",

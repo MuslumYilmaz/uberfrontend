@@ -709,9 +709,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Rippling',
     route: '/companies/rippling/preview',
-    title: 'Rippling Frontend Interview Questions: 11 Reported + Prep Guide',
+    title: 'Rippling Frontend Interview Questions: 10 Reported + Prep Guide',
     description:
-      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 11 reported questions.',
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 10 reported questions.',
     h1: 'Rippling Frontend Interview Questions',
     kicker: 'Public Rippling prep guide',
     headings: [
@@ -737,9 +737,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'DoorDash',
     route: '/companies/doordash/preview',
-    title: 'DoorDash Frontend Interview Questions: 14 Reported + Prep Guide',
+    title: 'DoorDash Frontend Interview Questions: 9 Reported + Prep Guide',
     description:
-      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 14 reported questions.',
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 9 reported questions.',
     h1: 'DoorDash Frontend Interview Questions',
     kicker: 'Public DoorDash prep guide',
     headings: [
