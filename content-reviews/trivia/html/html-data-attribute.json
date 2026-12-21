@@ -2,8 +2,8 @@
   "contentId": "html-data-attribute",
   "tech": "html",
   "query": "html data attribute interview question",
-  "reviewedAt": "2026-04-18",
-  "reviewedBy": "Codex AI draft",
+  "reviewedAt": "2026-12-21",
+  "reviewedBy": "Claude Code draft",
   "selection": {
     "querySource": "manual",
     "greatFrontendRelevant": true
@@ -27,10 +27,10 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "data-* attributes are lightweight DOM hooks for custom metadata, testing selectors, or UI behavior flags that JavaScript reads via dataset."
+          "A single listener handles every button in the list"
         ],
         "followUpConfusion": [
-          "The common production mistake is treating them as private storage or stuffing too much application state into markup."
+          "Why does dataset.userId return undefined?"
         ]
       },
       "theirEvidence": {
@@ -71,10 +71,10 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "data-* attributes are lightweight DOM hooks for custom metadata, testing selectors, or UI behavior flags that JavaScript reads via dataset."
+          "A single listener handles every button in the list"
         ],
         "followUpConfusion": [
-          "The common production mistake is treating them as private storage or stuffing too much application state into markup."
+          "Why does dataset.userId return undefined?"
         ]
       },
       "theirEvidence": {
@@ -115,10 +115,10 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "data-* attributes are lightweight DOM hooks for custom metadata, testing selectors, or UI behavior flags that JavaScript reads via dataset."
+          "A single listener handles every button in the list"
         ],
         "followUpConfusion": [
-          "The common production mistake is treating them as private storage or stuffing too much application state into markup."
+          "Why does dataset.userId return undefined?"
         ]
       },
       "theirEvidence": {
