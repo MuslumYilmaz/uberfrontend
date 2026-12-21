@@ -82,12 +82,17 @@ export function buildCompanyQuestionLists({ processes, questionList, catalogAcce
       if (question.open && question.practice && catalogAccess.get(question.practice.path) === 'premium') {
         problems.push(`${slug}: question ${question.id}: a row marked open links the Premium task ${question.practice.path}`);
       }
+      // A second Premium task beside the row's own practice, such as a task that rehearses a whole reported format.
+      if (question.premiumTask && catalogAccess.get(question.premiumTask.path) !== 'premium') {
+        problems.push(`${slug}: question ${question.id}: the Premium task ${question.premiumTask.path} is ${catalogAccess.has(question.premiumTask.path) ? 'not Premium' : 'not in the catalog'}`);
+      }
       if (question.answerGuide && !answerGuides.get(slug)?.has(question.answerGuide)) {
         problems.push(`${slug}: question ${question.id}: the guide has no practice prompt "${question.answerGuide}"`);
       }
       return {
         ...row,
         practice: question.practice ? { route: question.practice.path, access: catalogAccess.get(question.practice.path) ?? 'free' } : null,
+        ...(question.premiumTask ? { premiumTask: { route: question.premiumTask.path, access: 'premium' } } : {}),
         answerGuide: question.answerGuide ?? null,
       };
     });

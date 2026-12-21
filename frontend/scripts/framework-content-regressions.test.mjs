@@ -173,7 +173,7 @@ function assertFrameworkCssFormatting() {
       canonicalRoot: path.join(repoRoot, 'cdn', 'sb'),
       mirrorRoot: path.join(repoRoot, 'frontend', 'src', 'assets', 'sb'),
     }),
-    { assets: 333, cssSources: 405, changedAssets: 0, changedCssSources: 0 },
+    { assets: 343, cssSources: 415, changedAssets: 0, changedCssSources: 0 },
     'The full framework CSS corpus must stay canonical and exactly mirrored'
   );
 }
@@ -6201,7 +6201,7 @@ for (const node of transcriptVariant.nodes) {
 const filesTableQuestion = json('cdn/questions/react/coding.json').find((entry) => entry.id === 'react-files-table-select-all');
 assert.ok(filesTableQuestion);
 assert.equal(filesTableQuestion.access, 'premium');
-assert.deepEqual(filesTableQuestion.companies, ['crowdstrike']);
+assert.deepEqual(filesTableQuestion.companies, ['crowdstrike', 'coinbase']);
 assert.equal(filesTableQuestion.pressureModeAsset, 'assets/questions/pressure-modes/files-table.v1.json');
 const filesTableStarter = json('cdn/sb/react/question/react-files-table-select-all.v1.json').files['src/App.tsx'];
 const filesTableSolution = json('cdn/sb/react/solution/react-files-table-select-all-solution.v1.json').files['src/App.tsx'];

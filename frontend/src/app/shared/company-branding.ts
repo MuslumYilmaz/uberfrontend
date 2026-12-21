@@ -253,6 +253,12 @@ export const COMPANY_BRANDS: Record<string, CompanyBrand> = {
     logoUrl: `${COMPANY_LOGO_BASE}/doordash.svg`,
     monogram: 'D',
   },
+  // Simple Icons 16.36.0's Coinbase mark is the wordmark, about 4 of 24 units tall, so it does not read at logo size.
+  coinbase: {
+    slug: 'coinbase',
+    label: 'Coinbase',
+    monogram: 'C',
+  },
 };
 
 const COMPANY_ALIASES: Record<string, string> = {

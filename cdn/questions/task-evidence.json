@@ -595,9 +595,28 @@
           "set": {
             "total": 10
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250",
+              "publisher": "Candidate",
+              "date": "2025-07"
+            }
+          ],
+          "round": "Virtual onsite",
+          "followUp": {
+            "id": "throttle-from-scratch",
+            "title": "Write a throttle from scratch in an onsite coding round"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 10,
+      "reportCount": 11,
       "range": {
         "from": "2020-04",
         "to": "2025-10"
@@ -733,12 +752,31 @@
           "set": {
             "total": 10
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250",
+              "publisher": "Candidate",
+              "date": "2025-07"
+            }
+          ],
+          "round": "Virtual onsite",
+          "followUp": {
+            "id": "flatten-without-flat-and-objects",
+            "title": "Flatten a deeply nested array without .flat(), then handle objects mixed in"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2024-02",
-        "to": "2024-02"
+        "to": "2025-07"
       }
     },
     "javascript/js-curry-function": {
@@ -6276,6 +6314,42 @@
         "to": "2025-03"
       }
     },
+    "javascript/js-nested-list-iterator": {
+      "checks": {
+        "count": 14,
+        "first": "returns the integers in order, left to right through every level"
+      },
+      "approaches": [
+        "A stack of (list, index) frames",
+        "A recursive generator with a one-value lookahead"
+      ],
+      "companies": [
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-software-engineer-frontend-codesignal-oa/1729",
+              "publisher": "Candidate",
+              "date": "2025-04"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "nested-list-iterator",
+            "title": "Write an iterator over a nested list of integers with hasNext and next"
+          },
+          "set": {
+            "total": 20
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2025-04",
+        "to": "2025-04"
+      }
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,
@@ -6878,9 +6952,24 @@
           "set": {
             "total": 23
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-fe-interview-jan-2024/2283",
+              "publisher": "Candidate",
+              "date": "2024-01"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 9,
+      "reportCount": 10,
       "range": {
         "from": "2021-06",
         "to": "2026-07"
@@ -6982,12 +7071,31 @@
           "set": {
             "total": 31
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-senior-frontend-codesignal/3175",
+              "publisher": "Candidate",
+              "date": "2026-02"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "blog-likes-missing-field",
+            "title": "Add likes and dislikes to blog posts whose data has no likes field"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2021-01",
-        "to": "2025-09"
+        "to": "2026-02"
       }
     },
     "react/react-progress-bar-thresholds": {
@@ -7072,6 +7180,25 @@
       ],
       "companies": [
         {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/codesignal-round/2840",
+              "publisher": "Candidate",
+              "date": "2025-11"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "counters-that-survive-sorting",
+            "title": "Keep a counter on every entry, then sort the list without mixing the counts up"
+          },
+          "set": {
+            "total": 20
+          }
+        },
+        {
           "slug": "amazon",
           "reports": [],
           "set": {
@@ -7086,7 +7213,11 @@
           }
         }
       ],
-      "reportCount": 0
+      "reportCount": 1,
+      "range": {
+        "from": "2025-11",
+        "to": "2025-11"
+      }
     },
     "react/react-debug-double-render": {
       "checks": {
@@ -7546,12 +7677,37 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-senior-software-engineer-frontend-online-assessment/3709",
+              "publisher": "Candidate",
+              "date": "2026-12"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-fe-phone-screen/2799",
+              "publisher": "Candidate",
+              "date": "2025-10"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "chained-calls-and-merge",
+            "title": "Load orders, a menu and availability from separate APIs and merge them"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 11,
+      "reportCount": 13,
       "range": {
         "from": "2022-01",
-        "to": "2026-05"
+        "to": "2026-12"
       }
     },
     "react/react-debug-api-misuse": {
@@ -7882,12 +8038,43 @@
           "set": {
             "total": 12
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-frontnend-engineer-onsite/3364",
+              "publisher": "Candidate",
+              "date": "2026-03"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-onsite-interview-new-grad/2314",
+              "publisher": "Candidate",
+              "date": "2025-07"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-fe-interview-jan-2024/2283",
+              "publisher": "Candidate",
+              "date": "2024-01"
+            }
+          ],
+          "round": "Virtual onsite",
+          "followUp": {
+            "id": "dropdown-where-css-is-graded",
+            "title": "Build a dropdown in React when the styling is part of the grade"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 3,
+      "reportCount": 6,
       "range": {
-        "from": "2024-12",
-        "to": "2025-12"
+        "from": "2024-01",
+        "to": "2026-03"
       }
     },
     "react/react-debug-transcript-sync": {
@@ -7961,12 +8148,31 @@
           "set": {
             "total": 38
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-frontend-engineer-oa/3576",
+              "publisher": "Candidate",
+              "date": "2026-08"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "inventory-crud-and-join",
+            "title": "Turn a static inventory table into one that creates, updates, deletes and joins"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 2,
       "range": {
         "from": "2025-09",
-        "to": "2025-09"
+        "to": "2026-08"
       }
     },
     "react/react-listing-booking-widget": {
@@ -8155,9 +8361,24 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-front-end-interview/2250",
+              "publisher": "Candidate",
+              "date": "2025-07"
+            }
+          ],
+          "round": "Virtual onsite",
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2022-05",
         "to": "2025-10"
@@ -8443,9 +8664,34 @@
           "set": {
             "total": 10
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.naukri.com/code360/interview-experiences/coinbase/coinbase-interview-experience-may-2024-exp-0-2-years",
+              "publisher": "Candidate",
+              "date": "2024-05"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://www.teamblind.com/post/coinbase-frontend-virtual-onsite-pdqt60xs",
+              "publisher": "Candidate",
+              "date": "2022-01"
+            }
+          ],
+          "round": "Virtual onsite",
+          "followUp": {
+            "id": "exchange-screen-from-a-mock",
+            "title": "Rebuild part of a Coinbase screen from a mock, one step at a time"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 5,
+      "reportCount": 7,
       "range": {
         "from": "2021-10",
         "to": "2025-07"
@@ -8736,11 +8982,48 @@
           "set": {
             "total": 9
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-forntend-interviewing/3012",
+              "publisher": "Candidate",
+              "date": "2025-12"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-front-end/2655",
+              "publisher": "Candidate",
+              "date": "2025-09"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-senior-frontend-engineer-codesignal/2455",
+              "publisher": "Candidate",
+              "date": "2025-08"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-frontend-engineer-phone-screen/2205",
+              "publisher": "Candidate",
+              "date": "2025-07"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "four-level-app-pacing",
+            "title": "Finish four levels of one React app on the clock: the task list with inline editing"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 5,
       "range": {
-        "from": "2026-08",
+        "from": "2025-07",
         "to": "2026-08"
       }
     },
@@ -9197,12 +9480,49 @@
           "set": {
             "total": 10
           }
+        },
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-frontend-engineer-online-assessment/3371",
+              "publisher": "Candidate",
+              "date": "2026-04"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-frontend-engineer-tech-screening/3363",
+              "publisher": "Candidate",
+              "date": "2026-03"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-fee-role/2770",
+              "publisher": "Candidate",
+              "date": "2025-10"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-software-engineer-frontend-interview/2447",
+              "publisher": "Candidate",
+              "date": "2025-08"
+            }
+          ],
+          "round": "CodeSignal frontend test",
+          "followUp": {
+            "id": "book-catalogue-groups-and-sorts",
+            "title": "Group a book catalogue by author and sort it without losing new books"
+          },
+          "set": {
+            "total": 20
+          }
         }
       ],
-      "reportCount": 1,
+      "reportCount": 5,
       "range": {
         "from": "2025-03",
-        "to": "2025-03"
+        "to": "2026-04"
       }
     },
     "react/react-weekly-calendar": {
@@ -9480,6 +9800,120 @@
       "range": {
         "from": "2026-10",
         "to": "2026-11"
+      }
+    },
+    "react/react-order-book-flash-and-stream": {
+      "checks": {
+        "count": 13,
+        "first": "The book opens with one row per price, sells above buys, highest price first in each, sizes added up"
+      },
+      "approaches": [
+        "Orders in state, levels derived, rows memoized, columns stored on each trade"
+      ],
+      "companies": [
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-interview-frontend-engineer/3094",
+              "publisher": "Candidate",
+              "date": "2026-01"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-frontend-engineer-phone-interview/1638",
+              "publisher": "Candidate",
+              "date": "2025-03"
+            }
+          ],
+          "round": "Technical screen",
+          "followUp": {
+            "id": "order-book-flashing-rows",
+            "title": "Build an order book that takes new orders and flashes the row that changed"
+          },
+          "set": {
+            "total": 20
+          }
+        }
+      ],
+      "reportCount": 2,
+      "range": {
+        "from": "2025-03",
+        "to": "2026-01"
+      }
+    },
+    "react/react-star-catalogue-four-levels": {
+      "checks": {
+        "count": 14,
+        "first": "Level 1: the five local stars show in their order with name, constellation and a one-decimal magnitude"
+      },
+      "approaches": [
+        "One list of stars, ids for targets and for the open row"
+      ],
+      "companies": [
+        {
+          "slug": "coinbase",
+          "reports": [],
+          "set": {
+            "total": 20
+          }
+        }
+      ],
+      "reportCount": 0
+    },
+    "react/react-inventory-table-four-levels": {
+      "checks": {
+        "count": 14,
+        "first": "Level 1: the three local items show in their order with name and quantity, with the count and the total"
+      },
+      "approaches": [
+        "One list from the server, one status, a join by id"
+      ],
+      "companies": [
+        {
+          "slug": "coinbase",
+          "reports": [],
+          "set": {
+            "total": 20
+          }
+        }
+      ],
+      "reportCount": 0
+    },
+    "react/react-looping-image-carousel": {
+      "checks": {
+        "count": 18,
+        "first": "The carousel opens on the first image, with Previous, Next and one dot per image, the first dot current"
+      },
+      "approaches": [
+        "One index, a derived playing flag, one timeout per shown image"
+      ],
+      "companies": [
+        {
+          "slug": "coinbase",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/coinbase-senior-frontend-engineer-tech-screen/2090",
+              "publisher": "Candidate",
+              "date": "2025-06"
+            }
+          ],
+          "round": "Technical screen",
+          "followUp": {
+            "id": "carousel-that-wraps-around",
+            "title": "Build an image carousel that loops from the last image to the first"
+          },
+          "set": {
+            "total": 20
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2025-06",
+        "to": "2025-06"
       }
     },
     "angular/angular-contact-form-starter": {

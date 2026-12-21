@@ -397,6 +397,9 @@ test('seo: llms.txt is served with public discovery links only', async ({ page }
   expect(text).toContain(
     '[DoorDash frontend interview questions](https://frontendatlas.com/companies/doordash/preview)',
   );
+  expect(text).toContain(
+    '[Coinbase frontend interview questions](https://frontendatlas.com/companies/coinbase/preview)',
+  );
 
   ['/dashboard', '/profile', '/admin', '/auth/', '/billing'].forEach((path) => {
     expect(text).not.toContain(path);

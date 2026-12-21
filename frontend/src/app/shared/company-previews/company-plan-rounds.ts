@@ -553,6 +553,35 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  coinbase: {
+    variants: [
+      {
+        id: 'main',
+        title: 'Frontend engineers, mid-level to Staff, 2024 to 2026',
+        reported: { levels: ['mid', 'senior', 'staff'], who: 'frontend engineers from mid-level to Staff' },
+        rounds: [
+          { id: 'recruiter-screen', stage: 'Recruiter screen', kinds: ['recruiter'], note: 'About 30 minutes on your background, why Coinbase, crypto, remote work and a conflict.' },
+          { id: 'assessments', stage: 'Assessments', kinds: ['other'], note: 'A test of about 30 minutes on cognitive ability and culture alignment.' },
+          {
+            id: 'codesignal-frontend-test',
+            stage: 'CodeSignal frontend test',
+            kinds: ['coding'],
+            note: 'One React app over four levels; a level opens only after the one before it passes.',
+            picks: ['/react/coding/react-inventory-table-four-levels'],
+          },
+          { id: 'technical-screen', stage: 'Technical screen', kinds: ['coding'], note: 'Live React coding with an engineer, in place of the work trial other roles get.' },
+          {
+            id: 'virtual-onsite',
+            stage: 'Virtual onsite',
+            kinds: ['coding', 'design'],
+            note: 'Up to four one-to-one rounds on Google Meet: React, debugging, utilities and system design.',
+          },
+          { id: 'manager-round', stage: 'Manager round', kinds: ['people'], note: 'A conversation about past work, with a technical deep dive on a feature you built.' },
+          { id: 'offer-review', stage: 'Offer review', kinds: ['outcome'], note: 'A panel review of the loop; the CEO or COO reviews each offer.' },
+        ],
+      },
+    ],
+  },
   'booking-com': {
     variants: [
       {
