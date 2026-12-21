@@ -3258,18 +3258,19 @@
     "route": "/html/trivia/html-anchor-target",
     "tech": "html",
     "difficulty": "easy",
-    "summary": "The target attribute controls where a link opens. target=\"_blank\" opens a new tab/window; target=\"_self\" is the default. For _blank, add rel=\"noopener noreferrer\" for security.",
+    "summary": "The target attribute picks where a link opens: _self (default), _blank (new tab), _parent, _top or a named tab. Modern browsers treat _blank links as noopener; noreferrer also hides the referrer.",
     "tags": [
       "html",
       "anchor",
       "target",
       "security",
       "links",
-      "noopener"
+      "noopener",
+      "iframe"
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-anchor-target"
   },

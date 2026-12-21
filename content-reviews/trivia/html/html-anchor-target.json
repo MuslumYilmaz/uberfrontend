@@ -2,8 +2,8 @@
   "contentId": "html-anchor-target",
   "tech": "html",
   "query": "html anchor target attribute interview question",
-  "reviewedAt": "2026-04-18",
-  "reviewedBy": "Codex AI draft",
+  "reviewedAt": "2026-12-21",
+  "reviewedBy": "Claude Code draft",
   "selection": {
     "querySource": "manual",
     "greatFrontendRelevant": true
@@ -27,10 +27,10 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "New tabs are a UX and security trade-off, so test keyboard flow and rel attributes."
+          "Users expect links to open in the same tab, and the Back button stops working once a new tab opens."
         ],
         "followUpConfusion": [
-          "For _blank, add rel=\"noopener noreferrer\" for security."
+          "The default does not cover scripts."
         ]
       },
       "theirEvidence": {
@@ -71,10 +71,10 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "New tabs are a UX and security trade-off, so test keyboard flow and rel attributes."
+          "Users expect links to open in the same tab, and the Back button stops working once a new tab opens."
         ],
         "followUpConfusion": [
-          "For _blank, add rel=\"noopener noreferrer\" for security."
+          "The default does not cover scripts."
         ]
       },
       "theirEvidence": {
@@ -115,10 +115,10 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "New tabs are a UX and security trade-off, so test keyboard flow and rel attributes."
+          "Users expect links to open in the same tab, and the Back button stops working once a new tab opens."
         ],
         "followUpConfusion": [
-          "For _blank, add rel=\"noopener noreferrer\" for security."
+          "The default does not cover scripts."
         ]
       },
       "theirEvidence": {
