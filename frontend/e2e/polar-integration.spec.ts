@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
-import { buildMockUser } from './auth-mocks';
+import { buildMockUser, installAuthMock } from './auth-mocks';
 import { enforceProductionCsp } from './helpers/production-csp';
 import { environment } from '../src/environments/environment';
 import { resolvePaymentsMode } from '../src/app/core/utils/payments-provider.util';
@@ -9,6 +9,7 @@ declare global {
   interface Window {
     __lastOpenedUrl?: string;
     __faCheckoutRedirect?: (url?: string | URL) => void;
+    __billingPollConfig?: { maxAttempts: number; intervalMs: number };
   }
 }
 
@@ -198,5 +199,72 @@ test.describe('polar integration (local)', () => {
       await expect(page.getByTestId('polar-checkout-stub')).toBeVisible();
       expect(clientStates).toContain('provider_opened');
     });
+  });
+
+  // The app reads the account when the success page opens, usually before the webhook has applied the payment. Premium
+  // pages decide their lock from that account, so a buyer must reach the first Premium task unlocked without a reload.
+  test('a buyer whose payment is applied after the page opens gets the first Premium task unlocked', async ({ page }) => {
+    const attemptId = 'chk_e2e_polar_applied';
+    const token = `e2e-token-polar-applied-${Date.now()}`;
+    const freeUser = buildMockUser({ _id: 'e2e-polar-buyer', username: 'polar_buyer', email: 'polar-buyer@example.com', accessTier: 'free' });
+    const premiumUser = { ...freeUser, accessTier: 'premium' as const };
+    let freeReads = 0;
+    let statusPolls = 0;
+    let paymentApplied = false;
+
+    await page.route('**/api/billing/checkout/config*', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+    await installAuthMock(page, { token, user: freeUser });
+    // Registered after the auth mock, so this handler answers /me.
+    await page.route('**/api/auth/me', (route) => {
+      if (!paymentApplied) freeReads += 1;
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(paymentApplied ? premiumUser : freeUser) });
+    });
+    await page.route(/\/api\/billing\/checkout\/attempts\/[^/?]+\/client-state(?:\?.*)?$/, (route) => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ attemptId, state: 'awaiting_webhook' }),
+    }));
+    // The webhook lands only after the page has read the free account and one poll has still waited.
+    await page.route(`**/api/billing/checkout/attempts/${attemptId}/status`, (route) => {
+      statusPolls += 1;
+      if (freeReads > 0 && statusPolls > 1) paymentApplied = true;
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          attemptId,
+          provider: 'polar',
+          planId: 'quarterly',
+          mode: paymentsMode,
+          state: paymentApplied ? 'applied' : 'awaiting_webhook',
+          rawStatus: paymentApplied ? 'applied' : 'webhook_received',
+          entitlementActive: paymentApplied,
+          accessTierEffective: paymentApplied ? 'premium' : 'free',
+          billingEventId: paymentApplied ? 'e2e:order.paid' : null,
+          lastErrorCode: null,
+          lastErrorMessage: null,
+          offerVersion: 'interview_sprint_v3',
+          checkoutSurface: 'overlay',
+        }),
+      });
+    });
+    await page.addInitScript(() => {
+      window.__billingPollConfig = { maxAttempts: 40, intervalMs: 250 };
+    });
+
+    await page.goto('/');
+    await page.context().addCookies([{ name: 'access_token', value: encodeURIComponent(token), url: page.url() }]);
+    await page.evaluate(() => localStorage.setItem('fa:auth:session', '1'));
+    freeReads = 0;
+
+    await page.goto(`/billing/success?attempt=${attemptId}`);
+    await expect(page.getByTestId('billing-ready-state')).toBeVisible();
+    expect(freeReads).toBeGreaterThan(0);
+
+    await page.getByTestId('billing-start-premium').click();
+    await page.waitForURL('**/react/coding/react-contact-form-starter**');
+    await expect(page.getByTestId('question-title')).toContainText('Contact Form');
+    await expect(page.getByTestId('coding-locked-page')).toHaveCount(0);
+    await expect(page.getByTestId('coding-workspace-panel')).toBeVisible({ timeout: 30_000 });
   });
 });

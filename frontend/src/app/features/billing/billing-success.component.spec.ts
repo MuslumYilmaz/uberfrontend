@@ -1,7 +1,7 @@
 import { PLATFORM_ID, WritableSignal, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import type { CompanyPlanAnswers } from '../../core/models/company-plan.model';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -17,6 +17,12 @@ describe('BillingSuccessComponent', () => {
   let authStub: jasmine.SpyObj<AuthService>;
   let analyticsStub: jasmine.SpyObj<AnalyticsService>;
   let plansStub: { answers: WritableSignal<CompanyPlanAnswers | null>; loadData: jasmine.Spy };
+  const premiumUser = {
+    _id: 'user_billing_success',
+    accessTierEffective: 'premium',
+    effectiveProActive: true,
+    entitlements: { pro: { status: 'active', validUntil: null }, projects: { status: 'none', validUntil: null } },
+  } as any;
 
   beforeEach(async () => {
     (window as any).__billingPollConfig = { maxAttempts: 3, intervalMs: 25 };
@@ -31,6 +37,7 @@ describe('BillingSuccessComponent', () => {
     billingCheckoutStub.recordAttemptClientState.and.returnValue(of({} as any));
     authStub = jasmine.createSpyObj<AuthService>('AuthService', ['fetchMeStatus', 'fetchMe']);
     authStub.fetchMe.and.returnValue(of(null));
+    authStub.fetchMeStatus.and.returnValue(of({ user: premiumUser, status: 200 }));
     analyticsStub = jasmine.createSpyObj<AnalyticsService>('AnalyticsService', ['track']);
     plansStub = { answers: signal(null), loadData: jasmine.createSpy('loadData').and.returnValue(of(null)) };
 
@@ -463,6 +470,126 @@ describe('BillingSuccessComponent', () => {
     expect(billingCheckoutStub.fetchAttemptStatus).not.toHaveBeenCalled();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/profile');
   }));
+
+  describe('once the payment is applied', () => {
+    // The account in memory was read when the page opened, often before the webhook applied the payment, and Premium
+    // pages decide their lock from it. The page reads the account again before it offers the next step.
+    const applied = (offerVersion: string | null) => ({
+      attempt: {
+        attemptId: 'chk_success_123',
+        provider: 'polar',
+        planId: 'quarterly',
+        mode: 'live',
+        state: 'applied',
+        rawStatus: 'applied',
+        entitlementActive: true,
+        accessTierEffective: 'premium',
+        billingEventId: 'live:order.paid:ord_123',
+        lastErrorCode: null,
+        lastErrorMessage: null,
+        campaignId: null,
+        offerVersion,
+        checkoutSurface: 'overlay',
+        purchase: null,
+      },
+      status: 200,
+    }) as any;
+    let account$: Subject<{ user: any; status: number }>;
+
+    const render = () => {
+      fixture = TestBed.createComponent(BillingSuccessComponent);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
+      tick();
+      fixture.detectChanges();
+    };
+    const answerAccount = (status: number) => {
+      account$.next({ user: status === 200 ? premiumUser : null, status });
+      account$.complete();
+      fixture.detectChanges();
+    };
+
+    beforeEach(() => {
+      account$ = new Subject();
+      authStub.fetchMeStatus.and.returnValue(account$);
+    });
+
+    it('keeps a sprint buyer on syncing until the account is read again, then offers the first Premium task', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied('interview_sprint_v3')));
+      render();
+
+      expect(analyticsStub.track).toHaveBeenCalledWith('checkout_verified', jasmine.anything());
+      expect(authStub.fetchMeStatus).toHaveBeenCalledTimes(1);
+      expect(component.state()).toBe('syncing');
+      expect(fixture.nativeElement.querySelector('[data-testid="billing-start-premium"]')).toBeNull();
+
+      answerAccount(200);
+      expect(component.state()).toBe('ready');
+      expect(fixture.nativeElement.querySelector('[data-testid="billing-start-premium"]')).toBeTruthy();
+      expect(router.navigateByUrl).not.toHaveBeenCalled();
+    }));
+
+    it('sends a buyer without a plan to the profile only after the account is read again', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied(null)));
+      render();
+      expect(authStub.fetchMeStatus).toHaveBeenCalledTimes(1);
+      expect(router.navigateByUrl).not.toHaveBeenCalled();
+
+      answerAccount(200);
+      expect(router.navigateByUrl).toHaveBeenCalledOnceWith('/profile');
+    }));
+
+    it('asks for no second payment status while the account is read', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied('interview_sprint_v3')));
+      render();
+      tick(100);
+
+      expect(billingCheckoutStub.fetchAttemptStatus).toHaveBeenCalledTimes(1);
+      answerAccount(200);
+      expect(component.state()).toBe('ready');
+    }));
+
+    it('still shows the ready state when the account read fails', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied('interview_sprint_v3')));
+      render();
+      expect(authStub.fetchMeStatus).toHaveBeenCalledTimes(1);
+
+      account$.error(new Error('network down'));
+      fixture.detectChanges();
+      expect(component.state()).toBe('ready');
+    }));
+
+    it('stops waiting for the account after eight seconds', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied('interview_sprint_v3')));
+      render();
+
+      tick(7999);
+      expect(component.state()).toBe('syncing');
+      tick(1);
+      expect(component.state()).toBe('ready');
+    }));
+
+    it('asks the buyer to sign in again, back to this payment, when the account read finds no session', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied('interview_sprint_v3')));
+      render();
+      answerAccount(401);
+
+      expect(component.state()).toBe('login-required');
+      const signIn = fixture.nativeElement.querySelector('a[href^="/auth/login"]') as HTMLAnchorElement | null;
+      expect(signIn?.getAttribute('href')).toBe('/auth/login?redirectTo=%2Fbilling%2Fsuccess%3Fattempt%3Dchk_success_123');
+      expect(router.navigateByUrl).not.toHaveBeenCalled();
+    }));
+
+    it('does not navigate when the buyer leaves while the account is read', fakeAsync(() => {
+      billingCheckoutStub.fetchAttemptStatus.and.returnValue(of(applied(null)));
+      render();
+      fixture.destroy();
+
+      expect(account$.observed).toBeFalse();
+      account$.next({ user: premiumUser, status: 200 });
+      expect(router.navigateByUrl).not.toHaveBeenCalled();
+    }));
+  });
 
   describe('with a company plan waiting', () => {
     const attempt = (state: string, entitlementActive: boolean) => ({
