@@ -6771,7 +6771,7 @@
   {
     "id": "js-object-create-vs-new",
     "title": "Object.create vs new in JavaScript (Prototypes, Constructors, and Inheritance)",
-    "description": "Both Object.create and the new keyword create objects, but in different ways. new calls a constructor and sets up prototype + initialization, while Object.create creates a plain object with a specified prototype without running any constructor. Understanding this is key to JavaScript's prototypal inheritance.",
+    "description": "new runs a constructor and links the result to Constructor.prototype. Object.create(proto) only sets the prototype: no constructor runs, so fields, class #private members and setup code are missing.",
     "type": "trivia",
     "technology": "javascript",
     "difficulty": "intermediate",
@@ -6789,90 +6789,143 @@
       "blocks": [
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong>\n\nBoth create objects, but:\n\n- <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>.\n- <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>.\n\nSo the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "text": "## Quick answer: Object.create vs new\n\n<code>new Foo()</code> does two jobs. It creates an object whose prototype is <code>Foo.prototype</code>, then runs <code>Foo</code> with <code>this</code> set to that object, so the constructor can add fields and run setup code. <code>Object.create(proto)</code> does only the first job: it returns a new object whose prototype is <code>proto</code>, and no constructor runs.\n\nEverything else follows from that. An object made with <code>Object.create(Foo.prototype)</code> passes <code>instanceof Foo</code> and can call the methods on <code>Foo.prototype</code>, but it has none of the fields the constructor would have set. With a <code>class</code>, its <code>#private</code> members are missing too, and reading one throws a <code>TypeError</code>."
         },
         {
           "type": "list",
           "columns": [
             "Feature",
-            "new Constructor()",
-            "Object.create(proto)"
+            "With new",
+            "With Object.create"
           ],
           "rows": [
             [
-              "Calls constructor?",
-              "Yes",
+              "Runs a constructor",
+              "Yes, with the arguments you pass",
               "No"
             ],
             [
-              "Prototype of the object",
-              "Constructor.prototype",
-              "Exactly <code>proto</code>"
+              "Prototype of the new object",
+              "<code>Foo.prototype</code>, or <code>Object.prototype</code> if that is not an object",
+              "Exactly <code>proto</code>, or none with <code>null</code>"
             ],
             [
-              "Can run initialization logic?",
-              "Yes (inside constructor)",
-              "No (unless you call a function manually)"
+              "Instance fields and setup code",
+              "Set by the constructor",
+              "Missing until you add them"
             ],
             [
-              "Can pass arguments?",
-              "Yes",
-              "No (directly)"
+              "Class <code>#private</code> members",
+              "Installed",
+              "Missing; reading one throws a <code>TypeError</code>"
+            ],
+            [
+              "<code>instanceof Foo</code>",
+              "<code>true</code>",
+              "<code>true</code> when <code>proto</code> is <code>Foo.prototype</code>"
+            ],
+            [
+              "Accepts",
+              "Constructors only; arrow functions and methods throw",
+              "Any object or <code>null</code>; other values throw"
             ],
             [
               "Typical use",
-              "Class-like instantiation",
-              "Pure delegation / manual prototype chains"
+              "Creating instances of a class or constructor",
+              "Prototype links, inheritance helpers, dictionaries"
             ]
           ],
-          "caption": "Side-by-side comparison."
+          "caption": "new vs Object.create at a glance",
+          "stackOnMobile": true
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-gears'></i> <strong>What actually happens with <code>new</code></strong>\n\nWhen you write:\n<pre class='md-pre'>const obj = new Foo(a, b);</pre>\nJavaScript does roughly this:\n1) Create an empty object\n2) Set its <code>[[Prototype]]</code> to <code>Foo.prototype</code>\n3) Call <code>Foo</code> with <code>this = obj</code>\n4) If <code>Foo</code> returns an object, use it; otherwise return <code>obj</code>"
+          "text": "## What new does, step by step\n\nFor <code>const user = new User('Maya')</code>, the engine:\n\n1. Creates a blank object.\n2. Sets its prototype to <code>User.prototype</code>. If <code>User.prototype</code> is not an object, the prototype becomes <code>Object.prototype</code> instead.\n3. Runs <code>User</code> with the arguments, with <code>this</code> bound to the new object. For a <code>class</code>, this step also initializes its fields, including <code>#private</code> ones, before the constructor body runs (in a subclass, right after <code>super()</code> returns).\n4. Returns the new object, unless the constructor returned an object of its own; then that object is the result. A returned primitive is ignored.\n\nSteps 1, 2 and 4 can be written with <code>Object.create</code>, which is why \"implement <code>new</code>\" is a common interview exercise:"
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "function Foo(x) {\n  this.x = x;\n}\n\nconst a = new Foo(10);\n\n// Equivalent (simplified):\nconst a2 = {};\nObject.setPrototypeOf(a2, Foo.prototype);\nFoo.call(a2, 10);\n// return a2"
+          "code": "function myNew(Ctor, ...args) {\n  // steps 1 and 2: an empty object linked to the prototype\n  const obj = Object.create(Ctor.prototype);\n  // step 3: run the constructor on it\n  const result = Ctor.apply(obj, args);\n  // step 4: an object returned by the constructor wins\n  const isObject = result !== null &&\n    (typeof result === 'object' || typeof result === 'function');\n  return isObject ? result : obj;\n}\n\nfunction Point(x, y) {\n  this.x = x;\n  this.y = y;\n}\nPoint.prototype.sum = function () {\n  return this.x + this.y;\n};\n\nconst p = myNew(Point, 1, 2);\np.sum();            // 3\np instanceof Point; // true"
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-link'></i> <strong>What <code>Object.create</code> does</strong>\n\n<code>Object.create(proto)</code> simply creates a new object whose <code>[[Prototype]]</code> is <code>proto</code>. Nothing else happens. No constructor runs. No properties are set (unless you pass a second descriptor argument)."
+          "text": "This works for constructor functions only. A <code>class</code> constructor refuses to run without <code>new</code>, so <code>Ctor.apply</code> throws <code>TypeError: Class constructor ... cannot be invoked without 'new'</code>. A version that also handles classes has to call <code>Reflect.construct(Ctor, args)</code>. Practice the full version in <a href=\"/javascript/coding/js-implement-new\">Implement the new operator</a>."
+        },
+        {
+          "type": "text",
+          "text": "## What Object.create does\n\n<code>Object.create(proto)</code> returns a new, empty object whose prototype is <code>proto</code>. <code>proto</code> must be an object or <code>null</code>; anything else throws a <code>TypeError</code>. Nothing else happens: no constructor runs and no fields are set.\n\nThe optional second argument adds own properties, but as property descriptors, not plain values. Any attribute you leave out defaults to <code>false</code>, so these properties are read-only, hidden from <code>Object.keys</code> and <code>JSON.stringify</code>, and cannot be deleted:"
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "const proto = {\n  greet() {\n    return 'hi';\n  }\n};\n\nconst obj = Object.create(proto);\n\nobj.greet(); // 'hi'\nobj.hasOwnProperty('greet'); // false (comes from prototype)"
+          "code": "'use strict';\n\nconst proto = {\n  greet() {\n    return 'hi ' + this.name;\n  }\n};\n\nconst user = Object.create(proto, {\n  name: { value: 'Maya' }\n});\n\nuser.greet();          // 'hi Maya'\nObject.keys(user);     // [] (not enumerable)\nJSON.stringify(user);  // '{}'\nuser.name = 'Ada';     // TypeError (read-only)"
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-triangle-exclamation'></i> <strong>Important interview traps</strong>\n\n1) <strong><code>Object.create(null)</code></strong> creates an object with <strong>no prototype</strong>. It does not inherit from <code>Object.prototype</code>. No <code>toString</code>, no <code>hasOwnProperty</code>. Useful for pure dictionaries / maps.\n\n2) <strong>Forgetting initialization</strong>: With <code>Object.create</code>, if you need state, you must set it manually or call an init function.\n\n3) <strong><code>class</code> is just syntax sugar</strong>: <code>class A {}</code> still uses <code>new</code> and prototypes under the hood."
+          "text": "Pass the attributes you want explicitly, for example <code>{ value: 'Maya', writable: true, enumerable: true, configurable: true }</code>, or skip the second argument and assign properties normally after creating the object. <a href=\"/javascript/coding/js-object-create\">Create Object with Prototype</a> is a short exercise on the first argument."
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-sitemap'></i> <strong>Inheritance patterns</strong>"
+          "text": "## Object.create(null): objects with no prototype\n\n<code>Object.create(null)</code> makes an object that inherits nothing, not even from <code>Object.prototype</code>. <code>{ __proto__: null }</code> creates the same kind of object. That makes it a safe dictionary for keys you do not control:\n\n- A key such as <code>toString</code> or <code>constructor</code> cannot collide with an inherited method.\n- Assigning to the key <code>__proto__</code> stores an ordinary property instead of changing the prototype, which closes one route to prototype pollution.\n\nIt also loses everything an ordinary object gets for free. There is no <code>hasOwnProperty</code>, so use <code>Object.hasOwn(dict, key)</code>. There is no <code>toString</code>, so <code>String(dict)</code> or a template literal throws <code>TypeError: Cannot convert object to primitive value</code>. For a dictionary in new code, a <code>Map</code> is often clearer."
+        },
+        {
+          "type": "text",
+          "text": "## The class trap: Object.create(User.prototype)\n\nThis is where the difference bites in modern code. The object below has the right prototype, so it passes <code>instanceof</code> and has the methods, but nothing the class sets up exists:"
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Using new (constructor/class style)\nfunction Animal(name) {\n  this.name = name;\n}\nAnimal.prototype.speak = function () {\n  return this.name + ' makes a noise';\n};\n\nfunction Dog(name) {\n  Animal.call(this, name); // init\n}\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\n\nconst d1 = new Dog('Rex');\n\n// Using pure delegation (Object.create style)\nconst animal = {\n  speak() {\n    return this.name + ' makes a noise';\n  }\n};\n\nconst dog = Object.create(animal);\ndog.name = 'Rex';"
+          "code": "class User {\n  #id;\n  role = 'member';\n\n  constructor(name) {\n    this.name = name;\n    this.#id = 7;\n  }\n\n  get id() {\n    return this.#id;\n  }\n}\n\nconst u = Object.create(User.prototype);\n\nu instanceof User;    // true\nu.role;               // undefined\nu.name;               // undefined\nu.id;                 // TypeError\nUser.call(u, 'Maya'); // TypeError"
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>When should you use which?</strong>\n\n- Use <strong><code>new</code> / <code>class</code></strong> when:\n  - You want a clear construction step\n  - You need arguments + validation + setup logic\n  - You follow a class-like domain model\n\n- Use <strong><code>Object.create</code></strong> when:\n  - You want <strong>pure prototype delegation</strong>\n  - You want to avoid constructor side effects\n  - You want special objects like <code>Object.create(null)</code>\n  - You are building lightweight objects that just delegate behavior"
+          "text": "The field initializer for <code>role</code> never ran and the constructor never set <code>name</code>. Reading <code>u.id</code> throws <code>TypeError: Cannot read private member #id from an object whose class did not declare it</code>, and calling the class without <code>new</code> throws as well. A class constructor cannot be run on an object that already exists. Create instances with <code>new</code>, or with <code>Reflect.construct</code> when the class is chosen at runtime. <code>instanceof</code> only walks the prototype chain, which is why it does not catch this; see <a href=\"/javascript/coding/js-implement-instanceof\">Implement instanceof</a>."
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-circle-check'></i> <strong>One-sentence answer</strong>\n\n<strong><code>new</code></strong> creates an object by <strong>running a constructor and wiring its prototype</strong>, while <strong><code>Object.create</code></strong> creates an object with a <strong>specified prototype only</strong>, without calling any constructor."
+          "text": "## Inheritance with each approach\n\nBefore <code>class</code>, <code>Object.create</code> was the standard way to link one constructor's prototype to another. <code>extends</code> does the same wiring for you:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Constructor functions: Object.create links the prototypes\nfunction Animal(name) {\n  this.name = name;\n}\nAnimal.prototype.speak = function () {\n  return this.name + ' makes a noise';\n};\n\nfunction Dog(name) {\n  // run the parent constructor on this object\n  Animal.call(this, name);\n}\nDog.prototype = Object.create(Animal.prototype);\n// without this line, constructor still points at Animal\nDog.prototype.constructor = Dog;\n\n// class syntax: extends and super do the same wiring\nclass Cat extends Animal {\n  constructor(name) {\n    super(name);\n  }\n}\n\nnew Dog('Rex').speak();  // 'Rex makes a noise'\nnew Cat('Tom').speak();  // 'Tom makes a noise'"
+        },
+        {
+          "type": "text",
+          "text": "Avoid fixing a prototype after the fact with <code>Object.setPrototypeOf</code>. MDN warns that changing the prototype of an existing object is very slow in every engine, and recommends creating the object with the right prototype from the start, which is what <code>Object.create</code> and <code>extends</code> do. The chain itself is covered in <a href=\"/javascript/trivia/js-prototypal-inheritance\">prototypal inheritance</a> and <a href=\"/javascript/trivia/js-prototype-vs-proto\">prototype vs __proto__</a>."
+        },
+        {
+          "type": "text",
+          "text": "## new Object(), {} and Object.create(Object.prototype)\n\nThese three give you the same kind of empty object, with <code>Object.prototype</code> as its prototype. Use <code>{}</code>: it is shorter and what other developers expect. Passing a value to <code>new Object(value)</code> does something else: a primitive comes back as a wrapper object, so <code>new Object(1)</code> is a <code>Number</code> object rather than the number 1, and an object comes back unchanged. The other ways to make objects are compared in <a href=\"/javascript/trivia/js-object-creation-methods\">ways to create objects in JavaScript</a>."
+        },
+        {
+          "type": "text",
+          "text": "## When to use which\n\n- Use <code>new</code>, usually with a <code>class</code>, for instances that need arguments, validation or setup.\n- Use <code>Object.create(proto)</code> for an object that delegates to an existing object without running any code.\n- Use <code>Object.create(null)</code> or a <code>Map</code> for dictionaries keyed by user input.\n- Use <code>extends</code> for inheritance in new code, and read <code>Object.create(Parent.prototype)</code> as the older way to do the same."
+        },
+        {
+          "type": "text",
+          "text": "## Interview follow-ups\n\n### Does Object.create call the constructor?\n\nNo. It only sets the prototype. Even <code>Object.create(Foo.prototype)</code> never runs <code>Foo</code>, although the result passes <code>instanceof Foo</code>.\n\n### What does the second argument of Object.create do?\n\nIt defines own properties from property descriptors, the way <code>Object.defineProperties</code> does. Attributes you omit default to <code>false</code>, so the properties are read-only, non-enumerable and non-configurable unless you say otherwise.\n\n### Is Object.create(proto) the same as { __proto__: proto }?\n\nFor the prototype, yes. The <code>__proto__</code> key in an object literal is standard syntax that sets the new object's prototype, and MDN gives <code>{ __proto__: null }</code> as the equivalent of <code>Object.create(null)</code>. Only <code>Object.create</code> accepts property descriptors. Do not confuse the literal key with the <code>obj.__proto__</code> accessor, which is deprecated.\n\n### Can you implement new with Object.create?\n\nYes, for constructor functions: create the object with <code>Object.create(Ctor.prototype)</code>, call <code>Ctor.apply(obj, args)</code> and return the constructor's result if it is an object. It cannot handle <code>class</code> constructors, which throw when called without <code>new</code>; <code>Reflect.construct</code> covers those."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Still so complicated?</strong>\n\nThink of the prototype as a reference book and the constructor as an onboarding session. <code>new</code> hands the new object the book and runs the onboarding. <code>Object.create</code> only hands over the book: the object can look anything up in it, but nothing it would have learned during onboarding is there."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- <code>new Foo()</code> links the object to <code>Foo.prototype</code> and runs <code>Foo</code>; <code>Object.create(proto)</code> only links the prototype.\n- An object made with <code>Object.create(Foo.prototype)</code> passes <code>instanceof Foo</code> but lacks the constructor's fields and a class's <code>#private</code> members.\n- Properties from the second argument of <code>Object.create</code> are read-only, non-enumerable and non-configurable unless you set those attributes.\n- <code>Object.create(null)</code> gives a dictionary with no prototype; check keys with <code>Object.hasOwn</code>.\n- For inheritance, <code>extends</code> replaces <code>Object.create(Parent.prototype)</code> plus the constructor fix."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Common pitfalls</strong>\n\n- Swapping <code>new User()</code> for <code>Object.create(User.prototype)</code> and losing every field the constructor sets.\n- Expecting properties from the second argument to be writable or to show up in <code>Object.keys</code>.\n- Forgetting <code>Dog.prototype.constructor = Dog</code> after <code>Dog.prototype = Object.create(Animal.prototype)</code>, so <code>new Dog().constructor</code> reports <code>Animal</code>.\n- Calling <code>dict.hasOwnProperty(key)</code> on an <code>Object.create(null)</code> object, or converting it to a string.\n- Using <code>Object.setPrototypeOf</code> to retrofit a prototype instead of creating the object with it."
         }
       ]
     },
     "access": "free",
-    "updatedAt": "2026-01-30",
+    "publishedAt": "2026-01-25",
+    "updatedAt": "2026-12-21",
     "seo": {
       "title": "Object.create vs new in JavaScript: what is the difference?",
-      "description": "new creates an instance by running a constructor, while Object.create makes an object with a chosen prototype without running a constructor."
+      "description": "Object.create vs new for interviews: what each does, why Object.create skips class fields and #private members, descriptors and Object.create(null)."
     },
     "incidentCard": {
       "title": "Creation Path Check",

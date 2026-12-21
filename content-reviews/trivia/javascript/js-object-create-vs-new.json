@@ -2,8 +2,8 @@
   "contentId": "js-object-create-vs-new",
   "tech": "javascript",
   "query": "Object.create vs new in JavaScript",
-  "reviewedAt": "2026-04-19",
-  "reviewedBy": "Codex AI draft",
+  "reviewedAt": "2026-12-21",
+  "reviewedBy": "Claude Code draft",
   "selection": {
     "querySource": "manual",
     "greatFrontendRelevant": true
@@ -27,13 +27,13 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong> Both create objects, but: - <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>. - <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>. So the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "A class constructor cannot be run on an object that already exists."
         ],
         "actionableExamples": [
-          "<i class='fa-solid fa-gears'></i> <strong>What actually happens with <code>new</code></strong> When you write: <pre class='md-pre'>const obj = new Foo(a, b);</pre> JavaScript does roughly this: 1) Create an empty object 2) Set its <code>[[Prototype]]</code> to <code>Foo.prototype</code> 3) Call <code>Foo</code> with <code>this = obj</code> 4) If <code>Foo</code> returns an object, use it; otherwise return <code>obj</code>"
+          "Pass the attributes you want explicitly, for example"
         ],
         "followUpConfusion": [
-          "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong> Both create objects, but: - <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>. - <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>. So the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "Does Object.create call the constructor?"
         ]
       },
       "theirEvidence": {
@@ -72,13 +72,13 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong> Both create objects, but: - <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>. - <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>. So the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "A class constructor cannot be run on an object that already exists."
         ],
         "actionableExamples": [
-          "<i class='fa-solid fa-gears'></i> <strong>What actually happens with <code>new</code></strong> When you write: <pre class='md-pre'>const obj = new Foo(a, b);</pre> JavaScript does roughly this: 1) Create an empty object 2) Set its <code>[[Prototype]]</code> to <code>Foo.prototype</code> 3) Call <code>Foo</code> with <code>this = obj</code> 4) If <code>Foo</code> returns an object, use it; otherwise return <code>obj</code>"
+          "Pass the attributes you want explicitly, for example"
         ],
         "followUpConfusion": [
-          "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong> Both create objects, but: - <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>. - <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>. So the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "Does Object.create call the constructor?"
         ]
       },
       "theirEvidence": {
@@ -117,13 +117,13 @@
       ],
       "ourEvidence": {
         "realWorldUseCases": [
-          "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong> Both create objects, but: - <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>. - <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>. So the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "A class constructor cannot be run on an object that already exists."
         ],
         "actionableExamples": [
-          "<i class='fa-solid fa-gears'></i> <strong>What actually happens with <code>new</code></strong> When you write: <pre class='md-pre'>const obj = new Foo(a, b);</pre> JavaScript does roughly this: 1) Create an empty object 2) Set its <code>[[Prototype]]</code> to <code>Foo.prototype</code> 3) Call <code>Foo</code> with <code>this = obj</code> 4) If <code>Foo</code> returns an object, use it; otherwise return <code>obj</code>"
+          "Pass the attributes you want explicitly, for example"
         ],
         "followUpConfusion": [
-          "<i class='fa-solid fa-brain'></i> <strong>The core difference</strong> Both create objects, but: - <strong><code>new</code></strong> creates an object by <strong>calling a constructor function</strong>. - <strong><code>Object.create</code></strong> creates an object with a <strong>given prototype</strong> <em>without calling any constructor</em>. So the real difference is: <strong>constructor-based creation vs pure prototype-based creation</strong>."
+          "Does Object.create call the constructor?"
         ]
       },
       "theirEvidence": {

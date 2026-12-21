@@ -6697,7 +6697,7 @@
     "route": "/javascript/trivia/js-object-create-vs-new",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "create and the new keyword create objects, but in different ways. create creates a plain object with a specified prototype without running any constructor.",
+    "summary": "new runs a constructor and links the result to Constructor.prototype. Object.create(proto) only sets the prototype: no constructor runs, so fields, class #private members and setup code are missing.",
     "tags": [
       "objects",
       "prototypes",
@@ -6708,7 +6708,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-object-create-vs-new"
   },
