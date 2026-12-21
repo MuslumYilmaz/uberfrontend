@@ -1,4 +1,4 @@
-import { WritableSignal, signal } from '@angular/core';
+import { PLATFORM_ID, WritableSignal, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
@@ -338,6 +338,60 @@ describe('BillingSuccessComponent', () => {
     const link = fixture.nativeElement.querySelector('.timeout .btn') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toContain('/auth/login');
     expect(decodeURIComponent(link.getAttribute('href') || '')).toContain('redirectTo=/billing/success?attempt=chk_success_123');
+  }));
+
+  // The page is prerendered with no session. A server-side check ends in login-required, and that
+  // markup stayed in the static HTML next to the browser's "Premium access is ready", so a buyer
+  // with a valid session could be asked to sign in again.
+  it('renders only the syncing state on the server and runs no payment or session check there', fakeAsync(async () => {
+    TestBed.resetTestingModule();
+
+    billingCheckoutStub = jasmine.createSpyObj<BillingCheckoutService>('BillingCheckoutService', [
+      'fetchAttemptStatus',
+      'recordAttemptClientState',
+    ]);
+    billingCheckoutStub.fetchAttemptStatus.and.returnValue(of({ attempt: null, status: 401, code: 'AUTH_INVALID' }));
+    billingCheckoutStub.recordAttemptClientState.and.returnValue(of({} as any));
+    authStub = jasmine.createSpyObj<AuthService>('AuthService', ['fetchMeStatus', 'fetchMe']);
+    authStub.fetchMeStatus.and.returnValue(of({ user: null, status: 401 }));
+
+    await TestBed.configureTestingModule({
+      imports: [BillingSuccessComponent],
+      providers: [
+        provideRouter([]),
+        { provide: PLATFORM_ID, useValue: 'server' },
+        { provide: BillingCheckoutService, useValue: billingCheckoutStub },
+        { provide: AuthService, useValue: authStub },
+        { provide: CompanyPlanService, useValue: plansStub },
+        { provide: AnalyticsService, useValue: analyticsStub },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              // The prerendered route carries no attempt.
+              queryParamMap: convertToParamMap({}),
+            },
+          },
+        },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(BillingSuccessComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    tick(100);
+    fixture.detectChanges();
+
+    expect(authStub.fetchMeStatus).not.toHaveBeenCalled();
+    expect(billingCheckoutStub.fetchAttemptStatus).not.toHaveBeenCalled();
+    expect(billingCheckoutStub.recordAttemptClientState).not.toHaveBeenCalled();
+    expect(component.state()).toBe('syncing');
+
+    const text = (fixture.nativeElement as HTMLElement).textContent || '';
+    expect(text).toContain('syncing access');
+    expect(text).not.toContain('Your session expired');
+    expect(fixture.nativeElement.querySelector('.timeout')).toBeNull();
+    expect(fixture.nativeElement.querySelector('a[href*="/auth/login"]')).toBeNull();
   }));
 
   it('uses the legacy entitlement-only polling fallback when there is no attempt id', fakeAsync(async () => {

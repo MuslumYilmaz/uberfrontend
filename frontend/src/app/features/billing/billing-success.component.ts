@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subscription, of, timer } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
@@ -42,6 +42,7 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
   private checkoutVerifiedTracked = false;
   private premiumChallengeTracked = false;
 
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly plans = inject(CompanyPlanService);
   /** A company plan waits on the account or on this browser, so the payment opens it. */
   readonly hasPlan = computed(() => Boolean(this.plans.answers()));
@@ -79,8 +80,15 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.hydrateCheckoutContext();
+    // This page is prerendered, with no visitor and no session. A check run there ends in
+    // login-required, and that markup lands in the static HTML. Hydration removes unclaimed
+    // server markup only once the app is stable, so a buyer whose session was fine could see
+    // "Your session expired" beside "Premium access is ready". The server render stays on
+    // the neutral syncing state; every check runs in the browser.
+    if (!this.isBrowser) return;
+
     const attemptId = this.attemptId();
-    if (attemptId && typeof window !== 'undefined') {
+    if (attemptId) {
       this.billingCheckout.recordAttemptClientState(attemptId, 'success_redirected').subscribe({
         error: () => undefined,
       });
