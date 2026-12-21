@@ -1,0 +1,628 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "star-catalogue-pressure-v1",
+  "family": "star-catalogue",
+  "title": "Star Catalogue Four-Level Pressure Mode",
+  "access": "premium",
+  "estimatedMinutes": 75,
+  "supportedQuestions": {
+    "react": "react-star-catalogue-four-levels"
+  },
+  "rounds": [
+    {
+      "id": "local-catalogue",
+      "title": "Level 1: the local catalogue",
+      "interviewerPrompt": "Show the catalogue the page opens with. Nothing loads yet: the data is in the file.",
+      "constraints": [
+        "Render every star of `LOCAL_STARS`, in order, as a `tr.star` in `table.stars`, with `data-id` set to its id.",
+        "Show its name in `.name`, its constellation in `.constellation` and its magnitude through `formatMagnitude` in `.magnitude`.",
+        "Show the number of stars as `5 stars` in `.star-count`."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-sc-initial",
+          "name": "Level 1: the five local stars show in their order with name, constellation and a one-decimal magnitude",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 0,
+              "text": "Vega"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 1,
+              "text": "Deneb"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 2,
+              "text": "Altair"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 3,
+              "text": "Mizar"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 4,
+              "text": "Polaris"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .constellation",
+              "index": 0,
+              "text": "Lyra"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .constellation",
+              "index": 3,
+              "text": "Ursa Major"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 0,
+              "text": "0.0"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 1,
+              "text": "1.3"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 4,
+              "text": "2.0"
+            },
+            {
+              "type": "expectText",
+              "selector": ".star-count",
+              "text": "5 stars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-with-validation",
+      "title": "Level 2: add a star, with validation",
+      "interviewerPrompt": "Let the user add a star with a form, and refuse what does not fit.",
+      "constraints": [
+        "Add a `form.add-star` with `input.star-name`, `select.constellation-select` (an empty first option, then `CONSTELLATIONS`), `input.star-magnitude` and a submit button labelled `Add star`.",
+        "On submit, check every field and show each failing field's message, adding nothing: `Enter a name.` (also for a name of only spaces) or `A star with this name is already listed.` (names compared without case and outer spaces, against every row, loaded ones included) in `.name-error`; `Choose a constellation.` in `.constellation-error`; `Enter a magnitude from -2 to 7 with at most one decimal.` in `.magnitude-error`. A magnitude is an optional minus sign, digits and at most one decimal after a decimal point, such as `-1.6`; `2,5` is refused.",
+        "A valid star goes at the end of the table with its name trimmed and a new id that no star has and the API cannot return (its ids look like `s6`), such as `user-1`; the count follows, the messages go, and every field is cleared."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-sc-add",
+          "name": "Level 2: a valid star is added at the end, the count follows, and the form clears",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "setValue",
+              "selector": "input.star-name",
+              "value": "  Rigel "
+            },
+            {
+              "type": "setValue",
+              "selector": "select.constellation-select",
+              "value": "Orion"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.star-magnitude",
+              "value": "0.1"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Add star"
+              }
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 6
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 5,
+              "text": "Rigel"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .constellation",
+              "index": 5,
+              "text": "Orion"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 5,
+              "text": "0.1"
+            },
+            {
+              "type": "expectText",
+              "selector": ".star-count",
+              "text": "6 stars"
+            },
+            {
+              "type": "expectValue",
+              "selector": "input.star-name",
+              "value": ""
+            },
+            {
+              "type": "expectValue",
+              "selector": "input.star-magnitude",
+              "value": ""
+            },
+            {
+              "type": "expectValue",
+              "selector": "select.constellation-select",
+              "value": ""
+            },
+            {
+              "type": "setValue",
+              "selector": "input.star-name",
+              "value": "Shaula"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.constellation-select",
+              "value": "Scorpius"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.star-magnitude",
+              "value": "-1.6"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Add star"
+              }
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 7
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 6,
+              "text": "-1.6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chained-load-and-merge",
+      "title": "Level 3: load tonight's targets",
+      "interviewerPrompt": "Merge two calls into the table: first the target ids, then the details of each target.",
+      "constraints": [
+        "A `button.load-targets` labelled `Load tonight's targets` calls `fetchTargetIds()`, then `fetchStar(id)` for every id it returns.",
+        "Add the loaded stars whose ids are not in the table yet after the others, in the order of the ids. Stars merge by id only: a star added by hand keeps its own row even if a loaded star has its name.",
+        "Mark every target of the latest load, those already in the table included, with `data-target=\"true\"` on its row; the other rows read `\"false\"`. The list changes during the night: the first answer is `s6`, `s3`, `s7`, and every later answer is `s7`, `s8`, `s6`.",
+        "While a load runs, show `Loading tonight's targets…` in `.status` and disable the button, also on a second try after an error. The form stays usable: a star added during a load stays when the load ends. `.status` is empty when no load is running and the last one did not fail.",
+        "If any request fails, show `Could not load tonight's targets. Try again.` in `.status`, add nothing from that load and enable the button again. The two given buttons make the next ids request, or the next request for star `s7`, fail.",
+        "Loading again adds no star twice and keeps the stars added by hand."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-sc-load-merge",
+          "name": "Level 3: loading the targets adds the new stars after the local ones and marks every target",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "expectCount",
+              "selector": ".status:not(:empty)",
+              "count": 0
+            },
+            {
+              "type": "click",
+              "selector": "button.load-targets"
+            },
+            {
+              "type": "expectText",
+              "selector": ".status",
+              "text": "Loading tonight's targets…"
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-targets",
+              "disabled": true
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 7,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectCount",
+              "selector": ".status:not(:empty)",
+              "count": 0
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-targets",
+              "disabled": false
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 0,
+              "text": "Vega"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 1,
+              "text": "Deneb"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 2,
+              "text": "Altair"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 3,
+              "text": "Mizar"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 4,
+              "text": "Polaris"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 5,
+              "text": "Arcturus"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .name",
+              "index": 6,
+              "text": "Antares"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 5,
+              "text": "-0.1"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .constellation",
+              "index": 6,
+              "text": "Scorpius"
+            },
+            {
+              "type": "expectText",
+              "selector": ".star-count",
+              "text": "7 stars"
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s6\"]",
+              "attribute": "data-target",
+              "expected": "true"
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s3\"]",
+              "attribute": "data-target",
+              "expected": "true"
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s7\"]",
+              "attribute": "data-target",
+              "expected": "true"
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s1\"]",
+              "attribute": "data-target",
+              "expected": "false"
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s5\"]",
+              "attribute": "data-target",
+              "expected": "false"
+            }
+          ]
+        },
+        {
+          "id": "pressure-sc-load-ids-error",
+          "name": "Level 3: when the ids request fails, an error shows, the table stays as it was, and a second try works",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "click",
+              "selector": "button.fail-ids"
+            },
+            {
+              "type": "click",
+              "selector": "button.load-targets"
+            },
+            {
+              "type": "waitForText",
+              "selector": ".status",
+              "text": "Could not load tonight's targets. Try again.",
+              "timeoutMs": 1500
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s3\"]",
+              "attribute": "data-target",
+              "expected": "false"
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-targets",
+              "disabled": false
+            },
+            {
+              "type": "click",
+              "selector": "button.load-targets"
+            },
+            {
+              "type": "expectText",
+              "selector": ".status",
+              "text": "Loading tonight's targets…"
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-targets",
+              "disabled": true
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 7,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectCount",
+              "selector": ".status:not(:empty)",
+              "count": 0
+            },
+            {
+              "type": "expectAttribute",
+              "selector": "tr.star[data-id=\"s3\"]",
+              "attribute": "data-target",
+              "expected": "true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inline-edit",
+      "title": "Level 4: edit a magnitude in its row",
+      "interviewerPrompt": "Let the user correct a magnitude where it is shown, with Save and Cancel.",
+      "constraints": [
+        "Each row has a button named `Edit <name>`, such as `Edit Vega`, in a cell of its own, so that `.magnitude` holds only the magnitude, or the input while the row is open. Edit replaces the magnitude with an `input.edit-magnitude` named `Magnitude of <name>` that starts with the formatted magnitude, and shows buttons named `Save <name>` and `Cancel <name>`.",
+        "Save, or Enter handled in the input's key handler, keeps a valid magnitude and closes the row. An invalid one stays open with `Enter a magnitude from -2 to 7 with at most one decimal.` in `.edit-error` inside the row; while there is no error, `.edit-error` is empty or absent.",
+        "Cancel, or Escape, closes the row and keeps the old value. Only one row is open at a time: opening another closes the first without saving it.",
+        "An edited star keeps its value when the targets load again, and editing one star never changes another, even one with the same name."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-sc-edit-save",
+          "name": "Level 4: Edit opens the magnitude in its row, and Save keeps the new value",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Edit Deneb"
+              }
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-magnitude",
+              "count": 1
+            },
+            {
+              "type": "expectValue",
+              "by": {
+                "label": "Magnitude of Deneb"
+              },
+              "value": "1.3"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.edit-magnitude",
+              "value": "1.2"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Save Deneb"
+              }
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-magnitude",
+              "count": 0
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 1,
+              "text": "1.2"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Edit Mizar"
+              }
+            },
+            {
+              "type": "setValue",
+              "selector": "input.edit-magnitude",
+              "value": "2.3"
+            },
+            {
+              "type": "key",
+              "selector": "input.edit-magnitude",
+              "key": "Enter"
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-magnitude",
+              "count": 0
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 3,
+              "text": "2.3"
+            }
+          ]
+        },
+        {
+          "id": "pressure-sc-edit-cancel",
+          "name": "Level 4: Cancel and Escape leave the magnitude as it was",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.star",
+              "count": 5
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Edit Vega"
+              }
+            },
+            {
+              "type": "setValue",
+              "selector": "input.edit-magnitude",
+              "value": "5.5"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Cancel Vega"
+              }
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-magnitude",
+              "count": 0
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 0,
+              "text": "0.0"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Edit Vega"
+              }
+            },
+            {
+              "type": "expectValue",
+              "selector": "input.edit-magnitude",
+              "value": "0.0"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.edit-magnitude",
+              "value": "4.4"
+            },
+            {
+              "type": "key",
+              "selector": "input.edit-magnitude",
+              "key": "Escape"
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-magnitude",
+              "count": 0
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.star .magnitude",
+              "index": 0,
+              "text": "0.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "debrief": {
+    "title": "You finished four levels on the clock",
+    "summary": "You took a small app from local data to a form, two chained calls and inline editing, one level at a time. In a timed assessment the signal is how far you get with working code: a level that passes is worth more than two that almost do.",
+    "takeaways": [
+      "Keep one list in state and derive the table and the count from it; a second copy goes stale by level 3.",
+      "Await the call whose answer you need, then run the independent calls together.",
+      "Merge by id and change nothing until every request has succeeded, so a failure leaves the table as it was.",
+      "Open one row at a time with a draft: Save checks it, Cancel drops it, and the list changes only on Save."
+    ],
+    "frameworkNotes": {
+      "react": "An `editingId` in the parent keeps one row open; the row copies the value into its draft in an effect when it opens, so reopening after Cancel starts from the saved value."
+    }
+  },
+  "solutionAssets": {
+    "react": "assets/sb/react/solution/react-star-catalogue-four-levels-pressure-solution.v1.json"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "questionId": "react-looping-image-carousel",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport './App.css';\n\n// Given code: the image sets and the autoplay interval. Treat it as given.\ntype Slide = { id: string; src: string; alt: string };\ntype ImageSetName = 'four' | 'one' | 'none';\n\n// Time between two automatic moves, in milliseconds.\nconst AUTOPLAY_MS = 1500;\n\n// Draws a slide as an SVG data URI, so the page loads nothing over the network.\nfunction drawSlide(sky: string, ground: string, shapes: string, caption: string): string {\n  const svg =\n    `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\">` +\n    `<rect width=\"640\" height=\"360\" fill=\"${sky}\"/>` +\n    `<rect y=\"260\" width=\"640\" height=\"100\" fill=\"${ground}\"/>` +\n    shapes +\n    `<text x=\"24\" y=\"336\" font-family=\"system-ui, sans-serif\" font-size=\"26\" fill=\"#ffffff\">${caption}</text>` +\n    `</svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\n\nconst HILLS: Slide = {\n  id: 'hills',\n  alt: 'Sun over green hills',\n  src: drawSlide(\n    '#9bd0f5',\n    '#3f8a32',\n    '<circle cx=\"500\" cy=\"100\" r=\"48\" fill=\"#ffd23f\"/><ellipse cx=\"160\" cy=\"270\" rx=\"260\" ry=\"90\" fill=\"#5aa845\"/><ellipse cx=\"470\" cy=\"280\" rx=\"240\" ry=\"70\" fill=\"#4c9a3a\"/>',\n    'Sun over green hills',\n  ),\n};\n\nconst SAILBOAT: Slide = {\n  id: 'sailboat',\n  alt: 'Sailboat on a calm sea',\n  src: drawSlide(\n    '#f7c59f',\n    '#2e6f9e',\n    '<polygon points=\"320,90 320,240 410,240\" fill=\"#ffffff\"/><polygon points=\"312,110 312,240 250,240\" fill=\"#f1f1f1\"/><polygon points=\"240,248 420,248 395,275 265,275\" fill=\"#7a4a2a\"/>',\n    'Sailboat on a calm sea',\n  ),\n};\n\nconst PEAKS: Slide = {\n  id: 'peaks',\n  alt: 'Snowy mountain peaks',\n  src: drawSlide(\n    '#cfe3f3',\n    '#8aa1b1',\n    '<polygon points=\"40,270 230,70 420,270\" fill=\"#6c7f8e\"/><polygon points=\"190,112 230,70 270,112 250,104 230,118 210,104\" fill=\"#ffffff\"/><polygon points=\"280,270 450,110 620,270\" fill=\"#5b6d7b\"/><polygon points=\"418,140 450,110 482,140 466,134 450,146 434,134\" fill=\"#ffffff\"/>',\n    'Snowy mountain peaks',\n  ),\n};\n\nconst SKYLINE: Slide = {\n  id: 'skyline',\n  alt: 'City skyline at night',\n  src: drawSlide(\n    '#1d2541',\n    '#2b2b3a',\n    '<circle cx=\"540\" cy=\"80\" r=\"30\" fill=\"#f4f1c9\"/><rect x=\"60\" y=\"140\" width=\"80\" height=\"130\" fill=\"#3a3f5c\"/><rect x=\"160\" y=\"90\" width=\"70\" height=\"180\" fill=\"#444a6b\"/><rect x=\"250\" y=\"160\" width=\"90\" height=\"110\" fill=\"#3a3f5c\"/><rect x=\"360\" y=\"110\" width=\"60\" height=\"160\" fill=\"#444a6b\"/><rect x=\"440\" y=\"170\" width=\"100\" height=\"100\" fill=\"#3a3f5c\"/><rect x=\"180\" y=\"110\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"200\" y=\"140\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"80\" y=\"170\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"380\" y=\"130\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/><rect x=\"470\" y=\"190\" width=\"12\" height=\"12\" fill=\"#ffd86b\"/>',\n    'City skyline at night',\n  ),\n};\n\nconst TREE: Slide = {\n  id: 'tree',\n  alt: 'Lone tree in a field',\n  src: drawSlide(\n    '#bfe0f2',\n    '#c9b458',\n    '<rect x=\"306\" y=\"170\" width=\"28\" height=\"100\" fill=\"#6b4226\"/><circle cx=\"320\" cy=\"150\" r=\"70\" fill=\"#3f7d3a\"/>',\n    'Lone tree in a field',\n  ),\n};\n\n// The three sets the page can show.\nconst IMAGE_SETS: Record<ImageSetName, Slide[]> = {\n  four: [HILLS, SAILBOAT, PEAKS, SKYLINE],\n  one: [TREE],\n  none: [],\n};\n\ntype CarouselProps = { images: Slide[]; intervalMs: number };\n\nfunction Carousel({ images, intervalMs }: CarouselProps) {\n  const count = images.length;\n  const [index, setIndex] = useState(0);\n  const [pointerInside, setPointerInside] = useState(false);\n  const [focusInside, setFocusInside] = useState(false);\n\n  // Autoplay is derived, not stored: it runs with two images or more while neither the pointer nor focus is inside.\n  const playing = count > 1 && !pointerInside && !focusInside;\n\n  // One timeout per shown image. A move by hand changes index, so the cleanup clears the old timeout and the full\n  // interval starts again; a pause clears it; so does unmounting.\n  useEffect(() => {\n    if (!playing) return undefined;\n    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % count), intervalMs);\n    return () => window.clearTimeout(timer);\n  }, [playing, index, count, intervalMs]);\n\n  // Wraps both ways: -1 becomes the last image and count becomes the first.\n  const show = (next: number) => setIndex(((next % count) + count) % count);\n\n  function handleKeyDown(event: React.KeyboardEvent<HTMLElement>) {\n    if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      show(index + 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      show(index - 1);\n    }\n  }\n\n  function handleBlur(event: React.FocusEvent<HTMLElement>) {\n    // Focus moving from one control inside the carousel to another has not left it.\n    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusInside(false);\n  }\n\n  if (count === 0) {\n    return (\n      <section className=\"carousel\" aria-label=\"Photos\">\n        <p className=\"carousel-empty\">No images to show.</p>\n      </section>\n    );\n  }\n\n  const image = images[index];\n  return (\n    <section\n      className=\"carousel\"\n      aria-roledescription=\"carousel\"\n      aria-label=\"Photos\"\n      tabIndex={0}\n      onKeyDown={handleKeyDown}\n      onMouseEnter={() => setPointerInside(true)}\n      onMouseLeave={() => setPointerInside(false)}\n      onFocus={() => setFocusInside(true)}\n      onBlur={handleBlur}\n    >\n      <img className=\"carousel-image\" src={image.src} alt={image.alt} />\n      <p className=\"carousel-status\" aria-live={playing ? 'off' : 'polite'}>\n        Image {index + 1} of {count}\n      </p>\n      {count > 1 && (\n        <div className=\"carousel-controls\">\n          <button type=\"button\" className=\"carousel-arrow\" aria-label=\"Previous image\" onClick={() => show(index - 1)}>\n            ‹\n          </button>\n          <div className=\"carousel-dots\">\n            {images.map((slide, position) => (\n              <button\n                key={slide.id}\n                type=\"button\"\n                className=\"carousel-dot\"\n                aria-label={`Show image ${position + 1}`}\n                aria-current={position === index ? 'true' : undefined}\n                onClick={() => show(position)}\n              />\n            ))}\n          </div>\n          <button type=\"button\" className=\"carousel-arrow\" aria-label=\"Next image\" onClick={() => show(index + 1)}>\n            ›\n          </button>\n        </div>\n      )}\n    </section>\n  );\n}\n\n// Given: the page around the carousel. Choosing a set in select.image-set mounts a new Carousel with those images.\nexport default function App() {\n  const [setName, setSetName] = useState<ImageSetName>('four');\n  return (\n    <main className=\"carousel-app\">\n      <h1>Photo carousel</h1>\n      <label className=\"set-picker\">\n        Images\n        <select className=\"image-set\" value={setName} onChange={(event) => setSetName(event.target.value as ImageSetName)}>\n          <option value=\"four\">Four images</option>\n          <option value=\"one\">One image</option>\n          <option value=\"none\">No images</option>\n        </select>\n      </label>\n      <Carousel key={setName} images={IMAGE_SETS[setName]} intervalMs={AUTOPLAY_MS} />\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-playing-derived",
+          "title": "Whether autoplay runs is derived, not stored",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "const playing = count > 1 && !pointerInside && !focusInside;"
+          },
+          "why": "Autoplay depends on three things: the number of images, the pointer and focus. Computing it during render keeps it right after every change of any of them, and the timer, the live region and the one-image case all read the same value.",
+          "alternative": "Keep an isPlaying state and set it in each handler.",
+          "tradeoff": "Every handler has to know the other sources: the pointer leaving may not resume while focus is inside, and a forgotten case leaves the state wrong until the next event."
+        },
+        {
+          "id": "n2-timeout-per-image",
+          "title": "One timeout per shown image, with a functional update",
+          "anchor": {
+            "lineStart": 100,
+            "lineEnd": 100,
+            "snippet": "const timer = window.setTimeout(() => setIndex((current) => (current + 1) % count), intervalMs);"
+          },
+          "why": "The timeout moves once, and the functional update reads the latest index, so no closure goes stale. A new timeout starts for the next image.",
+          "alternative": "One setInterval for as long as autoplay runs.",
+          "tradeoff": "An interval keeps its own rhythm: a move by hand does not restart it unless a counter or the index joins its dependencies, and a callback that reads index from its render keeps setting the same image."
+        },
+        {
+          "id": "n3-index-restarts",
+          "title": "The index is a dependency, so every move restarts the timer",
+          "anchor": {
+            "lineStart": 102,
+            "lineEnd": 102,
+            "snippet": "}, [playing, index, count, intervalMs]);"
+          },
+          "why": "Previous, Next, a dot or a key changes the index, React runs the cleanup and the effect again, and the full interval starts from the move. No handler has to remember to restart anything.",
+          "alternative": "Call a restart function from each handler.",
+          "tradeoff": "It works, but each new way to move has to call it; a dot that forgets lets autoplay jump right after the click."
+        },
+        {
+          "id": "n4-cleanup",
+          "title": "The cleanup clears the timeout on every change and on unmount",
+          "anchor": {
+            "lineStart": 101,
+            "lineEnd": 101,
+            "snippet": "return () => window.clearTimeout(timer);"
+          },
+          "why": "One place clears the timer for a move, a pause and the unmount, so switching image sets or closing the page leaves nothing running that would set state on an unmounted component.",
+          "alternative": "Keep the timer in a ref and clear it before starting the next.",
+          "tradeoff": "That covers moves and pauses but not the unmount, unless a second effect clears it there too."
+        },
+        {
+          "id": "n5-wrap",
+          "title": "One move function wraps the index both ways",
+          "anchor": {
+            "lineStart": 105,
+            "lineEnd": 105,
+            "snippet": "const show = (next: number) => setIndex(((next % count) + count) % count);"
+          },
+          "why": "JavaScript keeps the sign of the dividend, so -1 % 4 is -1. Adding count before the second remainder turns -1 into 3 and leaves 4 as 0, so Previous, Next, the dots and the keys share one rule.",
+          "alternative": "Clamp with Math.min and Math.max, or compare with the ends.",
+          "tradeoff": "Clamping makes a slider that stops at the ends, which this carousel must not do; separate comparisons work but repeat the rule in each handler."
+        },
+        {
+          "id": "n6-focus-leaves",
+          "title": "Focus counts as gone only when it leaves the carousel",
+          "anchor": {
+            "lineStart": 119,
+            "lineEnd": 119,
+            "snippet": "if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusInside(false);"
+          },
+          "why": "Moving focus from the carousel to its Next button fires blur on the carousel; relatedTarget names where focus goes, so a move inside keeps autoplay paused and only a move out resumes it.",
+          "alternative": "Clear the flag on every blur.",
+          "tradeoff": "The focus event that follows sets it again, but autoplay resumes and stops for a moment in between, and code that reads the flag in that gap sees it wrong."
+        },
+        {
+          "id": "n7-live-region",
+          "title": "The label is polite only while autoplay is not running",
+          "anchor": {
+            "lineStart": 144,
+            "lineEnd": 144,
+            "snippet": "<p className=\"carousel-status\" aria-live={playing ? 'off' : 'polite'}>"
+          },
+          "why": "A user who moves the carousel, by pointer or keyboard, has paused it and hears the new position. While it runs on its own, a screen reader user reading elsewhere is not interrupted every interval.",
+          "alternative": "A label that is always polite.",
+          "tradeoff": "Simpler, but it announces Image n of m every 1.5 seconds for as long as the page is open."
+        },
+        {
+          "id": "n8-keys-on-carousel",
+          "title": "The arrow keys are handled on the focusable carousel",
+          "anchor": {
+            "lineStart": 137,
+            "lineEnd": 137,
+            "snippet": "onKeyDown={handleKeyDown}"
+          },
+          "why": "With tabIndex 0 the carousel is in the tab order, and its key handler runs only while focus is inside it, so the arrow keys still scroll the page or move a caret elsewhere.",
+          "alternative": "Listen for keydown on window.",
+          "tradeoff": "Every arrow key on the page then moves the carousel, including those meant for an input or a select."
+        }
+      ]
+    }
+  }
+}

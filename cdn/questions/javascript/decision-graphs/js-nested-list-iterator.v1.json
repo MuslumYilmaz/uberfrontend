@@ -1,0 +1,151 @@
+{
+  "questionId": "js-nested-list-iterator",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "export default class NestedIterator {\n  // One frame per list on the path to the current integer: the list and the index of its next unread element.\n  #frames;\n\n  constructor(nestedList) {\n    if (!Array.isArray(nestedList)) {\n      throw new TypeError('NestedIterator expects an array');\n    }\n    this.#frames = [{ list: nestedList, index: 0 }];\n  }\n\n  hasNext() {\n    // Moves to the next integer without taking it, so a second call finds it already in place.\n    while (this.#frames.length > 0) {\n      const frame = this.#frames[this.#frames.length - 1];\n      if (frame.index === frame.list.length) {\n        this.#frames.pop();\n        continue;\n      }\n      const item = frame.list[frame.index];\n      if (!Array.isArray(item)) {\n        return true;\n      }\n      frame.index++;\n      this.#frames.push({ list: item, index: 0 });\n    }\n    return false;\n  }\n\n  next() {\n    if (!this.hasNext()) {\n      throw new RangeError('NestedIterator has no integers left');\n    }\n    const frame = this.#frames[this.#frames.length - 1];\n    return frame.list[frame.index++];\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-check-the-input",
+          "title": "Check that the input is an array",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "if (!Array.isArray(nestedList)) {"
+          },
+          "why": "Only the top level is checked here, which costs O(1). Array.isArray rejects strings, Sets and objects with a length, which would otherwise be walked element by element.",
+          "alternative": "Check every element of the whole input in the constructor.",
+          "tradeoff": "Catches bad leaves early, but reads the whole input up front, which is exactly what a lazy iterator avoids."
+        },
+        {
+          "id": "d2-one-frame-per-list",
+          "title": "Start with one frame: the input and index 0",
+          "anchor": {
+            "lineStart": 9,
+            "lineEnd": 9,
+            "snippet": "this.#frames = [{ list: nestedList, index: 0 }];"
+          },
+          "why": "A frame holds a reference to a list and a position in it, so nothing is copied and the input is never written to. A frozen input works, and each iterator has its own frames.",
+          "alternative": "Copy the input, or push all of its elements onto a stack.",
+          "tradeoff": "Pushing elements works too, but holds every element of each open list at once instead of one index."
+        },
+        {
+          "id": "d3-pop-a-finished-list",
+          "title": "Pop a frame whose list is used up",
+          "anchor": {
+            "lineStart": 16,
+            "lineEnd": 16,
+            "snippet": "if (frame.index === frame.list.length) {"
+          },
+          "why": "This one check covers empty lists, lists of empty lists and empty lists at the very end: each is entered, found finished, and popped, and the loop goes on in the same call instead of recursing.",
+          "alternative": "Call hasNext again recursively after popping.",
+          "tradeoff": "Reads naturally, but 100,000 empty lists in a row overflow the call stack."
+        },
+        {
+          "id": "d4-stop-in-front-of-an-integer",
+          "title": "Stop in front of an integer without taking it",
+          "anchor": {
+            "lineStart": 21,
+            "lineEnd": 21,
+            "snippet": "if (!Array.isArray(item)) {"
+          },
+          "why": "hasNext leaves the integer where it is, so calling it again finds the same integer and changes nothing. Inner lists are entered only when the walk reaches them, which keeps the iterator lazy.",
+          "alternative": "Take the integer in hasNext and keep it for next.",
+          "tradeoff": "Works only with a separate \"value waiting\" flag; without one, a second hasNext call skips a value."
+        },
+        {
+          "id": "d5-next-calls-has-next",
+          "title": "Let next call hasNext first",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 31,
+            "snippet": "if (!this.hasNext()) {"
+          },
+          "why": "next then works with or without a hasNext call before it, and the end-of-input case has one place to live.",
+          "alternative": "Assume the caller always calls hasNext first.",
+          "tradeoff": "The top element may still be a list or an empty list, so next would return an array or undefined."
+        },
+        {
+          "id": "d6-throw-past-the-end",
+          "title": "Throw a RangeError past the end",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "throw new RangeError('NestedIterator has no integers left');"
+          },
+          "why": "Returning undefined would look like a value to a careless caller. A RangeError makes reading past the end loud, and hasNext stays false, so the iterator is still usable afterwards.",
+          "alternative": "Return undefined, or { done: true } as the iteration protocol does.",
+          "tradeoff": "The protocol shape suits for...of, but this interface returns plain integers, so a missing one has to be an error."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "// Yields the integers of list in order, opening each inner list only when the loop reaches it.\nfunction* walk(list) {\n  for (const item of list) {\n    if (Array.isArray(item)) {\n      yield* walk(item);\n    } else {\n      yield item;\n    }\n  }\n}\n\nexport default class NestedIterator {\n  #values;\n  // hasNext pulls one integer ahead and keeps it here until next takes it.\n  #hasAhead = false;\n  #ahead = 0;\n\n  constructor(nestedList) {\n    if (!Array.isArray(nestedList)) {\n      throw new TypeError('NestedIterator expects an array');\n    }\n    this.#values = walk(nestedList);\n  }\n\n  hasNext() {\n    if (!this.#hasAhead) {\n      const step = this.#values.next();\n      if (step.done) {\n        return false;\n      }\n      this.#ahead = step.value;\n      this.#hasAhead = true;\n    }\n    return true;\n  }\n\n  next() {\n    if (!this.hasNext()) {\n      throw new RangeError('NestedIterator has no integers left');\n    }\n    this.#hasAhead = false;\n    return this.#ahead;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-recursive-generator",
+          "title": "Delegate to a generator for each inner list",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 5,
+            "snippet": "yield* walk(item);"
+          },
+          "why": "yield* hands every value of the inner walk through in order, so the generator reads like the recursive flatten while producing one value at a time.",
+          "alternative": "Collect values into an array recursively.",
+          "tradeoff": "Simpler to read, but eager: it builds the whole result before the first value."
+        },
+        {
+          "id": "d2-create-without-running",
+          "title": "Create the generator in the constructor",
+          "anchor": {
+            "lineStart": 22,
+            "lineEnd": 22,
+            "snippet": "this.#values = walk(nestedList);"
+          },
+          "why": "Calling a generator function runs none of its body, so the constructor reads nothing beyond the type check.",
+          "alternative": "Spread the generator into an array: [...walk(nestedList)].",
+          "tradeoff": "Gives a simple index-based iterator, but walks everything up front."
+        },
+        {
+          "id": "d3-pull-one-ahead",
+          "title": "Pull one value ahead only when asked",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "if (!this.#hasAhead) {"
+          },
+          "why": "A generator cannot say whether more is coming without producing it, so hasNext produces it and keeps it. A second hasNext call sees the waiting value and pulls nothing more.",
+          "alternative": "Pull the next value at the end of every next() call.",
+          "tradeoff": "Also correct, and keeps hasNext trivial, but reads one value further than anyone asked for."
+        },
+        {
+          "id": "d4-flag-not-value",
+          "title": "Mark the waiting value with a flag",
+          "anchor": {
+            "lineStart": 32,
+            "lineEnd": 32,
+            "snippet": "this.#hasAhead = true;"
+          },
+          "why": "The flag says a value is waiting, so 0 is kept like any other integer.",
+          "alternative": "Store the value and test it with if (!this.#ahead).",
+          "tradeoff": "Shorter, but 0 reads as \"nothing waiting\" and gets overwritten by the next value."
+        },
+        {
+          "id": "d5-throw-past-the-end",
+          "title": "Throw a RangeError when the generator is done",
+          "anchor": {
+            "lineStart": 39,
+            "lineEnd": 39,
+            "snippet": "throw new RangeError('NestedIterator has no integers left');"
+          },
+          "why": "A finished generator keeps returning done, so every later call throws again and hasNext stays false.",
+          "alternative": "Return step.value, which is undefined once the generator is done.",
+          "tradeoff": "The caller gets undefined, which looks like a value."
+        }
+      ]
+    }
+  }
+}

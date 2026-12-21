@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 64,
+      "react": 68,
       "angular": 23,
       "vue": 23,
       "javascript": 93,
@@ -192,6 +192,16 @@
       "title": "Orange Cloud questions and story drill",
       "route": "/companies/cloudflare/preview",
       "fragment": "cloudflare-round-orange-cloud-interview",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/coinbase/preview#coinbase-round-virtual-onsite": {
+      "id": "/companies/coinbase/preview#coinbase-round-virtual-onsite",
+      "title": "Manager questions and story drill",
+      "route": "/companies/coinbase/preview",
+      "fragment": "coinbase-round-virtual-onsite",
       "drill": true,
       "kind": "guide",
       "access": "free",
@@ -2487,6 +2497,19 @@
         "algo"
       ]
     },
+    "js-nested-list-iterator": {
+      "id": "js-nested-list-iterator",
+      "title": "Nested List Iterator: Lazy hasNext and next over Nested Integers",
+      "route": "/javascript/coding/js-nested-list-iterator",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 25,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-next-greater-and-daily-temperatures": {
       "id": "js-next-greater-and-daily-temperatures",
       "title": "Next Greater Element and Daily Temperatures",
@@ -3176,6 +3199,19 @@
         "js"
       ]
     },
+    "js-validate-username": {
+      "id": "js-validate-username",
+      "title": "Validate Username (Rules + Edge Cases)",
+      "route": "/javascript/coding/js-validate-username",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-ways-to-climb-stairs": {
       "id": "js-ways-to-climb-stairs",
       "title": "Ways to Climb a Staircase",
@@ -3852,6 +3888,19 @@
         "ui"
       ]
     },
+    "react-inventory-table-four-levels": {
+      "id": "react-inventory-table-four-levels",
+      "title": "Inventory Table in Four Levels: Local Data, an API Load, Create-Update-Delete and a Join",
+      "route": "/react/coding/react-inventory-table-four-levels",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 90,
+      "pressure": true,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-journey-date-calendar": {
       "id": "react-journey-date-calendar",
       "title": "Journey Date Calendar With Month Navigation",
@@ -3940,6 +3989,18 @@
         "ui"
       ]
     },
+    "react-looping-image-carousel": {
+      "id": "react-looping-image-carousel",
+      "title": "React Looping Image Carousel: Wrap-Around, Autoplay That Pauses, Arrow Keys",
+      "route": "/react/coding/react-looping-image-carousel",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-memory-card-game": {
       "id": "react-memory-card-game",
       "title": "Memory Card Game: Pairs, Moves and Restart",
@@ -3994,6 +4055,18 @@
       "id": "react-nested-todo-outliner",
       "title": "Nested To-Do Outliner",
       "route": "/react/coding/react-nested-todo-outliner",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 50,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-order-book-flash-and-stream": {
+      "id": "react-order-book-flash-and-stream",
+      "title": "React Order Book: Add Orders, Flash Changed Rows, Move Streamed Trades",
+      "route": "/react/coding/react-order-book-flash-and-stream",
       "kind": "coding",
       "tech": "react",
       "access": "premium",
@@ -4141,6 +4214,19 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-star-catalogue-four-levels": {
+      "id": "react-star-catalogue-four-levels",
+      "title": "Star Catalogue in Four Levels: Local Data, a Form, Chained Calls and Inline Editing",
+      "route": "/react/coding/react-star-catalogue-four-levels",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 75,
+      "pressure": true,
+      "focus": [
+        "ui"
       ]
     },
     "react-star-rating": {
@@ -10730,6 +10816,302 @@
             },
             {
               "id": "http-caching-basics"
+            }
+          ]
+        }
+      ]
+    },
+    "coinbase": {
+      "name": "Coinbase",
+      "signature": "Four-level CodeSignal test",
+      "framework": "react",
+      "aliases": [
+        "Coinbase Global"
+      ],
+      "checkedAt": "2026-12-12",
+      "sourceCount": 48,
+      "promptCount": 18,
+      "questionCount": 20,
+      "variants": [
+        {
+          "id": "main",
+          "title": "Frontend engineers, mid-level to Staff, 2024 to 2026",
+          "reported": {
+            "levels": [
+              "mid",
+              "senior",
+              "staff"
+            ],
+            "who": "frontend engineers from mid-level to Staff"
+          },
+          "sourceCount": 45,
+          "newestReport": "2026-12",
+          "rounds": [
+            {
+              "id": "recruiter-screen",
+              "name": "Recruiter screen",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "About 30 minutes on your background, why Coinbase, crypto, remote work and a conflict.",
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            },
+            {
+              "id": "assessments",
+              "name": "Assessments",
+              "kinds": [
+                "other"
+              ],
+              "note": "A test of about 30 minutes on cognitive ability and culture alignment.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "codesignal-frontend-test",
+              "name": "CodeSignal frontend test",
+              "kinds": [
+                "coding"
+              ],
+              "note": "One React app over four levels; a level opens only after the one before it passes.",
+              "focus": [
+                "algo",
+                "css",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "technical-screen",
+              "name": "Technical screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Live React coding with an engineer, in place of the work trial other roles get.",
+              "focus": [
+                "ui"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "virtual-onsite",
+              "name": "Virtual onsite",
+              "kinds": [
+                "coding",
+                "design"
+              ],
+              "note": "Up to four one-to-one rounds on Google Meet: React, debugging, utilities and system design.",
+              "focus": [
+                "debug",
+                "ui",
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "manager-round",
+              "name": "Manager round",
+              "kinds": [
+                "people"
+              ],
+              "note": "A conversation about past work, with a technical deep dive on a feature you built.",
+              "sources": [],
+              "years": [
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "offer-review",
+              "name": "Offer review",
+              "kinds": [
+                "outcome"
+              ],
+              "note": "A panel review of the loop; the CEO or COO reviews each offer.",
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "/companies/coinbase/preview#coinbase-round-virtual-onsite",
+              "lead": true,
+              "rounds": [
+                "recruiter-screen",
+                "manager-round"
+              ]
+            },
+            {
+              "id": "react-star-catalogue-four-levels",
+              "lead": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-inventory-table-four-levels",
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-live-task-list",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-form-and-table",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-like-button",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-files-table-select-all",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-dynamic-counter-buttons",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-order-book-flash-and-stream",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-transfer-list",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-looping-image-carousel",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-vanilla-dropdown-port",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "js-throttle",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "js-flatten-depth",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "js-validate-username",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "js-debug-notes-app-repo",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "live-chart-high-frequency-updates",
+              "prompt": true,
+              "rounds": [
+                "virtual-onsite"
+              ]
+            },
+            {
+              "id": "ui-component-state-from-mock",
+              "prompt": true,
+              "rounds": [
+                "virtual-onsite"
+              ]
+            },
+            {
+              "id": "react-event-log-design-spec",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "js-nested-list-iterator",
+              "prompt": true,
+              "rounds": [
+                "codesignal-frontend-test"
+              ]
+            },
+            {
+              "id": "react-autocomplete-search-starter"
+            },
+            {
+              "id": "react-virtualized-list-recycling"
             }
           ]
         }

@@ -1,0 +1,837 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "inventory-table-pressure-v1",
+  "family": "inventory-table",
+  "title": "Inventory Table Four-Level Pressure Mode",
+  "access": "premium",
+  "estimatedMinutes": 90,
+  "supportedQuestions": {
+    "react": "react-inventory-table-four-levels"
+  },
+  "rounds": [
+    {
+      "id": "local-inventory",
+      "title": "Level 1: the local inventory",
+      "interviewerPrompt": "Show the inventory the page opens with. Nothing loads yet: the data is in the file.",
+      "constraints": [
+        "Render every item of `LOCAL_ITEMS`, in order, as a `tr.item` in `table.inventory`, with `data-id` set to its id.",
+        "Show its name in `.name` and its quantity in `.quantity`.",
+        "Show the number of items as `3 items` in `.item-count` and the sum of the quantities as `215 units` in `.total-quantity`."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-iv-initial",
+          "name": "Level 1: the three local items show in their order with name and quantity, with the count and the total",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 3
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 0,
+              "text": "Hex bolts"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 1,
+              "text": "Wood screws"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 2,
+              "text": "Hinges"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 0,
+              "text": "120"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 1,
+              "text": "80"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 2,
+              "text": "15"
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item[data-id=\"i3\"]",
+              "count": 1
+            },
+            {
+              "type": "expectText",
+              "selector": ".item-count",
+              "text": "3 items"
+            },
+            {
+              "type": "expectText",
+              "selector": ".total-quantity",
+              "text": "215 units"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "load-over-http",
+      "title": "Level 2: load the inventory over HTTP",
+      "interviewerPrompt": "Load the server's inventory. The server is the source of truth: its list replaces the one on the page.",
+      "constraints": [
+        "A `button.load-items` labelled `Load inventory` calls `fetchItems()` and replaces the table with its answer, so `Hinges`, which only the page had, goes. Loading again shows the same items, none twice.",
+        "While it runs, show `Loading inventory…` in `.status` and disable the button, also on a second try after an error.",
+        "If it fails, show `Could not load the inventory. Try again.` in `.status`, keep the table as it was and enable the button again. `.status` is empty when no request is running and the last one did not fail.",
+        "The given button `Fail the next data request` makes the next load, create, update or delete fail once."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-iv-load-replaces",
+          "name": "Level 2: loading replaces the table with the server's items, shows the loading state, and loading again adds nothing",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 3
+            },
+            {
+              "type": "expectCount",
+              "selector": ".status:not(:empty)",
+              "count": 0
+            },
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "expectText",
+              "selector": ".status",
+              "text": "Loading inventory…"
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-items",
+              "disabled": true
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 4,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-items",
+              "disabled": false
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 0,
+              "text": "Hex bolts"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 1,
+              "text": "Wood screws"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 2,
+              "text": "Wall plugs"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 3,
+              "text": "Cable ties"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 1,
+              "text": "75"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 3,
+              "text": "0"
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item[data-id=\"i3\"]",
+              "count": 0
+            },
+            {
+              "type": "expectText",
+              "selector": ".item-count",
+              "text": "4 items"
+            },
+            {
+              "type": "expectText",
+              "selector": ".total-quantity",
+              "text": "495 units"
+            },
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForText",
+              "selector": ".status",
+              "text": "Loading inventory…",
+              "timeoutMs": 500
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item",
+              "count": 4
+            },
+            {
+              "type": "expectText",
+              "selector": ".item-count",
+              "text": "4 items"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "create-update-delete",
+      "title": "Level 3: create, update and delete through the API",
+      "interviewerPrompt": "Let the user change the inventory. Every change goes to the server first, and the table follows its answer.",
+      "constraints": [
+        "Add a `form.add-item` with `input.item-name`, `input.item-quantity`, `select.item-supplier` (the options of `SUPPLIER_IDS`, `s1` first and selected) and a submit button labelled `Add item`.",
+        "On submit, check both fields, show each failing field's message and send nothing: `Enter a name.` in `.name-error`, also for a name of only spaces; `Enter a whole quantity from 0 to 9999.` in `.quantity-error`, where a quantity is digits only, so `12.5`, `-1` and `1e2` are refused.",
+        "A valid item goes to `createItem` with its name trimmed. When the server answers, add the item it returns, with the id the server gave it, at the end of the table; clear the name and quantity and set the supplier back to `s1`.",
+        "Each row has buttons named `Edit <name>` and `Delete <name>`, such as `Edit Hex bolts`, in a cell of their own, so that `.quantity` holds only the quantity, or the input while the row is open.",
+        "Edit replaces the quantity with an `input.edit-quantity` named `Quantity of <name>`, starting from the saved quantity every time the row opens, and shows buttons named `Save <name>` and `Cancel <name>`. Only one row is open at a time: opening another closes the first without saving it.",
+        "Save, or Enter handled in the input's key handler, checks the draft with the form's rule. An invalid one shows `Enter a whole quantity from 0 to 9999.` in `.edit-error` inside the row and sends nothing; while there is no error, `.edit-error` is empty or absent. A valid one goes to `updateItem`; when the server answers, the row shows the quantity it returns and closes. Cancel, or Escape, closes the row and keeps the saved quantity.",
+        "Delete calls `deleteItem` and removes the row when the server answers.",
+        "While a create, update or delete runs, `.status` shows `Saving…`, and `Load inventory`, `Add item` and every Save and Delete button are disabled. If it fails, `.status` shows `Could not save the change. Try again.`, the table stays as it was, the form keeps its values and an open row stays open with its draft.",
+        "The count and the total follow every change."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-iv-create",
+          "name": "Level 3: a valid item is sent to the server and added with the server's id, the form clears, and a reload keeps it",
+          "steps": [
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 4,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "setValue",
+              "selector": "input.item-name",
+              "value": "  Washers "
+            },
+            {
+              "type": "setValue",
+              "selector": "input.item-quantity",
+              "value": "40"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.item-supplier",
+              "value": "s2"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Add item"
+              }
+            },
+            {
+              "type": "expectText",
+              "selector": ".status",
+              "text": "Saving…"
+            },
+            {
+              "type": "expectDisabled",
+              "by": {
+                "role": "button",
+                "name": "Add item"
+              },
+              "disabled": true
+            },
+            {
+              "type": "expectDisabled",
+              "selector": "button.load-items",
+              "disabled": true
+            },
+            {
+              "type": "expectDisabled",
+              "by": {
+                "role": "button",
+                "name": "Delete Hex bolts"
+              },
+              "disabled": true
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item",
+              "count": 4
+            },
+            {
+              "type": "expectValue",
+              "selector": "input.item-quantity",
+              "value": "40"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 5,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 4,
+              "text": "Washers"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 4,
+              "text": "40"
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item[data-id=\"i6\"]",
+              "count": 1
+            },
+            {
+              "type": "expectText",
+              "selector": ".item-count",
+              "text": "5 items"
+            },
+            {
+              "type": "expectText",
+              "selector": ".total-quantity",
+              "text": "535 units"
+            },
+            {
+              "type": "expectValue",
+              "selector": "input.item-name",
+              "value": ""
+            },
+            {
+              "type": "expectValue",
+              "selector": "input.item-quantity",
+              "value": ""
+            },
+            {
+              "type": "expectValue",
+              "selector": "select.item-supplier",
+              "value": "s1"
+            },
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForText",
+              "selector": ".status",
+              "text": "Loading inventory…",
+              "timeoutMs": 500
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item",
+              "count": 5
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 4,
+              "text": "Washers"
+            }
+          ]
+        },
+        {
+          "id": "pressure-iv-update",
+          "name": "Level 3: Edit opens the quantity in its row, Save and Enter send it, the row shows the answer, and a reload keeps it",
+          "steps": [
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 4,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Edit Wall plugs"
+              }
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-quantity",
+              "count": 1
+            },
+            {
+              "type": "expectValue",
+              "by": {
+                "label": "Quantity of Wall plugs"
+              },
+              "value": "300"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.edit-quantity",
+              "value": "280"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Save Wall plugs"
+              }
+            },
+            {
+              "type": "expectText",
+              "selector": ".status",
+              "text": "Saving…"
+            },
+            {
+              "type": "expectCount",
+              "selector": "input.edit-quantity",
+              "count": 1
+            },
+            {
+              "type": "expectDisabled",
+              "by": {
+                "role": "button",
+                "name": "Save Wall plugs"
+              },
+              "disabled": true
+            },
+            {
+              "type": "waitForCount",
+              "selector": "input.edit-quantity",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 2,
+              "text": "280"
+            },
+            {
+              "type": "expectText",
+              "selector": ".total-quantity",
+              "text": "475 units"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Edit Hex bolts"
+              }
+            },
+            {
+              "type": "setValue",
+              "selector": "input.edit-quantity",
+              "value": "110"
+            },
+            {
+              "type": "key",
+              "selector": "input.edit-quantity",
+              "key": "Enter"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "input.edit-quantity",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 0,
+              "text": "110"
+            },
+            {
+              "type": "expectText",
+              "selector": ".total-quantity",
+              "text": "465 units"
+            },
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForText",
+              "selector": ".status",
+              "text": "Loading inventory…",
+              "timeoutMs": 500
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 0,
+              "text": "110"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .quantity",
+              "index": 2,
+              "text": "280"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join-suppliers",
+      "title": "Level 4: join the suppliers",
+      "interviewerPrompt": "Show who supplies each item. The suppliers come from a second request, joined to the items by id.",
+      "constraints": [
+        "`Load inventory` also calls `fetchSuppliers()`. The two requests run together, and the table changes only when both have succeeded: if either fails, the page stays as it was and shows the load error. The given button `Fail the next suppliers request` makes the next suppliers request fail once.",
+        "Each row shows its supplier's name in `.supplier`, found by the item's `supplierId`; an id the suppliers answer does not list shows `Unknown supplier`. Before the first load `.supplier` is empty. An item added later shows its supplier's name too.",
+        "Add a `select.supplier-filter` whose first option is `All suppliers` with the value `\"\"`, followed by one option per loaded supplier, with its id as the value and its name as the label. Choosing a supplier shows only its rows; `.item-count` and `.total-quantity` still cover every item."
+      ],
+      "frameworkTests": [
+        {
+          "id": "pressure-iv-join",
+          "name": "Level 4: after a load every row shows its supplier's name, an unknown supplier reads Unknown supplier, and a new item shows its supplier",
+          "steps": [
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 3
+            },
+            {
+              "type": "expectCount",
+              "selector": "tr.item .supplier:not(:empty)",
+              "count": 0
+            },
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 4,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .supplier",
+              "index": 0,
+              "text": "Kestrel Hardware"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .supplier",
+              "index": 1,
+              "text": "Brightline Tools"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .supplier",
+              "index": 2,
+              "text": "Kestrel Hardware"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .supplier",
+              "index": 3,
+              "text": "Unknown supplier"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.item-name",
+              "value": "Washers"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.item-quantity",
+              "value": "40"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.item-supplier",
+              "value": "s3"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Add item"
+              }
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 5,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .supplier",
+              "index": 4,
+              "text": "Harbor Supply"
+            }
+          ]
+        },
+        {
+          "id": "pressure-iv-filter",
+          "name": "Level 4: the supplier filter lists the loaded suppliers and shows only their rows, while the count and total cover every item",
+          "steps": [
+            {
+              "type": "click",
+              "selector": "button.load-items"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 4,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectCount",
+              "selector": "select.supplier-filter option",
+              "count": 4
+            },
+            {
+              "type": "expectText",
+              "selector": "select.supplier-filter option",
+              "index": 0,
+              "text": "All suppliers"
+            },
+            {
+              "type": "expectText",
+              "selector": "select.supplier-filter option",
+              "index": 1,
+              "text": "Kestrel Hardware"
+            },
+            {
+              "type": "expectText",
+              "selector": "select.supplier-filter option",
+              "index": 3,
+              "text": "Harbor Supply"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.supplier-filter",
+              "value": "s1"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 2
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 0,
+              "text": "Hex bolts"
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 1,
+              "text": "Wall plugs"
+            },
+            {
+              "type": "expectText",
+              "selector": ".item-count",
+              "text": "4 items"
+            },
+            {
+              "type": "expectText",
+              "selector": ".total-quantity",
+              "text": "495 units"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.item-name",
+              "value": "Rivets"
+            },
+            {
+              "type": "setValue",
+              "selector": "input.item-quantity",
+              "value": "10"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.item-supplier",
+              "value": "s1"
+            },
+            {
+              "type": "click",
+              "by": {
+                "role": "button",
+                "name": "Add item"
+              }
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 3,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "waitForCount",
+              "selector": ".status:not(:empty)",
+              "count": 0,
+              "timeoutMs": 2000
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 2,
+              "text": "Rivets"
+            },
+            {
+              "type": "expectText",
+              "selector": ".item-count",
+              "text": "5 items"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.supplier-filter",
+              "value": "s2"
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 1
+            },
+            {
+              "type": "expectText",
+              "selector": "tr.item .name",
+              "index": 0,
+              "text": "Wood screws"
+            },
+            {
+              "type": "setValue",
+              "selector": "select.supplier-filter",
+              "value": ""
+            },
+            {
+              "type": "waitForCount",
+              "selector": "tr.item",
+              "count": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "debrief": {
+    "title": "You took the inventory from local rows to a supplier join",
+    "summary": "You went from local data to a server-backed table with create, update and delete, then joined a second response into it, one level at a time. In a timed assessment the signal is how far you get with working code: a level that passes is worth more than two that almost do.",
+    "takeaways": [
+      "Treat the server's answer as the truth: change the list only after it confirms, and from what it returns.",
+      "One status for loading, saving and errors keeps the text, the disabled buttons and the retry rules in one place.",
+      "Run independent requests together, and change nothing until all of them have succeeded.",
+      "Join by id through a map, and let a filter hide rows without changing the totals."
+    ],
+    "frameworkNotes": {
+      "react": "An `editingId` in the parent keeps one row open, and the row copies the quantity into its draft in an effect when it opens; a `useMemo` map from supplier id to name is the join."
+    }
+  },
+  "solutionAssets": {
+    "react": "assets/sb/react/solution/react-inventory-table-four-levels-pressure-solution.v1.json"
+  }
+}

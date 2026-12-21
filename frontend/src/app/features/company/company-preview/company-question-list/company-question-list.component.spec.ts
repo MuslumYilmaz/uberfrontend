@@ -206,6 +206,38 @@ describe('CompanyQuestionListComponent', () => {
     expect(host.querySelector('.cq__rows')?.textContent).not.toMatch(/Taro|United States|Frontend engineer|account/);
   });
 
+  describe('a row\'s second Premium task', () => {
+    const task = { label: 'Order book in four steps', path: '/react/coding/react-order-book-flash-and-stream' };
+    const withTask = (process: CompanyInterviewProcess): CompanyInterviewProcess => ({
+      ...process,
+      questions: process.questions?.map((question, index) => (index === 1 ? { ...question, premiumTask: task } : question)),
+    });
+    const line = (host: HTMLElement) => rows(host)[1].querySelector('[data-testid="company-question-premium-task"]');
+
+    it('stays under the lock with the row', () => {
+      expect(line(create('guest', { edit: withTask }))).toBeNull();
+    });
+
+    it('follows the practice task once the row is open, without the Premium tag for a member', () => {
+      const shown = line(create('member', { edit: withTask }));
+      expect(shown?.querySelector('a')?.getAttribute('href')).toBe(task.path);
+      expect(shown?.textContent).toContain('Also practise:');
+      expect(shown?.querySelector('.cq-row__premium-tag')).toBeNull();
+    });
+  });
+
+  it('shows no answer check under a behavioural question without one', () => {
+    expect(create('guest').querySelector('[data-testid="company-question-behavioural-check"]')).toBeNull();
+  });
+
+  it('shows a behavioural question\'s answer check under it', () => {
+    const check = 'Show why the mission matters to you, kept to the work.';
+    const host = create('guest', {
+      edit: (process) => ({ ...process, behaviouralQuestions: process.behaviouralQuestions?.map((question) => ({ ...question, answerCheck: check })) }),
+    });
+    expect(host.querySelector('[data-testid="company-question-behavioural-check"]')?.textContent?.trim()).toBe(check);
+  });
+
   describe('the Premium trailer in the offer', () => {
     type Callback = (entries: Partial<IntersectionObserverEntry>[]) => void;
     /** The trailer's observers: `near` a screen ahead of view (it has a root margin), `inView` half in view. */
