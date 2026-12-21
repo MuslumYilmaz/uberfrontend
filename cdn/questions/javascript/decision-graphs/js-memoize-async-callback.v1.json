@@ -27,7 +27,7 @@
             "lineEnd": 13,
             "snippet": "queueMicrotask(() => callback(null, result));"
           },
-          "why": "A callback that sometimes runs inside the call and sometimes later makes the caller's code run in two different orders. A microtask keeps it always after the call returns, at almost no delay.",
+          "why": "A callback that sometimes runs inside the call and sometimes later makes the caller's code run in two different orders. A microtask keeps it always after the call returns, at almost no delay. A later task, such as setTimeout(…, 0), meets the rule too; a microtask is only the shortest wait.",
           "alternative": "Call the callback at once.",
           "tradeoff": "Faster by a tick, but the order now depends on whether the result was cached."
         },
@@ -51,7 +51,7 @@
             "lineEnd": 29,
             "snippet": "results.set(key, result);"
           },
-          "why": "An error is often temporary, so the waiters get it and the next call tries again. results.has() rather than a truthiness test keeps 0 and undefined cached.",
+          "why": "An error is often temporary, so the waiters get it and the next call tries again. An error of null or undefined means success. A failure forgets only its own key, so other keys, cached or still running, are untouched. results.has() rather than a truthiness test keeps 0 and undefined cached.",
           "alternative": "Cache the whole outcome, error included.",
           "tradeoff": "One failure would then be served forever."
         },
@@ -75,7 +75,7 @@
             "lineEnd": 56,
             "snippet": "promises.set(key, promise);"
           },
-          "why": "The promise exists as soon as fn is called, so every caller during the run gets the same one, and after it settles it still answers with the value.",
+          "why": "The promise exists as soon as fn is called, so every caller during the run gets the same one, and after it settles it still answers with the value, null and undefined included.",
           "alternative": "Await the value and cache it.",
           "tradeoff": "Callers that arrive during the run would start their own runs."
         },
@@ -117,7 +117,7 @@
             "lineEnd": 27,
             "snippet": "reject(error);"
           },
-          "why": "A small wrapper rejects on an error and resolves otherwise, so the callback function looks like a promise function to the cache.",
+          "why": "A small wrapper rejects when the error is neither null nor undefined and resolves otherwise, so the callback function looks like a promise function to the cache.",
           "alternative": "A promisify helper.",
           "tradeoff": "The same thing, written once for any callback function."
         },

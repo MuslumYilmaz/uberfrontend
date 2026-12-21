@@ -1,9 +1,10 @@
 import { seoContentDateModified } from '../../core/utils/seo-content-date.util';
 import { CommonModule } from '@angular/common';
 import {
-  PUBLIC_EDITORIAL_FACTS,
+  PUBLIC_EDITORIAL_BYLINE,
   PUBLIC_EDITORIAL_WORKFLOW_DESCRIPTION,
   publicEditorialAuthorSchema,
+  publicEditorialEditorSchema,
 } from '../../core/content/public-editorial-facts';
 import { Component, OnInit, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -444,7 +445,7 @@ const PREP_PLAN_LINKS: PrepPlanLink[] = [
 
 const MASTER_EDITORIAL_SIGNAL: MasterEditorialSignal = {
   updatedLabel: 'Updated May 21, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '30 essential frontend answers plus Essential 60, coding, concepts, frameworks, debugging, and system design paths',
 };
 
@@ -1387,7 +1388,7 @@ const JAVASCRIPT_ANCHOR_ITEMS: JavaScriptAnchorItem[] = [
 
 const JAVASCRIPT_EDITORIAL_SIGNAL: JavaScriptEditorialSignal = {
   updatedLabel: 'Updated August 14, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '25 answers, 8 output questions, and 8 browser/DOM/security questions',
 };
 
@@ -1764,7 +1765,7 @@ const ANGULAR_ANCHOR_ITEMS: AngularAnchorItem[] = [
 
 const ANGULAR_EDITORIAL_SIGNAL: AngularEditorialSignal = {
   updatedLabel: 'Updated August 14, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '65 visible Angular questions across answers, scenarios, modern Angular, testing, security, routing, and performance',
 };
 
@@ -2271,7 +2272,7 @@ const JAVASCRIPT_RESOURCE_LINKS: JavaScriptResourceLink[] = [
 
 const REACT_EDITORIAL_SIGNAL: ReactEditorialSignal = {
   updatedLabel: 'Updated August 13, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '66 visible React questions across answers, scenarios, modern React, rendering internals, React 19, server-first React, testing, state, and performance',
 };
 
@@ -2849,7 +2850,7 @@ const REACT_MODERN_QUESTIONS: ReactModernQuestionItem[] = [
 
 const VUE_EDITORIAL_SIGNAL: VueEditorialSignal = {
   updatedLabel: 'Updated August 13, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '65 visible Vue.js questions across reactivity, Composition API, component contracts, Router, Pinia/Vuex, scenarios, modern Vue, testing, security, and performance',
 };
 
@@ -3645,7 +3646,7 @@ const ANGULAR_MODERN_TOPICS: string[] = [
 
 const HTML_CSS_EDITORIAL_SIGNAL: HtmlCssEditorialSignal = {
   updatedLabel: 'Updated August 20, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '65 visible joint HTML and CSS questions across semantic structure, forms, accessibility, layout implementation, browser behavior, responsive UI, and code scenarios',
 };
 
@@ -4170,7 +4171,7 @@ const HTML_CSS_RESPONSIVE_QUESTIONS: HtmlCssFocusedQuestionItem[] = [
 
 const CSS_EDITORIAL_SIGNAL: CssEditorialSignal = {
   updatedLabel: 'Updated August 20, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '65 visible CSS questions across cascade, specificity, box model, layout, responsive design, debugging, performance, and maintainable CSS',
 };
 
@@ -4712,7 +4713,7 @@ const CSS_DEBUGGING_PERFORMANCE_QUESTIONS: CssScenarioQuestionItem[] = [
 
 const HTML_EDITORIAL_SIGNAL: HtmlEditorialSignal = {
   updatedLabel: 'Updated May 21, 2026',
-  author: PUBLIC_EDITORIAL_FACTS.author.name,
+  author: PUBLIC_EDITORIAL_BYLINE,
   coverage: '65 visible HTML questions across semantics, forms, accessibility, metadata, DOM, native browser behavior, modern HTML, and markup scenarios',
 };
 
@@ -6600,6 +6601,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
       ];
     } else {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['hasPart'] = this.masterTechHubLinks().map((hub) => ({
         '@type': 'WebPage',
         name: hub.label,
@@ -6654,6 +6656,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isReactHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'React interview questions and answers' },
@@ -6720,6 +6723,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isVueHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'Vue.js interview questions' },
@@ -6759,6 +6763,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isJavaScriptHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'Beginner to advanced JavaScript interview questions' },
@@ -6789,6 +6794,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isAngularHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'Beginner to advanced Angular interview questions' },
@@ -6843,6 +6849,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isHtmlCssHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'HTML CSS interview questions' },
@@ -6874,6 +6881,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isCssHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'CSS interview questions and answers' },
@@ -6914,6 +6922,7 @@ export class InterviewQuestionsLandingComponent implements OnInit {
 
     if (this.isHtmlHub()) {
       collectionPage['author'] = publicEditorialAuthorSchema();
+      collectionPage['editor'] = publicEditorialEditorSchema();
       collectionPage['about'] = [
         ...(collectionPage['about'] || []),
         { '@type': 'Thing', name: 'HTML interview questions and answers' },

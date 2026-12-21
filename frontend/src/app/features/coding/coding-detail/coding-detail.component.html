@@ -214,8 +214,7 @@
               }
             }
             <div class="detail-meta text-xs text-gray-400">
-              By {{ authorLabel(question()) }}
-              <ng-container *ngIf="updatedLabel(question()) as updated"> · Updated {{ updated }}</ng-container>
+              <app-editorial-byline [updated]="updatedLabel(question())"></app-editorial-byline>
             </div>
 
             <ng-container *ngIf="!demoMode && rehearsalSupported() && workspaceAvailable()">
@@ -1245,8 +1244,7 @@
       }
 
       <div class="locked-meta">
-        By {{ authorLabel(question()) }}
-        <ng-container *ngIf="updatedLabel(question()) as updated"> · Updated {{ updated }}</ng-container>
+        <app-editorial-byline [updated]="updatedLabel(question())"></app-editorial-byline>
       </div>
       <p class="locked-summary" data-testid="premium-preview-summary">{{ lockedSummaryText() }}</p>
 
@@ -1278,6 +1276,8 @@
       <p class="locked-phone" *ngIf="isPhoneViewport()" data-testid="coding-locked-phone-note">
         On a phone this task opens as a question with its solution; the workspace is on a desktop or tablet.
       </p>
+      <!-- The way back keeps its button; the two rarely needed actions are one quiet line, so the card's button stays
+           the only prominent one. -->
       <div class="locked-actions">
         <a
           *ngIf="lockedReturn() as back"
@@ -1287,12 +1287,10 @@
           data-testid="coding-locked-return"
           [routerLink]="back.route"
           [queryParams]="back.queryParams">{{ back.label }}</a>
-        <button faButton variant="ghost" size="sm" type="button" data-testid="coding-report-access-issue-btn" (click)="reportAccessIssue()">
-          Report access issue
-        </button>
-        <button *ngIf="!auth.isLoggedIn()" faButton variant="ghost" size="sm" type="button" data-testid="coding-locked-sign-in" (click)="goToLogin()">
-          Already Premium? Sign in
-        </button>
+        <p class="locked-actions__line" data-testid="coding-locked-actions-line">
+          <button type="button" class="locked-actions__link" data-testid="coding-report-access-issue-btn" (click)="reportAccessIssue()">Report access issue</button>
+          <ng-container *ngIf="!auth.isLoggedIn()"> · Already Premium? <button type="button" class="locked-actions__link" data-testid="coding-locked-sign-in" (click)="goToLogin()">Sign in</button></ng-container>
+        </p>
       </div>
     </section>
 
@@ -1324,6 +1322,15 @@
               <span>{{ lockedOverlayLine() }}</span>
             </p>
             <button faButton variant="primary" type="button" data-testid="coding-locked-overlay-cta" (click)="goToPricing('coding_locked', 'overlay')">Unlock with Premium</button>
+            <!-- What Explain failure writes, shown on a free task's check so this page keeps no Premium check or hint
+                 of its own; out of snippets so the sample never stands for this task. -->
+            <div class="locked-overlay__sample" data-testid="coding-locked-explain-sample" data-nosnippet>
+              <p class="locked-overlay__sample-label">Example from the free {{ explainSample.taskTitle }} task</p>
+              <p class="locked-overlay__sample-check">
+                <span class="locked-overlay__sample-x" aria-hidden="true">✕</span><span class="locked-sr">Failing check: </span>{{ explainSample.check }}
+              </p>
+              <p class="locked-overlay__sample-hint"><b>{{ explainSample.title }}.</b> {{ explainSample.why }}</p>
+            </div>
           </div>
         </div>
       </div>

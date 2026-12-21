@@ -589,6 +589,14 @@
           }
         },
         {
+          "slug": "rippling",
+          "reports": [],
+          "round": "Technical screen",
+          "set": {
+            "total": 10
+          }
+        },
+        {
           "slug": "coinbase",
           "reports": [
             {
@@ -736,6 +744,13 @@
           ],
           "set": {
             "total": 91
+          }
+        },
+        {
+          "slug": "rippling",
+          "reports": [],
+          "set": {
+            "total": 10
           }
         },
         {
@@ -1724,6 +1739,13 @@
           "set": {
             "total": 23
           }
+        },
+        {
+          "slug": "rippling",
+          "reports": [],
+          "set": {
+            "total": 10
+          }
         }
       ],
       "reportCount": 3,
@@ -2189,12 +2211,26 @@
           "set": {
             "total": 67
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://roundz.substack.com/p/interview-experience-89-doordash-sde",
+              "publisher": "Candidate",
+              "date": "2025-06"
+            }
+          ],
+          "set": {
+            "total": 9
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2022-11",
-        "to": "2024-02"
+        "to": "2025-06"
       }
     },
     "javascript/js-median-of-array": {
@@ -2592,12 +2628,26 @@
           "set": {
             "total": 72
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.aced.io/experiences/doordash-software-engineer-interview-d385f3",
+              "publisher": "Candidate",
+              "date": "2026-08"
+            }
+          ],
+          "set": {
+            "total": 9
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2025-04",
-        "to": "2025-12"
+        "to": "2026-08"
       }
     },
     "javascript/js-maze-path": {
@@ -3535,6 +3585,13 @@
           "round": "Live technical round",
           "set": {
             "total": 12
+          }
+        },
+        {
+          "slug": "rippling",
+          "reports": [],
+          "set": {
+            "total": 10
           }
         }
       ],
@@ -6149,29 +6206,113 @@
         "to": "2025-07"
       }
     },
+    "javascript/js-currency-conversion-rates": {
+      "checks": {
+        "count": 17,
+        "first": "converts with a direct rate and with its inverse"
+      },
+      "approaches": [
+        "Adjacency lists built once, a breadth-first search per conversion",
+        "One full search per source currency, cached"
+      ],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/",
+              "publisher": "Discuss post",
+              "date": "2024-06"
+            }
+          ],
+          "round": "Algorithm round",
+          "followUp": {
+            "id": "currency-conversion",
+            "title": "Exchange rates as a graph"
+          },
+          "set": {
+            "total": 10
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2024-06",
+        "to": "2024-06"
+      }
+    },
     "javascript/js-kv-store-transactions": {
       "checks": {
-        "count": 13,
+        "count": 15,
         "first": "sets, gets and deletes outside any transaction"
       },
       "approaches": [
         "A stack of change layers with a delete marker",
         "Write through, with an undo log per transaction"
       ],
-      "companies": [],
-      "reportCount": 0
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/",
+              "publisher": "Discuss post",
+              "date": "2024-06"
+            }
+          ],
+          "round": "Technical screen",
+          "followUp": {
+            "id": "kv-store-transactions",
+            "title": "A key-value store that can take back its writes"
+          },
+          "set": {
+            "total": 10
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2024-06",
+        "to": "2024-06"
+      }
     },
     "javascript/js-memoize-async-callback": {
       "checks": {
-        "count": 10,
+        "count": 13,
         "first": "part 1: calls fn once while it runs, and gives every waiting callback the result in call order"
       },
       "approaches": [
         "A results map and a waiting list per key",
         "Part 1 built on top of part 2"
       ],
-      "companies": [],
-      "reportCount": 0
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/6520218/rippling-senior-frontend-engineer-coding-q1ip/",
+              "publisher": "Discuss post",
+              "date": "2025-03"
+            }
+          ],
+          "round": "Technical screen",
+          "followUp": {
+            "id": "memoize-async-callbacks",
+            "title": "Caching calls that have not finished yet"
+          },
+          "set": {
+            "total": 10
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2025-03",
+        "to": "2025-03"
+      }
     },
     "javascript/js-nested-list-iterator": {
       "checks": {
@@ -7195,6 +7336,17 @@
           "set": {
             "total": 12
           }
+        },
+        {
+          "slug": "doordash",
+          "reports": [],
+          "followUp": {
+            "id": "sse-event-ui-replay",
+            "title": "Server-Sent Events without duplicates"
+          },
+          "set": {
+            "total": 9
+          }
         }
       ],
       "reportCount": 6,
@@ -7493,6 +7645,40 @@
           }
         },
         {
+          "slug": "rippling",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.frontendinterviewhandbook.com/companies/rippling-front-end-interview-questions#insider-tips-from-the-greatfrontend-community",
+              "publisher": "Candidate",
+              "date": "2025-10"
+            }
+          ],
+          "round": "Technical screen",
+          "followUp": {
+            "id": "one-hour-list-screen",
+            "title": "Pacing a four-step list screen in one hour"
+          },
+          "set": {
+            "total": 10
+          }
+        },
+        {
+          "slug": "doordash",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029",
+              "publisher": "Candidate",
+              "date": "2025-12"
+            }
+          ],
+          "round": "Technical phone screen",
+          "set": {
+            "total": 9
+          }
+        },
+        {
           "slug": "coinbase",
           "reports": [
             {
@@ -7518,7 +7704,7 @@
           }
         }
       ],
-      "reportCount": 11,
+      "reportCount": 13,
       "range": {
         "from": "2022-01",
         "to": "2026-12"
@@ -7782,6 +7968,13 @@
           "reports": [],
           "set": {
             "total": 67
+          }
+        },
+        {
+          "slug": "rippling",
+          "reports": [],
+          "set": {
+            "total": 10
           }
         }
       ],
@@ -8784,6 +8977,13 @@
           }
         },
         {
+          "slug": "doordash",
+          "reports": [],
+          "set": {
+            "total": 9
+          }
+        },
+        {
           "slug": "coinbase",
           "reports": [
             {
@@ -9176,6 +9376,31 @@
       ],
       "companies": [
         {
+          "slug": "doordash",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://leetcode.com/discuss/post/8594536/",
+              "publisher": "Candidate",
+              "date": "2026-10"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://www.teamblind.com/post/doordash-front-end-technical-interview-buepc1ap",
+              "publisher": "Candidate",
+              "date": "2022-09"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "product-card-grid-screen",
+            "title": "Product cards from a REST API, typed and priced"
+          },
+          "set": {
+            "total": 9
+          }
+        },
+        {
           "slug": "verkada",
           "reports": [],
           "set": {
@@ -9183,7 +9408,11 @@
           }
         }
       ],
-      "reportCount": 0
+      "reportCount": 2,
+      "range": {
+        "from": "2022-09",
+        "to": "2026-10"
+      }
     },
     "react/react-article-translations-editor": {
       "checks": {
@@ -9243,6 +9472,13 @@
           "reports": [],
           "set": {
             "total": 23
+          }
+        },
+        {
+          "slug": "rippling",
+          "reports": [],
+          "set": {
+            "total": 10
           }
         },
         {
@@ -9394,6 +9630,176 @@
       "range": {
         "from": "2022-01",
         "to": "2022-01"
+      }
+    },
+    "react/react-schema-form-submit": {
+      "checks": {
+        "count": 9,
+        "first": "Renders one labelled control of the right kind per field, in schema order"
+      },
+      "approaches": [
+        "Values in one object, messages derived, a reset when the schema changes"
+      ],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/7135917/",
+              "publisher": "Discuss post",
+              "date": "2025-10"
+            },
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/",
+              "publisher": "Discuss post",
+              "date": "2024-06"
+            }
+          ],
+          "round": "Web fundamentals",
+          "followUp": {
+            "id": "dynamic-form-react",
+            "title": "When the form works and the round still fails"
+          },
+          "set": {
+            "total": 10
+          }
+        }
+      ],
+      "reportCount": 2,
+      "range": {
+        "from": "2024-06",
+        "to": "2025-10"
+      }
+    },
+    "react/react-cursor-list-infinite-scroll": {
+      "checks": {
+        "count": 10,
+        "first": "Requests the first page once with START_CURSOR, shows Loading… and then the people in API order"
+      },
+      "approaches": [
+        "One guarded load function, a sentinel watched by one observer"
+      ],
+      "companies": [
+        {
+          "slug": "rippling",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.frontendinterviewhandbook.com/companies/rippling-front-end-interview-questions#insider-tips-from-the-greatfrontend-community",
+              "publisher": "Candidate",
+              "date": "2025-10"
+            },
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/6520218/rippling-senior-frontend-engineer-coding-q1ip/",
+              "publisher": "Discuss post",
+              "date": "2025-03"
+            }
+          ],
+          "round": "Technical screen",
+          "followUp": {
+            "id": "load-more-then-infinite-scroll",
+            "title": "From Load more to an observer, with no listener added"
+          },
+          "set": {
+            "total": 10
+          }
+        }
+      ],
+      "reportCount": 2,
+      "range": {
+        "from": "2025-03",
+        "to": "2025-10"
+      }
+    },
+    "react/react-endpoint-slider-comments-votes": {
+      "checks": {
+        "count": 12,
+        "first": "Shows Loading photos… and then photo 1 with its caption as alt text and Photo 1 of 6"
+      },
+      "approaches": [
+        "A fixed helper, comments keyed by photo, and one timeout for autoplay"
+      ],
+      "companies": [
+        {
+          "slug": "doordash",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.frontendinterviewhandbook.com/companies/doordash-front-end-interview-questions#insider-tips-from-the-greatfrontend-community",
+              "publisher": "Candidate",
+              "date": "2025-10"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://prachub.com/interview-experiences/doordash-software-engineer-interview-experience-four-onsite-rounds-same-image-carousel-coding-problem",
+              "publisher": "Candidate",
+              "date": "2025-09"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://www.teamblind.com/post/doordash-front-end-onsite-interview-fkhr3pkb",
+              "publisher": "Candidate",
+              "date": "2022-10"
+            }
+          ],
+          "round": "Technical phone screen",
+          "followUp": {
+            "id": "endpoint-slider-screen",
+            "title": "The 45-minute slider screen"
+          },
+          "set": {
+            "total": 9
+          }
+        }
+      ],
+      "reportCount": 3,
+      "range": {
+        "from": "2022-10",
+        "to": "2025-10"
+      }
+    },
+    "react/react-live-delivery-tracking-sse": {
+      "checks": {
+        "count": 7,
+        "first": "Shows Connecting… then Live, and each status once as a timeline step in order with the newest marked current"
+      },
+      "approaches": [
+        "One effect per stream, monotonic rules, readyState for the connection"
+      ],
+      "companies": [
+        {
+          "slug": "doordash",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.fastprep.io/experience/2026-doordash-ai-codecraft-interview-experienced-swe-mle-and-full-stack-onsites-3dy1ej4o0y",
+              "publisher": "Candidate",
+              "date": "2026-11"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://leetcode.com/discuss/post/8594536/",
+              "publisher": "Candidate",
+              "date": "2026-10"
+            }
+          ],
+          "round": "AI-assisted working session",
+          "followUp": {
+            "id": "delivery-tracking-ai-session",
+            "title": "Rehearsing the AI-assisted session as a frontend engineer"
+          },
+          "set": {
+            "total": 9
+          }
+        }
+      ],
+      "reportCount": 2,
+      "range": {
+        "from": "2026-10",
+        "to": "2026-11"
       }
     },
     "react/react-order-book-flash-and-stream": {
@@ -10646,6 +11052,14 @@
           ],
           "set": {
             "total": 7
+          }
+        },
+        {
+          "slug": "doordash",
+          "reports": [],
+          "round": "Technical phone screen",
+          "set": {
+            "total": 9
           }
         }
       ],

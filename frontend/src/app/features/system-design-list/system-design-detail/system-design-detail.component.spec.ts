@@ -420,8 +420,10 @@ describe('SystemDesignDetailComponent', () => {
     expect(payload.canonical).toBe('/system-design/endless-short-video-feed');
     expect(article?.isAccessibleForFree).toBeFalse();
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(learningResource?.isAccessibleForFree).toBeFalse();
     expect(learningResource?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(learningResource?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(typeNames).not.toContain('FAQPage');
     expect(component.locked()).toBeFalse();
   });

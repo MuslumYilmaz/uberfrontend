@@ -8,11 +8,11 @@
 
 import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-facts';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 import { GuideShellComponent } from '../../../shared/components/guide/guide-shell.component';
 
 @Component({
-    imports: [GuideShellComponent, RouterModule],
+    imports: [GuideShellComponent, RouterModule, EditorialBylineComponent],
     styles: [`
     a {
       color: #7cc2ff;
@@ -232,7 +232,7 @@ import { GuideShellComponent } from '../../../shared/components/guide/guide-shel
     [readerPromise]="readerPromise || undefined"
   >
     <div class="freshness" data-testid="system-design-guide-freshness">
-      Last updated: August 2026 | Author: {{ editorialAuthor }}
+      Last updated: August 2026 | <app-editorial-byline></app-editorial-byline>
     </div>
 
     <p>
@@ -615,7 +615,6 @@ import { GuideShellComponent } from '../../../shared/components/guide/guide-shel
   `
 })
 export class FeSystemDesignFastFrameworkArticle {
-  readonly editorialAuthor = PUBLIC_EDITORIAL_FACTS.author.name;
   @Input() prev: any[] | null = null;
   @Input() next: any[] | null = null;
   @Input() leftNav: any;

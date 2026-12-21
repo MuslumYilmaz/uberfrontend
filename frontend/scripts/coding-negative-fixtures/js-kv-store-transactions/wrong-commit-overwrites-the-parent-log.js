@@ -1,5 +1,6 @@
 // Wrong: copies the inner log over the parent's entries on commit, so a rollback of the parent restores a value written inside it.
 // Fails: an inner commit merges into the transaction below, so an outer rollback drops both
+// Fails: with three transactions open, commit and rollback close only the newest one
 // Stands for "the key had no value" in an undo log.
 const MISSING = Symbol('missing');
 

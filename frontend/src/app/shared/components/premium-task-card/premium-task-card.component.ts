@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { RouterLink, type Params } from '@angular/router';
-import { FIRST_PURCHASE_REFUND_COPY, REFUND_POLICY_ROUTE } from '../../../core/content/pricing-copy';
+import { CANCEL_ANYTIME_COPY, FIRST_PURCHASE_REFUND_COPY, REFUND_POLICY_ROUTE } from '../../../core/content/pricing-copy';
+import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-facts';
 import { formatPlanDollars } from '../../../core/utils/plan-price.util';
 import { joinNames, numberWord } from '../../../core/utils/task-evidence.util';
 import { PRICING_COUNTS } from '../../../generated/pricing-counts';
@@ -61,11 +62,15 @@ const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
         @if (priceLine(); as price) {<span class="premium-task-card__price" data-testid="premium-task-card-price">{{ price }}</span>}
       </div>
       <p class="premium-task-card__terms">
-        <a class="premium-task-card__link" [routerLink]="refundRoute" data-testid="premium-task-card-refund">{{ refundCopy }}</a>.
+        <a class="premium-task-card__link" [routerLink]="refundRoute" data-testid="premium-task-card-refund">{{ refundCopy }}</a> · <span data-testid="premium-task-card-cancel">{{ cancelCopy }}</span>.
         <span data-testid="premium-task-card-plans">{{ planLine() }}</span>&ngsp;
         <a class="premium-task-card__link" [routerLink]="['/pricing']" [queryParams]="pricingQueryParams()" data-testid="premium-task-card-compare" (click)="comparePlans.emit()">Compare plans</a>
       </p>
       <p class="premium-task-card__library" data-testid="premium-task-card-library">{{ libraryLine }}</p>
+      <p class="premium-task-card__maintainer" data-testid="premium-task-card-maintainer">
+        Checks and walkthroughs maintained by <b>{{ maintainer.name }}</b>, {{ maintainer.title }} ·
+        <a class="premium-task-card__link" [href]="maintainer.url" target="_blank" rel="author noopener">GitHub ↗</a>
+      </p>
     </section>
   `,
   styleUrls: ['./premium-task-card.component.css'],
@@ -87,8 +92,11 @@ export class PremiumTaskCardComponent {
   readonly comparePlans = output<void>();
 
   readonly refundCopy = FIRST_PURCHASE_REFUND_COPY;
+  readonly cancelCopy = CANCEL_ANYTIME_COPY;
   readonly refundRoute = REFUND_POLICY_ROUTE;
   readonly libraryLine = PREMIUM_LIBRARY_LINE;
+  /** Who keeps the checks and walkthroughs: named here, where a visitor decides, with the public record of the work. */
+  readonly maintainer = PUBLIC_EDITORIAL_FACTS.maintainer;
 
   readonly checkCount = computed(() => `${this.checks().length} ${this.checks().length === 1 ? 'check' : 'checks'}`);
   /** The other checks' first words, enough to show they exist and not enough to read them. */

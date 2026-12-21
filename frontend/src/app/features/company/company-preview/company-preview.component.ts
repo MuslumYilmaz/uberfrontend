@@ -6,7 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { from, map, switchMap } from 'rxjs';
 import { CompanyPreviewQuestion, CompanyPreviewResolved } from '../../../core/models/company-public.model';
-import { COMPANY_PRACTICE_DISCLAIMER } from '../../../core/content/public-editorial-facts';
+import { COMPANY_PRACTICE_DISCLAIMER, PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-facts';
 import { AnalyticsService } from '../../../core/services/analytics.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { UserProgressService } from '../../../core/services/user-progress.service';
@@ -157,6 +157,8 @@ const premiumAccess = (item: { access?: string } | null | undefined) => item?.ac
 })
 export class CompanyPreviewComponent implements OnInit {
   readonly companyPracticeDisclaimer = COMPANY_PRACTICE_DISCLAIMER;
+  /** Who read the sources behind a guide: named in every hero, with the public record of the work. */
+  readonly maintainer = PUBLIC_EDITORIAL_FACTS.maintainer;
 
   reportKindLabel(kind: CompanyReportedItem['kind']): string {
     return kind === 'debug' ? 'Debug' : this.displayKind(kind);

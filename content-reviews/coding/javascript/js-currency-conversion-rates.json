@@ -1,0 +1,56 @@
+{
+  "id": "js-currency-conversion-rates",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "26b2ca7f98603e8013525248d0763724c040635522d3fa4f6a3c733af6922420",
+  "pageHash": "060949df77b803f8c26c79460a8d6d4c2c5cc662b005e1a6466f621da7889ab1",
+  "checksHash": "9f5d902e42d939f57a47cc9c9c139f426ec6c349c0b2c0c75fa197a34bed0046",
+  "reviewedAt": "2026-12-17",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "review",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Kept gap: no check has two equal shortest paths that share their first conversion, so two custom tie-breaks (sum of list positions, first conversion only) pass (variants a4-11, a4-12). The tie rule is on the page and is checked where tied paths differ at conversion 1 and in a three-conversion case. Add a shared-prefix tie in a later revision.",
+    "C1": "Reviewer misread: variant a4-7 (frontier ordered by the discovering edge) passes the two-conversion tie checks and fails only the three-conversion one, so that check catches a mistake no other check does."
+  }
+}

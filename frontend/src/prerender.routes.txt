@@ -102,6 +102,7 @@
 /companies/crowdstrike/preview
 /companies/datadog/preview
 /companies/disney/preview
+/companies/doordash/preview
 /companies/elevenlabs/preview
 /companies/gitlab/preview
 /companies/google/preview
@@ -113,6 +114,7 @@
 /companies/notion/preview
 /companies/openai/preview
 /companies/revolut/preview
+/companies/rippling/preview
 /companies/servicenow/preview
 /companies/shopee/preview
 /companies/spotify/preview
@@ -562,6 +564,7 @@
 /react/coding/react-contact-form-starter
 /react/coding/react-countdown-timer
 /react/coding/react-counter
+/react/coding/react-cursor-list-infinite-scroll
 /react/coding/react-dashboard-with-filters
 /react/coding/react-debounced-search
 /react/coding/react-debug-api-misuse
@@ -572,6 +575,7 @@
 /react/coding/react-drag-drop-board
 /react/coding/react-dynamic-counter-buttons
 /react/coding/react-dynamic-table
+/react/coding/react-endpoint-slider-comments-votes
 /react/coding/react-event-log-design-spec
 /react/coding/react-fetch-list-states
 /react/coding/react-file-explorer
@@ -589,6 +593,7 @@
 /react/coding/react-json-tree-viewer
 /react/coding/react-like-button
 /react/coding/react-listing-booking-widget
+/react/coding/react-live-delivery-tracking-sse
 /react/coding/react-live-task-list
 /react/coding/react-living-room-home
 /react/coding/react-looping-image-carousel
@@ -605,6 +610,7 @@
 /react/coding/react-poll-percentages
 /react/coding/react-progress-bar-thresholds
 /react/coding/react-role-aware-routes
+/react/coding/react-schema-form-submit
 /react/coding/react-select-compound-api
 /react/coding/react-shopping-cart
 /react/coding/react-snake-game

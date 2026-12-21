@@ -28,14 +28,14 @@ export interface PricingCounts {
 
 export const PRICING_COUNTS: PricingCounts = {
   "updatedMonth": "2026-12",
-  "companyGuides": 38,
+  "companyGuides": 40,
   "premiumRehearsals": 5,
   "areas": {
     "react": {
-      "total": 75,
+      "total": 79,
       "free": 11,
-      "premium": 64,
-      "premiumHard": 7
+      "premium": 68,
+      "premiumHard": 8
     },
     "angular": {
       "total": 27,

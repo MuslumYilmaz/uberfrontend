@@ -10431,6 +10431,30 @@
     "assetRef": "questions/react/coding.json#react-listing-booking-widget"
   },
   {
+    "id": "react-live-delivery-tracking-sse",
+    "family": "question",
+    "title": "Live Delivery Tracking over Server-Sent Events",
+    "route": "/react/coding/react-live-delivery-tracking-sse",
+    "tech": "react",
+    "difficulty": "hard",
+    "summary": "Build a live order tracker over Server-Sent Events in four milestones: a status timeline, the courier position with late events ignored, the connection states of an EventSource, and a stale-location warning, with no stream or timer left behind.",
+    "tags": [
+      "react",
+      "real-time",
+      "streams",
+      "effects",
+      "deduplication",
+      "timers",
+      "error-handling",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-live-delivery-tracking-sse"
+  },
+  {
     "id": "react-live-task-list",
     "family": "question",
     "title": "Live Task List over a Mock API",
@@ -10453,6 +10477,30 @@
     "updatedAt": "2026-11-28",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-live-task-list"
+  },
+  {
+    "id": "react-cursor-list-infinite-scroll",
+    "family": "question",
+    "title": "Load More, Then Infinite Scroll: a Cursor-Paged React List",
+    "route": "/react/coding/react-cursor-list-infinite-scroll",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a cursor-paged React list in three stages: the first page with loading, empty and error states, Load more without duplicates, then infinite scroll with one IntersectionObserver, no scroll listener and one request at a time.",
+    "tags": [
+      "react",
+      "pagination",
+      "infinite-scroll",
+      "intersection-observer",
+      "loading-states",
+      "error-handling",
+      "deduplication",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-cursor-list-infinite-scroll"
   },
   {
     "id": "react-memory-card-game",
@@ -10565,6 +10613,30 @@
     "updatedAt": "2026-11-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-order-book-socket-feed"
+  },
+  {
+    "id": "react-endpoint-slider-comments-votes",
+    "family": "question",
+    "title": "Photo Slider from an API, with Comments and Votes",
+    "route": "/react/coding/react-endpoint-slider-comments-votes",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a photo slider from an endpoint, then extend it with cached comments, optimistic posts, persisted likes, ranked comment votes and autoplay, and find the bug hidden in a given fetch helper.",
+    "tags": [
+      "react",
+      "images",
+      "fetch",
+      "error-handling",
+      "caching",
+      "local-storage",
+      "timers",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 75,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-endpoint-slider-comments-votes"
   },
   {
     "id": "react-accordion-faq",
@@ -10786,6 +10858,30 @@
     "updatedAt": "2026-01-30",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-filterable-user-list"
+  },
+  {
+    "id": "react-schema-form-submit",
+    "family": "question",
+    "title": "React Form from a Schema: Fields, Validation and Submit",
+    "route": "/react/coding/react-schema-form-submit",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Render a React form from a schema: one labelled control per field, validation on submit with accessible messages and focus on the first problem, typed values handed back, and a fresh start when the schema changes.",
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "controlled-inputs",
+      "accessibility",
+      "focus",
+      "dynamic-ui",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-16",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-schema-form-submit"
   },
   {
     "id": "react-like-button",

@@ -9451,6 +9451,360 @@
         }
       ]
     },
+    "doordash": {
+      "total": 9,
+      "rounds": [
+        {
+          "stage": "Technical phone screen",
+          "count": 4
+        },
+        {
+          "stage": "Onsite: feature coding",
+          "count": 1
+        },
+        {
+          "stage": "Onsite: domain knowledge",
+          "count": 1
+        },
+        {
+          "stage": "Onsite: system design",
+          "count": 2
+        },
+        {
+          "stage": "AI-assisted working session",
+          "count": 1
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-11",
+      "questions": [
+        {
+          "id": "render-images-from-an-api",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-12",
+          "newUntil": "2026-03-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "slider-from-an-endpoint",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 1,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-endpoint-slider-comments-votes",
+            "access": "premium"
+          },
+          "answerGuide": "endpoint-slider-screen"
+        },
+        {
+          "id": "product-card-grid-from-rest",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 1,
+          "latest": "2026-10",
+          "newUntil": "2026-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-dashboard-with-filters",
+            "access": "free"
+          },
+          "answerGuide": "product-card-grid-screen"
+        },
+        {
+          "id": "process-given-data-render-ui",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2022-09",
+          "newUntil": "2022-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-dashboard-with-filters",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "slider-with-comments-and-votes",
+          "round": "Onsite: feature coding",
+          "kind": "UI build",
+          "accounts": 3,
+          "banks": 2,
+          "latest": "2025-09",
+          "newUntil": "2025-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-endpoint-slider-comments-votes",
+            "access": "premium"
+          },
+          "answerGuide": "slider-onsite-extension"
+        },
+        {
+          "id": "project-deep-dive-client-data",
+          "round": "Onsite: domain knowledge",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-09",
+          "newUntil": "2025-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-state-management-redux",
+            "access": "free"
+          },
+          "answerGuide": "project-deep-dive-client-data"
+        },
+        {
+          "id": "food-feed-with-detail-modal",
+          "round": "Onsite: system design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-09",
+          "newUntil": "2025-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/news-feed-timeline",
+            "access": "premium"
+          },
+          "answerGuide": "food-feed-detail-modal"
+        },
+        {
+          "id": "messaging-design-from-partial-diagram",
+          "round": "Onsite: system design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 1,
+          "latest": "2025-11",
+          "newUntil": "2026-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/messaging-inbox-frontend",
+            "access": "premium"
+          },
+          "answerGuide": "messaging-design-partial-diagram"
+        },
+        {
+          "id": "live-delivery-tracking-sse",
+          "round": "AI-assisted working session",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-11",
+          "newUntil": "2027-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-live-delivery-tracking-sse",
+            "access": "premium"
+          },
+          "answerGuide": "delivery-tracking-ai-session"
+        },
+        {
+          "id": "product-cards-from-an-api",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": true,
+          "unlockable": false,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/css/coding/css-grid-card-gallery",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "product-catalog-with-cart",
+          "round": null,
+          "kind": "React build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/react/coding/react-shopping-cart",
+            "access": "premium"
+          },
+          "answerGuide": "catalog-cart-stale-search"
+        },
+        {
+          "id": "utility-css-without-framework",
+          "round": null,
+          "kind": "Web fundamentals",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/css/coding/css-flexbox-navbar",
+            "access": "free"
+          },
+          "answerGuide": "utility-css-system"
+        },
+        {
+          "id": "client-and-server-state-strategy",
+          "round": null,
+          "kind": "React concepts",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/system-design/offline-email-client",
+            "access": "free"
+          },
+          "answerGuide": "client-server-state-strategy"
+        },
+        {
+          "id": "sse-event-ui-with-ai-chat",
+          "round": null,
+          "kind": "React build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/react/coding/react-chat-streaming-ui",
+            "access": "premium"
+          },
+          "answerGuide": "sse-event-ui-replay"
+        },
+        {
+          "id": "entry-level-live-ui-component",
+          "round": "Technical phone screen",
+          "kind": "UI build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-03",
+          "newUntil": "2024-05-30",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/react/coding/react-todo-list",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "palindrome-after-one-deletion",
+          "round": null,
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-palindrome-check",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "weighted-shift-scheduling",
+          "round": null,
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": null,
+          "answerGuide": null
+        },
+        {
+          "id": "one-swap-makes-strings-equal",
+          "round": null,
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-arrays-equal",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "k-anagram-over-string-arrays",
+          "round": null,
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": false,
+          "unlockable": true,
+          "audience": "general",
+          "practice": {
+            "route": "/javascript/coding/js-valid-anagram",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "tree-path-sum-between-live-nodes",
+          "round": null,
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-06",
+          "newUntil": "2025-08-29",
+          "open": true,
+          "unlockable": false,
+          "audience": "general",
+          "practice": null,
+          "answerGuide": null
+        }
+      ]
+    },
     "elevenlabs": {
       "total": 12,
       "rounds": [
@@ -16121,6 +16475,392 @@
           "practice": {
             "route": "/javascript/trivia/js-mutability-vs-immutability",
             "access": "free"
+          },
+          "answerGuide": null
+        }
+      ]
+    },
+    "rippling": {
+      "total": 10,
+      "rounds": [
+        {
+          "stage": "Technical screen",
+          "count": 4
+        },
+        {
+          "stage": "Web fundamentals",
+          "count": 2
+        },
+        {
+          "stage": "Frontend system design",
+          "count": 2
+        },
+        {
+          "stage": "Algorithm round",
+          "count": 1
+        }
+      ],
+      "roundNotStated": 1,
+      "newestAccount": "2026-01",
+      "questions": [
+        {
+          "id": "pagination-and-promises-topics",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-promises-async-await",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "one-hour-list-screen",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-fetch-list-states",
+            "access": "free"
+          },
+          "answerGuide": "one-hour-list-screen"
+        },
+        {
+          "id": "load-more-then-infinite-scroll",
+          "round": "Technical screen",
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-cursor-list-infinite-scroll",
+            "access": "premium"
+          },
+          "answerGuide": "load-more-then-infinite-scroll"
+        },
+        {
+          "id": "dynamic-form-react",
+          "round": "Web fundamentals",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-schema-form-submit",
+            "access": "premium"
+          },
+          "answerGuide": "dynamic-form-react"
+        },
+        {
+          "id": "memoize-async-callbacks",
+          "round": "Technical screen",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-03",
+          "newUntil": "2025-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-memoize-async-callback",
+            "access": "premium"
+          },
+          "answerGuide": "memoize-async-callbacks"
+        },
+        {
+          "id": "kv-store-transactions",
+          "round": "Technical screen",
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 1,
+          "latest": "2024-06",
+          "newUntil": "2024-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-kv-store-transactions",
+            "access": "premium"
+          },
+          "answerGuide": "kv-store-transactions"
+        },
+        {
+          "id": "schema-form-web-fundamentals",
+          "round": "Web fundamentals",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-06",
+          "newUntil": "2024-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-schema-form-submit",
+            "access": "premium"
+          },
+          "answerGuide": "schema-form-web-fundamentals"
+        },
+        {
+          "id": "image-search-site-design",
+          "round": "Frontend system design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-06",
+          "newUntil": "2024-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/infinite-scroll-list",
+            "access": "free"
+          },
+          "answerGuide": "image-search-site-design"
+        },
+        {
+          "id": "currency-conversion",
+          "round": "Algorithm round",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-06",
+          "newUntil": "2024-08-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-currency-conversion-rates",
+            "access": "free"
+          },
+          "answerGuide": "currency-conversion"
+        },
+        {
+          "id": "image-marketplace-design",
+          "round": "Frontend system design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-05",
+          "newUntil": "2024-07-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/system-design/hotel-search-page-frontend",
+            "access": "premium"
+          },
+          "answerGuide": "image-marketplace-design"
+        },
+        {
+          "id": "concurrency-limited-task-runner",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/javascript/coding/js-concurrency-map-limit",
+            "access": "premium"
+          },
+          "answerGuide": "concurrency-limited-task-runner"
+        },
+        {
+          "id": "event-emitter",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": true,
+          "unlockable": false,
+          "audience": "question-bank",
+          "practice": null,
+          "answerGuide": null
+        },
+        {
+          "id": "throttle-by-hand",
+          "round": "Technical screen",
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/javascript/coding/js-throttle",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "flatten-nested-array",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/javascript/coding/js-flatten-depth",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "implement-bind",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": true,
+          "unlockable": false,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/javascript/coding/js-implement-bind",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "file-explorer-tree",
+          "round": null,
+          "kind": "UI build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/react/coding/react-file-explorer",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "schema-validator",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": true,
+          "unlockable": false,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/javascript/coding/js-validate-username",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "undoable-users-store",
+          "round": null,
+          "kind": "JavaScript",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/javascript/coding/js-text-editor-undo-redo",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "users-crud-screen",
+          "round": null,
+          "kind": "UI build",
+          "accounts": 0,
+          "banks": 1,
+          "latest": null,
+          "newUntil": null,
+          "open": false,
+          "unlockable": true,
+          "audience": "question-bank",
+          "practice": {
+            "route": "/react/coding/react-form-and-table",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "component-library-design",
+          "round": "Frontend system design",
+          "kind": "Frontend system design",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "audience": "early-career",
+          "practice": {
+            "route": "/system-design/component-design-system-architecture",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "react-hooks-feature",
+          "round": null,
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": true,
+          "unlockable": false,
+          "audience": "early-career",
+          "practice": {
+            "route": "/react/trivia/react-hooks-youve-used",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "code-review-exercise",
+          "round": null,
+          "kind": "Practical coding",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "audience": "early-career",
+          "practice": {
+            "route": "/javascript/debug/js-debug-spoken-prefix-review",
+            "access": "premium"
           },
           "answerGuide": null
         }

@@ -42,7 +42,7 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 64,
+      "react": 68,
       "angular": 23,
       "vue": 23,
       "javascript": 93,
@@ -217,6 +217,16 @@
       "access": "free",
       "minutes": 15
     },
+    "/companies/doordash/preview#doordash-round-values-and-hiring-manager": {
+      "id": "/companies/doordash/preview#doordash-round-values-and-hiring-manager",
+      "title": "Values questions and story drill",
+      "route": "/companies/doordash/preview",
+      "fragment": "doordash-round-values-and-hiring-manager",
+      "drill": true,
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
     "/companies/google/preview#google-round-googleyness": {
       "id": "/companies/google/preview#google-round-googleyness",
       "title": "Googleyness questions and story drill",
@@ -262,6 +272,16 @@
       "title": "What the Bar Raiser covers",
       "route": "/companies/revolut/preview",
       "fragment": "revolut-round-bar-raiser",
+      "kind": "guide",
+      "access": "free",
+      "minutes": 15
+    },
+    "/companies/rippling/preview#rippling-round-onsite-and-hiring-manager": {
+      "id": "/companies/rippling/preview#rippling-round-onsite-and-hiring-manager",
+      "title": "Hiring manager questions and story drill",
+      "route": "/companies/rippling/preview",
+      "fragment": "rippling-round-onsite-and-hiring-manager",
+      "drill": true,
       "kind": "guide",
       "access": "free",
       "minutes": 15
@@ -1437,6 +1457,19 @@
         "algo"
       ]
     },
+    "js-currency-conversion-rates": {
+      "id": "js-currency-conversion-rates",
+      "title": "Currency Conversion over a Rate Graph",
+      "route": "/javascript/coding/js-currency-conversion-rates",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 30,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-currency-to-cents": {
       "id": "js-currency-to-cents",
       "title": "Convert a Dollar String to Integer Cents by Hand",
@@ -1523,6 +1556,19 @@
       "tech": "javascript",
       "access": "premium",
       "minutes": 45,
+      "focus": [
+        "debug",
+        "js"
+      ]
+    },
+    "js-debug-missing-return-map-filter": {
+      "id": "js-debug-missing-return-map-filter",
+      "title": "Fix missing return in `map` / `filter`",
+      "route": "/javascript/debug/js-debug-missing-return-map-filter",
+      "kind": "debug",
+      "tech": "javascript",
+      "access": "free",
+      "minutes": 15,
       "focus": [
         "debug",
         "js"
@@ -2204,6 +2250,19 @@
         "js"
       ]
     },
+    "js-kv-store-transactions": {
+      "id": "js-kv-store-transactions",
+      "title": "Key-Value Store with Nested Transactions",
+      "route": "/javascript/coding/js-kv-store-transactions",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "algo",
+        "js"
+      ]
+    },
     "js-landing-and-meeting-times": {
       "id": "js-landing-and-meeting-times",
       "title": "Planes Stopped Before Landing and the Earliest Meeting Time",
@@ -2358,6 +2417,19 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "js-memoize-async-callback": {
+      "id": "js-memoize-async-callback",
+      "title": "Memoize an Async Function: Callbacks, Then Promises",
+      "route": "/javascript/coding/js-memoize-async-callback",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "js",
+        "algo"
       ]
     },
     "js-memoize-function": {
@@ -3499,6 +3571,18 @@
         "ui"
       ]
     },
+    "react-cursor-list-infinite-scroll": {
+      "id": "react-cursor-list-infinite-scroll",
+      "title": "Load More, Then Infinite Scroll: a Cursor-Paged React List",
+      "route": "/react/coding/react-cursor-list-infinite-scroll",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-dashboard-with-filters": {
       "id": "react-dashboard-with-filters",
       "title": "Camera Dashboard: Combined Filters, Empty State and a Responsive Grid",
@@ -3628,6 +3712,18 @@
         "ui"
       ],
       "family": "dynamic-table"
+    },
+    "react-endpoint-slider-comments-votes": {
+      "id": "react-endpoint-slider-comments-votes",
+      "title": "Photo Slider from an API, with Comments and Votes",
+      "route": "/react/coding/react-endpoint-slider-comments-votes",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 75,
+      "focus": [
+        "ui"
+      ]
     },
     "react-event-log-design-spec": {
       "id": "react-event-log-design-spec",
@@ -3869,6 +3965,18 @@
         "ui"
       ]
     },
+    "react-live-delivery-tracking-sse": {
+      "id": "react-live-delivery-tracking-sse",
+      "title": "Live Delivery Tracking over Server-Sent Events",
+      "route": "/react/coding/react-live-delivery-tracking-sse",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-live-task-list": {
       "id": "react-live-task-list",
       "title": "Live Task List over a Mock API",
@@ -4040,6 +4148,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-schema-form-submit": {
+      "id": "react-schema-form-submit",
+      "title": "React Form from a Schema: Fields, Validation and Submit",
+      "route": "/react/coding/react-schema-form-submit",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
       "focus": [
         "ui"
       ]
@@ -12454,6 +12574,271 @@
         }
       ]
     },
+    "doordash": {
+      "name": "DoorDash",
+      "signature": "Slider screen, extended onsite",
+      "framework": "react",
+      "aliases": [
+        "Door Dash"
+      ],
+      "checkedAt": "2026-12-15",
+      "sourceCount": 31,
+      "promptCount": 11,
+      "questionCount": 9,
+      "variants": [
+        {
+          "id": "main",
+          "title": "Experienced frontend roles, 2022 to 2026",
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "the accounts that give a level, E4 to E6"
+          },
+          "sourceCount": 22,
+          "newestReport": "2026-11",
+          "rounds": [
+            {
+              "id": "recruiter-call",
+              "name": "Recruiter call",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "Background and fit, and the technical screen is set up.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "technical-phone-screen",
+              "name": "Technical phone screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "About an hour on Zoom, 45 minutes of it a live fetch-and-render build in a browser CodeSandbox.",
+              "focus": [
+                "ui",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "onsite-feature-coding",
+              "name": "Onsite: feature coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "The screen's UI grows: comments and votes per image, or like and dislike buttons; 75 minutes in one account.",
+              "focus": [
+                "css",
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-domain-knowledge",
+              "name": "Onsite: domain knowledge",
+              "kinds": [
+                "people",
+                "coding"
+              ],
+              "note": "About an hour on a past project in depth, then client-side data, JavaScript, testing and optimization.",
+              "focus": [
+                "js",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-system-design",
+              "name": "Onsite: system design",
+              "kinds": [
+                "design"
+              ],
+              "note": "About an hour on a frontend product, with follow-ups that reach into the backend.",
+              "sources": [],
+              "years": [
+                "2022",
+                "2025"
+              ]
+            },
+            {
+              "id": "onsite-hiring-manager-and-values",
+              "name": "Onsite: hiring manager and values",
+              "kinds": [
+                "people"
+              ],
+              "note": "45 to 60 minutes of behavioural questions built on the values; officially a values round for all candidates.",
+              "focus": [
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2022",
+                "2024",
+                "2025",
+                "2026"
+              ]
+            },
+            {
+              "id": "ai-assisted-working-session",
+              "name": "AI-assisted working session",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Officially 60 minutes in your own IDE with an AI assistant; the one account is from a full-stack loop.",
+              "focus": [
+                "debug",
+                "ui",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2026"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-fetch-list-states",
+              "lead": true,
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-endpoint-slider-comments-votes",
+              "lead": true,
+              "rounds": [
+                "onsite-feature-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-state-management-redux",
+              "lead": true,
+              "rounds": [
+                "onsite-domain-knowledge"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "messaging-inbox-frontend",
+              "lead": true,
+              "rounds": [
+                "onsite-system-design"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/doordash/preview#doordash-round-values-and-hiring-manager",
+              "lead": true,
+              "rounds": [
+                "onsite-hiring-manager-and-values"
+              ]
+            },
+            {
+              "id": "react-live-delivery-tracking-sse",
+              "lead": true,
+              "rounds": [
+                "ai-assisted-working-session"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-debug-missing-return-map-filter",
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "css-grid-card-gallery",
+              "rounds": [
+                "technical-phone-screen"
+              ]
+            },
+            {
+              "id": "react-dashboard-with-filters",
+              "rounds": [
+                "technical-phone-screen"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "react-shopping-cart",
+              "rounds": [
+                "onsite-feature-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "css-flexbox-navbar",
+              "rounds": [
+                "onsite-feature-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "offline-email-client",
+              "rounds": [
+                "onsite-domain-knowledge"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "sse-vs-websocket-real-time",
+              "rounds": [
+                "ai-assisted-working-session"
+              ]
+            },
+            {
+              "id": "react-chat-streaming-ui",
+              "rounds": [
+                "ai-assisted-working-session"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "news-feed-timeline",
+              "prompt": true,
+              "rounds": [
+                "onsite-system-design"
+              ]
+            },
+            {
+              "id": "react-live-task-list"
+            },
+            {
+              "id": "js-valid-anagram"
+            },
+            {
+              "id": "js-palindrome-check"
+            }
+          ]
+        }
+      ]
+    },
     "elevenlabs": {
       "name": "ElevenLabs",
       "signature": "Timed coding assessment",
@@ -16540,6 +16925,253 @@
               "rounds": [
                 "hackerrank-assessment"
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "rippling": {
+      "name": "Rippling",
+      "signature": "Web fundamentals round",
+      "framework": "react",
+      "checkedAt": "2026-12-15",
+      "sourceCount": 19,
+      "promptCount": 10,
+      "questionCount": 10,
+      "variants": [
+        {
+          "id": "main",
+          "title": "Experienced frontend and frontend-leaning full-stack roles, 2024 to 2026",
+          "reported": {
+            "levels": [
+              "mid",
+              "senior"
+            ],
+            "who": "mid-level and senior engineers"
+          },
+          "sourceCount": 9,
+          "newestReport": "2025-10",
+          "rounds": [
+            {
+              "id": "recruiter-screen",
+              "name": "Recruiter screen",
+              "kinds": [
+                "recruiter"
+              ],
+              "note": "Officially the first step in Rippling's interview kit for all roles.",
+              "sources": [],
+              "years": [
+                "2024"
+              ]
+            },
+            {
+              "id": "technical-screen",
+              "name": "Technical screen",
+              "kinds": [
+                "coding"
+              ],
+              "note": "About an hour of pair programming: a React list that grows into infinite scroll, or a key-value store with transactions.",
+              "focus": [
+                "ui",
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "hiring-manager",
+              "name": "Hiring manager (departmental screen)",
+              "kinds": [
+                "people"
+              ],
+              "note": "Officially a talk with the hiring manager about the role, the team and the company.",
+              "focus": [
+                "algo",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "web-fundamentals",
+              "name": "Web fundamentals",
+              "kinds": [
+                "coding"
+              ],
+              "note": "An onsite React build in 2024 and 2025: a form whose fields come from data rather than from markup.",
+              "focus": [
+                "ui",
+                "concepts"
+              ],
+              "sources": [],
+              "years": [
+                "2024",
+                "2025"
+              ]
+            },
+            {
+              "id": "frontend-system-design",
+              "name": "Frontend system design",
+              "kinds": [
+                "design"
+              ],
+              "note": "Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.",
+              "sources": [],
+              "years": [
+                "2024"
+              ]
+            },
+            {
+              "id": "algorithm-round",
+              "name": "Algorithm round",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Officially two coding rounds, with a tip to work through about 50 algorithm problems beforehand.",
+              "focus": [
+                "algo"
+              ],
+              "sources": [],
+              "years": [
+                "2024"
+              ]
+            },
+            {
+              "id": "javascript-coding",
+              "name": "JavaScript coding",
+              "kinds": [
+                "coding"
+              ],
+              "note": "Where a loop asks for it, async utilities in plain JavaScript, such as a task runner with a concurrency limit.",
+              "focus": [
+                "js"
+              ],
+              "sources": [],
+              "years": [
+                "2025"
+              ]
+            }
+          ],
+          "tasks": [
+            {
+              "id": "react-cursor-list-infinite-scroll",
+              "lead": true,
+              "rounds": [
+                "technical-screen"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "/companies/rippling/preview#rippling-round-onsite-and-hiring-manager",
+              "lead": true,
+              "rounds": [
+                "hiring-manager"
+              ]
+            },
+            {
+              "id": "react-schema-form-submit",
+              "lead": true,
+              "rounds": [
+                "web-fundamentals"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "infinite-scroll-list",
+              "lead": true,
+              "rounds": [
+                "frontend-system-design"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-currency-conversion-rates",
+              "lead": true,
+              "rounds": [
+                "algorithm-round"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-concurrency-map-limit",
+              "lead": true,
+              "rounds": [
+                "javascript-coding"
+              ],
+              "prompt": true
+            },
+            {
+              "id": "js-throttle",
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "schema-driven-admin-forms",
+              "rounds": [
+                "web-fundamentals"
+              ]
+            },
+            {
+              "id": "js-flatten-depth",
+              "rounds": [
+                "javascript-coding"
+              ]
+            },
+            {
+              "id": "js-implement-bind",
+              "rounds": [
+                "javascript-coding"
+              ]
+            },
+            {
+              "id": "js-kv-store-transactions",
+              "prompt": true,
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "react-fetch-list-states",
+              "prompt": true,
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "js-memoize-async-callback",
+              "prompt": true,
+              "rounds": [
+                "technical-screen"
+              ]
+            },
+            {
+              "id": "hotel-search-page-frontend",
+              "prompt": true,
+              "rounds": [
+                "frontend-system-design"
+              ]
+            },
+            {
+              "id": "js-text-editor-undo-redo"
+            },
+            {
+              "id": "react-file-explorer"
+            },
+            {
+              "id": "js-debug-spoken-prefix-review"
+            },
+            {
+              "id": "react-form-and-table"
+            },
+            {
+              "id": "component-design-system-architecture"
             }
           ]
         }

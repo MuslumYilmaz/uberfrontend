@@ -12,6 +12,20 @@ describe('isUnlinkedSourceUrl', () => {
     expect(isUnlinkedSourceUrl('https://www.naukri.com/campus/career-guidance/x')).toBeFalse();
   });
 
+  it('drops the link for the prep lists and newsletters behind the Rippling and DoorDash guides, not for other newsletters', () => {
+    expect(isUnlinkedSourceUrl('https://www.frontendinterviewhandbook.com/companies/doordash-front-end-interview-questions#interview-process')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.fastprep.io/experience/x')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://devtools.tech/questions/x')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://devtoolstech.substack.com/p/x')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://learnersbucket.substack.com/p/x')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://roundz.substack.com/p/x')).toBeFalse();
+  });
+
+  it('drops the link for one listed forum thread and keeps the rest of that forum linked', () => {
+    expect(isUnlinkedSourceUrl('https://www.teamblind.com/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft')).toBeTrue();
+    expect(isUnlinkedSourceUrl('https://www.teamblind.com/post/doordash-front-end-onsite-interview-fkhr3pkb')).toBeFalse();
+  });
+
   it('keeps links to other publishers and tolerates missing or malformed URLs', () => {
     expect(isUnlinkedSourceUrl('https://www.jointaro.com/interviews/companies/meta/experiences/x/')).toBeFalse();
     expect(isUnlinkedSourceUrl('https://leetcode.com/discuss/post/123/')).toBeFalse();

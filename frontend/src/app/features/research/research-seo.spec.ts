@@ -14,7 +14,7 @@ describe('research-seo', () => {
     expect(meta.ogType).toBe('article');
     expect(article?.['headline']).toBe(ONPUSH_READINESS_REPORT.title);
     expect(article?.['url']).toBe(canonical);
-    expect(article?.['author']).toEqual({ '@type': 'Person', name: 'Müslim Yılmaz', url: 'https://github.com/MuslumYilmaz' });
+    expect(article?.['author']).toEqual({ '@type': 'Person', name: 'Müslüm Yılmaz', url: 'https://github.com/MuslumYilmaz' });
     expect(article?.['datePublished']).toBe(`${ONPUSH_READINESS_REPORT.publishedAt}T00:00:00.000Z`);
     expect(article?.['isBasedOn']).toBe('https://github.com/MuslumYilmaz/onpush-census');
   });

@@ -381,7 +381,7 @@ import { RouterModule } from '@angular/router';
 })
 export class PrivacyComponent {
   readonly companyName = 'FrontendAtlas';
-  readonly operatorName = 'Müslim Yılmaz';
+  readonly operatorName = 'Müslüm Yılmaz';
   readonly operatorLocation = 'Istanbul, Türkiye';
   readonly merchantOfRecord = 'Polar (Polar Software, Inc.)';
   /** Prefer a fixed, explicit date for compliance/versioning. */

@@ -9,10 +9,10 @@
 import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { GuideShellComponent } from '../../../shared/components/guide/guide-shell.component';
-import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-facts';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 
 @Component({
-    imports: [GuideShellComponent, RouterModule],
+    imports: [GuideShellComponent, RouterModule, EditorialBylineComponent],
     styles: `
     a {
       color: #4ea1ff;
@@ -214,7 +214,7 @@ import { PUBLIC_EDITORIAL_FACTS } from '../../../core/content/public-editorial-f
     [readerPromise]="readerPromise || undefined"
   >
     <div class="freshness" data-testid="coding-guide-freshness">
-      Last updated: June 2026 | Author: {{ editorialAuthor }}
+      Last updated: June 2026 | <app-editorial-byline></app-editorial-byline>
     </div>
 
     <p>
@@ -654,7 +654,6 @@ if (requestId !== latestRequestId) return;</code></pre>
   `
 })
 export class FeCodingArticle {
-  readonly editorialAuthor = PUBLIC_EDITORIAL_FACTS.author.name;
   @Input() prev: any[] | null = null;
   @Input() next: any[] | null = null;
   @Input() leftNav: any;

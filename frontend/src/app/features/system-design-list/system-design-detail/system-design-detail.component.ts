@@ -1,6 +1,6 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { PUBLIC_EDITORIAL_FACTS, publicEditorialAuthorSchema } from '../../../core/content/public-editorial-facts';
+import { publicEditorialAuthorSchema, publicEditorialEditorSchema } from '../../../core/content/public-editorial-facts';
 import {
   AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, PLATFORM_ID,
   QueryList, ViewChild, ViewChildren, WritableSignal, computed, effect, inject, signal
@@ -17,6 +17,7 @@ import { QuestionSourcesComponent } from '../../../shared/components/question-so
 import { buildQuestionSourceCitations } from '../../../core/utils/question-source-citations';
 import { normalizeQuestionSources } from '../../../core/utils/question-sources.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
+import { EditorialBylineComponent } from '../../../shared/components/editorial-byline/editorial-byline.component';
 import { FaDialogComponent } from '../../../shared/ui/dialog/fa-dialog.component';
 import { SEO_SUPPRESS_TOKEN } from '../../../core/services/seo-context';
 import { SeoService } from '../../../core/services/seo.service';
@@ -98,6 +99,7 @@ const DEFAULT_DETAIL_GUIDE_SLUGS: readonly SystemDesignGuideSlug[] = [
         QuestionSourcesComponent,
         FaButtonComponent,
         FaDialogComponent,
+        EditorialBylineComponent,
     ],
     templateUrl: './system-design-detail.component.html',
     styleUrls: ['./system-design-detail.component.css']
@@ -899,11 +901,8 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
       teaches,
       isAccessibleForFree: isContentAccessibleForFree(question.access),
       author: publicEditorialAuthorSchema(),
+      editor: publicEditorialEditorSchema(),
     };
-  }
-
-  private resolveAuthor(_q: SDQuestion): string {
-    return PUBLIC_EDITORIAL_FACTS.author.name;
   }
 
   private resolveDateIso(raw?: string): string | null {
@@ -925,11 +924,6 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
 
   private structuredDataImageUrl(): string {
     return this.seo.buildCanonicalUrl('/assets/images/frontend-atlas-logo.png');
-  }
-
-  authorLabel(q?: SDQuestion | null): string {
-    if (!q) return PUBLIC_EDITORIAL_FACTS.author.name;
-    return this.resolveAuthor(q);
   }
 
   updatedLabel(q?: SDQuestion | null): string | null {
@@ -987,6 +981,7 @@ export class SystemDesignDetailComponent implements OnInit, AfterViewInit, OnDes
       mainEntityOfPage: canonical,
       inLanguage: 'en',
       author: publicEditorialAuthorSchema(),
+      editor: publicEditorialEditorSchema(),
       publisher: {
         '@type': 'Organization',
         name: 'FrontendAtlas',

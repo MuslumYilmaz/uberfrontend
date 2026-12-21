@@ -9306,7 +9306,8 @@
       "openai",
       "intuit",
       "xai",
-      "elevenlabs"
+      "elevenlabs",
+      "doordash"
     ],
     "sources": [
       {
@@ -11660,6 +11661,8 @@
       "xai",
       "verkada",
       "airwallex",
+      "rippling",
+      "doordash",
       "coinbase"
     ],
     "sources": [
@@ -13551,7 +13554,8 @@
     "decisionGraphAsset": "assets/questions/react/decision-graphs/react-file-explorer.v1.json",
     "companies": [
       "walmart",
-      "anduril"
+      "anduril",
+      "rippling"
     ],
     "sources": [
       {
@@ -32791,6 +32795,7 @@
     ],
     "companies": [
       "openai",
+      "doordash",
       "coinbase"
     ],
     "sources": [
@@ -43726,7 +43731,8 @@
       "css"
     ],
     "companies": [
-      "verkada"
+      "verkada",
+      "doordash"
     ],
     "description": {
       "summary": "Build a camera dashboard in React whose four controlled filters combine: a name search, a status select, a site select and an Offline only checkbox. Show how many cameras match, an empty state with a Clear filters button, and a grid that drops from three columns to one on narrow screens. The checks set the filters and read the cards, the count and the grid's columns at two widths. A question bank lists a React dashboard with filters for a 2026 Verkada new-grad onsite; no candidate account confirms it. Concepts: react, forms, state, filtering, responsive layout.",
@@ -45545,6 +45551,7 @@
     "companies": [
       "booking-com",
       "bloomberg",
+      "rippling",
       "coinbase"
     ],
     "description": {
@@ -49451,6 +49458,10 @@
             "count": 48
           },
           {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
             "type": "waitForCount",
             "selector": ".board .cell[data-alive='true']",
             "count": 9
@@ -49732,6 +49743,10 @@
             "type": "waitForCount",
             "selector": ".board .cell",
             "count": 48
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
           },
           {
             "type": "waitForCount",
@@ -51169,6 +51184,10 @@
             "count": 48
           },
           {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
             "type": "expectAttribute",
             "selector": ".board .cell",
             "index": 0,
@@ -52502,6 +52521,3752 @@
     "seo": {
       "title": "React Watchlist Change Request: Search, Watch, Saved State",
       "description": "Extend a React watchlist in 35 minutes: search by symbol or name, Watch toggles passed as props, then a change request for watch order, Clear and saving."
+    }
+  },
+  {
+    "id": "react-schema-form-submit",
+    "title": "React Form from a Schema: Fields, Validation and Submit",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "forms",
+      "validation",
+      "controlled-inputs",
+      "accessibility",
+      "focus",
+      "dynamic-ui",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Write a SchemaForm component that takes a schema and an onSubmit callback. It renders one labelled control per field, checks every field on submit, shows accessible messages and moves focus to the first problem, and hands back the values in the schema's shape: numbers as numbers, checkboxes as booleans, empty optional fields left out. A new schema starts the form over. Concepts: react, controlled inputs, validation, accessibility, focus, derived state.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `Field`, `FormValues`, `WORKSHOP_SCHEMA`, `FEEDBACK_SCHEMA` and `App` are given. `App` renders `SchemaForm` with a schema and an `onSubmit`, switches schemas with the `.schema-switch` select, and shows `Submissions: N` in `.submit-count` and the last submitted object, with its keys sorted, in `.last-submit`. Fill in `SchemaForm`.",
+          "Task 1: render the fields in schema order, each in a `div.field` with a `label` tied to its control. Give each control the id `field-<name>`, such as `field-email`. Text, email and number fields are `input`s of that `type`; a textarea field is a `textarea`; a checkbox field is an `input type=\"checkbox\"`; a select field is a `select` whose first option is `Choose one`, with the value `\"\"`, followed by its `options`. Give the control of a required field `aria-required=\"true\"`. Start each control from its `defaultValue`, or empty (unchecked for a checkbox).",
+          "Task 2: the checks submit `form.schema-form` with a submit event, so handle the submit on the form, which keeps `noValidate`. Check every field, after trimming spaces at both ends of its value. An empty required field, or an unchecked required checkbox, gets `This field is required.`. A filled email needs text before one `@`, and after it a domain with a dot that has text on both sides, and no spaces anywhere; otherwise `Enter a valid email address.`. A filled number below `min` gets `Enter a number of at least <min>.`, and above `max` `Enter a number of at most <max>.`; `min` and `max` themselves are allowed. An empty optional field is fine.",
+          "For each invalid field, render the message in a `p.error` with the id `<control id>-error`, such as `field-email-error`, inside its `div.field`, and give the control `aria-invalid=\"true\"` and `aria-describedby` set to that id. Move focus to the first invalid field in schema order, and do not call `onSubmit`.",
+          "Task 3: show no message before the first submit. From the first submit on, each message follows its field as it changes: it updates, and it disappears when the field becomes valid.",
+          "Task 4: when every field is valid, call `onSubmit` once per submit with an object keyed by field name: numbers as numbers, checkboxes as `true` or `false`, other values as trimmed strings. Leave out an optional field that is empty; a checkbox is never left out.",
+          "Task 5: when `SchemaForm` receives a different `schema`, start over: the new fields with their defaults, no messages, and none until the next submit. `App` does not remount the form, so this is up to `SchemaForm`."
+        ],
+        "expectedBehavior": [
+          "Submitting the workshop form untouched shows four messages: Full name, Email, Track and the code of conduct are required. Seats starts at 1, which is valid.",
+          "Entering 6 seats and submitting shows Enter a number of at most 5. Changing it to 5 removes the message at once.",
+          "Ada Lovelace with spaces around it, ada@example.com, 2 seats, Backend, the newsletter unticked, the code of conduct ticked and no notes submits {\"email\":\"ada@example.com\",\"fullName\":\"Ada Lovelace\",\"newsletter\":false,\"seats\":2,\"terms\":true,\"track\":\"Backend\"}.",
+          "Switching to Feedback shows its five fields, How did you hear about us? set to Search, and no messages, even right after a failed submit of the workshop form."
+        ],
+        "implementationNotes": [
+          "The checks find controls by their ids, such as `#field-seats`, set values the way typing does, click checkboxes, submit `form.schema-form`, and read the `.field` labels, the messages by their ids, `aria-invalid`, the accessible description, the focused element, `.submit-count` and `.last-submit`.",
+          "An input of type number still gives its value as a string."
+        ],
+        "techFocus": [
+          "Controlled inputs",
+          "Validation and error messages",
+          "Accessible forms and focus",
+          "Resetting state when a prop changes"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "sf-render",
+        "name": "Renders one labelled control of the right kind per field, in schema order",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 0,
+            "text": "Full name",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 1,
+            "text": "Email",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 2,
+            "text": "Seats",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 3,
+            "text": "Track",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 4,
+            "text": "Notes",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 5,
+            "text": "Send me the newsletter",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 6,
+            "text": "I accept the code of conduct",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-fullName",
+            "attribute": "type",
+            "expected": "text"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-email",
+            "attribute": "type",
+            "expected": "email"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-seats",
+            "attribute": "type",
+            "expected": "number"
+          },
+          {
+            "type": "expectCount",
+            "selector": "select#field-track",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "textarea#field-notes",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-newsletter",
+            "attribute": "type",
+            "expected": "checkbox"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-terms",
+            "attribute": "type",
+            "expected": "checkbox"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-fullName"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-track"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-notes"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-email"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-seats"
+          },
+          {
+            "type": "expectLabelled",
+            "selector": "#field-newsletter"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form [aria-required=\"true\"]",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "sf-defaults",
+        "name": "Starts each control from its default, with Choose one first in a select",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-fullName",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-seats",
+            "value": "1"
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-track",
+            "value": ""
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-track option",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track option",
+            "index": 0,
+            "text": "Choose one"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track option",
+            "index": 1,
+            "text": "Frontend"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track option",
+            "index": 3,
+            "text": "Design"
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-newsletter",
+            "expected": true
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-terms",
+            "expected": false
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          }
+        ]
+      },
+      {
+        "id": "sf-required",
+        "name": "Submitting with empty required fields shows a message on each, marked invalid and described, and submits nothing",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "   "
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 4
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-fullName",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-fullName",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-email",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-email",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-track",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-track",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-terms",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          },
+          {
+            "type": "expectDescription",
+            "selector": "#field-terms",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-seats[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-notes[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          }
+        ]
+      },
+      {
+        "id": "sf-email",
+        "name": "An email needs text, one @ and a domain with a dot, without spaces",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Frontend"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada lovelace@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@exa mple.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example."
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@mail.example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-email[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
+          }
+        ]
+      },
+      {
+        "id": "sf-number",
+        "name": "A number must lie between min and max, both included",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Frontend"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "0"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-seats-error",
+            "text": "Enter a number of at least 1."
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "6"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-seats-error",
+            "text": "Enter a number of at most 5."
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 0"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "5"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": ""
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-seats-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "1"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 2"
+          }
+        ]
+      },
+      {
+        "id": "sf-focus",
+        "name": "Focus moves to the first invalid field in schema order",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "7"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-email"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-seats"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "2"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-track"
+          },
+          {
+            "type": "focus",
+            "selector": "#field-notes"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectFocused",
+            "selector": "#field-track"
+          }
+        ]
+      },
+      {
+        "id": "sf-live",
+        "name": "No message before the first submit, then each message follows its field",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "0"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-fullName[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "3"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-seats[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Design"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-track[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": ""
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-track-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-terms-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#field-terms[aria-invalid=\"true\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Frontend"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada@example.com"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": "ada"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-email-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-email",
+            "attribute": "aria-invalid",
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "sf-payload",
+        "name": "Submits once per submit with numbers, booleans, trimmed text and no empty optional fields",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "  Ada Lovelace  "
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-email",
+            "value": " ada@example.com "
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-track",
+            "value": "Backend"
+          },
+          {
+            "type": "click",
+            "selector": "#field-newsletter"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-notes",
+            "value": "   "
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".last-submit",
+            "text": "{\"email\":\"ada@example.com\",\"fullName\":\"Ada Lovelace\",\"newsletter\":false,\"seats\":2,\"terms\":true,\"track\":\"Backend\"}"
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-notes",
+            "value": "  Window seat, please  "
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-seats",
+            "value": "3"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": ".submit-count",
+            "text": "Submissions: 2"
+          },
+          {
+            "type": "expectText",
+            "selector": ".last-submit",
+            "text": "{\"email\":\"ada@example.com\",\"fullName\":\"Ada Lovelace\",\"newsletter\":false,\"notes\":\"Window seat, please\",\"seats\":3,\"terms\":true,\"track\":\"Backend\"}"
+          }
+        ]
+      },
+      {
+        "id": "sf-new-schema",
+        "name": "A new schema starts the form over with its own fields and defaults",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-fullName",
+            "value": "Ada"
+          },
+          {
+            "type": "click",
+            "selector": "#field-terms"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": ".schema-switch",
+            "value": "feedback"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 0,
+            "text": "Rating",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".schema-form .field label",
+            "index": 3,
+            "text": "How did you hear about us?",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-rating",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-source",
+            "value": "Search"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-source option",
+            "index": 0,
+            "text": "Choose one"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": "#field-source option",
+            "index": 0,
+            "attribute": "value",
+            "expected": ""
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-followUp",
+            "expected": false
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-rating-error",
+            "text": "This field is required."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-rating",
+            "value": "11"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-rating-error",
+            "text": "Enter a number of at most 10."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-contactEmail",
+            "value": "me"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-contactEmail-error",
+            "text": "Enter a valid email address."
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-contactEmail",
+            "value": ""
+          },
+          {
+            "type": "setValue",
+            "selector": "#field-rating",
+            "value": "7"
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".last-submit",
+            "text": "{\"followUp\":false,\"rating\":7,\"source\":\"Search\"}"
+          },
+          {
+            "type": "setValue",
+            "selector": ".schema-switch",
+            "value": "workshop"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".schema-form .field",
+            "count": 7
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-fullName",
+            "value": ""
+          },
+          {
+            "type": "expectValue",
+            "selector": "#field-seats",
+            "value": "1"
+          },
+          {
+            "type": "expectChecked",
+            "selector": "#field-terms",
+            "expected": false
+          },
+          {
+            "type": "expectCount",
+            "selector": ".schema-form .field p.error",
+            "count": 0
+          },
+          {
+            "type": "submit",
+            "selector": "form.schema-form"
+          },
+          {
+            "type": "expectText",
+            "selector": "#field-fullName-error",
+            "text": "This field is required."
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-schema-form-submit.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-schema-form-submit"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-schema-form-submit-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-schema-form-submit.v1.json",
+    "premiumPreview": {
+      "summary": "Render a React form from a schema: one labelled control per field, validation on submit with accessible messages and focus on the first problem, typed values handed back, and a fresh start when the schema changes.",
+      "learningOutcomes": [
+        "Keep a form's values in one state object keyed by field name.",
+        "Derive validation messages from the values instead of storing a second copy.",
+        "Wire messages to their controls with aria-invalid and aria-describedby, and move focus to the first problem.",
+        "Reset a component's state when a prop changes, without a remount."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "SchemaForm keeps two pieces of state: the values, keyed by field name, and whether the form has been submitted yet. Messages are not state: once the form has been submitted, render checks every field, so each message follows its field as it changes. Submit checks the same rules, focuses the first invalid control, and calls onSubmit only with a clean form, converting the strings the inputs hold into the schema's shape. The schema the state was built from is kept too, so a new schema resets everything during render.",
+      "approaches": [
+        {
+          "title": "Values in one object, messages derived, a reset when the schema changes",
+          "prose": "1. `initialValues` builds one entry per field: a boolean for a checkbox, otherwise the default as a string, or `''`. Every control is controlled from that object, and its id is `field-<name>`, so its `label` can point at it.\n2. `validateField` is the only place the rules live. It trims the value first, then checks required, then the email shape or the number's bounds, and returns a message or `null`.\n3. `submitted` turns messages on. While it is true, render runs `validateField` over every field, so a message changes or disappears on the keystroke that fixes the field. Before the first submit nothing is shown.\n4. Submit sets `submitted`, finds the first invalid field in schema order and focuses its control. Only when there is none does it call `onSubmit`, once, with `toPayload`: numbers through `Number`, checkboxes as booleans, trimmed text, and empty optional fields left out.\n5. Each message is a `p.error` with an id, and the control points at it with `aria-describedby` and carries `aria-invalid`, so a screen reader reads the message with the field.\n6. The form remembers the schema its state came from. When the prop is a different array, render sets the new schema, fresh values and `submitted: false` before anything is painted.\n\n**Follow-ups an interviewer asks**\n- A field shown only when another field has a given value: add a `showWhen` rule to the schema, skip hidden fields in validation and in the payload.\n- A repeated group, such as several attendees: a field type whose value is a list of value objects, each validated with the same function.\n- An async check, such as an email already in use: run it after the sync rules pass, and ignore an answer that arrives after the value changed again.\n- Server errors: map each field error from the response to the same message slot, and focus the first one.\n- 100 fields: keep each field's value in its own component or a store with selectors, so a keystroke re-renders one field instead of the whole form.",
+          "codeJs": "import React, { useState } from 'react';\nimport './App.css';\n\nexport type FieldType = 'text' | 'email' | 'number' | 'select' | 'checkbox' | 'textarea';\n\nexport interface Field {\n  name: string;\n  label: string;\n  type: FieldType;\n  required?: boolean;\n  /** number fields: the smallest and largest value allowed, both included. */\n  min?: number;\n  max?: number;\n  /** select fields: the choices, in order. */\n  options?: string[];\n  defaultValue?: string | number | boolean;\n}\n\n/** What onSubmit receives: numbers as numbers, checkboxes as booleans, other values as trimmed strings. */\nexport type FormValues = Record<string, string | number | boolean>;\n\n/** Given: the sign-up form of a made-up workshop. */\nexport const WORKSHOP_SCHEMA: Field[] = [\n  { name: 'fullName', label: 'Full name', type: 'text', required: true },\n  { name: 'email', label: 'Email', type: 'email', required: true },\n  { name: 'seats', label: 'Seats', type: 'number', required: true, min: 1, max: 5, defaultValue: 1 },\n  { name: 'track', label: 'Track', type: 'select', required: true, options: ['Frontend', 'Backend', 'Design'] },\n  { name: 'notes', label: 'Notes', type: 'textarea' },\n  { name: 'newsletter', label: 'Send me the newsletter', type: 'checkbox', defaultValue: true },\n  { name: 'terms', label: 'I accept the code of conduct', type: 'checkbox', required: true },\n];\n\n/** Given: a second schema, so you can see what a new schema does to the form. */\nexport const FEEDBACK_SCHEMA: Field[] = [\n  { name: 'rating', label: 'Rating', type: 'number', required: true, min: 1, max: 10 },\n  { name: 'comment', label: 'Comment', type: 'textarea' },\n  { name: 'contactEmail', label: 'Contact email', type: 'email' },\n  { name: 'source', label: 'How did you hear about us?', type: 'select', options: ['Friend', 'Search', 'Event'], defaultValue: 'Search' },\n  { name: 'followUp', label: 'You may contact me', type: 'checkbox' },\n];\n\ntype Values = Record<string, string | boolean>;\n\nconst REQUIRED = 'This field is required.';\nconst EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nconst controlId = (field: Field) => `field-${field.name}`;\n\nfunction initialValues(schema: Field[]): Values {\n  const values: Values = {};\n  for (const field of schema) {\n    values[field.name] = field.type === 'checkbox' ? field.defaultValue === true : field.defaultValue === undefined ? '' : String(field.defaultValue);\n  }\n  return values;\n}\n\nfunction validateField(field: Field, value: string | boolean): string | null {\n  if (field.type === 'checkbox') {\n    return field.required && value !== true ? REQUIRED : null;\n  }\n  const text = String(value).trim();\n  if (text === '') {\n    return field.required ? REQUIRED : null;\n  }\n  if (field.type === 'email' && !EMAIL.test(text)) {\n    return 'Enter a valid email address.';\n  }\n  if (field.type === 'number') {\n    const number = Number(text);\n    if (field.min !== undefined && number < field.min) {\n      return `Enter a number of at least ${field.min}.`;\n    }\n    if (field.max !== undefined && number > field.max) {\n      return `Enter a number of at most ${field.max}.`;\n    }\n  }\n  return null;\n}\n\nfunction toPayload(schema: Field[], values: Values): FormValues {\n  const payload: FormValues = {};\n  for (const field of schema) {\n    const value = values[field.name];\n    if (field.type === 'checkbox') {\n      payload[field.name] = value === true;\n      continue;\n    }\n    const text = String(value).trim();\n    if (text !== '') {\n      payload[field.name] = field.type === 'number' ? Number(text) : text;\n    }\n  }\n  return payload;\n}\n\nexport function SchemaForm({ schema, onSubmit }: { schema: Field[]; onSubmit: (values: FormValues) => void }) {\n  const [formSchema, setFormSchema] = useState(schema);\n  const [values, setValues] = useState<Values>(() => initialValues(schema));\n  const [submitted, setSubmitted] = useState(false);\n\n  // A new schema starts the form over, during render, so the old fields never show with the new schema.\n  if (formSchema !== schema) {\n    setFormSchema(schema);\n    setValues(initialValues(schema));\n    setSubmitted(false);\n  }\n\n  // Messages show only after the first submit, and from then on follow every edit.\n  const errors: Record<string, string> = {};\n  if (submitted) {\n    for (const field of schema) {\n      const message = validateField(field, values[field.name] ?? '');\n      if (message) errors[field.name] = message;\n    }\n  }\n\n  const setValue = (name: string, value: string | boolean) => setValues((current) => ({ ...current, [name]: value }));\n\n  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    setSubmitted(true);\n    const firstInvalid = schema.find((field) => validateField(field, values[field.name] ?? '') !== null);\n    if (firstInvalid) {\n      document.getElementById(controlId(firstInvalid))?.focus();\n      return;\n    }\n    onSubmit(toPayload(schema, values));\n  };\n\n  return (\n    <form className=\"schema-form\" noValidate onSubmit={handleSubmit}>\n      {schema.map((field) => {\n        const id = controlId(field);\n        const error = errors[field.name];\n        const shared = {\n          id,\n          'aria-required': field.required ? true : undefined,\n          'aria-invalid': error ? true : undefined,\n          'aria-describedby': error ? `${id}-error` : undefined,\n        };\n        const value = values[field.name] ?? '';\n        let control: React.ReactNode;\n        if (field.type === 'checkbox') {\n          control = <input {...shared} type=\"checkbox\" checked={value === true} onChange={(event) => setValue(field.name, event.target.checked)} />;\n        } else if (field.type === 'select') {\n          control = (\n            <select {...shared} value={String(value)} onChange={(event) => setValue(field.name, event.target.value)}>\n              <option value=\"\">Choose one</option>\n              {(field.options ?? []).map((option) => (\n                <option key={option} value={option}>\n                  {option}\n                </option>\n              ))}\n            </select>\n          );\n        } else if (field.type === 'textarea') {\n          control = <textarea {...shared} value={String(value)} onChange={(event) => setValue(field.name, event.target.value)} />;\n        } else {\n          control = (\n            <input\n              {...shared}\n              type={field.type}\n              min={field.min}\n              max={field.max}\n              value={String(value)}\n              onChange={(event) => setValue(field.name, event.target.value)}\n            />\n          );\n        }\n        return (\n          <div className={`field field-${field.type}`} key={field.name}>\n            {field.type === 'checkbox' ? (\n              <>\n                {control}\n                <label htmlFor={id}>{field.label}</label>\n              </>\n            ) : (\n              <>\n                <label htmlFor={id}>{field.label}</label>\n                {control}\n              </>\n            )}\n            {error && (\n              <p className=\"error\" id={`${id}-error`}>\n                {error}\n              </p>\n            )}\n          </div>\n        );\n      })}\n      <button type=\"submit\" className=\"submit\">\n        Submit\n      </button>\n    </form>\n  );\n}\n\n/** Given: switches between the two schemas and shows what SchemaForm submitted, with its keys sorted. */\nexport default function App() {\n  const [schemaName, setSchemaName] = useState<'workshop' | 'feedback'>('workshop');\n  const [submissions, setSubmissions] = useState<FormValues[]>([]);\n  const schema = schemaName === 'workshop' ? WORKSHOP_SCHEMA : FEEDBACK_SCHEMA;\n  const last = submissions[submissions.length - 1];\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Forms from a schema</h1>\n        <label className=\"schema-label\">\n          Form\n          <select className=\"schema-switch\" value={schemaName} onChange={(event) => setSchemaName(event.target.value as 'workshop' | 'feedback')}>\n            <option value=\"workshop\">Workshop sign-up</option>\n            <option value=\"feedback\">Feedback</option>\n          </select>\n        </label>\n      </header>\n      <SchemaForm schema={schema} onSubmit={(values) => setSubmissions((list) => [...list, values])} />\n      <section className=\"submissions\" aria-label=\"Submissions\">\n        <p className=\"submit-count\">Submissions: {submissions.length}</p>\n        <pre className=\"last-submit\">{last ? JSON.stringify(last, Object.keys(last).sort()) : 'Nothing submitted yet'}</pre>\n      </section>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "companies": [
+      "rippling"
+    ],
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Form from a Schema: Validation, Focus and Submit",
+      "description": "Render a React form from a schema: labelled controls, validation on submit with accessible messages, focus on the first error, typed values, reset on a new schema."
+    }
+  },
+  {
+    "id": "react-cursor-list-infinite-scroll",
+    "title": "Load More, Then Infinite Scroll: a Cursor-Paged React List",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "pagination",
+      "infinite-scroll",
+      "intersection-observer",
+      "loading-states",
+      "error-handling",
+      "deduplication",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build CursorList, a React list fed by an API paged by cursor, in three stages: the first page with its loading, empty and error states; a Load more button that adds the next page without showing anyone twice; then infinite scroll driven by an IntersectionObserver, with no scroll listener, one request at a time and a clean unmount. Concepts: react, pagination, intersection observer, effects.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. The given code is the code you start from, so read it first. `createFeedApi` makes a fake server whose `fetchItems(cursor)` resolves after 200 to 350 ms with `{ items, nextCursor }`, where each item is `{ id, title }` and `nextCursor` is `null` on the last page. The first page needs the exported `START_CURSOR`, and an unknown cursor rejects. `App` switches scenarios with the `.scenario` select, which mounts a new list, and shows a test panel. Fill in `CursorList`.",
+          "The preview replaces `IntersectionObserver` with a given stand-in, because a preview frame does not scroll the way a page does. Use it as you would use the real one. Soon after `observe()` it reports each element once as not intersecting, as the real one does; after that it reports only when you press a panel button: Reach the end (every observed element intersects), Reach the end twice (the same report twice in a row) or Leave the end (none intersects). The panel also shows the requests in order, the most requests in flight at once, how many elements are observed, and how many scroll, wheel or resize listeners were added.",
+          "Task 1: when CursorList mounts, request the first page with `START_CURSOR`, once. While a request runs, show `Loading…` in a `p.loading`. Render the people in a `ul.items`, one `li.item` per person with the title as its only text, in API order. If the first page is empty and there is no next page, show `No people yet.` in a `p.empty`. If a request fails, show `Could not load people.` in a `p.error` with a `button.retry` that requests the same cursor again; the people already shown stay.",
+          "Task 2: once the first page is shown, render a `button.load-more` labelled Load more that requests `nextCursor` and adds the new people after the others. Disable it while a request runs. After the last page, replace it with `You have reached the end.` in a `p.end`. Pages can overlap: show a person whose id is already on the list only once, where they first appeared.",
+          "Task 3: add infinite scroll. While there is a next page, render a sentinel element after the last person, watch it with one `IntersectionObserver`, and request the next page when it intersects. Add no `scroll`, `wheel` or `resize` listener, and no `onScroll` prop. Keep Load more as a fallback. Never have more than one request in flight, even when the observer reports twice in a row. When the list unmounts, disconnect the observer."
+        ],
+        "expectedBehavior": [
+          "In Normal, the list shows Ada to Eli, then Load more. Load more requests mango, the nextCursor of the first page, and adds Fay to Jun.",
+          "The third page starts with Jun again and also lists Hana in its middle: the list shows each of them once and grows to 14 people, then 16, then shows You have reached the end.",
+          "In Second page fails once, Load more shows Could not load people. under the first five people; Retry requests mango again and adds the next five.",
+          "Reach the end twice sends one request. Hide the list makes Observed 0, and Reach the end then requests nothing."
+        ],
+        "implementationNotes": [
+          "The checks read `.item`, `.loading`, `.empty`, `.error`, `.end` and whether `.load-more` is disabled, click `.load-more`, `.retry` and the panel buttons, switch `.scenario`, and read the panel lines `.request-log`, `.max-in-flight`, `.observed-count` and `.listener-count`.",
+          "The observer is created once, and its callback runs much later, after the list has changed, sometimes twice in the same moment and sometimes while a Load more request runs."
+        ],
+        "techFocus": [
+          "Cursor-based pagination",
+          "IntersectionObserver instead of scroll listeners",
+          "One request in flight",
+          "Effect cleanup"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "cl-first-page",
+        "name": "Requests the first page once with START_CURSOR, shows Loading… and then the people in API order",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".cursor-list .loading",
+            "text": "Loading…",
+            "timeoutMs": 250
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .loading",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 0,
+            "text": "Ada"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 1,
+            "text": "Ben"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 4,
+            "text": "Eli"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .empty",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .error",
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
+          }
+        ]
+      },
+      {
+        "id": "cl-empty",
+        "name": "Shows No people yet. for an empty first page, without Load more",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "empty"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".cursor-list .empty",
+            "text": "No people yet.",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .item",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .load-more",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .end",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .loading",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
+          }
+        ]
+      },
+      {
+        "id": "cl-error-retry",
+        "name": "A failed page shows Could not load people. and a Retry for the same cursor, keeping the people shown",
+        "steps": [
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "down"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".cursor-list .error",
+            "text": "Could not load people.",
+            "match": "contains",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .item",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .retry"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, start"
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "flaky"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".cursor-list .error",
+            "text": "Could not load people.",
+            "match": "contains",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .item",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango"
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .retry"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 10,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .error",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, mango"
+          }
+        ]
+      },
+      {
+        "id": "cl-load-more",
+        "name": "Load more asks for nextCursor, is disabled while it waits, and adds the next page after the others",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".cursor-list .load-more",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".cursor-list .load-more",
+            "disabled": true
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 10,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 0,
+            "text": "Ada"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 5,
+            "text": "Fay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 9,
+            "text": "Jun"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".cursor-list .load-more",
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": "cl-end",
+        "name": "After the last page, Load more gives way to You have reached the end. and nothing is observed any more",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .end",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive, pecan",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .load-more",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .end",
+            "text": "You have reached the end."
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 0",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive, pecan"
+          }
+        ]
+      },
+      {
+        "id": "cl-dedupe",
+        "name": "A person on two pages is shown once, where they first appeared",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 10,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list .item",
+            "count": 14
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 7,
+            "text": "Hana"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 9,
+            "text": "Jun"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 10,
+            "text": "Kai"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 11,
+            "text": "Lea"
+          },
+          {
+            "type": "expectText",
+            "selector": ".cursor-list .item",
+            "index": 13,
+            "text": "Nia"
+          }
+        ]
+      },
+      {
+        "id": "cl-no-listeners",
+        "name": "Loads pages without adding a scroll, wheel or resize listener",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 10,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".listener-count",
+            "text": "Scroll listeners added: 0"
+          }
+        ]
+      },
+      {
+        "id": "cl-observer",
+        "name": "One observer watches one sentinel and loads the next page when it intersects, not when it leaves",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
+          },
+          {
+            "type": "click",
+            "selector": ".leave-end"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 10,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive",
+            "timeoutMs": 1000
+          }
+        ]
+      },
+      {
+        "id": "cl-one-in-flight",
+        "name": "Keeps one request in flight: during the first page, when the observer reports twice in a row, and when it reports during Load more",
+        "steps": [
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".cursor-list .load-more"
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end-twice"
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start, mango, olive, pecan"
+          },
+          {
+            "type": "expectText",
+            "selector": ".max-in-flight",
+            "text": "Most requests at once: 1"
+          }
+        ]
+      },
+      {
+        "id": "cl-unmount",
+        "name": "Disconnects the observer when the list goes away, so a later report loads nothing",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".cursor-list .item",
+            "count": 5,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 1",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".toggle-list"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".cursor-list",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".observed-count",
+            "text": "Observed: 0",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".reach-end"
+          },
+          {
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log",
+            "text": "Requests: start"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-cursor-list-infinite-scroll.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-cursor-list-infinite-scroll"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-cursor-list-infinite-scroll-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-cursor-list-infinite-scroll.v1.json",
+    "premiumPreview": {
+      "summary": "Build a cursor-paged React list in three stages: the first page with loading, empty and error states, Load more without duplicates, then infinite scroll with one IntersectionObserver, no scroll listener and one request at a time.",
+      "learningOutcomes": [
+        "Page through an API by cursor, including the cursor the first request needs.",
+        "Keep one request in flight with a ref, which a second report in the same moment can already see.",
+        "Replace a scroll listener with an IntersectionObserver on a sentinel, and disconnect it on unmount.",
+        "Merge overlapping pages by id without losing the order people first appeared in."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "CursorList keeps the people, the next cursor and a status in state. One load function requests a cursor, guarded by a ref so that only one request runs at a time, and on success merges the page by id and moves the cursor on. The first page, Load more, Retry and the observer all go through it. The observer watches a sentinel after the last person while there is a next page, reads the cursor from a ref so it never acts on an old one, and is disconnected by its effect cleanup.",
+      "approaches": [
+        {
+          "title": "One guarded load function, a sentinel watched by one observer",
+          "prose": "1. State holds the people, `nextCursor` and a status of loading, ready or failed. `nextCursor` starts at `START_CURSOR`, so the first request and a Retry of a failed first page are the same call as any later page.\n2. `load(cursor)` returns at once while `busy.current` is true. A ref changes the moment it is set, so a second report in the same event already sees it; state would still read the old value until the next render.\n3. On success it merges the page with `appendNew`, which skips ids already on the list, so a person on two pages stays where they first appeared. It also moves `cursorRef` and `nextCursor` to the page's `nextCursor`. On failure it only sets the status, so the people stay and Retry asks for the same cursor.\n4. While there is a next page a sentinel `div` sits after the list. An effect that depends on `hasMore` creates one observer for it, and its callback loads only when an entry is intersecting. The callback reads the cursor from a ref, because it was created in an earlier render.\n5. The effect returns `observer.disconnect()`. It runs when the last page removes the sentinel and when the list unmounts, so nothing is left watching. `mounted` stops a late answer from setting state after unmount.\n6. Load more stays as a fallback for keyboard users and for anyone whose screen is too tall to scroll.\n\n**Follow-ups an interviewer asks**\n- The scroll-listener version: a throttled handler that measures the sentinel on every scroll. The observer moves that work off the main thread and fires only when the answer changes.\n- Loading earlier with `rootMargin: '200px'`, so the next page arrives before the user reaches the end.\n- Pulling the logic into a `useCursorList(fetchPage)` hook that returns the people, the status and `loadMore`.\n- Coming back to the list: keep the pages and the scroll position in a cache keyed by the query, and restore both.\n- Thousands of rows: virtualize the list so only the visible rows are in the DOM.",
+          "codeJs": "import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport interface Item {\n  id: string;\n  title: string;\n}\n\nexport interface Page {\n  items: Item[];\n  /** The cursor of the page after this one, or null when this is the last page. */\n  nextCursor: string | null;\n}\n\nexport interface FeedApi {\n  /** Resolves with the page that starts at cursor. The first page needs START_CURSOR; an unknown cursor rejects. */\n  fetchItems(cursor: string): Promise<Page>;\n}\n\n/** The cursor of the first page. */\nexport const START_CURSOR = 'start';\n\nexport type Scenario = 'normal' | 'empty' | 'down' | 'flaky';\n\nconst PEOPLE = ['Ada', 'Ben', 'Chen', 'Dee', 'Eli', 'Fay', 'Gus', 'Hana', 'Ivo', 'Jun', 'Kai', 'Lea', 'Mo', 'Nia', 'Omar', 'Pia'];\nconst person = (n: number): Item => ({ id: `p${n}`, title: PEOPLE[n - 1] });\nconst range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => person(from + i));\n\n/**\n * The pages, by cursor. A cursor is a name the server picks, so only nextCursor tells you the next one. The third page\n * repeats two people of the second, at its start and in its middle, as pages of a live list can.\n */\nconst PAGES: Record<string, Page & { ms: number }> = {\n  [START_CURSOR]: { items: range(1, 5), nextCursor: 'mango', ms: 300 },\n  mango: { items: range(6, 10), nextCursor: 'olive', ms: 250 },\n  olive: { items: [person(10), person(11), person(8), ...range(12, 14)], nextCursor: 'pecan', ms: 350 },\n  pecan: { items: range(15, 16), nextCursor: null, ms: 200 },\n};\n\n/** Given: what the panel shows. Nothing in your code needs to read or write it. */\ninterface Stats {\n  requests: string[];\n  inFlight: number;\n  maxInFlight: number;\n  scrollListeners: number;\n  observed: number;\n}\n\ntype Spy = { stats: Stats; version: number; listeners: Set<() => void>; observers: Set<FakeIntersectionObserver> };\nconst spyWindow = window as unknown as { __cursorListSpy?: Spy };\nconst spy: Spy = (spyWindow.__cursorListSpy ??= {\n  stats: { requests: [], inFlight: 0, maxInFlight: 0, scrollListeners: 0, observed: 0 },\n  version: 0,\n  listeners: new Set(),\n  observers: new Set(),\n});\n// A preview that keeps its window between edits runs this file again: each run starts from zero.\nspy.stats = { requests: [], inFlight: 0, maxInFlight: 0, scrollListeners: 0, observed: 0 };\nspy.observers.clear();\n\nfunction changed() {\n  spy.version += 1;\n  spy.listeners.forEach((listener) => listener());\n}\n\n/**\n * Given: a fake server for one scenario. Each request takes the page's own time, from 200 to 350 ms. Down fails the\n * first request for the first page, and Flaky fails the first request for the second page; both work on a retry.\n */\nexport function createFeedApi(scenario: Scenario): FeedApi {\n  const failOnce = new Set(scenario === 'down' ? [START_CURSOR] : scenario === 'flaky' ? ['mango'] : []);\n  spy.stats = { ...spy.stats, requests: [], inFlight: 0, maxInFlight: 0 };\n  return {\n    fetchItems(cursor) {\n      const stats = spy.stats;\n      stats.requests.push(cursor);\n      stats.inFlight += 1;\n      stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);\n      changed();\n      const page = scenario === 'empty' && cursor === START_CURSOR ? { items: [], nextCursor: null, ms: 300 } : PAGES[cursor];\n      return new Promise((resolve, reject) => {\n        window.setTimeout(\n          () => {\n            stats.inFlight -= 1;\n            changed();\n            if (!page) reject(new Error(`Unknown cursor: ${cursor}`));\n            else if (failOnce.delete(cursor)) reject(new Error('Request failed'));\n            else resolve({ items: page.items.map((item) => ({ ...item })), nextCursor: page.nextCursor });\n          },\n          page ? page.ms : 100,\n        );\n      });\n    },\n  };\n}\n\n/**\n * Given: this preview replaces IntersectionObserver with a stand-in, because a preview frame does not scroll the way a\n * page does. It is used exactly like the real one. Like the real one, it reports each element once soon after\n * observe(), as not intersecting here. After that it reports only when you press Reach the end (every observed\n * element intersects), Reach the end twice (the same report twice in a row) or Leave the end (none intersects).\n */\nclass FakeIntersectionObserver {\n  readonly root = null;\n  readonly rootMargin: string;\n  readonly thresholds: ReadonlyArray<number>;\n  private readonly callback: IntersectionObserverCallback;\n  private readonly targets = new Set<Element>();\n\n  constructor(callback: IntersectionObserverCallback, options: IntersectionObserverInit = {}) {\n    this.callback = callback;\n    this.rootMargin = options.rootMargin ?? '0px';\n    this.thresholds = ([] as number[]).concat(options.threshold ?? 0);\n    spy.observers.add(this);\n  }\n\n  observe(target: Element) {\n    if (this.targets.has(target)) return;\n    this.targets.add(target);\n    countObserved();\n    queueMicrotask(() => {\n      if (this.targets.has(target)) this.callback([entry(target, false)], this as unknown as IntersectionObserver);\n    });\n  }\n\n  unobserve(target: Element) {\n    this.targets.delete(target);\n    countObserved();\n  }\n\n  disconnect() {\n    this.targets.clear();\n    countObserved();\n  }\n\n  takeRecords(): IntersectionObserverEntry[] {\n    return [];\n  }\n\n  report(isIntersecting: boolean) {\n    if (this.targets.size === 0) return;\n    this.callback(\n      [...this.targets].map((target) => entry(target, isIntersecting)),\n      this as unknown as IntersectionObserver,\n    );\n  }\n\n  get size() {\n    return this.targets.size;\n  }\n}\n\nfunction entry(target: Element, isIntersecting: boolean): IntersectionObserverEntry {\n  const box = target.getBoundingClientRect();\n  return {\n    target,\n    isIntersecting,\n    intersectionRatio: isIntersecting ? 1 : 0,\n    boundingClientRect: box,\n    intersectionRect: isIntersecting ? box : new DOMRect(),\n    rootBounds: null,\n    time: performance.now(),\n  };\n}\n\nfunction countObserved() {\n  spy.stats.observed = [...spy.observers].reduce((sum, observer) => sum + observer.size, 0);\n  changed();\n}\n\nfunction reportAll(isIntersecting: boolean) {\n  spy.observers.forEach((observer) => observer.report(isIntersecting));\n}\n\n(window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = FakeIntersectionObserver;\n\n/**\n * Given: counts every scroll, wheel or resize listener added from now on, on window, on document or on any element,\n * outside React's own root.\n */\ntype AddListener = (type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions) => void;\nconst spyState = window as unknown as { __cursorListSpied?: true; __cursorListInside?: boolean };\nfunction spied(add: AddListener, fixedTarget?: EventTarget): AddListener {\n  return function (this: EventTarget, type, listener, options) {\n    const target = fixedTarget ?? this;\n    if (!spyState.__cursorListInside && (type === 'scroll' || type === 'wheel' || type === 'resize') && target !== document.getElementById('root')) {\n      spy.stats.scrollListeners += 1;\n      changed();\n    }\n    const outer = spyState.__cursorListInside;\n    spyState.__cursorListInside = true;\n    try {\n      return add.call(target, type, listener, options);\n    } finally {\n      spyState.__cursorListInside = outer;\n    }\n  };\n}\nif (!spyState.__cursorListSpied) {\n  spyState.__cursorListSpied = true;\n  EventTarget.prototype.addEventListener = spied(EventTarget.prototype.addEventListener);\n  // A preview may give window and document their own addEventListener; those are watched too.\n  for (const target of [window, document] as EventTarget[]) {\n    if (Object.prototype.hasOwnProperty.call(target, 'addEventListener')) target.addEventListener = spied(target.addEventListener, target);\n  }\n}\n\nconst subscribe = (listener: () => void) => {\n  spy.listeners.add(listener);\n  return () => {\n    spy.listeners.delete(listener);\n  };\n};\nconst readVersion = () => spy.version;\n\ntype Status = 'loading' | 'ready' | 'failed';\n\n/** Adds the people of a page who are not on the list yet, each where they first appeared. */\nfunction appendNew(current: Item[], incoming: Item[]): Item[] {\n  const seen = new Set(current.map((item) => item.id));\n  const added = incoming.filter((item) => {\n    if (seen.has(item.id)) return false;\n    seen.add(item.id);\n    return true;\n  });\n  return added.length > 0 ? [...current, ...added] : current;\n}\n\nexport function CursorList({ api }: { api: FeedApi }) {\n  const [items, setItems] = useState<Item[]>([]);\n  const [nextCursor, setNextCursor] = useState<string | null>(START_CURSOR);\n  const [status, setStatus] = useState<Status>('loading');\n  const busy = useRef(false);\n  const mounted = useRef(true);\n  const cursorRef = useRef<string | null>(START_CURSOR);\n  const sentinel = useRef<HTMLDivElement>(null);\n\n  const load = useCallback(\n    (cursor: string) => {\n      if (busy.current) return;\n      busy.current = true;\n      setStatus('loading');\n      api.fetchItems(cursor).then(\n        (page) => {\n          busy.current = false;\n          if (!mounted.current) return;\n          cursorRef.current = page.nextCursor;\n          setItems((current) => appendNew(current, page.items));\n          setNextCursor(page.nextCursor);\n          setStatus('ready');\n        },\n        () => {\n          busy.current = false;\n          if (!mounted.current) return;\n          setStatus('failed');\n        },\n      );\n    },\n    [api],\n  );\n\n  useEffect(() => {\n    mounted.current = true;\n    load(START_CURSOR);\n    return () => {\n      mounted.current = false;\n    };\n  }, [load]);\n\n  const hasMore = nextCursor !== null;\n  useEffect(() => {\n    const target = sentinel.current;\n    if (!hasMore || !target) return undefined;\n    const observer = new IntersectionObserver(\n      (entries) => {\n        const cursor = cursorRef.current;\n        if (cursor !== null && entries.some((entry) => entry.isIntersecting)) load(cursor);\n      },\n      { rootMargin: '200px' },\n    );\n    observer.observe(target);\n    return () => observer.disconnect();\n  }, [hasMore, load]);\n\n  const loadNext = () => {\n    if (nextCursor !== null) load(nextCursor);\n  };\n\n  return (\n    <section className=\"cursor-list\" aria-label=\"People\">\n      <ul className=\"items\">\n        {items.map((item) => (\n          <li key={item.id} className=\"item\">\n            {item.title}\n          </li>\n        ))}\n      </ul>\n      {hasMore && <div ref={sentinel} className=\"sentinel\" aria-hidden=\"true\" />}\n      {status === 'loading' && (\n        <p className=\"loading\" role=\"status\">\n          Loading…\n        </p>\n      )}\n      {status === 'failed' && (\n        <div className=\"load-failed\" role=\"alert\">\n          <p className=\"error\">Could not load people.</p>\n          <button type=\"button\" className=\"retry\" onClick={loadNext}>\n            Retry\n          </button>\n        </div>\n      )}\n      {status !== 'failed' && hasMore && items.length > 0 && (\n        <button type=\"button\" className=\"load-more\" onClick={loadNext} disabled={status === 'loading'}>\n          Load more\n        </button>\n      )}\n      {status === 'ready' && !hasMore && items.length > 0 && <p className=\"end\">You have reached the end.</p>}\n      {status === 'ready' && !hasMore && items.length === 0 && <p className=\"empty\">No people yet.</p>}\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['normal', 'Normal'],\n  ['empty', 'No people'],\n  ['down', 'First page fails once'],\n  ['flaky', 'Second page fails once'],\n];\n\n/**\n * Given: the scenario switch, the buttons that drive the observer stand-in, and a panel that shows the requests, the\n * most requests in flight at once, how many elements are observed, and how many scroll listeners were added. Each\n * scenario gets a new server and a new list; Hide the list unmounts CursorList.\n */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  const [shown, setShown] = useState(true);\n  const api = useMemo(() => createFeedApi(scenario), [scenario]);\n  useSyncExternalStore(subscribe, readVersion);\n  const { requests, maxInFlight, observed, scrollListeners } = spy.stats;\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Team directory</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select className=\"scenario\" value={scenario} onChange={(event) => setScenario(event.target.value as Scenario)}>\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <section className=\"panel\" aria-label=\"Test panel\">\n        <div className=\"panel-buttons\">\n          <button type=\"button\" className=\"reach-end\" onClick={() => reportAll(true)}>\n            Reach the end\n          </button>\n          <button\n            type=\"button\"\n            className=\"reach-end-twice\"\n            onClick={() => {\n              reportAll(true);\n              reportAll(true);\n            }}\n          >\n            Reach the end twice\n          </button>\n          <button type=\"button\" className=\"leave-end\" onClick={() => reportAll(false)}>\n            Leave the end\n          </button>\n          <button type=\"button\" className=\"toggle-list\" onClick={() => setShown((value) => !value)}>\n            {shown ? 'Hide the list' : 'Show the list'}\n          </button>\n        </div>\n        <p className=\"request-log\">Requests: {requests.length ? requests.join(', ') : 'none'}</p>\n        <p className=\"max-in-flight\">Most requests at once: {maxInFlight}</p>\n        <p className=\"observed-count\">Observed: {observed}</p>\n        <p className=\"listener-count\">Scroll listeners added: {scrollListeners}</p>\n      </section>\n      {shown && <CursorList key={scenario} api={api} />}\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "companies": [
+      "rippling"
+    ],
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Infinite Scroll: Cursor Paging, IntersectionObserver",
+      "description": "Build a cursor-paged React list: Load more, then infinite scroll with one IntersectionObserver, no scroll listener, no duplicates, one request at a time."
+    }
+  },
+  {
+    "id": "react-endpoint-slider-comments-votes",
+    "title": "Photo Slider from an API, with Comments and Votes",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 75,
+    "tags": [
+      "react",
+      "images",
+      "fetch",
+      "error-handling",
+      "caching",
+      "local-storage",
+      "timers",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build PhotoSlider in four parts that grow from one screen: a slider that loads photos from an endpoint, with loading, empty and error states and keyboard control; comments per photo, cached and posted at once; likes and comment votes, kept and ranked; then autoplay that leaves no timer behind. A given helper hides one bug for you to find. Concepts: react, fetch, caching, optimistic updates, local storage, effect cleanup.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. The given code answers `fetch` for `GET /api/photos`, `GET /api/photos/<id>/comments` and `POST /api/photos/<id>/comments` from a fake server, lists every request under Requests, and offers four servers in the `.scenario` select: Normal, Slow, Fails once and Empty. Each scenario mounts a new `PhotoSlider`. Fill in `PhotoSlider`. The given helper `getJson` has one bug that a scenario brings out: fix it.",
+          "Part 1, the slider: load the photos with `getJson('/api/photos')`. Show `Loading photos…` in a `p.loading` until they arrive. Then show one photo at a time in a focusable `.slider`: an `img.slide-image` whose `alt` is the caption, the caption in a `p.slide-caption`, and `Photo n of N` in a `p.slide-counter`. `button.prev` (Previous) and `button.next` (Next) move one photo and are disabled at the ends; while the slider has focus, the left and right arrow keys do the same. An empty list shows `No photos yet.` in a `p.empty`. A failed load shows `Could not load photos.` in a `p.error` with a `button.retry` that sends exactly one new request.",
+          "Part 2, comments: load the comments of a photo from `/api/photos/<id>/comments` the first time it shows, and keep them by photo, so coming back shows them without a request and an answer that arrives after you moved on never shows under another photo. Show each as an `li.comment` with its text in a `.comment-text`. Posting through `form.comment-form` and its `input.comment-input` ignores blank text; otherwise it clears the box, shows the comment at once with the class `pending`, sends a `POST` with the JSON body `{ \"text\": \"...\" }`, and swaps in the saved comment. If the post fails, remove the comment and show `Could not post.` in a `p.post-error`.",
+          "Part 3, votes: each photo has `button.like` and `button.dislike` with `aria-pressed`. One choice at a time, and clicking the active one clears it. After every change, save all choices in `localStorage` under `photo-reactions` as a JSON object from photo id to `like` or `dislike`, `{}` when there is none, and read them back on mount. Each comment has `button.vote-up` and `button.vote-down` and shows its score, the server score plus your vote, in a `.comment-score`. Your vote on a comment is up, down or none, so clicking the same button again changes nothing. Sort comments by score, highest first, with equal scores in posting order. An `input.top-only` checkbox shows only the first three.",
+          "Part 4, autoplay: `button.autoplay` reads Play or Pause. While playing, move on one photo every `AUTOPLAY_MS`, wait while the comment box has focus, and stop by yourself on the last photo. No timer may outlive the slider."
+        ],
+        "expectedBehavior": [
+          "Normal shows Photo 1 of 6, Tomato soup with basil and two comments. Next shows Green salad with seeds and loads its comments; Previous shows the soup comments again with no new request.",
+          "Fails once shows Could not load photos.; Retry loads the photos with one more request.",
+          "On Dumplings in a steamer, the comments read Best dumplings in town. and Good with chili oil. (3 each, in posting order), then A bit too doughy. (1), then The steamer looks great. (0).",
+          "Posting a comment that contains \"fail\" shows it greyed out, then removes it and shows Could not post."
+        ],
+        "implementationNotes": [
+          "The checks click the buttons, focus the slider and press the arrow keys, switch `.scenario`, submit `form.comment-form`, read the request log and `.list-requests`, read and preset `localStorage`, and unmount the preview to look for timers still running.",
+          "In this preview a click on a submit button does not submit the form, so the checks send a submit event to `form.comment-form`: handle `onSubmit` on the form."
+        ],
+        "techFocus": [
+          "Fetching with loading, empty and error states",
+          "Caching by key and late responses",
+          "Optimistic updates with rollback",
+          "Persisted UI state and effect cleanup"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "ds-first-paint",
+        "name": "Shows Loading photos… and then photo 1 with its caption as alt text and Photo 1 of 6",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".loading",
+            "text": "Loading photos…"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".loading",
+            "count": 0
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".slide-image",
+            "attribute": "alt",
+            "expected": "Tomato soup with basil"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 0,
+            "text": "GET /api/photos"
+          }
+        ]
+      },
+      {
+        "id": "ds-navigation",
+        "name": "Previous and Next move one photo, are disabled at the ends, and the arrow keys do the same only while the slider has focus",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": true
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".next",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-caption",
+            "text": "Green salad with seeds"
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".prev",
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "focus",
+            "selector": ".slider"
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6"
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 3 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectDisabled",
+            "selector": ".next",
+            "disabled": true
+          },
+          {
+            "type": "focus",
+            "selector": ".slider"
+          },
+          {
+            "type": "key",
+            "key": "ArrowRight"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6"
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-caption",
+            "text": "Berry tart"
+          },
+          {
+            "type": "focus",
+            "selector": ".scenario"
+          },
+          {
+            "type": "key",
+            "key": "ArrowLeft"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6"
+          }
+        ]
+      },
+      {
+        "id": "ds-empty",
+        "name": "Shows No photos yet. for an empty list",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "empty"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".empty",
+            "text": "No photos yet.",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".slide-counter",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".error",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "ds-failure-retry",
+        "name": "Fails once shows Could not load photos. instead of a broken slider, and Retry sends exactly one request",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "fails-once"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".error",
+            "text": "Could not load photos.",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".slide-counter",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".empty",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".list-requests",
+            "text": "Photo list requests: 1"
+          },
+          {
+            "type": "click",
+            "selector": ".retry"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".list-requests",
+            "text": "Photo list requests: 2"
+          }
+        ]
+      },
+      {
+        "id": "ds-comments-cache",
+        "name": "Loads the comments of a photo the first time it shows, and shows them again without a request",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "The basil makes it."
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Crunchy and fresh."
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "The basil makes it."
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 1,
+            "text": "GET /api/photos/p1/comments"
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 2,
+            "text": "GET /api/photos/p2/comments"
+          }
+        ]
+      },
+      {
+        "id": "ds-stale-comments",
+        "name": "Comments that arrive after you moved on never show under another photo",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "slow"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Crunchy and fresh."
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Crunchy and fresh."
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "The basil makes it."
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "ds-post-comment",
+        "name": "Posting ignores blank text, shows the comment at once as pending, keeps it when saved and removes it with Could not post. when not",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "setValue",
+            "selector": ".comment-input",
+            "value": "   "
+          },
+          {
+            "type": "submit",
+            "selector": "form.comment-form"
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 2
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": ".comment-input",
+            "value": "Looks tasty"
+          },
+          {
+            "type": "submit",
+            "selector": "form.comment-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment.pending",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment.pending .comment-text",
+            "text": "Looks tasty"
+          },
+          {
+            "type": "expectValue",
+            "selector": ".comment-input",
+            "value": ""
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment.pending",
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 2,
+            "text": "POST /api/photos/p1/comments"
+          },
+          {
+            "type": "setValue",
+            "selector": ".comment-input",
+            "value": "This should fail"
+          },
+          {
+            "type": "submit",
+            "selector": "form.comment-form"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment.pending",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment.pending",
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 3
+          },
+          {
+            "type": "waitForText",
+            "selector": ".post-error",
+            "text": "Could not post.",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".request-log li",
+            "index": 3,
+            "text": "POST /api/photos/p1/comments"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request-log li",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "ds-reactions",
+        "name": "Like and Dislike are one choice per photo, clicking the active one clears it, and every change saves the choices of all photos",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".like"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"like\"}"
+          },
+          {
+            "type": "click",
+            "selector": ".dislike"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"dislike\"}"
+          },
+          {
+            "type": "click",
+            "selector": ".dislike"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{}"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".prev"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".like"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"like\"}"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".dislike"
+          },
+          {
+            "type": "expectStorage",
+            "key": "photo-reactions",
+            "value": "{\"p1\":\"like\",\"p2\":\"dislike\"}"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "ds-reactions-restore",
+        "name": "Restores saved Like and Dislike choices on mount",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "photo-reactions": "{\"p2\":\"dislike\",\"p4\":\"like\"}"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".dislike",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "false"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 4 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".like",
+            "attribute": "aria-pressed",
+            "expected": "true"
+          }
+        ]
+      },
+      {
+        "id": "ds-comment-votes",
+        "name": "Comments sort by score with ties in posting order, a vote counts once and can switch, and Top 3 shows the three highest",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 4 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 4,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "A bit too doughy."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 3,
+            "text": "The steamer looks great."
+          },
+          {
+            "type": "click",
+            "selector": ".vote-down",
+            "index": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 1,
+            "text": "2"
+          },
+          {
+            "type": "click",
+            "selector": ".vote-up",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".vote-up",
+            "index": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "A bit too doughy."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 3,
+            "text": "The steamer looks great."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 3,
+            "text": "1"
+          },
+          {
+            "type": "click",
+            "selector": ".vote-up",
+            "index": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 0,
+            "text": "4"
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "click",
+            "selector": ".vote-down",
+            "index": 2
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "The steamer looks great."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 3,
+            "text": "A bit too doughy."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-score",
+            "index": 3,
+            "text": "0"
+          },
+          {
+            "type": "click",
+            "selector": ".top-only"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".comment",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 0,
+            "text": "Best dumplings in town."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 1,
+            "text": "Good with chili oil."
+          },
+          {
+            "type": "expectText",
+            "selector": ".comment-text",
+            "index": 2,
+            "text": "The steamer looks great."
+          }
+        ]
+      },
+      {
+        "id": "ds-autoplay",
+        "name": "Autoplay moves on one photo every AUTOPLAY_MS, not sooner, waits while the comment box has focus, and stops on Pause and on the last photo",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".autoplay",
+            "text": "Pause"
+          },
+          {
+            "type": "wait",
+            "durationMs": 350
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "focus",
+            "selector": ".comment-input"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6"
+          },
+          {
+            "type": "focus",
+            "selector": ".slider"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 3 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "expectText",
+            "selector": ".autoplay",
+            "text": "Play"
+          },
+          {
+            "type": "wait",
+            "durationMs": 900
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 3 of 6"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "click",
+            "selector": ".next"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 5 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".autoplay",
+            "text": "Play",
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".slide-counter",
+            "text": "Photo 6 of 6"
+          }
+        ]
+      },
+      {
+        "id": "ds-no-timers",
+        "name": "Leaves no timer running after the slider unmounts during autoplay",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 1 of 6",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 2,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "click",
+            "selector": ".autoplay"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".slide-counter",
+            "text": "Photo 2 of 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".comment",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-endpoint-slider-comments-votes.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-endpoint-slider-comments-votes"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-endpoint-slider-comments-votes-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-endpoint-slider-comments-votes.v1.json",
+    "premiumPreview": {
+      "summary": "Build a photo slider from an endpoint, then extend it with cached comments, optimistic posts, persisted likes, ranked comment votes and autoplay, and find the bug hidden in a given fetch helper.",
+      "learningOutcomes": [
+        "Treat an error status as a failure, not as data, and retry with exactly one request.",
+        "Cache per-photo data by id so a late answer cannot land under the wrong photo.",
+        "Show a post at once and take it back cleanly when the server refuses it.",
+        "Keep votes as state, rank with a stable tie rule, and stop every timer on unmount."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "First the given getJson is fixed: it handed back the JSON of an error response as if it were the photo list, so Fails once looked like a broken slider instead of an error. PhotoSlider then keeps the photos with a load status, and an attempt counter that Retry bumps. Comments live in one object keyed by photo id, filled the first time a photo shows, so a late answer lands under its own photo and a return needs no request. Posts go in at once as pending and are swapped or removed when the server answers. Likes are saved to localStorage on every change, votes are one state per comment, and autoplay is a single timeout that its effect cleans up.",
+      "approaches": [
+        {
+          "title": "A fixed helper, comments keyed by photo, and one timeout for autoplay",
+          "prose": "1. `getJson` checks `response.ok` and throws otherwise. Before the fix, Fails once handed the error body `{ error }` to the slider, which then had no photos to show.\n2. The photo list loads in an effect that depends on `attempt`. Retry sets the status to loading and adds one to `attempt`, so the effect runs once more and sends exactly one request. A `current` flag drops an answer for an attempt that was replaced.\n3. `comments` is an object from photo id to its list, and `requested` remembers which ids were asked for. The effect for the shown photo returns at once for a known id, so coming back is instant and costs no request. Each answer is written under the id it was requested for, so the slow first photo can never fill the second photo's list.\n4. A post adds a `pending` comment with a temporary id right away, then swaps it for the saved comment, or removes it and sets `Could not post.` when the server answers with an error.\n5. Likes are a map from photo id to like or dislike. Clicking the active choice deletes the key, and every change is written to `localStorage` in full; the first state is read from it. A comment vote is `1` or `-1` per comment id, so a second click on the same button sets the same value.\n6. `rank` adds each vote to the server score and sorts by score, then by the original index, which is posting order. Top 3 slices the ranked list.\n7. Autoplay schedules one timeout per photo while playing and while the comment box does not have focus, and the effect's cleanup clears it. Pause, focus, a new photo and unmount all run that cleanup, so no timer is left behind.\n\n**Follow-ups an interviewer asks**\n- Preloading the next image and reserving its space with width and height so the layout does not jump.\n- Accessibility of a carousel: the roledescription, a polite live region for Photo n of N, and a visible pause control.\n- Sending votes to a server: optimistic counts, a rollback on failure, and an idempotent PUT of the user's vote instead of a POST per click.\n- Long comment threads: paging by cursor and keeping the ranking stable as new votes arrive.\n- Top k of many comments: a partial sort or a small heap instead of sorting everything.",
+          "codeJs": "import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport interface Photo {\n  id: string;\n  caption: string;\n  src: string;\n}\n\nexport interface Comment {\n  id: string;\n  text: string;\n  /** The votes of everyone else, as the server counts them. */\n  score: number;\n}\n\nexport type Scenario = 'normal' | 'slow' | 'fails-once' | 'empty';\n\n/** How long autoplay shows each photo. Shortened for the preview; a real slider would wait about 3 seconds. */\nexport const AUTOPLAY_MS = 600;\n\nfunction dish(plate: string, food: string, garnish: string): string {\n  const svg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 320\"><rect width=\"480\" height=\"320\" fill=\"#f4efe6\"/><circle cx=\"240\" cy=\"160\" r=\"120\" fill=\"${plate}\"/><circle cx=\"240\" cy=\"160\" r=\"84\" fill=\"${food}\"/><circle cx=\"205\" cy=\"135\" r=\"16\" fill=\"${garnish}\"/><circle cx=\"270\" cy=\"182\" r=\"12\" fill=\"${garnish}\"/></svg>`;\n  return `data:image/svg+xml,${encodeURIComponent(svg)}`;\n}\n\nconst PHOTOS: Photo[] = [\n  { id: 'p1', caption: 'Tomato soup with basil', src: dish('#ffffff', '#d9482b', '#3f8f3a') },\n  { id: 'p2', caption: 'Green salad with seeds', src: dish('#e8eef2', '#7fb04a', '#e3c16f') },\n  { id: 'p3', caption: 'Lemon pasta', src: dish('#ffffff', '#f2d16b', '#f7f1c4') },\n  { id: 'p4', caption: 'Dumplings in a steamer', src: dish('#c99a5b', '#f3ead8', '#5e8c3a') },\n  { id: 'p5', caption: 'Grilled corn', src: dish('#2f3437', '#f0b429', '#8a5a2b') },\n  { id: 'p6', caption: 'Berry tart', src: dish('#ffffff', '#c98a4b', '#6b2d5c') },\n];\n\n/** Each photo's comments in posting order, oldest first. */\nconst COMMENTS: Record<string, Comment[]> = {\n  p1: [\n    { id: 'c1', text: 'The basil makes it.', score: 2 },\n    { id: 'c2', text: 'Needs more pepper.', score: 0 },\n  ],\n  p2: [{ id: 'c3', text: 'Crunchy and fresh.', score: 1 }],\n  p3: [],\n  p4: [\n    { id: 'c4', text: 'Best dumplings in town.', score: 3 },\n    { id: 'c5', text: 'A bit too doughy.', score: 1 },\n    { id: 'c6', text: 'Good with chili oil.', score: 3 },\n    { id: 'c7', text: 'The steamer looks great.', score: 0 },\n  ],\n  p5: [{ id: 'c8', text: 'Smoky and sweet.', score: 1 }],\n  p6: [],\n};\n\n/** Given: what the request log shows. Nothing in your code needs to read or write it. */\ntype Log = { lines: string[]; version: number; listeners: Set<() => void> };\nconst log: Log = { lines: [], version: 0, listeners: new Set() };\nfunction logChanged() {\n  log.version += 1;\n  log.listeners.forEach((listener) => listener());\n}\n\ntype Handler = (method: string, path: string, body: string) => Promise<Response>;\n\n/**\n * Given: a fake server for one scenario. GET /api/photos takes 250 ms, a photo's comments 150 ms, and a POST 250 ms.\n * Slow makes the first photo's comments take 900 ms. Fails once answers the first GET /api/photos with a 500 and\n * an error body. Empty has no photos. A POST whose text contains \"fail\" is answered with a 500.\n */\nfunction createPhotoServer(scenario: Scenario): Handler {\n  const comments: Record<string, Comment[]> = Object.fromEntries(Object.entries(COMMENTS).map(([id, list]) => [id, list.map((comment) => ({ ...comment }))]));\n  let photoCalls = 0;\n  let saved = 0;\n  const json = (status: number, body: unknown, ms: number) =>\n    new Promise<Response>((resolve) => {\n      window.setTimeout(() => resolve(new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })), ms);\n    });\n  return (method, path, body) => {\n    log.lines = [...log.lines, `${method} ${path}`];\n    logChanged();\n    if (method === 'GET' && path === '/api/photos') {\n      photoCalls += 1;\n      if (scenario === 'fails-once' && photoCalls === 1) return json(500, { error: 'Server error' }, 250);\n      return json(200, scenario === 'empty' ? [] : PHOTOS, 250);\n    }\n    const match = path.match(/^\\/api\\/photos\\/([^/]+)\\/comments$/);\n    if (!match || !comments[match[1]]) return json(404, { error: 'Not found' }, 100);\n    const id = match[1];\n    if (method === 'GET') return json(200, comments[id], scenario === 'slow' && id === 'p1' ? 900 : 150);\n    if (method === 'POST') {\n      const text = String(JSON.parse(body || '{}').text ?? '').trim();\n      if (!text || /fail/i.test(text)) return json(500, { error: 'Could not save' }, 250);\n      saved += 1;\n      const comment = { id: `srv-${saved}`, text, score: 0 };\n      comments[id] = [...comments[id], comment];\n      return json(201, comment, 250);\n    }\n    return json(405, { error: 'Method not allowed' }, 100);\n  };\n}\n\nlet server = createPhotoServer('normal');\nfunction switchServer(scenario: Scenario) {\n  server = createPhotoServer(scenario);\n  log.lines = [];\n  logChanged();\n}\n\n/** Given: fetch answers /api/ paths from the fake server. The preview has no network, so any other URL fails. */\nwindow.fetch = (input: RequestInfo | URL, init?: RequestInit) => {\n  const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;\n  const path = url.startsWith(window.location.origin) ? url.slice(window.location.origin.length) : url;\n  if (!path.startsWith('/api/')) return Promise.reject(new TypeError(`No network in this preview: ${url}`));\n  return server((init?.method ?? 'GET').toUpperCase(), path, typeof init?.body === 'string' ? init.body : '');\n};\n\n/** Given helper: GETs a path and resolves with its JSON body. */\nexport function getJson<T>(path: string): Promise<T> {\n  return fetch(path).then((response) => {\n    if (!response.ok) throw new Error(`GET ${path} failed with ${response.status}`);\n    return response.json();\n  });\n}\n\nconst subscribe = (listener: () => void) => {\n  log.listeners.add(listener);\n  return () => {\n    log.listeners.delete(listener);\n  };\n};\nconst readVersion = () => log.version;\n\ntype LoadStatus = 'loading' | 'ready' | 'failed';\ntype Reaction = 'like' | 'dislike';\ntype ShownComment = Comment & { pending?: true };\n\nconst REACTIONS_KEY = 'photo-reactions';\n\nfunction readReactions(): Record<string, Reaction> {\n  try {\n    const parsed: unknown = JSON.parse(window.localStorage.getItem(REACTIONS_KEY) ?? '{}');\n    return parsed && typeof parsed === 'object' ? (parsed as Record<string, Reaction>) : {};\n  } catch {\n    return {};\n  }\n}\n\n/** Highest score first; equal scores keep posting order. */\nfunction rank(comments: ShownComment[], votes: Record<string, 1 | -1>) {\n  return comments\n    .map((comment, order) => ({ comment, order, score: comment.score + (votes[comment.id] ?? 0) }))\n    .sort((a, b) => b.score - a.score || a.order - b.order);\n}\n\nexport function PhotoSlider() {\n  const [photos, setPhotos] = useState<Photo[]>([]);\n  const [status, setStatus] = useState<LoadStatus>('loading');\n  const [attempt, setAttempt] = useState(0);\n  const [index, setIndex] = useState(0);\n  const [comments, setComments] = useState<Record<string, ShownComment[]>>({});\n  const requested = useRef(new Set<string>());\n  const [draft, setDraft] = useState('');\n  const [postError, setPostError] = useState<string | null>(null);\n  const nextTemp = useRef(1);\n  const [votes, setVotes] = useState<Record<string, 1 | -1>>({});\n  const [topOnly, setTopOnly] = useState(false);\n  const [reactions, setReactions] = useState<Record<string, Reaction>>(readReactions);\n  const [playing, setPlaying] = useState(false);\n  const [typing, setTyping] = useState(false);\n\n  // Part 1: the photo list, and again after Retry.\n  useEffect(() => {\n    let current = true;\n    getJson<Photo[]>('/api/photos').then(\n      (list) => {\n        if (!current) return;\n        setPhotos(list);\n        setIndex(0);\n        setStatus('ready');\n      },\n      () => {\n        if (current) setStatus('failed');\n      },\n    );\n    return () => {\n      current = false;\n    };\n  }, [attempt]);\n\n  const last = photos.length - 1;\n  const photo = status === 'ready' ? photos[index] : undefined;\n  const photoId = photo?.id;\n\n  // Part 2: a photo's comments load the first time it shows and are kept by photo id, so a late answer lands under\n  // its own photo and coming back needs no request.\n  useEffect(() => {\n    if (!photoId || requested.current.has(photoId)) return;\n    requested.current.add(photoId);\n    getJson<Comment[]>(`/api/photos/${photoId}/comments`).then(\n      (list) => setComments((all) => ({ ...all, [photoId]: [...list, ...(all[photoId] ?? [])] })),\n      () => requested.current.delete(photoId),\n    );\n  }, [photoId]);\n\n  // Part 4: autoplay moves on one photo at a time, waits while the comment box has focus, and stops on the last one.\n  useEffect(() => {\n    if (!playing || typing || index >= last) return undefined;\n    const timer = window.setTimeout(() => {\n      setIndex(index + 1);\n      if (index + 1 >= last) setPlaying(false);\n    }, AUTOPLAY_MS);\n    return () => window.clearTimeout(timer);\n  }, [playing, typing, index, last]);\n\n  const go = (to: number) => setIndex(Math.max(0, Math.min(last, to)));\n\n  const onKeyDown = (event: React.KeyboardEvent) => {\n    if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      go(index + 1);\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      go(index - 1);\n    }\n  };\n\n  const retry = () => {\n    setStatus('loading');\n    setAttempt((count) => count + 1);\n  };\n\n  const react = (id: string, choice: Reaction) => {\n    const next = { ...reactions };\n    if (next[id] === choice) delete next[id];\n    else next[id] = choice;\n    setReactions(next);\n    window.localStorage.setItem(REACTIONS_KEY, JSON.stringify(next));\n  };\n\n  const vote = (id: string, value: 1 | -1) => setVotes((all) => ({ ...all, [id]: value }));\n\n  const post = (event: React.FormEvent) => {\n    event.preventDefault();\n    const text = draft.trim();\n    if (!photoId || !text) return;\n    const target = photoId;\n    const tempId = `tmp-${nextTemp.current}`;\n    nextTemp.current += 1;\n    setDraft('');\n    setPostError(null);\n    setComments((all) => ({ ...all, [target]: [...(all[target] ?? []), { id: tempId, text, score: 0, pending: true }] }));\n    fetch(`/api/photos/${target}/comments`, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ text }),\n    })\n      .then((response) => {\n        if (!response.ok) throw new Error(`POST failed with ${response.status}`);\n        return response.json() as Promise<Comment>;\n      })\n      .then(\n        (saved) => setComments((all) => ({ ...all, [target]: (all[target] ?? []).map((comment) => (comment.id === tempId ? saved : comment)) })),\n        () => {\n          setComments((all) => ({ ...all, [target]: (all[target] ?? []).filter((comment) => comment.id !== tempId) }));\n          setPostError('Could not post.');\n        },\n      );\n  };\n\n  if (status === 'loading') {\n    return (\n      <section className=\"photo-slider\">\n        <p className=\"loading\" role=\"status\">\n          Loading photos…\n        </p>\n      </section>\n    );\n  }\n  if (status === 'failed') {\n    return (\n      <section className=\"photo-slider\">\n        <div className=\"load-failed\" role=\"alert\">\n          <p className=\"error\">Could not load photos.</p>\n          <button type=\"button\" className=\"retry\" onClick={retry}>\n            Retry\n          </button>\n        </div>\n      </section>\n    );\n  }\n  if (!photo) {\n    return (\n      <section className=\"photo-slider\">\n        <p className=\"empty\">No photos yet.</p>\n      </section>\n    );\n  }\n\n  const list = comments[photo.id];\n  const ranked = list ? rank(list, votes) : [];\n  const shown = topOnly ? ranked.slice(0, 3) : ranked;\n  const reaction = reactions[photo.id];\n\n  return (\n    <section className=\"photo-slider\">\n      <div className=\"slider\" role=\"group\" aria-roledescription=\"carousel\" aria-label=\"Dish photos\" tabIndex={0} onKeyDown={onKeyDown}>\n        <img className=\"slide-image\" src={photo.src} alt={photo.caption} width={480} height={320} />\n        <p className=\"slide-caption\">{photo.caption}</p>\n        <div className=\"slide-controls\">\n          <button type=\"button\" className=\"prev\" onClick={() => go(index - 1)} disabled={index === 0}>\n            Previous\n          </button>\n          <p className=\"slide-counter\" aria-live=\"polite\">\n            Photo {index + 1} of {photos.length}\n          </p>\n          <button type=\"button\" className=\"next\" onClick={() => go(index + 1)} disabled={index === last}>\n            Next\n          </button>\n          <button type=\"button\" className=\"autoplay\" onClick={() => setPlaying((on) => !on && index < last)}>\n            {playing ? 'Pause' : 'Play'}\n          </button>\n        </div>\n        <div className=\"reactions\">\n          <button type=\"button\" className=\"like\" aria-pressed={reaction === 'like'} onClick={() => react(photo.id, 'like')}>\n            Like\n          </button>\n          <button type=\"button\" className=\"dislike\" aria-pressed={reaction === 'dislike'} onClick={() => react(photo.id, 'dislike')}>\n            Dislike\n          </button>\n        </div>\n      </div>\n      <section className=\"comments\" aria-label=\"Comments\">\n        <div className=\"comments-header\">\n          <h2>Comments</h2>\n          <label className=\"top-label\">\n            <input type=\"checkbox\" className=\"top-only\" checked={topOnly} onChange={(event) => setTopOnly(event.target.checked)} />\n            Top 3 only\n          </label>\n        </div>\n        {!list && <p className=\"comments-loading\">Loading comments…</p>}\n        {list && list.length === 0 && <p className=\"no-comments\">No comments yet.</p>}\n        <ul className=\"comment-list\">\n          {shown.map(({ comment, score }) => (\n            <li key={comment.id} className={comment.pending ? 'comment pending' : 'comment'}>\n              <span className=\"comment-text\">{comment.text}</span>\n              <span className=\"comment-score\">{score}</span>\n              <button type=\"button\" className=\"vote-up\" aria-label=\"Vote up\" aria-pressed={votes[comment.id] === 1} onClick={() => vote(comment.id, 1)}>\n                ▲\n              </button>\n              <button type=\"button\" className=\"vote-down\" aria-label=\"Vote down\" aria-pressed={votes[comment.id] === -1} onClick={() => vote(comment.id, -1)}>\n                ▼\n              </button>\n            </li>\n          ))}\n        </ul>\n        {postError && (\n          <p className=\"post-error\" role=\"alert\">\n            {postError}\n          </p>\n        )}\n        <form className=\"comment-form\" onSubmit={post}>\n          <input\n            className=\"comment-input\"\n            aria-label=\"Add a comment\"\n            placeholder=\"Add a comment\"\n            value={draft}\n            onChange={(event) => setDraft(event.target.value)}\n            onFocus={() => setTyping(true)}\n            onBlur={() => setTyping(false)}\n          />\n          <button type=\"submit\" className=\"post\">\n            Post\n          </button>\n        </form>\n      </section>\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['normal', 'Normal'],\n  ['slow', 'Slow'],\n  ['fails-once', 'Fails once'],\n  ['empty', 'Empty'],\n];\n\n/** Given: the scenario switch and the request log. Each scenario gets a new server and a new slider. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('normal');\n  useSyncExternalStore(subscribe, readVersion);\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Dish photos</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select\n            className=\"scenario\"\n            value={scenario}\n            onChange={(event) => {\n              const next = event.target.value as Scenario;\n              switchServer(next);\n              setScenario(next);\n            }}\n          >\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <PhotoSlider key={scenario} />\n      <section className=\"requests\" aria-label=\"Requests\">\n        <h2>Requests</h2>\n        <p className=\"list-requests\">Photo list requests: {log.lines.filter((line) => line === 'GET /api/photos').length}</p>\n        <ol className=\"request-log\">\n          {log.lines.map((line, index) => (\n            <li key={index}>{line}</li>\n          ))}\n        </ol>\n      </section>\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "companies": [
+      "doordash"
+    ],
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Image Slider from an API: Comments, Votes, Autoplay",
+      "description": "Build a React photo slider from an endpoint: loading and error states, keyboard navigation, cached comments, optimistic posts, saved votes and autoplay."
+    }
+  },
+  {
+    "id": "react-live-delivery-tracking-sse",
+    "title": "Live Delivery Tracking over Server-Sent Events",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "hard",
+    "importance": 4,
+    "estimatedMinutes": 60,
+    "tags": [
+      "react",
+      "real-time",
+      "streams",
+      "effects",
+      "deduplication",
+      "timers",
+      "error-handling",
+      "typescript"
+    ],
+    "description": {
+      "summary": "Build DeliveryTracker, a live order screen fed by Server-Sent Events, in four milestones: a timeline of named status events; the courier position with late events ignored; the connection states of an EventSource, from a reconnect with replayed events to closing on delivery and retrying a refused stream; then a warning when the location goes stale. Concepts: react, server-sent events, effects, de-duplication, timers.",
+      "specs": {
+        "requirements": [
+          "Work in `src/App.tsx`, which the preview runs with React 18 and without StrictMode. `openOrderStream(orderId)` is given: it returns a `MockEventSource`, a stand-in with the surface of the browser's `EventSource` (`onopen`, `onerror`, `addEventListener(type, listener)`, `readyState` and `close()`), driven by the `.scenario` select: Steady, Out of order, Drop and resume, Stall and Unavailable. It sends named events, `status` with `{ \"status\": ... }` and `location` with `{ seq, x, y, etaMinutes }`, as JSON in `event.data`, each with an id in `event.lastEventId`. The panel shows how many streams are open and how many this scenario opened. Each scenario mounts a new `DeliveryTracker`; fill it in.",
+          "Milestone 1, the timeline: open the stream when the tracker mounts. Show `Connecting…` in a `p.connection` until it opens, then `Live`. Add each status as an `li.step` of `ol.timeline`, labelled Order placed, Confirmed, Preparing, Picked up, Arriving or Delivered, in the order they arrive, and mark the newest with `aria-current=\"step\"`.",
+          "Milestone 2, the courier: show `Courier at x, y` in a `p.courier`, `ETA n min` in a `p.eta`, and a `.marker` with `data-x` and `data-y` on a 10 × 10 grid. Events can arrive late: ignore a location whose `seq` is not newer than the newest one applied, and a status that would move the order backwards.",
+          "Milestone 3, the connection: when the stream reports an error and reconnects by itself (`readyState` is CONNECTING), show `Reconnecting…`, then `Live` again when it opens. After a reconnect the server sends its last two events again: they must not add a step twice. On `delivered`, close the stream, show `Delivered`, and do not reconnect. When the server refuses the stream (`readyState` is CLOSED), show `Tracking unavailable.` in a `p.unavailable` with a `button.retry` that opens exactly one new stream. Close the stream when the tracker unmounts.",
+          "Milestone 4, staleness: when no new location has arrived for `STALE_MS` since the last one, show `Location may be out of date. Last update at <time>.` in a `p.stale`, where `<time>` is the time the last location arrived, such as `toLocaleTimeString()` gives. Remove it when the next location arrives, and stop watching once the order is delivered. No timer may outlive the tracker."
+        ],
+        "expectedBehavior": [
+          "Steady shows Connecting…, then Live, then six steps from Order placed to Delivered, while the courier moves from 2, 3 to 8, 7.",
+          "Out of order ends with the courier at 6, 6 and ETA 4 min, and keeps that when seq 2 arrives after seq 4; the late Preparing adds no step.",
+          "Drop and resume shows Reconnecting… after Picked up, then Live, still with four steps.",
+          "Stall shows Location may be out of date. about a second after the courier reached 3, 3, keeps it when Picked up arrives, and removes it when the courier moves on to 5, 4."
+        ],
+        "implementationNotes": [
+          "The checks switch `.scenario`, read `.connection`, the steps and their `aria-current`, `.courier`, `.eta`, the marker data attributes, `.stale`, `.unavailable` and the panel lines `.open-streams` and `.streams-opened`, click `.retry`, and unmount the preview to look for timers still running.",
+          "A real `EventSource` behaves the same way: it reconnects by itself after a dropped connection, sends `Last-Event-ID`, and stops only when you call `close()` or the server refuses the stream."
+        ],
+        "techFocus": [
+          "Server-Sent Events and EventSource states",
+          "Ordering and de-duplicating live events",
+          "Effect cleanup for streams and timers",
+          "Staleness and connection status in the UI"
+        ]
+      }
+    },
+    "frameworkTests": [
+      {
+        "id": "lt-timeline",
+        "name": "Shows Connecting… then Live, and each status once as a timeline step in order with the newest marked current",
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Connecting…"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step:nth-child(2)[aria-current=\"step\"]",
+            "count": 1,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 0,
+            "text": "Order placed"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 1,
+            "text": "Confirmed"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 2,
+            "text": "Preparing"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 3,
+            "text": "Picked up"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 4,
+            "text": "Arriving"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 5,
+            "text": "Delivered"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".timeline .step",
+            "index": 5,
+            "attribute": "aria-current",
+            "expected": "step"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step[aria-current=\"step\"]",
+            "count": 1
+          },
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "out-of-order"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Delivered",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 3,
+            "text": "Picked up"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 4,
+            "text": "Arriving"
+          }
+        ]
+      },
+      {
+        "id": "lt-location",
+        "name": "Shows the newest courier position, ETA and marker, and keeps them when an older seq arrives late",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 2, 3",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 8, 7",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".courier",
+            "text": "Courier at 8, 7"
+          },
+          {
+            "type": "expectText",
+            "selector": ".eta",
+            "text": "ETA 1 min"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-x",
+            "expected": "8"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-y",
+            "expected": "7"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "out-of-order"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 5, 4",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 6, 6",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "wait",
+            "durationMs": 450
+          },
+          {
+            "type": "expectText",
+            "selector": ".courier",
+            "text": "Courier at 6, 6"
+          },
+          {
+            "type": "expectText",
+            "selector": ".eta",
+            "text": "ETA 4 min"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-x",
+            "expected": "6"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".marker",
+            "attribute": "data-y",
+            "expected": "6"
+          }
+        ]
+      },
+      {
+        "id": "lt-resume",
+        "name": "Shows Reconnecting… during a drop, then Live, and adds no step for events sent again",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "drop"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 4,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Reconnecting…",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Delivered",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 6
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          }
+        ]
+      },
+      {
+        "id": "lt-delivered",
+        "name": "Closes the stream on delivered, stays Delivered without reconnecting, and stops watching for a stale location",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Delivered",
+            "timeoutMs": 3500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".open-streams",
+            "text": "Open streams: 0",
+            "timeoutMs": 500
+          },
+          {
+            "type": "wait",
+            "durationMs": 1300
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stale",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Delivered"
+          },
+          {
+            "type": "expectText",
+            "selector": ".open-streams",
+            "text": "Open streams: 0"
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".timeline .step",
+            "index": 5,
+            "text": "Delivered"
+          }
+        ]
+      },
+      {
+        "id": "lt-stale",
+        "name": "Warns Location may be out of date after STALE_MS without a location, and clears on the next one",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "stall"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 3, 3",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stale",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stale",
+            "text": "Location may be out of date.",
+            "match": "contains",
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectText",
+            "selector": ".stale",
+            "text": "Last update at",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".courier",
+            "text": "Courier at 3, 3"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 4,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stale",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stale",
+            "count": 0,
+            "timeoutMs": 1300
+          },
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Live"
+          }
+        ]
+      },
+      {
+        "id": "lt-unavailable",
+        "name": "Shows Tracking unavailable. when the stream is refused, and Retry opens exactly one new stream",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "unavailable"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".unavailable",
+            "text": "Tracking unavailable.",
+            "match": "contains",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          },
+          {
+            "type": "click",
+            "selector": ".retry"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".unavailable",
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 2"
+          }
+        ]
+      },
+      {
+        "id": "lt-no-timers",
+        "name": "Switching scenario mid-stream starts clean with one open stream, and unmount closes it and stops its timers",
+        "steps": [
+          {
+            "type": "waitForText",
+            "selector": ".connection",
+            "text": "Live",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".timeline .step",
+            "count": 2,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1",
+            "timeoutMs": 1500
+          },
+          {
+            "type": "setValue",
+            "selector": ".scenario",
+            "value": "stall"
+          },
+          {
+            "type": "expectText",
+            "selector": ".connection",
+            "text": "Connecting…"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".timeline .step",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".open-streams",
+            "text": "Open streams: 1"
+          },
+          {
+            "type": "expectText",
+            "selector": ".streams-opened",
+            "text": "Streams opened in this scenario: 1"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".courier",
+            "text": "Courier at 2, 3",
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectText",
+            "selector": ".open-streams",
+            "text": "Open streams: 1"
+          },
+          {
+            "type": "unmountPreview"
+          },
+          {
+            "type": "expectNoPreviewTimers"
+          }
+        ]
+      }
+    ],
+    "sdk": {
+      "asset": "assets/sb/react/question/react-live-delivery-tracking-sse.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v1:ui:react:react-live-delivery-tracking-sse"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-live-delivery-tracking-sse-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-live-delivery-tracking-sse.v1.json",
+    "premiumPreview": {
+      "summary": "Build a live order tracker over Server-Sent Events in four milestones: a status timeline, the courier position with late events ignored, the connection states of an EventSource, and a stale-location warning, with no stream or timer left behind.",
+      "learningOutcomes": [
+        "Read named SSE events with addEventListener and parse their JSON data.",
+        "Keep live state monotonic: ignore older sequence numbers and backward statuses, so events sent again after a reconnect change nothing.",
+        "Tell a reconnect from a refusal by readyState, close the stream on a terminal event, and retry with one new stream.",
+        "Arm and clear a staleness timer, and clean up the stream and the timer when the component unmounts."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "solutionBlock": {
+      "overview": "One effect owns the stream: it opens it, keeps what this stream has applied (event ids, the furthest status and the newest location seq) in local variables, and closes it in its cleanup. Status events add a step only when they move the order forward, location events only when their seq is newer, and both skip an id already applied, which is what makes a reconnect with replayed events harmless. readyState tells a reconnect from a refusal. Delivered closes the stream. A staleness timer is re-armed on every applied location and cleared on delivery and unmount.",
+      "approaches": [
+        {
+          "title": "One effect per stream, monotonic rules, readyState for the connection",
+          "prose": "1. The effect depends on the order id and an attempt counter. It opens the stream and returns a cleanup that closes it and clears the stale timer, so a new scenario, a Retry or an unmount never leaves a stream open.\n2. The memory of one stream lives in the effect: a set of applied event ids, the index of the furthest status and the newest seq. Local variables are enough because only the stream's own listeners read them, and they reset with each new stream.\n3. A status adds a step only when its index in the fixed order is higher than the furthest so far, so a late Preparing after Picked up is dropped. A location is applied only when its seq is newer. Both first skip an id already applied: after a reconnect the server sends its last two events again.\n4. `onerror` reads `readyState`. CONNECTING means the stream is reconnecting by itself, so the screen says Reconnecting… and `onopen` puts back Live. CLOSED means the server refused it, so the screen offers Retry, which bumps the attempt and opens exactly one new stream.\n5. On delivered the effect marks itself finished, closes the stream and shows Delivered. Closing matters: a server that ends the response would otherwise make the stream reconnect and replay.\n6. Every applied location sets the courier, records the time and re-arms a `STALE_MS` timeout that shows the warning. The next location clears it; delivery and cleanup clear the timer.\n\n**Follow-ups an interviewer asks**\n- SSE, WebSocket or polling for this screen: one-way updates over plain HTTP favour SSE; chat-like two-way traffic favours a socket.\n- `Last-Event-ID` and the `retry:` field: how the server resumes, and how it tells the client when to reconnect.\n- The browser's limit of about six connections per host over HTTP/1.1, and why HTTP/2 removes it.\n- Background tabs: pause the stream on `visibilitychange` and resume from the last id.\n- Smoothing the marker between updates, and how you would split these milestones into prompts for an AI assistant and check each change with a test first.",
+          "codeJs": "import React, { useEffect, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport type OrderStatus = 'placed' | 'confirmed' | 'preparing' | 'picked_up' | 'arriving' | 'delivered';\n\n/** The data of a location event: the courier on a 10 × 10 block grid, newest seq last. */\nexport interface LocationUpdate {\n  seq: number;\n  x: number;\n  y: number;\n  etaMinutes: number;\n}\n\nexport type Scenario = 'steady' | 'out-of-order' | 'drop' | 'stall' | 'unavailable';\n\n/** How long without a new location before it may be out of date. Shortened for the preview. */\nexport const STALE_MS = 1000;\n\n/** The order this screen tracks. */\nexport const ORDER_ID = 'A-1042';\n\ntype Step =\n  | { at: number; kind: 'open' }\n  | { at: number; kind: 'status'; id: string; status: OrderStatus }\n  | { at: number; kind: 'location'; id: string; update: LocationUpdate }\n  | { at: number; kind: 'drop' }\n  | { at: number; kind: 'fail' }\n  | { at: number; kind: 'end' };\n\nconst status = (at: number, id: number, value: OrderStatus): Step => ({ at, kind: 'status', id: String(id), status: value });\nconst location = (at: number, id: number, seq: number, x: number, y: number, etaMinutes: number): Step => ({ at, kind: 'location', id: String(id), update: { seq, x, y, etaMinutes } });\n\n/** What the server sends in each scenario, in milliseconds after the stream is opened. */\nconst SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {\n  steady: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(1200, 6, 'picked_up'),\n    location(1350, 7, 3, 5, 4, 7),\n    location(1550, 8, 4, 6, 6, 4),\n    status(1700, 9, 'arriving'),\n    location(1850, 10, 5, 8, 7, 1),\n    status(2000, 11, 'delivered'),\n    { at: 2300, kind: 'end' },\n  ],\n  // Events can arrive late: preparing again after picked_up, and seq 2 after seq 4.\n  'out-of-order': [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 3, 5, 4, 7),\n    status(1200, 6, 'picked_up'),\n    status(1350, 7, 'preparing'),\n    location(1500, 8, 4, 6, 6, 4),\n    location(1650, 9, 2, 3, 3, 10),\n    status(1800, 10, 'arriving'),\n    status(1950, 11, 'delivered'),\n    { at: 2250, kind: 'end' },\n  ],\n  // The connection drops after picked_up; the stream reconnects by itself 400 ms later and sends the last two events again.\n  drop: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(1200, 6, 'picked_up'),\n    { at: 1300, kind: 'drop' },\n    location(1850, 7, 3, 5, 4, 7),\n    location(2050, 8, 4, 6, 6, 4),\n    status(2200, 9, 'arriving'),\n    location(2350, 10, 5, 8, 7, 1),\n    status(2500, 11, 'delivered'),\n    { at: 2800, kind: 'end' },\n  ],\n  // No location arrives for 2.35 seconds after the second one; a status comes in between.\n  stall: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(2700, 6, 'picked_up'),\n    location(3400, 7, 3, 5, 4, 7),\n    status(3550, 8, 'arriving'),\n    location(3700, 9, 5, 8, 7, 1),\n    status(4500, 10, 'delivered'),\n    { at: 4800, kind: 'end' },\n  ],\n};\n\nconst RECONNECT_MS = 400;\n\ntype Listener = (event: MessageEvent<string>) => void;\n\n/** Given: the stream counts the panel shows. Nothing in your code needs to read or write them. */\ntype Streams = { open: Set<MockEventSource>; opened: number; scenario: Scenario; version: number; listeners: Set<() => void> };\nconst streams: Streams = { open: new Set(), opened: 0, scenario: 'steady', version: 0, listeners: new Set() };\nfunction streamsChanged() {\n  streams.version += 1;\n  streams.listeners.forEach((listener) => listener());\n}\n\n/**\n * Given: a stand-in for the browser's EventSource, with the same surface. It sends named events, status and location,\n * each with a lastEventId. When the connection drops, or the server ends the response, it fires error with readyState\n * CONNECTING, reconnects by itself 400 ms later, fires open, and sends the last two events again, as a server resuming\n * from Last-Event-ID with some overlap would. When the server refuses the stream, it fires error with readyState CLOSED\n * and does not reconnect. Its timers stop only when it is closed.\n */\nexport class MockEventSource {\n  static readonly CONNECTING = 0;\n  static readonly OPEN = 1;\n  static readonly CLOSED = 2;\n  readyState: number = MockEventSource.CONNECTING;\n  onopen: ((event: Event) => void) | null = null;\n  onerror: ((event: Event) => void) | null = null;\n  onmessage: Listener | null = null;\n  private readonly listeners = new Map<string, Set<Listener>>();\n  private readonly timers = new Set<number>();\n  private readonly sent: Array<{ type: string; id: string; data: string }> = [];\n\n  constructor(steps: Step[]) {\n    streams.open.add(this);\n    streams.opened += 1;\n    streamsChanged();\n    for (const step of steps) this.later(step.at, () => this.run(step));\n  }\n\n  addEventListener(type: string, listener: Listener) {\n    if (!this.listeners.has(type)) this.listeners.set(type, new Set());\n    this.listeners.get(type)!.add(listener);\n  }\n\n  removeEventListener(type: string, listener: Listener) {\n    this.listeners.get(type)?.delete(listener);\n  }\n\n  close() {\n    if (this.readyState === MockEventSource.CLOSED) return;\n    this.readyState = MockEventSource.CLOSED;\n    this.timers.forEach((timer) => window.clearTimeout(timer));\n    this.timers.clear();\n    streams.open.delete(this);\n    streamsChanged();\n  }\n\n  /** Gives an event this stream as its target, as the browser's EventSource does. */\n  private own<E extends Event>(event: E): E {\n    Object.defineProperties(event, { target: { value: this }, currentTarget: { value: this } });\n    return event;\n  }\n\n  private later(ms: number, run: () => void) {\n    const timer = window.setTimeout(() => {\n      this.timers.delete(timer);\n      run();\n    }, ms);\n    this.timers.add(timer);\n  }\n\n  private run(step: Step) {\n    if (this.readyState === MockEventSource.CLOSED) return;\n    if (step.kind === 'open') this.open();\n    else if (step.kind === 'status') this.send('status', step.id, { status: step.status });\n    else if (step.kind === 'location') this.send('location', step.id, step.update);\n    else if (step.kind === 'fail') {\n      this.close();\n      this.onerror?.(this.own(new Event('error')));\n      this.dispatch('error', new MessageEvent('error'));\n    } else this.drop(step.kind === 'end');\n  }\n\n  private open() {\n    this.readyState = MockEventSource.OPEN;\n    this.onopen?.(this.own(new Event('open')));\n    this.dispatch('open', new MessageEvent('open'));\n  }\n\n  private drop(ended: boolean) {\n    this.readyState = MockEventSource.CONNECTING;\n    this.onerror?.(this.own(new Event('error')));\n    this.dispatch('error', new MessageEvent('error'));\n    this.later(RECONNECT_MS, () => {\n      this.open();\n      this.sent.slice(-2).forEach((event, index) => this.later(20 * (index + 1), () => this.dispatch(event.type, new MessageEvent(event.type, { data: event.data, lastEventId: event.id }))));\n      // A server that has nothing more to send ends the response again; a real EventSource would keep reconnecting.\n      if (ended) this.later(300, () => this.drop(true));\n    });\n  }\n\n  private send(type: string, id: string, data: unknown) {\n    const event = { type, id, data: JSON.stringify(data) };\n    this.sent.push(event);\n    this.dispatch(type, new MessageEvent(type, { data: event.data, lastEventId: id }));\n  }\n\n  private dispatch(type: string, event: MessageEvent<string>) {\n    if (this.readyState === MockEventSource.CLOSED && type !== 'error') return;\n    this.own(event);\n    if (type === 'message') this.onmessage?.(event);\n    this.listeners.get(type)?.forEach((listener) => listener(event));\n  }\n}\n\n/**\n * Given: opens the event stream of an order, as new EventSource(`/api/orders/${orderId}/events`) would. In Unavailable,\n * the server refuses the first stream; any later one works like Steady.\n */\nexport function openOrderStream(orderId: string): MockEventSource {\n  if (orderId !== ORDER_ID) throw new Error(`Unknown order ${orderId}`);\n  const scenario = streams.scenario;\n  if (scenario === 'unavailable') {\n    const refused = streams.opened === 0;\n    return new MockEventSource(refused ? [{ at: 300, kind: 'fail' }] : SCRIPTS.steady);\n  }\n  return new MockEventSource(SCRIPTS[scenario]);\n}\n\nfunction switchScenario(scenario: Scenario) {\n  streams.scenario = scenario;\n  streams.opened = 0;\n  streamsChanged();\n}\n\nconst subscribe = (listener: () => void) => {\n  streams.listeners.add(listener);\n  return () => {\n    streams.listeners.delete(listener);\n  };\n};\nconst readVersion = () => streams.version;\n\ntype Connection = 'connecting' | 'live' | 'reconnecting' | 'delivered' | 'unavailable';\n\nconst ORDER: OrderStatus[] = ['placed', 'confirmed', 'preparing', 'picked_up', 'arriving', 'delivered'];\n\nconst LABELS: Record<OrderStatus, string> = {\n  placed: 'Order placed',\n  confirmed: 'Confirmed',\n  preparing: 'Preparing',\n  picked_up: 'Picked up',\n  arriving: 'Arriving',\n  delivered: 'Delivered',\n};\n\nconst CONNECTION_TEXT: Record<Exclude<Connection, 'unavailable'>, string> = {\n  connecting: 'Connecting…',\n  live: 'Live',\n  reconnecting: 'Reconnecting…',\n  delivered: 'Delivered',\n};\n\nexport function DeliveryTracker({ orderId }: { orderId: string }) {\n  const [connection, setConnection] = useState<Connection>('connecting');\n  const [steps, setSteps] = useState<OrderStatus[]>([]);\n  const [courier, setCourier] = useState<LocationUpdate | null>(null);\n  const [lastUpdate, setLastUpdate] = useState<number | null>(null);\n  const [stale, setStale] = useState(false);\n  const [attempt, setAttempt] = useState(0);\n\n  useEffect(() => {\n    const source = openOrderStream(orderId);\n    // One stream's memory: the event ids already applied, the furthest status and the newest location.\n    const seen = new Set<string>();\n    let furthest = -1;\n    let newestSeq = -1;\n    let staleTimer: number | undefined;\n    let finished = false;\n\n    const watchForStale = () => {\n      window.clearTimeout(staleTimer);\n      staleTimer = window.setTimeout(() => setStale(true), STALE_MS);\n    };\n\n    source.onopen = () => {\n      if (!finished) setConnection('live');\n    };\n    source.onerror = () => {\n      if (finished) return;\n      if (source.readyState === MockEventSource.CLOSED) {\n        window.clearTimeout(staleTimer);\n        setConnection('unavailable');\n      } else {\n        setConnection('reconnecting');\n      }\n    };\n    source.addEventListener('status', (event) => {\n      if (seen.has(event.lastEventId)) return;\n      seen.add(event.lastEventId);\n      const next = (JSON.parse(event.data) as { status: OrderStatus }).status;\n      const rank = ORDER.indexOf(next);\n      if (rank <= furthest) return;\n      furthest = rank;\n      setSteps((list) => [...list, next]);\n      if (next === 'delivered') {\n        finished = true;\n        source.close();\n        window.clearTimeout(staleTimer);\n        setStale(false);\n        setConnection('delivered');\n      }\n    });\n    source.addEventListener('location', (event) => {\n      if (seen.has(event.lastEventId)) return;\n      seen.add(event.lastEventId);\n      const update = JSON.parse(event.data) as LocationUpdate;\n      if (update.seq <= newestSeq) return;\n      newestSeq = update.seq;\n      setCourier(update);\n      setLastUpdate(Date.now());\n      setStale(false);\n      watchForStale();\n    });\n\n    return () => {\n      finished = true;\n      window.clearTimeout(staleTimer);\n      source.close();\n    };\n  }, [orderId, attempt]);\n\n  const retry = () => {\n    setConnection('connecting');\n    setAttempt((count) => count + 1);\n  };\n\n  return (\n    <section className=\"tracker\" aria-label={`Delivery of order ${orderId}`}>\n      {connection === 'unavailable' ? (\n        <div className=\"unavailable-box\" role=\"alert\">\n          <p className=\"unavailable\">Tracking unavailable.</p>\n          <button type=\"button\" className=\"retry\" onClick={retry}>\n            Retry\n          </button>\n        </div>\n      ) : (\n        <p className={`connection connection-${connection}`} role=\"status\">\n          {CONNECTION_TEXT[connection]}\n        </p>\n      )}\n      <ol className=\"timeline\">\n        {steps.map((step, index) => {\n          const current = index === steps.length - 1;\n          return (\n            <li key={step} className={current ? 'step current' : 'step'} aria-current={current ? 'step' : undefined}>\n              {LABELS[step]}\n            </li>\n          );\n        })}\n      </ol>\n      {courier && (\n        <div className=\"where\">\n          <p className=\"courier\">\n            Courier at {courier.x}, {courier.y}\n          </p>\n          <p className=\"eta\">ETA {courier.etaMinutes} min</p>\n          <div className=\"grid\" role=\"img\" aria-label={`Courier at block ${courier.x}, ${courier.y} of a 10 by 10 grid`}>\n            <span className=\"marker\" data-x={courier.x} data-y={courier.y} style={{ left: `${courier.x * 10}%`, top: `${courier.y * 10}%` }} />\n          </div>\n        </div>\n      )}\n      {stale && lastUpdate !== null && (\n        <p className=\"stale\" role=\"status\">\n          Location may be out of date. Last update at {new Date(lastUpdate).toLocaleTimeString()}.\n        </p>\n      )}\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['steady', 'Steady'],\n  ['out-of-order', 'Out of order'],\n  ['drop', 'Drop and resume'],\n  ['stall', 'Stall'],\n  ['unavailable', 'Unavailable'],\n];\n\n/** Given: the scenario switch and the stream counts. Each scenario mounts a new tracker. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('steady');\n  useSyncExternalStore(subscribe, readVersion);\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Order {ORDER_ID}</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select\n            className=\"scenario\"\n            value={scenario}\n            onChange={(event) => {\n              const next = event.target.value as Scenario;\n              switchScenario(next);\n              setScenario(next);\n            }}\n          >\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <section className=\"panel\" aria-label=\"Streams\">\n        <p className=\"open-streams\">Open streams: {streams.open.size}</p>\n        <p className=\"streams-opened\">Streams opened in this scenario: {streams.opened}</p>\n      </section>\n      <DeliveryTracker key={scenario} orderId={ORDER_ID} />\n    </main>\n  );\n}\n"
+        }
+      ]
+    },
+    "companies": [
+      "doordash"
+    ],
+    "access": "premium",
+    "updatedAt": "2026-12-16",
+    "seo": {
+      "title": "React Live Delivery Tracking with Server-Sent Events",
+      "description": "Build a live order tracker in React over Server-Sent Events: a status timeline, late events ignored, reconnects without duplicates and a stale warning."
     }
   },
   {

@@ -78,6 +78,8 @@ test.describe('PrimeNG upgrade interaction contracts', () => {
     await page.setViewportSize({ width: 834, height: 900 });
     await page.goto('/coding');
     await page.waitForLoadState('networkidle');
+    // A server-rendered input drops what was typed into it before hydration, which can come after "networkidle".
+    await page.waitForFunction(() => document.querySelector('app-coding-list')?.hasAttribute('ngh') === false);
     // Exercise the hydrated filter before hovering prerendered rows.
     await page.getByTestId('coding-list-search').fill('no-such-upgrade-question');
     await expect(page.getByTestId('coding-empty-state')).toBeVisible();

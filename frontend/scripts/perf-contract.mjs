@@ -112,8 +112,12 @@ const THRESHOLDS = {
   // 3.4 KB of card; wave 1 of the company practice plan adds 16 algorithm tasks.
   // Raised from 900_000 on 2026-12-05: waves 2 and 3 of that plan add 32 coding tasks, and /coding measured 957,272
   // bytes with them.
-  // Raised from 1_000_000 on 2026-12-16: /coding measured 1,008,675 bytes with 164 JavaScript and 75 React tasks, after
-  // three JavaScript tasks and the five Coinbase tasks; at about 3.4 KB a card this leaves room for about 12 more.
+  // Raised from 1_000_000 on 2026-12-16 on the Coinbase branch: /coding measured 1,008,675 bytes with 164 JavaScript and
+  // 75 React tasks, after three JavaScript tasks and the five Coinbase tasks.
+  // Raised from 1_000_000 to 1_010_000 on 2026-12-17 on dev: the seven Rippling and DoorDash coding tasks add 22,865
+  // bytes of cards and brought /coding to 1,005,989 bytes; a card is still about 3.3 KB.
+  // Both raises met on 2026-12-20, when dev was merged into the Coinbase branch: the merged /coding page measured
+  // 1,022,206 bytes, so 1_050_000 still leaves room for about eight more cards.
   codingHtmlBytes: 1_050_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
@@ -126,7 +130,11 @@ const THRESHOLDS = {
   // Raised from 86_000_000 on 2026-12-14: the Bloomberg guide and the 205 newly linked company questions brought the
   // total to 85,873,018 bytes. A company guide page is 175 to 250 KB, and the Coinbase guide with its three new
   // practice items needs about 0.5 MB more.
-  totalHtmlBytes: 88_000_000,
+  // Raised from 88_000_000 on 2026-12-21, when dev was merged into the Coinbase branch: the Rippling and DoorDash
+  // guides had used the room kept for Coinbase, and the merged build measured 88,319,891 bytes. The Coinbase guide
+  // (235,623 bytes, under the 257 KB guide average) and its five tasks add 601,096 bytes, so 90_000_000 leaves room
+  // for two or three more launches of that size.
+  totalHtmlBytes: 90_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

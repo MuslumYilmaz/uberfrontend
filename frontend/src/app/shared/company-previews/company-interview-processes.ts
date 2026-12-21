@@ -82,11 +82,12 @@ export type ReportedQuestion = {
   /** The id of the guide's practice prompt whose answer outline covers it. */
   readonly answerGuide?: string;
   /**
-   * The loops it comes from when they are not experienced frontend ones: intern and new-grad loops ('early-career') or
-   * general software engineering loops ('general'). Such rows follow the others in their own closed group, and the
-   * list's headline, offer and round counts leave them out. Absent: an experienced frontend loop.
+   * Where it comes from when not from an experienced frontend loop: a question bank's list with no candidate account
+   * behind it ('question-bank'), intern and new-grad loops ('early-career') or general software engineering loops
+   * ('general'). Such rows follow the others in their own closed group, and the list's headline, offer and round counts
+   * leave them out. Absent: an experienced frontend loop.
    */
-  readonly audience?: 'early-career' | 'general';
+  readonly audience?: 'question-bank' | 'early-career' | 'general';
 };
 
 /** A behavioural question the sources report. These stay open: a lock on "Why this company?" would only be bait. */
@@ -4707,6 +4708,221 @@ const BLOOMBERG_MD1_2025: InterviewProcessSource = {
   role: 'Senior frontend engineer',
 }; // MD1
 const BLOOMBERG_FE_ROLE = 'Frontend, UI, web and JavaScript engineers in the accounts';
+
+// Rippling, read 2026-12-15 and 2026-12-16 (record: docs/references/company-questions/rippling.md, page package). The
+// guide names no source (`sourceDisplay: 'year'`). Labels follow the record: forum reports whose site name the guide
+// would never print read "Discuss post"; accounts kept off the page read "Candidate", lists read "Question bank" with
+// `reportForm: 'question-bank'` and the month read as their date. The list-site page is cited by its section anchors,
+// so its listings and its candidates' tips stay apart; the tips share one anchor and count as one account.
+const RIPPLING_ENG_KIT: InterviewProcessSource = {
+  label: 'Rippling careers: Engineering interview kit',
+  url: 'https://www.rippling.com/careers/eng-interview-kit',
+  kind: 'official',
+  date: '2026-12',
+}; // OF1
+const RIPPLING_INTERVIEW_KIT: InterviewProcessSource = {
+  label: 'Rippling careers: Interview kit',
+  url: 'https://www.rippling.com/careers/interview-kit',
+  kind: 'official',
+  date: '2026-12',
+}; // OF2
+const RIPPLING_LIFE: InterviewProcessSource = {
+  label: 'Rippling careers: Life at Rippling',
+  url: 'https://www.rippling.com/careers/life',
+  kind: 'official',
+  date: '2026-12',
+}; // OF5
+const RIPPLING_S2_2026 = report('Candidate', 'https://frontendlead.com/discuss/t/rippling-frontend-interview/3121', '2026-01'); // S2
+const RIPPLING_S4_BANK: InterviewProcessSource = {
+  ...report('Question bank', 'https://devtoolstech.substack.com/p/solving-rippling-frontend-interview', '2026-12'),
+  reportForm: 'question-bank',
+}; // S4, a prep newsletter's post of 2024
+const RIPPLING_S12_2024: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/5375106/rippling-swe-ii-phone-screen-vo-by-anony-mp78/', '2024-06'),
+  role: 'SWE II, full stack with a frontend focus',
+  location: 'United States',
+}; // S12
+const RIPPLING_S13_2025: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/6520218/rippling-senior-frontend-engineer-coding-q1ip/', '2025-03'),
+  role: 'Senior frontend engineer',
+  location: 'India',
+  outcome: 'no offer',
+}; // S13
+// Posted 2025-08 and edited 2025-10, when the round's task was added.
+const RIPPLING_S14_2025: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/7135917/', '2025-10'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+}; // S14
+// A comment under a question thread; the thread itself stays unlinked (unlinked-source-hosts.ts).
+const RIPPLING_S18_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft', '2026-01'),
+  role: 'Frontend Engineer 1',
+}; // S18
+const RIPPLING_S19_2026: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/8367124/rippling-sde-2-l6-2026-by-anonymous_user-sks8/', '2026-06'),
+  role: 'SDE 2 (L6), general software engineering',
+}; // S19
+const RIPPLING_S22_2026: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/7908132/rippling-sde2-bangalore-march-2026-by-an-9fdq/', '2026-03'),
+  role: 'SDE 2, general software engineering',
+  location: 'India',
+}; // S22
+const RIPPLING_S23_2025: InterviewProcessSource = {
+  ...report('Discuss post', 'https://leetcode.com/discuss/post/7196226/senior-software-engineer-rippling-reject-x5xx/', '2025-09'),
+  role: 'Senior software engineer, general software engineering',
+  outcome: 'no offer',
+}; // S23
+const RIPPLING_LIST_PAGE = 'https://www.frontendinterviewhandbook.com/companies/rippling-front-end-interview-questions';
+const RIPPLING_LIST_JS: InterviewProcessSource = {
+  ...report('Question bank', `${RIPPLING_LIST_PAGE}#javascript-coding-questions`, '2026-12'),
+  reportForm: 'question-bank',
+}; // U2-U5
+const RIPPLING_LIST_ALGORITHM: InterviewProcessSource = {
+  ...report('Question bank', `${RIPPLING_LIST_PAGE}#algorithm`, '2026-12'),
+  reportForm: 'question-bank',
+}; // U8
+const RIPPLING_TIPS = `${RIPPLING_LIST_PAGE}#insider-tips-from-the-greatfrontend-community`;
+const RIPPLING_U6_2025: InterviewProcessSource = { ...report('Candidate', RIPPLING_TIPS, '2025-10'), outcome: 'no offer' }; // U6
+const RIPPLING_U7_2025 = report('Candidate', RIPPLING_TIPS, '2025-10'); // U7
+const RIPPLING_U9_2024 = report('Candidate', RIPPLING_TIPS, '2024-05'); // U9, the interview month
+const ripplingBankItem = (url: string): InterviewProcessSource => ({ ...report('Question bank', url, '2026-12'), reportForm: 'question-bank' });
+const RIPPLING_U10_FILE_EXPLORER = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/user-interface/file-explorer');
+const RIPPLING_U10_SCHEMA_VALIDATOR = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/javascript/schema-validator-iii');
+const RIPPLING_U10_UNDOABLE_DATABASE = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/javascript/undoable-database');
+const RIPPLING_U10_USERS_DATABASE = ripplingBankItem('https://www.greatfrontend.com/interviews/study/rippling/questions/user-interface/users-database');
+const RIPPLING_FE_ROLE = 'Frontend and frontend-leaning full-stack engineers in the accounts';
+
+// DoorDash, read 2026-12-15 and 2026-12-16 (record: docs/references/company-questions/doordash.md, page package). The
+// guide names no source (`sourceDisplay: 'year'`). Accounts, relayed accounts and community tips read "Candidate";
+// question banks read "Question bank" with `reportForm: 'question-bank'` and the month read as their date. The
+// list-site page is cited by its section anchors, so its listings and its candidates' tips stay apart; the tips share
+// one anchor, each constant is dated by the tip it stands for, and they count as one account. A roundup page relays two
+// loops, so its URL carries two dates as well.
+const DOORDASH_WEB_GUIDE: InterviewProcessSource = {
+  label: 'DoorDash: Interview Preparation, Web (PDF)',
+  url: 'https://assets.website-files.com/62f57607512f156e6e9ae03f/648b336eae86981634f9830b_DoorDash%20_%20Interview%20Preparation%20_%20Web.pdf',
+  kind: 'official',
+  date: '2026-12',
+}; // OF1, undated; about 2023
+const DOORDASH_PREP_2021: InterviewProcessSource = {
+  label: 'DoorDash careers blog: technical interview preparation (2021)',
+  url: 'https://careersatdoordash.com/blog/technical-interview-preparation/',
+  kind: 'official',
+  date: '2026-12',
+}; // OF6
+const DOORDASH_AI_SESSION_2026: InterviewProcessSource = {
+  label: 'DoorDash careers blog: engineering interviews rebuilt around AI (2026)',
+  url: 'https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/',
+  kind: 'official',
+  date: '2026-12',
+}; // OF7
+const DOORDASH_AI_STANCE_2025: InterviewProcessSource = {
+  label: 'DoorDash careers blog: AI in interviews (2025)',
+  url: 'https://careersatdoordash.com/blog/doordash-stance-ai-interviewing/',
+  kind: 'official',
+  date: '2026-12',
+}; // OF8
+const DOORDASH_VALUES: InterviewProcessSource = {
+  label: 'DoorDash careers: mission and values',
+  url: 'https://careersatdoordash.com/mission-and-values/',
+  kind: 'official',
+  date: '2026-12',
+}; // OF9
+const DOORDASH_ROUNDUP = 'https://www.fastprep.io/experience/2026-doordash-ai-codecraft-interview-experienced-swe-mle-and-full-stack-onsites-3dy1ej4o0y';
+// Relays the 2026 full-stack loop of DOORDASH_S33_2026.
+const DOORDASH_S1_2026: InterviewProcessSource = { ...report('Candidate', DOORDASH_ROUNDUP, '2026-11'), role: 'Full-stack engineer, E4' }; // S1
+const DOORDASH_S2_2025: InterviewProcessSource = { ...report('Candidate', DOORDASH_ROUNDUP, '2025-12'), role: 'Software engineer' }; // S2
+const doordashBankItem = (url: string): InterviewProcessSource => ({ ...report('Question bank', url, '2026-12'), reportForm: 'question-bank' });
+const DOORDASH_S3_BANK = doordashBankItem('https://prachub.com/interview-questions/build-a-react-product-list-with-id-based-updates-and-a-cart');
+const DOORDASH_S4_BANK = doordashBankItem('https://prachub.com/interview-questions/build-a-rest-and-sse-event-ui-with-an-ai-chat-component');
+const DOORDASH_S5_BANK = doordashBankItem('https://prachub.com/interview-questions/render-api-products-in-a-responsive-card-grid');
+const DOORDASH_S10_BANK = doordashBankItem('https://prachub.com/interview-questions/implement-image-carousel-with-comments-and-upvotes-2');
+const DOORDASH_S11_BANK = doordashBankItem('https://prachub.com/interview-questions/compare-front-end-state-management-approaches');
+const DOORDASH_S12_BANK = doordashBankItem('https://prachub.com/interview-questions/implement-bootstrap-like-responsive-utility-classes');
+const DOORDASH_S40_BANK = doordashBankItem('https://www.aced.io/guides/doordash-software-engineer-interview/questions');
+const DOORDASH_S6_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://prachub.com/interview-experiences/doordash-software-engineer-interview-experience-four-onsite-rounds-same-image-carousel-coding-problem', '2025-09'),
+  role: 'Software engineer',
+}; // S6
+// Dated by its posting month: the interview month (about 2026-02) comes only from relative times.
+const DOORDASH_S7_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.aced.io/experiences/doordash-software-engineer-interview-d385f3', '2026-08'),
+  role: 'Software engineer, entry level (L3)',
+  location: 'United States',
+  outcome: 'no offer',
+}; // S7
+const DOORDASH_S8_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/doordash-frontend-phone-screen/3029', '2025-12'),
+  role: 'Frontend engineer',
+}; // S8
+const DOORDASH_S13_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://roundz.substack.com/p/interview-experience-89-doordash-sde', '2025-06'),
+  role: 'Software development engineer',
+  outcome: 'no offer',
+}; // S13
+const DOORDASH_S33_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/8594536/', '2026-10'),
+  role: 'Software engineer E4, full stack',
+  location: 'United States',
+}; // S33
+const DOORDASH_S34_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/doordash-front-end-onsite-interview-fkhr3pkb', '2022-10'),
+  role: 'Frontend engineer',
+}; // S34, written before the onsite
+const DOORDASH_S35_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/doordash-front-end-technical-interview-buepc1ap', '2022-09'),
+  role: 'Front end engineer, E5–E6',
+}; // S35
+const DOORDASH_S36_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/doordash-fe-interview-pazczkqc', '2024-03'),
+  role: 'SDE 1',
+}; // S36, written before the round
+const DOORDASH_S37_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/2747718/', '2022-10'),
+  role: 'Software engineer, L4',
+  location: 'United States',
+}; // S37
+const DOORDASH_S41_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/doordash-loop-my-experience-and-evaluating-my-chances-qgmedkzu', '2026-08'),
+  role: 'Software engineer',
+}; // S41
+const DOORDASH_S42_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/5123264/', '2024-02'),
+  role: 'Software engineer E4',
+  location: 'United States',
+  outcome: 'no offer',
+}; // S42
+const DOORDASH_S43_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/5813767/', '2024-09'),
+  role: 'Software engineer, E5',
+}; // S43
+// The account ends in an offer without saying whether it was accepted, so it carries no outcome.
+const DOORDASH_S44_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/1281915/', '2021-06'),
+  role: 'Software engineer, E5',
+}; // S44
+const DOORDASH_S45_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/doordash-front-end-on-site-7gxaccz6', '2022-09'),
+  role: 'Frontend engineer, E5 target',
+}; // S45
+const DOORDASH_LIST_PAGE = 'https://www.frontendinterviewhandbook.com/companies/doordash-front-end-interview-questions';
+const DOORDASH_LIST_PROCESS: InterviewProcessSource = {
+  ...report('Question bank', `${DOORDASH_LIST_PAGE}#interview-process`, '2026-12'),
+  reportForm: 'question-bank',
+}; // U1a
+const DOORDASH_LIST_UI: InterviewProcessSource = {
+  ...report('Question bank', `${DOORDASH_LIST_PAGE}#user-interface-coding-questions`, '2026-12'),
+  reportForm: 'question-bank',
+}; // U1b
+const DOORDASH_LIST_DESIGN: InterviewProcessSource = {
+  ...report('Question bank', `${DOORDASH_LIST_PAGE}#system-design-questions`, '2026-12'),
+  reportForm: 'question-bank',
+}; // U1c
+const DOORDASH_TIPS = `${DOORDASH_LIST_PAGE}#insider-tips-from-the-greatfrontend-community`;
+const DOORDASH_TIP_2024_03: InterviewProcessSource = { ...report('Candidate', DOORDASH_TIPS, '2024-03'), role: 'Frontend engineer' }; // UT
+const DOORDASH_TIP_2025_10: InterviewProcessSource = { ...report('Candidate', DOORDASH_TIPS, '2025-10'), role: 'Frontend engineer' }; // UT
+const DOORDASH_TIP_2025_11: InterviewProcessSource = { ...report('Candidate', DOORDASH_TIPS, '2025-11'), role: 'Senior frontend engineer, E5' }; // UT
 
 // Coinbase, added 2026-12-16 from docs/references/coinbase-questions-and-process-2026-12.md (record ids in the trailing
 // comments: forum thread numbers, OF for official pages, BL and NK for the other two sites). The guide names no source
@@ -23484,6 +23700,713 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         id: 'your-stack-and-work',
         question: "Talk about the stack you use and your work in general, and the team's.",
         sources: [BLOOMBERG_BL1_2022],
+      },
+    ],
+  },
+  rippling: {
+    summary:
+      "Rippling's engineering interview kit lists a technical screen run as pair programming, a departmental screen with the hiring manager, two coding rounds and a system design round, and its kit for all roles adds a recruiter screen and a behavioural panel. Frontend and frontend-leaning accounts from 2024 to 2026 follow that outline: a technical screen that was either a React list growing into infinite scroll or a key-value store with transactions, a hiring manager conversation, and an onsite of web fundamentals, frontend system design and an algorithm round.",
+    caveat:
+      'Only one experienced frontend loop is public in full, a 2024 US loop for a full-stack role with a frontend focus, and a 2025 account adds the list of onsite rounds. Rippling posts most frontend work under full-stack titles, so a screen can lean towards the backend. Question-bank items and early-career rows sit in groups of their own, and general engineering loops inform only the notes.',
+    checkedAt: '2026-12-15',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Experienced frontend and frontend-leaning full-stack roles, 2024 to 2026',
+        note: 'Most accounts are mid-level or senior, in the United States or India, and loops differ by team: in a 2024 loop the hiring manager call doubled as team matching. General engineering loops from 2025 and 2026 describe an opt-in AI-assisted coding format; no frontend account mentions it.',
+        stages: [
+          {
+            stage: 'Recruiter screen',
+            format:
+              "Officially the first step in Rippling's interview kit for all roles. A 2024 candidate for a full-stack role with a frontend focus describes a general screening call.",
+            appliesTo: 'All candidates',
+            sources: [RIPPLING_INTERVIEW_KIT, RIPPLING_S12_2024],
+          },
+          {
+            stage: 'Technical screen',
+            format:
+              'Officially pair programming with an engineer from the hiring team. Accounts from 2024 and 2025 describe one of two tasks: a React list fed by an API that grows a step at a time until it loads more by itself as you scroll, or an in-memory key-value store whose later part adds transactions. One 2025 account gives the screen an hour; a 2025 senior round added an async JavaScript task, and that candidate could not search the web.',
+            appliesTo: RIPPLING_FE_ROLE,
+            sources: [RIPPLING_ENG_KIT, RIPPLING_S12_2024, RIPPLING_S13_2025, RIPPLING_U6_2025],
+            practice: { label: 'Load more, then infinite scroll: a cursor-paged React list', path: '/react/coding/react-cursor-list-infinite-scroll' },
+          },
+          {
+            stage: 'Hiring manager (departmental screen)',
+            format:
+              'Officially a talk with the hiring manager about the role, the team and the company, and Rippling publishes nine leadership principles for behavioural preparation. In a 2024 loop it covered one project in depth and career goals: the first call came from a backend team the candidate had been moved to and ended on team fit, and a second call, with a frontend team, went through. A 2025 frontend candidate was told the onsite held four rounds: web fundamentals, the hiring manager, frontend system design and algorithms.',
+            appliesTo: 'All candidates',
+            sources: [RIPPLING_ENG_KIT, RIPPLING_LIFE, RIPPLING_S12_2024, RIPPLING_S14_2025],
+            practice: { label: 'Hiring manager questions and story drill', path: '/companies/rippling/preview', fragment: 'rippling-round-onsite-and-hiring-manager', drill: true },
+          },
+          {
+            stage: 'Web fundamentals',
+            format: 'An onsite React build in both frontend accounts that describe this round, from 2024 and 2025: a form whose fields come from data rather than from markup.',
+            appliesTo: 'Frontend candidates at the onsite',
+            sources: [RIPPLING_S12_2024, RIPPLING_S14_2025],
+            practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+          },
+          {
+            stage: 'Frontend system design',
+            format:
+              'Officially a design that meets a set of requirements and is compared with other approaches; the tips ask for fault tolerance, high availability and scale, and nothing in it is frontend-specific. Frontend accounts from 2024 describe image sites, one of them a marketplace, and the first-hand candidate followed a standard frontend design framework.',
+            appliesTo: 'Candidates at the onsite',
+            sources: [RIPPLING_ENG_KIT, RIPPLING_S12_2024, RIPPLING_U9_2024],
+            practice: { label: 'Infinite scroll system design (free)', path: '/system-design/infinite-scroll-list' },
+          },
+          {
+            stage: 'Algorithm round',
+            format:
+              'Officially two coding rounds, with a tip to work through about 50 algorithm problems beforehand. A 2024 frontend-focused loop set an exchange-rate problem, and another 2024 loop a standard algorithm round.',
+            appliesTo: 'Candidates at the onsite',
+            sources: [RIPPLING_ENG_KIT, RIPPLING_S12_2024, RIPPLING_U9_2024],
+            practice: { label: 'Currency conversion over a rate graph (free)', path: '/javascript/coding/js-currency-conversion-rates' },
+          },
+          {
+            stage: 'JavaScript coding',
+            format:
+              'Where a loop asks for it, async utilities in plain JavaScript: a memoize for callback-style functions in a 2025 senior round, and a task runner with a concurrency limit, an event emitter, throttle, flatten and bind in question banks. Where this sits in the loop is not clear.',
+            appliesTo: 'Some loops',
+            sources: [RIPPLING_ENG_KIT, RIPPLING_S13_2025, RIPPLING_S4_BANK, RIPPLING_LIST_JS],
+            practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
+          },
+        ],
+      },
+    ],
+    // Not rows (record P1.5): a 2026 prep note and an undated senior account that name tasks too briefly, and the
+    // loops from 2018 to 2022; the guide's source boundary carries them as notes. General loops' algorithm rows stay
+    // in the record. In the question-bank and early-career groups a row with a Premium task is locked (owner, 12-17);
+    // the rest stay open and link free practice or none.
+    questions: [
+      {
+        id: 'pagination-and-promises-topics',
+        kind: 'JavaScript',
+        topic: 'Pagination, promises and async/await',
+        question: 'A pagination task, and questions on promises and async/await. A 2026 account names these as the topics of a frontend interview without giving the prompts.',
+        open: true,
+        sources: [RIPPLING_S2_2026],
+        practice: { label: 'Promise chains, async/await and callback hell (a full written answer)', path: '/javascript/trivia/js-promises-async-await' },
+      },
+      {
+        id: 'one-hour-list-screen',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'One-hour paged list screen',
+        question:
+          'A one-hour screen that grows in four steps: set up React state; fetch from an API with error handling; add a Load more button with pagination, a step you only learn about when you reach it; then infinite scroll with a throttle and de-duplication written by hand, with no library imports.',
+        sources: [RIPPLING_U6_2025],
+        practice: { label: 'React fetch and render a list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+        answerGuide: 'one-hour-list-screen',
+      },
+      {
+        id: 'load-more-then-infinite-scroll',
+        round: 'Technical screen',
+        kind: 'React build',
+        topic: 'Load more, then infinite scroll',
+        question:
+          'Read the existing code, call an API paged by cursor (the first request needs a cursor too), render the items and add Load more. Then switch to infinite scroll, and finally make it work without adding any event listener.',
+        sources: [RIPPLING_S13_2025, RIPPLING_U7_2025],
+        practice: { label: 'Load more, then infinite scroll: a cursor-paged React list', path: '/react/coding/react-cursor-list-infinite-scroll' },
+        answerGuide: 'load-more-then-infinite-scroll',
+      },
+      {
+        id: 'dynamic-form-react',
+        round: 'Web fundamentals',
+        kind: 'React build',
+        topic: 'Dynamic form in React',
+        question: 'Build a dynamic form in React, in the first of four announced onsite rounds.',
+        sources: [RIPPLING_S14_2025],
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+        answerGuide: 'dynamic-form-react',
+      },
+      {
+        id: 'memoize-async-callbacks',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Memoize async callbacks',
+        question:
+          'Memoize an async function that reports its result through callbacks: build the cache key from the serialized arguments and handle errors. Follow-ups: finish without passing a success callback, using promises; then memoize async work with neither promises nor callbacks.',
+        sources: [RIPPLING_S13_2025],
+        practice: { label: 'Memoize an async function: callbacks, then promises', path: '/javascript/coding/js-memoize-async-callback' },
+        answerGuide: 'memoize-async-callbacks',
+      },
+      {
+        id: 'kv-store-transactions',
+        round: 'Technical screen',
+        kind: 'Practical coding',
+        topic: 'Key-value store with transactions',
+        question:
+          'Build an in-memory key-value store in three parts: get, set and delete; then begin, commit and rollback; then nested transactions and safe concurrent use, which the account calls the senior bar.',
+        sources: [RIPPLING_S12_2024, RIPPLING_LIST_ALGORITHM],
+        practice: { label: 'Key-value store with nested transactions', path: '/javascript/coding/js-kv-store-transactions' },
+        answerGuide: 'kv-store-transactions',
+      },
+      {
+        id: 'schema-form-web-fundamentals',
+        round: 'Web fundamentals',
+        kind: 'React build',
+        topic: 'Form from a data schema',
+        question:
+          "You get React boilerplate and a data schema with fields such as name, age and email. Build a form component that renders from the schema and hands the user's input back on submit.",
+        sources: [RIPPLING_S12_2024],
+        practice: { label: 'React form from a schema: fields, validation and submit', path: '/react/coding/react-schema-form-submit' },
+        answerGuide: 'schema-form-web-fundamentals',
+      },
+      {
+        id: 'image-search-site-design',
+        round: 'Frontend system design',
+        kind: 'Frontend system design',
+        topic: 'Image search site design',
+        question:
+          'Design an image site like Unsplash: search, an image grid, filtering and sorting by tags, and downloads. Cover the API, the React components, pagination and rendering performance.',
+        sources: [RIPPLING_S12_2024],
+        practice: { label: 'Infinite scroll system design', path: '/system-design/infinite-scroll-list' },
+        answerGuide: 'image-search-site-design',
+      },
+      {
+        id: 'currency-conversion',
+        round: 'Algorithm round',
+        kind: 'Algorithm',
+        topic: 'Currency conversion',
+        question: 'Convert an amount between two currencies from a list of exchange rates. Follow-ups on complexity, scaling and race conditions.',
+        sources: [RIPPLING_S12_2024],
+        practice: { label: 'Currency conversion over a rate graph', path: '/javascript/coding/js-currency-conversion-rates' },
+        answerGuide: 'currency-conversion',
+      },
+      {
+        id: 'image-marketplace-design',
+        round: 'Frontend system design',
+        kind: 'Frontend system design',
+        topic: 'Image marketplace design',
+        question:
+          'System design round: design an image marketplace like Shutterstock. The account does not say whether the interviewer wanted the frontend or the backend.',
+        sources: [RIPPLING_U9_2024],
+        practice: { label: 'Design a hotel search page frontend (system design)', path: '/system-design/hotel-search-page-frontend' },
+        answerGuide: 'image-marketplace-design',
+      },
+      {
+        id: 'concurrency-limited-task-runner',
+        kind: 'JavaScript',
+        topic: 'Task runner with a limit',
+        question: 'Write an async task runner that lets at most n tasks run at once and queues the rest until a slot frees.',
+        audience: 'question-bank',
+        sources: [RIPPLING_S4_BANK],
+        practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
+        answerGuide: 'concurrency-limited-task-runner',
+      },
+      {
+        id: 'event-emitter',
+        kind: 'JavaScript',
+        topic: 'Event emitter',
+        question: 'Implement an event emitter.',
+        open: true,
+        audience: 'question-bank',
+        sources: [RIPPLING_LIST_JS],
+      },
+      {
+        id: 'throttle-by-hand',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Throttle by hand',
+        question: 'Write throttle by hand; in one screen no library imports were allowed.',
+        audience: 'question-bank',
+        sources: [RIPPLING_LIST_JS],
+        practice: { label: 'Throttle function', path: '/javascript/coding/js-throttle' },
+      },
+      {
+        id: 'flatten-nested-array',
+        kind: 'JavaScript',
+        topic: 'Flatten a nested array',
+        question: 'Flatten an array nested to any depth.',
+        audience: 'question-bank',
+        sources: [RIPPLING_LIST_JS],
+        practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
+      },
+      {
+        id: 'implement-bind',
+        kind: 'JavaScript',
+        topic: 'Function.prototype.bind',
+        question: 'Implement Function.prototype.bind yourself.',
+        open: true,
+        audience: 'question-bank',
+        sources: [RIPPLING_LIST_JS],
+        practice: { label: 'Implement Function.prototype.bind', path: '/javascript/coding/js-implement-bind' },
+      },
+      {
+        id: 'file-explorer-tree',
+        kind: 'UI build',
+        topic: 'File explorer tree',
+        question: 'Build a file explorer that shows folders and files as a tree you can expand and collapse.',
+        audience: 'question-bank',
+        sources: [RIPPLING_U10_FILE_EXPLORER],
+        practice: { label: 'File explorer tree with keyboard navigation', path: '/react/coding/react-file-explorer' },
+      },
+      {
+        id: 'schema-validator',
+        kind: 'JavaScript',
+        topic: 'Schema validator',
+        question: 'Write a small library that checks a value against a schema with nested objects, arrays and optional fields.',
+        open: true,
+        audience: 'question-bank',
+        sources: [RIPPLING_U10_SCHEMA_VALIDATOR],
+        practice: { label: 'Validate a username: rules and edge cases', path: '/javascript/coding/js-validate-username' },
+      },
+      {
+        id: 'undoable-users-store',
+        kind: 'JavaScript',
+        topic: 'Users store with undo',
+        question: 'Build an in-memory users store with create, read, update and delete, plus undo and redo of those changes.',
+        audience: 'question-bank',
+        sources: [RIPPLING_U10_UNDOABLE_DATABASE],
+        practice: { label: 'Text editor with undo and redo: edits, a cursor and a history', path: '/javascript/coding/js-text-editor-undo-redo' },
+      },
+      {
+        id: 'users-crud-screen',
+        kind: 'UI build',
+        topic: 'Users screen with editing',
+        question: 'Build a users screen with a filter, where you can create, edit and delete users.',
+        audience: 'question-bank',
+        sources: [RIPPLING_U10_USERS_DATABASE],
+        practice: { label: 'Bookings form and table: validation, sorting and removal', path: '/react/coding/react-form-and-table' },
+      },
+      {
+        id: 'component-library-design',
+        round: 'Frontend system design',
+        kind: 'Frontend system design',
+        topic: 'Component library design',
+        question: 'An onsite architecture round: design a component library that meets given accessibility and performance requirements.',
+        audience: 'early-career',
+        sources: [RIPPLING_S18_2026],
+        practice: { label: 'Component-driven design system architecture (system design)', path: '/system-design/component-design-system-architecture' },
+      },
+      {
+        id: 'react-hooks-feature',
+        kind: 'React build',
+        topic: 'Feature with React hooks',
+        question: 'An onsite coding round: build a feature with React hooks and handle its edge cases. The account does not name the feature.',
+        promptNotShared: true,
+        open: true,
+        audience: 'early-career',
+        sources: [RIPPLING_S18_2026],
+        practice: { label: 'Which React hooks have you used, and when would you choose each? (a full written answer)', path: '/react/trivia/react-hooks-youve-used' },
+      },
+      {
+        id: 'code-review-exercise',
+        kind: 'Practical coding',
+        topic: 'Code review exercise',
+        question: 'A code review round with a senior engineer: read existing code, say how you would improve it and point out likely bugs.',
+        audience: 'early-career',
+        sources: [RIPPLING_S18_2026],
+        practice: { label: 'Review a junior\'s caption code, then rewrite it in one pass', path: '/javascript/debug/js-debug-spoken-prefix-review' },
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'why-rippling',
+        question: 'Why Rippling?',
+        sources: [RIPPLING_S18_2026],
+      },
+      {
+        id: 'data-heavy-tables-and-forms',
+        question: 'Have you worked on products with complex, data-heavy tables and forms?',
+        sources: [RIPPLING_S18_2026],
+      },
+      {
+        id: 'conflicts-and-deadlines',
+        question: 'On your past projects, how did you handle conflicts and tight deadlines?',
+        sources: [RIPPLING_S18_2026],
+      },
+      {
+        id: 'career-goals',
+        question: 'What are your career goals?',
+        sources: [RIPPLING_S12_2024],
+      },
+      {
+        id: 'why-change-jobs',
+        question: 'Why are you looking to change jobs?',
+        sources: [RIPPLING_S19_2026],
+      },
+      {
+        id: 'project-impact-and-measures',
+        question: 'For each past project: what was its impact, what was your own part, and how did you measure success?',
+        sources: [RIPPLING_S22_2026],
+      },
+      {
+        id: 'presented-project-slas',
+        question: 'About the project you presented: what were its SLAs, and how was the work split across the team?',
+        sources: [RIPPLING_S23_2025],
+      },
+    ],
+  },
+  doordash: {
+    summary:
+      "DoorDash's web screen guide gives the first technical round an hour on Zoom, 45 minutes of it live coding, and its engineering posts add a values round for all candidates (2021) and, since 2026, an AI-assisted working session. Candidates for frontend roles between 2022 and 2026 report a recruiter call, a fetch-and-render screen, and an onsite that brings the screen's UI back as a larger feature, with rounds on domain knowledge, system design, and the hiring manager and values.",
+    caveat:
+      'Most of the frontend detail comes through community tips and question banks, and the one full first-hand account of a recent loop is a full-stack one. The screen guide carries no date and dates from about 2023, and DoorDash does not say which roles get the AI-assisted session.',
+    checkedAt: '2026-12-15',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Experienced frontend roles, 2022 to 2026',
+        note: "From 2017 to 2021 frontend candidates published a chat-app take-home built against a mock API, and DoorDash's 2021 post describes a coding round in which you add or change a feature in the app you built; no take-home is reported after 2021. The same post links an example coding question, the time spent in each room from enter and exit events, that no candidate reports. General and full-stack loops from 2025 and 2026 add a debugging round and a payments or donation design; no frontend-titled account describes either.",
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'Background and fit, and the technical screen is set up. The recruiter sends preparation material: a prep sheet in a 2022 frontend loop, an instructions email in a 2024 entry-level one.',
+            appliesTo: 'All candidates',
+            sources: [DOORDASH_LIST_PROCESS, DOORDASH_TIP_2025_10, DOORDASH_S35_2022, DOORDASH_S36_2024],
+          },
+          {
+            stage: 'Technical phone screen',
+            format:
+              "DoorDash's web guide gives it about an hour on Zoom: introductions, 45 minutes of live coding in a browser CodeSandbox, in React unless you ask for another framework at the start, then your questions. Accounts from 2022 to 2026 describe a small UI fed by an API, an image slider from an endpoint or product cards. A 2026 full-stack loop ran the screen on a hosted coding platform instead.",
+            appliesTo: 'All candidates',
+            sources: [
+              DOORDASH_WEB_GUIDE,
+              DOORDASH_S8_2025,
+              DOORDASH_S33_2026,
+              DOORDASH_S35_2022,
+              DOORDASH_S36_2024,
+              DOORDASH_TIP_2025_10,
+              DOORDASH_LIST_PROCESS,
+              DOORDASH_LIST_UI,
+            ],
+            practice: { label: 'React fetch and render a list with loading, error and empty states (free)', path: '/react/coding/react-fetch-list-states' },
+          },
+          {
+            stage: 'Onsite: feature coding',
+            format:
+              "The screen's UI is extended into a larger feature: comments and votes on each image, or like and dislike buttons. One 2025 account gives the round 75 minutes, and a 2022 post written before the onsite names the project a slideshow app. Question banks list other onsite UI builds, a product catalog with a cart and a utility CSS page, without saying which loop asked them.",
+            appliesTo: 'Candidates at the onsite',
+            sources: [
+              DOORDASH_S6_2025,
+              DOORDASH_S34_2022,
+              DOORDASH_S45_2022,
+              DOORDASH_TIP_2024_03,
+              DOORDASH_LIST_PROCESS,
+              DOORDASH_S10_BANK,
+              DOORDASH_S3_BANK,
+              DOORDASH_S12_BANK,
+            ],
+            practice: { label: 'Photo slider from an API, with comments and votes', path: '/react/coding/react-endpoint-slider-comments-votes' },
+          },
+          {
+            stage: 'Onsite: domain knowledge',
+            format:
+              "DoorDash's 2021 post describes a question-and-answer round on the fundamentals of your platform with a deep dive into a project, occasionally combined with system design. Accounts from 2022 to 2025 give it about an hour: a past project in depth, then managing data on the client and frontend principles, and a 2024 tip adds general JavaScript, testing and optimization questions.",
+            appliesTo: 'Candidates at the onsite',
+            sources: [DOORDASH_PREP_2021, DOORDASH_S6_2025, DOORDASH_S45_2022, DOORDASH_TIP_2024_03, DOORDASH_LIST_PROCESS, DOORDASH_S11_BANK],
+            practice: { label: 'When does a React app need Redux? (free)', path: '/react/trivia/react-state-management-redux' },
+          },
+          {
+            stage: 'Onsite: system design',
+            format:
+              "DoorDash's 2021 post sets system design for L4 and up, and for web roles centres it on the contracts between the client and the backend APIs. Accounts from 2022 to 2025 give it about an hour on a frontend product, a feed with a detail modal or a messenger finished from a half-drawn diagram, with follow-ups that reach into the backend.",
+            appliesTo: 'L4 and up (official, 2021)',
+            sources: [DOORDASH_PREP_2021, DOORDASH_S6_2025, DOORDASH_S34_2022, DOORDASH_S45_2022, DOORDASH_TIP_2025_11, DOORDASH_LIST_DESIGN],
+            practice: { label: 'Design a real-time messaging inbox (system design)', path: '/system-design/messaging-inbox-frontend' },
+          },
+          {
+            stage: 'Onsite: hiring manager and values',
+            format:
+              "DoorDash's 2021 post gives all candidates a values round on past challenges, hypothetical situations and career goals, and its values today are 14 operating principles. Accounts from 2022 to 2026 describe 45 to 60 minutes of behavioural questions: a conflict, a mistake, taking feedback. A 2026 full-stack loop held it with the hiring manager and added how the candidate uses AI day to day.",
+            appliesTo: 'All candidates',
+            sources: [DOORDASH_PREP_2021, DOORDASH_VALUES, DOORDASH_S6_2025, DOORDASH_S33_2026, DOORDASH_S45_2022, DOORDASH_TIP_2024_03],
+            practice: { label: 'Values questions and story drill', path: '/companies/doordash/preview', fragment: 'doordash-round-values-and-hiring-manager', drill: true },
+          },
+          {
+            stage: 'AI-assisted working session',
+            format:
+              "Officially 60 minutes on your own machine and in your own IDE, with an AI assistant in the editor that you are expected to use and starter code in your language, saying your plan aloud; DoorDash scores finding your way in unfamiliar code, using the AI and checking its output, debugging, scope and trade-offs, and names no role for it. Its 2025 rules keep AI out of other live interviews unless the interviewer invites it. The one account, from a 2026 full-stack loop, built a live Dasher-tracking UI over Server-Sent Events on a Node starter, one milestone at a time, and a question bank lists a streaming event UI.",
+            appliesTo: 'Engineering candidates (official); one full-stack loop seen',
+            sources: [DOORDASH_AI_SESSION_2026, DOORDASH_AI_STANCE_2025, DOORDASH_S33_2026, DOORDASH_S1_2026, DOORDASH_S4_BANK],
+            practice: { label: 'Live delivery tracking over Server-Sent Events', path: '/react/coding/react-live-delivery-tracking-sse' },
+          },
+        ],
+      },
+    ],
+    // Package of 2026-12-16 (record section 2): 9 headline rows, then five rows that rest only on a question bank
+    // (moved out of the headline after the blind read, owner 12-18), the entry-level row and five general-loop rows.
+    // A grouped row with a Premium task or an answer guide is locked (owner, 12-17); the other grouped rows stay open
+    // and link free practice or none. Record rows 13 and 26 and the
+    // take-home loops are notes, not rows.
+    questions: [
+      {
+        id: 'render-images-from-an-api',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Render images from an API',
+        question: 'Call an API endpoint that returns a list of images and render what comes back.',
+        open: true,
+        sources: [DOORDASH_S8_2025],
+        practice: { label: 'React fetch and render a list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'slider-from-an-endpoint',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Image slider from an endpoint',
+        question:
+          'Build an image slider fed by an endpoint you are given: fetch the images and show them one at a time with previous and next. In a 2025 version the fetch helper you were handed looked right but never returned its promise, so nothing reached the screen until you spotted it; that candidate also stressed responsive CSS. Community tips from 2024 and 2025 describe this screen, and a 2024 tip says the frontend loop barely changes from one candidate to the next.',
+        sources: [DOORDASH_TIP_2025_10, DOORDASH_LIST_UI],
+        practice: { label: 'Photo slider from an API, with comments and votes', path: '/react/coding/react-endpoint-slider-comments-votes' },
+        answerGuide: 'endpoint-slider-screen',
+      },
+      {
+        id: 'product-card-grid-from-rest',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Product card grid from REST',
+        question:
+          'Fetch products from a REST API into a responsive card grid, with separate loading, empty and error states and prices in a currency format. Follow-ups: reusing the card, caching, filtered requests that cannot show stale results, and typing the API boundary. A 2026 full-stack candidate had it as a 45-minute frontend screen on a hosted coding platform; a question bank lists it as an onsite task.',
+        sources: [DOORDASH_S33_2026, DOORDASH_S5_BANK],
+        practice: { label: 'Camera dashboard: combined filters, empty state and a responsive grid', path: '/react/coding/react-dashboard-with-filters' },
+        answerGuide: 'product-card-grid-screen',
+      },
+      {
+        id: 'process-given-data-render-ui',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Process given data, render a UI',
+        question:
+          "Technical screen: process a data set you are given and render it as a UI. The recruiter's prep sheet described this format in advance; the 2022 candidate did not share the exact task.",
+        promptNotShared: true,
+        open: true,
+        sources: [DOORDASH_S35_2022],
+        practice: { label: 'Camera dashboard: combined filters, empty state and a responsive grid', path: '/react/coding/react-dashboard-with-filters' },
+      },
+      {
+        id: 'slider-with-comments-and-votes',
+        round: 'Onsite: feature coding',
+        kind: 'UI build',
+        topic: 'Slider with comments and votes',
+        question:
+          "Onsite, the slider from the screen grows. Add comments to each image and votes on them, or like and dislike buttons whose choice survives a reload. A 2025 candidate spent 75 minutes on it and said it was the same carousel earlier candidates had posted; a 2024 tip describes the like and dislike version, and a 2022 frontend candidate called the onsite project a slideshow app before the round. A question bank's write-up adds autoplay, editing and deleting comments, and ranking the top comments by votes.",
+        sources: [DOORDASH_S6_2025, DOORDASH_TIP_2024_03, DOORDASH_S34_2022, DOORDASH_S10_BANK, DOORDASH_LIST_UI],
+        practice: { label: 'Photo slider from an API, with comments and votes', path: '/react/coding/react-endpoint-slider-comments-votes' },
+        answerGuide: 'slider-onsite-extension',
+      },
+      {
+        id: 'project-deep-dive-client-data',
+        round: 'Onsite: domain knowledge',
+        kind: 'React concepts',
+        topic: 'Project deep dive, client data',
+        question:
+          "Domain knowledge: walk through a past project, then answer follow-ups on managing data on the client and on frontend principles. The 2025 candidate's Redux-only experience came across as dated.",
+        sources: [DOORDASH_S6_2025],
+        practice: { label: 'When does a React app need Redux? Local state vs Context vs external stores', path: '/react/trivia/react-state-management-redux' },
+        answerGuide: 'project-deep-dive-client-data',
+      },
+      {
+        id: 'food-feed-with-detail-modal',
+        round: 'Onsite: system design',
+        kind: 'Frontend system design',
+        topic: 'Food feed with a detail modal',
+        question:
+          'System design: a feed of food items (title, author, comments) where choosing one opens a detail modal; follow-ups on what the server does with each request, then on optimizations.',
+        sources: [DOORDASH_S6_2025],
+        practice: { label: 'News feed and timeline frontend system design', path: '/system-design/news-feed-timeline' },
+        answerGuide: 'food-feed-detail-modal',
+      },
+      {
+        id: 'messaging-design-from-partial-diagram',
+        round: 'Onsite: system design',
+        kind: 'Frontend system design',
+        topic: 'Messaging design from a partial diagram',
+        question:
+          'System design for a senior (E5) frontend role. You get an Excalidraw diagram with the client boxes drawn and an arrow that points at nothing. Design the rest of a Slack-like messenger, and defend REST or GraphQL, a backend-for-frontend layer, caching and the data flow.',
+        sources: [DOORDASH_TIP_2025_11, DOORDASH_LIST_DESIGN],
+        practice: { label: 'Design a real-time messaging inbox', path: '/system-design/messaging-inbox-frontend' },
+        answerGuide: 'messaging-design-partial-diagram',
+      },
+      {
+        id: 'live-delivery-tracking-sse',
+        round: 'AI-assisted working session',
+        kind: 'React build',
+        topic: 'Live delivery tracking over SSE',
+        question:
+          "AI-assisted round: on a starter Node backend, build the frontend that shows a Dasher's location updating live over Server-Sent Events, one milestone at a time, with your own AI coding agent. The grading covered your prompts and model choice, your judgment, how you checked the AI's output with unit and browser tests, and pull-request hygiene. The 2026 candidate, in a full-stack loop, was told the round was a pilot.",
+        sources: [DOORDASH_S33_2026, DOORDASH_S1_2026],
+        practice: { label: 'Live delivery tracking over Server-Sent Events', path: '/react/coding/react-live-delivery-tracking-sse' },
+        answerGuide: 'delivery-tracking-ai-session',
+      },
+      {
+        id: 'product-cards-from-an-api',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Product cards from an API',
+        question:
+          "Render a list of product cards from an API: the second common form of the fetch-and-render screen. Question-bank item: a page that summarises candidates' reports lists it, with no dated account.",
+        open: true,
+        audience: 'question-bank',
+        sources: [DOORDASH_LIST_UI],
+        practice: { label: 'Grid: card gallery', path: '/css/coding/css-grid-card-gallery' },
+      },
+      {
+        id: 'product-catalog-with-cart',
+        kind: 'React build',
+        topic: 'Product catalog with a cart',
+        question:
+          'Question-bank item. Build a React product catalog with a cart: update items by ID without mutating them, derive prices and totals, keep stale search results off the screen, and explain how the list would scale.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S3_BANK],
+        practice: { label: 'React shopping cart mini', path: '/react/coding/react-shopping-cart' },
+        answerGuide: 'catalog-cart-stale-search',
+      },
+      {
+        id: 'utility-css-without-framework',
+        kind: 'Web fundamentals',
+        topic: 'Utility CSS without a framework',
+        question:
+          'Question-bank item. Without a CSS framework, write a mobile-first utility system (a grid with gutters and nesting, breakpoints, spacing and text helpers), then use it for an accessible responsive page with a navbar and a form that validates asynchronously and shows its errors.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S12_BANK],
+        practice: { label: 'Flexbox: responsive navbar', path: '/css/coding/css-flexbox-navbar' },
+        answerGuide: 'utility-css-system',
+      },
+      {
+        id: 'client-and-server-state-strategy',
+        kind: 'React concepts',
+        topic: 'Client and server state strategy',
+        question:
+          'Question-bank item. Compare Redux with newer client-state and server-state tools, then plan the data layer of a React app that talks to several APIs: caching and invalidation, pagination, offline use, optimistic updates, retries and a step-by-step move off Redux.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S11_BANK],
+        practice: { label: 'Offline email client frontend system design', path: '/system-design/offline-email-client' },
+        answerGuide: 'client-server-state-strategy',
+      },
+      {
+        id: 'sse-event-ui-with-ai-chat',
+        kind: 'React build',
+        topic: 'SSE event UI with AI chat',
+        question:
+          'Question-bank item. Build an event UI that loads over REST and then follows Server-Sent Events, with an AI chat whose requests run start to finish. Discuss stream framing, replaying missed events, dropping duplicates, cleanup, partial failures, and how you checked the parts an AI wrote.',
+        audience: 'question-bank',
+        sources: [DOORDASH_S4_BANK],
+        practice: { label: 'Chat UI with a streaming response', path: '/react/coding/react-chat-streaming-ui' },
+        answerGuide: 'sse-event-ui-replay',
+      },
+      {
+        id: 'entry-level-live-ui-component',
+        round: 'Technical phone screen',
+        kind: 'UI build',
+        topic: 'Live UI component, entry level',
+        question:
+          'Entry level (SDE 1): build a UI component live, in any framework, inside a CodeSandbox you set up before the call. The 2024 candidate wrote before the round and did not name the component.',
+        promptNotShared: true,
+        open: true,
+        audience: 'early-career',
+        sources: [DOORDASH_S36_2024],
+        practice: { label: 'Todo list: a component with local state', path: '/react/coding/react-todo-list' },
+      },
+      {
+        id: 'palindrome-after-one-deletion',
+        kind: 'Algorithm',
+        topic: 'Palindrome after one deletion',
+        question: 'Online assessment in an entry-level general loop: can a string become a palindrome if you delete at most one character?',
+        audience: 'general',
+        sources: [DOORDASH_S7_2026],
+        practice: { label: 'Check if a string is a palindrome', path: '/javascript/coding/js-palindrome-check' },
+      },
+      {
+        id: 'weighted-shift-scheduling',
+        kind: 'Algorithm',
+        topic: 'Weighted shift scheduling',
+        question: 'Phone screen in a general loop: weighted job scheduling where each Dasher works between a start and an end time; maximise the total profit.',
+        open: true,
+        audience: 'general',
+        sources: [DOORDASH_S13_2025],
+      },
+      {
+        id: 'one-swap-makes-strings-equal',
+        kind: 'Algorithm',
+        topic: 'One swap makes strings equal',
+        question: 'General onsite coding: can a single swap of two characters in the first string make it equal to the second?',
+        open: true,
+        audience: 'general',
+        sources: [DOORDASH_S13_2025],
+        practice: { label: 'Check if two arrays are equal', path: '/javascript/coding/js-arrays-equal' },
+      },
+      {
+        id: 'k-anagram-over-string-arrays',
+        kind: 'Algorithm',
+        topic: 'K-anagram over string arrays',
+        question: 'General onsite coding: across arrays of strings, how many character changes turn each pair into anagrams (a K-anagram check)?',
+        audience: 'general',
+        sources: [DOORDASH_S13_2025],
+        practice: { label: 'Valid anagram', path: '/javascript/coding/js-valid-anagram' },
+      },
+      {
+        id: 'tree-path-sum-between-live-nodes',
+        kind: 'Algorithm',
+        topic: 'Tree path sum between live nodes',
+        question:
+          'General onsite coding: maximum path sum in a binary tree with live nodes. Follow-ups limit paths to exactly two live nodes, first with only leaves live, then with any node.',
+        open: true,
+        audience: 'general',
+        sources: [DOORDASH_S13_2025],
+      },
+    ],
+    behaviouralQuestions: [
+      {
+        id: 'why-this-ai-tool-and-model',
+        question: 'While the assistant writes code in the AI-assisted round: why this tool and this model, and have you built skills or agents at work?',
+        sources: [DOORDASH_S2_2025],
+      },
+      {
+        id: 'conflict-mistake-feedback',
+        question: 'A conflict on a project, a mistake you made, and how you take constructive feedback.',
+        sources: [DOORDASH_S6_2025, DOORDASH_S33_2026, DOORDASH_S44_2021],
+      },
+      {
+        id: 'proud-moment-conflict-why-doordash',
+        question: 'A moment you are proud of, a team conflict and how it ended, what you expect from a team, and why DoorDash.',
+        sources: [DOORDASH_S13_2025, DOORDASH_S37_2022],
+      },
+      {
+        id: 'ai-in-daily-work',
+        question: 'How do you use AI in your daily work, from design through to code?',
+        sources: [DOORDASH_S33_2026, DOORDASH_S40_BANK],
+      },
+      {
+        id: 'disagreeing-with-another-team',
+        question: 'Tell me about a time you disagreed with another team.',
+        sources: [DOORDASH_S33_2026],
+      },
+      {
+        id: 'career-direction',
+        question: 'Where do you want your career to go next?',
+        sources: [DOORDASH_S33_2026],
+      },
+      {
+        id: 'project-walkthrough',
+        question: 'Walk through a project you built: the technical challenges, what you learned, and what you would do differently.',
+        sources: [DOORDASH_S33_2026, DOORDASH_S41_2026, DOORDASH_S43_2024, DOORDASH_S37_2022],
+      },
+      {
+        id: 'arguing-a-trade-off',
+        question: 'Tell me about a time you argued for one side of a trade-off.',
+        sources: [DOORDASH_S37_2022],
+      },
+      {
+        id: 'big-project-you-led',
+        question: 'Tell me about a big project you led and your part in it.',
+        sources: [DOORDASH_S42_2024],
+      },
+      {
+        id: 'error-spike-hypothetical',
+        question: 'General loop, hypothetical: one kind of error suddenly spikes in a service. What do you check first, and how do you find the cause?',
+        sources: [DOORDASH_S42_2024],
+      },
+      {
+        id: 'requirements-questions-hypothetical',
+        question: 'General loop, hypothetical: you are handed a new project. Which questions do you ask to pin down its requirements?',
+        sources: [DOORDASH_S42_2024],
+      },
+      {
+        id: 'improving-diversity',
+        question: 'How have you helped improve diversity where you work now?',
+        sources: [DOORDASH_S43_2024, DOORDASH_S44_2021, DOORDASH_S40_BANK],
       },
     ],
   },

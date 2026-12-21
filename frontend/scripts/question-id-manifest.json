@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T11:17:18.248Z",
+  "generatedAt": "2026-12-16T12:06:15.676Z",
   "entries": [
     {
       "tech": "angular",
@@ -2663,6 +2663,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-cursor-list-infinite-scroll",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-dashboard-with-filters",
       "file": "react/coding.json"
     },
@@ -2718,6 +2724,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-dynamic-table",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-endpoint-slider-comments-votes",
       "file": "react/coding.json"
     },
     {
@@ -2825,6 +2837,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-live-delivery-tracking-sse",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-live-task-list",
       "file": "react/coding.json"
     },
@@ -2916,6 +2934,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-role-aware-routes",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-schema-form-submit",
       "file": "react/coding.json"
     },
     {

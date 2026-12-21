@@ -1,4 +1,5 @@
 import { PUBLIC_CHANGELOG_ENTRIES } from '../src/app/core/content/public-changelog';
+import { PUBLIC_EDITORIAL_FACTS } from '../src/app/core/content/public-editorial-facts';
 import { PRERENDER_PLAN_DETAILS } from '../src/app/generated/pricing-defaults';
 import { PREMIUM_QUESTION_ROUTES } from '../src/app/generated/premium-question-routes';
 import { PRICING_COUNTS } from '../src/app/generated/pricing-counts';
@@ -117,7 +118,11 @@ const PUBLIC_COPY_GUARDS: readonly RegExp[] = [
   /FrontendAtlas Team/i,
   /FrontendAtlas Editor\b/i,
   /\binternal review\b/i,
-  /\bsenior frontend engineer\b/i,
+  // The maintainer's title is public, but only right after their name ("Müslüm Yılmaz, senior frontend engineer").
+  new RegExp(
+    `(?<!${escapeRegExp(PUBLIC_EDITORIAL_FACTS.maintainer.name)},\\s)\\b${escapeRegExp(PUBLIC_EDITORIAL_FACTS.maintainer.title)}\\b`,
+    'i',
+  ),
   /\b8\+ years\b/i,
   /crawlable focus links/i,
   /thin keyword pages/i,
@@ -478,7 +483,7 @@ test.describe('production/SSR public remediation smoke', () => {
       'FrontendAtlas Essential 60',
     );
     expect(bodyText).toContain('Updated April 23, 2026');
-    expect(bodyText).toContain('FrontendAtlas Editorial');
+    expect(bodyText).toContain('FrontendAtlas · maintained by Müslüm Yılmaz');
     expect(bodyText).not.toContain('Coverage references');
     expect(bodyText).not.toContain(COVERAGE_REFERENCE_DISCLAIMER);
     expect(bodyText).not.toContain('Updated May 21, 2026');
@@ -532,7 +537,7 @@ test.describe('production/SSR public remediation smoke', () => {
       await expect(preview).toBeVisible();
       await expect(page.getByTestId('premium-preview')).toHaveCount(0);
       await expect(page.locator('.locked-shell')).toBeVisible();
-      await expect(page.locator('.locked-meta')).toContainText('By FrontendAtlas Editorial');
+      await expect(page.locator('.locked-meta')).toContainText('FrontendAtlas · maintained by Müslüm Yılmaz');
       await expect(page.getByTestId('premium-preview-unlock')).toHaveText(previewCase.unlock);
       await expect(preview.getByRole('heading', { name: 'Challenge summary' })).toBeVisible();
       await expect(preview.getByRole('heading', { name: "What you'll practice" })).toBeVisible();
@@ -588,7 +593,7 @@ test.describe('production/SSR public remediation smoke', () => {
 
       await expect(
         page.locator(
-          '[data-testid*="solution"], [data-testid*="editor"], [data-testid*="run-tests"], [data-testid*="run-checks"]',
+          '[data-testid*="solution"], [data-testid*="editor"]:not([data-testid^="editorial-"]), [data-testid*="run-tests"], [data-testid*="run-checks"]',
         ),
       ).toHaveCount(0);
       await expect(page.getByRole('button', { name: /show|reveal|view solution/i })).toHaveCount(0);
@@ -620,7 +625,7 @@ test.describe('production/SSR public remediation smoke', () => {
       const bodyText = await openHydratedRoute(page, lockedCase.path, lockedCase.h1);
       await expect(page.locator('.locked-shell')).toBeVisible();
       await expect(page.getByTestId('coding-locked-chip')).toHaveText('Premium');
-      await expect(page.locator('.locked-meta')).toContainText('By FrontendAtlas Editorial');
+      await expect(page.locator('.locked-meta')).toContainText('FrontendAtlas · maintained by Müslüm Yılmaz');
       await expect(page.getByTestId('premium-preview')).toHaveCount(0);
       await expect(page.getByTestId('premium-preview-rich')).toHaveCount(0);
 
@@ -659,7 +664,7 @@ test.describe('production/SSR public remediation smoke', () => {
       expect(bodyText).not.toMatch(/\bGoogle\s*\+\d+\b/i);
       await expect(
         page.locator(
-          '[data-testid*="solution"], [data-testid*="editor"], [data-testid*="run-tests"], [data-testid*="run-checks"]',
+          '[data-testid*="solution"], [data-testid*="editor"]:not([data-testid^="editorial-"]), [data-testid*="run-tests"], [data-testid*="run-checks"]',
         ),
       ).toHaveCount(0);
       await expect(page.getByRole('button', { name: /show|reveal|view solution/i })).toHaveCount(0);
@@ -734,7 +739,7 @@ test.describe('production/SSR public remediation smoke', () => {
         expect(body, `blurred checks carry data-nosnippet on ${previewCase.path}`).toMatch(/premium-locked[^>]*data-nosnippet|data-nosnippet[^>]*premium-locked/);
       }
       expect(body, `no paid editor/test UI on ${previewCase.path}`).not.toMatch(
-        /data-testid=["'][^"']*(?:solution|editor|run-tests|run-checks)[^"']*["']/i,
+        /data-testid=["'][^"']*(?:solution|editor(?!ial)|run-tests|run-checks)[^"']*["']/i,
       );
       expect(body, `no solution controls on ${previewCase.path}`).not.toMatch(
         /\b(?:Show|Reveal|View) solution\b/i,

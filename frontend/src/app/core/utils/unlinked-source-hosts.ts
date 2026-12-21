@@ -16,9 +16,20 @@ const UNLINKED_HOSTS = [
   'nowcoder.com',
   'interviewx.cn',
   'enginebogie.com',
+  'frontendinterviewhandbook.com',
+  'fastprep.io',
+  'devtools.tech',
+  'devtoolstech.substack.com',
+  'learnersbucket.substack.com',
 ];
-/** Sites where only one section is a prep product, as host and path prefix. */
-const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [['naukri.com', '/code360/']];
+/**
+ * Sections or single pages that stay unlinked on a site whose other pages keep their links, as host and path prefix:
+ * a prep product inside a larger site, or one forum thread an account was taken from without its thread being cited.
+ */
+const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [
+  ['naukri.com', '/code360/'],
+  ['teamblind.com', '/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft'],
+];
 
 function hostMatches(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);

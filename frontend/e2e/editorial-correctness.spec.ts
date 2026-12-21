@@ -127,6 +127,14 @@ const publicCopyCases = [
     expected: 'Get a React build working fast, then make the JavaScript screen tasks routine',
   },
   {
+    path: '/companies/rippling/preview',
+    expected: 'Rehearse both technical screens, then a React form that comes from data',
+  },
+  {
+    path: '/companies/doordash/preview',
+    expected: 'Make the fetch-and-render screen routine, then rehearse growing your own code',
+  },
+  {
     path: '/companies/coinbase/preview',
     expected: 'Finish all four levels first, then the live-data screens, then the onsite',
   },

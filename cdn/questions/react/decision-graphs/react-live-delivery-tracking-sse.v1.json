@@ -1,0 +1,121 @@
+{
+  "questionId": "react-live-delivery-tracking-sse",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState, useSyncExternalStore } from 'react';\nimport './App.css';\n\nexport type OrderStatus = 'placed' | 'confirmed' | 'preparing' | 'picked_up' | 'arriving' | 'delivered';\n\n/** The data of a location event: the courier on a 10 × 10 block grid, newest seq last. */\nexport interface LocationUpdate {\n  seq: number;\n  x: number;\n  y: number;\n  etaMinutes: number;\n}\n\nexport type Scenario = 'steady' | 'out-of-order' | 'drop' | 'stall' | 'unavailable';\n\n/** How long without a new location before it may be out of date. Shortened for the preview. */\nexport const STALE_MS = 1000;\n\n/** The order this screen tracks. */\nexport const ORDER_ID = 'A-1042';\n\ntype Step =\n  | { at: number; kind: 'open' }\n  | { at: number; kind: 'status'; id: string; status: OrderStatus }\n  | { at: number; kind: 'location'; id: string; update: LocationUpdate }\n  | { at: number; kind: 'drop' }\n  | { at: number; kind: 'fail' }\n  | { at: number; kind: 'end' };\n\nconst status = (at: number, id: number, value: OrderStatus): Step => ({ at, kind: 'status', id: String(id), status: value });\nconst location = (at: number, id: number, seq: number, x: number, y: number, etaMinutes: number): Step => ({ at, kind: 'location', id: String(id), update: { seq, x, y, etaMinutes } });\n\n/** What the server sends in each scenario, in milliseconds after the stream is opened. */\nconst SCRIPTS: Record<Exclude<Scenario, 'unavailable'>, Step[]> = {\n  steady: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(1200, 6, 'picked_up'),\n    location(1350, 7, 3, 5, 4, 7),\n    location(1550, 8, 4, 6, 6, 4),\n    status(1700, 9, 'arriving'),\n    location(1850, 10, 5, 8, 7, 1),\n    status(2000, 11, 'delivered'),\n    { at: 2300, kind: 'end' },\n  ],\n  // Events can arrive late: preparing again after picked_up, and seq 2 after seq 4.\n  'out-of-order': [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 3, 5, 4, 7),\n    status(1200, 6, 'picked_up'),\n    status(1350, 7, 'preparing'),\n    location(1500, 8, 4, 6, 6, 4),\n    location(1650, 9, 2, 3, 3, 10),\n    status(1800, 10, 'arriving'),\n    status(1950, 11, 'delivered'),\n    { at: 2250, kind: 'end' },\n  ],\n  // The connection drops after picked_up; the stream reconnects by itself 400 ms later and sends the last two events again.\n  drop: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(1200, 6, 'picked_up'),\n    { at: 1300, kind: 'drop' },\n    location(1850, 7, 3, 5, 4, 7),\n    location(2050, 8, 4, 6, 6, 4),\n    status(2200, 9, 'arriving'),\n    location(2350, 10, 5, 8, 7, 1),\n    status(2500, 11, 'delivered'),\n    { at: 2800, kind: 'end' },\n  ],\n  // No location arrives for 2.35 seconds after the second one; a status comes in between.\n  stall: [\n    { at: 300, kind: 'open' },\n    status(400, 1, 'placed'),\n    status(600, 2, 'confirmed'),\n    location(750, 3, 1, 2, 3, 12),\n    status(900, 4, 'preparing'),\n    location(1050, 5, 2, 3, 3, 10),\n    status(2700, 6, 'picked_up'),\n    location(3400, 7, 3, 5, 4, 7),\n    status(3550, 8, 'arriving'),\n    location(3700, 9, 5, 8, 7, 1),\n    status(4500, 10, 'delivered'),\n    { at: 4800, kind: 'end' },\n  ],\n};\n\nconst RECONNECT_MS = 400;\n\ntype Listener = (event: MessageEvent<string>) => void;\n\n/** Given: the stream counts the panel shows. Nothing in your code needs to read or write them. */\ntype Streams = { open: Set<MockEventSource>; opened: number; scenario: Scenario; version: number; listeners: Set<() => void> };\nconst streams: Streams = { open: new Set(), opened: 0, scenario: 'steady', version: 0, listeners: new Set() };\nfunction streamsChanged() {\n  streams.version += 1;\n  streams.listeners.forEach((listener) => listener());\n}\n\n/**\n * Given: a stand-in for the browser's EventSource, with the same surface. It sends named events, status and location,\n * each with a lastEventId. When the connection drops, or the server ends the response, it fires error with readyState\n * CONNECTING, reconnects by itself 400 ms later, fires open, and sends the last two events again, as a server resuming\n * from Last-Event-ID with some overlap would. When the server refuses the stream, it fires error with readyState CLOSED\n * and does not reconnect. Its timers stop only when it is closed.\n */\nexport class MockEventSource {\n  static readonly CONNECTING = 0;\n  static readonly OPEN = 1;\n  static readonly CLOSED = 2;\n  readyState: number = MockEventSource.CONNECTING;\n  onopen: ((event: Event) => void) | null = null;\n  onerror: ((event: Event) => void) | null = null;\n  onmessage: Listener | null = null;\n  private readonly listeners = new Map<string, Set<Listener>>();\n  private readonly timers = new Set<number>();\n  private readonly sent: Array<{ type: string; id: string; data: string }> = [];\n\n  constructor(steps: Step[]) {\n    streams.open.add(this);\n    streams.opened += 1;\n    streamsChanged();\n    for (const step of steps) this.later(step.at, () => this.run(step));\n  }\n\n  addEventListener(type: string, listener: Listener) {\n    if (!this.listeners.has(type)) this.listeners.set(type, new Set());\n    this.listeners.get(type)!.add(listener);\n  }\n\n  removeEventListener(type: string, listener: Listener) {\n    this.listeners.get(type)?.delete(listener);\n  }\n\n  close() {\n    if (this.readyState === MockEventSource.CLOSED) return;\n    this.readyState = MockEventSource.CLOSED;\n    this.timers.forEach((timer) => window.clearTimeout(timer));\n    this.timers.clear();\n    streams.open.delete(this);\n    streamsChanged();\n  }\n\n  /** Gives an event this stream as its target, as the browser's EventSource does. */\n  private own<E extends Event>(event: E): E {\n    Object.defineProperties(event, { target: { value: this }, currentTarget: { value: this } });\n    return event;\n  }\n\n  private later(ms: number, run: () => void) {\n    const timer = window.setTimeout(() => {\n      this.timers.delete(timer);\n      run();\n    }, ms);\n    this.timers.add(timer);\n  }\n\n  private run(step: Step) {\n    if (this.readyState === MockEventSource.CLOSED) return;\n    if (step.kind === 'open') this.open();\n    else if (step.kind === 'status') this.send('status', step.id, { status: step.status });\n    else if (step.kind === 'location') this.send('location', step.id, step.update);\n    else if (step.kind === 'fail') {\n      this.close();\n      this.onerror?.(this.own(new Event('error')));\n      this.dispatch('error', new MessageEvent('error'));\n    } else this.drop(step.kind === 'end');\n  }\n\n  private open() {\n    this.readyState = MockEventSource.OPEN;\n    this.onopen?.(this.own(new Event('open')));\n    this.dispatch('open', new MessageEvent('open'));\n  }\n\n  private drop(ended: boolean) {\n    this.readyState = MockEventSource.CONNECTING;\n    this.onerror?.(this.own(new Event('error')));\n    this.dispatch('error', new MessageEvent('error'));\n    this.later(RECONNECT_MS, () => {\n      this.open();\n      this.sent.slice(-2).forEach((event, index) => this.later(20 * (index + 1), () => this.dispatch(event.type, new MessageEvent(event.type, { data: event.data, lastEventId: event.id }))));\n      // A server that has nothing more to send ends the response again; a real EventSource would keep reconnecting.\n      if (ended) this.later(300, () => this.drop(true));\n    });\n  }\n\n  private send(type: string, id: string, data: unknown) {\n    const event = { type, id, data: JSON.stringify(data) };\n    this.sent.push(event);\n    this.dispatch(type, new MessageEvent(type, { data: event.data, lastEventId: id }));\n  }\n\n  private dispatch(type: string, event: MessageEvent<string>) {\n    if (this.readyState === MockEventSource.CLOSED && type !== 'error') return;\n    this.own(event);\n    if (type === 'message') this.onmessage?.(event);\n    this.listeners.get(type)?.forEach((listener) => listener(event));\n  }\n}\n\n/**\n * Given: opens the event stream of an order, as new EventSource(`/api/orders/${orderId}/events`) would. In Unavailable,\n * the server refuses the first stream; any later one works like Steady.\n */\nexport function openOrderStream(orderId: string): MockEventSource {\n  if (orderId !== ORDER_ID) throw new Error(`Unknown order ${orderId}`);\n  const scenario = streams.scenario;\n  if (scenario === 'unavailable') {\n    const refused = streams.opened === 0;\n    return new MockEventSource(refused ? [{ at: 300, kind: 'fail' }] : SCRIPTS.steady);\n  }\n  return new MockEventSource(SCRIPTS[scenario]);\n}\n\nfunction switchScenario(scenario: Scenario) {\n  streams.scenario = scenario;\n  streams.opened = 0;\n  streamsChanged();\n}\n\nconst subscribe = (listener: () => void) => {\n  streams.listeners.add(listener);\n  return () => {\n    streams.listeners.delete(listener);\n  };\n};\nconst readVersion = () => streams.version;\n\ntype Connection = 'connecting' | 'live' | 'reconnecting' | 'delivered' | 'unavailable';\n\nconst ORDER: OrderStatus[] = ['placed', 'confirmed', 'preparing', 'picked_up', 'arriving', 'delivered'];\n\nconst LABELS: Record<OrderStatus, string> = {\n  placed: 'Order placed',\n  confirmed: 'Confirmed',\n  preparing: 'Preparing',\n  picked_up: 'Picked up',\n  arriving: 'Arriving',\n  delivered: 'Delivered',\n};\n\nconst CONNECTION_TEXT: Record<Exclude<Connection, 'unavailable'>, string> = {\n  connecting: 'Connecting…',\n  live: 'Live',\n  reconnecting: 'Reconnecting…',\n  delivered: 'Delivered',\n};\n\nexport function DeliveryTracker({ orderId }: { orderId: string }) {\n  const [connection, setConnection] = useState<Connection>('connecting');\n  const [steps, setSteps] = useState<OrderStatus[]>([]);\n  const [courier, setCourier] = useState<LocationUpdate | null>(null);\n  const [lastUpdate, setLastUpdate] = useState<number | null>(null);\n  const [stale, setStale] = useState(false);\n  const [attempt, setAttempt] = useState(0);\n\n  useEffect(() => {\n    const source = openOrderStream(orderId);\n    // One stream's memory: the event ids already applied, the furthest status and the newest location.\n    const seen = new Set<string>();\n    let furthest = -1;\n    let newestSeq = -1;\n    let staleTimer: number | undefined;\n    let finished = false;\n\n    const watchForStale = () => {\n      window.clearTimeout(staleTimer);\n      staleTimer = window.setTimeout(() => setStale(true), STALE_MS);\n    };\n\n    source.onopen = () => {\n      if (!finished) setConnection('live');\n    };\n    source.onerror = () => {\n      if (finished) return;\n      if (source.readyState === MockEventSource.CLOSED) {\n        window.clearTimeout(staleTimer);\n        setConnection('unavailable');\n      } else {\n        setConnection('reconnecting');\n      }\n    };\n    source.addEventListener('status', (event) => {\n      if (seen.has(event.lastEventId)) return;\n      seen.add(event.lastEventId);\n      const next = (JSON.parse(event.data) as { status: OrderStatus }).status;\n      const rank = ORDER.indexOf(next);\n      if (rank <= furthest) return;\n      furthest = rank;\n      setSteps((list) => [...list, next]);\n      if (next === 'delivered') {\n        finished = true;\n        source.close();\n        window.clearTimeout(staleTimer);\n        setStale(false);\n        setConnection('delivered');\n      }\n    });\n    source.addEventListener('location', (event) => {\n      if (seen.has(event.lastEventId)) return;\n      seen.add(event.lastEventId);\n      const update = JSON.parse(event.data) as LocationUpdate;\n      if (update.seq <= newestSeq) return;\n      newestSeq = update.seq;\n      setCourier(update);\n      setLastUpdate(Date.now());\n      setStale(false);\n      watchForStale();\n    });\n\n    return () => {\n      finished = true;\n      window.clearTimeout(staleTimer);\n      source.close();\n    };\n  }, [orderId, attempt]);\n\n  const retry = () => {\n    setConnection('connecting');\n    setAttempt((count) => count + 1);\n  };\n\n  return (\n    <section className=\"tracker\" aria-label={`Delivery of order ${orderId}`}>\n      {connection === 'unavailable' ? (\n        <div className=\"unavailable-box\" role=\"alert\">\n          <p className=\"unavailable\">Tracking unavailable.</p>\n          <button type=\"button\" className=\"retry\" onClick={retry}>\n            Retry\n          </button>\n        </div>\n      ) : (\n        <p className={`connection connection-${connection}`} role=\"status\">\n          {CONNECTION_TEXT[connection]}\n        </p>\n      )}\n      <ol className=\"timeline\">\n        {steps.map((step, index) => {\n          const current = index === steps.length - 1;\n          return (\n            <li key={step} className={current ? 'step current' : 'step'} aria-current={current ? 'step' : undefined}>\n              {LABELS[step]}\n            </li>\n          );\n        })}\n      </ol>\n      {courier && (\n        <div className=\"where\">\n          <p className=\"courier\">\n            Courier at {courier.x}, {courier.y}\n          </p>\n          <p className=\"eta\">ETA {courier.etaMinutes} min</p>\n          <div className=\"grid\" role=\"img\" aria-label={`Courier at block ${courier.x}, ${courier.y} of a 10 by 10 grid`}>\n            <span className=\"marker\" data-x={courier.x} data-y={courier.y} style={{ left: `${courier.x * 10}%`, top: `${courier.y * 10}%` }} />\n          </div>\n        </div>\n      )}\n      {stale && lastUpdate !== null && (\n        <p className=\"stale\" role=\"status\">\n          Location may be out of date. Last update at {new Date(lastUpdate).toLocaleTimeString()}.\n        </p>\n      )}\n    </section>\n  );\n}\n\nconst SCENARIOS: Array<[Scenario, string]> = [\n  ['steady', 'Steady'],\n  ['out-of-order', 'Out of order'],\n  ['drop', 'Drop and resume'],\n  ['stall', 'Stall'],\n  ['unavailable', 'Unavailable'],\n];\n\n/** Given: the scenario switch and the stream counts. Each scenario mounts a new tracker. */\nexport default function App() {\n  const [scenario, setScenario] = useState<Scenario>('steady');\n  useSyncExternalStore(subscribe, readVersion);\n\n  return (\n    <main className=\"app\">\n      <header className=\"app-header\">\n        <h1>Order {ORDER_ID}</h1>\n        <label className=\"scenario-label\">\n          Server\n          <select\n            className=\"scenario\"\n            value={scenario}\n            onChange={(event) => {\n              const next = event.target.value as Scenario;\n              switchScenario(next);\n              setScenario(next);\n            }}\n          >\n            {SCENARIOS.map(([value, label]) => (\n              <option key={value} value={value}>\n                {label}\n              </option>\n            ))}\n          </select>\n        </label>\n      </header>\n      <section className=\"panel\" aria-label=\"Streams\">\n        <p className=\"open-streams\">Open streams: {streams.open.size}</p>\n        <p className=\"streams-opened\">Streams opened in this scenario: {streams.opened}</p>\n      </section>\n      <DeliveryTracker key={scenario} orderId={ORDER_ID} />\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-stream-in-effect",
+          "title": "The stream lives in one effect",
+          "anchor": {
+            "lineStart": 271,
+            "lineEnd": 271,
+            "snippet": "const source = openOrderStream(orderId);"
+          },
+          "why": "Opening in an effect that depends on the order and an attempt counter ties the stream to the component: the cleanup closes it on unmount, on a new scenario and before a Retry opens the next one.",
+          "alternative": "Open the stream in a ref on first render.",
+          "tradeoff": "Nothing then closes it when the component goes away, and a Retry has to remember to close the old one by hand."
+        },
+        {
+          "id": "n2-seen-ids",
+          "title": "Each event id is applied once",
+          "anchor": {
+            "lineStart": 273,
+            "lineEnd": 273,
+            "snippet": "const seen = new Set<string>();"
+          },
+          "why": "After a reconnect the server sends its last events again with the same ids. Skipping known ids makes the replay harmless for any event type.",
+          "alternative": "Rely on the order rules alone.",
+          "tradeoff": "They catch replays of status and location, but any event without an order, such as a chat line, would show twice."
+        },
+        {
+          "id": "n3-forward-only",
+          "title": "A status must move the order forward",
+          "anchor": {
+            "lineStart": 301,
+            "lineEnd": 301,
+            "snippet": "if (rank <= furthest) return;"
+          },
+          "why": "Statuses have a fixed order, so a late Preparing after Picked up is old news. Comparing indexes in that order drops it.",
+          "alternative": "Append every status as it arrives.",
+          "tradeoff": "The timeline shows the order going backwards."
+        },
+        {
+          "id": "n4-newer-seq",
+          "title": "A location must be newer than the one shown",
+          "anchor": {
+            "lineStart": 316,
+            "lineEnd": 316,
+            "snippet": "if (update.seq <= newestSeq) return;"
+          },
+          "why": "Location events can overtake each other. The seq says which is newer, so an older one cannot move the courier back.",
+          "alternative": "Show the last location received.",
+          "tradeoff": "The marker jumps back to an old position when a late event arrives."
+        },
+        {
+          "id": "n5-ready-state",
+          "title": "readyState tells a reconnect from a refusal",
+          "anchor": {
+            "lineStart": 289,
+            "lineEnd": 289,
+            "snippet": "if (source.readyState === MockEventSource.CLOSED) {"
+          },
+          "why": "An EventSource fires error in both cases. CONNECTING means it is already reconnecting by itself; CLOSED means it gave up and only a new stream will help. The stream and event.target are the same object, so either can be asked.",
+          "alternative": "Treat every error as fatal and open a new stream.",
+          "tradeoff": "That fights the built-in reconnect, opens extra streams, and loses the resume from the last event id."
+        },
+        {
+          "id": "n6-close-on-delivered",
+          "title": "Delivered closes the stream",
+          "anchor": {
+            "lineStart": 304,
+            "lineEnd": 304,
+            "snippet": "if (next === 'delivered') {"
+          },
+          "why": "Nothing more will happen to the order. Closing stops the reconnect that would follow when the server ends the response, and frees the connection.",
+          "alternative": "Leave the stream open until the user leaves the page.",
+          "tradeoff": "It keeps reconnecting and replaying, and holds one of the few connections a browser allows per host."
+        },
+        {
+          "id": "n7-stale-timer",
+          "title": "One timeout per location watches for staleness",
+          "anchor": {
+            "lineStart": 281,
+            "lineEnd": 281,
+            "snippet": "staleTimer = window.setTimeout(() => setStale(true), STALE_MS);"
+          },
+          "why": "Re-arming a single timeout on each applied location fires only after STALE_MS without a location, and the next location both clears the warning and re-arms it. A status in between changes neither.",
+          "alternative": "An interval that compares the time of the last update every second.",
+          "tradeoff": "It runs all the time, warns up to a tick late, and is one more timer to stop."
+        },
+        {
+          "id": "n8-cleanup",
+          "title": "The cleanup closes the stream and clears the timer",
+          "anchor": {
+            "lineStart": 327,
+            "lineEnd": 327,
+            "snippet": "source.close();"
+          },
+          "why": "A mock and a real EventSource both keep running until closed. The cleanup runs on unmount, on a scenario switch and before a retry, so nothing is left behind.",
+          "alternative": "Close only on delivered.",
+          "tradeoff": "A tracker that goes away mid-delivery leaves its stream and its timers running."
+        },
+        {
+          "id": "n9-retry",
+          "title": "Retry bumps the attempt",
+          "anchor": {
+            "lineStart": 333,
+            "lineEnd": 333,
+            "snippet": "setAttempt((count) => count + 1);"
+          },
+          "why": "The effect runs again for the new attempt, so Retry opens exactly one stream through the same code path, with fresh memory.",
+          "alternative": "Call openOrderStream from the Retry handler.",
+          "tradeoff": "Two places then open streams, and each needs its own listeners and cleanup."
+        }
+      ]
+    }
+  }
+}

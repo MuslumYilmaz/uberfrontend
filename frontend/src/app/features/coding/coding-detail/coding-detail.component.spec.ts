@@ -423,13 +423,68 @@ describe('CodingDetailComponent', () => {
       expect(all).toContain('Five checks, one shown.');
       expect(text(host.querySelector('[data-testid="coding-locked-sibling"]'))).toBe('Not now? The free sibling task: Debounce Function →');
 
+      // The byline names who keeps the task; the card repeats it with the title where the visitor decides.
+      expect(text(host.querySelector('.locked-meta'))).toMatch(/^FrontendAtlas · maintained by Müslüm Yılmaz · Updated \w+ \d+, \d{4}$/);
+      expect(host.querySelector('.locked-meta a')?.getAttribute('href')).toBe('https://github.com/MuslumYilmaz');
+      expect(text(host.querySelector('[data-testid="premium-task-card-maintainer"]')))
+        .toBe('Checks and walkthroughs maintained by Müslüm Yılmaz, senior frontend engineer · GitHub ↗');
+      expect(text(host.querySelector('[data-testid="premium-task-card-cancel"]'))).toBe('Cancel anytime');
+
+      // Explain failure is shown, not named: one free task's check and the hint written for it, kept out of snippets.
+      const sample = host.querySelector('[data-testid="coding-locked-explain-sample"]')!;
+      expect(sample.hasAttribute('data-nosnippet')).toBeTrue();
+      expect(text(sample.querySelector('.locked-overlay__sample-label'))).toBe('Example from the free Debounce task');
+      expect(text(sample.querySelector('.locked-overlay__sample-check')))
+        .toContain('Failing check: rapid calls only run the latest argument after the final delay');
+      expect(text(sample.querySelector('.locked-overlay__sample-hint'))).toBe(
+        'Latest call is not winning the debounce window. '
+        + 'Rapid calls should cancel previous timers so only the latest invocation runs after the final delay.',
+      );
+      expect(sample.querySelector('.locked-overlay__sample-x')?.getAttribute('aria-hidden')).toBe('true');
+      // The sample's words are the free task's: none of this task's own checks or solution text stands in it.
+      for (const name of ['maintains correct interval', 'passes arguments correctly', 'SECRET']) {
+        expect(text(sample)).not.toContain(name);
+      }
+
+      // The rare actions are one quiet line: no second button competes with the card's.
+      expect(text(host.querySelector('[data-testid="coding-locked-actions-line"]'))).toBe('Report access issue · Already Premium? Sign in');
+      expect(host.querySelector('[data-testid="coding-locked-sign-in"]')?.tagName).toBe('BUTTON');
+      expect(host.querySelector('[data-testid="coding-locked-sign-in"]')?.hasAttribute('fabutton')).toBeFalse();
+      expect(host.querySelectorAll('.locked-main [fabutton][variant="primary"], .locked-main button.fa-btn--primary').length)
+        .toBeLessThanOrEqual(1);
+
       // Nothing of the solution, the starter or the retired preview reaches the page.
       expect(all).not.toContain('SECRET');
       expect(all).not.toContain('Not implemented');
       expect(all).not.toContain('View pricing');
       expect(host.querySelector('app-locked-preview')).toBeNull();
       expect(host.querySelector('[data-testid="coding-workspace-panel"]')).toBeNull();
-      expect(host.querySelector('[data-testid="coding-locked-sign-in"]')).not.toBeNull();
+    });
+
+    it('names the saved plan only under a task of its own framework, and never a plan that is not there', async () => {
+      taskEvidence.load.and.returnValue(of(evidence));
+      const save = (framework: string) => localStorage.setItem('fa:onboarding:v1', JSON.stringify({
+        completed: true,
+        pendingTrigger: null,
+        profile: { timeline: '2_4_weeks', framework, targetRole: 'mid_frontend' },
+      }));
+      try {
+        save('react');
+        const mismatch = await renderLocked(lockedQuestion());
+        expect(mismatch.host.querySelector('[data-testid="coding-locked-persona"]')).toBeNull();
+
+        save('javascript');
+        const match = await renderLocked(lockedQuestion());
+        const persona = match.host.querySelector('[data-testid="coding-locked-persona"]')!;
+        expect(text(persona)).toContain('Selected path: JavaScript · 2-4 week sprint.');
+        expect(persona.querySelectorAll('a').length).toBe(3);
+
+        localStorage.removeItem('fa:onboarding:v1');
+        const none = await renderLocked(lockedQuestion());
+        expect(none.host.querySelector('[data-testid="coding-locked-persona"]')).toBeNull();
+      } finally {
+        localStorage.removeItem('fa:onboarding:v1');
+      }
     });
 
     it('records the lock page once with the companies it names, and each Premium step with its placement', async () => {
@@ -3862,6 +3917,7 @@ describe('CodingDetailComponent', () => {
     expect(payload.canonical).toBe('https://frontendatlas.com/css/coding/css-flexbox-navbar');
     expect(article?.isAccessibleForFree).toBeFalse();
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(typeNames).toContain('BreadcrumbList');
     expect(typeNames).toContain('TechArticle');
     expect(typeNames).not.toContain('HowTo');
@@ -3891,6 +3947,7 @@ describe('CodingDetailComponent', () => {
 
     expect(article?.isAccessibleForFree).toBeTrue();
     expect(article?.author).toEqual({ '@type': 'Organization', name: 'FrontendAtlas Editorial' });
+    expect(article?.editor).toEqual(jasmine.objectContaining({ '@type': 'Person', name: 'Müslüm Yılmaz' }));
     expect(article?.url).toBe('https://frontendatlas.com/css/coding/css-theme-variables-dark-mode');
     expect(breadcrumb?.itemListElement?.map((item: any) => item.name)).toEqual([
       'Home',

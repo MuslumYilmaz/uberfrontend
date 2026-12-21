@@ -2,6 +2,7 @@
 // Fails: an inner commit merges into the transaction below, so an outer rollback drops both
 // Fails: an outermost commit keeps the writes for good
 // Fails: hides a key deleted in a transaction until that transaction rolls back
+// Fails: with three transactions open, commit and rollback close only the newest one
 // Marks a key deleted inside a transaction, so it hides a value from the layers below.
 const DELETED = Symbol('deleted');
 

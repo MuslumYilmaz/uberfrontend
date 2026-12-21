@@ -10949,15 +10949,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
+      anyFailingTestNameIncludes(snapshot, ['fewest conversions', 'listed', 'tied paths', 'codes exactly', 'itself', 'cycles', 'amount of 0', 'any string', 'does not change', 'when it was built', '1,000 currencies']),
     buildHint: (snapshot) => ({
       ruleId: 'js-currency-conversion-rates-rules',
       title: 'Fewest conversions first, ties to the rate listed first',
       why: buildProgressAwareWhy(snapshot, 'The failing checks compare short and long paths, repeat a pair of currencies, run through cycles, and change the input after the graph is built.'),
       actions: [
         'Visit currencies in order of the number of conversions from the source, and stop the first time you reach the target. A path you find first is not always the shortest.',
-        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction. Remember which currencies you reached, so a cycle cannot keep you searching.',
-        'Return the amount for a currency to itself before any other check, keep 0 as 0, and copy what you need from the list in the constructor.',
+        'Keep every rate between two currencies, in the order of the list, so the one listed first wins in either direction, and compare tied paths from the source, conversion by conversion, however long they are. Remember which currencies you reached, so a cycle cannot keep you searching.',
+        'Return the amount for a currency to itself before any other check, keep 0 as 0, use the codes exactly as given and never join two of them into one key, and copy what you need from the list in the constructor.',
       ],
       confidence: 0.8,
     }),
@@ -10985,15 +10985,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
+      anyFailingTestNameIncludes(snapshot, ['delete returns', 'falsy', 'newest first', 'restores', 'inner rollback', 'inner commit', 'three transactions', 'return nothing', 'outermost commit', 'return false', 'same key', 'hides a key', 'any string', 'two stores']),
     buildHint: (snapshot) => ({
       ruleId: 'js-kv-store-transactions-rules',
       title: 'A commit belongs to the transaction below; a delete must hide what is below',
       why: buildProgressAwareWhy(snapshot, 'The failing checks nest transactions, commit an inner one and roll back the outer one, and delete keys that still have values further down.'),
       actions: [
-        'After an inner commit, the outer transaction still owns those changes: rolling the outer one back must undo them as well.',
-        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through; at the outermost commit, a recorded delete removes the key.',
-        'Ask whether a key is present, not whether its value is truthy, and return false from commit and rollback when nothing is open.',
+        'An inner commit hands its changes to the transaction directly below it, at any depth, and the outer transaction then owns them: rolling it back must undo them as well.',
+        'Inside a transaction, record a delete rather than forgetting the key, so a value from below cannot show through, and read every open transaction, newest first, for get and for what delete returns; at the outermost commit, a recorded delete removes the key.',
+        'Ask whether a key is present, not whether its value is truthy, return false from commit and rollback when nothing is open, and return nothing from set and begin.',
       ],
       confidence: 0.8,
     }),
@@ -11021,15 +11021,15 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 100,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['calls fn once', 'answers later calls', 'never runs a callback', 'gives an error', 'keys calls', 'same promise', 'rejects every', 'own cache']),
+      anyFailingTestNameIncludes(snapshot, ['calls fn once', 'answers later calls', 'never runs a callback', 'gives an error', 'keys calls', 'same promise', 'rejects every', 'own cache', 'undefined as the error', 'own key']),
     buildHint: (snapshot) => ({
       ruleId: 'js-memoize-async-callback-rules',
       title: 'One run per key, successes cached, callbacks always later',
       why: buildProgressAwareWhy(snapshot, 'The failing checks call the memoized function several times while fn is still running, finish fn by hand, and read when and in which order each callback runs.'),
       actions: [
         'Remember a run that has started, not only its result, so callers that arrive during the run wait for it instead of starting another one.',
-        'Ask whether a key is cached, not whether its value is truthy, and keep errors and rejections out of the cache.',
-        'Make every callback run after the call that registered it has returned, cached or not. Keep the cache inside each memoized function.',
+        'Ask whether a key is cached, not whether its value is truthy, so null and undefined results stay cached too; treat an error of null or undefined as success, and on a failure forget only that key.',
+        'Make every callback run after the call that registered it has returned, cached or not, error or not. Keep the cache inside each memoized function.',
       ],
       confidence: 0.8,
     }),
@@ -11047,6 +11047,321 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Split the callback off the arguments and key the call by JSON.stringify of the rest.',
         'Call fn with the arguments and a callback of your own, and pass its outcome on.',
         'Return both functions on the default object, as the starter does.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-render',
+    questionId: 'react-schema-form-submit',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['labelled control', 'from its default']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-render',
+      title: 'One labelled control per field, with the id field-<name>',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the labels in order, the type of each control, the select options, the defaults and aria-required.'),
+      actions: [
+        'Map the schema to div.field elements in order, each with a label whose htmlFor is the control id field-<name>.',
+        'Pick the element by type: an input of that type, a textarea, a checkbox input, or a select that starts with Choose one.',
+        'Start from defaultValue, as a string for inputs and a boolean for checkboxes, and put aria-required="true" on required controls.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-validation',
+    questionId: 'react-schema-form-submit',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty required', 'email needs', 'number must', 'focus moves', 'before the first submit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-validation',
+      title: 'Check trimmed values, show messages after the first submit, focus the first problem',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit the form with problems, read each p.error by its id and the control\'s aria attributes, then fix fields one by one.'),
+      actions: [
+        'Trim before checking. Required comes first, then the email shape or the number bounds, with min and max allowed.',
+        'Recompute the messages from the current values on every render after the first submit, so they change as the user types.',
+        'On a submit with problems, focus the first invalid control in schema order and return without calling onSubmit.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-submit',
+    questionId: 'react-schema-form-submit',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['once per submit', 'new schema']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-submit',
+      title: 'Send typed values, and start over on a new schema',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the JSON App shows after each submit, and switch the schema with .schema-switch.'),
+      actions: [
+        'Build the payload at submit time: Number for number fields, a boolean for checkboxes, trimmed text, and no key for an empty optional field.',
+        'Call onSubmit exactly once per valid submit.',
+        'Keep the schema your state was built from; when the prop differs, reset the values, the messages and the submitted flag.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-schema-form-submit-default',
+    questionId: 'react-schema-form-submit',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-schema-form-submit-default',
+      title: 'Start by rendering the fields',
+      why: buildProgressAwareWhy(snapshot, 'Every check first waits for one div.field per schema entry.'),
+      actions: [
+        'Keep the values in one state object keyed by field name, built from the schema.',
+        'Render each field as a labelled control with the id field-<name>.',
+        'Handle the form\'s submit event and prevent the default.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-first-page',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['start_cursor', 'no people yet', 'could not load']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-first-page',
+      title: 'Request START_CURSOR once on mount, and cover loading, empty and failed',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the request log, Loading…, the people in order, the empty line, and the error with its Retry.'),
+      actions: [
+        'Keep the next cursor in state, starting at START_CURSOR, and request it once from an effect.',
+        'Show p.loading while a request runs, p.empty when the first page is empty and has no next page, and p.error with button.retry when a request fails.',
+        'On a failure, keep the people you have and let Retry request the same cursor again.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-load-more',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['load more asks', 'reached the end', 'on two pages']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-load-more',
+      title: 'Load more requests nextCursor, appends without duplicates, then ends',
+      why: buildProgressAwareWhy(snapshot, 'These checks click Load more, read the request log and the order of the people, and look for the end line.'),
+      actions: [
+        'Disable Load more while a request runs, and append the new page after the people already shown.',
+        'Skip any id already anywhere on the list, not only on the last page, so an overlapping person stays where they first appeared.',
+        'When nextCursor is null, remove Load more and show p.end.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-observer',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['scroll, wheel or resize', 'one sentinel', 'reports twice', 'list goes away']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-observer',
+      title: 'One observer on a sentinel, a ref guard, and a disconnect',
+      why: buildProgressAwareWhy(snapshot, 'These checks press the panel buttons that make the observer report, and read the requests, the observed count and the listener count.'),
+      actions: [
+        'Render a sentinel after the list and observe it in an effect; load only when an entry is intersecting, and add no scroll listener.',
+        'Guard every load with one ref, not state, shared by Load more and the observer, so two reports in a row or a report during Load more start no second request.',
+        'Return observer.disconnect() from the effect, and read the latest cursor from a ref inside the callback.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-cursor-list-infinite-scroll-default',
+    questionId: 'react-cursor-list-infinite-scroll',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-cursor-list-infinite-scroll-default',
+      title: 'Start with the first page',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for the five people of the first page.'),
+      actions: [
+        'Call api.fetchItems(START_CURSOR) once when the list mounts.',
+        'Render each person as an li.item inside ul.items, with the title as its text.',
+        'Keep nextCursor from the response for the next request.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-slider',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['loading photos', 'previous and next', 'no photos yet', 'could not load photos']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-slider',
+      title: 'Load the photos, cover every state, and check the response status',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the loading, empty and error lines, Photo n of N, the alt text and the buttons, press the arrow keys and count the photo list requests.'),
+      actions: [
+        'Fix getJson: fetch resolves for an error status too, so throw when response.ok is false.',
+        'Keep a load status and an attempt counter; Retry sets loading and bumps the counter, so one effect sends one request.',
+        'Disable Previous on the first photo and Next on the last, and handle ArrowLeft and ArrowRight in onKeyDown on the focusable slider.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-comments',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['comments of a photo', 'arrive after', 'posting ignores']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-comments',
+      title: 'Keep comments by photo id and post them at once',
+      why: buildProgressAwareWhy(snapshot, 'These checks go back and forth between photos, read the comments and the request log, and post through the form.'),
+      actions: [
+        'Store comments in an object keyed by photo id, and remember which ids you already requested.',
+        'Write each answer under the id it was requested for, never under the photo shown when it arrives.',
+        'On submit, ignore blank text, add a pending comment with a temporary id, then swap it for the saved one or remove it and show Could not post.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-votes',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['like and dislike', 'restores saved', 'sort by score']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-votes',
+      title: 'Toggle likes, save them, and rank comments with a tie rule',
+      why: buildProgressAwareWhy(snapshot, 'These checks read aria-pressed, the photo-reactions entry in localStorage and the order and scores of the comments.'),
+      actions: [
+        'Keep likes as a map from photo id to like or dislike; clicking the active one deletes the key; save the whole map after each change and read it on mount.',
+        'Store each comment vote as 1 or -1, not as a count, so a second click changes nothing.',
+        'Sort by server score plus your vote, highest first, and by posting order for equal scores.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-autoplay',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['autoplay moves', 'no timer running']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-autoplay',
+      title: 'Schedule autoplay in an effect and clear it in the cleanup',
+      why: buildProgressAwareWhy(snapshot, 'These checks press Play and Pause, focus the comment box, wait, and unmount the preview to count timers still running.'),
+      actions: [
+        'Start one timeout in an effect that depends on the play state, the photo and whether the comment box has focus.',
+        'Clear it in the effect cleanup, which also runs on unmount.',
+        'Stop playing when the last photo is reached.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-endpoint-slider-comments-votes-default',
+    questionId: 'react-endpoint-slider-comments-votes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-endpoint-slider-comments-votes-default',
+      title: 'Start with the first photo',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for Photo 1 of 6.'),
+      actions: [
+        'Load the list with getJson in an effect and keep it in state with a loading status.',
+        'Render the photo at the current index with its caption as alt text, and Photo n of N.',
+        'Add Previous and Next buttons that change the index.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-timeline',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['newest marked current', 'older seq']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-timeline',
+      title: 'Apply status and location events only when they move forward',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the steps in order with aria-current, the courier text, the ETA and the marker, also in the Out of order scenario.'),
+      actions: [
+        'Listen with addEventListener for status and location, and parse event.data as JSON.',
+        'Add a step only when the status comes later in the fixed order than the furthest one so far, and mark only the newest step with aria-current="step".',
+        'Apply a location only when its seq is newer than the newest one shown, so seq 2 arriving after seq 4 changes nothing.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-connection',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['reconnecting…', 'closes the stream on delivered', 'tracking unavailable', 'switching scenario', 'stops its timers']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-connection',
+      title: 'Let readyState decide, apply ids once, and close the stream',
+      why: buildProgressAwareWhy(snapshot, 'These checks drop and refuse the stream, read the connection text and the step count, and count the open streams.'),
+      actions: [
+        'In onerror, read readyState from the stream or from event.target: show Reconnecting… when it is CONNECTING and Tracking unavailable. with Retry when it is CLOSED; onopen shows Live.',
+        'Keep a set of applied event ids for the stream, so the events sent again after a reconnect change nothing.',
+        'Close the stream on delivered and in the effect cleanup, and let Retry bump a counter the effect depends on.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-stale',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['out of date']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-stale',
+      title: 'Re-arm one timeout on every applied location',
+      why: buildProgressAwareWhy(snapshot, 'This check waits through a stall in the Stall scenario and reads the warning and its removal.'),
+      actions: [
+        'On each applied location, and only then, clear the warning, record the time, and restart a STALE_MS timeout that shows the warning; a status leaves it alone.',
+        'Show the time the last location arrived in the warning, not the time the warning appears.',
+        'On delivered, clear the timeout and hide the warning; clear the timeout in the effect cleanup too.',
+      ],
+      confidence: 0.75,
+    }),
+  },
+  {
+    ruleId: 'react-live-delivery-tracking-sse-default',
+    questionId: 'react-live-delivery-tracking-sse',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-live-delivery-tracking-sse-default',
+      title: 'Start by opening the stream',
+      why: buildProgressAwareWhy(snapshot, 'Almost every check first waits for Live or for the first courier position.'),
+      actions: [
+        'Open the stream with openOrderStream(orderId) in an effect, and close it in the cleanup.',
+        'Set Live in onopen.',
+        'Add a listener for status events that appends a step.',
       ],
       confidence: 0.7,
     }),
