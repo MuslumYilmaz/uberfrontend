@@ -55,6 +55,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     aliases: ['Bloomberg LP', 'Bloomberg L.P.'],
     evidence: 'The frontend builds that name a framework, from 2020 to 2025, name React; a 2026 recruiter said they prefer JavaScript in coding rounds.',
   },
+  coinbase: {
+    framework: 'react',
+    aliases: ['Coinbase Global'],
+    evidence: 'Every frontend account from 2024 to 2026 that names a framework names React; one 2026 CodeSignal starter used React with TypeScript.',
+  },
   'booking-com': {
     framework: 'react',
     evidence: 'The assessment includes a React component and coding rounds use plain JavaScript or React.',

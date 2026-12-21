@@ -1,0 +1,56 @@
+{
+  "id": "react-order-book-flash-and-stream",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "64db90d5622428a47c3d38265543cc18be39029763f706bed9ba880000759534",
+  "pageHash": "027877f00bf257aaa6dbce49fc4913ea721dddb48efded308d9f3fb3fefeb6c1",
+  "checksHash": "64c184683e4ba2fb13b3d46e9a98864f75a7f856a645bf09fafe2a41e72b442f",
+  "reviewedAt": "2026-12-14",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 5,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner accepts the remaining gaps: a flash about 200 ms longer than FLASH_MS cannot be told apart on real timers without failing correct solutions on a loaded runner; the check that caught a remounted or faked row counter also rejected correct solutions and was dropped on purpose; moving an entry back uses the same stored-column path the forward move checks; no tested price needs rounding, so a missing Math.round on cents is not caught.",
+    "C3": "Owner override of the never-accept list: the engine has no mocked clock; the solution passed 8 of 8 runs at four in parallel and the production negative spec passed in six rounds with no flake; margins are 450 ms or more."
+  }
+}

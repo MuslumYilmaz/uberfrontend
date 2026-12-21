@@ -651,6 +651,14 @@
   color: var(--uf-text-secondary);
 }
 
+.cq-behavioural__check {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--uf-text-secondary);
+}
+
 /* A finger needs a taller target than a pointer. */
 @media (pointer: coarse) {
   .cq-row__locked {

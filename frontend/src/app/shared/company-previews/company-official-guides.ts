@@ -24,6 +24,7 @@ const CHECKED_NOV_21 = '2026-11-21';
 const CHECKED_NOV_24 = '2026-11-24';
 const CHECKED_NOV_25 = '2026-11-25';
 const CHECKED_DEC_10 = '2026-12-10';
+const CHECKED_DEC_12 = '2026-12-12';
 const CHECKED_DEC_15 = '2026-12-15';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
@@ -681,6 +682,29 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careersatdoordash.com/mission-and-values/',
       covers: "DoorDash's 14 operating principles, shared with Deliveroo and Wolt, which the values round now draws on.",
       checkedAt: CHECKED_DEC_15,
+    },
+  ],
+  coinbase: [
+    {
+      label: 'How to interview at Coinbase',
+      url: 'https://www.coinbase.com/blog/how-to-interview-at-coinbase',
+      covers:
+        'The process as Coinbase described it in 2024: about 60 days over six stages, a recruiter screen that shares the level and pay for the role, a 30-minute assessment of cognitive ability and culture alignment, CodeSignal for engineering candidates, and up to four virtual 1:1 interviews whose focus is shared in advance. Engineers do a live coding interview instead of the work trial, and the CEO or COO reviews every offer.',
+      checkedAt: CHECKED_DEC_12,
+    },
+    {
+      label: 'How Coinbase interviews for engineering roles (2021)',
+      url: 'https://www.coinbase.com/blog/how-coinbase-interviews-for-engineering-roles',
+      covers:
+        'The 2021 engineering loop, not today\'s: pair programming and system design rounds of 60 to 90 minutes, problems built to fill more than the time, credit for the process as well as the result, production-grade code over a clever optimum, and what the system design round assesses.',
+      checkedAt: CHECKED_DEC_12,
+    },
+    {
+      label: 'Culture at Coinbase (2021)',
+      url: 'https://www.coinbase.com/blog/culture-at-coinbase-2021',
+      covers:
+        'The ten cultural tenets the recruiter screen and the behavioural rounds refer to, from clear communication to mission first. The careers page still links to it.',
+      checkedAt: CHECKED_DEC_12,
     },
   ],
 };

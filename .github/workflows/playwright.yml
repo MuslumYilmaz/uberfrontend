@@ -189,18 +189,21 @@ jobs:
           retention-days: 7
 
   e2e-framework-catalog:
-    name: Playwright Framework Catalog (${{ matrix.shard }}/3)
+    name: Playwright Framework Catalog (${{ matrix.shard }}/4)
     runs-on: ubuntu-24.04  # Playwright 1.57 cannot install browsers on ubuntu-26.04, which ubuntu-latest became on 2026-10-22
     # Moved out of Playwright Critical: every framework task's official solution and known wrong solutions against its
     # checks, so the suite runs beside Critical instead of after it. At 717 cases one job took 49-54 minutes of tests
     # and hit the 60-minute limit on slower runners (2026-12-01), so the cases are split across three shards.
     # Shard 2 took 30, 32 and 34 minutes in a row and was cancelled at 40 on 2026-12-11 with about 240 of its 279
     # cases passed and none failed, so the cap follows the measured 25-29 minutes of tests plus a slow runner.
+    # Four shards since 2026-12-21: the Coinbase tasks brought the suite to 1,079 cases. Shards 1 and 2 took 31 and 44
+    # minutes of tests, and shard 3 was cancelled at the cap with 240 of its 359 cases passed and none failed. The slowest
+    # cases, the React wrong solutions, come last in the list, so the last shard is always the longest.
     timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     defaults:
       run:
         working-directory: frontend
@@ -234,7 +237,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run canonical framework solution catalog
-        run: npm run test:e2e:framework-catalog:prod -- --shard=${{ matrix.shard }}/3
+        run: npm run test:e2e:framework-catalog:prod -- --shard=${{ matrix.shard }}/4
         env:
           CI: true
 

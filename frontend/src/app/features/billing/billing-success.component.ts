@@ -1,8 +1,8 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subscription, of, timer } from 'rxjs';
-import { catchError, switchMap } from 'rxjs/operators';
+import { catchError, switchMap, timeout } from 'rxjs/operators';
 import { planCompanyNames } from '../company/company-plan/company-plan.format';
 import { CompanyPlanService } from '../company/company-plan/company-plan.service';
 import { AnalyticsService } from '../../core/services/analytics.service';
@@ -26,6 +26,7 @@ import { CheckoutIntentService } from '../../core/services/checkout-intent.servi
 export class BillingSuccessComponent implements OnInit, OnDestroy {
   private static readonly CHECKOUT_PLAN_KEY = 'fa:checkout:last_plan_id';
   private static readonly CHECKOUT_SOURCE_KEY = 'fa:checkout:last_source';
+  private static readonly ACCOUNT_REFRESH_TIMEOUT_MS = 8000;
 
   state = signal<'syncing' | 'ready' | 'timeout' | 'error' | 'login-required' | 'pending-user-match'>('syncing');
   errorMessage = signal<string | null>(null);
@@ -35,6 +36,7 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
   loginRedirectTo = signal('/billing/success');
 
   private pollSub?: Subscription;
+  private refreshSub?: Subscription;
   private readonly pollConfig = this.resolvePollConfig();
   private checkoutPlanId: string | null = null;
   private checkoutSource: string | null = null;
@@ -42,6 +44,7 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
   private checkoutVerifiedTracked = false;
   private premiumChallengeTracked = false;
 
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly plans = inject(CompanyPlanService);
   /** A company plan waits on the account or on this browser, so the payment opens it. */
   readonly hasPlan = computed(() => Boolean(this.plans.answers()));
@@ -79,8 +82,15 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.hydrateCheckoutContext();
+    // This page is prerendered, with no visitor and no session. A check run there ends in
+    // login-required, and that markup lands in the static HTML. Hydration removes unclaimed
+    // server markup only once the app is stable, so a buyer whose session was fine could see
+    // "Your session expired" beside "Premium access is ready". The server render stays on
+    // the neutral syncing state; every check runs in the browser.
+    if (!this.isBrowser) return;
+
     const attemptId = this.attemptId();
-    if (attemptId && typeof window !== 'undefined') {
+    if (attemptId) {
       this.billingCheckout.recordAttemptClientState(attemptId, 'success_redirected').subscribe({
         error: () => undefined,
       });
@@ -90,6 +100,7 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.pollSub?.unsubscribe();
+    this.refreshSub?.unsubscribe();
   }
 
   private resolvePollConfig(): { maxAttempts: number; intervalMs: number } {
@@ -202,7 +213,10 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
 
       if (result.attempt.state === 'applied' && result.attempt.entitlementActive) {
         this.trackCheckoutVerified(result.attempt);
-        this.finishPolling(result.attempt);
+        // Polling stops here, so no later status answer starts a second account read.
+        this.pollSub?.unsubscribe();
+        const attempt = result.attempt;
+        this.refreshAccountThen(() => this.finishPolling(attempt));
         return;
       }
 
@@ -302,6 +316,25 @@ export class BillingSuccessComponent implements OnInit, OnDestroy {
   private normalizeOfferToken(value: unknown): string | null {
     const normalized = String(value || '').trim().toLowerCase();
     return /^[a-z0-9][a-z0-9_-]{0,63}$/.test(normalized) ? normalized : null;
+  }
+
+  /**
+   * The account in memory was read when the page opened, often before the webhook applied the payment, and Premium
+   * pages decide their lock from it. fetchMeStatus sends a new request that outranks a read still in flight, where
+   * fetchMe would share that older read. A failed or slow read still moves on: the payment is real.
+   */
+  private refreshAccountThen(next: () => void): void {
+    this.refreshSub?.unsubscribe();
+    this.refreshSub = this.auth.fetchMeStatus().pipe(
+      timeout(BillingSuccessComponent.ACCOUNT_REFRESH_TIMEOUT_MS),
+      catchError(() => of({ user: null, status: 0 })),
+    ).subscribe(({ status }) => {
+      if (status === 401 || status === 403) {
+        this.state.set('login-required');
+        return;
+      }
+      next();
+    });
   }
 
   private finishPolling(attempt?: CheckoutAttemptStatus): void {

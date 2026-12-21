@@ -11366,6 +11366,461 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-order-book-flash-and-stream-book',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['opens with one row per price', 'new price adds', 'already in the book']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-book',
+      title: 'Group the orders into price levels during render',
+      why: buildProgressAwareWhy(snapshot, 'These checks read the tr.level rows in order, add orders at new and existing prices, and read the form after an add.'),
+      actions: [
+        'Group the orders by side and price, add up their sizes, and sort each side highest price first; render the sells, then the buys.',
+        'Turn a typed price into integer cents with Math.round, so 0.29 becomes 29 and not 28.999999999999996.',
+        'After a valid add, clear the price and size inputs and keep the side.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-form',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['invalid field', 'is refused']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-form',
+      title: 'Check every field at once, against the book as it is now',
+      why: buildProgressAwareWhy(snapshot, 'These checks submit an empty form, prices such as 0, 1.234, abc and -1, sizes such as 2.5 and 0, and prices on the wrong side of the spread.'),
+      actions: [
+        'Collect one message per field and show each in its own p.side-error, p.price-error or p.size-error; add nothing while any is set.',
+        'Accept a price of digits with at most two decimals above 0, and a size of digits above 0.',
+        'Compare a buy with the lowest sell and a sell with the highest buy of the current levels, and only when a side is chosen.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-flash',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['flashes for FLASH_MS', 'second change', 'own times']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-flash',
+      title: 'Let each row start and clear its own flash timer',
+      why: buildProgressAwareWhy(snapshot, 'These checks wait for the flash class to appear on the changed row only, to last about FLASH_MS, to restart on a second change, and to end per row.'),
+      actions: [
+        'Give each level a marker that changes when an order is added at it, such as the highest order number among its orders, and 0 for orders that should not flash.',
+        'In the row, run an effect on that marker: set flash, start a FLASH_MS timer, and return a cleanup that clears it.',
+        'Avoid one shared timer for all rows: it ends every flash at the same time.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-renders',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['renders again only', 'Load 1,000']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-renders',
+      title: 'Skip the rows whose level did not change',
+      why: buildProgressAwareWhy(snapshot, 'These checks read data-renders on rows the add did not touch, also after Load 1,000 orders, and expect 1.'),
+      actions: [
+        'Wrap BookRow in React.memo and key each row by side and price, not by index.',
+        'Pass the row plain values, such as the price, size and change marker, not a level object made during render.',
+        'Keep useRenderCount and data-renders in BookRow.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-cleanup',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Closing the page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-cleanup',
+      title: 'Stop every timer and the stream when the page closes',
+      why: buildProgressAwareWhy(snapshot, 'This check adds an order, closes the page while the row flashes and the stream still sends, and counts the timers left.'),
+      actions: [
+        'Return a cleanup from the effect that starts a flash timer, and clear the timer there.',
+        'Return the function subscribeTrades gives back from the effect that subscribes.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-stream',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Streamed trades', 'moved trade']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-stream',
+      title: 'Keep each trade once, with its column stored on it',
+      why: buildProgressAwareWhy(snapshot, 'These checks wait for stream messages, read each column newest first, move T2 and T3, and wait for the messages that update them.'),
+      actions: [
+        'Keep one list of trades in arrival order; a new id is added with its side as its column, and a known id gets the new price and size where it is.',
+        'Keep the stored column when a message updates a trade, so a move is never undone; a move flips the column of one id.',
+        'Render each column as a filter of that list, newest first, with a button named Move <id> to sells or Move <id> to buys.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-order-book-flash-and-stream-default',
+    questionId: 'react-order-book-flash-and-stream',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-order-book-flash-and-stream-default',
+      title: 'Start with the book, then the form',
+      why: buildProgressAwareWhy(snapshot, 'Most checks read the tr.level rows of the seed book first, then add orders through the form.'),
+      actions: [
+        'Keep the orders in state and render one tr.level per side and price, sells first, highest price first on each side.',
+        'Then validate and add orders, then flash and memoize the rows, then the trade stream.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-1',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 1:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-1',
+      title: "Render the local stars from one list in state",
+      why: buildProgressAwareWhy(snapshot, "Level 1 reads the five tr.star rows in order and the count."),
+      actions: [
+        "Keep the stars in state, starting from LOCAL_STARS, and map them to tr.star rows with data-id.",
+        "Show the magnitude through formatMagnitude, so 0 reads 0.0."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-2',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 2:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-2',
+      title: "Validate every field before adding",
+      why: buildProgressAwareWhy(snapshot, "Level 2 submits an empty form, magnitudes such as 7.1, -2.1, 1.25 and bright, a blank name and names already in the table."),
+      actions: [
+        "Collect one message per failing field and add nothing while any is set.",
+        "Compare names in lower case after trimming, and accept a magnitude of an optional minus, digits and one decimal from -2 to 7.",
+        "After a valid add, clear every field."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-3',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 3:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-3',
+      title: "Wait for the ids, then load the stars, then merge",
+      why: buildProgressAwareWhy(snapshot, "Level 3 loads the targets, makes the ids request or a star request fail, and loads twice."),
+      actions: [
+        "Await fetchTargetIds, then the stars for every id; change the table only after both succeed.",
+        "Add only the stars whose ids are not in the table, and keep the target ids to mark every target row.",
+        "Show the loading text and disable the button while it runs; show the error text when anything fails."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-level-4',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 4:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-level-4',
+      title: "Keep one open row with its own draft",
+      why: buildProgressAwareWhy(snapshot, "Level 4 opens rows with Edit, saves with Save or Enter, cancels with Cancel or Escape, and opens a second row."),
+      actions: [
+        "Store the id of the open row in App, so opening another closes the first.",
+        "Copy the magnitude into a draft when the row opens; Save checks it with the form rule, Cancel drops it.",
+        "Merge loaded stars by id only, so an edited star keeps its value."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-star-catalogue-four-levels-default',
+    questionId: 'react-star-catalogue-four-levels',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-star-catalogue-four-levels-default',
+      title: 'Finish the levels in order',
+      why: buildProgressAwareWhy(snapshot, 'Every check starts from the five local rows; each level builds on the one before.'),
+      actions: [
+        'Render LOCAL_STARS as tr.star rows first.',
+        'Then the form, then the targets load, then inline editing.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-1',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 1:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-1',
+      title: "Render the local items from one list in state",
+      why: buildProgressAwareWhy(snapshot, "Level 1 reads the three tr.item rows in order, the count and the total."),
+      actions: [
+        "Keep the items in state, starting from LOCAL_ITEMS, and map them to tr.item rows with data-id.",
+        "Derive the count and the sum of the quantities from the same list."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-2',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 2:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-2',
+      title: "Replace the table with the server's list",
+      why: buildProgressAwareWhy(snapshot, "Level 2 loads, makes the load fail, tries again and loads twice."),
+      actions: [
+        "Await fetchItems and replace the list with its answer only when it succeeds.",
+        "Show the loading text and disable the button while it runs; show the error text when it fails, and empty the status otherwise."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-3',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 3:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-3',
+      title: "Send every change to the server first",
+      why: buildProgressAwareWhy(snapshot, "Level 3 creates, updates and deletes items, makes each request fail once, and reloads to see what the server kept."),
+      actions: [
+        "Validate before sending: a name, and a quantity of digits from 0 to 9999.",
+        "Await createItem, updateItem or deleteItem, then change the list from the answer; on failure change nothing and keep the form and the open row.",
+        "Show Saving… and disable Load, Add, Save and Delete while a change runs."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-level-4',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Level 4:']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-level-4',
+      title: "Join the suppliers by id",
+      why: buildProgressAwareWhy(snapshot, "Level 4 loads the suppliers with the items, makes the suppliers request fail, and filters by supplier."),
+      actions: [
+        "Load the items and the suppliers together, and store either only when both have succeeded.",
+        "Look up each supplier by id, with Unknown supplier for an id the answer lacks.",
+        "Filter the rows you show, not the list, so the count and total cover every item."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-inventory-table-four-levels-default',
+    questionId: 'react-inventory-table-four-levels',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-inventory-table-four-levels-default',
+      title: 'Finish the levels in order',
+      why: buildProgressAwareWhy(snapshot, 'Every check starts from the three local rows; each level builds on the one before.'),
+      actions: [
+        'Render LOCAL_ITEMS as tr.item rows first.',
+        'Then the load, then create, update and delete, then the suppliers.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-iterator-rules',
+    questionId: 'js-nested-list-iterator',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['empty lists', 'hasNext however often', 'next alone', 'RangeError', '1,000 levels', 'unchanged', 'frozen', 'two iterators', 'read inside a list', '0 and negative', 'not an array']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-iterator-rules',
+      title: 'Let hasNext find the next integer without taking it',
+      why: buildProgressAwareWhy(snapshot, 'The failing checks call hasNext several times in a row, call next without hasNext, put empty lists at the very end, read past the end, reuse or freeze the input, or watch for lists read too early.'),
+      actions: [
+        'Make hasNext move past finished and empty lists until an integer is next, then stop in front of it without taking it; use a loop for the empty lists, not one recursive call per list. If you keep a value ahead, mark it with a flag, not its truthiness, so 0 counts.',
+        'Have next call hasNext itself, and throw a RangeError, never return undefined, when no integer is left.',
+        'Keep your own positions or stack per instance and only read the input: no shift, splice or pop on the caller\'s lists, and no copy or flatten of the whole input in the constructor.',
+      ],
+      confidence: 0.82,
+    }),
+  },
+  {
+    ruleId: 'js-nested-list-iterator-default',
+    questionId: 'js-nested-list-iterator',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-nested-list-iterator-default',
+      title: 'Walk the lists depth-first, one integer at a time',
+      why: buildProgressAwareWhy(snapshot, 'next returns the integers in the order they are written, left to right through every level; hasNext says whether one is left.'),
+      actions: [
+        'Remember where you are in each list on the way down to the current integer, so you can come back up when an inner list ends.',
+        'Treat an element as a list when Array.isArray says so, and as an integer otherwise.',
+        'Throw a TypeError from the constructor when the input is not an array.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-moves',
+    questionId: 'react-looping-image-carousel',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['opens on the first image', 'Next and Previous move one image', 'shows the last', 'A dot shows its image']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-moves',
+      title: "Send every move through one function that wraps",
+      why: buildProgressAwareWhy(snapshot, "These checks click Previous, Next and the dots, and read the label, the alt of the one img and aria-current."),
+      actions: [
+        "Keep one index in state and compute the next one as ((next % count) + count) % count, so -1 becomes the last image.",
+        "Show the label as the index plus 1, and give only the shown dot aria-current=\"true\"."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-autoplay',
+    questionId: 'react-looping-image-carousel',
+    priority: 105,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Autoplay shows', 'Autoplay on the last', 'full autoplay interval']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-autoplay',
+      title: "Let one effect own the autoplay timer",
+      why: buildProgressAwareWhy(snapshot, "These checks wait about 1.1 seconds to see nothing moved, then up to one more second for the move, also after a click."),
+      actions: [
+        "Start the timer in an effect with intervalMs, and clear it in the cleanup.",
+        "Make a move by hand restart it, for example by listing the index among the dependencies.",
+        "Move with a functional update, so the timer never reads an old index."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-pause',
+    questionId: 'react-looping-image-carousel',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['pauses autoplay', 'stays paused', 'live region']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-pause',
+      title: "Pause for the pointer and for focus separately",
+      why: buildProgressAwareWhy(snapshot, "These checks hover the carousel, focus it and a button inside it, move focus out to the select, and read aria-live on the label."),
+      actions: [
+        "Keep one flag for the pointer and one for focus, and run autoplay only when both are clear.",
+        "On blur, check relatedTarget: focus moving to a control inside the carousel has not left it.",
+        "Set aria-live to off while autoplay runs and to polite otherwise."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-keys',
+    questionId: 'react-looping-image-carousel',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['arrow keys']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-keys',
+      title: "Handle the arrow keys on the focusable carousel",
+      why: buildProgressAwareWhy(snapshot, "These checks focus .carousel and press the arrow keys on it, then press them on the select outside."),
+      actions: [
+        "Give the carousel element tabIndex={0} and an onKeyDown for ArrowRight and ArrowLeft that moves like Next and Previous.",
+        "Do not listen on window: keys pressed elsewhere must not move it."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-edges',
+    questionId: 'react-looping-image-carousel',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['With one image the carousel', 'With no images', 'no timer', 'Closing the page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-edges',
+      title: "Handle one image, no images and the unmount",
+      why: buildProgressAwareWhy(snapshot, "These checks switch to the one-image and empty sets, count the timers left running, and close the page."),
+      actions: [
+        "Return the empty text before reading images[index] when there are no images.",
+        "With one image render no buttons, and do not start autoplay.",
+        "Clear the timer in the effect cleanup, so an unmount leaves nothing running."
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-looping-image-carousel-default',
+    questionId: 'react-looping-image-carousel',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-looping-image-carousel-default',
+      title: 'Start with the image and the label',
+      why: buildProgressAwareWhy(snapshot, 'Most checks first wait for .carousel-status to read Image 1 of 4.'),
+      actions: [
+        'Render the first image as the only img in .carousel, with Image 1 of 4 in .carousel-status.',
+        'Then Previous, Next and the dots, then autoplay, then pausing and the keys.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

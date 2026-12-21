@@ -2389,7 +2389,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-30",
+    "updatedAt": "2026-12-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/css/trivia.json#css-inline-internal-external"
   },
@@ -3258,18 +3258,19 @@
     "route": "/html/trivia/html-anchor-target",
     "tech": "html",
     "difficulty": "easy",
-    "summary": "The target attribute controls where a link opens. target=\"_blank\" opens a new tab/window; target=\"_self\" is the default. For _blank, add rel=\"noopener noreferrer\" for security.",
+    "summary": "The target attribute picks where a link opens: _self (default), _blank (new tab), _parent, _top or a named tab. Modern browsers treat _blank links as noopener; noreferrer also hides the referrer.",
     "tags": [
       "html",
       "anchor",
       "target",
       "security",
       "links",
-      "noopener"
+      "noopener",
+      "iframe"
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-anchor-target"
   },
@@ -6607,6 +6608,28 @@
     "assetRef": "questions/javascript/coding.json#js-named-task-scheduler"
   },
   {
+    "id": "js-nested-list-iterator",
+    "family": "question",
+    "title": "Nested List Iterator: Lazy hasNext and next over Nested Integers",
+    "route": "/javascript/coding/js-nested-list-iterator",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write a NestedIterator class over a list of integers in which any element can itself be a list, nested to any depth.",
+    "tags": [
+      "classes",
+      "iteration",
+      "recursion",
+      "traversal",
+      "arrays",
+      "flatten"
+    ],
+    "access": "free",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-nested-list-iterator"
+  },
+  {
     "id": "js-next-greater-and-daily-temperatures",
     "family": "question",
     "title": "Next Greater Element and Daily Temperatures",
@@ -6674,7 +6697,7 @@
     "route": "/javascript/trivia/js-object-create-vs-new",
     "tech": "javascript",
     "difficulty": "intermediate",
-    "summary": "create and the new keyword create objects, but in different ways. create creates a plain object with a specified prototype without running any constructor.",
+    "summary": "new runs a constructor and links the result to Constructor.prototype. Object.create(proto) only sets the prototype: no constructor runs, so fields, class #private members and setup code are missing.",
     "tags": [
       "objects",
       "prototypes",
@@ -6685,7 +6708,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-01-30",
+    "updatedAt": "2026-12-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#js-object-create-vs-new"
   },
@@ -10273,6 +10296,27 @@
     "assetRef": "questions/react/coding.json#react-implement-usememo-context"
   },
   {
+    "id": "react-inventory-table-four-levels",
+    "family": "question",
+    "title": "Inventory Table in Four Levels: Local Data, an API Load, Create-Update-Delete and a Join",
+    "route": "/react/coding/react-inventory-table-four-levels",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A four-level React app on a 90-minute clock: a local inventory, a load over HTTP, create, update and delete through a mock server, and a supplier join with a filter, with a Pressure Mode that opens one level at a time.",
+    "tags": [
+      "react",
+      "forms",
+      "async",
+      "state",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 90,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-inventory-table-four-levels"
+  },
+  {
     "id": "react-chips-input-autocomplete",
     "family": "question",
     "title": "Invite Chips Input (Tags + Autocomplete)",
@@ -10862,6 +10906,28 @@
     "assetRef": "questions/react/coding.json#react-like-button"
   },
   {
+    "id": "react-looping-image-carousel",
+    "family": "question",
+    "title": "React Looping Image Carousel: Wrap-Around, Autoplay That Pauses, Arrow Keys",
+    "route": "/react/coding/react-looping-image-carousel",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build a React image carousel that loops at both ends, with autoplay that pauses for the pointer and for keyboard focus, restarts after every move by hand and leaves no timer behind, arrow keys on the carousel, a live \"Image n of m\" label, and the one-image and empty cases.",
+    "tags": [
+      "react",
+      "timers",
+      "effects",
+      "accessibility",
+      "keyboard",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-looping-image-carousel"
+  },
+  {
     "id": "react-nested-checkboxes",
     "family": "question",
     "title": "React Nested Checkbox Tree (Parent–Child Sync)",
@@ -10903,6 +10969,28 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-nested-comments"
+  },
+  {
+    "id": "react-order-book-flash-and-stream",
+    "family": "question",
+    "title": "React Order Book: Add Orders, Flash Changed Rows, Move Streamed Trades",
+    "route": "/react/coding/react-order-book-flash-and-stream",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build an order book in React: price levels derived from orders, a validated order form, rows that flash on change and render again alone, 1,000 resting orders, and a trade stream whose moved entries stay moved.",
+    "tags": [
+      "react",
+      "performance",
+      "real-time",
+      "timers",
+      "state",
+      "forms"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 50,
+    "updatedAt": "2026-12-14",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-order-book-flash-and-stream"
   },
   {
     "id": "react-pagination-table",
@@ -11140,6 +11228,27 @@
     "updatedAt": "2026-11-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-voice-service-wiring"
+  },
+  {
+    "id": "react-star-catalogue-four-levels",
+    "family": "question",
+    "title": "Star Catalogue in Four Levels: Local Data, a Form, Chained Calls and Inline Editing",
+    "route": "/react/coding/react-star-catalogue-four-levels",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A four-level React app on a 75-minute clock: a local catalogue, a validated form, two chained calls merged into the table, and inline editing with Save and Cancel, with a Pressure Mode that opens one level at a time.",
+    "tags": [
+      "react",
+      "forms",
+      "async",
+      "state",
+      "typescript"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 75,
+    "updatedAt": "2026-12-15",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-star-catalogue-four-levels"
   },
   {
     "id": "react-use-effect-once",

@@ -92,6 +92,9 @@
           <li>
             <span class="cq-behavioural__question">{{ item.question.question }}</span>
             <span class="cq-behavioural__frequency">{{ item.frequency }}</span>
+            @if (item.question.answerCheck) {
+              <span class="cq-behavioural__check" data-testid="company-question-behavioural-check">{{ item.question.answerCheck }}</span>
+            }
           </li>
         }
       </ul>
@@ -297,6 +300,21 @@
                 <a [routerLink]="practice.path" [state]="returnState()">{{ practice.label }}</a>
               }
               @if (practicePremium(practice.path) && !rowUnlocked(row)) {
+                <span class="cq-row__premium-tag">Premium task</span>
+              }
+            </p>
+          }
+        }
+        @if (row.question.premiumTask; as task) {
+          @if (!rowLocked(row)) {
+            <p class="cq-row__practice" data-testid="company-question-premium-task">
+              Also practise:
+              @if (practiceLocked(task.path)) {
+                <a [routerLink]="task.path" [state]="returnState()"><span class="company-locked premium-locked" data-nosnippet>{{ task.label }}</span></a>
+              } @else {
+                <a [routerLink]="task.path" [state]="returnState()">{{ task.label }}</a>
+              }
+              @if (practicePremium(task.path)) {
                 <span class="cq-row__premium-tag">Premium task</span>
               }
             </p>

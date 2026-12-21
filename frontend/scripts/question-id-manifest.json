@@ -1475,6 +1475,12 @@
     {
       "tech": "javascript",
       "kind": "coding",
+      "id": "js-nested-list-iterator",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
       "id": "js-next-greater-and-daily-temperatures",
       "file": "javascript/coding.json"
     },
@@ -2801,6 +2807,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-inventory-table-four-levels",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-journey-date-calendar",
       "file": "react/coding.json"
     },
@@ -2843,6 +2855,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-looping-image-carousel",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-memory-card-game",
       "file": "react/coding.json"
     },
@@ -2880,6 +2898,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-nested-todo-outliner",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-order-book-flash-and-stream",
       "file": "react/coding.json"
     },
     {
@@ -2934,6 +2958,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-snake-game",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-star-catalogue-four-levels",
       "file": "react/coding.json"
     },
     {

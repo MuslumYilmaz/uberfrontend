@@ -2581,116 +2581,130 @@
     "technology": "html",
     "difficulty": "easy",
     "importance": 4,
-    "description": "The target attribute controls where a link opens. target=\"_blank\" opens a new tab/window; target=\"_self\" is the default. For _blank, add rel=\"noopener noreferrer\" for security. New tabs are a UX and security trade-off, so test keyboard flow and rel attributes.",
+    "description": "The target attribute picks where a link opens: _self (default), _blank (new tab), _parent, _top or a named tab. Modern browsers treat _blank links as noopener; noreferrer also hides the referrer.",
     "seo": {
       "title": "HTML Anchor target Attribute: _blank, _self, _parent, _top",
-      "description": "Use target to choose where a link opens: _self (same tab, the default), _blank (new tab, add rel=\"noopener noreferrer\"), _parent, _top, or a frame name."
+      "description": "Where target opens a link: _self (default), _blank, _parent, _top or a named tab. Why _blank now implies noopener, and the cases where rel still matters."
     },
     "answer": {
       "blocks": [
         {
           "type": "text",
-          "text": "## Quick answer: what the target attribute does\n\n<code>target</code> sets the browsing context in which the linked document opens. <code>_self</code> opens it in the current tab or frame and is the default. <code>_blank</code> opens a new tab or window. <code>_parent</code> opens it in the parent browsing context of the current frame. <code>_top</code> opens it in the full window and escapes every frame. A frame name opens it inside that named <code>&lt;iframe&gt;</code>. When you use <code>_blank</code>, add <code>rel=\"noopener noreferrer\"</code>. The destination itself comes from the <a href=\"/html/trivia/html-href-attribute\">href attribute</a>; <code>target</code> only decides where that destination opens."
-        },
-        {
-          "type": "text",
-          "text": "<strong>Overview</strong><br><br>The <code>target</code> attribute specifies where the linked page will open when a user clicks on a hyperlink. It’s part of the <a> (anchor) tag and defines the browsing context such as a new tab, a parent frame, or the current window."
+          "text": "## Quick answer: what the target attribute does\n\n<code>target</code> decides where the linked document opens. The URL comes from the <a href=\"/html/trivia/html-href-attribute\">href attribute</a>; <code>target</code> only picks the tab, window or frame. <code>_self</code> opens it in the current tab or frame and is the default. <code>_blank</code> opens a new tab or window. <code>_parent</code> opens it in the parent of the current frame, and <code>_top</code> in the full window, outside every frame. Any other name opens it in the tab or frame with that name, and creates one if none exists.\n\nThe security advice changed too. Modern browsers give a <code>target=\"_blank\"</code> link the same protection as <code>rel=\"noopener\"</code>, so the new page no longer gets a handle on yours. Writing <code>rel=\"noopener noreferrer\"</code> is still fine: it covers older browsers, and <code>noreferrer</code> also drops the <code>Referer</code> header."
         },
         {
           "type": "list",
           "columns": [
             "Value",
-            "Description",
-            "Behavior"
+            "Where the link opens",
+            "Edge case"
           ],
           "rows": [
             [
               "<code>_self</code>",
-              "Opens the link in the same tab or frame",
-              "Default behavior"
+              "The current tab or frame",
+              "The default. An empty or missing <code>target</code> means the same thing"
             ],
             [
               "<code>_blank</code>",
-              "Opens the link in a new tab or window",
-              "Most commonly used for external links"
+              "A new tab, or a new window if the user set the browser up that way",
+              "Each click opens another new tab"
             ],
             [
               "<code>_parent</code>",
-              "Opens in the parent frame of the current one",
-              "Used inside nested frames"
+              "The parent of the current frame",
+              "With no parent, it behaves like <code>_self</code>"
             ],
             [
               "<code>_top</code>",
-              "Opens in the full body of the current window",
-              "Breaks out of any frames"
+              "The top-level window, breaking out of all frames",
+              "On a page with no frames, it behaves like <code>_self</code>"
             ],
             [
-              "<em>framename</em>",
-              "Opens the link in a specific named frame",
-              "Used in pages with multiple frames"
+              "<em>name</em> (for example <code>docs</code>)",
+              "The tab or frame with that name",
+              "If none exists, the browser opens a new tab and gives it that name"
             ]
           ],
-          "caption": "Common values of the target attribute"
+          "caption": "The values of the target attribute",
+          "stackOnMobile": true
         },
         {
           "type": "text",
-          "text": "<strong>Example: Default Behavior (Same Tab)</strong>"
+          "text": "The keywords are case-insensitive, so <code>_BLANK</code> works like <code>_blank</code>. Names you make up must not start with an underscore, because that prefix is reserved for keywords. MDN also lists <code>_unfencedTop</code>, which only matters for ads and other content inside fenced frames."
+        },
+        {
+          "type": "text",
+          "text": "## Example 1: same tab (the default)\n\nThese two links behave the same way. Leave <code>target</code> out unless you need something else."
         },
         {
           "type": "code",
           "language": "html",
-          "code": "<a href=\"https://www.example.com\" target=\"_self\">Visit Example</a>"
+          "code": "<a href=\"/pricing\">Pricing</a>\n<a href=\"/pricing\" target=\"_self\">Pricing</a>"
         },
         {
           "type": "text",
-          "text": "The linked page replaces the current one; this is the default even if you omit the <code>target</code> attribute."
-        },
-        {
-          "type": "text",
-          "text": "<strong>Example: Opening in a New Tab</strong>"
+          "text": "## Example 2: a new tab\n\nUseful for a PDF or an external reference the user should read without losing their place, such as a half-filled form."
         },
         {
           "type": "code",
           "language": "html",
-          "code": "<a href=\"https://www.example.com\" target=\"_blank\">Open Example in New Tab</a>"
+          "code": "<a href=\"https://developer.mozilla.org/\" target=\"_blank\">MDN docs (opens in a new tab)</a>"
         },
         {
           "type": "text",
-          "text": "When <code>target=\"_blank\"</code> is used, the linked page opens in a new browser tab or window."
-        },
-        {
-          "type": "text",
-          "text": "<strong>Example: Opening in a Named Frame</strong>"
+          "text": "## Example 3: a named tab that gets reused\n\nA name works like a label on a tab. The first click opens a new tab called <code>docs</code>. The second link loads into that same tab instead of opening a third one. <code>_blank</code> cannot do this: it opens a fresh tab on every click."
         },
         {
           "type": "code",
           "language": "html",
-          "code": "<a href=\"about.html\" target=\"contentFrame\">Open About Page</a>\n<iframe name=\"contentFrame\" width=\"400\" height=\"200\"></iframe>"
+          "code": "<a href=\"/docs/install\" target=\"docs\">Install guide</a>\n<a href=\"/docs/api\" target=\"docs\">API reference</a>"
         },
         {
           "type": "text",
-          "text": "In this example, the link opens inside the iframe with the name <code>contentFrame</code>."
-        },
-        {
-          "type": "text",
-          "text": "<strong>Security Tip</strong><br><br>When you use <code>target=\"_blank\"</code>, add <code>rel=\"noopener noreferrer\"</code>. <code>noopener</code> stops the new page from reaching <code>window.opener</code> (tab hijacking), and <code>noreferrer</code> also hides the referrer."
+          "text": "## Example 4: loading into an iframe\n\nGive the iframe a <code>name</code> and use that name as the link's <code>target</code>. The page around the iframe stays put."
         },
         {
           "type": "code",
           "language": "html",
-          "code": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Open example in a new tab</a>"
+          "code": "<a href=\"/preview/invoice-42\" target=\"preview\">Show invoice 42</a>\n<iframe name=\"preview\" title=\"Invoice preview\" width=\"600\" height=\"400\"></iframe>"
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Still so complicated?</strong><br><br>Think of <code>target</code> as telling the link <em>where to go</em> — stay here (<code>_self</code>), open a new tab (<code>_blank</code>), or load inside a specific frame (<code>contentFrame</code>)."
+          "text": "Inside that iframe, a link with <code>target=\"_parent\"</code> navigates the page that holds the iframe, and <code>target=\"_top\"</code> navigates the whole window even when frames are nested several levels deep. See <a href=\"/html/trivia/html-iframe-tag\">the iframe tag</a> for the rest of the frame model."
         },
         {
           "type": "text",
-          "text": "<strong>Summary</strong><br><ul><li>The <code>target</code> attribute controls where a link opens.</li><li><code>_self</code> is the default (same tab).</li><li><code>_blank</code> opens a new tab or window.</li><li>Use <code>rel=\"noopener noreferrer\"</code> with <code>_blank</code> for safety.</li><li>You can target specific frames by name.</li></ul>"
+          "text": "## Is target=\"_blank\" still a security risk?\n\nMostly no, for links. The old risk was <code>reverse tabnabbing</code>. A page opened with <code>_blank</code> got <code>window.opener</code>, a reference back to your tab. It could then call <code>window.opener.location = '...'</code> and quietly swap your page for a fake login screen while the user was reading the new tab.\n\nThe HTML standard then changed the default. Today a <code>_blank</code> link, area or form acts as if <code>rel=\"noopener\"</code> were set, and <code>window.opener</code> is <code>null</code> in the new tab. MDN says this holds in newer browser versions, which is why the explicit attribute is still common.\n\n- <code>rel=\"noopener\"</code>: no <code>window.opener</code>. The destination still sees where the visitor came from.\n- <code>rel=\"noreferrer\"</code>: also omits the <code>Referer</code> header, and implies <code>noopener</code>. The other site's analytics will count the visit as direct traffic.\n- <code>rel=\"opener\"</code>: the opposite. Use it only when the new tab really needs to talk back, for example an OAuth popup on your own domain.\n\nThe default does not cover scripts. <code>window.open(url, '_blank')</code> still gives the new page an opener. Pass <code>'noopener'</code> in the third argument when the URL is not yours."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<!-- Explicit and safe in every browser -->\n<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Example</a>\n\n<script>\n  // Scripted windows need the opt-out spelled out\n  window.open('https://example.com', '_blank', 'noopener');\n</script>"
         },
         {
           "type": "text",
-          "text": "<strong>Practical scenario</strong><br>Open an external guide in a new tab while keeping internal links in the same tab.\n<br><br><strong>Common pitfalls</strong><br><ul><li>Using <code>target=\"_blank\"</code> without <code>rel=\"noopener noreferrer\"</code>, which is a security risk.</li><li>Overusing new tabs and hurting navigation flow.</li><li>Forgetting to announce new-tab behavior for accessibility.</li></ul><strong>Trade-off or test tip</strong><br>New tabs can preserve context but reduce control for users. Test with keyboard navigation and verify <code>rel</code> attributes are set."
+          "text": "## Where else target works\n\n- <code>&lt;area&gt;</code> in an image map accepts the same values as <code>&lt;a&gt;</code>.\n- <code>&lt;form target=\"...\"&gt;</code> chooses where the response to a submit appears, for example a results iframe or a new tab for a printable receipt. See <a href=\"/html/trivia/html-form-default-method\">the form default method</a> for what the form sends.\n- <code>&lt;base target=\"_blank\"&gt;</code> in the <code>&lt;head&gt;</code> sets the default for every link and form on the page that has no <code>target</code> of its own. It is easy to forget, and it is a common reason why every link on a page opens a new tab."
+        },
+        {
+          "type": "text",
+          "text": "## When a new tab is the right call\n\nUsers expect links to open in the same tab, and the Back button stops working once a new tab opens. Keep <code>_blank</code> for a few cases: a PDF or a download, help text the user reads next to a form, or an external page during a task that would lose state.\n\nWhen you do use it, say so in the link text or with a visible icon plus hidden text, for example \"(opens in a new tab)\". MDN gives the same advice, because screen reader and keyboard users can lose their place when a tab opens unexpectedly. <a href=\"/html/trivia/web-accessibility-make-page-accessible\">Making a page accessible</a> covers the wider checklist."
+        },
+        {
+          "type": "text",
+          "text": "## Interview follow-ups\n\n### Which target value opens a link in the parent of the current context?\n\n<code>_parent</code>. If the current page is not inside a frame, there is no parent, and the link opens in the current tab like <code>_self</code>.\n\n### Which target value opens a link in the same browsing context as the current one?\n\n<code>_self</code>. It is also what you get when <code>target</code> is missing or empty.\n\n### What is the difference between _parent and _top?\n\n<code>_parent</code> goes up one level, to the frame that contains the current one. <code>_top</code> goes all the way up to the window. With one level of frames they are the same; with nested frames they are not.\n\n### Do I still need rel=\"noopener\" with target=\"_blank\"?\n\nCurrent browsers apply it for you on links. Adding it costs nothing, protects users on older browsers and satisfies lint rules. For <code>window.open</code> you still have to ask for it."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Still so complicated?</strong>\n\n<code>href</code> is the address; <code>target</code> is which tab gets it. Stay here (<code>_self</code>), open a new tab (<code>_blank</code>), go up one frame (<code>_parent</code>), go to the top (<code>_top</code>), or use the tab with this name."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- <code>target</code> chooses where a link, area or form opens; <code>_self</code> is the default.\n- <code>_parent</code> and <code>_top</code> fall back to <code>_self</code> when there is no frame above.\n- A custom name opens a tab once and reuses it on later clicks.\n- Modern browsers treat <code>_blank</code> links as <code>noopener</code>; <code>noreferrer</code> also hides the referrer, and <code>window.open</code> needs <code>'noopener'</code> explicitly.\n- Use new tabs rarely and tell the user when a link opens one."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Common pitfalls</strong>\n\n- Adding <code>target=\"_blank\"</code> to every internal link, which breaks Back and fills the tab bar.\n- A leftover <code>&lt;base target=\"_blank\"&gt;</code> that changes every link on the page.\n- Assuming the browser default also protects <code>window.open</code>.\n- Using <code>noreferrer</code> on links to partners who rely on referral data.\n- Writing <code>target=\"blank\"</code> without the underscore: that is a name, so every such link shares one tab called \"blank\"."
         }
       ]
     },
@@ -2702,9 +2716,11 @@
       "target",
       "security",
       "links",
-      "noopener"
+      "noopener",
+      "iframe"
     ],
-    "updatedAt": "2026-10-09",
+    "publishedAt": "2025-11-08",
+    "updatedAt": "2026-12-21",
     "incidentCard": {
       "title": "New Tab Link Check",
       "scenario": "A teammate says, \"Let's add `target=\"_blank\"` to all links so users never leave our page. That is the normal default anyway, and we do not need to think about anything else.\" Another teammate says, \"`target` controls where a link opens. `_self` is the normal default, `_blank` opens a new tab or window, and when we use it we should think about user expectations and add `rel=\"noopener noreferrer\"` for safety.\" Which explanation is better?",

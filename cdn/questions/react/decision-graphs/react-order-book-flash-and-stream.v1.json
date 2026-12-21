@@ -1,0 +1,121 @@
+{
+  "questionId": "react-order-book-flash-and-stream",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { memo, useEffect, useMemo, useRef, useState } from 'react';\nimport './App.css';\n\n// Given code: the data, the stream and the render counter. Treat it as given.\ntype Side = 'buy' | 'sell';\ntype Order = { id: string; side: Side; priceCents: number; size: number };\ntype Trade = { id: string; side: Side; priceCents: number; size: number };\n\n// How long a row stays highlighted after its latest change.\nconst FLASH_MS = 2000;\n// Time between two messages of the trade stream.\nconst STREAM_MS = 350;\n\n// The resting orders the page opens with. Prices are in cents, so no sum is ever a float.\nconst SEED_ORDERS: Order[] = [\n  { id: 's1', side: 'sell', priceCents: 10150, size: 40 },\n  { id: 's2', side: 'sell', priceCents: 10125, size: 15 },\n  { id: 's3', side: 'sell', priceCents: 10075, size: 12 },\n  { id: 's4', side: 'sell', priceCents: 10075, size: 10 },\n  { id: 's5', side: 'sell', priceCents: 10050, size: 8 },\n  { id: 'b1', side: 'buy', priceCents: 10000, size: 12 },\n  { id: 'b2', side: 'buy', priceCents: 9975, size: 20 },\n  { id: 'b3', side: 'buy', priceCents: 9975, size: 10 },\n  { id: 'b4', side: 'buy', priceCents: 9950, size: 5 },\n  { id: 'b5', side: 'buy', priceCents: 9900, size: 18 },\n];\n\nfunction formatPrice(cents: number): string {\n  return (cents / 100).toFixed(2);\n}\n\n// 1,000 resting orders behind the best prices: sells from 101.55 up, buys from 98.95 down. The same orders every time.\nfunction makeDeepBook(): Order[] {\n  let seed = 7;\n  const next = () => {\n    seed = (seed * 48271) % 2147483647;\n    return seed;\n  };\n  const orders: Order[] = [];\n  for (let i = 0; i < 1000; i += 1) {\n    const side: Side = i % 2 === 0 ? 'sell' : 'buy';\n    const tick = next() % 500;\n    const priceCents = side === 'sell' ? 10155 + tick : 9895 - tick;\n    orders.push({ id: `d${i + 1}`, side, priceCents, size: 1 + (next() % 50) });\n  }\n  return orders;\n}\n\n// Counts the renders of the component that calls it. BookRow calls it and shows the count in data-renders: keep both.\nfunction useRenderCount(): number {\n  const renders = useRef(0);\n  renders.current += 1;\n  return renders.current;\n}\n\n// The trade stream's messages, in order. A later message with the same id updates that trade.\nconst TRADE_SCRIPT: Trade[] = [\n  { id: 'T1', side: 'buy', priceCents: 9995, size: 4 },\n  { id: 'T2', side: 'buy', priceCents: 9990, size: 6 },\n  { id: 'T3', side: 'sell', priceCents: 10055, size: 3 },\n  { id: 'T4', side: 'sell', priceCents: 10060, size: 9 },\n  { id: 'T7', side: 'buy', priceCents: 9985, size: 2 },\n  { id: 'T1', side: 'buy', priceCents: 9995, size: 7 },\n  { id: 'T8', side: 'sell', priceCents: 10065, size: 5 },\n  { id: 'T2', side: 'buy', priceCents: 9992, size: 11 },\n  { id: 'T3', side: 'sell', priceCents: 10055, size: 1 },\n  { id: 'T5', side: 'buy', priceCents: 9997, size: 8 },\n  { id: 'T4', side: 'sell', priceCents: 10060, size: 12 },\n  { id: 'T6', side: 'sell', priceCents: 10058, size: 4 },\n];\n\n// A simulated stream: calls onTrade with one message every STREAM_MS until the script ends.\n// It returns a function that stops the stream.\nfunction subscribeTrades(onTrade: (trade: Trade) => void): () => void {\n  let index = 0;\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  const send = () => {\n    onTrade(TRADE_SCRIPT[index]);\n    index += 1;\n    timer = index < TRADE_SCRIPT.length ? setTimeout(send, STREAM_MS) : undefined;\n  };\n  timer = setTimeout(send, STREAM_MS);\n  return () => clearTimeout(timer);\n}\n\ntype BookOrder = Order & { seq: number };\ntype Level = { key: string; side: Side; priceCents: number; size: number; version: number };\ntype Errors = { side?: string; price?: string; size?: string };\ntype Entry = Trade & { column: Side };\n\nconst SEED_BOOK: BookOrder[] = SEED_ORDERS.map((order) => ({ ...order, seq: 0 }));\nconst PRICE_PATTERN = /^\\d+(\\.\\d{1,2})?$/;\nconst SIZE_PATTERN = /^\\d+$/;\n\n// One level per side and price: the sizes add up, and the version is the newest change among its orders.\nfunction buildLevels(orders: BookOrder[]): { sells: Level[]; buys: Level[] } {\n  const byKey = new Map<string, Level>();\n  for (const order of orders) {\n    const key = `${order.side}-${order.priceCents}`;\n    const level = byKey.get(key);\n    if (level) {\n      level.size += order.size;\n      level.version = Math.max(level.version, order.seq);\n    } else {\n      byKey.set(key, { key, side: order.side, priceCents: order.priceCents, size: order.size, version: order.seq });\n    }\n  }\n  const levels = [...byKey.values()];\n  const highestFirst = (a: Level, b: Level) => b.priceCents - a.priceCents;\n  return {\n    sells: levels.filter((level) => level.side === 'sell').sort(highestFirst),\n    buys: levels.filter((level) => level.side === 'buy').sort(highestFirst),\n  };\n}\n\nfunction validate(side: string, price: string, size: string, lowestSell?: number, highestBuy?: number): Errors {\n  const errors: Errors = {};\n  if (side !== 'buy' && side !== 'sell') errors.side = 'Choose buy or sell.';\n  const priceText = price.trim();\n  const cents = PRICE_PATTERN.test(priceText) ? Math.round(Number(priceText) * 100) : 0;\n  if (cents <= 0) errors.price = 'Enter a price above 0 with at most two decimals.';\n  else if (side === 'buy' && lowestSell !== undefined && cents >= lowestSell) errors.price = 'A buy must be priced below the lowest sell.';\n  else if (side === 'sell' && highestBuy !== undefined && cents <= highestBuy) errors.price = 'A sell must be priced above the highest buy.';\n  const sizeText = size.trim();\n  if (!SIZE_PATTERN.test(sizeText) || Number(sizeText) <= 0) errors.size = 'Enter a whole number of units above 0.';\n  return errors;\n}\n\ntype BookRowProps = { side: Side; priceCents: number; size: number; version: number };\n\n// Memoized on plain values, so a row renders again only when its own level changes.\nconst BookRow = memo(function BookRow({ side, priceCents, size, version }: BookRowProps) {\n  const renders = useRenderCount();\n  const [flashing, setFlashing] = useState(false);\n\n  useEffect(() => {\n    if (version === 0) return undefined;\n    setFlashing(true);\n    const timer = setTimeout(() => setFlashing(false), FLASH_MS);\n    return () => clearTimeout(timer);\n  }, [version]);\n\n  return (\n    <tr className={`level ${side}${flashing ? ' flash' : ''}`} data-renders={renders}>\n      <td className=\"price\">{formatPrice(priceCents)}</td>\n      <td className=\"size\">{size}</td>\n    </tr>\n  );\n});\n\nfunction TradeColumns() {\n  // Every trade once, in the order it first arrived; its column is stored on it.\n  const [entries, setEntries] = useState<Entry[]>([]);\n\n  useEffect(\n    () =>\n      subscribeTrades((trade) => {\n        setEntries((current) => {\n          const index = current.findIndex((entry) => entry.id === trade.id);\n          if (index === -1) return [...current, { ...trade, column: trade.side }];\n          const next = current.slice();\n          next[index] = { ...trade, column: current[index].column };\n          return next;\n        });\n      }),\n    [],\n  );\n\n  function move(id: string) {\n    setEntries((current) =>\n      current.map((entry) => (entry.id === id ? { ...entry, column: entry.column === 'buy' ? 'sell' : 'buy' } : entry)),\n    );\n  }\n\n  function column(side: Side) {\n    const other = side === 'buy' ? 'sells' : 'buys';\n    return entries\n      .filter((entry) => entry.column === side)\n      .reverse()\n      .map((entry) => (\n        <li key={entry.id} className=\"entry\" data-id={entry.id}>\n          <span className=\"entry-id\">{entry.id}</span>\n          <span className=\"entry-price\">{formatPrice(entry.priceCents)}</span>\n          <span className=\"entry-size\">{entry.size}</span>\n          <button type=\"button\" aria-label={`Move ${entry.id} to ${other}`} onClick={() => move(entry.id)}>\n            Move to {other}\n          </button>\n        </li>\n      ));\n  }\n\n  return (\n    <section className=\"stream\" aria-label=\"Trade stream\">\n      <div className=\"stream-column\">\n        <h2>Buys</h2>\n        <ul className=\"buys-column\">{column('buy')}</ul>\n      </div>\n      <div className=\"stream-column\">\n        <h2>Sells</h2>\n        <ul className=\"sells-column\">{column('sell')}</ul>\n      </div>\n    </section>\n  );\n}\n\nexport default function App() {\n  const [orders, setOrders] = useState<BookOrder[]>(SEED_BOOK);\n  const [side, setSide] = useState('');\n  const [price, setPrice] = useState('');\n  const [size, setSize] = useState('');\n  const [errors, setErrors] = useState<Errors>({});\n  const [deepLoaded, setDeepLoaded] = useState(false);\n  const nextSeq = useRef(1);\n\n  const { sells, buys } = useMemo(() => buildLevels(orders), [orders]);\n\n  function addOrder(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    const found = validate(side, price, size, sells[sells.length - 1]?.priceCents, buys[0]?.priceCents);\n    setErrors(found);\n    if (found.side || found.price || found.size) return;\n    const seq = nextSeq.current;\n    nextSeq.current += 1;\n    const order: BookOrder = {\n      id: `o${seq}`,\n      side: side as Side,\n      priceCents: Math.round(Number(price.trim()) * 100),\n      size: Number(size.trim()),\n      seq,\n    };\n    setOrders((current) => [...current, order]);\n    setPrice('');\n    setSize('');\n  }\n\n  function loadDeepBook() {\n    setDeepLoaded(true);\n    setOrders((current) => [...current, ...makeDeepBook().map((order) => ({ ...order, seq: 0 }))]);\n  }\n\n  const row = (level: Level) => (\n    <BookRow key={level.key} side={level.side} priceCents={level.priceCents} size={level.size} version={level.version} />\n  );\n\n  return (\n    <main className=\"exchange\">\n      <section className=\"order-book\" aria-label=\"Order book\">\n        <h1>Order book</h1>\n        <form className=\"add-order\" noValidate onSubmit={addOrder}>\n          <label>\n            Side\n            <select className=\"side\" value={side} onChange={(event) => setSide(event.target.value)}>\n              <option value=\"\">Choose a side</option>\n              <option value=\"buy\">Buy</option>\n              <option value=\"sell\">Sell</option>\n            </select>\n          </label>\n          {errors.side && <p className=\"side-error\">{errors.side}</p>}\n          <label>\n            Price\n            <input className=\"price\" inputMode=\"decimal\" value={price} onChange={(event) => setPrice(event.target.value)} />\n          </label>\n          {errors.price && <p className=\"price-error\">{errors.price}</p>}\n          <label>\n            Size\n            <input className=\"size\" inputMode=\"numeric\" value={size} onChange={(event) => setSize(event.target.value)} />\n          </label>\n          {errors.size && <p className=\"size-error\">{errors.size}</p>}\n          <button type=\"submit\">Add order</button>\n        </form>\n        <button type=\"button\" className=\"load-deep\" disabled={deepLoaded} onClick={loadDeepBook}>\n          Load 1,000 orders\n        </button>\n        <table className=\"book\">\n          <thead>\n            <tr>\n              <th scope=\"col\">Price</th>\n              <th scope=\"col\">Size</th>\n            </tr>\n          </thead>\n          <tbody>\n            {sells.map(row)}\n            {buys.map(row)}\n          </tbody>\n        </table>\n      </section>\n      <TradeColumns />\n    </main>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-levels-derived",
+          "title": "Price levels are derived from the orders in a memo",
+          "anchor": {
+            "lineStart": 215,
+            "lineEnd": 215,
+            "snippet": "const { sells, buys } = useMemo(() => buildLevels(orders), [orders]);"
+          },
+          "why": "The orders are the only state, so the levels, their sizes and their order can never disagree with them. The memo keeps the grouping and sorting out of renders that change nothing but the form.",
+          "alternative": "Keep the sorted levels in state and update them in the submit handler.",
+          "tradeoff": "A second copy has to be changed on every path that touches orders, such as the deep load, and one missed path shows a stale book. A stored Map of levels updated per order is the next step when the book is too deep to regroup on each change."
+        },
+        {
+          "id": "n2-key-by-level",
+          "title": "Rows are keyed by side and price",
+          "anchor": {
+            "lineStart": 242,
+            "lineEnd": 242,
+            "snippet": "<BookRow key={level.key}"
+          },
+          "why": "A new level in the middle of the book mounts one row, and every other row keeps its component, its render count and its flash timer.",
+          "alternative": "Key the rows by their index in the list.",
+          "tradeoff": "With index keys, an insert gives every row below it the props of its neighbour, so they all render again, and any state a row holds moves to another price."
+        },
+        {
+          "id": "n3-memo-plain-props",
+          "title": "The row is memoized and gets plain values",
+          "anchor": {
+            "lineStart": 132,
+            "lineEnd": 132,
+            "snippet": "const BookRow = memo(function BookRow({ side, priceCents, size, version }: BookRowProps) {"
+          },
+          "why": "React.memo skips a render when every prop is the same by Object.is. Numbers and strings are, as long as the level did not change, so an add renders the row it touches and nothing else.",
+          "alternative": "Pass the level object as one prop.",
+          "tradeoff": "buildLevels makes new objects on every run, so an object prop is always new and memo never skips. Keeping the objects stable would need a cache by key and care on every update."
+        },
+        {
+          "id": "n4-version-marks-change",
+          "title": "Each level carries the newest change among its orders",
+          "anchor": {
+            "lineStart": 103,
+            "lineEnd": 103,
+            "snippet": "level.version = Math.max(level.version, order.seq);"
+          },
+          "why": "The version changes exactly when an order is added at that level, so the row reacts to the change itself. Seed and deep orders have version 0 and never flash.",
+          "alternative": "Flash whenever the size prop changes.",
+          "tradeoff": "A size comparison has to skip the first render by hand, and it would also flash every level that a bulk load adds to."
+        },
+        {
+          "id": "n5-row-owns-timer",
+          "title": "The row owns its flash timer",
+          "anchor": {
+            "lineStart": 139,
+            "lineEnd": 139,
+            "snippet": "const timer = setTimeout(() => setFlashing(false), FLASH_MS);"
+          },
+          "why": "The cleanup runs before the effect runs again and when the row unmounts. So a second change restarts the full time, each row ends on its own, and closing the page leaves no timer.",
+          "alternative": "Keep the flashing rows in the parent with one timer.",
+          "tradeoff": "One timer either ends every flash with the first change or keeps every flash until the last, and each change renders the parent; a timer per key in the parent works, but repeats what an effect already does."
+        },
+        {
+          "id": "n6-live-cross-check",
+          "title": "The cross check reads the book as it is",
+          "anchor": {
+            "lineStart": 219,
+            "lineEnd": 219,
+            "snippet": "const found = validate(side, price, size, sells[sells.length - 1]?.priceCents, buys[0]?.priceCents);"
+          },
+          "why": "The lowest sell and the highest buy move as orders arrive, so the check reads them from the levels already derived for this render, and skips the comparison when no side is chosen.",
+          "alternative": "Compare with the opening prices.",
+          "tradeoff": "Constants work until the first order inside the spread, and then accept a sell below the best buy."
+        },
+        {
+          "id": "n7-integer-cents",
+          "title": "Prices are kept in integer cents",
+          "anchor": {
+            "lineStart": 227,
+            "lineEnd": 227,
+            "snippet": "priceCents: Math.round(Number(price.trim()) * 100),"
+          },
+          "why": "A two-decimal price times 100 can land just off a whole number, such as 0.29 times 100, and rounding makes it one, so sums, keys and comparisons stay exact.",
+          "alternative": "Keep prices as numbers with decimals.",
+          "tradeoff": "Floats are fine to show but can split one price into two levels or let a check pass by a rounding error."
+        },
+        {
+          "id": "n8-column-on-entry",
+          "title": "The column is stored on the trade, and an update keeps it",
+          "anchor": {
+            "lineStart": 162,
+            "lineEnd": 162,
+            "snippet": "next[index] = { ...trade, column: current[index].column };"
+          },
+          "why": "Every trade lives once, in one list, and its column is a field the user changes. A stream update replaces the price and size but keeps the column, so a move is never undone, and the entry keeps its place.",
+          "alternative": "Keep a buys array and a sells array and move an entry from one to the other.",
+          "tradeoff": "The next message still names the trade as a buy, looks for it among the buys, does not find it and adds it again, so it shows in both columns."
+        },
+        {
+          "id": "n9-subscription-cleanup",
+          "title": "The stream is subscribed in an effect that returns its stop function",
+          "anchor": {
+            "lineStart": 157,
+            "lineEnd": 157,
+            "snippet": "subscribeTrades((trade) => {"
+          },
+          "why": "Returning the unsubscribe function lets React stop the stream when the component unmounts, so no timer keeps sending into a closed page.",
+          "alternative": "Subscribe in the effect without returning anything.",
+          "tradeoff": "The stream keeps a timer alive after the page closes and keeps setting state no one sees."
+        }
+      ]
+    }
+  }
+}

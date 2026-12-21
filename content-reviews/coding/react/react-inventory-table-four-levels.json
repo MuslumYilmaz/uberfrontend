@@ -1,0 +1,57 @@
+{
+  "id": "react-inventory-table-four-levels",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "3ccfa706782ea8039bed61725d7d6ecf4a91a96b3388a789bd5213a08d884880",
+  "pageHash": "1ff2d899ec90e1156439ef1bf79f80d4b38176ac4b71609f2689415e4293e55b",
+  "checksHash": "a22b30a899f76b2e3ea007e3fd97e4f4afb195198593e045388ad8997ac140a0",
+  "reviewedAt": "2026-12-15",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 0,
+      "passedAllChecks": 0
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner accepts the remaining gaps as edge cases: an edit validator built on Number() that takes 1e2 or an empty draft, loading the two requests one after the other, and an update shown before the answer and not undone. Every rule on the page is tested at least once, no check rejects a correct solution (A3 pass), and all three solvers passed 14/14.",
+    "B4": "Owner accepts the remaining gaps as edge cases: an edit validator built on Number() that takes 1e2 or an empty draft, loading the two requests one after the other, and an update shown before the answer and not undone. Every rule on the page is tested at least once, no check rejects a correct solution (A3 pass), and all three solvers passed 14/14.",
+    "C2": "Owner override of the never-accept list: after a failed update the checks already read the error, the open row with its draft and a working second try; only the saved quantity and the total are not read again, which matters only for a solution that writes the change before the answer and never undoes it, an edge case."
+  }
+}

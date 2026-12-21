@@ -135,6 +135,10 @@ const publicCopyCases = [
     expected: 'Make the fetch-and-render screen routine, then rehearse growing your own code',
   },
   {
+    path: '/companies/coinbase/preview',
+    expected: 'Finish all four levels first, then the live-data screens, then the onsite',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

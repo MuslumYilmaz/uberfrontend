@@ -1,0 +1,57 @@
+{
+  "id": "react-star-catalogue-four-levels",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "2135eb3f78aa4daa5726f0cf50cf41eeb92605d8a32583581a25d04366271d72",
+  "pageHash": "0945b2a96fd3a7df984c14accf9220b8709a99cefbb85bf589a7fc173d0ab0df",
+  "checksHash": "7123e97e8edaa05c868c8e789f921f3d225a52eaf6565f43f44d376c712aa1c2",
+  "reviewedAt": "2026-12-15",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "review",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 2,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 1,
+      "passedAllChecks": 1
+    },
+    "A4": {
+      "count": 2,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Owner accepts the remaining gaps: they only let rare wrong solutions pass (an edit validator without the -2 bound, a draft kept after another row closed it, marks after a failed load unstated). Every rule on the page is tested by at least one check, and no check rejects a correct solution (A3 pass).",
+    "B4": "Owner accepts the remaining gaps: they only let rare wrong solutions pass (an edit validator without the -2 bound, a draft kept after another row closed it, marks after a failed load unstated). Every rule on the page is tested by at least one check, and no check rejects a correct solution (A3 pass).",
+    "B1": "Owner override of the never-accept list: haiku's 0/14 is a parsing fault of the review tool (its answer had no 'File: src/App.tsx' line, so only its CSS was kept and the starter ran). Its real code passes 13 of 14; the one miss puts .edit-error in an extra row, against the stated 'inside the row'. Haiku passed 14/14 in round 4, and both sonnet solvers passed every round."
+  }
+}
