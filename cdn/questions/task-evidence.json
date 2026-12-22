@@ -5136,18 +5136,6 @@
           "slug": "amazon",
           "reports": [
             {
-              "label": "Candidate",
-              "url": "https://frontendlead.com/discuss/t/amazon-front-end-interview-experience/2479",
-              "publisher": "Candidate",
-              "date": "2025-08"
-            },
-            {
-              "label": "Candidate",
-              "url": "https://frontendlead.com/discuss/t/amazon-sde-1-interview/2254",
-              "publisher": "Candidate",
-              "date": "2025-07"
-            },
-            {
               "label": "LeetCode: Amazon front end engineer II loop, April 2020",
               "url": "https://leetcode.com/discuss/post/591141/",
               "publisher": "LeetCode",
@@ -5183,10 +5171,10 @@
           }
         }
       ],
-      "reportCount": 5,
+      "reportCount": 3,
       "range": {
         "from": "2020-04",
-        "to": "2025-08"
+        "to": "2023-11"
       }
     },
     "javascript/js-islands-as-land-is-added": {

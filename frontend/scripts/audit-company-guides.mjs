@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
- * Two checks for company guide copy, run after writing a guide (report only, not part of the lint chain):
+ * Three checks for company guides, run after writing a guide (report only, not part of the lint chain):
  *
  *   bait     A locked reported question must not be readable anywhere else on the guide. Reads each guide as a visitor
  *            gets it from a running server and lists the word pairs of a locked question that also appear in the page's
  *            open text (the question list and every Premium-locked part left out).
  *   repeats  Hand-written prose must not be one template across guides. Lists every run of 8 words that appears in the
  *            prose of 3 or more companies: content modules, process tables, reported questions and editorial notes.
+ *   practice Rows of one guide that share a practice task, and rows with nothing to practise (see practiceFindings).
  *
  * Usage: node scripts/audit-company-guides.mjs bait --base http://127.0.0.1:4310 [slug ...]
  *        node scripts/audit-company-guides.mjs repeats [--min-words 8] [--min-companies 3]
+ *        node scripts/audit-company-guides.mjs practice [slug ...]
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -169,6 +171,25 @@ export function repeatedRuns(rows, { size = 8, minCompanies = 3 } = {}) {
     .sort((a, b) => b.companies.length - a.companies.length || a.run.localeCompare(b.run));
 }
 
+/**
+ * Rows whose practice a buyer reads as padding or a gap (blind read, 2026-12-22): several rows of one guide sent to the
+ * same practice task, and rows with no practice task, answer guide or Premium task. Rows are numbered as the page
+ * numbers them. A shared task can be right, such as one format several rows share; each finding is read by hand.
+ */
+export function practiceFindings(processes) {
+  const findings = [];
+  for (const [slug, process] of Object.entries(processes)) {
+    const byPath = new Map();
+    (process.questions ?? []).forEach((question, index) => {
+      const row = { number: index + 1, id: question.id, topic: question.topic, label: question.practice?.label ?? null };
+      if (question.practice) byPath.set(question.practice.path, [...(byPath.get(question.practice.path) ?? []), row]);
+      else if (!question.answerGuide && !question.premiumTask) findings.push({ slug, kind: 'none', path: null, rows: [row] });
+    });
+    for (const [practicePath, rows] of byPath) if (rows.length > 1) findings.push({ slug, kind: 'shared', path: practicePath, rows });
+  }
+  return findings;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const [mode, ...rest] = process.argv.slice(2);
   const option = (name, fallback) => {
@@ -184,8 +205,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const found = repeatedRuns(companyProse(), { size, minCompanies });
     for (const { run, companies } of found) console.log(`${companies.length}× "${run}"\n    ${companies.join('\n    ')}`);
     console.log(`[repeats] ${found.length} run(s) of ${size} words in ${minCompanies}+ companies.`);
+  } else if (mode === 'practice') {
+    const { COMPANY_INTERVIEW_PROCESSES } = loadTsModule(path.join(previewsRoot, 'company-interview-processes.ts'));
+    const found = practiceFindings(COMPANY_INTERVIEW_PROCESSES).filter((finding) => !rest.length || rest.includes(finding.slug));
+    for (const { slug, kind, path: practicePath, rows } of found) {
+      const head = kind === 'shared' ? `${slug}: ${rows.length} rows share ${practicePath}` : `${slug}: row ${rows[0].number} has no practice task, answer guide or Premium task`;
+      console.log(`${head}\n    ${rows.map((row) => `${row.number}. ${row.topic}${row.label ? ` -> ${row.label}` : ''}`).join('\n    ')}`);
+    }
+    const shared = found.filter((finding) => finding.kind === 'shared');
+    console.log(`[practice] ${shared.length} task(s) shared by ${shared.reduce((sum, finding) => sum + finding.rows.length, 0)} rows; ${found.length - shared.length} row(s) with nothing to practise.`);
   } else {
-    console.error('Usage: audit-company-guides.mjs bait --base <url> [slug ...] | repeats [--min-words 8] [--min-companies 3]');
+    console.error('Usage: audit-company-guides.mjs bait --base <url> [slug ...] | repeats [--min-words 8] [--min-companies 3] | practice [slug ...]');
     process.exit(1);
   }
 }
