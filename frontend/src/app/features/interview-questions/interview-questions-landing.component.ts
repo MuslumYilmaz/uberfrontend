@@ -1698,7 +1698,7 @@ const ANGULAR_SHORT_ANSWERS: AngularShortAnswerItem[] = [
     q: 'What are Observables and RxJS in Angular?',
     a: 'Observables represent streams of values over time, and RxJS provides operators for transforming, combining, canceling, and sharing those streams. Angular uses Observables in HttpClient, forms, router events, and many async workflows. The practical skill is choosing operators that match user intent, such as switchMap for latest-only search.',
     route: ['/angular', 'trivia', 'angular-observables-rxjs'],
-    cta: 'Review Observables and RxJS',
+    cta: 'RxJS interview questions',
   },
   {
     category: 'rxjs-forms',
