@@ -146,7 +146,7 @@ async function finalizeEmailChangeSession(req, res, user, verification) {
                 finalizationLeaseExpiresAt: new Date(now.getTime() + EMAIL_CHANGE_FINALIZATION_LEASE_MS),
             },
         },
-        { new: true }
+        { returnDocument: 'after' }
     );
     if (!lease) {
         const error = new Error('Email change session finalization is already in progress.');
@@ -1090,7 +1090,7 @@ router.post(
                             : {}),
                     },
                 },
-                { new: true }
+                { returnDocument: 'after' }
             );
             if (!consumed) {
                 return res.status(400).json({ code: 'EMAIL_VERIFICATION_INVALID', error: 'Verification link is invalid or expired.' });
@@ -1706,7 +1706,7 @@ router.post('/password-reset/confirm', passwordResetConfirmRateLimit, async (req
                 expiresAt: { $gt: now },
             },
             { $set: { consumedAt: now } },
-            { new: true }
+            { returnDocument: 'after' }
         );
         if (!reset) return invalid();
         claimedReset = reset;

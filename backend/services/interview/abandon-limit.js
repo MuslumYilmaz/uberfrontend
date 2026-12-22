@@ -62,7 +62,7 @@ async function claimAbandonSlot(userIdRaw, sessionIdRaw, {
       $push: { events: { sessionId, abandonedAt } },
       $set: { expiresAt },
     },
-    { new: true }
+    { returnDocument: 'after' }
   ).lean();
   if (claimed) {
     return { accepted: true, replayed: false, retryAfter: null };

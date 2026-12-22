@@ -51,7 +51,7 @@ router.post('/prep-goal', requireAuth, async (req, res) => {
         },
       },
       {
-        new: true,
+        returnDocument: 'after',
         runValidators: true,
         select: 'prefs',
       },

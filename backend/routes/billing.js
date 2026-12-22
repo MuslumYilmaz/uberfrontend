@@ -1134,6 +1134,8 @@ router.post('/checkout/attempts/:attemptId/client-state', requireAuth, async (re
           ],
         }
       : '$status';
+    // A pipeline update, so each timestamp keeps its first value. Mongoose 9
+    // refuses an array update unless updatePipeline is set.
     const attempt = await CheckoutAttempt.findOneAndUpdate(
       { attemptId, userId: user._id },
       [
@@ -1145,7 +1147,7 @@ router.post('/checkout/attempts/:attemptId/client-state', requireAuth, async (re
           },
         },
       ],
-      { new: true }
+      { returnDocument: 'after', updatePipeline: true }
     );
     if (!attempt) {
       return res.status(404).json({ error: 'Checkout attempt not found', code: 'CHECKOUT_ATTEMPT_NOT_FOUND' });

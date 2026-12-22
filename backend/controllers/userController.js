@@ -15,7 +15,7 @@ exports.updateUser = async (req, res) => {
         const user = await User.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true }
+            { returnDocument: 'after' }
         ).select('-passwordHash');
         if (!user) return res.status(404).json({ error: 'User not found' });
         res.json(user);

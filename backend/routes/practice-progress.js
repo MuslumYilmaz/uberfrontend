@@ -188,7 +188,7 @@ router.put('/:family/:itemId', requireAuth, async (req, res) => {
     const record = await PracticeProgress.findOneAndUpdate(
       { userId: req.auth.userId, family, itemId },
       { $set: merged },
-      { new: true, upsert: true, setDefaultsOnInsert: true }
+      { returnDocument: 'after', upsert: true, setDefaultsOnInsert: true }
     ).lean();
     const afterAchievements = await buildAchievementsForUser(user);
     const achievementAwards = await awardNewAchievementTransitions({

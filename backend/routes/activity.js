@@ -164,7 +164,7 @@ router.post('/complete', requireAuth, async (req, res) => {
                             lastAttemptAt: completedAt,
                         },
                     },
-                    { new: true, session }
+                    { returnDocument: 'after', session }
                 );
                 return query;
             };

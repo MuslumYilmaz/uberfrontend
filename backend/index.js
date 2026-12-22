@@ -389,7 +389,7 @@ app.put('/api/users/:id', requireAuth, async (req, res) => {
         }
 
         const user = await User.findByIdAndUpdate(req.params.id, update, {
-            new: true,
+            returnDocument: 'after',
             runValidators: true,
             context: 'query',
         }).select('-passwordHash');
