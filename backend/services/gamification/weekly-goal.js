@@ -13,20 +13,22 @@ async function awardWeeklyGoalBonusIfEligible(user, { timeZone = APP_TIMEZONE, s
 
   if (reached) {
     try {
-      const bonusDoc = {
-        userId: user._id,
-        weekKey: weekBounds.weekKey,
-        xp: WEEKLY_GOAL_BONUS_XP,
-      };
-      if (session) {
-        await WeeklyGoalBonusCredit.create([bonusDoc], { session });
-      } else {
-        await WeeklyGoalBonusCredit.create(bonusDoc);
+      // An upsert, not create(): every completion after the goal hits the existing
+      // credit, and inside a transaction a duplicate-key error aborts it even when
+      // caught, so withTransaction would retry the completion until it times out.
+      const options = { upsert: true, setDefaultsOnInsert: true };
+      if (session) options.session = session;
+      const result = await WeeklyGoalBonusCredit.updateOne(
+        { userId: user._id, weekKey: weekBounds.weekKey },
+        { $setOnInsert: { xp: WEEKLY_GOAL_BONUS_XP } },
+        options
+      );
+      if (Number(result?.upsertedCount || 0) > 0 || result?.upsertedId) {
+        user.stats = user.stats || {};
+        user.stats.xpTotal = Number(user.stats.xpTotal || 0) + WEEKLY_GOAL_BONUS_XP;
+        awarded = true;
+        bonusXp = WEEKLY_GOAL_BONUS_XP;
       }
-      user.stats = user.stats || {};
-      user.stats.xpTotal = Number(user.stats.xpTotal || 0) + WEEKLY_GOAL_BONUS_XP;
-      awarded = true;
-      bonusXp = WEEKLY_GOAL_BONUS_XP;
     } catch (error) {
       if (!(error && error.code === 11000)) throw error;
     }

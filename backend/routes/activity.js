@@ -247,13 +247,16 @@ router.post('/complete', requireAuth, async (req, res) => {
             }
 
             if (firstLogicalCompletion && shouldTrackSolvedQuestions) {
+                // Insert-once credits are upserts, not create(): inside a transaction a
+                // duplicate-key error aborts it even when caught, and withTransaction then
+                // retries the whole completion until it times out.
+                const insertOnceOptions = session ? { upsert: true, session } : { upsert: true };
                 try {
-                    const firstCredit = { userId: user._id, kind, itemId: itemIdText, firstCompletedAt: completedAt };
-                    if (session) {
-                        await FirstCompletionCredit.create([firstCredit], { session });
-                    } else {
-                        await FirstCompletionCredit.create(firstCredit);
-                    }
+                    await FirstCompletionCredit.updateOne(
+                        { userId: user._id, kind, itemId: itemIdText },
+                        { $setOnInsert: { firstCompletedAt: completedAt } },
+                        insertOnceOptions
+                    );
                 } catch (error) {
                     if (!isDuplicateKeyError(error)) throw error;
                 }
@@ -261,11 +264,7 @@ router.post('/complete', requireAuth, async (req, res) => {
                 // Legacy daily credit record (kept for old summary widgets).
                 try {
                     const legacyCredit = { userId: String(user._id), dayUTC, kind };
-                    if (session) {
-                        await XpCredit.create([legacyCredit], { session });
-                    } else {
-                        await XpCredit.create(legacyCredit);
-                    }
+                    await XpCredit.updateOne(legacyCredit, { $setOnInsert: legacyCredit }, insertOnceOptions);
                 } catch (error) {
                     if (!isDuplicateKeyError(error)) throw error;
                 }
