@@ -890,6 +890,14 @@ describe('POST /api/activity/complete', () => {
     });
 
     test('admin route enforces schema validators on update', async () => {
+        // requireAuth reads the role from the stored user, not from the token, so
+        // the caller must be an admin in the database to reach the route at all.
+        const admin = await User.create({
+            email: 'admin-validator-actor@example.com',
+            username: 'admin_validator_actor',
+            passwordHash: 'hash',
+            role: 'admin',
+        });
         const user = await User.create({
             email: 'admin-validator@example.com',
             username: 'admin_validator_user',
@@ -898,10 +906,11 @@ describe('POST /api/activity/complete', () => {
 
         const res = await request(app)
             .put(`/api/admin/users/${user._id}`)
-            .set('Authorization', authHeader(user._id, 'admin'))
+            .set('Authorization', authHeader(admin._id, 'admin'))
             .send({ role: 'superadmin' });
 
         expect(res.status).toBeGreaterThanOrEqual(400);
+        expect(res.body.error).toMatch(/`superadmin` is not a valid enum value for path `role`/);
 
         const reloaded = await User.findById(user._id).lean();
         expect(reloaded?.role).toBe('user');
