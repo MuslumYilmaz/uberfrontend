@@ -415,14 +415,14 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ~/.cache/mongodb-binaries
-          key: ${{ runner.os }}-mongodb-memory-server-${{ hashFiles('backend/package-lock.json') }}
+          key: ${{ runner.os }}-mongodb-memory-server-${{ hashFiles('backend/package-lock.json', 'backend/package.json') }}
 
       - name: Install Playwright ${{ matrix.browser }}
         working-directory: frontend
         run: npx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Run production-config Interview lifecycle
-        run: node backend/scripts/run-interview-browser-e2e.js
+        run: npm --prefix backend run test:e2e:interview:browser
         env:
           CI: true
           E2E_INTERVIEW_BROWSER: ${{ matrix.browser }}
