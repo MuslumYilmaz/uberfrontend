@@ -815,6 +815,41 @@ describe('POST /api/activity/complete', () => {
         expect(completionCount).toBe(0);
     });
 
+    test('rejects a kind sent as an object before it reaches a query', async () => {
+        // kind is a filter field in the completion and rollback queries. An object
+        // such as { $ne: null } would turn that field into an operator.
+        const user = await User.create({
+            email: 'object-kind@example.com',
+            username: 'object_kind_user',
+            passwordHash: 'hash',
+        });
+
+        const seeded = await request(app)
+            .post('/api/activity/complete')
+            .set('Authorization', authHeader(user._id))
+            .send({ kind: 'coding', tech: 'javascript', itemId: 'object-kind-item', difficulty: 'easy' });
+        expect(seeded.status).toBe(200);
+
+        const complete = await request(app)
+            .post('/api/activity/complete')
+            .set('Authorization', authHeader(user._id))
+            .send({ kind: { $ne: null }, tech: 'javascript', itemId: 'object-kind-item' });
+        expect(complete.body).toEqual({ error: 'Invalid kind' });
+        expect(complete.status).toBe(400);
+
+        const uncomplete = await request(app)
+            .post('/api/activity/uncomplete')
+            .set('Authorization', authHeader(user._id))
+            .send({ kind: { $ne: null }, tech: 'javascript', itemId: 'object-kind-item' });
+        expect(uncomplete.body).toEqual({ error: 'Invalid kind' });
+        expect(uncomplete.status).toBe(400);
+
+        const completion = await ActivityCompletion.findOne({ userId: user._id, itemId: 'object-kind-item' }).lean();
+        expect(completion?.active).toBe(true);
+        expect(await ActivityCompletion.countDocuments({ userId: user._id })).toBe(1);
+        expect(await XpCredit.countDocuments({ userId: String(user._id) })).toBe(1);
+    });
+
     test('activity summary weekly metrics align with dashboard and user goal target', async () => {
         const user = await User.create({
             email: 'weekly-summary@example.com',

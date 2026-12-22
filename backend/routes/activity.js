@@ -102,7 +102,9 @@ router.post('/complete', requireAuth, async (req, res) => {
     try {
         const { kind, tech, itemId, requestId, source = 'tech', durationMin = 0, difficulty } = req.body || {};
         if (!kind || !tech) return res.status(400).json({ error: 'Missing kind or tech' });
-        if (!['coding', 'trivia', 'debug', 'incident'].includes(kind)) return res.status(400).json({ error: 'Invalid kind' });
+        // Keep the typeof check: code scanning accepts a type check, not the
+        // allowlist, as proof that kind cannot reach a query as an object.
+        if (typeof kind !== 'string' || !['coding', 'trivia', 'debug', 'incident'].includes(kind)) return res.status(400).json({ error: 'Invalid kind' });
         if (!VALID_TECHS.includes(tech)) return res.status(400).json({ error: 'Invalid tech' });
 
         const durationMinSafe = Math.min(Math.max(Number(durationMin) || 0, 0), 24 * 60);
@@ -427,7 +429,8 @@ router.post('/uncomplete', requireAuth, async (req, res) => {
     try {
         const { kind, tech, itemId } = req.body || {};
         if (!kind || !tech) return res.status(400).json({ error: 'Missing kind or tech' });
-        if (!['coding', 'trivia', 'debug'].includes(kind)) return res.status(400).json({ error: 'Invalid kind' });
+        // Keep the typeof check for the same reason as in /complete.
+        if (typeof kind !== 'string' || !['coding', 'trivia', 'debug'].includes(kind)) return res.status(400).json({ error: 'Invalid kind' });
         if (!VALID_TECHS.includes(tech)) return res.status(400).json({ error: 'Invalid tech' });
 
         const itemIdText = typeof itemId === 'string' ? itemId.trim() : '';
