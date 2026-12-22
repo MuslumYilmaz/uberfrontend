@@ -308,14 +308,26 @@ export class CompanyQuestionListComponent {
 
   readonly newCount = computed(() => this.summary().rows.filter((row) => !row.audience && isNewQuestion(row, this.today)).length);
 
+  /**
+   * Whether any row shows an answer guide. A catalog guide passes none, so its copy promises practice tasks only: a
+   * page without guides that promised them read as a broken promise to buyers (blind read, 2026-12-22).
+   */
+  readonly hasGuides = computed(() => this.rows().some((row) => row.guide));
+
+  /** What Premium opens on each question, as the offer says it. */
+  readonly unlockContents = computed(() => (this.hasGuides() ? 'its practice task and answer guide where it has one' : 'its practice task'));
+
   readonly intro = computed(() => {
     const total = this.summary().total;
-    if (!this.features().lockedQuestions) return `All ${total} are open to read, with their practice tasks and answer guides where they have one.`;
-    if (this.viewer() === 'member') return `Premium opens all ${total}, with their practice tasks and answer guides where they have one.`;
+    const contents = this.hasGuides() ? 'with their practice tasks and answer guides where they have one' : 'with their practice tasks';
+    if (!this.features().lockedQuestions) return `All ${total} are open to read, ${contents}.`;
+    if (this.viewer() === 'member') return `Premium opens all ${total}, ${contents}.`;
     const open = total - this.summary().locked;
+    // The outline a free account opens is part of the first question's answer guide; without one there is none.
+    const outline = this.rows()[0]?.guide ? '; its answer outline opens with a free account.' : '.';
     const first = open > 1
       ? `${open} of the ${total} are open to read.`
-      : this.viewer() === 'guest' ? 'The first question is open to read; its answer outline opens with a free account.' : 'The first question is open.';
+      : this.viewer() === 'guest' ? `The first question is open to read${outline}` : 'The first question is open.';
     const locked = this.lockedCount();
     if (!locked) return first;
     return `${first} The others show their topic and what is behind the lock; Premium opens ${locked === 1 ? 'the one still locked' : `all ${locked} still locked`}.`;
