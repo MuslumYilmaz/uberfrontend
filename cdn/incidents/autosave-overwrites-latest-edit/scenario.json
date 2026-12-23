@@ -84,24 +84,24 @@
       "helperText": "First prove that an older save is still allowed to win. Do not redesign the editor yet.",
       "candidates": [
         {
-          "id": "log-draft-version",
-          "label": "Log the local draft version, request id, and response id for each autosave."
-        },
-        {
           "id": "reproduce-out-of-order",
           "label": "Reproduce with slow or flaky network while continuing to edit during in-flight saves."
         },
         {
-          "id": "inspect-commit-policy",
-          "label": "Check when the UI clears the dirty state and whether an older save can still update the editor."
+          "id": "disable-optimistic-ui",
+          "label": "Disable local typing updates until every save completes."
+        },
+        {
+          "id": "log-draft-version",
+          "label": "Log the local draft version, request id, and response id for each autosave."
         },
         {
           "id": "increase-save-interval",
           "label": "Raise the autosave interval first so requests overlap less often."
         },
         {
-          "id": "disable-optimistic-ui",
-          "label": "Disable local typing updates until every save completes."
+          "id": "inspect-commit-policy",
+          "label": "Check when the UI clears the dirty state and whether an older save can still update the editor."
         }
       ],
       "expectedOrder": [

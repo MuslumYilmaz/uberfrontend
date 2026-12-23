@@ -84,16 +84,8 @@
       "helperText": "You want to prove exactly where old results are still allowed to replace the visible list.",
       "candidates": [
         {
-          "id": "reproduce-source-timeline",
-          "label": "Reproduce on a slow network while logging the query text, whether data came from cache or network, and the request ids."
-        },
-        {
           "id": "inspect-shared-commit-path",
           "label": "Check whether cached results and network responses both write into the same shared results list."
-        },
-        {
-          "id": "confirm-query-mismatch",
-          "label": "Confirm that the data being rendered belongs to an older query when the flash happens."
         },
         {
           "id": "rewrite-endpoint",
@@ -102,6 +94,14 @@
         {
           "id": "increase-debounce",
           "label": "Increase debounce to 600ms before you understand the race."
+        },
+        {
+          "id": "reproduce-source-timeline",
+          "label": "Reproduce on a slow network while logging the query text, whether data came from cache or network, and the request ids."
+        },
+        {
+          "id": "confirm-query-mismatch",
+          "label": "Confirm that the data being rendered belongs to an older query when the flash happens."
         }
       ],
       "expectedOrder": [

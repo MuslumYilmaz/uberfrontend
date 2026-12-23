@@ -84,14 +84,9 @@
       "helperText": "First prove that the store updates, then prove whether the component stayed reactive.",
       "candidates": [
         {
-          "id": "confirm-store-state",
-          "label": "Confirm the Pinia store state changes to the new filter and count.",
-          "description": "Start with the source of truth."
-        },
-        {
-          "id": "inspect-destructuring",
-          "label": "Check whether the component destructures store state directly instead of using `storeToRefs()`.",
-          "description": "This is the most common way to disconnect from Pinia reactivity."
+          "id": "reload-route-on-filter",
+          "label": "Reload the route on every filter change to guarantee fresh state.",
+          "description": "Heavy workaround, weak first move."
         },
         {
           "id": "swap-to-storetorefs-repro",
@@ -104,9 +99,14 @@
           "description": "Too noisy too early."
         },
         {
-          "id": "reload-route-on-filter",
-          "label": "Reload the route on every filter change to guarantee fresh state.",
-          "description": "Heavy workaround, weak first move."
+          "id": "confirm-store-state",
+          "label": "Confirm the Pinia store state changes to the new filter and count.",
+          "description": "Start with the source of truth."
+        },
+        {
+          "id": "inspect-destructuring",
+          "label": "Check whether the component destructures store state directly instead of using `storeToRefs()`.",
+          "description": "This is the most common way to disconnect from Pinia reactivity."
         }
       ],
       "expectedOrder": [
