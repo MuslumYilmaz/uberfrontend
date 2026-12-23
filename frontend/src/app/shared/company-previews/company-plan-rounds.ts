@@ -1379,6 +1379,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             stage: 'Onsite: AI-enabled coding',
             kinds: ['coding'],
             note: 'A small TypeScript codebase that may have failing tests, slow code or messy code, with AI tools encouraged.',
+            picks: ['/react/coding/react-ai-assistant-three-changes'],
           },
           { id: 'code-review', stage: 'Onsite: code review', kinds: ['coding'], note: 'Listed in the 2026 Front End guide; no candidate describes it.' },
           {
@@ -2197,7 +2198,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             stage: 'AI-assisted working session',
             kinds: ['coding'],
             note: 'Officially 60 minutes in your own IDE with an AI assistant; the one account is from a full-stack loop.',
-            picks: ['/javascript/trivia/sse-vs-websocket-real-time', '/react/coding/react-chat-streaming-ui'],
+            picks: ['/javascript/trivia/sse-vs-websocket-real-time', '/react/coding/react-chat-streaming-ui', '/react/coding/react-ai-assistant-three-changes'],
           },
         ],
       },

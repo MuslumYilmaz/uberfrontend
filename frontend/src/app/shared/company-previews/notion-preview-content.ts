@@ -477,7 +477,7 @@ export const NOTION_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         focus:
           'The AI-enabled round: set up your tool, then fix failing tests, a slow path and messy code in a small codebase, checking every change by running the tests, in an hour.',
         artifact: 'A short checklist for working with the assistant, and a list of suggestions you rejected and why.',
-        practice: [{ label: 'Debug, speed up and tidy a small notes app', path: '/javascript/debug/js-debug-notes-app-repo' }],
+        practice: [{ label: 'Debug, speed up and tidy a small notes app', path: '/javascript/debug/js-debug-notes-app-repo' }, { label: "Judge an AI assistant's three changes", path: '/react/coding/react-ai-assistant-three-changes' }],
       },
       {
         day: 'Day 5',

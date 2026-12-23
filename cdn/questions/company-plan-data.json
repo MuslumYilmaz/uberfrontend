@@ -3418,6 +3418,19 @@
       ],
       "family": "accordion"
     },
+    "react-ai-assistant-three-changes": {
+      "id": "react-ai-assistant-three-changes",
+      "title": "An AI Assistant's Three Changes: Accept, Fix or Reject",
+      "route": "/react/coding/react-ai-assistant-three-changes",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "debug",
+        "ui"
+      ]
+    },
     "react-article-translations-editor": {
       "id": "react-article-translations-editor",
       "title": "Article Translations Editor: Missing Languages, Progress and Validation",
@@ -12820,6 +12833,12 @@
               "prompt": true
             },
             {
+              "id": "react-ai-assistant-three-changes",
+              "rounds": [
+                "ai-assisted-working-session"
+              ]
+            },
+            {
               "id": "news-feed-timeline",
               "prompt": true,
               "rounds": [
@@ -16090,6 +16109,12 @@
               ]
             },
             {
+              "id": "react-ai-assistant-three-changes",
+              "rounds": [
+                "ai-enabled-coding"
+              ]
+            },
+            {
               "id": "react-json-tree-viewer",
               "prompt": true,
               "rounds": [
@@ -16140,9 +16165,6 @@
             },
             {
               "id": "react-rerender-decision-and-render"
-            },
-            {
-              "id": "react-useeffect-purpose"
             }
           ]
         },

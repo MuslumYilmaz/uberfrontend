@@ -546,6 +546,7 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           { label: 'Live delivery tracking over Server-Sent Events', path: '/react/coding/react-live-delivery-tracking-sse' },
           { label: 'Chat UI with a streaming response', path: '/react/coding/react-chat-streaming-ui' },
           { label: 'Server-Sent Events compared with WebSocket', path: '/javascript/trivia/sse-vs-websocket-real-time' },
+          { label: "Judge an AI assistant's three changes", path: '/react/coding/react-ai-assistant-three-changes' },
         ],
       },
       {
