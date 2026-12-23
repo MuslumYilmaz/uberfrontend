@@ -1137,7 +1137,11 @@ describe('CompanyPreviewComponent', () => {
         expect(entries(host, '.company-chip-toc__chip')).withContext(slug).toEqual(rail);
         expect(new Set(rail).size).withContext(slug).toBe(rail.length);
         const headings = rail.map((id) => host.querySelector(`[id="${id}"]`));
-        headings.forEach((heading, index) => expect(heading?.tagName).withContext(`${slug}: #${rail[index]}`).toBe('H2'));
+        headings.forEach((heading, index) => {
+          expect(heading?.tagName).withContext(`${slug}: #${rail[index]}`).toBe('H2');
+          // The browser scrolls by this margin alone when the address already names the section.
+          expect(parseFloat(getComputedStyle(heading!).scrollMarginTop)).withContext(`${slug}: #${rail[index]} clears the header`).toBeGreaterThanOrEqual(56);
+        });
         for (let index = 1; index < headings.length; index += 1) {
           expect(headings[index - 1]!.compareDocumentPosition(headings[index]!) & Node.DOCUMENT_POSITION_FOLLOWING)
             .withContext(`${slug}: #${rail[index - 1]} before #${rail[index]}`).toBeTruthy();
@@ -1155,20 +1159,29 @@ describe('CompanyPreviewComponent', () => {
       expect(premium(fixture.nativeElement)).toEqual(['#google-premium-route', '#google-premium-route']);
     });
 
-    it('scrolls to a section in place, without a router navigation that would reset the guide\'s title', async () => {
+    it('jumps in place, clear of the header, to a heading of a child component and to a question behind "Show all"', async () => {
       await createComponent('google');
       const host: HTMLElement = fixture.nativeElement;
       const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
-      const target = host.querySelector('#google-prep-plan') as HTMLElement;
-      const scroll = spyOn(target, 'scrollIntoView');
       const replace = spyOn(history, 'replaceState');
-      const link = host.querySelector('.company-toc__link[href="#google-prep-plan"]') as HTMLAnchorElement;
-      const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
-      link.dispatchEvent(event);
+      const hidden = Array.from(host.querySelectorAll<HTMLAnchorElement>('app-company-interview-process a[href^="#google-question-"]'))
+        .find((link) => host.querySelector(link.getAttribute('href')!)!.classList.contains('cq-row--hidden'))!;
 
-      expect(event.defaultPrevented).toBeTrue();
-      expect(scroll).toHaveBeenCalledOnceWith({ block: 'start' });
-      expect(replace.calls.mostRecent().args[2]).toMatch(/#google-prep-plan$/);
+      for (const link of [host.querySelector<HTMLAnchorElement>('.company-toc__link[href="#google-questions"]')!, hidden]) {
+        const id = link.getAttribute('href')!.slice(1);
+        const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+        link.dispatchEvent(event);
+        fixture.detectChanges();
+        await settle();
+
+        const target = document.getElementById(id)!.getBoundingClientRect();
+        expect(target.height).withContext(`${id} is on screen`).toBeGreaterThan(0);
+        expect(target.top).withContext(`${id} clears the 56px header`).toBeGreaterThanOrEqual(56);
+        expect(target.top).withContext(`${id} is at the top`).toBeLessThan(120);
+        expect(event.defaultPrevented).toBeTrue();
+        expect(replace.calls.mostRecent().args[2]).toMatch(new RegExp(`#${id}$`));
+      }
+      // A router navigation would put the route's generic title back over the guide's own.
       expect(navigate).not.toHaveBeenCalled();
       expect(analytics.track).not.toHaveBeenCalled();
     });

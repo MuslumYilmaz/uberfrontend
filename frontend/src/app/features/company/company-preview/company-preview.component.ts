@@ -1,7 +1,7 @@
 import { seoContentDateModified } from '../../../core/utils/seo-content-date.util';
 import { isUnlinkedSourceUrl } from '../../../core/utils/unlinked-source-hosts';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ApplicationRef, Component, DestroyRef, Injector, OnInit, PLATFORM_ID, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ApplicationRef, Component, DestroyRef, Injector, OnInit, PLATFORM_ID, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { from, map, switchMap } from 'rxjs';
@@ -248,6 +248,7 @@ export class CompanyPreviewComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly progress = inject(UserProgressService);
   private readonly injector = inject(Injector);
+  private readonly questionList = viewChild(CompanyQuestionListComponent);
   /** The company on screen, as a signal, so the plan card follows a move to another guide. */
   private readonly guide = signal({ slug: '', label: '' });
   /** Set after the first render: the guide is prerendered for every visitor, so a member's view only shows after hydration. */
@@ -942,17 +943,20 @@ export class CompanyPreviewComponent implements OnInit {
    * A link to a section of this guide scrolls here, before the app's router fallback for `#` links runs: a router
    * navigation, even to a fragment, puts the route's generic title and description back over the guide's own.
    * The address takes the fragment without a history entry, so Back leaves the guide as it did before.
+   * As in that navigation, a question that waits behind "Show all" shows before the scroll.
    */
   private jumpTo(event: Event, id: string): void {
     const mouse = event as MouseEvent;
     if (mouse.defaultPrevented || mouse.button > 0 || mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey) return;
-    const target = id ? document.getElementById(id) : null;
-    if (!target) return;
+    if (!id || !document.getElementById(id)) return;
     event.preventDefault();
     this.tocJumped = this.toc.some((item) => item.id === id) ? id : null;
-    target.scrollIntoView({ block: 'start' });
-    this.refreshToc?.();
     history.replaceState(history.state, '', `${location.pathname}${location.search}#${encodeURIComponent(id)}`);
+    this.questionList()?.reveal(id);
+    afterNextRender(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      this.refreshToc?.();
+    }, { injector: this.injector });
   }
 
   breadcrumbLabel(): string {

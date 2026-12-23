@@ -234,21 +234,29 @@ export class CompanyQuestionListComponent {
       });
     });
 
-    // A link to a row behind "Show all" or in a closed group (a round's count in the process table, a shared address)
-    // opens the list there.
+    // An address that names a hidden row opens the list there.
     effect(() => {
       const fragment = this.fragment();
-      const row = fragment ? this.rows().find((candidate) => this.rowId(candidate) === fragment) : undefined;
-      const audience = row?.summary.audience;
-      if (audience) {
-        if (untracked(this.openGroups).has(audience)) return;
-        this.openGroups.update((open) => new Set([...open, audience]));
-      } else {
-        if (!row || !this.extra(row) || untracked(this.expanded)) return;
-        this.expanded.set(true);
-      }
-      afterNextRender(() => document.getElementById(fragment!)?.scrollIntoView({ block: 'start' }), { injector: this.injector });
+      if (!fragment || !this.reveal(fragment)) return;
+      afterNextRender(() => document.getElementById(fragment)?.scrollIntoView({ block: 'start' }), { injector: this.injector });
     });
+  }
+
+  /**
+   * Shows the row a link leads to (a round's count in the process table, a shared address) when it waits behind
+   * "Show all" or in a closed group. True when it was hidden.
+   */
+  reveal(id: string): boolean {
+    const row = this.rows().find((candidate) => this.rowId(candidate) === id);
+    const audience = row?.summary.audience;
+    if (audience) {
+      if (untracked(this.openGroups).has(audience)) return false;
+      this.openGroups.update((open) => new Set([...open, audience]));
+    } else {
+      if (!row || !this.extra(row) || untracked(this.expanded)) return false;
+      this.expanded.set(true);
+    }
+    return true;
   }
 
   readonly headingId = computed(() => `${this.slug()}-questions`);
