@@ -14,6 +14,8 @@ const catalogPath = path.resolve(process.cwd(), '../cdn/incidents');
 const freeIncidents = (JSON.parse(readFileSync(path.join(catalogPath, 'index.json'), 'utf8')) as IncidentListItem[])
   .filter((incident) => incident.access === 'free')
   .map((incident) => JSON.parse(readFileSync(path.join(catalogPath, incident.id, 'scenario.json'), 'utf8')) as IncidentScenario);
+// Authored labels carry `code` and **bold** markers, which the page renders as elements.
+const shownLabel = ({ label }: { label: string }) => label.replace(/`|\*\*/g, '');
 
 async function prepare(page: Page) {
   await page.clock.setFixedTime(new Date('2026-10-05T10:00:00Z'));
@@ -60,14 +62,14 @@ async function chooseBestAnswer(page: Page, stage: IncidentStage, captureReorder
   const panel = page.getByTestId(`incident-stage-${stage.id}`);
   if (stage.type === 'single-select') {
     const best = stage.options.reduce((current, option) => option.points > current.points ? option : current);
-    await panel.getByRole('radio', { name: best.label, exact: true }).click();
-    await expect(panel.getByRole('radio', { name: best.label, exact: true })).toHaveAttribute('aria-checked', 'true');
+    await panel.getByRole('radio', { name: shownLabel(best), exact: true }).click();
+    await expect(panel.getByRole('radio', { name: shownLabel(best), exact: true })).toHaveAttribute('aria-checked', 'true');
     return;
   }
   if (stage.type === 'multi-select') {
     for (const option of stage.options.filter((option) => option.points > 0)) {
-      await panel.getByRole('checkbox', { name: option.label, exact: true }).click();
-      await expect(panel.getByRole('checkbox', { name: option.label, exact: true })).toHaveAttribute('aria-checked', 'true');
+      await panel.getByRole('checkbox', { name: shownLabel(option), exact: true }).click();
+      await expect(panel.getByRole('checkbox', { name: shownLabel(option), exact: true })).toHaveAttribute('aria-checked', 'true');
     }
     return;
   }
@@ -75,10 +77,10 @@ async function chooseBestAnswer(page: Page, stage: IncidentStage, captureReorder
   const order = stage.candidates.map((candidate) => candidate.id);
   const rowFor = (id: string) => panel.locator('.incident-priority__item').filter({
     has: page.locator('.incident-priority__title', {
-      hasText: stage.candidates.find((candidate) => candidate.id === id)!.label,
+      hasText: shownLabel(stage.candidates.find((candidate) => candidate.id === id)!),
     }),
   });
-  // Exercise actual ordering controls, even when content starts in ideal order.
+  // Exercise the actual ordering controls before sorting the list.
   await rowFor(order[0]).getByRole('button', { name: 'Down', exact: true }).click();
   [order[0], order[1]] = [order[1], order[0]];
   if (captureReordering) await capture(page, captureReordering);
@@ -92,7 +94,7 @@ async function chooseBestAnswer(page: Page, stage: IncidentStage, captureReorder
     }
   }
   await expect(panel.locator('.incident-priority__title')).toHaveText(
-    order.map((id) => stage.candidates.find((candidate) => candidate.id === id)!.label),
+    order.map((id) => shownLabel(stage.candidates.find((candidate) => candidate.id === id)!)),
   );
 }
 
