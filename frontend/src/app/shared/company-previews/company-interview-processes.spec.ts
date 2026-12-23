@@ -1,21 +1,28 @@
 import rehearsalFile from '../../../../../cdn/questions/rehearsals/rehearsals.v1.json';
 import type { RehearsalDefinition } from '../../core/models/rehearsal.model';
 import { isPremiumRoute } from '../../core/utils/premium-route.util';
+import { isUnlinkedSourceUrl } from '../../core/utils/unlinked-source-hosts';
 import { rehearsalHeading } from '../../features/coding/rehearsal/rehearsal-panel.component';
 import { COMPANY_BRANDS } from '../company-branding';
 import { COMPANY_INTERVIEW_PROCESSES, type InterviewProcessSource } from './company-interview-processes';
 import { COMPANY_PLAN_ROUNDS } from './company-plan-rounds';
 
-// Snippet-only, templated or brief-hosting sites: never evidence for a public process table. 1point3acres left the list
-// on 2026-12-02: a logged-out browser reads a thread's header line and its visible opening and closing lines, and rows
-// citing it say only what those lines say.
-const BANNED_HOSTS = [/(^|\.)glassdoor\./, /(^|\.)prepfully\.com$/, /(^|\.)dataford\.io$/, /(^|\.)github\.com$/];
+// Templated question sites: never evidence for a public process table. 1point3acres left the list on 2026-12-02: a
+// logged-out browser reads a thread's header line and its visible opening and closing lines, and rows citing it say
+// only what those lines say. GitHub and Glassdoor left it on 2026-12-23: a row citing one says only what the repo or
+// the review it read says.
+const BANNED_HOSTS = [/(^|\.)prepfully\.com$/, /(^|\.)dataford\.io$/];
+// A take-home repo or a Glassdoor review is cited but never linked, from the guide or from a task page's company strip.
+const UNLINKED_ONLY_HOSTS = [/(^|\.)glassdoor\./, /(^|\.)github\.com$/];
 const ABSOLUTE_WORDS = /\b(always|never|guaranteed|every candidate)\b/i;
 
 function expectReadableSource(source: InterviewProcessSource, checkedMonth: string): void {
   const url = new URL(source.url);
   expect(url.protocol).withContext(source.url).toBe('https:');
   expect(BANNED_HOSTS.some((host) => host.test(url.hostname))).withContext(source.url).toBeFalse();
+  if (UNLINKED_ONLY_HOSTS.some((host) => host.test(url.hostname))) {
+    expect(isUnlinkedSourceUrl(source.url)).withContext(`${source.url} is linked: list it in unlinked-source-hosts.ts`).toBeTrue();
+  }
   expect(source.date).withContext(source.url).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
   expect(source.date <= checkedMonth).withContext(`${source.url} dated after the check`).toBeTrue();
   expect(['official', 'report']).toContain(source.kind);

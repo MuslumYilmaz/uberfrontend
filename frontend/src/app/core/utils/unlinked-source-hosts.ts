@@ -1,9 +1,11 @@
 /**
- * Interview-prep sites that compete with FrontendAtlas. A question or account from one of them is shown in our words
- * under a neutral label ("Candidate", "Question bank") and never linked: the page keeps the date and the claim, not a
- * way to the site. The URL stays in the data so a source still counts once and can be re-read by us.
+ * Interview-prep sites that compete with FrontendAtlas, and Glassdoor, whose reviews a guide may cite but never links.
+ * A question or account from one of them is shown in our words under a neutral label ("Candidate", "Question bank")
+ * and never linked: the page keeps the date and the claim, not a way to the site. The URL stays in the data so a
+ * source still counts once and can be re-read by us.
  */
 const UNLINKED_HOSTS = [
+  'glassdoor.com',
   'frontendlead.com',
   'geeksforgeeks.org',
   'greatfrontend.com',
@@ -24,7 +26,8 @@ const UNLINKED_HOSTS = [
 ];
 /**
  * Sections or single pages that stay unlinked on a site whose other pages keep their links, as host and path prefix:
- * a prep product inside a larger site, or one forum thread an account was taken from without its thread being cited.
+ * a prep product inside a larger site, one forum thread an account was taken from without its thread being cited, or
+ * a candidate's take-home repo on GitHub, whose brief a guide may cite but never links (one entry per repo).
  */
 const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [
   ['naukri.com', '/code360/'],

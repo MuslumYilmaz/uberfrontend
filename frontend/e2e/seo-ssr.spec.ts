@@ -4443,7 +4443,8 @@ test.describe('seo-ssr', () => {
       } else {
         expect(reportAnchors.length, `${slug} nofollow report links`).toBeGreaterThan(0);
       }
-      expect(section, `${slug} banned sources`).not.toMatch(/glassdoor|github\.com|prepfully|dataford/i);
+      // A table may cite a Glassdoor review or a take-home repo, but never shows its link or the site's name.
+      expect(section, `${slug} GitHub, Glassdoor or banned sources shown`).not.toMatch(/glassdoor|github\.com|prepfully|dataford/i);
     }
   });
 

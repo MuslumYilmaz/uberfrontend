@@ -2,9 +2,10 @@
  * Interview stages that official pages and public interview reports describe, rendered as a table on the
  * company preview. Companies without an entry render nothing.
  *
- * Every stage cites at least one source that was read in full. Never cite Glassdoor, 1point3acres or
- * templated question sites, and never link take-home briefs. Reports describe one candidate's loop, so
- * stage text says what the reports describe instead of what the company always does.
+ * Every stage cites at least one source that was read in full. Never cite templated question sites. A
+ * Glassdoor review or a candidate's take-home repo on GitHub may be cited, but never linked: list it in
+ * unlinked-source-hosts.ts, and scan a repo for secrets before citing it. Reports describe one candidate's
+ * loop, so stage text says what the reports describe instead of what the company always does.
  */
 export type InterviewOutcome = 'accepted offer' | 'declined offer' | 'no offer' | 'in progress';
 
@@ -2903,7 +2904,7 @@ const SHOPEE_S39_PTT_2021: InterviewProcessSource = {
   outcome: 'accepted offer',
 }; // SH39
 // SH41, a 2020 Shenzhen backend campus timeline hosted on GitHub (a Nowcoder test on 28 March, rounds on 3 and
-// 10 April, HR on 15 April), is not cited because the spec bans github.com as a source host.
+// 10 April, HR on 15 April), is not cited: when it was read, the spec banned github.com as a source host.
 const SHOPEE_FE_ROLE = 'Front-end engineers';
 const SHOPEE_S5_TAIPEI_2021: InterviewProcessSource = {
   ...report('GoodJob', 'https://www.goodjob.life/experiences/5ff7488233dedf001238f46c', '2021-01'),
