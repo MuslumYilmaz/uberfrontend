@@ -88,8 +88,8 @@
       <h3>Behavioural questions candidates were asked</h3>
       <p class="cq-behavioural__intro">{{ behaviouralIntro() }}</p>
       <ul>
-        @for (item of behavioural(); track item.question.id) {
-          <li>
+        @for (item of behavioural(); track item.question.id; let index = $index) {
+          <li [class.cq-behavioural__item--hidden]="behaviouralFolds() && index >= behaviouralLead && !behaviouralExpanded()">
             <span class="cq-behavioural__question">{{ item.question.question }}</span>
             <span class="cq-behavioural__frequency">{{ item.frequency }}</span>
             @if (item.question.answerCheck) {
@@ -98,6 +98,11 @@
           </li>
         }
       </ul>
+      @if (behaviouralFolds()) {
+        <button type="button" class="cq-behavioural__more" [attr.aria-expanded]="behaviouralExpanded()" (click)="behaviouralExpanded.set(!behaviouralExpanded())" data-testid="company-question-behavioural-more">
+          {{ behaviouralExpanded() ? 'Show fewer behavioural questions' : 'Show all ' + behavioural().length + ' behavioural questions' }}
+        </button>
+      }
     </div>
   }
 

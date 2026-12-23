@@ -3,6 +3,8 @@
   [class.company-preview--member]="member()"
   data-testid="company-preview-page"
   (click)="onGuideClick($event)">
+  <!-- The guide's column; a wide screen puts the "On this page" rail beside it. -->
+  <div class="company-preview__main">
   <nav class="preview-breadcrumb" aria-label="Company breadcrumb">
     <a [routerLink]="['/companies']">Companies</a>
     <span>/</span>
@@ -36,6 +38,7 @@
       </div>
       <ng-container *ngTemplateOutlet="practiceDisclaimer"></ng-container>
     </header>
+    <ng-container *ngTemplateOutlet="chipToc"></ng-container>
 
     <app-company-interview-process *ngIf="interviewProcess as process" [slug]="slug" [companyLabel]="label" [process]="process" [lockPremium]="tier() === 'guest'" [returnState]="returnState"
       [reportedBy]="features.sourcesAtEnd"
@@ -96,10 +99,10 @@
         <h2 id="openai-prep-faq">Common OpenAI frontend interview preparation questions</h2>
       </div>
       <div class="company-faq-list">
-        <article *ngFor="let item of openAiFaqs">
-          <h3>{{ item.question }}</h3>
+        <details class="company-faq-item" *ngFor="let item of openAiFaqs">
+          <summary class="company-faq-item__summary"><h3>{{ item.question }}</h3></summary>
           <p>{{ item.answer }}</p>
-        </article>
+        </details>
       </div>
     </section>
 
@@ -143,13 +146,18 @@
       <h1>{{ googleH1 }}</h1>
       <p class="preview-subtitle">{{ fillInline(googleCopy.subtitle) }}</p>
       <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
-      <p class="preview-caveat">{{ googleCopy.caveat }}</p>
       <div class="preview-meta" aria-label="Google guide coverage">
         <span class="preview-chip" *ngFor="let chip of googleCopy.chips">{{ fillInline(chip) }}</span>
         <span class="preview-chip preview-chip--lock">Full practice set requires Premium</span>
       </div>
+      <!-- What the accounts cannot show, closed under one line; the text stays in the page for search. -->
+      <details class="preview-limits">
+        <summary class="preview-limits__summary">Limits of these accounts</summary>
+        <p class="preview-caveat">{{ googleCopy.caveat }}</p>
+      </details>
       <ng-container *ngTemplateOutlet="practiceDisclaimer"></ng-container>
     </header>
+    <ng-container *ngTemplateOutlet="chipToc"></ng-container>
 
     <app-company-interview-process *ngIf="interviewProcess as process" [slug]="slug" [companyLabel]="label" [process]="process" [lockPremium]="tier() === 'guest'" [returnState]="returnState"
       [reportedBy]="features.sourcesAtEnd"
@@ -244,10 +252,10 @@
         <h2 id="google-prep-faq">Common Google frontend interview preparation questions</h2>
       </div>
       <div class="company-faq-list">
-        <article *ngFor="let item of googleFaqs">
-          <h3>{{ item.question }}</h3>
+        <details class="company-faq-item" *ngFor="let item of googleFaqs">
+          <summary class="company-faq-item__summary"><h3>{{ item.question }}</h3></summary>
           <p>{{ item.answer }} <a *ngIf="item.link as link" class="company-editorial-bullets__link" [attr.href]="'#' + link.fragment">{{ link.label }}</a></p>
-        </article>
+        </details>
       </div>
     </section>
 
@@ -292,14 +300,19 @@
       <h1>{{ netflixH1 }}</h1>
       <p class="preview-subtitle">{{ netflixCopy.subtitle }}</p>
       <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
-      <p class="preview-caveat">{{ netflixCopy.caveat }}</p>
       <div class="preview-meta" aria-label="Netflix guide coverage">
         <span class="preview-chip">{{ reportedQuestionsChip() }}</span>
         <span class="preview-chip">{{ netflixCopy.chip }}</span>
         <span class="preview-chip preview-chip--lock">Full practice set requires Premium</span>
       </div>
+      <!-- What the accounts cannot show, closed under one line; the text stays in the page for search. -->
+      <details class="preview-limits">
+        <summary class="preview-limits__summary">Limits of these accounts</summary>
+        <p class="preview-caveat">{{ netflixCopy.caveat }}</p>
+      </details>
       <ng-container *ngTemplateOutlet="practiceDisclaimer"></ng-container>
     </header>
+    <ng-container *ngTemplateOutlet="chipToc"></ng-container>
 
     <app-company-interview-process *ngIf="interviewProcess as process" [slug]="slug" [companyLabel]="label" [process]="process" [lockPremium]="tier() === 'guest'" [returnState]="returnState"
       [reportedBy]="features.sourcesAtEnd"
@@ -404,10 +417,10 @@
         <h2 id="netflix-prep-faq">Common Netflix frontend interview preparation questions</h2>
       </div>
       <div class="company-faq-list">
-        <article *ngFor="let item of netflixFaqs">
-          <h3>{{ item.question }}</h3>
+        <details class="company-faq-item" *ngFor="let item of netflixFaqs">
+          <summary class="company-faq-item__summary"><h3>{{ item.question }}</h3></summary>
           <p>{{ item.answer }}</p>
-        </article>
+        </details>
       </div>
     </section>
 
@@ -484,12 +497,17 @@
       <h1>{{ preview.h1 }}</h1>
       <p class="preview-subtitle">{{ preview.hero.subtitle }}</p>
       <ng-container *ngTemplateOutlet="maintainerLine"></ng-container>
-      <p class="preview-caveat">{{ preview.hero.caveat }}</p>
       <div class="preview-meta" [attr.aria-label]="preview.label + ' guide coverage'">
         <span class="preview-chip" *ngFor="let chip of preview.hero.chips" [class.preview-chip--locked-set]="chip === lockChip">{{ chip }}</span>
       </div>
+      <!-- What the accounts cannot show, closed under one line; the text stays in the page for search. -->
+      <details class="preview-limits">
+        <summary class="preview-limits__summary">Limits of these accounts</summary>
+        <p class="preview-caveat">{{ preview.hero.caveat }}</p>
+      </details>
       <ng-container *ngTemplateOutlet="practiceDisclaimer"></ng-container>
     </header>
+    <ng-container *ngTemplateOutlet="chipToc"></ng-container>
 
     <app-company-interview-process *ngIf="interviewProcess as process" [slug]="slug" [companyLabel]="label" [process]="process" [lockPremium]="tier() === 'guest'" [returnState]="returnState"
       [reportedBy]="features.sourcesAtEnd"
@@ -696,6 +714,7 @@
     </ng-container>
     <ng-container *ngTemplateOutlet="practiceDisclaimer"></ng-container>
   </header>
+  <ng-container *ngTemplateOutlet="chipToc"></ng-container>
 
   <ng-container>
     <section
@@ -847,10 +866,10 @@
         <h2 [attr.id]="slug + '-editorial-faq'">{{ faqs.title }}</h2>
       </div>
       <div class="company-faq-list">
-        <article *ngFor="let faq of faqs.items">
-          <h3>{{ faq.question }}</h3>
+        <details class="company-faq-item" *ngFor="let faq of faqs.items">
+          <summary class="company-faq-item__summary"><h3>{{ faq.question }}</h3></summary>
           <p>{{ faq.answer }}</p>
-        </article>
+        </details>
       </div>
     </section>
 
@@ -905,6 +924,33 @@
   <!-- A guide that names no source ends with how its questions were collected, in the same place. -->
   <app-company-guide-sources *ngIf="authoredPreview?.methodNote as note"
     [slug]="slug" [sources]="[]" [method]="note" [boundary]="sourceBoundary" [viewer]="tier()"></app-company-guide-sources>
+  </div>
+
+  <!-- Shown on a wide screen only; a narrower one shows the same entries as chips under the hero. -->
+  @if (toc.length) {
+    <aside class="company-preview__rail">
+      <nav class="company-toc" aria-labelledby="company-toc-title">
+        <p class="company-toc__title" id="company-toc-title">On this page</p>
+        <ol class="company-toc__list">
+          @for (item of toc; track item.id) {
+            <li class="company-toc__item" [class.company-toc--premium-route]="item.premiumRoute">
+              <a class="company-toc__link" [class.company-toc__link--active]="activeToc() === item.id" [attr.aria-current]="activeToc() === item.id ? 'location' : null" [attr.href]="'#' + item.id">{{ item.label }}</a>
+            </li>
+          }
+        </ol>
+      </nav>
+    </aside>
+  }
+
+  <ng-template #chipToc>
+    @if (toc.length) {
+      <nav class="company-chip-toc" aria-label="On this page">
+        @for (item of toc; track item.id) {
+          <a class="company-chip-toc__chip" [class.company-toc--premium-route]="item.premiumRoute" [attr.href]="'#' + item.id">{{ item.label }}</a>
+        }
+      </nav>
+    }
+  </ng-template>
 
   <!-- Each day's title stays open; what the day holds opens with a free account. -->
   <ng-template #lockedPrepDays let-days>

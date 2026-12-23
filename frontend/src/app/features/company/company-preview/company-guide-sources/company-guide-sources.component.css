@@ -28,10 +28,6 @@
   color: var(--uf-text-secondary);
 }
 
-.guide-sources__method-text {
-  max-width: 76ch;
-}
-
 .guide-sources__summary {
   display: flex;
   align-items: center;
@@ -50,7 +46,6 @@
 .guide-sources__list li {
   display: grid;
   gap: 4px;
-  max-width: 76ch;
 }
 
 .guide-sources__boundary {

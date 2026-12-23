@@ -283,7 +283,8 @@ describe('CompanyPreviewComponent', () => {
       // The Premium step keeps its words under the blur but no link to the Premium page.
       expect(steps[1].querySelector('a')).toBeNull();
       expect(steps[1].querySelector('.company-resource-link')?.textContent?.trim()).toBeTruthy();
-      expect(host.querySelectorAll('[data-testid="company-editorial-faqs"] article h3').length).toBe(2);
+      // Each question opens on its answer, as on the authored guides; the answers stay in the page.
+      expect(host.querySelectorAll('[data-testid="company-editorial-faqs"] details.company-faq-item h3').length).toBe(2);
       expect(host.querySelector('[data-testid="company-preview-counts"]')).not.toBeNull();
       expect(text).not.toContain('known questions');
     });
@@ -1117,6 +1118,59 @@ describe('CompanyPreviewComponent', () => {
       expect(host().querySelectorAll('[inert]').length).toBe(0);
       expect(host().querySelector('[data-testid="company-question-offer"]')).toBeNull();
       expect(host().querySelector('[data-testid="company-question-allowance"]')).toBeNull();
+    });
+  });
+
+  describe('the "On this page" list', () => {
+    const entries = (host: HTMLElement, selector: string) =>
+      Array.from(host.querySelectorAll<HTMLAnchorElement>(selector), (link) => link.getAttribute('href')!.slice(1));
+
+    it('points every entry of every published guide at a heading of that guide, in page order', async () => {
+      const slugs = Object.keys((SHOWCASE_STATS as { companyCounts?: Record<string, unknown> }).companyCounts ?? {});
+      expect(slugs.length).toBeGreaterThan(30);
+      for (const slug of slugs) {
+        await createComponent(slug, undefined, AUTHORED_COMPANY_PREVIEWS, COMPANY_EDITORIAL_NOTES);
+        const host: HTMLElement = fixture.nativeElement;
+        const rail = entries(host, '.company-toc__link');
+        expect(rail.length).withContext(slug).toBeGreaterThanOrEqual(3);
+        // The chips under the hero carry the same entries.
+        expect(entries(host, '.company-chip-toc__chip')).withContext(slug).toEqual(rail);
+        expect(new Set(rail).size).withContext(slug).toBe(rail.length);
+        const headings = rail.map((id) => host.querySelector(`[id="${id}"]`));
+        headings.forEach((heading, index) => expect(heading?.tagName).withContext(`${slug}: #${rail[index]}`).toBe('H2'));
+        for (let index = 1; index < headings.length; index += 1) {
+          expect(headings[index - 1]!.compareDocumentPosition(headings[index]!) & Node.DOCUMENT_POSITION_FOLLOWING)
+            .withContext(`${slug}: #${rail[index - 1]} before #${rail[index]}`).toBeTruthy();
+        }
+      }
+    });
+
+    it('marks the closing call to unlock, which a member does not see, so its entry hides with it', async () => {
+      await createComponent('google');
+      const premium = (host: HTMLElement) => Array.from(host.querySelectorAll('.company-toc--premium-route a, a.company-toc--premium-route'), (link) => link.getAttribute('href'));
+      expect(premium(fixture.nativeElement)).toEqual(['#google-premium-route', '#google-premium-route']);
+      user.set(MEMBER);
+      await createComponent('google');
+      expect(fixture.nativeElement.querySelector('.company-preview--member')).not.toBeNull();
+      expect(premium(fixture.nativeElement)).toEqual(['#google-premium-route', '#google-premium-route']);
+    });
+
+    it('scrolls to a section in place, without a router navigation that would reset the guide\'s title', async () => {
+      await createComponent('google');
+      const host: HTMLElement = fixture.nativeElement;
+      const navigate = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      const target = host.querySelector('#google-prep-plan') as HTMLElement;
+      const scroll = spyOn(target, 'scrollIntoView');
+      const replace = spyOn(history, 'replaceState');
+      const link = host.querySelector('.company-toc__link[href="#google-prep-plan"]') as HTMLAnchorElement;
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+      link.dispatchEvent(event);
+
+      expect(event.defaultPrevented).toBeTrue();
+      expect(scroll).toHaveBeenCalledOnceWith({ block: 'start' });
+      expect(replace.calls.mostRecent().args[2]).toMatch(/#google-prep-plan$/);
+      expect(navigate).not.toHaveBeenCalled();
+      expect(analytics.track).not.toHaveBeenCalled();
     });
   });
 });

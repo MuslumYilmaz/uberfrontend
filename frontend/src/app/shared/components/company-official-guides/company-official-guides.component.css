@@ -32,7 +32,6 @@
 
 .official-guides__intro {
   margin: 0;
-  max-width: 72ch;
   font-size: 14px;
   line-height: 1.6;
   color: color-mix(in srgb, var(--uf-text-secondary) 92%, transparent);

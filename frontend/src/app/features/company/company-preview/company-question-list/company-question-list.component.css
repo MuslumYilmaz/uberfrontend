@@ -36,14 +36,12 @@
 }
 
 .cq__intro {
-  max-width: 72ch;
   color: var(--uf-text-secondary);
 }
 
 .cq__fresh,
 .cq__allowance,
 .cq__progress {
-  max-width: 72ch;
   font-size: 14px;
   line-height: 1.5;
   color: var(--uf-text-secondary);
@@ -144,6 +142,23 @@
   display: none;
 }
 
+/*
+ * A locked row reads as one compact entry: topic, the blurred question, round and who. What the lock holds shows when
+ * the reader opens the row's choice, where it decides; the line stays in the page either way.
+ */
+.cq-row--locked {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.cq-row--locked .cq-row__body {
+  gap: 4px;
+}
+
+.cq-row--locked:not(:has(.cq-row__locked[aria-expanded='true'])) .cq-row__contents {
+  display: none;
+}
+
 .cq-row__number {
   padding-top: 1px;
   font-size: 13px;
@@ -201,7 +216,6 @@
 
 .cq-row__statement,
 .cq-row__note {
-  max-width: 72ch;
   color: var(--uf-text-secondary);
 }
 
@@ -277,10 +291,6 @@
   color: var(--uf-text-secondary);
 }
 
-.cq-row__contents {
-  max-width: 72ch;
-}
-
 .cq-row__practice {
   font-size: 14px;
   color: var(--uf-text-secondary);
@@ -304,7 +314,6 @@
 }
 
 .cq-choice__line {
-  max-width: 64ch;
   font-size: 14px;
   line-height: 1.5;
   color: var(--uf-text-primary);
@@ -334,9 +343,6 @@
 
 /* An answer guide reads as prose: its lines stop at a readable length on a wide screen. */
 .cq-guide p,
-.cq-guide li {
-  max-width: 72ch;
-}
 
 .cq-guide h4 {
   font-size: 14px;
@@ -510,10 +516,6 @@
   color: var(--uf-text-secondary);
 }
 
-.cq-group__intro {
-  max-width: 72ch;
-}
-
 .cq-offer {
   display: grid;
   gap: 18px;
@@ -586,7 +588,6 @@
   min-width: 0;
   display: grid;
   gap: 6px;
-  max-width: 64ch;
   color: var(--uf-text-secondary);
 }
 
@@ -636,8 +637,25 @@
   gap: 8px;
 }
 
-.cq-behavioural li {
-  max-width: 72ch;
+.cq-behavioural__item--hidden {
+  display: none;
+}
+
+.cq-behavioural__more {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--uf-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .cq-behavioural__question {

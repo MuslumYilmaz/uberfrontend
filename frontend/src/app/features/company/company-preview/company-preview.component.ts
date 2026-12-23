@@ -101,6 +101,14 @@ type RelatedCompanyLink = {
   link: string[];
 };
 
+/** One entry of a guide's "On this page" list: the id of a heading the guide renders, and a short name for it. */
+export type CompanyGuideTocItem = {
+  readonly id: string;
+  readonly label: string;
+  /** The closing call to unlock the full set, which a member does not see. */
+  readonly premiumRoute?: boolean;
+};
+
 /** Where a followed link sits on a guide, most specific first; sent as `surface`. Anything else is `body`. */
 const GUIDE_LINK_ZONES: readonly (readonly [selector: string, surface: string])[] = [
   ['.company-plan-entry', 'plan_card'],
@@ -308,6 +316,15 @@ export class CompanyPreviewComponent implements OnInit {
   inlineCounts: CompanyEvidenceCounts | null = null;
   /** Every source once, with who reported it and when, for the list at the end of the page. */
   guideSourceRows: readonly GuideSourceRow[] = [];
+  /** The guide's main sections in page order, for the "On this page" rail and the chips under the hero. */
+  toc: readonly CompanyGuideTocItem[] = [];
+  /** The entry whose section the reader is in, marked in the rail; set only in the browser. */
+  readonly activeToc = signal<string | null>(null);
+  private stopTocWatch: (() => void) | null = null;
+  /** The entry a reader last jumped to: at the foot of the page it stays marked while its heading is on screen. */
+  private tocJumped: string | null = null;
+  /** Re-reads the current section on the next frame; a jump that does not scroll fires no scroll event. */
+  private refreshToc: (() => void) | null = null;
 
   /** Premium's monthly price in the list's offer: the prerendered list price, then the visitor's regional one. */
   private readonly offerPlanDetails = signal<Partial<Record<'monthly' | 'annual', { amountCents?: number }>>>(PRERENDER_PLAN_DETAILS);
@@ -422,6 +439,13 @@ export class CompanyPreviewComponent implements OnInit {
     private seo: SeoService,
   ) {
     afterNextRender(() => this.rendered.set(true));
+    // The rail marks the section on screen; a move to another guide renders new headings, so the watch starts again.
+    effect(() => {
+      const slug = this.guide().slug;
+      if (!this.isBrowser || !this.rendered() || !slug) return;
+      untracked(() => afterNextRender(() => this.watchToc(), { injector: this.injector }));
+    });
+    this.destroyRef.onDestroy(() => this.stopTocWatch?.());
     effect(() => {
       if (this.planHere()) untracked(() => this.loadPlanProgress());
     });
@@ -467,6 +491,110 @@ export class CompanyPreviewComponent implements OnInit {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((progress) => this.planProgress.set(progress));
+  }
+
+  /**
+   * The current section is the last heading of the list that has passed the band under the sticky header. The last
+   * sections of a page never reach that band, so at the foot of the page the current one is the section the reader
+   * jumped to, while its heading is on screen, or else the lowest heading on screen.
+   */
+  private watchToc(): void {
+    this.stopTocWatch?.();
+    this.stopTocWatch = null;
+    this.tocJumped = null;
+    this.activeToc.set(null);
+    const ids = this.toc.map((item) => item.id);
+    if (!ids.length) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = Math.min(160, window.innerHeight * 0.25);
+      let current: string | null = null;
+      // Looked up on every pass: a re-rendered section replaces its heading, and a detached one measures at the top.
+      for (const id of ids) {
+        const heading = document.getElementById(id);
+        if (!heading) continue;
+        if (heading.getBoundingClientRect().top > line) break;
+        current = id;
+      }
+      const page = document.scrollingElement ?? document.documentElement;
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 2) {
+        const onScreen = ids.filter((id) => {
+          const top = document.getElementById(id)?.getBoundingClientRect().top;
+          return top != null && top >= 0 && top < window.innerHeight;
+        });
+        if (this.tocJumped && onScreen.includes(this.tocJumped)) current = this.tocJumped;
+        else if (onScreen.length) current = onScreen[onScreen.length - 1];
+      } else {
+        this.tocJumped = null;
+      }
+      if (current !== this.activeToc()) this.activeToc.set(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    // Capture, so the watch hears the scroll whichever element of the app shell scrolls.
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    update();
+    this.refreshToc = onScroll;
+    this.stopTocWatch = () => {
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      if (frame) cancelAnimationFrame(frame);
+      this.refreshToc = null;
+    };
+  }
+
+  /**
+   * The guide's main sections in the order the variant renders them. Every id is a heading the same variant draws
+   * under the same condition, so no entry points at nothing; the sections between them stay reachable by scrolling.
+   */
+  private buildToc(): CompanyGuideTocItem[] {
+    const slug = this.slug;
+    const items: CompanyGuideTocItem[] = [];
+    const add = (id: string, label: string, premiumRoute = false) => items.push(premiumRoute ? { id, label, premiumRoute } : { id, label });
+    const rounds = (prefix: string, spotlights: readonly { id: string }[] | null | undefined) => {
+      if (spotlights?.length) add(`${prefix}-round-${spotlights[0].id}`, spotlights.length > 1 ? 'Round decoders' : 'Round decoder');
+    };
+    const processAndQuestions = () => {
+      if (this.interviewProcess) add(`${slug}-interview-process`, 'Interview process');
+      const total = this.questionSummary()?.total;
+      if (total != null) add(`${slug}-questions`, `${total} reported ${total === 1 ? 'question' : 'questions'}`);
+    };
+
+    if (this.isOpenAiPreview) {
+      processAndQuestions();
+      add('openai-prep-sequence', '7-day plan');
+      add('openai-prep-faq', 'FAQ');
+      add('openai-unlock', 'Full practice set', true);
+    } else if (this.isGooglePreview || this.isNetflixPreview) {
+      const prefix = this.isGooglePreview ? 'google' : 'netflix';
+      processAndQuestions();
+      rounds(prefix, [this.isGooglePreview ? this.googleGoogleyness : this.netflixCulture]);
+      add(`${prefix}-prep-plan`, '7-day plan');
+      add(`${prefix}-prep-faq`, 'FAQ');
+      if (this.isNetflixPreview && !this.features.sourcesAtEnd) add('netflix-source-notes', 'Sources');
+      add(`${prefix}-premium-route`, 'Full practice set', true);
+    } else if (this.authoredPreview) {
+      const preview = this.authoredPreview;
+      processAndQuestions();
+      rounds(preview.slug, preview.roundSpotlights);
+      add(`${preview.slug}-prep-plan`, '7-day plan');
+      add(`${preview.slug}-prep-faq`, 'FAQ');
+      if (!this.features.sourcesAtEnd && preview.sources) add(`${preview.slug}-source-notes`, 'Sources');
+      add(`${preview.slug}-premium-route`, 'Full practice set', true);
+    } else {
+      const notes = this.editorialNotes;
+      if (notes?.reportsDescribe) add(`${slug}-reports-describe`, 'What reports describe');
+      rounds(slug, notes?.roundSpotlights);
+      processAndQuestions();
+      if (notes?.prepSteps) add(`${slug}-prep-steps`, 'Prep steps');
+      if (this.data.reports?.length && !this.features.sourcesAtEnd) add(`${slug}-public-reports`, 'Public reports');
+      if (notes?.faqs) add(`${slug}-editorial-faq`, 'FAQ');
+    }
+
+    if (this.features.sourcesAtEnd && this.guideSourceRows.length) add(`${slug}-sources`, 'Sources');
+    if (this.authoredPreview?.methodNote) add(`${slug}-method`, 'Method');
+    return items;
   }
 
   ngOnInit(): void {
@@ -535,6 +663,7 @@ export class CompanyPreviewComponent implements OnInit {
       counts: { all: 0, coding: 0, trivia: 0, system: 0, debug: 0 },
       samples: [],
     };
+    this.toc = this.buildToc();
 
     if (this.isOpenAiPreview) {
       this.publishOpenAiSeo();
@@ -789,7 +918,11 @@ export class CompanyPreviewComponent implements OnInit {
   onGuideClick(event: Event): void {
     const anchor = (event.target as Element | null)?.closest?.('a');
     const href = anchor?.getAttribute('href');
-    if (!anchor || !href || href.startsWith('#')) return;
+    if (!anchor || !href) return;
+    if (href.startsWith('#')) {
+      this.jumpTo(event, href.slice(1));
+      return;
+    }
     let target: URL;
     try {
       target = new URL(href, window.location.href);
@@ -803,6 +936,23 @@ export class CompanyPreviewComponent implements OnInit {
       surface,
       target_path: internal ? target.pathname : target.origin,
     });
+  }
+
+  /**
+   * A link to a section of this guide scrolls here, before the app's router fallback for `#` links runs: a router
+   * navigation, even to a fragment, puts the route's generic title and description back over the guide's own.
+   * The address takes the fragment without a history entry, so Back leaves the guide as it did before.
+   */
+  private jumpTo(event: Event, id: string): void {
+    const mouse = event as MouseEvent;
+    if (mouse.defaultPrevented || mouse.button > 0 || mouse.metaKey || mouse.ctrlKey || mouse.shiftKey || mouse.altKey) return;
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    event.preventDefault();
+    this.tocJumped = this.toc.some((item) => item.id === id) ? id : null;
+    target.scrollIntoView({ block: 'start' });
+    this.refreshToc?.();
+    history.replaceState(history.state, '', `${location.pathname}${location.search}#${encodeURIComponent(id)}`);
   }
 
   breadcrumbLabel(): string {

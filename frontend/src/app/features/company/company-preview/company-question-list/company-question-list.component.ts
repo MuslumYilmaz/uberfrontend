@@ -161,6 +161,9 @@ export class CompanyQuestionListComponent {
   })();
 
   readonly expanded = signal(false);
+  /** The behavioural list shows its first few questions until asked; every question stays in the page. */
+  readonly behaviouralLead = 5;
+  readonly behaviouralExpanded = signal(false);
   /** The groups of other loops a reader opened, or a link to one of their rows did. */
   readonly openGroups = signal<ReadonlySet<QuestionAudience>>(new Set());
   /** The locked row whose choice is open. */
@@ -297,6 +300,9 @@ export class CompanyQuestionListComponent {
       frequency: yearOnly ? reportedYearsLine(question.sources) : frequencyLine(rows[index]),
     }));
   });
+
+  /** A list folds only when the button would hide two questions or more: one more line is shorter than a button. */
+  readonly behaviouralFolds = computed(() => this.behavioural().length > this.behaviouralLead + 1);
 
   /** Counted by distinct sources, so questions from one long account do not read as several reports. */
   readonly behaviouralIntro = computed(() => {
