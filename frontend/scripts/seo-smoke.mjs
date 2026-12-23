@@ -453,9 +453,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Anduril',
     route: '/companies/anduril/preview',
-    title: 'Anduril Frontend Interview Questions: 11 Reported + Prep Guide',
+    title: 'Anduril Frontend Interview Questions: 12 Reported + Prep Guide',
     description:
-      'Prepare for an Anduril frontend interview with 11 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
+      'Prepare for an Anduril frontend interview with 12 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
     h1: 'Anduril Frontend Interview Questions',
     kicker: 'Public Anduril prep guide',
     headings: [
@@ -653,9 +653,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Verkada',
     route: '/companies/verkada/preview',
-    title: 'Verkada Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Verkada Frontend Interview Questions: 11 Reported + Prep Guide',
     description:
-      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 10 reported questions.',
+      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 11 reported questions.',
     h1: 'Verkada Frontend Interview Questions',
     kicker: 'Public Verkada prep guide',
     headings: [
@@ -709,14 +709,14 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Rippling',
     route: '/companies/rippling/preview',
-    title: 'Rippling Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'Rippling Frontend Interview Questions: 28 Reported + Prep Guide',
     description:
-      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 10 reported questions.',
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 28 reported questions.',
     h1: 'Rippling Frontend Interview Questions',
     kicker: 'Public Rippling prep guide',
     headings: [
       'Rehearse both technical screens, then a React form that comes from data',
-      'Few frontend loops, many full-stack ones: how far the Rippling evidence goes',
+      'Few recent frontend loops, many full-stack ones: how far the Rippling evidence goes',
       'questions candidates reported',
       'A 7-day Rippling frontend interview preparation plan',
       'Common Rippling frontend interview preparation questions',
@@ -737,9 +737,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'DoorDash',
     route: '/companies/doordash/preview',
-    title: 'DoorDash Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'DoorDash Frontend Interview Questions: 10 Reported + Prep Guide',
     description:
-      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 9 reported questions.',
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 10 reported questions.',
     h1: 'DoorDash Frontend Interview Questions',
     kicker: 'Public DoorDash prep guide',
     headings: [
@@ -821,9 +821,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Airwallex',
     route: '/companies/airwallex/preview',
-    title: 'Airwallex Frontend Interview Questions: 9 Reported + Prep Guide',
+    title: 'Airwallex Frontend Interview Questions: 12 Reported + Prep Guide',
     description:
-      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 9 reported questions.',
+      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 12 reported questions.',
     h1: 'Airwallex Frontend Interview Questions',
     kicker: 'Public Airwallex prep guide',
     headings: [

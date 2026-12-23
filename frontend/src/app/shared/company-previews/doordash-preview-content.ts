@@ -29,10 +29,10 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public DoorDash prep guide',
     subtitle:
-      "In the frontend accounts from 2022 to 2026 a recruiter call comes first, then a screen of about an hour with 45 minutes of live coding that fetches data and renders it, then an onsite that grows the screen's UI and adds domain knowledge, system design and a hiring manager and values round. Since 2026 DoorDash has also run an AI-assisted working session. Each of the {questions} reported questions in the table's list comes from an experienced frontend or full-stack loop. After them, in groups of their own and outside that count, come the tasks that only a question bank lists, an entry-level row, and algorithm rows from general loops.",
+      "In the frontend accounts from 2022 to 2026 a recruiter call comes first, then a screen of about an hour with 45 minutes of live coding that fetches data and renders it, then an onsite that grows the screen's UI and adds domain knowledge, system design and a hiring manager and values round. Since 2026 DoorDash has also run an AI-assisted working session. Each of the {questions} reported questions in the table's list comes from an experienced frontend or full-stack loop, the oldest from 2017. After them, in groups of their own and outside that count, come the tasks that only a question bank lists, an entry-level row, and algorithm rows from general loops.",
     caveat:
       "Much of the frontend detail comes through community tips, question banks and posts written before the round, and the one full first-hand account of a recent loop is a full-stack one. DoorDash's screen guide dates from about 2023, and its 2026 post on the AI-assisted session names no role. The system design round leans on backend knowledge, and no take-home is reported after 2021.",
-    chips: ['{#questions} reported questions', 'Reported 2022–2026', 'Full practice set requires Premium'],
+    chips: ['{#questions} reported questions', 'Reported 2017–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
     kicker: 'Study priorities',
@@ -47,9 +47,9 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked December 2026',
     title: 'Mostly second-hand, one full-stack account: how far the DoorDash evidence goes',
     paragraphs: [
-      'The DoorDash evidence is {reports} public reports: forum posts written before and after a loop, tips candidates left on a community page, a newsletter\'s account, write-ups that question banks keep, and their task lists. Only a handful come from frontend-titled loops, and the one full first-hand account of a recent loop is a full-stack one. Rows that rest only on a question bank, the entry-level row and the general-loop algorithm rows sit in groups after the headline rows and outside their count, and the behavioural questions come from full-stack and general loops.',
+      'The DoorDash evidence is {reports} public reports: forum posts written before and after a loop, a review of a 2017 loop, tips candidates left on a community page, a newsletter\'s account, write-ups that question banks keep, and their task lists. Only a handful come from frontend-titled loops, and the one full first-hand account of a recent loop is a full-stack one. Rows that rest only on a question bank, the entry-level row and the general-loop algorithm rows sit in groups after the headline rows and outside their count, and the behavioural questions come from full-stack and general loops.',
       "DoorDash's own pages, {official} of them, give the web screen guide, a 2021 preparation post, the 2026 post on the AI-assisted session, the 2025 rules on AI in interviews, and the operating principles. The screen guide carries no date and may predate the newer rounds. The 2021 post also links an example coding question, the time spent in each room worked out from enter and exit events; no candidate account reports it, so it is not a row here.",
-      'From 2017 to 2021 candidates published a chat-app take-home built against a mock API in any framework, and the 2021 post describes a coding round in which you add or change a feature in the app you built. No take-home is reported after 2021.',
+      'From 2017 to 2021 candidates published a chat-app take-home built against a mock API in any framework, and the 2021 post describes a coding round in which you add or change a feature in the app you built, as a 2017 onsite did. No take-home is reported after 2021.',
     ],
   },
   roundSpotlights: [

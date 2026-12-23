@@ -32,6 +32,13 @@ const UNLINKED_HOSTS = [
 const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [
   ['naukri.com', '/code360/'],
   ['teamblind.com', '/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft'],
+  ['github.com', '/Ashok-kumar140/helper'],
+  ['github.com', '/PeterBroom/booking-dot-com-test'],
+  ['github.com', '/curiousYi/airwallex-frontend-interview'],
+  ['github.com', '/komal29/Booking.com'],
+  ['github.com', '/nigeymc/booking-tech-test'],
+  ['github.com', '/p0301y/Front-end-interview'],
+  ['github.com', '/wakqasahmed/tech-test-booking-com'],
 ];
 
 function hostMatches(host: string, domain: string): boolean {

@@ -5480,15 +5480,15 @@
       "signature": "UI coding round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 27,
+      "sourceCount": 28,
       "promptCount": 0,
-      "questionCount": 18,
+      "questionCount": 19,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, mostly 2024 to 2025",
           "unordered": true,
-          "sourceCount": 17,
+          "sourceCount": 18,
           "newestReport": "2025-09",
           "rounds": [
             {
@@ -5574,7 +5574,7 @@
                   "date": "2024-10"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "coding-javascript",
@@ -5807,9 +5807,9 @@
       "signature": "Live React task",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 20,
+      "sourceCount": 22,
       "promptCount": 7,
-      "questionCount": 9,
+      "questionCount": 12,
       "variants": [
         {
           "id": "singapore",
@@ -6972,9 +6972,9 @@
       "signature": "Onsite",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 17,
+      "sourceCount": 18,
       "promptCount": 5,
-      "questionCount": 11,
+      "questionCount": 12,
       "variants": [
         {
           "id": "us",
@@ -6982,7 +6982,7 @@
           "from": "frontend engineers in the United States",
           "ask": "Interviewing for a full-time role?",
           "default": true,
-          "sourceCount": 8,
+          "sourceCount": 9,
           "newestReport": "2026-06",
           "rounds": [
             {
@@ -7038,7 +7038,7 @@
                   "date": "2024-12"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 3
             },
             {
               "id": "onsite",
@@ -8773,14 +8773,14 @@
       "signature": "Fit interview",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 20,
+      "sourceCount": 34,
       "promptCount": 0,
-      "questionCount": 9,
+      "questionCount": 18,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, 2021 to 2023",
-          "sourceCount": 17,
+          "sourceCount": 18,
           "newestReport": "2025-09",
           "rounds": [
             {
@@ -8810,7 +8810,7 @@
                   "date": "2022-03"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "recruiter-call",
@@ -12595,9 +12595,9 @@
         "Door Dash"
       ],
       "checkedAt": "2026-12-15",
-      "sourceCount": 31,
+      "sourceCount": 32,
       "promptCount": 11,
-      "questionCount": 9,
+      "questionCount": 10,
       "variants": [
         {
           "id": "main",
@@ -16957,9 +16957,9 @@
       "signature": "Web fundamentals round",
       "framework": "react",
       "checkedAt": "2026-12-15",
-      "sourceCount": 19,
+      "sourceCount": 26,
       "promptCount": 10,
-      "questionCount": 10,
+      "questionCount": 28,
       "variants": [
         {
           "id": "main",
@@ -16971,7 +16971,7 @@
             ],
             "who": "mid-level and senior engineers"
           },
-          "sourceCount": 9,
+          "sourceCount": 16,
           "newestReport": "2025-10",
           "rounds": [
             {
@@ -17016,6 +17016,8 @@
               ],
               "sources": [],
               "years": [
+                "2020",
+                "2021",
                 "2024",
                 "2025"
               ]
@@ -17070,12 +17072,17 @@
               "kinds": [
                 "coding"
               ],
-              "note": "Where a loop asks for it, async utilities in plain JavaScript, such as a task runner with a concurrency limit.",
+              "note": "Where a loop asks for it, plain JavaScript: async utilities lately, output snippets, closures and CSS from 2020 to 2022.",
               "focus": [
-                "js"
+                "css",
+                "js",
+                "concepts"
               ],
               "sources": [],
               "years": [
+                "2020",
+                "2021",
+                "2022",
                 "2025"
               ]
             }
@@ -19760,9 +19767,9 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 29,
+      "sourceCount": 30,
       "promptCount": 6,
-      "questionCount": 10,
+      "questionCount": 11,
       "variants": [
         {
           "id": "frontend",
@@ -19777,7 +19784,7 @@
             ],
             "who": "mid-level and senior frontend engineers"
           },
-          "sourceCount": 16,
+          "sourceCount": 17,
           "newestReport": "2026-03",
           "rounds": [
             {
@@ -21510,14 +21517,14 @@
       "signature": "Take-home review",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 6,
+      "sourceCount": 9,
       "promptCount": 0,
-      "questionCount": 14,
+      "questionCount": 28,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, Berlin",
-          "sourceCount": 6,
+          "sourceCount": 9,
           "newestReport": "2024-07",
           "rounds": [
             {
@@ -21544,7 +21551,7 @@
               "kinds": [
                 "coding"
               ],
-              "note": "An assessment at home: a Codility challenge of two to three hours in 2022 and 2024.",
+              "note": "An assessment at home: a Codility challenge of two to three hours in accounts from 2021 to 2024.",
               "focus": [
                 "algo",
                 "ui"
@@ -21563,7 +21570,7 @@
                   "date": "2022-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 4
             },
             {
               "id": "hiring-manager",
@@ -21571,7 +21578,10 @@
               "kinds": [
                 "people"
               ],
-              "note": "45 to 60 minutes on the official pages; a Blind commenter describes it as non-technical.",
+              "note": "45 to 60 minutes on the official pages; a Blind commenter calls it non-technical, but in 2021 it went into code.",
+              "focus": [
+                "js"
+              ],
               "sources": [
                 {
                   "label": "Zalando: How we hire",
@@ -21586,7 +21596,7 @@
                   "date": "2022-02"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 4
             },
             {
               "id": "final-take-home-review",
@@ -21631,11 +21641,11 @@
                   "date": "2024-07"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2021-07"
+                  "label": "Candidate",
+                  "date": "2022-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 3
             },
             {
               "id": "final-coding",
@@ -21645,6 +21655,9 @@
               ],
               "note": "One hour of live coding; Zalando's blog says interviewers expect clarifying questions and a discussion of complexity.",
               "focus": [
+                "debug",
+                "ui",
+                "js",
                 "concepts"
               ],
               "sources": [
@@ -21653,10 +21666,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2020-12"
+                  "label": "Candidate",
+                  "date": "2022-02"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2021-02"
                 }
-              ]
+              ],
+              "moreSources": 1
             },
             {
               "id": "final-system-design",
@@ -21664,9 +21682,10 @@
               "kinds": [
                 "design"
               ],
-              "note": "One hour; in 2024 a senior principal engineer set a backend-leaning problem.",
+              "note": "One hour: a shopping cart page and widget in 2021, a backend API in 2022, a backend-leaning problem in 2024.",
               "focus": [
-                "algo"
+                "algo",
+                "ui"
               ],
               "sources": [
                 {
@@ -21678,11 +21697,11 @@
                   "date": "2024-07"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2021-07"
+                  "label": "Candidate",
+                  "date": "2022-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 3
             },
             {
               "id": "final-engineering-manager-or-hr",

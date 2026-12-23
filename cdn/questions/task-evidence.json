@@ -89,7 +89,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {
@@ -123,7 +123,7 @@
             "title": "Implement lodash-style flatten, map and reduce"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         },
         {
@@ -443,7 +443,7 @@
           ],
           "round": "Final: take-home review",
           "set": {
-            "total": 14
+            "total": 28
           }
         },
         {
@@ -458,7 +458,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 18
           }
         }
       ],
@@ -565,7 +565,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {
@@ -593,7 +593,7 @@
           "reports": [],
           "round": "Technical screen",
           "set": {
-            "total": 10
+            "total": 28
           }
         },
         {
@@ -750,7 +750,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 28
           }
         },
         {
@@ -917,9 +917,17 @@
         },
         {
           "slug": "zalando",
-          "reports": [],
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW59852987.htm",
+              "publisher": "Candidate",
+              "date": "2022-02"
+            }
+          ],
+          "round": "Final: coding",
           "set": {
-            "total": 14
+            "total": 28
           }
         },
         {
@@ -969,7 +977,7 @@
           }
         }
       ],
-      "reportCount": 5,
+      "reportCount": 6,
       "range": {
         "from": "2020-03",
         "to": "2024-04"
@@ -1076,7 +1084,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 9
+            "total": 18
           }
         }
       ],
@@ -1742,13 +1750,21 @@
         },
         {
           "slug": "rippling",
-          "reports": [],
+          "reports": [
+            {
+              "label": "Discuss post",
+              "url": "https://leetcode.com/discuss/post/2049209/rippling-sde-1-frontend-by-anonymous_use-aiju/",
+              "publisher": "Discuss post",
+              "date": "2022-05"
+            }
+          ],
+          "round": "JavaScript coding",
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
-      "reportCount": 3,
+      "reportCount": 4,
       "range": {
         "from": "2021-09",
         "to": "2025-09"
@@ -2223,7 +2239,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 10
           }
         }
       ],
@@ -2640,7 +2656,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 10
           }
         }
       ],
@@ -2969,7 +2985,7 @@
             }
           ],
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -3085,7 +3101,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 12
           }
         }
       ],
@@ -3270,7 +3286,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {
@@ -3450,7 +3466,7 @@
             "title": "Write the controller of a frame player as a small state machine"
           },
           "set": {
-            "total": 10
+            "total": 11
           }
         }
       ],
@@ -3484,7 +3500,7 @@
             "title": "Run async tasks in lanes by name, with cancel and clear"
           },
           "set": {
-            "total": 9
+            "total": 12
           }
         },
         {
@@ -3591,7 +3607,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -4008,7 +4024,7 @@
           "slug": "verkada",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 11
           }
         }
       ],
@@ -5112,7 +5128,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 18
+            "total": 19
           }
         }
       ],
@@ -6220,7 +6236,7 @@
             "title": "Exchange rates as a graph"
           },
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -6256,7 +6272,7 @@
             "title": "A key-value store that can take back its writes"
           },
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -6292,7 +6308,7 @@
             "title": "Caching calls that have not finished yet"
           },
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -6358,7 +6374,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 9
+            "total": 18
           }
         }
       ],
@@ -6604,7 +6620,7 @@
           "slug": "zalando",
           "reports": [],
           "set": {
-            "total": 14
+            "total": 28
           }
         }
       ],
@@ -6669,17 +6685,23 @@
               "publisher": "Taro",
               "date": "2023-07",
               "note": "One senior account describes the frontend round as a GET call to an API followed by building components to display the data. This debounced search is a practice version of that fetch-and-render shape; it is not the reported exercise."
+            },
+            {
+              "label": "Candidate",
+              "url": "https://www.glassdoor.com/Interview/Booking-com-Interview-E256653-RVW52048589.htm",
+              "publisher": "Candidate",
+              "date": "2021-09"
             }
           ],
           "round": "Frontend coding",
           "set": {
-            "total": 9
+            "total": 18
           }
         }
       ],
-      "reportCount": 4,
+      "reportCount": 5,
       "range": {
-        "from": "2023-07",
+        "from": "2021-09",
         "to": "2025-05"
       }
     },
@@ -6884,11 +6906,17 @@
               "publisher": "LeetCode Discuss",
               "date": "2024-07",
               "note": "One senior account describes a three-hour Codility take-home: a React and Node application with a search box showing an auto-suggestion list on every keystroke, followed by a solution discussion. This starter is a practice version of that take-home, not its reported wording."
+            },
+            {
+              "label": "Candidate",
+              "url": "https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW44658497.htm",
+              "publisher": "Candidate",
+              "date": "2021-02"
             }
           ],
           "round": "Coding challenge",
           "set": {
-            "total": 14
+            "total": 28
           }
         },
         {
@@ -6908,15 +6936,33 @@
               "note": "One account describes a 40-minute round with three engineers: create an autocomplete text box in vanilla JavaScript, HTML and CSS, covering edge cases and must-haves versus nice-to-haves. This starter is a practice version in React; the reported round was framework-free."
             },
             {
+              "label": "Candidate",
+              "url": "https://github.com/PeterBroom/booking-dot-com-test",
+              "publisher": "Candidate",
+              "date": "2022-07"
+            },
+            {
               "label": "Taro (approx.)",
               "url": "https://www.jointaro.com/interviews/companies/bookingcom/experiences/frontend-developer-turkey-september-1-2021-no-offer-neutral-8e3079d9/",
               "publisher": "Taro (approx.)",
               "date": "2021-09"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://github.com/nigeymc/booking-tech-test",
+              "publisher": "Candidate",
+              "date": "2021-03"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://github.com/komal29/Booking.com",
+              "publisher": "Candidate",
+              "date": "2017-11"
             }
           ],
           "round": "Frontend coding",
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {
@@ -6957,9 +7003,9 @@
           }
         }
       ],
-      "reportCount": 10,
+      "reportCount": 14,
       "range": {
-        "from": "2021-06",
+        "from": "2017-11",
         "to": "2026-07"
       }
     },
@@ -7333,7 +7379,7 @@
             "title": "Server-Sent Events without duplicates"
           },
           "set": {
-            "total": 9
+            "total": 10
           }
         }
       ],
@@ -7363,7 +7409,7 @@
           "slug": "airbnb",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 19
           }
         }
       ],
@@ -7479,7 +7525,7 @@
             "title": "Write a timer class, then build a React app around it"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -7614,7 +7660,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 10
+            "total": 11
           }
         },
         {
@@ -7629,7 +7675,7 @@
           ],
           "round": "Coding exercise",
           "set": {
-            "total": 9
+            "total": 12
           }
         },
         {
@@ -7648,7 +7694,7 @@
             "title": "Pacing a four-step list screen in one hour"
           },
           "set": {
-            "total": 10
+            "total": 28
           }
         },
         {
@@ -7663,7 +7709,7 @@
           ],
           "round": "Technical phone screen",
           "set": {
-            "total": 9
+            "total": 10
           }
         },
         {
@@ -7948,7 +7994,7 @@
             "title": "Build a file explorer from nested data in React"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         },
         {
@@ -7962,7 +8008,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -8005,7 +8051,7 @@
             "title": "Build a component in plain JavaScript, then port it to a framework"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         },
         {
@@ -8185,7 +8231,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 18
+            "total": 19
           }
         }
       ],
@@ -8347,7 +8393,7 @@
             "title": "Keep a React app fast with a large dataset"
           },
           "set": {
-            "total": 9
+            "total": 12
           }
         },
         {
@@ -8591,7 +8637,7 @@
             "title": "Play a video built from still frames without a second timer"
           },
           "set": {
-            "total": 10
+            "total": 11
           }
         }
       ],
@@ -8650,7 +8696,7 @@
             "title": "Build a screen from a design file against the clock"
           },
           "set": {
-            "total": 10
+            "total": 11
           }
         },
         {
@@ -8715,7 +8761,7 @@
             "title": "Select cells in a grid with the pointer and the keyboard"
           },
           "set": {
-            "total": 10
+            "total": 11
           }
         }
       ],
@@ -8913,7 +8959,7 @@
             }
           ],
           "set": {
-            "total": 11
+            "total": 12
           }
         },
         {
@@ -8968,7 +9014,7 @@
           "slug": "doordash",
           "reports": [],
           "set": {
-            "total": 9
+            "total": 10
           }
         },
         {
@@ -9385,14 +9431,14 @@
             "title": "Product cards from a REST API, typed and priced"
           },
           "set": {
-            "total": 9
+            "total": 10
           }
         },
         {
           "slug": "verkada",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 11
           }
         }
       ],
@@ -9452,7 +9498,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {
@@ -9466,7 +9512,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 28
           }
         },
         {
@@ -9651,7 +9697,7 @@
             "title": "When the form works and the round still fails"
           },
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -9692,7 +9738,7 @@
             "title": "From Load more to an observer, with no listener added"
           },
           "set": {
-            "total": 10
+            "total": 28
           }
         }
       ],
@@ -9739,7 +9785,7 @@
             "title": "The 45-minute slider screen"
           },
           "set": {
-            "total": 9
+            "total": 10
           }
         }
       ],
@@ -9780,7 +9826,7 @@
             "title": "Rehearsing the AI-assisted session as a frontend engineer"
           },
           "set": {
-            "total": 9
+            "total": 10
           }
         }
       ],
@@ -10191,7 +10237,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {
@@ -10337,7 +10383,7 @@
           "slug": "airbnb",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 19
           }
         }
       ],
@@ -10667,7 +10713,7 @@
             }
           ],
           "set": {
-            "total": 9
+            "total": 18
           }
         }
       ],
@@ -10779,7 +10825,7 @@
           "slug": "airbnb",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 19
           }
         }
       ],
@@ -11069,7 +11115,7 @@
           "reports": [],
           "round": "Technical phone screen",
           "set": {
-            "total": 9
+            "total": 10
           }
         }
       ],
@@ -11271,7 +11317,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 9
+            "total": 18
           }
         },
         {

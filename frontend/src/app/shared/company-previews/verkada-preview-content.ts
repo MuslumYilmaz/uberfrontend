@@ -30,7 +30,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     subtitle:
       'Frontend accounts from 2023 to 2026 describe a recruiter call, a live coding screen on video and an onsite at the San Mateo office, and most screens reported in 2025 asked for a video player built from still frames. Below the table sit {questions} reported questions; the ones that name only a topic are open.',
     caveat:
-      'Most 2025 and 2026 accounts are short posts about one coding round, and among the loops that reached an onsite, the newest to name a question is from 2024. No intern or new-grad frontend account could be read, and the take-homes that candidates published solutions for end in 2024.',
+      'Most 2025 and 2026 accounts are short posts about one coding round. A senior onsite from 2025 is described by its topics only, and the newest to describe a task is from 2024. No intern or new-grad frontend account could be read, and the take-homes that candidates published solutions for end in 2024.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2019–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
@@ -39,7 +39,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     paragraphs: [
       'Start with the frame player. Five candidates who posted in 2025, from a mid-level engineer to two with ten years of experience, say they were asked for a version of it in a phone screen or technical interview: a video player built from still frames with Play, Pause and a start from any frame, sometimes with a timeline of markers or a control bar, and once its controller alone, on timers and closures. Build it until the timer logic is dull: one timer however often Play is pressed, the current frame read fresh inside the timer, a defined stop at the last frame, a jump that keeps playing, and every timer cleared on pause and on unmount.',
       "Then build a screen from a design file and give the styling real time. From 2023 to 2025, screens in the United States and frontend interviews in Canada asked for a small UI built from a design file or in a timed session; the 2023 screen added basic interactions such as click handlers and allowed React or a framework of your choice. The 2023 senior candidate had the layout generally in place but not all of the styling details and heard nothing back, and the 2024 candidate's advice is to practise CSS and styling. Rehearse reading spacing, type and colour off a spec, getting the layout right before the details, and saying aloud what you would finish with ten more minutes.",
-      'For the onsite, prepare a grid to select from, a camera grid to design and broken code to fix. The 2024 loop asked for a grid with cell selection; the 2023 loop asked for a way to select a rectangular area in a grid, the frontend architecture of a camera display grid, broken JavaScript and, mostly, questions on React. In 2025 a candidate preparing for a frontend onsite wrote that it has one algorithm round, so keep a medium problem or two warm, and have a real answer for why you want to work at Verkada.',
+      'For the onsite, prepare a grid to select from, a camera grid to design and broken code to fix. The 2024 loop asked for a grid with cell selection; the 2023 loop asked for a way to select a rectangular area in a grid, the frontend architecture of a camera display grid, broken JavaScript and, mostly, questions on React. A senior onsite in 2025 had a round on how call(), apply() and promises work, in plain JavaScript or TypeScript, another on a small component that works with grids, and a system design interview. The same year a candidate preparing for a frontend onsite wrote that it has one algorithm round, so keep a medium problem or two warm, and have a real answer for why you want to work at Verkada.',
     ],
   },
   sourceBoundary: {
@@ -94,9 +94,14 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       title: 'The Verkada frontend onsite: what the loops reported',
       lede: [
         'The frontend onsites in the accounts were at the San Mateo office: four hours of frontend rounds in 2024, and in 2023 a full day of three technical interviews and a less technical manager interview, with lunch with the team.',
-        'The questions these loops report, with no round named, are selection in a grid, broken JavaScript, the frontend architecture of a camera grid and questions on React.',
+        'The questions these loops report, with no round named, are selection in a grid, broken JavaScript, the frontend architecture of a camera grid and questions on React. A 2025 senior onsite is the one told round by round.',
       ],
       facts: [
+        {
+          label: 'The 2025 senior onsite',
+          value:
+            'Two coding rounds and a system design interview. One coding round was plain JavaScript or TypeScript, on how call(), apply() and promises work; the other, in React or another web framework, was a small component that works with grids.',
+        },
         {
           label: 'Algorithm round',
           value:
@@ -178,7 +183,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         title: 'Mid-level and senior frontend engineers',
         description:
-          'Most of the evidence. Screens reported in 2025 asked for the frame player in one of its versions or for its controller alone; screens in 2023 and 2025 a small UI from a design file; a 2024 screen a React component in three steps; a screen reported in 2026 a list fetched from an API; and a frontend coding round reported in 2026 cards that play video on hover. The 2024 loop asked for a grid with cell selection; the 2023 loop for rectangle selection in a grid, a camera grid design, broken JavaScript and questions on React.',
+          'Most of the evidence. Screens reported in 2025 asked for the frame player in one of its versions or for its controller alone; screens in 2023 and 2025 a small UI from a design file; a 2024 screen a React component in three steps; a screen reported in 2026 a list fetched from an API; and a frontend coding round reported in 2026 cards that play video on hover. The 2024 loop asked for a grid with cell selection; the 2023 loop for rectangle selection in a grid, a camera grid design, broken JavaScript and questions on React; and a 2025 senior onsite for core JavaScript, a small grid component and system design.',
         practiceFocus:
           'Timers that survive repeated clicks and unmounts, styling from a spec under time pressure, pointer and keyboard selection in a grid, and the architecture of a page that shows many live streams.',
       },
@@ -415,7 +420,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'How many interview rounds does Verkada have for frontend engineers?',
         answer:
-          "Verkada's careers page lists four stages: a recruiter call, a hiring manager conversation, technical assessments that depend on the role, and on-site interviews. Frontend accounts describe a recruiter call, a technical screen of live coding on video (an hour in the one 2024 account that gives a length) and an onsite at the San Mateo office: four hours of frontend rounds in 2024, and in 2023 three technical interviews and a less technical manager interview over a full day. A 2025 loop went from application to offer in just under a month.",
+          "Verkada's careers page lists four stages: a recruiter call, a hiring manager conversation, technical assessments that depend on the role, and on-site interviews. Frontend accounts describe a recruiter call, a technical screen of live coding on video (an hour in the one 2024 account that gives a length) and an onsite at the San Mateo office: four hours of frontend rounds in 2024, in 2023 three technical interviews and a less technical manager interview over a full day, and in 2025 two coding rounds and a system design interview for a senior candidate. Another 2025 loop went from application to offer in just under a month.",
       },
       {
         question: 'Are these real Verkada interview questions?',
@@ -435,7 +440,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Is the Verkada frontend interview in React?',
         answer:
-          'Mostly. The frontend accounts that name a framework name React, and six of the seven frontend postings for web work name it; a 2023 screen allowed React or a framework of your choice. Ask your recruiter what your screen uses.',
+          'Mostly. The frontend accounts that name a framework name React, and six of the seven frontend postings for web work name it; a 2023 screen allowed React or a framework of your choice, and a 2025 senior onsite kept one round in plain JavaScript or TypeScript. Ask your recruiter what your screen uses.',
       },
       {
         question: 'Do Verkada frontend engineers work onsite?',
