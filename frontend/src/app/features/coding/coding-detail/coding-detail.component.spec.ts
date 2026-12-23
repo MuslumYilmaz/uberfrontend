@@ -4360,6 +4360,48 @@ describe('CodingDetailComponent', () => {
       expect(JSON.parse(localStorage.getItem(reviewDraftKey(reviewQuestion.id))!).open).toBeFalse();
     });
 
+    it('names an assistant\'s changes on the entry card and on the workspace that waits for the verdicts', async () => {
+      const { fixture, component, find } = await render();
+      const previewButton = () => Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('button'))
+        .find((button) => button.textContent?.includes('Preview what you need to build'));
+      component.question.set({ ...reviewQuestion, description: { summary: 'Review it.', specs: { requirements: ['Read it.'] } } });
+      fixture.detectChanges();
+      expect(find('review-mode-entry')?.textContent).toContain('Review the change, then fix it');
+      expect(previewButton()).toBeDefined();
+      component.question.set({ ...component.question()!, reviewModeFormat: 'changes' });
+      fixture.detectChanges();
+      expect(find('review-mode-entry')?.textContent).toContain('Judge the changes, then repair the code');
+      expect(find('review-mode-entry')?.textContent).not.toContain('merge request');
+      // The finished page would give the verdicts away, so only a task to build offers it.
+      expect(previewButton()).toBeUndefined();
+
+      load.and.returnValue(of({
+        ...reviewScenario,
+        format: 'changes',
+        mergeRequest: { ...reviewScenario.mergeRequest, files: [] },
+        changes: [{
+          id: 'filter',
+          title: 'Filter the list',
+          note: 'The list filters by label.',
+          files: reviewScenario.mergeRequest.files,
+          sample: { verdict: 'accept', reason: 'It filters the loaded list.', check: 'Watch the requests.' },
+        }],
+        sampleReview: { summary: 'Keep it.', comments: [], message: 'Keep it.' },
+      } satisfies ReviewModeScenario));
+      find('review-mode-start')!.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(component.workspaceLockLabel()).toBe('Judge the changes first');
+      expect(component.solutionLocked()).toBeTrue();
+      find('review-mode-start-fixes')!.click();
+      fixture.detectChanges();
+      expect(component.workspaceLockLabel()).toBeNull();
+      expect(component.solutionLocked()).toBeTrue();
+      find('review-mode-compare')!.click();
+      fixture.detectChanges();
+      expect(component.solutionLocked()).toBeFalse();
+    });
+
     it('reopens a review left open on this device at the step it was on', async () => {
       localStorage.setItem(
         reviewDraftKey(reviewQuestion.id),

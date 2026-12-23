@@ -11821,6 +11821,59 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-ai-assistant-three-changes-two-orders',
+    questionId: 'react-ai-assistant-three-changes',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['the way the server answered', 'each with its own reason']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-ai-assistant-three-changes-two-orders',
+      title: 'Follow two orders at once',
+      why: buildProgressAwareWhy(snapshot, 'These checks mark an order while an earlier one still waits for the server, which refuses 1044 and 1046. The second check also marks 1044 again, after its refusal.'),
+      actions: [
+        'In the preview, mark 1044 and then 1045 within a second, and watch both rows until both answers are in.',
+        'Find the lines that run when an answer arrives, and list every row that each of them can change.',
+        'Write a test that marks two orders and has the server refuse the first one.'
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-ai-assistant-three-changes-page',
+    questionId: 'react-ai-assistant-three-changes',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['stays where the server put it']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-ai-assistant-three-changes-page',
+      title: 'Compare the page with the request',
+      why: buildProgressAwareWhy(snapshot, 'This check reads which order is in which row when the page opens, marks orders 1043 and 1044, and reads the rows again after the server accepts one and refuses the other.'),
+      actions: [
+        'Read the comments in src/api.ts: they say what the order of the list means.',
+        'Open the three diffs again and name the part of the request each one answers.'
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-ai-assistant-three-changes-default',
+    questionId: 'react-ai-assistant-three-changes',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-ai-assistant-three-changes-default',
+      title: 'Start from your three verdicts',
+      why: buildProgressAwareWhy(snapshot, 'The checks start from the page as the assistant left it, so they fail until your verdicts are in the code.'),
+      actions: [
+        'Open your notes on the three changes and make the code match them, one change at a time.',
+        'Try each change in the preview with two orders, not one.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

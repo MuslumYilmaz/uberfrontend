@@ -363,6 +363,8 @@ export interface Question {
   pressureModeAsset?: string;
   /** A merge request to review before the fixes, as in GitLab's technical interview (see review-mode.model.ts). */
   reviewModeAsset?: string;
+  /** Set when that review reads an AI assistant's changes, so the page can name it before the asset loads. */
+  reviewModeFormat?: 'changes';
   /** One short quote from a Premium task, shown on its lock page so a visitor can judge the format before paying. */
   previewSample?: QuestionPreviewSample;
   incidentCard?: TriviaIncidentCard;

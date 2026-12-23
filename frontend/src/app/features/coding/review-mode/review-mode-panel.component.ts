@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,11 +13,15 @@ import {
   signal,
 } from '@angular/core';
 import {
+  REVIEW_MODE_VERDICTS,
+  ReviewModeChange,
   ReviewModeComment,
   ReviewModeDraft,
+  ReviewModeFile,
   ReviewModePhase,
   ReviewModeScenario,
   ReviewModeSeverity,
+  ReviewModeVerdict,
 } from '../../../core/models/review-mode.model';
 import { DiffGap, DiffRow, diffLines, diffStats, foldUnchanged, linesOf } from '../../../core/utils/line-diff.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
@@ -36,6 +41,12 @@ const FIND_SEVERITY_LABELS: Readonly<Record<ReviewModeSeverity, string>> = {
   minor: 'A risk',
   nit: 'Style',
 };
+
+const VERDICT_OPTIONS: readonly { readonly value: ReviewModeVerdict; readonly label: string; readonly hint: string }[] = [
+  { value: 'accept', label: 'Accept', hint: 'keep it as it is' },
+  { value: 'fix', label: 'Fix', hint: 'keep the idea and repair it' },
+  { value: 'reject', label: 'Reject', hint: 'take it out' },
+];
 
 /** A marked line of a find case: its key in the draft, where it sits and what the reader wrote. */
 type Finding = {
@@ -60,12 +71,14 @@ export function readReviewDraft(questionId: string): ReviewModeDraft | null {
     const value = JSON.parse(raw) as Partial<ReviewModeDraft>;
     const phase: ReviewModePhase = value.phase === 'fix' || value.phase === 'compare' ? value.phase : 'review';
     const comments = value.comments && typeof value.comments === 'object' ? value.comments : {};
+    const verdicts = value.verdicts && typeof value.verdicts === 'object' ? value.verdicts : {};
     return {
       open: value.open !== false,
       startedAt: Number.isFinite(value.startedAt) ? Number(value.startedAt) : Date.now(),
       ...(Number.isFinite(value.interviewStartedAt) ? { interviewStartedAt: Number(value.interviewStartedAt) } : {}),
       phase,
       comments: Object.fromEntries(Object.entries(comments).filter(([, text]) => typeof text === 'string')) as Record<string, string>,
+      verdicts: Object.fromEntries(Object.entries(verdicts).filter(([, verdict]) => REVIEW_MODE_VERDICTS.includes(verdict))),
       summary: typeof value.summary === 'string' ? value.summary : '',
       example: typeof value.example === 'string' ? value.example : '',
     };
@@ -89,16 +102,25 @@ type FileView = {
   readonly removed: number;
 };
 
+/** One of the assistant's changes, with its diffs ready to show. */
+type ChangeView = Omit<ReviewModeChange, 'files'> & { readonly files: readonly FileView[] };
+
+function fileView(file: ReviewModeFile): FileView {
+  const rows = diffLines(file.before, file.after);
+  return { path: file.path, rows: foldUnchanged(rows), ...diffStats(rows) };
+}
+
 /**
  * The merge request review: read the request and its diff, comment in writing, implement the top fixes in the
  * workspace beside it, then compare with a sample review. A find case reads code instead: work an example by hand,
- * mark the lines that are wrong and say why, compare with a sample answer, and only then fix it. The draft stays on
- * this device.
+ * mark the lines that are wrong and say why, compare with a sample answer, and only then fix it. An assistant's changes
+ * are judged one by one: accept, fix or reject each, write one message back, repair the code, then compare. The draft
+ * stays on this device.
  */
 @Component({
   selector: 'app-review-mode-panel',
   standalone: true,
-  imports: [FaButtonComponent, FaFieldComponent],
+  imports: [FaButtonComponent, FaFieldComponent, NgTemplateOutlet],
   templateUrl: './review-mode-panel.component.html',
   styleUrl: './review-mode-panel.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -108,11 +130,13 @@ export class ReviewModePanelComponent implements OnChanges {
   @Input({ required: true }) questionId!: string;
   /** The reader left the review; the page shows the task's description again. */
   @Output() readonly exit = new EventEmitter<void>();
-  /** The reader moved to another step; a find case keeps the workspace read-only until the comparison. */
+  /** The reader moved to another step; the first one keeps the workspace read-only. */
   @Output() readonly phaseChange = new EventEmitter<ReviewModePhase>();
 
   readonly phase = signal<ReviewModePhase>('review');
+  readonly verdictOptions = VERDICT_OPTIONS;
   readonly comments = signal<Readonly<Record<string, string>>>({});
+  readonly verdicts = signal<Readonly<Record<string, ReviewModeVerdict>>>({});
   readonly summary = signal('');
   readonly example = signal('');
   private readonly startedAt = signal(Date.now());
@@ -121,10 +145,14 @@ export class ReviewModePanelComponent implements OnChanges {
   private readonly now = signal(Date.now());
   private readonly scenarioSignal = signal<ReviewModeScenario | null>(null);
 
-  readonly files = computed<readonly FileView[]>(() => (this.scenarioSignal()?.mergeRequest.files ?? []).map((file) => {
-    const rows = diffLines(file.before, file.after);
-    return { path: file.path, rows: foldUnchanged(rows), ...diffStats(rows) };
-  }));
+  readonly files = computed<readonly FileView[]>(() => (this.scenarioSignal()?.mergeRequest.files ?? []).map(fileView));
+
+  readonly isChanges = computed(() => this.scenarioSignal()?.format === 'changes');
+
+  readonly changes = computed<readonly ChangeView[]>(() => (this.scenarioSignal()?.changes ?? [])
+    .map((change) => ({ ...change, files: change.files.map(fileView) })));
+
+  readonly judged = computed(() => this.changes().filter((change) => this.verdicts()[change.id]).length);
 
   // Most severe first, then in the order the request lists its files, as the diff reads.
   readonly sortedComments = computed<readonly ReviewModeComment[]>(() => {
@@ -179,6 +207,7 @@ export class ReviewModePanelComponent implements OnChanges {
     const draft = this.questionId ? readReviewDraft(this.questionId) : null;
     this.phase.set(draft?.phase ?? 'review');
     this.comments.set(draft?.comments ?? {});
+    this.verdicts.set(draft?.verdicts ?? {});
     this.summary.set(draft?.summary ?? '');
     this.example.set(draft?.example ?? '');
     // A review started again keeps its comments and starts new clocks, the interview's too when it reopens there.
@@ -199,6 +228,15 @@ export class ReviewModePanelComponent implements OnChanges {
 
   severityLabel(severity: ReviewModeSeverity): string {
     return (this.isFind() ? FIND_SEVERITY_LABELS : SEVERITY_LABELS)[severity];
+  }
+
+  verdictLabel(verdict: ReviewModeVerdict | undefined): string {
+    return VERDICT_OPTIONS.find((option) => option.value === verdict)?.label ?? 'Not judged yet';
+  }
+
+  setVerdict(changeId: string, verdict: ReviewModeVerdict): void {
+    this.verdicts.update((current) => ({ ...current, [changeId]: verdict }));
+    this.save();
   }
 
   marked(path: string, line: number): boolean {
@@ -240,14 +278,14 @@ export class ReviewModePanelComponent implements OnChanges {
     return row.kind === 'removed' ? '' : row.newLine;
   }
 
-  /** A file without a comment yet has no key, and a textarea would print undefined. */
-  commentFor(path: string): string {
-    return this.comments()[path] ?? '';
+  /** The text on a file or on a change: one without a text yet has no key, and a textarea would print undefined. */
+  commentFor(key: string): string {
+    return this.comments()[key] ?? '';
   }
 
-  setComment(path: string, event: Event): void {
+  setComment(key: string, event: Event): void {
     const value = (event.target as HTMLTextAreaElement).value;
-    this.comments.update((current) => ({ ...current, [path]: value }));
+    this.comments.update((current) => ({ ...current, [key]: value }));
     this.save();
   }
 
@@ -279,6 +317,7 @@ export class ReviewModePanelComponent implements OnChanges {
       ...(interviewStartedAt !== null ? { interviewStartedAt } : {}),
       phase: this.phase(),
       comments: this.comments(),
+      verdicts: this.verdicts(),
       summary: this.summary(),
       example: this.example(),
     });

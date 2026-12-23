@@ -131,6 +131,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-star-catalogue-four-levels', 'premium'],
   ['react', 'react-inventory-table-four-levels', 'premium'],
   ['react', 'react-looping-image-carousel', 'premium'],
+  ['react', 'react-ai-assistant-three-changes', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1489,6 +1490,21 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-autoplay-with-one-image.tsx', fails: ['lc-live-region', 'lc-no-timer-below-two'] },
   { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-no-empty-state.tsx', fails: ['lc-no-images'] },
   { framework: 'react', id: 'react-looping-image-carousel', premium: true, fixture: 'react-looping-image-carousel-timer-outlives-carousel.tsx', fails: ['lc-no-timer-below-two', 'lc-no-timers-after-unmount'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-only-the-rollback-repaired.tsx', fails: ['three-changes-rest-of-the-page'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-only-the-sort-removed.tsx', fails: ['three-changes-each-answer', 'three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-snapshot-in-a-ref.tsx', fails: ['three-changes-each-answer', 'three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-loads-again-on-a-refusal.tsx', fails: ['three-changes-each-answer'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-waits-for-the-server.tsx', fails: ['three-changes-each-answer', 'three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-one-save-at-a-time.tsx', fails: ['three-changes-each-answer', 'three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-one-refusal-at-a-time.tsx', fails: ['three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-no-reason-shown.tsx', fails: ['three-changes-each-answer', 'three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-count-from-the-server.tsx', fails: ['three-changes-each-answer', 'three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-sorted-on-load-only.tsx', fails: ['three-changes-rest-of-the-page'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-loads-again-after-a-success.tsx', fails: ['three-changes-each-answer'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-loads-again-after-every-answer.tsx', fails: ['three-changes-each-answer'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-patched-snapshot.tsx', fails: ['three-changes-each-answer'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-restores-from-a-confirmed-copy.tsx', fails: ['three-changes-each-answer'] },
+  { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-refused-once-and-for-all.tsx', fails: ['three-changes-two-refusals'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

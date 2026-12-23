@@ -70,7 +70,7 @@ export type CodingLockedPreviewQuestion = Pick<
   starterCodeTs?: string;
   /** Worked out by the page from the task's checks; the preview never reads the checks themselves. */
   checkCoverage?: FrameworkCheckCoverage;
-} & Partial<Pick<Question, 'type' | 'technology' | 'access' | 'importance' | 'pressureModeAsset' | 'reviewModeAsset' | 'previewSample'>>;
+} & Partial<Pick<Question, 'type' | 'technology' | 'access' | 'importance' | 'pressureModeAsset' | 'reviewModeAsset' | 'reviewModeFormat' | 'previewSample'>>;
 
 type TriviaContext = BuildContext & {
   technology?: string;
@@ -113,6 +113,8 @@ export const CODING_REVIEW_MODE_UNLOCK =
 // A plain JavaScript task's review is a find case; the content checks hold the two formats to their techs.
 export const CODING_FIND_CASE_UNLOCK =
   'It opens as a case: work an example by hand, mark the lines that are wrong and say why without running the code, then compare with a sample answer and fix it.';
+export const CODING_ASSISTANT_CHANGES_UNLOCK =
+  'It opens as a review of an AI assistant\'s changes: accept, fix or reject each one in writing, repair the code, then compare with a sample review.';
 
 export const SYSTEM_DESIGN_PREMIUM_UNLOCK_DESCRIPTION =
   'Premium unlocks the full architecture walkthrough, evaluation rubric, trade-offs, and failure-mode analysis.';
@@ -695,7 +697,7 @@ export const buildLockedPreviewForCoding = (
     unlockDescription: [
       unlock,
       ...(q.pressureModeAsset ? [CODING_PRESSURE_MODE_UNLOCK] : []),
-      ...(q.reviewModeAsset ? [ctx.technology === 'javascript' ? CODING_FIND_CASE_UNLOCK : CODING_REVIEW_MODE_UNLOCK] : []),
+      ...(q.reviewModeAsset ? [reviewModeUnlock(q, ctx.technology)] : []),
     ].join(' '),
     keyDecisions: buildKeyDecisions(ctx),
     rubric: buildRubric(ctx),
@@ -706,6 +708,11 @@ export const buildLockedPreviewForCoding = (
     pitfalls: buildPitfalls(ctx),
     related: buildRelatedLinks(opts.candidates, ctx.tags, 'coding', opts.tech, q.id, 6),
   };
+};
+
+const reviewModeUnlock = (q: CodingLockedPreviewQuestion, tech: string | undefined): string => {
+  if (q.reviewModeFormat === 'changes') return CODING_ASSISTANT_CHANGES_UNLOCK;
+  return tech === 'javascript' ? CODING_FIND_CASE_UNLOCK : CODING_REVIEW_MODE_UNLOCK;
 };
 
 /** The authored sample as the lock page shows it; an incomplete one shows nothing rather than half a quote. */

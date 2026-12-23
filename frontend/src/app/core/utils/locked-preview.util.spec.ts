@@ -100,6 +100,12 @@ describe('locked preview builder', () => {
       'Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion. It opens as a case: work an example by hand, mark the lines that are wrong and say why without running the code, then compare with a sample answer and fix it.',
     );
 
+    // An assistant's changes are no merge request, and their page never promises one.
+    const withChanges = buildLockedPreviewForCoding({ ...withAsset, reviewModeFormat: 'changes' }, { candidates, tech: 'react', kind: 'coding' });
+    expect(withChanges?.unlockDescription).toBe(
+      'Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion. It opens as a review of an AI assistant\'s changes: accept, fix or reject each one in writing, repair the code, then compare with a sample review.',
+    );
+
     // A framework task promises only the checks it has, even where an authored preview repeats the generic line.
     const framework = { ...q, technology: undefined };
     const unlockFor = (checkCoverage: 'none' | 'smoke' | 'full', tech: string) =>

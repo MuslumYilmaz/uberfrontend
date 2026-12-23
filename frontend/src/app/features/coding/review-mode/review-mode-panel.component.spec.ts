@@ -53,6 +53,42 @@ const FIND: ReviewModeScenario = {
   },
 };
 
+const CHANGES: ReviewModeScenario = {
+  schemaVersion: '1.0.0',
+  id: 'orders-changes',
+  title: 'Orders changes',
+  access: 'premium',
+  format: 'changes',
+  sessionMinutes: 45,
+  supportedQuestions: { react: 'react-orders-changes' },
+  mergeRequest: {
+    title: 'Three changes to the orders page',
+    description: 'The assistant answered one request.',
+    issue: { title: 'The request', requirements: ['Show the count of open orders.'] },
+    files: [],
+  },
+  changes: [
+    {
+      id: 'count',
+      title: 'Count without state',
+      note: 'The count comes from the list now.',
+      files: [{ path: 'src/App.tsx', before: 'const [count] = useState(0);\n', after: 'const count = orders.length;\n' }],
+      sample: { verdict: 'accept', reason: 'The count follows the list.', check: 'Search for every read of the old count.' },
+    },
+    {
+      id: 'sort',
+      title: 'Sort the list',
+      note: 'I also sorted the list.',
+      files: [
+        { path: 'src/App.tsx', before: 'const count = orders.length;\n', after: 'const count = orders.length;\norders.sort();\n' },
+        { path: 'src/App.test.tsx', before: "it('lists');\n", after: "it('sorts');\n" },
+      ],
+      sample: { verdict: 'reject', reason: 'Nobody asked for it.', check: 'Read the request again.', repair: 'Take the sort out.' },
+    },
+  ],
+  sampleReview: { summary: 'Keep one, take one out.', comments: [], message: 'Keep the count. Take the sort out.' },
+};
+
 describe('ReviewModePanelComponent', () => {
   let fixture: ComponentFixture<ReviewModePanelComponent>;
   let host: HTMLElement;
@@ -180,6 +216,73 @@ describe('ReviewModePanelComponent', () => {
     expect(host.textContent).toContain('The code runs now');
     expect(phases).toEqual(['compare', 'fix']);
     localStorage.removeItem(reviewDraftKey('js-debug-budget'));
+  });
+
+  it('judges an assistant\'s changes one by one, and keeps the sample verdicts for the last step', () => {
+    const questionId = 'react-orders-changes';
+    localStorage.removeItem(reviewDraftKey(questionId));
+    const renderChanges = () => {
+      fixture = TestBed.createComponent(ReviewModePanelComponent);
+      fixture.componentRef.setInput('scenario', CHANGES);
+      fixture.componentRef.setInput('questionId', questionId);
+      fixture.detectChanges();
+      host = fixture.nativeElement as HTMLElement;
+    };
+    const pills = (testId: string) => Array.from(host.querySelectorAll(`[data-testid="${testId}"] .review-mode__severity`))
+      .map((pill) => pill.textContent?.trim());
+    const judged = () => host.querySelector('[data-testid="review-mode-judged"]')?.textContent?.trim();
+    renderChanges();
+
+    expect(host.textContent).toContain('Show the count of open orders.');
+    // The first change is open for reading, the next one waits closed; each brings the assistant's note and its own diffs.
+    const change = (index: number) => host.querySelector(`[data-testid="review-mode-change-${index}"]`) as HTMLDetailsElement;
+    expect([change(0).open, change(1).open]).toEqual([true, false]);
+    expect(change(1).textContent).toContain('I also sorted the list.');
+    expect(Array.from(change(1).querySelectorAll('.review-mode__path')).map((path) => path.textContent)).toEqual(['src/App.tsx', 'src/App.test.tsx']);
+    expect(change(1).querySelectorAll('.review-mode__row--added').length).toBe(2);
+    // Both changes edit App.tsx, so each diff says which change it belongs to.
+    expect(Array.from(host.querySelectorAll('.review-mode__diff')).map((diff) => diff.getAttribute('aria-label')))
+      .toEqual(['Change 1 in src/App.tsx', 'Change 2 in src/App.tsx', 'Change 2 in src/App.test.tsx']);
+    expect(judged()).toBe('You have judged 0 of 2 changes.');
+    expect(pills('review-mode-change-0')).toEqual(['Not judged yet']);
+
+    click('review-mode-verdict-0-accept');
+    click('review-mode-verdict-1-fix');
+    // A second thought replaces the first verdict.
+    click('review-mode-verdict-1-reject');
+    type('review-mode-comment-1', 'The request never mentions an order.');
+    type('review-mode-summary', 'Take the sort out.');
+    expect(judged()).toBe('You have judged 2 of 2 changes.');
+    expect(pills('review-mode-change-1')).toEqual(['Reject']);
+    expect(host.textContent).not.toContain('Nobody asked for it.');
+    expect(readReviewDraft(questionId)?.verdicts).toEqual({ count: 'accept', sort: 'reject' });
+
+    click('review-mode-start-fixes');
+    expect(pills('review-mode-own-change-1')).toEqual(['Reject']);
+    expect(host.textContent).toContain('The request never mentions an order.');
+    expect(host.textContent).not.toContain('Nobody asked for it.');
+
+    // The step and the verdicts come back after a reload.
+    renderChanges();
+    expect(pills('review-mode-own-change-0')).toEqual(['Accept']);
+    click('review-mode-compare');
+    expect(pills('review-mode-sample-change-0')).toEqual(['Accept', 'Accept']);
+    expect(pills('review-mode-sample-change-1')).toEqual(['Reject', 'Reject']);
+    const sample = host.querySelector('[data-testid="review-mode-sample"]')?.textContent;
+    expect(sample).toContain('Nobody asked for it.');
+    expect(sample).toContain('Take the sort out.');
+    expect(host.querySelector('[data-testid="review-mode-sample-message"]')?.textContent).toBe('Keep the count. Take the sort out.');
+    localStorage.removeItem(reviewDraftKey(questionId));
+  });
+
+  it('reads only the verdicts it knows from a stored draft', () => {
+    localStorage.setItem(reviewDraftKey(QUESTION_ID), JSON.stringify({
+      open: true, startedAt: Date.now(), phase: 'review', comments: {}, summary: '', verdicts: { count: 'accept', sort: 'maybe', other: 3 },
+    }));
+    expect(readReviewDraft(QUESTION_ID)?.verdicts).toEqual({ count: 'accept' });
+    // A draft from before the verdicts, or one with something else in their place, has none.
+    localStorage.setItem(reviewDraftKey(QUESTION_ID), JSON.stringify({ open: true, startedAt: Date.now(), phase: 'review', comments: {}, summary: '' }));
+    expect(readReviewDraft(QUESTION_ID)?.verdicts).toEqual({});
   });
 
   it('restores a draft, and leaving keeps the comments for the next start', () => {

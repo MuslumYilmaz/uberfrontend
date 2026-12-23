@@ -63753,5 +63753,521 @@
       "title": "React Looping Image Carousel With Autoplay and Arrow Keys",
       "description": "Build a React image carousel that wraps at both ends, autoplays with pause on hover and focus, restarts after a move, and works from the keyboard."
     }
+  },
+  {
+    "id": "react-ai-assistant-three-changes",
+    "title": "An AI Assistant's Three Changes: Accept, Fix or Reject",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "derived-state",
+      "async",
+      "error-handling",
+      "testing",
+      "debugging"
+    ],
+    "description": {
+      "summary": "Judge the work of an AI assistant. For one request, it made three changes to a small React and TypeScript page, each with a note. For each change, decide whether you accept it, fix it or reject it, and say why. Then write one message back to the assistant, repair the code yourself and compare with a sample review. The changes were written in advance, so no assistant runs on this page.",
+      "specs": {
+        "requirements": [
+          "Start the review with the button at the end of this description. Read the request, then each change: the assistant's note and the diff. The page with all three changes runs in the preview, so you can try what the notes claim. `src/api.ts` did not change, and its comments say what the server sends.",
+          "For each change, choose accept, fix or reject, and write why and how you checked it. Then write one message back to the assistant: what to keep, what to repair and how, and what to take out.",
+          "Then repair the code in the workspace, the tests in `src/App.test.tsx` included. The page should do what the request asks, and everything that the request does not mention should work as it did before the three changes.",
+          "Leave `src/api.ts` as it is, and keep what the checks read: the classes `.order`, `.order-refusal` and `.to-pack`, the attributes `data-id` and `data-packed`, and the button labels."
+        ],
+        "expectedBehavior": [
+          "An order shows as packed as soon as it is marked, and the next one can be marked at once, without waiting for the server.",
+          "When the server has answered, each order shows what the server said about it. A refused order is no longer packed and has the server's reason on its row.",
+          "The number of orders to pack always matches the list.",
+          "What the request does not mention looks and works as it did before the assistant's changes."
+        ],
+        "implementationNotes": [
+          "The server in `src/api.ts` is a stand-in. It answers after 0.8 seconds, refuses orders 1044 and 1046, and starts over on every run.",
+          "The preview does not run `src/App.test.tsx`, which uses Jest and React Testing Library. Read it as part of each change, and repair it too.",
+          "The checks cover the repaired page. Compare your verdicts and your message with the sample review."
+        ],
+        "techFocus": [
+          "Judging generated code against a request",
+          "Optimistic updates",
+          "Derived state",
+          "Reading test changes",
+          "Writing a message that gets the repair"
+        ]
+      }
+    },
+    "starterCodeHint": "Judge first: start the review on this page, read each change and write your verdicts. Then repair the code in the workspace, and leave `src/api.ts` as it is.",
+    "solutionBlock": {
+      "overview": "Keep the count, repair the way back, take the sorting out. A refused order now goes back on its own: the `catch` changes that one order on the current list, where the assistant put back a copy of the whole list from before the click. The count stays as the assistant wrote it. The sorting goes, because the request did not ask for it and the rows follow the printed pick sheet, and the test that had been rewritten expects the old order again. A new test marks two orders and refuses the first.",
+      "approaches": [
+        {
+          "title": "Judge each change against the request, then repair as little as possible",
+          "prose": "Keep the request beside each diff and ask three questions of every change. Which part of the request does it answer? What else can happen between the click and the server's answer? Which test fails without it?\n\n1. Packed at once: the click updates the current list with a state updater, which is right. The way back is not. `previousOrders` is the list as this click saw it, so a refusal also undoes every order marked since. Replace `setOrders(previousOrders)` with an update that changes only the refused order on the current list, and delete `previousOrders`.\n2. The count: `toPack` was state that held a copy of a number the server sent once. Working it out from `orders` removes the copy. Before you accept it, check in `src/api.ts` that the list holds every order of the shift.\n3. The sorting: the request did not ask for it, and the comment on `Shift` says that the orders come in the order of the printed pick sheet. Remove `rows`, render `orders` again and put the old test back.\n4. Add the missing test: mark 1044, mark 1043 while 1044 is still waiting, refuse 1044, and expect 1043 to stay packed. It fails on the assistant's code and passes on the repaired code.\n\nIn an interview, say the verdict first and then the case that proves it: \"I would fix this one. Mark two orders and let the server refuse the first: the second goes back too.\" The message to the assistant has the same parts, plus the test that proves the repair and what to leave alone."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Trusting \"all tests pass\": the new test marks one order, and an old test was rewritten to fit the new order.",
+          "Turning the buttons off during a save hides the problem and makes the desk wait again.",
+          "Loading the list again after a refusal loses an order that was marked while that request was running.",
+          "Rejecting the count because it deletes code: the deleted state was the copy that went out of date."
+        ],
+        "techniques": [
+          "Undo an optimistic update on the current state, and change only the item the server refused.",
+          "Work a value out from state instead of storing a second copy of it.",
+          "Read the test changes first: a changed expectation is a changed behavior.",
+          "Write one message back with the place, the case that goes wrong, the test and what to leave alone."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-ai-assistant-three-changes.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-ai-assistant-three-changes"
+    },
+    "reviewModeAsset": "assets/questions/review-modes/assistant-packing-desk.v1.json",
+    "reviewModeFormat": "changes",
+    "solutionAsset": "assets/sb/react/solution/react-ai-assistant-three-changes-solution.v1.json",
+    "premiumPreview": {
+      "summary": "Judge three changes that an AI assistant made to a small React and TypeScript page: accept, fix or reject each one, write one message back, repair the code and compare with a sample review.",
+      "learningOutcomes": [
+        "Judge generated code against the request it answers.",
+        "Try an assistant's claims in the running page before you accept them.",
+        "Say why you accept, fix or reject a change.",
+        "Write one message back that gets the repair you want."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "previewSample": {
+      "label": "The assistant's note on its first change",
+      "quote": "The order now shows as packed on the click, and the call to the server follows. The update works on the current list, so quick clicks in a row are safe. If the server refuses, I put back the list from before the click and show the reason on the row. I added a test for a refused order.",
+      "note": "Would you accept it? The task has the change itself, the running page and two more changes to judge."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-23",
+    "seo": {
+      "title": "Review an AI Assistant's Code Changes in React",
+      "description": "Judge three changes an AI assistant made to a small React page. Accept, fix or reject each one, repair the code, then compare with a sample review."
+    },
+    "frameworkTests": [
+      {
+        "id": "three-changes-each-answer",
+        "name": "Each order ends the way the server answered for it",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".order",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "5 to pack"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1044"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1044\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1045"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1045\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "3 to pack"
+          },
+          {
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1043"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".order[data-id=\"1044\"] .order-refusal",
+            "text": "One item is out of stock.",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1044\"]",
+            "attribute": "data-packed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1045\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1043\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "3 to pack"
+          },
+          {
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1047"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1047\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "2 to pack"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".order-refusal:not(:empty)",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1046"
+            }
+          },
+          {
+            "type": "wait",
+            "durationMs": 875
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1043\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1044\"]",
+            "attribute": "data-packed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1045\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1047\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".order[data-id=\"1046\"][data-packed=\"false\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "2 to pack"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".order[data-packed=\"true\"] .order-refusal:not(:empty)",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "three-changes-two-refusals",
+        "name": "Refused orders go back, each with its own reason, and can be marked again",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".order",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1044"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1046"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "3 to pack"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".order[data-id=\"1046\"] .order-refusal",
+            "text": "The address has no postcode.",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1046\"]",
+            "attribute": "data-packed",
+            "expected": "false"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1044\"]",
+            "attribute": "data-packed",
+            "expected": "false"
+          },
+          {
+            "type": "expectText",
+            "selector": ".order[data-id=\"1044\"] .order-refusal",
+            "text": "One item is out of stock.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "5 to pack"
+          },
+          {
+            "type": "wait",
+            "durationMs": 150
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1044"
+            },
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1044"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1044\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "4 to pack"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".order[data-id=\"1044\"][data-packed=\"false\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".order[data-id=\"1044\"] .order-refusal",
+            "text": "One item is out of stock.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".to-pack",
+            "text": "5 to pack"
+          }
+        ]
+      },
+      {
+        "id": "three-changes-rest-of-the-page",
+        "name": "Every row stays where the server put it",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".order",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "1042"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "1043"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "1044"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 3,
+            "attribute": "data-id",
+            "expected": "1045"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "1046"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 5,
+            "attribute": "data-id",
+            "expected": "1047"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1043"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Mark as packed: order 1044"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "1043"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "1044"
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "1042"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "1043"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "1044"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 3,
+            "attribute": "data-id",
+            "expected": "1045"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "1046"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order",
+            "index": 5,
+            "attribute": "data-id",
+            "expected": "1047"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".order[data-id=\"1043\"]",
+            "attribute": "data-packed",
+            "expected": "true"
+          }
+        ]
+      }
+    ]
   }
 ]

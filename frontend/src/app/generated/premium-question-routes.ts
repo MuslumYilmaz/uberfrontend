@@ -125,6 +125,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/javascript/debug/js-debug-spoken-prefix-review",
   "/javascript/trivia/js-web-fundamentals-hour-hotel-booking",
   "/react/coding/react-accordion-faq",
+  "/react/coding/react-ai-assistant-three-changes",
   "/react/coding/react-battery-site-layout",
   "/react/coding/react-calculator",
   "/react/coding/react-chat-streaming-ui",

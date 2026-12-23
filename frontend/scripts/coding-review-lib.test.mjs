@@ -89,6 +89,42 @@ test('the hash reads the starter and solution assets, not only the catalog entry
   assert.equal(reordered.hash, base.hash);
 });
 
+test('an assistant\'s changes are part of the task they open on, and no other item\'s hash moves for a review mode', () => {
+  const scenarioPath = 'cdn/questions/review-modes/counter.v1.json';
+  const scenario = {
+    format: 'changes',
+    mergeRequest: { title: 'Two changes', description: 'Count the orders.' },
+    changes: [{ id: 'count', title: 'Count', note: 'Counts.', files: [], sample: { verdict: 'fix', reason: 'Counts twice.' } }],
+    sampleReview: { summary: 'Repair it.', message: 'Count once.' },
+  };
+  const read = (edit = {}) => repo(catalogFiles([], { [scenarioPath]: JSON.stringify({ ...scenario, ...edit }) }));
+  const item = reactItem({ reviewModeAsset: 'assets/questions/review-modes/counter.v1.json', reviewModeFormat: 'changes' });
+  const base = itemHashes(item, read());
+
+  // The note and the diffs are what a solver reads; the sample verdict is what a solution is judged by.
+  const note = itemHashes(item, read({ changes: [{ ...scenario.changes[0], note: 'Counts the open ones.' }] }));
+  assert.notEqual(note.pageHash, base.pageHash);
+  assert.equal(note.checksHash, base.checksHash);
+  const verdict = itemHashes(item, read({ changes: [{ ...scenario.changes[0], sample: { verdict: 'reject', reason: 'Counts twice.' } }] }));
+  assert.equal(verdict.pageHash, base.pageHash);
+  assert.notEqual(verdict.checksHash, base.checksHash);
+  // Sample prose is prose, as a solution's write-up is.
+  const prose = itemHashes(item, read({ changes: [{ ...scenario.changes[0], sample: { verdict: 'fix', reason: 'It counts an order twice.' } }] }));
+  assert.deepEqual(prose, base);
+
+  // A merge request review shows its code in the starter, so its record stays with the hash it was written for.
+  const review = reactItem({ reviewModeAsset: item.reviewModeAsset });
+  assert.deepEqual(itemHashes(review, read()), itemHashes(reactItem(), read()));
+
+  const files = (edit) => catalogFiles([item], { [scenarioPath]: JSON.stringify({ ...scenario, ...edit }) });
+  const changed = findChangedItems({
+    readBase: repo(files({})),
+    readHead: repo(files({ mergeRequest: { title: 'Two changes', description: 'Count the open orders.' } })),
+    changedPaths: [scenarioPath],
+  });
+  assert.deepEqual(changed.map((entry) => entry.id), ['react-counter']);
+});
+
 test('the push gate lists new items and items whose content changed, and nothing else', () => {
   const other = reactItem({ id: 'react-other', sdk: undefined, solutionAsset: undefined });
   const removed = reactItem({ id: 'react-removed', sdk: undefined, solutionAsset: undefined });

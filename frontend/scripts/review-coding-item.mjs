@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import {
   RULE_IDS,
   assetSourcePath,
+  assistantChanges,
   formatRecord,
   itemHashes,
   openReviewRules,
@@ -259,9 +260,43 @@ function checkTargets(checks) {
   return [...seen];
 }
 
-function describeItem(entry, surface) {
+/** The request an assistant was given and each of its changes, as a reader sees them before writing a verdict. */
+async function renderAssistantChanges(scenario) {
+  const { loadTsModule } = await import('./load-ts-module.mjs');
+  const { diffLines, foldUnchanged } = loadTsModule(path.join(frontendRoot, 'src/app/core/utils/line-diff.util.ts'));
+  const sign = { same: ' ', added: '+', removed: '-' };
+  const diff = (file) => foldUnchanged(diffLines(file.before, file.after))
+    .map((row) => (row.kind === 'gap' ? `@@ ${row.lines} unchanged lines @@` : `${sign[row.kind]}${row.text}`)).join('\n');
+  const { mergeRequest: request, changes } = scenario;
+  return [
+    `## What the assistant was asked\n${request.description}\n\n${request.issue.title}:\n${renderValue(request.issue.requirements)}`,
+    '## The assistant\'s changes\nThe starter holds all of them. The reader accepts, fixes or rejects each one in writing and sends one message back before the workspace opens.',
+    ...changes.map((change, index) => [
+      `### Change ${index + 1}: ${change.title}`,
+      `The assistant's note: ${change.note}`,
+      ...change.files.map((file) => `File: ${file.path}\n${fence('diff', diff(file))}`),
+    ].join('\n\n')),
+  ].join('\n\n');
+}
+
+/** The sample verdicts and message, which the page shows only after the repair; for the reviewer, never for a solver. */
+const renderSampleReview = ({ changes, sampleReview }) => [
+  '## Sample review (the page shows it after the repair)',
+  sampleReview.summary,
+  ...changes.map((change, index) => [
+    `${index + 1}. ${change.title}: ${change.sample.verdict}. ${change.sample.reason}`,
+    `How to find it: ${change.sample.check}`,
+    ...(change.sample.repair ? [`What to do: ${change.sample.repair}`] : []),
+  ].join('\n')),
+  `Message back to the assistant: ${sampleReview.message}`,
+  'Judge these too: report a wrong verdict, reason or repair as a finding under B3, and page text that gives a verdict away under B2.',
+  'The checks are off while the reader judges the changes, and their names are on the page only after a run. A visitor without Premium reads the first name; the others are blurred.',
+].join('\n\n');
+
+async function describeItem(entry, surface) {
   const { item } = entry;
-  const page = [`# ${item.title}`, renderDescription(item.description)];
+  const scenario = assistantChanges(item, readWorkingTree);
+  const page = [`# ${item.title}`, renderDescription(item.description), ...(scenario ? [await renderAssistantChanges(scenario)] : [])];
   let starter;
   if (surface === 'js') {
     starter = { 'solution.js': item.starterCode };
@@ -275,7 +310,7 @@ function describeItem(entry, surface) {
     const targets = checkTargets(item.frameworkTests).map((target) => `\`${target}\``).join(', ');
     page.push(`## Checks the page lists\n${item.frameworkTests.map((check) => `- ${check.name}`).join('\n')}${targets ? `\n\nElements the checks find: ${targets}` : ''}`);
   }
-  return { pageText: page.join('\n\n'), starter };
+  return { pageText: page.join('\n\n'), starter, sampleReview: scenario ? renderSampleReview(scenario) : null };
 }
 
 function referenceCandidates(entry, surface) {
@@ -395,6 +430,7 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
     `## Catalog metadata (for B5)\nDifficulty: ${entry.item.difficulty ?? 'not set'}. Estimated minutes: ${entry.item.estimatedMinutes ?? 'not set, so the site uses the default for the difficulty (easy 15, intermediate 30, hard 45)'}.`,
     `## Starter\n${renderFiles(described.starter)}`,
     `## Reference solution\n${references.map(({ candidate }) => `### ${candidate.label}\n${renderFiles(candidate.files ?? {})}`).join('\n\n')}`,
+    ...(described.sampleReview ? [described.sampleReview] : []),
     checks,
     `## What already ran through the real checks\n${ran.join('\n')}`,
     [
@@ -624,7 +660,7 @@ async function main() {
   const statePath = path.join(workDir, 'state.json');
   const previous = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : null;
   const samePage = previous?.pageHash === hashes.pageHash;
-  const described = describeItem(entry, surface);
+  const described = await describeItem(entry, surface);
   const defaultPath = answerPath(entry, surface);
   const run = (candidates, runName) => (surface === 'js'
     ? runJsCandidates(entry, candidates, workDir)

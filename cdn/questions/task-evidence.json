@@ -9904,6 +9904,17 @@
         "to": "2025-06"
       }
     },
+    "react/react-ai-assistant-three-changes": {
+      "checks": {
+        "count": 3,
+        "first": "Each order ends the way the server answered for it"
+      },
+      "approaches": [
+        "Judge each change against the request, then repair as little as possible"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,

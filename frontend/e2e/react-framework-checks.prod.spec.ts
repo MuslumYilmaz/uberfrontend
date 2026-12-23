@@ -209,6 +209,10 @@ const REVIEW_SOLUTION = readCanonicalFiles(
 // The fixes live in the component and its stylesheet; the spec is reviewed, not run.
 const REVIEW_FIXES = { 'src/App.vue': REVIEW_SOLUTION['src/App.vue'], 'src/App.css': REVIEW_SOLUTION['src/App.css'] };
 
+const ASSISTANT_CHANGES_SOLUTION = readCanonicalFiles(
+  '../cdn/sb/react/solution/react-ai-assistant-three-changes-solution.v1.json',
+);
+
 const DEBOUNCE_PRESSURE_SOLUTIONS = {
   react: readCanonicalFiles(
     '../cdn/sb/react/solution/react-debounced-search-pressure-solution.v1.json',
@@ -2554,6 +2558,89 @@ test.describe('Framework checks against the production SSR build', () => {
     await expect(panel).toHaveCount(0);
     await expect(page.getByTestId('question-title')).toBeVisible();
     await expect(page.getByTestId('review-mode-entry')).toBeVisible();
+  });
+
+  test('An AI assistant\'s changes are judged in writing, repaired in the workspace and compared with the sample', async ({
+    page,
+    baseURL,
+  }) => {
+    if (!baseURL) throw new Error('Playwright baseURL is required for the premium review test');
+    await seedPremiumSession(page, baseURL);
+    await page.goto('/react/coding/react-ai-assistant-three-changes');
+    await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+    await waitForFrameworkPreview(page, '.order');
+    await expect(page.getByTestId('review-mode-entry')).toContainText('Judge the changes, then repair the code');
+    // The finished page would give the verdicts away, so this task does not offer it.
+    await expect(page.getByRole('button', { name: 'Preview what you need to build' })).toHaveCount(0);
+
+    // The card sits under the task's text; the review still opens at its top, and so does each step.
+    const scrolled = () => page.locator('.coding-description-content').evaluate((element) => element.scrollTop);
+    await page.getByTestId('review-mode-entry').scrollIntoViewIfNeeded();
+    expect(await scrolled()).toBeGreaterThan(0);
+    await page.getByTestId('review-mode-start').click();
+    const panel = page.getByTestId('review-mode-panel');
+    await expect(panel.getByRole('heading', { level: 1 })).toHaveText('Three changes to the packing desk');
+    expect(await scrolled()).toBe(0);
+    await expect(page.getByTestId('review-mode-timer')).toHaveText('45 of 45 min left');
+    const solutionTab = page.getByTestId('coding-solution-tab').filter({ visible: true });
+    await expect(page.getByTestId('framework-run-checks')).toBeDisabled();
+    await expect(page.getByTestId('framework-rehearsal-clock')).toHaveText('Judge the changes first');
+    await expect(solutionTab).toBeDisabled();
+
+    // While the verdicts are written, the page with the three changes still runs: a refused order takes back the one after it.
+    // Both clicks go out from one script, so a slow machine cannot put the server's answer between them.
+    const preview = livePreview(page);
+    await preview.locator('.orders').evaluate(async (list) => {
+      for (const id of ['1044', '1045']) {
+        list.querySelector<HTMLButtonElement>(`[data-id="${id}"] button`)!.click();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+    });
+    await expect(preview.locator('.order[data-id="1044"] .order-refusal')).toContainText('One item is out of stock.');
+    await expect(preview.locator('.order[data-id="1045"]')).toHaveAttribute('data-packed', 'false');
+
+    // The first change is open and the others open on their title; nothing on the panel gives a verdict away.
+    await expect(page.getByTestId('review-mode-change-0')).toContainText('setOrders(previousOrders);');
+    await page.getByTestId('review-mode-verdict-0-fix').check();
+    await page.getByTestId('review-mode-comment-0').fill('A refusal puts the whole list back: mark 1044, then 1045.');
+    for (const [index, verdict] of [[1, 'accept'], [2, 'reject']] as const) {
+      const change = page.getByTestId(`review-mode-change-${index}`);
+      await change.locator('summary').click();
+      await page.getByTestId(`review-mode-verdict-${index}-${verdict}`).check();
+    }
+    await expect(page.getByTestId('review-mode-judged')).toHaveText('You have judged 3 of 3 changes.');
+    await expect(panel).not.toContainText('A sample review');
+    await page.getByTestId('review-mode-summary').fill('Keep the count, repair the way back, take the sorting out.');
+    await expectNoHorizontalOverflow(page);
+
+    // The verdicts stay on this device and come back after a reload.
+    await page.reload();
+    await expect(page.getByTestId('review-mode-judged')).toHaveText('You have judged 3 of 3 changes.', { timeout: 30_000 });
+    await expect(page.getByTestId('review-mode-verdict-0-fix')).toBeChecked();
+    await expect(page.getByTestId('review-mode-summary')).toHaveValue('Keep the count, repair the way back, take the sorting out.');
+
+    await page.getByTestId('review-mode-start-fixes').click();
+    await expect(page.getByTestId('review-mode-own-change-2').locator('.review-mode__severity')).toHaveText('Reject');
+    expect(await scrolled()).toBe(0);
+    await expect(solutionTab).toBeDisabled();
+    await waitForFrameworkPreview(page, '.order');
+    const starter = await runChecks(page, 3);
+    await expect(starter.locator('.framework-check-results__summary')).toHaveText('0/3 passed');
+    await loadCanonicalBundle(page, { 'src/App.tsx': ASSISTANT_CHANGES_SOLUTION['src/App.tsx'] });
+    await rebuildPreview(page, '.order');
+    const repaired = await runChecks(page, 3);
+    await expect(repaired.locator('.framework-check-results__summary')).toHaveText('3/3 passed');
+    await dismissPostPassPrompt(page);
+
+    await page.getByTestId('review-mode-compare').click();
+    await expect(solutionTab).toBeEnabled();
+    const sample = page.getByTestId('review-mode-sample');
+    for (const [index, verdict] of ['Fix', 'Accept', 'Reject'].entries()) {
+      await expect(sample.getByTestId(`review-mode-sample-change-${index}`).locator('.review-mode__severity')).toHaveText([verdict, verdict]);
+    }
+    await expect(sample).toContainText('A refusal puts the whole list back: mark 1044, then 1045.');
+    await expect(sample.getByTestId('review-mode-sample-message')).toContainText('Put back only the refused order');
+    await expectNoHorizontalOverflow(page);
   });
 
   for (const framework of ['angular', 'vue'] as const) {

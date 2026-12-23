@@ -17,9 +17,18 @@ export const assetSourcePath = (asset) => `cdn/${String(asset).replace(/^\/?asse
 
 const CATALOG_PATH_RE = /^cdn\/questions\/[^/]+\/(?:coding|debug)\.json$/;
 
-/** Whether a changed path can change an item's hash: a catalog, a sandbox asset or a pressure mode. */
+/** Whether a changed path can change an item's hash: a catalog, a sandbox asset, a pressure mode or a review mode. */
 export function isReviewRelevantPath(filePath) {
-  return CATALOG_PATH_RE.test(filePath) || filePath.startsWith('cdn/sb/') || filePath.startsWith('cdn/questions/pressure-modes/');
+  return CATALOG_PATH_RE.test(filePath) || filePath.startsWith('cdn/sb/') || filePath.startsWith('cdn/questions/pressure-modes/')
+    || filePath.startsWith('cdn/questions/review-modes/');
+}
+
+/**
+ * The scenario of a task that opens on an AI assistant's changes, or null. The request and the changes are the task
+ * itself there. The other review formats read code the page already shows, so their hashes leave the scenario out.
+ */
+export function assistantChanges(item, readText) {
+  return item?.reviewModeFormat === 'changes' ? parseAsset(readText(assetSourcePath(item.reviewModeAsset))) : null;
 }
 
 function canonical(value) {
@@ -44,12 +53,14 @@ function parseAsset(text) {
 
 /** The asset files an item's hash reads, as repo paths. */
 export function assetSourcePaths(item) {
-  return [item?.sdk?.asset, item?.solutionAsset, item?.pressureModeAsset].filter(Boolean).map(assetSourcePath);
+  const scenario = item?.reviewModeFormat === 'changes' ? item.reviewModeAsset : null;
+  return [item?.sdk?.asset, item?.solutionAsset, item?.pressureModeAsset, scenario].filter(Boolean).map(assetSourcePath);
 }
 
 /** What a solver sees (`page`) and what a solution is judged by (`checks`). Everything else is left out. */
 export function hashParts(item, readText) {
   const asset = (ref) => (ref ? { ref, content: parseAsset(readText(assetSourcePath(ref))) } : null);
+  const scenario = assistantChanges(item, readText);
   const page = {
     title: item.title ?? null,
     description: item.description ?? null,
@@ -58,6 +69,8 @@ export function hashParts(item, readText) {
     starterAsset: asset(item.sdk?.asset),
     starterHtml: item.web?.starterHtml ?? null,
     starterCss: item.web?.starterCss ?? null,
+    // Only a task with such changes has the key, so every other item keeps the hash its record holds.
+    ...(scenario ? { request: scenario.mergeRequest, changes: scenario.changes?.map(({ sample, ...shown }) => shown) } : {}),
   };
   const checks = {
     tests: item.tests ?? null,
@@ -73,6 +86,7 @@ export function hashParts(item, readText) {
     solutionHtml: item.webSolutionHtml ?? null,
     solutionCss: item.webSolutionCss ?? null,
     pressureMode: asset(item.pressureModeAsset),
+    ...(scenario ? { verdicts: scenario.changes?.map((change) => change.sample?.verdict) } : {}),
   };
   return { page, checks };
 }

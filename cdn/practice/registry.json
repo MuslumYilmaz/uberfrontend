@@ -9379,6 +9379,30 @@
     "assetRef": "questions/javascript/trivia.json#js-axios-vs-ajax-fetch-xhr"
   },
   {
+    "id": "react-ai-assistant-three-changes",
+    "family": "question",
+    "title": "An AI Assistant's Three Changes: Accept, Fix or Reject",
+    "route": "/react/coding/react-ai-assistant-three-changes",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Judge three changes that an AI assistant made to a small React and TypeScript page: accept, fix or reject each one, write one message back, repair the code and compare with a sample review.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "derived-state",
+      "async",
+      "error-handling",
+      "testing",
+      "debugging"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-ai-assistant-three-changes"
+  },
+  {
     "id": "react-article-translations-editor",
     "family": "question",
     "title": "Article Translations Editor: Missing Languages, Progress and Validation",
