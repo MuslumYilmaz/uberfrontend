@@ -173,7 +173,7 @@ function assertFrameworkCssFormatting() {
       canonicalRoot: path.join(repoRoot, 'cdn', 'sb'),
       mirrorRoot: path.join(repoRoot, 'frontend', 'src', 'assets', 'sb'),
     }),
-    { assets: 345, cssSources: 417, changedAssets: 0, changedCssSources: 0 },
+    { assets: 347, cssSources: 419, changedAssets: 0, changedCssSources: 0 },
     'The full framework CSS corpus must stay canonical and exactly mirrored'
   );
 }
@@ -6776,6 +6776,26 @@ assert.match(fileCode(changesStarter, 'src/App.tsx'), /setOrders\(previousOrders
 assert.match(fileCode(changesStarter, 'src/App.tsx'), /\.sort\(/);
 assert.doesNotMatch(fileCode(changesSolution, 'src/App.tsx'), /previousOrders|\.sort\(/);
 assert.equal(fileCode(changesSolution, 'src/api.ts'), fileCode(changesStarter, 'src/api.ts'), 'the stand-in server is not part of the repair');
+
+// The feature flag task is solved in src/flags.tsx alone: every other file is the same in the starter and the solution,
+// and the walkthrough explains that file.
+const flagQuestion = json('cdn/questions/react/coding.json').find((entry) => entry.id === 'react-feature-flag-component');
+assert.ok(flagQuestion);
+assert.equal(flagQuestion.access, 'premium');
+assert.equal(flagQuestion.sdk.openFile, '/src/flags.tsx');
+const flagStarter = json('cdn/sb/react/question/react-feature-flag-component.v1.json');
+const flagSolution = json('cdn/sb/react/solution/react-feature-flag-component-solution.v1.json');
+assert.deepEqual(
+  Object.keys(flagSolution.files).filter((file) => flagSolution.files[file] !== flagStarter.files[file]),
+  ['src/flags.tsx'],
+  'the feature flag solution changes only the file the task is solved in'
+);
+const flagGraph = json(`cdn/${flagQuestion.decisionGraphAsset.replace(/^assets\//, '')}`).variants.approach1;
+assert.equal(flagGraph.code, fileCode(flagSolution, 'src/flags.tsx'), 'the feature flag walkthrough must mirror the solution');
+const flagLines = flagGraph.code.split('\n');
+for (const { id, anchor } of flagGraph.nodes) {
+  assert.ok(flagLines.slice(anchor.lineStart - 1, anchor.lineEnd).join('\n').includes(anchor.snippet), `${id}: the feature flag anchor must contain its snippet`);
+}
 
 // Every HTML/CSS task is checked on its preview: two checks or more, with ids of their own and steps the check runner
 // knows. e2e/web-catalog-checks.prod.spec.ts proves them: the official solution passes every check and the starter

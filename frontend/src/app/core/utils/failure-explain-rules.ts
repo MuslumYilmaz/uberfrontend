@@ -11874,6 +11874,112 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-feature-flag-component-by-value',
+    questionId: 'react-feature-flag-component',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ["until a flag's own answer is in"]),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-by-value',
+      title: 'Give each state its own output',
+      why: buildProgressAwareWhy(snapshot, 'This check reads Passengers and Payment while they wait, and again after their answers, which come at different times.'),
+      actions: [
+        'Name every state a Flag can be in, from the first render on, and what the page should show in each.',
+        'seat-picker answers after 0.4 seconds and split-payment after 1.6. When the seat buttons appear, Payment should still show its placeholder.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-one-request',
+    questionId: 'react-feature-flag-component',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one request per flag']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-one-request',
+      title: 'Find out who asks, and when',
+      why: buildProgressAwareWhy(snapshot, 'This check counts the lines of the request list while the page loads, while the summary opens during a request, and after it opens again.'),
+      actions: [
+        'Run the preview and read the request list: each flag should be there once.',
+        'Three passengers appear in the same moment. What can the second one know about the request of the first?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-failed-request',
+    questionId: 'react-feature-flag-component',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['after a failed request']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-failed-request',
+      title: 'Follow bike-spaces from the failure to the second answer',
+      why: buildProgressAwareWhy(snapshot, 'This check waits for the failed request, opens the trip summary, closes it before the second answer comes, and then reads Bikes.'),
+      actions: [
+        'After the failure, open the summary and watch the request list: it should grow by one line, not by none and not by several.',
+        'Close the summary while that line says waiting, and see whether Bikes still gets the answer.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-override-everywhere',
+    questionId: 'react-feature-flag-component',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['in every place of its own flag']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-override-everywhere',
+      title: 'Follow one override across the page',
+      why: buildProgressAwareWhy(snapshot, 'This check overrides two flags while the summary is open, opens the summary again, and then goes back to Server value.'),
+      actions: [
+        'With the summary open, set seat-picker to Off. Four places should change in the same moment, and Payment should not.',
+        'Go back to Server value and compare the request list before and after.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-override-early',
+    questionId: 'react-feature-flag-component',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['before the answer or after a failure']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-override-early',
+      title: 'Set an override while the page is still loading',
+      why: buildProgressAwareWhy(snapshot, 'This check sets split-payment to On before its answer is in, waits for that answer, and goes back to Server value. It also overrides bike-spaces after its request failed.'),
+      actions: [
+        'Set split-payment to On right after the preview starts, and watch Payment when the request list says off.',
+        'List every line in your code that can change what a Flag shows, and what each one does while an override is set.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feature-flag-component-default',
+    questionId: 'react-feature-flag-component',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feature-flag-component-default',
+      title: 'Start with one flag in one place',
+      why: buildProgressAwareWhy(snapshot, 'The checks begin by waiting for a flag to show its answer, so they all fail until a Flag follows the server.'),
+      actions: [
+        'Make Payment follow split-payment: the placeholder first, then the right version.',
+        'Then look at seat-picker, which three passengers use at the same time, and read the request list.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

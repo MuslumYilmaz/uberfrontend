@@ -9876,6 +9876,31 @@
     "assetRef": "questions/react/coding.json#react-watchlist-change-request"
   },
   {
+    "id": "react-feature-flag-component",
+    "family": "question",
+    "title": "Feature Flag Component: One Request per Flag, Failures and Overrides",
+    "route": "/react/coding/react-feature-flag-component",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a feature flag component for a small React and TypeScript page: show the new or the old version of a part by its flag, share one request between all places, handle a failed request and add overrides for development.",
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "components",
+      "async",
+      "api-calls",
+      "caching",
+      "loading-states",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-feature-flag-component"
+  },
+  {
     "id": "react-file-explorer",
     "family": "question",
     "title": "File Explorer Tree with Keyboard Navigation",

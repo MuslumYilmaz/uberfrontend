@@ -64269,5 +64269,551 @@
         ]
       }
     ]
+  },
+  {
+    "id": "react-feature-flag-component",
+    "title": "Feature Flag Component: One Request per Flag, Failures and Overrides",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "typescript",
+      "hooks",
+      "components",
+      "async",
+      "api-calls",
+      "caching",
+      "loading-states",
+      "error-handling"
+    ],
+    "description": {
+      "summary": "Write the component that shows a part of a page by the value of a feature flag. The page is a small trip page in React and TypeScript with three flags, each used in more than one place, and a flag service that takes its time and can fail. Make `Flag` follow the server, ask once per flag however many places need it, keep the page usable when a request fails, and let a developer override a flag.",
+      "specs": {
+        "requirements": [
+          "Work in `src/flags.tsx`, where `Flag` and `setOverride` have no logic yet. The rest is given: `src/api.ts` stands in for the flag service, `src/App.tsx` is the trip page, which already puts each new part inside a `Flag`, and `src/DevPanel.tsx` has a switch for each flag and lists every request the service received. Read the comments in `src/api.ts` first. You may add files, hooks or a provider, and change how the given files call your code, as long as the texts and class names on the page stay the same.",
+          "Task 1, the value: `Flag` asks the service for its flag and shows its children when the flag is on and `fallback` when it is off. Until it knows, it shows `placeholder`. Each flag shows as soon as its own answer is in, without waiting for the others.",
+          "Task 2, one request: three passengers use `seat-picker` at the same time, and the trip summary uses every flag once more when someone opens it. Send one request per flag and let every place share it, also a place that appears while the request is still running. A place that appears after the answer shows the right version at once.",
+          "Task 3, a failed request: show `fallback`, so that nobody looks at a placeholder forever. A failure only counts for now: when another place that needs the flag appears, ask the service again, once. Every place then follows the new answer, even if the place that asked has gone in the meantime.",
+          "Task 4, overrides: `setOverride(name, true)` or `setOverride(name, false)` decides that flag on this page, at once and in every place, whether the server has answered, has failed or is still busy. `setOverride(name, null)` gives the flag back to the server. If the answer is already here, show it without a new request."
+        ],
+        "expectedBehavior": [
+          "On load, every place shows a grey placeholder. After 0.4 seconds the passengers get `Choose a seat`. After 1 second `Bikes` shows `Call us to bring a bike`, because that request failed. After 1.6 seconds `Payment` shows `Pay €84.00`. The request list has three lines, one per flag.",
+          "Opening the trip summary shows `Yours to choose` and `One card` at once. It adds one request, for `bike-spaces`, and a second later `Bikes` offers `Add a bike space` and the summary says `Booked online`.",
+          "With `seat-picker` set to Off, all three passengers see `Seat given at check-in` and the summary says `Given at check-in`. Back on Server value, the seat buttons return and the request list has not grown."
+        ],
+        "implementationNotes": [
+          "The preview runs React 18 without StrictMode. Every run starts with an empty request list, and the first request for `bike-spaces` fails while later ones work.",
+          "Two details are up to you: what a place shows while a failed flag is asked for again, `fallback` or `placeholder`, and whether taking the override off a failed flag asks again or goes back to `fallback`.",
+          "The checks open and close the trip summary, change the switches in the development panel, and read the page and the request list."
+        ],
+        "techFocus": [
+          "A component and a hook around a feature flag",
+          "Sharing one request between components",
+          "Loading, off and failed as different states",
+          "Overrides for development"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "What the page knows about its flags lives in one small store outside React: the answers, the overrides, the requests that are running and the flags that failed. `useFlag` asks for its flag and follows the store, so three passengers and a summary share one request and one answer. An override sits beside the answer and wins when the flag is read, so taking it off needs no request. A failure leaves no answer: the flag counts as off for now, and the next place that needs it asks again.",
+      "approaches": [
+        {
+          "title": "One store for all flags and one hook that reads it",
+          "prose": "1. The store is four small collections and a set of listeners at the top of `src/flags.tsx`. Every place reads the same ones, and a summary that closes takes nothing with it.\n2. `load(name)` returns at once when the answer is here or a request is running. That line turns four places into one request, also when the summary opens halfway through. The name goes into `running` before the first `await`, so three places that appear together all see it.\n3. A failure adds the name to `failed` and nothing to `answers`. The flag reads as off, and because there is no answer, the next place that calls `load` sends a request. Nothing asks again by itself, so a service that is down does not get a request per render.\n4. `read(name)` decides what a place shows: the override first, then the answer, then off after a failure, then waiting. It uses `??` and not `||`, because an override of `false` is a value.\n5. `useFlag` reads through `useSyncExternalStore` and asks in an effect. A place that appears after the answer already has it in its first render.\n6. `setOverride` only writes to `overrides`. An answer that arrives later still goes to `answers`, so Server value has something to go back to.\n\n**Follow-ups an interviewer asks**\n- How long is an answer good? Keep the time beside it. When it is older than, say, five minutes, ask again while the places keep the old value. Without that, switching a feature off never reaches a tab that stays open.\n- All flags in one request? Fewer round trips, but one failure now hits every flag, and the page waits for flags it may never show.\n- What would you measure? How long placeholders stay on screen, the share of flag requests that fail, and how far the layout moves when an answer comes in.\n- Sharing it between apps: export a `createFlags(fetchFlag)` that returns `Flag` and `setOverride`. Each app passes its own request, and a test passes one that answers at once.\n- Overrides that survive a reload: keep them in `localStorage` or read them from the URL, and leave the panel out of production builds.\n- Can a flag protect something? No. It decides what is drawn, so the server still has to refuse what a visitor may not do."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "A hook that fetches in every component looks right on the screen and sends one request per place.",
+          "A cache that holds only promises keeps the rejected one too, and the flag then stays off until the next reload.",
+          "Writing an override over the server's answer leaves Server value with nothing to go back to.",
+          "Dropping the answer when the component that asked is gone. The other places are still waiting for it."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-feature-flag-component.v1.json",
+      "openFile": "/src/flags.tsx",
+      "storageKey": "v2:ui:react:react-feature-flag-component"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-feature-flag-component-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-feature-flag-component.v1.json",
+    "premiumPreview": {
+      "summary": "Write a feature flag component for a small React and TypeScript page: show the new or the old version of a part by its flag, share one request between all places, handle a failed request and add overrides for development.",
+      "learningOutcomes": [
+        "Tell waiting, off and failed apart, and decide what each one shows.",
+        "Share one request between components, also with one that appears while it runs.",
+        "Recover from a failed request without asking again on every render.",
+        "Keep a development override beside the server's answer instead of over it."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-23",
+    "seo": {
+      "title": "React Feature Flag Component: One Request and Overrides",
+      "description": "Build a feature flag component in React and TypeScript: one shared request per flag, a fallback when the service fails, and overrides for development."
+    },
+    "frameworkTests": [
+      {
+        "id": "flag-by-value",
+        "name": "Shows the placeholder until a flag's own answer is in, then the new version when it is on and today's version when it is off",
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".passengers .placeholder",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".payment .placeholder",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-pick",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-auto",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".seat-pick",
+            "count": 3,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".passengers .placeholder",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-auto",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".payment .placeholder",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-full",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".pay-full",
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".payment .placeholder",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "id": "flag-one-request",
+        "name": "Sends one request per flag, also for the places that appear while it runs or after its answer",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".seat-pick",
+            "count": 3,
+            "timeoutMs": 1500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"seat-picker\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-seats",
+            "text": "Yours to choose",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".sum-payment .placeholder",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"split-payment\"]",
+            "count": 1
+          },
+          {
+            "type": "waitForText",
+            "selector": ".sum-payment",
+            "text": "One card",
+            "match": "equals",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-full",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".summary",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-seats",
+            "text": "Yours to choose",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-payment",
+            "text": "One card",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"seat-picker\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"split-payment\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "flag-failed-request",
+        "name": "Shows today's version after a failed request, asks again when another place needs the flag, and follows that answer in every place",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".request[data-flag=\"bike-spaces\"][data-answer=\"failed\"]",
+            "count": 1,
+            "timeoutMs": 2500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".bike-call",
+            "count": 1,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bikes .placeholder",
+            "count": 0
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"bike-spaces\"]",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".request[data-flag=\"bike-spaces\"]",
+            "count": 2,
+            "timeoutMs": 500
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".summary",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".bike-add",
+            "count": 1,
+            "timeoutMs": 2500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bike-call",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-bikes",
+            "text": "Booked online",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"bike-spaces\"]",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "flag-override-everywhere",
+        "name": "An override wins at once in every place of its own flag, and the server's answer comes back without a new request",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".request[data-flag=\"split-payment\"][data-answer=\"off\"]",
+            "count": 1,
+            "timeoutMs": 2500
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"split-payment\"]",
+            "value": "on"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-payment",
+            "text": "Up to three cards",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"seat-picker\"]",
+            "value": "off"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-auto",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-pick",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-seats",
+            "text": "Given at check-in",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-seats",
+            "text": "Given at check-in",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"seat-picker\"]",
+            "value": "server"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-pick",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": ".seat-auto",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-seats",
+            "text": "Yours to choose",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"split-payment\"]",
+            "value": "server"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-full",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".sum-payment",
+            "text": "One card",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"seat-picker\"]",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"split-payment\"]",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "flag-override-early",
+        "name": "An override shows before the answer or after a failure, and still wins when the answer arrives",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".request[data-flag=\"split-payment\"]",
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "wait",
+            "durationMs": 150
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"split-payment\"]",
+            "value": "on"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".payment .placeholder",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".bike-call",
+            "count": 1,
+            "timeoutMs": 2500
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"bike-spaces\"]",
+            "value": "on"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bike-add",
+            "count": 1
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".request[data-flag=\"split-payment\"][data-answer=\"off\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-full",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"split-payment\"]",
+            "value": "server"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-full",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"split-payment\"]",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"bike-spaces\"]",
+            "value": "server"
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".bikes .placeholder",
+            "count": 0,
+            "timeoutMs": 2500
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T12:29:36.181Z",
+  "generatedAt": "2026-12-23T18:53:42.141Z",
   "entries": [
     {
       "tech": "angular",
@@ -2742,6 +2742,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-event-log-design-spec",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-feature-flag-component",
       "file": "react/coding.json"
     },
     {

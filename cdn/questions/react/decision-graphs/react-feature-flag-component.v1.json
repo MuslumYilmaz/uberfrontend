@@ -1,0 +1,97 @@
+{
+  "questionId": "react-feature-flag-component",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useSyncExternalStore } from 'react';\nimport { fetchFlag, type FlagName } from './api';\n\nexport interface FlagProps {\n  name: FlagName;\n  /** The new version of this part of the page, for when the flag is on. */\n  children: React.ReactNode;\n  /** Today's version, for when it is off. */\n  fallback?: React.ReactNode;\n  /** Holds the place until there is something to show. */\n  placeholder?: React.ReactNode;\n}\n\ntype FlagState = 'waiting' | 'on' | 'off';\n\n// What the page knows about its flags. It lives outside React, so every place shares it, and places come and go\n// without losing it.\nconst answers = new Map<FlagName, boolean>();\nconst overrides = new Map<FlagName, boolean>();\nconst running = new Set<FlagName>();\nconst failed = new Set<FlagName>();\nconst listeners = new Set<() => void>();\n\nfunction subscribe(listener: () => void) {\n  listeners.add(listener);\n  return () => {\n    listeners.delete(listener);\n  };\n}\n\nfunction changed() {\n  listeners.forEach((listener) => listener());\n}\n\n/** Asks the service, unless the answer is here or on its way. A failure leaves no answer, so the next place asks again. */\nasync function load(name: FlagName) {\n  if (answers.has(name) || running.has(name)) return;\n  running.add(name);\n  try {\n    answers.set(name, await fetchFlag(name));\n    failed.delete(name);\n  } catch {\n    failed.add(name);\n  }\n  running.delete(name);\n  changed();\n}\n\n/** The override wins, then the server's answer. After a failed request the flag counts as off until an answer comes. */\nfunction read(name: FlagName): FlagState {\n  const on = overrides.get(name) ?? answers.get(name);\n  if (on !== undefined) return on ? 'on' : 'off';\n  return failed.has(name) ? 'off' : 'waiting';\n}\n\n/** For places that need the value and not a component, such as an attribute or an event handler. */\nexport function useFlag(name: FlagName): FlagState {\n  const state = useSyncExternalStore(subscribe, () => read(name));\n  useEffect(() => {\n    load(name);\n  }, [name]);\n  return state;\n}\n\n/** Shows one part of the page by the value of a flag. */\nexport function Flag({ name, children, fallback = null, placeholder = null }: FlagProps) {\n  const state = useFlag(name);\n  if (state === 'waiting') return <>{placeholder}</>;\n  return <>{state === 'on' ? children : fallback}</>;\n}\n\n/** For development: true or false decides the flag on this page, and null gives it back to the server. */\nexport function setOverride(name: FlagName, value: boolean | null): void {\n  if (value === null) overrides.delete(name);\n  else overrides.set(name, value);\n  changed();\n}\n",
+      "nodes": [
+        {
+          "id": "n1-store",
+          "title": "The state lives outside React",
+          "anchor": {
+            "lineStart": 18,
+            "lineEnd": 18,
+            "snippet": "const answers = new Map<FlagName, boolean>();"
+          },
+          "why": "Every place on the page needs the same answers, and places come and go. A module-level store outlives the component that asked first.",
+          "alternative": "Keep the same state in a provider and read it through context.",
+          "tradeoff": "A provider gives each test and each server render its own state, but the page has to be wrapped, and every place renders again when any flag changes."
+        },
+        {
+          "id": "n2-overrides",
+          "title": "Overrides sit beside the answers",
+          "anchor": {
+            "lineStart": 19,
+            "lineEnd": 19,
+            "snippet": "const overrides = new Map<FlagName, boolean>();"
+          },
+          "why": "The two values have different owners. Kept apart, either one can change or go away without touching the other.",
+          "alternative": "Store one value per flag and write the override into it.",
+          "tradeoff": "One value is simpler to read, but taking the override off then needs a new request, and a late answer can undo the override."
+        },
+        {
+          "id": "n3-one-request",
+          "title": "One line makes one request",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "if (answers.has(name) || running.has(name)) return;"
+          },
+          "why": "A place asks only when there is no answer and nobody else is asking. Places that appear together, during the request or after it all stop here.",
+          "alternative": "Keep the promise per flag and let every caller await the same one.",
+          "tradeoff": "A shared promise suits a helper without React. In a component it answers only after the first render, so a late place starts with a placeholder."
+        },
+        {
+          "id": "n4-failure",
+          "title": "A failure is not an answer",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 43,
+            "snippet": "failed.add(name);"
+          },
+          "why": "The flag reads as off, so the page goes on with the version it has today. With no answer stored, the next place that needs the flag asks again.",
+          "alternative": "Try again by itself after a pause.",
+          "tradeoff": "The page recovers without a new place, but each open tab keeps asking a service that is already in trouble, so the pauses must grow."
+        },
+        {
+          "id": "n5-order",
+          "title": "One function knows the order of the rules",
+          "anchor": {
+            "lineStart": 51,
+            "lineEnd": 51,
+            "snippet": "const on = overrides.get(name) ?? answers.get(name);"
+          },
+          "why": "The override wins, then the answer. `??` moves on only when there is no override, so an override of false still counts.",
+          "alternative": "Work out the final value whenever something changes, and store that.",
+          "tradeoff": "Reading gets cheaper, but every write then has to know all the rules."
+        },
+        {
+          "id": "n6-subscribe",
+          "title": "The hook follows the store",
+          "anchor": {
+            "lineStart": 58,
+            "lineEnd": 58,
+            "snippet": "const state = useSyncExternalStore(subscribe, () => read(name));"
+          },
+          "why": "React reads the value during render and renders again when it changes. The snapshot is a plain string, so a change to another flag renders nothing here.",
+          "alternative": "Copy the value into useState and update it from an effect.",
+          "tradeoff": "It works in older React versions too, but a change between the first render and the effect is lost unless the effect reads once more."
+        },
+        {
+          "id": "n7-ask-in-an-effect",
+          "title": "Asking happens when a place appears",
+          "anchor": {
+            "lineStart": 59,
+            "lineEnd": 61,
+            "snippet": "useEffect(() => {\n    load(name);\n  }, [name]);"
+          },
+          "why": "Rendering stays free of side effects, and the effect runs once per place, so a failed flag gets one new request per new place and not one per render.",
+          "alternative": "Load every flag when the app starts.",
+          "tradeoff": "The answers come in earlier, but the page asks for flags that this visitor may never need."
+        }
+      ]
+    }
+  }
+}

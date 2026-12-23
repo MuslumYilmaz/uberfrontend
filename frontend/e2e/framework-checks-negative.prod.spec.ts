@@ -132,6 +132,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-inventory-table-four-levels', 'premium'],
   ['react', 'react-looping-image-carousel', 'premium'],
   ['react', 'react-ai-assistant-three-changes', 'premium'],
+  ['react', 'react-feature-flag-component', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1505,6 +1506,20 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-patched-snapshot.tsx', fails: ['three-changes-each-answer'] },
   { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-restores-from-a-confirmed-copy.tsx', fails: ['three-changes-each-answer'] },
   { framework: 'react', id: 'react-ai-assistant-three-changes', premium: true, fixture: 'react-ai-three-changes-refused-once-and-for-all.tsx', fails: ['three-changes-two-refusals'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-a-request-in-every-place.tsx', file: 'src/flags.tsx', fails: ['flag-one-request', 'flag-failed-request', 'flag-override-everywhere'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-keeps-the-failed-promise.tsx', file: 'src/flags.tsx', fails: ['flag-failed-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-only-the-new-place-gets-the-second-answer.tsx', file: 'src/flags.tsx', fails: ['flag-failed-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-a-failure-is-stored-as-off.tsx', file: 'src/flags.tsx', fails: ['flag-failed-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-asks-again-on-every-render.tsx', file: 'src/flags.tsx', fails: ['flag-failed-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-the-place-that-asked-takes-the-answer-along.tsx', file: 'src/flags.tsx', fails: ['flag-failed-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-waits-for-all-flags.tsx', file: 'src/flags.tsx', fails: ['flag-by-value', 'flag-one-request', 'flag-failed-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-today-version-while-waiting.tsx', file: 'src/flags.tsx', fails: ['flag-by-value', 'flag-one-request'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-overrides-only-reach-new-places.tsx', file: 'src/flags.tsx', fails: ['flag-override-everywhere', 'flag-override-early'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-the-answer-replaces-an-override.tsx', file: 'src/flags.tsx', fails: ['flag-override-early'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-the-server-value-asks-again.tsx', file: 'src/flags.tsx', fails: ['flag-override-everywhere', 'flag-override-early'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-off-overrides-are-ignored.tsx', file: 'src/flags.tsx', fails: ['flag-override-everywhere'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-overrides-live-in-the-places.tsx', file: 'src/flags.tsx', fails: ['flag-override-everywhere'] },
+  { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-an-override-drops-the-answer.tsx', file: 'src/flags.tsx', fails: ['flag-override-early'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

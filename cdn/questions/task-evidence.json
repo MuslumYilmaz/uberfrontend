@@ -9915,6 +9915,17 @@
       "companies": [],
       "reportCount": 0
     },
+    "react/react-feature-flag-component": {
+      "checks": {
+        "count": 5,
+        "first": "Shows the placeholder until a flag's own answer is in, then the new version when it is on and today's version when it is off"
+      },
+      "approaches": [
+        "One store for all flags and one hook that reads it"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,
