@@ -50,7 +50,7 @@ describe('billing reconciliation providers', () => {
     };
     const CheckoutAttempt = { find: jest.fn(() => leanQuery([attempt])) };
     const User = {
-      find: jest.fn(() => leanQuery([{ _id: userId, accessTier: 'premium', entitlements: { pro: { status: 'active', validUntil: '2026-12-23T08:07:07Z' } } }])),
+      find: jest.fn(() => leanQuery([{ _id: userId, accessTier: 'premium', entitlements: { pro: { status: 'active', validUntil: '2099-12-23T08:07:07Z' } } }])),
     };
     const orders = [
       { orderId: 'ord-1', identifiers: ['ord-1'], status: 'paid', refunded: false, totalCents: 1200, discountCents: 0, currency: 'USD', createdAt: new Date('2026-11-23T08:07:08Z') },

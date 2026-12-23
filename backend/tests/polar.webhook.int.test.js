@@ -151,7 +151,7 @@ describe('Polar webhook integration', () => {
 
     const fresh = await User.findById(user._id).lean();
     expect(fresh.entitlements.pro.status).toBe('active');
-    expect(new Date(fresh.entitlements.pro.validUntil).toISOString()).toBe('2026-12-23T08:07:07.262Z');
+    expect(new Date(fresh.entitlements.pro.validUntil).toISOString()).toBe('2099-12-23T08:07:07.262Z');
     expect(fresh.accessTier).toBe('premium');
     expect(fresh.billing.providers.polar).toEqual(expect.objectContaining({
       customerId: subscription.customer.id,
@@ -315,13 +315,13 @@ describe('Polar webhook integration', () => {
     const id = uuid();
     await post(buildEvent('subscription.updated', buildSubscription({ id, customer })), { webhookId: 'msg_c1' });
     const cancelled = await post(
-      buildEvent('subscription.canceled', buildSubscription({ id, customer, cancelAtPeriodEnd: true, canceledAt: '2026-11-23T08:08:27Z', endsAt: '2026-12-23T08:07:07.262829Z' })),
+      buildEvent('subscription.canceled', buildSubscription({ id, customer, cancelAtPeriodEnd: true, canceledAt: '2026-11-23T08:08:27Z', endsAt: '2099-12-23T08:07:07.262829Z' })),
       { webhookId: 'msg_c2' }
     );
     expect(cancelled.status).toBe(200);
     let fresh = await User.findById(user._id).lean();
     expect(fresh.entitlements.pro.status).toBe('cancelled');
-    expect(new Date(fresh.entitlements.pro.validUntil).toISOString()).toBe('2026-12-23T08:07:07.262Z');
+    expect(new Date(fresh.entitlements.pro.validUntil).toISOString()).toBe('2099-12-23T08:07:07.262Z');
     expect(fresh.accessTier).toBe('premium');
 
     await post(buildEvent('subscription.uncanceled', buildSubscription({ id, customer })), { webhookId: 'msg_c3' });
