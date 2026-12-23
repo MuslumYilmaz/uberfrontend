@@ -84,20 +84,20 @@
       "helperText": "Check keyboard and screen-reader behavior before debating implementation details.",
       "candidates": [
         {
-          "id": "keyboard-walkthrough",
-          "label": "Run a keyboard-only open, tab, shift-tab, and escape walkthrough."
-        },
-        {
-          "id": "inspect-dialog-semantics",
-          "label": "Check whether the modal has dialog semantics, a clear name, and the right aria-modal value."
-        },
-        {
           "id": "verify-focus-lifecycle",
           "label": "Check that focus moves into the modal on open and returns to the trigger on close."
         },
         {
+          "id": "keyboard-walkthrough",
+          "label": "Run a keyboard-only open, tab, shift-tab, and escape walkthrough."
+        },
+        {
           "id": "animate-overlay",
           "label": "Tune overlay animation timing to make the modal feel clearer."
+        },
+        {
+          "id": "inspect-dialog-semantics",
+          "label": "Check whether the modal has dialog semantics, a clear name, and the right aria-modal value."
         },
         {
           "id": "change-color-palette",

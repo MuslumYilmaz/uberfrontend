@@ -84,16 +84,6 @@
       "helperText": "First prove that the event arrives, then prove whether the update changes data identity or only mutates existing state.",
       "candidates": [
         {
-          "id": "confirm-event-arrives",
-          "label": "Confirm the live event arrives and the target order object really changes in the service.",
-          "description": "Start with the incoming patch and the exact object being updated."
-        },
-        {
-          "id": "compare-references",
-          "label": "Compare the order and orders-array references before and after the update.",
-          "description": "This tells you whether Angular sees a meaningful identity change."
-        },
-        {
           "id": "force-immutable-repro",
           "label": "Try one immutable replacement or `markForCheck()` path to see whether the stale row updates immediately.",
           "description": "A small repro confirms the trigger model before a larger refactor."
@@ -104,9 +94,19 @@
           "description": "Possible red herring, weak first move."
         },
         {
+          "id": "compare-references",
+          "label": "Compare the order and orders-array references before and after the update.",
+          "description": "This tells you whether Angular sees a meaningful identity change."
+        },
+        {
           "id": "switch-default-globally",
           "label": "Change the whole feature back to Default change detection first.",
           "description": "Too broad before you prove the real boundary problem."
+        },
+        {
+          "id": "confirm-event-arrives",
+          "label": "Confirm the live event arrives and the target order object really changes in the service.",
+          "description": "Start with the incoming patch and the exact object being updated."
         }
       ],
       "expectedOrder": [

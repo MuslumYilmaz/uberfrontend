@@ -84,24 +84,24 @@
       "helperText": "First prove where the broad rerender starts.",
       "candidates": [
         {
-          "id": "profile-consumers",
-          "label": "Profile the interaction and see which consumers rerender after the provider updates."
-        },
-        {
-          "id": "inspect-provider-identity",
-          "label": "Check how big the provider value is and whether it becomes a new object on unrelated updates."
+          "id": "memo-everything-first",
+          "label": "Wrap everything in React.memo before you confirm where the rerenders start."
         },
         {
           "id": "isolate-unrelated-consumers",
           "label": "Confirm that components reading stable data still rerender because they subscribe to the giant context."
         },
         {
-          "id": "memo-everything-first",
-          "label": "Wrap everything in React.memo before you confirm where the rerenders start."
-        },
-        {
           "id": "swap-css-framework",
           "label": "Change the CSS framework to reduce rerenders."
+        },
+        {
+          "id": "profile-consumers",
+          "label": "Profile the interaction and see which consumers rerender after the provider updates."
+        },
+        {
+          "id": "inspect-provider-identity",
+          "label": "Check how big the provider value is and whether it becomes a new object on unrelated updates."
         }
       ],
       "expectedOrder": [

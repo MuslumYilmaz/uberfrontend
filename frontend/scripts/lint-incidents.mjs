@@ -90,6 +90,11 @@ function validateStage(stage, sourceLabel) {
     if (Array.isArray(stage.expectedOrder)) {
       stage.expectedOrder.forEach((id, index) => {
         assert(candidateIds.has(String(id)), `${sourceLabel}: expectedOrder[${index}] is not in candidates`);
+        // The page lists candidates in file order, so a match here hands the reader that slot's points.
+        assert(
+          stage.candidates?.[index]?.id !== id,
+          `${sourceLabel}: candidates[${index}] starts in its expected slot; list the candidates in a mixed order`,
+        );
       });
     }
   }

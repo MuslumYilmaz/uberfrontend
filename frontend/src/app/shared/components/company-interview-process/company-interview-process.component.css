@@ -36,7 +36,6 @@
 .interview-process__caveat,
 .interview-process__note {
   margin: 0;
-  max-width: 72ch;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -184,7 +183,6 @@
 
 .interview-process__try p {
   margin: 0;
-  max-width: 60ch;
   font-size: 14px;
   line-height: 1.55;
   color: color-mix(in srgb, var(--uf-text-secondary) 96%, transparent);
@@ -269,10 +267,6 @@
     font-size: 15px;
   }
 
-  .interview-process__table td {
-    max-width: 72ch;
-  }
-
   .interview-process__table td::before {
     content: attr(data-label);
     display: block;
@@ -281,6 +275,20 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: color-mix(in srgb, var(--uf-text-secondary) 80%, transparent);
+  }
+}
+
+/* A stacked row in a guide-width column: the stage and what happens across, who and the evidence side by side. */
+@container interview-process (min-width: 560px) and (max-width: 959px) {
+  .interview-process__table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .interview-process__table tbody th,
+  .interview-process__table td:nth-child(2) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -312,4 +320,9 @@
   .interview-process__sources--collapsed {
     display: none;
   }
+}
+
+/* A same-page link to a row or heading here clears the sticky header, as the question rows do. */
+[id] {
+  scroll-margin-top: calc(var(--app-safe-top, 56px) + var(--uf-space-4));
 }

@@ -1,9 +1,150 @@
+/*
+ * One column of readable width, centred in whatever the app shell leaves. From 1268px of viewport the "On this page"
+ * rail sits beside it: the breakpoint reads the viewport, not the column, so opening or closing the sidebar never
+ * switches the layout, and the first paint (sidebar placeholder at its open width) matches the hydrated page.
+ */
 .company-preview {
   max-width: 1080px;
   margin: 0 auto;
   padding: 12px 0 28px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.company-preview__main {
+  container: guide / inline-size;
+  display: grid;
   gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+  justify-self: center;
+}
+
+.company-preview__rail {
+  display: none;
+}
+
+/* Whatever a same-page link jumps to (a heading, a process row, a question) clears the 56px sticky header. */
+.company-preview [id] {
+  scroll-margin-top: calc(var(--app-safe-top, 56px) + var(--uf-space-4));
+}
+
+.company-chip-toc {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-top: -6px;
+  padding-bottom: 2px;
+}
+
+.company-chip-toc::-webkit-scrollbar {
+  display: none;
+}
+
+.company-chip-toc__chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--uf-border-subtle);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--uf-surface) 90%, var(--uf-text-primary) 10%);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--uf-text-secondary);
+  text-decoration: none;
+}
+
+.company-chip-toc__chip:hover,
+.company-chip-toc__chip:focus-visible {
+  color: var(--uf-text-primary);
+  border-color: color-mix(in srgb, var(--uf-accent) 45%, var(--uf-border-subtle));
+}
+
+.company-toc {
+  padding: 16px 18px;
+  border: 1px solid var(--uf-border-subtle);
+  border-radius: var(--uf-radius-16);
+  background: var(--uf-surface);
+}
+
+.company-toc__title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--uf-text-secondary);
+}
+
+.company-toc__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-toc__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--uf-text-secondary);
+  text-decoration: none;
+}
+
+.company-toc__link::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.company-toc__link:hover,
+.company-toc__link:focus-visible,
+.company-toc__link--active {
+  color: var(--uf-text-primary);
+}
+
+.company-toc__link--active::before {
+  background: var(--uf-accent);
+}
+
+/* A member has the full set: the call to unlock it is hidden, and so is its entry. */
+.company-preview--member .company-toc--premium-route {
+  display: none;
+}
+
+@media (min-width: 1268px) {
+  .company-preview {
+    grid-template-columns: minmax(0, 1fr) clamp(250px, 28%, 300px);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .company-preview__main {
+    max-width: none;
+  }
+
+  .company-preview__rail {
+    display: block;
+    position: sticky;
+    top: 80px;
+    min-width: 0;
+  }
+
+  .company-chip-toc {
+    display: none;
+  }
 }
 
 .preview-breadcrumb {
@@ -49,7 +190,6 @@
 
 .company-plan-entry__line {
   margin: 0;
-  max-width: 64ch;
   font-size: 14px;
   line-height: 1.45;
   color: var(--uf-text-secondary);
@@ -91,7 +231,6 @@
 .preview-subtitle {
   margin: 0;
   color: var(--uf-text-secondary);
-  max-width: 72ch;
 }
 
 .preview-meta {
@@ -107,6 +246,42 @@
   font-size: 12px;
   font-weight: 700;
   background: color-mix(in srgb, var(--uf-surface) 90%, var(--uf-text-primary) 10%);
+}
+
+/* The hero's caveat on what the accounts cannot show, closed under one quiet line. */
+.preview-limits > .preview-caveat {
+  margin: 4px 0 0;
+}
+
+.preview-limits__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uf-text-secondary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.preview-limits__summary::-webkit-details-marker {
+  display: none;
+}
+
+.preview-limits__summary::before {
+  content: '▸';
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.preview-limits[open] > .preview-limits__summary::before {
+  transform: rotate(90deg);
+}
+
+.preview-limits__summary:hover,
+.preview-limits__summary:focus-visible {
+  color: var(--uf-text-primary);
 }
 
 .preview-chip--lock {
@@ -165,7 +340,6 @@
 .preview-caveat {
   margin: 0;
   color: var(--uf-text-secondary);
-  max-width: 78ch;
   font-size: 14px;
 }
 
@@ -232,7 +406,6 @@
 .openai-section p,
 .company-guide-section p {
   color: var(--uf-text-secondary);
-  max-width: 78ch;
 }
 
 .openai-section--intro,
@@ -325,7 +498,6 @@
 
 .company-process-note p {
   color: var(--uf-text-secondary);
-  max-width: 84ch;
 }
 
 .company-process-note a {
@@ -480,7 +652,6 @@
 
 .company-prep-gate p {
   margin: 0;
-  max-width: 64ch;
 }
 
 .company-prep-gate__actions {
@@ -516,18 +687,7 @@
 
 .company-faq-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.company-faq-list article {
-  border: 1px solid var(--uf-border-subtle);
-  border-radius: 8px;
-  padding: 14px;
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  background: color-mix(in srgb, var(--uf-surface) 97%, var(--uf-text-primary) 3%);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .company-role-grid,
@@ -652,7 +812,6 @@
   display: grid;
   gap: 8px;
   color: var(--uf-text-secondary);
-  max-width: 78ch;
 }
 
 .company-editorial-bullets__link {
@@ -672,7 +831,6 @@
   grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
   gap: 8px 16px;
   color: var(--uf-text-secondary);
-  max-width: 78ch;
 }
 
 .company-round-facts dt {
@@ -777,7 +935,6 @@
 
 .company-set-entry__note {
   margin: 0;
-  max-width: 64ch;
   color: var(--uf-text-secondary);
   font-size: 14px;
   line-height: 1.5;
@@ -793,12 +950,29 @@
   line-height: 1.25;
 }
 
-@media (max-width: 820px) {
+/*
+ * The sections split by the guide's column, not the viewport: the sidebar takes 280px at the same viewport, and a
+ * viewport rule left 166px link cards at 1268px with the sidebar open.
+ */
+@container guide (max-width: 820px) {
   .openai-section--intro,
   .openai-links,
-  .openai-cta,
   .company-guide-section--intro,
-  .company-guide-links,
+  .company-guide-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container guide (max-width: 700px) {
+  .company-role-grid,
+  .company-source-list,
+  .company-walkthrough-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container guide (max-width: 560px) {
+  .openai-cta,
   .company-guide-cta,
   .company-set-entry {
     grid-template-columns: 1fr;
@@ -806,7 +980,6 @@
 
   .openai-link-grid,
   .company-link-grid,
-  .company-faq-list,
   .company-role-grid,
   .company-source-list,
   .company-walkthrough-steps {
@@ -982,12 +1155,7 @@
   }
 }
 
-/* Collapsed questions read as one column; the cited-only sources keep the list's card grid once open. */
-.company-faq-list {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-
+/* The cited-only sources keep the list's card grid once open. */
 .company-source-list__extra {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }

@@ -100,7 +100,8 @@ function buildSubscription({
   metadata = {},
   amount = 1200,
   currentPeriodStart = '2026-11-23T08:07:07.262829Z',
-  currentPeriodEnd = '2026-12-23T08:07:07.262829Z',
+  // Far ahead on purpose: access is checked against the real clock, so a near date expires and fails the tests.
+  currentPeriodEnd = '2099-12-23T08:07:07.262829Z',
   cancelAtPeriodEnd = false,
   canceledAt = null,
   endsAt = null,

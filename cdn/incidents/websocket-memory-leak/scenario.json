@@ -89,24 +89,24 @@
       "helperText": "First prove what stays alive after route changes and filter changes.",
       "candidates": [
         {
+          "id": "increase-memory-limit",
+          "label": "Raise browser memory thresholds so the app stops slowing down."
+        },
+        {
           "id": "reproduce-route-filter-churn",
           "label": "Open and close the page, then change filters, while counting active listeners or subscriptions after each pass."
-        },
-        {
-          "id": "inspect-owner-cleanup",
-          "label": "Check who owns the connection, what the effect depends on, and whether cleanup removes the exact handler it created."
-        },
-        {
-          "id": "confirm-stale-closures",
-          "label": "Use logs to prove that old handlers still receive events with old filter values."
         },
         {
           "id": "compress-messages",
           "label": "Compress socket payloads before checking lifecycle behavior."
         },
         {
-          "id": "increase-memory-limit",
-          "label": "Raise browser memory thresholds so the app stops slowing down."
+          "id": "confirm-stale-closures",
+          "label": "Use logs to prove that old handlers still receive events with old filter values."
+        },
+        {
+          "id": "inspect-owner-cleanup",
+          "label": "Check who owns the connection, what the effect depends on, and whether cleanup removes the exact handler it created."
         }
       ],
       "expectedOrder": [

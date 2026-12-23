@@ -2,6 +2,11 @@
   display: block;
 }
 
+/* The heading a link leads to clears the sticky header. */
+[id] {
+  scroll-margin-top: calc(var(--app-safe-top, 56px) + var(--uf-space-4));
+}
+
 /* Small and quiet on purpose: the list is there for attribution, not as the page's next step. */
 .guide-sources {
   padding: 18px 0 0;
@@ -28,10 +33,6 @@
   color: var(--uf-text-secondary);
 }
 
-.guide-sources__method-text {
-  max-width: 76ch;
-}
-
 .guide-sources__summary {
   display: flex;
   align-items: center;
@@ -50,7 +51,6 @@
 .guide-sources__list li {
   display: grid;
   gap: 4px;
-  max-width: 76ch;
 }
 
 .guide-sources__boundary {

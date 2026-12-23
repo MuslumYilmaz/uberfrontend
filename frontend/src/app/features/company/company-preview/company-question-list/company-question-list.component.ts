@@ -161,6 +161,9 @@ export class CompanyQuestionListComponent {
   })();
 
   readonly expanded = signal(false);
+  /** The behavioural list shows its first few questions until asked; every question stays in the page. */
+  readonly behaviouralLead = 5;
+  readonly behaviouralExpanded = signal(false);
   /** The groups of other loops a reader opened, or a link to one of their rows did. */
   readonly openGroups = signal<ReadonlySet<QuestionAudience>>(new Set());
   /** The locked row whose choice is open. */
@@ -231,21 +234,29 @@ export class CompanyQuestionListComponent {
       });
     });
 
-    // A link to a row behind "Show all" or in a closed group (a round's count in the process table, a shared address)
-    // opens the list there.
+    // An address that names a hidden row opens the list there.
     effect(() => {
       const fragment = this.fragment();
-      const row = fragment ? this.rows().find((candidate) => this.rowId(candidate) === fragment) : undefined;
-      const audience = row?.summary.audience;
-      if (audience) {
-        if (untracked(this.openGroups).has(audience)) return;
-        this.openGroups.update((open) => new Set([...open, audience]));
-      } else {
-        if (!row || !this.extra(row) || untracked(this.expanded)) return;
-        this.expanded.set(true);
-      }
-      afterNextRender(() => document.getElementById(fragment!)?.scrollIntoView({ block: 'start' }), { injector: this.injector });
+      if (!fragment || !this.reveal(fragment)) return;
+      afterNextRender(() => document.getElementById(fragment)?.scrollIntoView({ block: 'start' }), { injector: this.injector });
     });
+  }
+
+  /**
+   * Shows the row a link leads to (a round's count in the process table, a shared address) when it waits behind
+   * "Show all" or in a closed group. True when it was hidden.
+   */
+  reveal(id: string): boolean {
+    const row = this.rows().find((candidate) => this.rowId(candidate) === id);
+    const audience = row?.summary.audience;
+    if (audience) {
+      if (untracked(this.openGroups).has(audience)) return false;
+      this.openGroups.update((open) => new Set([...open, audience]));
+    } else {
+      if (!row || !this.extra(row) || untracked(this.expanded)) return false;
+      this.expanded.set(true);
+    }
+    return true;
   }
 
   readonly headingId = computed(() => `${this.slug()}-questions`);
@@ -297,6 +308,9 @@ export class CompanyQuestionListComponent {
       frequency: yearOnly ? reportedYearsLine(question.sources) : frequencyLine(rows[index]),
     }));
   });
+
+  /** A list folds only when the button would hide two questions or more: one more line is shorter than a button. */
+  readonly behaviouralFolds = computed(() => this.behavioural().length > this.behaviouralLead + 1);
 
   /** Counted by distinct sources, so questions from one long account do not read as several reports. */
   readonly behaviouralIntro = computed(() => {

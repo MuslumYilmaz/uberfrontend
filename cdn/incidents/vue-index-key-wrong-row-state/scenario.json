@@ -84,16 +84,6 @@
       "helperText": "First prove that the wrong logical row is being reused after the insert.",
       "candidates": [
         {
-          "id": "reproduce-with-one-edited-row",
-          "label": "Reproduce with one row in edit mode, then insert at the top and observe which logical item keeps the draft.",
-          "description": "Confirm the exact user-facing failure."
-        },
-        {
-          "id": "inspect-key-choice",
-          "label": "Inspect the `v-for` key and confirm whether it is based on `index` or a stable item id.",
-          "description": "Identity mistakes usually start here."
-        },
-        {
           "id": "swap-to-stable-id",
           "label": "Try a quick repro with `:key=\"member.id\"` and see whether the draft stays with the right row.",
           "description": "A minimal change can confirm the root cause fast."
@@ -102,6 +92,16 @@
           "id": "add-nexttick-everywhere",
           "label": "Add `nextTick()` around the insert path before confirming the identity bug.",
           "description": "Weak first move."
+        },
+        {
+          "id": "reproduce-with-one-edited-row",
+          "label": "Reproduce with one row in edit mode, then insert at the top and observe which logical item keeps the draft.",
+          "description": "Confirm the exact user-facing failure."
+        },
+        {
+          "id": "inspect-key-choice",
+          "label": "Inspect the `v-for` key and confirm whether it is based on `index` or a stable item id.",
+          "description": "Identity mistakes usually start here."
         },
         {
           "id": "force-full-rerender",

@@ -374,6 +374,14 @@ export class IncidentDetailComponent {
     const stage = this.currentStage();
     if (!stage || !this.canSubmitCurrentStage()) return;
 
+    // The order on screen is the answer, even when the reader moved nothing.
+    if (stage.type === 'priority-order') {
+      this.answers.set({
+        ...this.answers(),
+        [stage.id]: this.priorityOrder(stage),
+      });
+    }
+
     const evaluation = evaluateIncidentStage(stage, this.answers()[stage.id]);
     this.stageResults.set({
       ...this.stageResults(),

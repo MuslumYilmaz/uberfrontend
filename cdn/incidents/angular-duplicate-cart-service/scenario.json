@@ -84,14 +84,9 @@
       "helperText": "First prove whether the app has one shared cart service or more than one.",
       "candidates": [
         {
-          "id": "compare-instance-identity",
-          "label": "Log the CartService instance identity in the header and in the cart feature.",
-          "description": "This proves whether the two screens share the same service."
-        },
-        {
-          "id": "inspect-provider-scope",
-          "label": "Inspect route, feature, and component providers to see where CartService is re-provided.",
-          "description": "You need to know which injector branch owns the duplicate instance."
+          "id": "rewrite-cart-state-first",
+          "label": "Replace the whole cart flow with NgRx before confirming the service scope problem.",
+          "description": "Too large and too early."
         },
         {
           "id": "reproduce-cross-screen",
@@ -99,14 +94,19 @@
           "description": "Confirm it is really a shared-state split, not a one-off timing issue."
         },
         {
-          "id": "rewrite-cart-state-first",
-          "label": "Replace the whole cart flow with NgRx before confirming the service scope problem.",
-          "description": "Too large and too early."
+          "id": "inspect-provider-scope",
+          "label": "Inspect route, feature, and component providers to see where CartService is re-provided.",
+          "description": "You need to know which injector branch owns the duplicate instance."
         },
         {
           "id": "add-random-detectchanges",
           "label": "Scatter `detectChanges()` calls until both screens appear to match.",
           "description": "Masks the symptom without proving the root cause."
+        },
+        {
+          "id": "compare-instance-identity",
+          "label": "Log the CartService instance identity in the header and in the cart feature.",
+          "description": "This proves whether the two screens share the same service."
         }
       ],
       "expectedOrder": [

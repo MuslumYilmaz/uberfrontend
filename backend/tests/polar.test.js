@@ -173,7 +173,7 @@ describe('polar event normalization', () => {
   });
 
   test('subscription statuses map to the entitlement model', () => {
-    const periodEnd = new Date('2026-12-23T08:07:07.262Z');
+    const periodEnd = new Date('2099-12-23T08:07:07.262Z');
     const active = normalize(buildEvent('subscription.updated', buildSubscription({ customer, metadata })));
     expect(active.entitlement).toEqual({ status: 'active', validUntil: periodEnd });
     expect(active.shouldApplyEntitlement).toBe(true);
@@ -184,7 +184,7 @@ describe('polar event normalization', () => {
     expect(active.planId).toBe('monthly');
 
     const cancelAtEnd = normalize(buildEvent('subscription.updated', buildSubscription({
-      customer, cancelAtPeriodEnd: true, canceledAt: '2026-11-23T08:08:27Z', endsAt: '2026-12-23T08:07:07.262829Z',
+      customer, cancelAtPeriodEnd: true, canceledAt: '2026-11-23T08:08:27Z', endsAt: '2099-12-23T08:07:07.262829Z',
     })));
     expect(cancelAtEnd.entitlement).toEqual({ status: 'cancelled', validUntil: periodEnd });
     expect(cancelAtEnd.validUntilInferred).toBe(false);
@@ -193,7 +193,7 @@ describe('polar event normalization', () => {
     expect(pastDue.entitlement).toEqual({ status: 'cancelled', validUntil: periodEnd });
 
     const canceledFuture = normalize(buildEvent('subscription.canceled', buildSubscription({
-      customer, status: 'canceled', canceledAt: '2026-11-23T08:08:27Z', endsAt: '2026-12-23T08:07:07.262829Z', endedAt: null,
+      customer, status: 'canceled', canceledAt: '2026-11-23T08:08:27Z', endsAt: '2099-12-23T08:07:07.262829Z', endedAt: null,
     })));
     expect(canceledFuture.entitlement).toEqual({ status: 'cancelled', validUntil: periodEnd });
 

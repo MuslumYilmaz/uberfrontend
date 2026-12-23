@@ -84,14 +84,9 @@
       "helperText": "First prove whether typing is blocked by local work, network delay, or both.",
       "candidates": [
         {
-          "id": "profile-input-path",
-          "label": "Profile a real typing session in React DevTools or the browser Performance panel.",
-          "description": "See where the time goes before changing the architecture."
-        },
-        {
-          "id": "mock-network-and-data",
-          "label": "Mock the network and measure only the local filter and highlight work.",
-          "description": "Separate frontend work from request delay."
+          "id": "rewrite-backend-first",
+          "label": "Rewrite the suggestions endpoint before measuring the UI.",
+          "description": "Big change, weak first step."
         },
         {
           "id": "compare-cpu-network",
@@ -99,14 +94,19 @@
           "description": "Find out whether the main problem is local work or request delay."
         },
         {
-          "id": "rewrite-backend-first",
-          "label": "Rewrite the suggestions endpoint before measuring the UI.",
-          "description": "Big change, weak first step."
+          "id": "profile-input-path",
+          "label": "Profile a real typing session in React DevTools or the browser Performance panel.",
+          "description": "See where the time goes before changing the architecture."
         },
         {
           "id": "ship-debounce-blindly",
           "label": "Add a debounce immediately and skip profiling.",
           "description": "Common fix, but weak if you have not measured first."
+        },
+        {
+          "id": "mock-network-and-data",
+          "label": "Mock the network and measure only the local filter and highlight work.",
+          "description": "Separate frontend work from request delay."
         }
       ],
       "expectedOrder": [

@@ -5,7 +5,6 @@
 .drill {
   display: grid;
   gap: var(--uf-space-3);
-  max-width: 78ch;
   padding: var(--uf-space-4);
   border: 1px solid var(--uf-border-subtle);
   border-radius: var(--uf-radius-12);

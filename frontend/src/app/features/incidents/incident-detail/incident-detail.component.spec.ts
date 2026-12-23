@@ -780,6 +780,62 @@ describe('IncidentDetailComponent', () => {
     expect(firstAfter.textContent?.trim()).toBe('Profile UI');
   });
 
+  it('scores and saves the priority order on screen when nothing was moved', async () => {
+    const mixedDetail = JSON.parse(JSON.stringify(resolvedDetail));
+    mixedDetail.incident.stages[1].candidates.reverse();
+    routeData$.next({ incidentDetail: mixedDetail });
+
+    const fixture = TestBed.createComponent(IncidentDetailComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const component = fixture.componentInstance;
+    const root = fixture.nativeElement as HTMLElement;
+    component.startIncident();
+    component.activateOption(component.stages()[0]!, 'correct');
+    component.submitCurrentStage();
+    component.nextStep();
+    fixture.detectChanges();
+
+    const shown = Array.from(root.querySelectorAll('.incident-priority__title'))
+      .map((title) => title.textContent?.trim());
+    expect(shown).toEqual(['Inspect code', 'Profile UI', 'Check logs']);
+
+    component.submitCurrentStage();
+    fixture.detectChanges();
+
+    // Only the middle candidate sits in its expected slot, which is worth 8 points.
+    expect(root.querySelector('[data-testid="incident-feedback-debug-order"]')?.textContent).toContain('8/25');
+    expect(visibleFeedbackEntries(root, 'debug-order')
+      .map((entry) => entry.querySelector('p:last-of-type')?.textContent?.trim()))
+      .toEqual(shown.map((label) => `Chosen: ${label}`));
+    expect(component.attemptEvaluation().stageResults['debug-order'].rawScore).toBe(8);
+    expect(JSON.parse(localStorage.getItem(INCIDENT_SESSION_KEY)!).answers['debug-order'])
+      .toEqual(['inspect-code', 'profile-ui', 'check-logs']);
+  });
+
+  it('does not invent an order for an older attempt that was saved without one', async () => {
+    TestBed.inject(IncidentProgressService).saveSession('incident-1', {
+      activeStepIndex: 2,
+      answers: { 'root-cause': 'correct' },
+      submittedStageIds: ['root-cause', 'debug-order'],
+    });
+    const savedBefore = localStorage.getItem(INCIDENT_SESSION_KEY);
+    routeData$.next({ incidentDetail: resolvedDetail });
+
+    const fixture = TestBed.createComponent(IncidentDetailComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('[data-testid="incident-feedback-debug-order"]')?.textContent).toContain('0/25');
+    expect(visibleFeedbackEntries(root, 'debug-order')
+      .map((entry) => entry.querySelector('p:last-of-type')?.textContent?.trim()))
+      .toEqual(['Chosen: None', 'Chosen: None', 'Chosen: None']);
+    expect(localStorage.getItem(INCIDENT_SESSION_KEY)).toBe(savedBefore);
+  });
+
   it('renders related practice links on the debrief step', async () => {
     routeData$.next({ incidentDetail: resolvedDetail });
 
