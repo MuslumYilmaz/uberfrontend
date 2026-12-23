@@ -2190,88 +2190,215 @@
     "technology": "html",
     "difficulty": "intermediate",
     "importance": 4,
-    "description": "data-* attributes are lightweight DOM hooks for custom metadata, testing selectors, or UI behavior flags that JavaScript reads via dataset. The common production mistake is treating them as private storage or stuffing too much application state into markup.",
+    "description": "data-* attributes store custom values on HTML elements. JavaScript reads them with dataset, where data-user-id becomes dataset.userId, or with getAttribute. Every value is a string, and anyone can see it in DevTools.",
     "seo": {
-      "title": "HTML data-* Attributes and dataset: Uses and Pitfalls",
-      "description": "Use data attributes for lightweight DOM hooks, know that dataset values are strings, and avoid the common mistake of storing secrets or app state in markup."
+      "title": "HTML Data Attributes: Examples, dataset and Pitfalls",
+      "description": "HTML data attributes with examples: read them with dataset or getAttribute, how names convert, why every value is a string, and the interview follow-ups."
     },
     "answer": {
       "blocks": [
         {
           "type": "text",
-          "text": "<strong>Overview</strong><br><br>The <code>data-*</code> attribute is a lightweight way to attach custom metadata to an element for JavaScript hooks, test selectors, or small UI configuration. In production, the common mistake is treating <code>data-*</code> like hidden application state. It still lives in the DOM, <code>dataset</code> values come through as strings, and sensitive data or large state blobs do not belong there."
-        },
-        {
-          "type": "list",
-          "columns": [
-            "Feature",
-            "Description"
-          ],
-          "rows": [
-            [
-              "Prefix",
-              "Always starts with <code>data-</code> followed by a custom name (e.g., <code>data-id</code>, <code>data-user</code>)"
-            ],
-            [
-              "Usage",
-              "Used to store metadata or temporary data tied to specific elements"
-            ],
-            [
-              "Access",
-              "Can be easily read or modified via JavaScript using <code>dataset</code>"
-            ],
-            [
-              "Scope",
-              "Invisible to users, but part of the DOM and accessible in scripts"
-            ]
-          ],
-          "caption": "Key characteristics of data-* attributes"
+          "text": "## Quick answer\n\nA <code>data-*</code> attribute stores a custom value on an HTML element. An attribute whose name starts with <code>data-</code>, such as <code>data-user-id=\"42\"</code>, is valid on every element, and the browser gives it no meaning of its own: nothing changes on the page until your CSS or JavaScript reads it. That is the point of the prefix. It gives your own code a standard place to attach information to an element without inventing attributes that HTML does not define.\n\nJavaScript reads the value through <code>element.dataset</code>, where the part after <code>data-</code> turns into camelCase (<code>data-user-id</code> becomes <code>dataset.userId</code>), or with <code>getAttribute('data-user-id')</code>. CSS can match it with an attribute selector such as <code>[data-state=\"open\"]</code>. Every value is a string, and anyone who opens DevTools can read it."
         },
         {
           "type": "text",
-          "text": "<strong>Example: Adding and Accessing Custom Data</strong>"
+          "text": "## Example: data attributes in HTML and JavaScript"
         },
         {
           "type": "code",
           "language": "html",
-          "code": "<button id=\"buy-btn\" data-product-id=\"1234\" data-price=\"49.99\">Buy Now</button>\n\n<script>\n  const button = document.getElementById('buy-btn');\n  console.log(button.dataset.productId); // '1234'\n  console.log(button.dataset.price); // '49.99'\n</script>"
-        },
-        {
-          "type": "text",
-          "text": "In this example, the <code>data-product-id</code> and <code>data-price</code> attributes store product details that JavaScript can use when the user clicks the button."
-        },
-        {
-          "type": "text",
-          "text": "<strong>Example: Dynamically Changing a Data Attribute</strong>"
+          "code": "<button\n  id=\"buy\"\n  data-product-id=\"1234\"\n  data-in-stock=\"true\">\n  Add to cart\n</button>"
         },
         {
           "type": "code",
           "language": "javascript",
-          "code": "// Change the data attribute dynamically\nbutton.dataset.price = '59.99';\nconsole.log(button.dataset.price); // '59.99'"
+          "code": "const btn =\n  document.getElementById('buy');\n\n// Read: both return '1234'\nbtn.dataset.productId;\nbtn.getAttribute('data-product-id');\n\n// Write: adds data-variant=\"blue\"\nbtn.dataset.variant = 'blue';\n\n// Check: true\n'inStock' in btn.dataset;\n\n// Remove data-in-stock\ndelete btn.dataset.inStock;"
         },
         {
           "type": "text",
-          "text": "The <code>dataset</code> object provides a simple interface for updating or reading custom data attributes."
+          "text": "## How to get a data attribute in JavaScript\n\n<code>dataset</code> and the attribute methods read and write the same attribute, so pick by convenience. The differences are in the name you pass and what comes back when the attribute is missing:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Task",
+            "With dataset",
+            "With attribute methods"
+          ],
+          "rows": [
+            [
+              "Read",
+              "<code>el.dataset.userId</code>",
+              "<code>el.getAttribute('data-user-id')</code>"
+            ],
+            [
+              "Missing attribute",
+              "<code>undefined</code>",
+              "<code>null</code>"
+            ],
+            [
+              "Write",
+              "<code>el.dataset.userId = '7'</code>",
+              "<code>el.setAttribute('data-user-id', '7')</code>"
+            ],
+            [
+              "Check",
+              "<code>'userId' in el.dataset</code>",
+              "<code>el.hasAttribute('data-user-id')</code>"
+            ],
+            [
+              "Remove",
+              "<code>delete el.dataset.userId</code>",
+              "<code>el.removeAttribute('data-user-id')</code>"
+            ],
+            [
+              "Name you use",
+              "camelCase, without <code>data-</code>",
+              "The full attribute name"
+            ]
+          ],
+          "caption": "dataset vs getAttribute for data attributes",
+          "stackOnMobile": true
         },
         {
           "type": "text",
-          "text": "<strong>Common Use Cases</strong><br><ul><li>Storing configuration values for UI components</li><li>Passing identifiers or states to JavaScript functions</li><li>Enhancing interactivity without additional hidden inputs</li><li>Connecting frontend data to dynamic backend-rendered templates</li></ul>"
+          "text": "To find elements by a data attribute, pass an attribute selector to <code>querySelector</code> or <code>querySelectorAll</code>. <code>[data-action]</code> matches every element that has the attribute, and <code>[data-id=\"7\"]</code> matches one value. Keep the quotes around values: <code>[data-id=7]</code> is not a valid selector, because an unquoted value cannot start with a digit, so <code>querySelector</code> throws a <code>SyntaxError</code>. When the value comes from a variable, escape it with <code>CSS.escape</code>, as in <code>`[data-id=\"${CSS.escape(id)}\"]`</code>."
         },
         {
           "type": "text",
-          "text": "<strong>Best Practices</strong><br><ul><li>Use <code>data-*</code> attributes for nonessential or UI-specific data only.</li><li>Do not store sensitive information — they are visible in the DOM.</li><li>Keep names descriptive and lowercase with hyphens (e.g., <code>data-user-role</code>).</li></ul>"
+          "text": "## How dataset names map to attribute names\n\nThe conversion is mechanical, and most dataset bugs come from one of these rows:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "In HTML",
+            "In JavaScript",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "<code>data-id</code>",
+              "<code>dataset.id</code>",
+              "The <code>data-</code> prefix is dropped."
+            ],
+            [
+              "<code>data-user-id</code>",
+              "<code>dataset.userId</code>",
+              "A dash followed by a lowercase letter becomes that letter in uppercase."
+            ],
+            [
+              "<code>data-userId</code>",
+              "<code>dataset.userid</code>",
+              "The HTML parser lowercases attribute names, so the capital is lost and <code>dataset.userId</code> is <code>undefined</code>."
+            ],
+            [
+              "<code>data-item-2</code>",
+              "<code>dataset['item-2']</code>",
+              "A dash followed by a digit is kept, so you need bracket notation. MDN advises against such names."
+            ],
+            [
+              "<code>data-foo-bar</code>",
+              "<code>dataset.fooBar = 'x'</code>",
+              "Writing converts back: each uppercase letter becomes a dash plus the lowercase letter."
+            ],
+            [
+              "Nothing is written",
+              "<code>dataset['foo-bar'] = 'x'</code>",
+              "Throws a <code>SyntaxError</code>: a dataset name cannot contain a dash followed by a lowercase letter."
+            ]
+          ],
+          "caption": "How data-* names convert to dataset keys",
+          "stackOnMobile": true
         },
         {
           "type": "text",
-          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Still so complicated?</strong><br><br>Think of <code>data-*</code> attributes as <em>sticky notes</em> on your HTML elements — small, hidden pieces of info that JavaScript can easily read or update."
+          "text": "Write the HTML names in lowercase with dashes and the JavaScript names in camelCase, and the two always line up."
         },
         {
           "type": "text",
-          "text": "<strong>Summary</strong><br><ul><li>The <code>data-*</code> attribute stores custom data on HTML elements.</li><li>Accessed in JavaScript via <code>element.dataset</code>.</li><li>Useful for dynamic behavior, configuration, or metadata.</li><li>Should not be used for sensitive or large-scale data.</li></ul>"
+          "text": "## Data attribute values are always strings\n\nWhatever you assign to <code>dataset</code> or <code>setAttribute</code> is converted to a string. That causes three classic bugs:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "el.dataset.count = 5;\nel.dataset.count;      // '5'\nel.dataset.count + 1;  // '51'\nNumber(el.dataset.count) + 1; // 6\n\nel.dataset.active = false;\nif (el.dataset.active) {\n  // runs: 'false' is truthy\n}\n\n// Stored as '[object Object]'\nel.dataset.user = { id: 1 };\n\n// Store objects as JSON instead\nel.dataset.config =\n  JSON.stringify({ size: 20 });\n// Read back: 20\nJSON.parse(el.dataset.config).size;"
         },
         {
           "type": "text",
-          "text": "<strong>Practical scenario</strong><br>You tag buttons with <code>data-action</code> so a single script can handle multiple actions.<br><br><strong>Common pitfalls</strong><br><ul><li>All dataset values are strings, requiring parsing.</li><li>Inconsistent naming between HTML and JS (camelCase vs kebab).</li><li>Storing sensitive data in the DOM.</li></ul><strong>Trade-off or test tip</strong><br>Data attributes are lightweight but limited. Test parsing and ensure attributes do not leak secrets.</strong>"
+          "text": "For on/off flags, use the presence of the attribute instead of a <code>\"true\"</code> or <code>\"false\"</code> value:"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Adds data-loading when isLoading\n// is true, removes it when false\nel.toggleAttribute(\n  'data-loading', isLoading\n);\n\nel.hasAttribute('data-loading');\n// true or false"
+        },
+        {
+          "type": "text",
+          "text": "Watch out for the empty value. <code>&lt;div data-open&gt;</code> gives <code>dataset.open === ''</code>, which is falsy even though the attribute is there, so check flags with <code>hasAttribute</code> or the <code>in</code> operator, not with a truthiness test."
+        },
+        {
+          "type": "text",
+          "text": "## Styling with data attributes in CSS\n\nAttribute selectors make data attributes a clean way to style state, and <code>attr()</code> can print a value as generated content:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": "/* Style by state */\n.menu { display: none; }\n.menu[data-state=\"open\"] {\n  display: block;\n}\n\n/* Style by a flag */\n.button[data-loading] {\n  opacity: 0.6;\n}\n\n/* Theme on the root element */\n[data-theme=\"dark\"] {\n  color-scheme: dark;\n}\n\n/* Print the value as text */\n.price::after {\n  content: ' ' attr(data-currency);\n}"
+        },
+        {
+          "type": "text",
+          "text": "A data attribute holds one value at a time, which makes it a good fit for state that has several mutually exclusive values. With classes, <code>is-loading</code> and <code>is-error</code> can both end up on the same element by mistake; <code>data-status=\"loading\"</code> cannot also be <code>\"error\"</code>. Keep using classes for plain styling categories such as <code>.card</code> or <code>.button-primary</code>.\n\nIf assistive technology needs to know the state, use the matching ARIA attribute instead, for example <code>aria-expanded=\"true\"</code> on a menu button, and style on <code>[aria-expanded=\"true\"]</code>. <a href=\"/html/trivia/html-aria-roles\">ARIA roles</a> covers when ARIA is the right tool."
+        },
+        {
+          "type": "text",
+          "text": "## Common uses in real projects\n\n- <strong>Event delegation hooks:</strong> one listener on a list reads <code>data-action</code> and <code>data-id</code> from the clicked item.\n- <strong>Test selectors:</strong> <code>data-testid</code> is the attribute that Testing Library's <code>getByTestId</code> and Playwright's <code>page.getByTestId()</code> look for by default. Both let you configure a different attribute name.\n- <strong>Server-rendered configuration:</strong> a widget reads settings such as <code>data-endpoint</code> or <code>data-page-size</code> from its root element once at startup.\n- <strong>CSS state and theming:</strong> <code>data-state</code> on a component or <code>data-theme</code> on <code>&lt;html&gt;</code>.\n- <strong>Analytics:</strong> a click tracker reads an attribute such as <code>data-track</code> from the element that was clicked."
+        },
+        {
+          "type": "text",
+          "text": "The first use is the one interviewers like to ask about. A single listener handles every button in the list, and <code>closest()</code> finds the element that carries the data even when the click lands on an icon inside it:"
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<ul id=\"todos\">\n  <li>\n    Buy milk\n    <button\n      data-action=\"delete\"\n      data-id=\"1\">\n      <svg aria-hidden=\"true\">\n        <use href=\"#trash\" />\n      </svg>\n      Delete\n    </button>\n  </li>\n</ul>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const ul =\n  document.getElementById('todos');\n\nul.addEventListener('click', (e) => {\n  const btn = e.target\n    .closest('[data-action]');\n  if (!btn) return;\n\n  const { action, id } = btn.dataset;\n  if (action === 'delete') {\n    removeTodo(id);\n  }\n});"
+        },
+        {
+          "type": "text",
+          "text": "Reading <code>event.target.dataset.action</code> directly would return <code>undefined</code> whenever the click hits the icon, because <code>event.target</code> is then the icon, not the button. <a href=\"/javascript/trivia/js-event-delegation\">Bubbling, capturing and event delegation</a> explains why."
+        },
+        {
+          "type": "text",
+          "text": "## Data attributes in React, Angular and Vue\n\n- <strong>React:</strong> write the attribute exactly as in HTML, <code>&lt;button data-id={id}&gt;</code>. A camelCase prop such as <code>dataId</code> is not converted: React warns about it and renders it as an unknown attribute. Booleans are stringified, so <code>data-active={false}</code> renders <code>data-active=\"false\"</code>, which reads back as a truthy string.\n- <strong>React event handlers:</strong> read <code>event.currentTarget.dataset</code>, which is always the element the handler is attached to. React's own docs note that data attributes are not commonly used in React, because components usually read data from props or state.\n- <strong>Angular:</strong> a static <code>data-id=\"42\"</code> works as written. For a bound value, use attribute binding, <code>[attr.data-id]=\"id\"</code>, because there is no <code>data-id</code> DOM property to bind to.\n- <strong>Vue:</strong> <code>:data-id=\"id\"</code> sets the attribute, since <code>data-id</code> is not a DOM property. See <a href=\"/vue/trivia/vue-v-bind-reactive-attributes\">how v-bind sets attributes</a>."
+        },
+        {
+          "type": "text",
+          "text": "## What not to put in data attributes\n\n- <strong>Secrets:</strong> tokens, internal IDs you would not show users, or permission flags. They are visible in DevTools and in the page source, and every script on the page can read them.\n- <strong>Content people need:</strong> MDN warns that assistive technology may not access data attribute values and that search crawlers may not index them. Put that text in the page itself.\n- <strong>Application state:</strong> large JSON objects make the HTML heavier, have to be parsed on every read, and drift out of sync with the state your scripts keep in memory. Keep data attributes small and use JavaScript variables, props or a store for real state.\n- <strong>Untrusted values on their way to <code>innerHTML</code>:</strong> if the value came from user input, inserting it as HTML is a DOM XSS sink. Use <code>textContent</code> instead; <a href=\"/javascript/trivia/js-xss-dom-sinks\">DOM XSS sinks</a> lists the safe APIs."
+        },
+        {
+          "type": "text",
+          "text": "## Why use the data- prefix instead of a custom attribute?\n\nBrowsers keep any attribute you write, so <code>&lt;div userid=\"7\"&gt;</code> still works with <code>getAttribute('userid')</code>. It is invalid HTML, though, it does not appear in <code>dataset</code>, and a future version of HTML could give that name a meaning. The HTML standard reserves the <code>data-</code> prefix for authors and forbids browsers and specifications from attaching behavior to it, so your names can never collide with a future feature.\n\nMDN's naming advice: no capital letters, no colons, and no names that start with <code>xml</code>. Breaking these rules does not throw an error, but as the <code>data-userId</code> row above shows, it can still break your code."
+        },
+        {
+          "type": "text",
+          "text": "## Interview follow-ups\n\n### What is the difference between dataset and getAttribute?\n\nThey read the same attribute and both return strings. <code>dataset</code> takes the camelCase name without the prefix and returns <code>undefined</code> when the attribute is missing; <code>getAttribute</code> takes the full attribute name and returns <code>null</code>.\n\n### Why does dataset.userId return undefined?\n\nUsually because the HTML says <code>data-userId</code>. The parser lowercases it to <code>data-userid</code>, which maps to <code>dataset.userid</code>. Write <code>data-user-id</code> to get <code>dataset.userId</code>.\n\n### When should you use a data attribute instead of a class?\n\nUse a class for a styling category, such as <code>.card</code>. Use a data attribute when you need a value, such as an ID, or a state with several possible values. If the state matters to screen readers, use the ARIA attribute.\n\n### Can screen readers and search engines read data attributes?\n\nDo not rely on it. MDN warns that assistive technology may not access the values and that crawlers may not index them, so anything a person needs to read belongs in the page content.\n\n### Does jQuery's .data() read data attributes?\n\nYes, but only once. The first call reads the <code>data-*</code> attributes, converts values such as <code>\"true\"</code>, <code>\"5\"</code> or JSON into JavaScript values, and stores them inside jQuery. After that, <code>.data()</code> neither updates the HTML attribute nor sees later changes to it. Use <code>.attr('data-x')</code> when the attribute itself must change."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-lightbulb'></i> <strong>Still so complicated?</strong>\n\nThink of data attributes as labels on moving boxes. The movers carry every box the same way whatever the label says, just as the browser ignores the values. You read the labels to decide where each box goes. Anyone who looks inside the truck can read them too, so the code to your safe never goes on a label."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Summary</strong>\n\n- <code>data-*</code> attributes store custom values on any element, and the browser itself ignores them.\n- Read them with <code>element.dataset</code> (camelCase, no prefix) or <code>getAttribute</code> (full name).\n- Every value is a string: convert numbers, use presence for flags, and parse JSON only for small settings.\n- Select them in CSS and <code>querySelector</code> with attribute selectors, quoting the value.\n- Use them for hooks, test IDs, configuration and visual state, not for secrets, readable content or application state."
+        },
+        {
+          "type": "text",
+          "text": "<strong>Common pitfalls</strong>\n\n- Writing <code>data-userId</code> in HTML and reading <code>dataset.userId</code>, which is <code>undefined</code>.\n- Testing <code>if (el.dataset.active)</code> when the value is the string <code>\"false\"</code>.\n- Adding to a value without converting it, so <code>'5' + 1</code> gives <code>'51'</code>.\n- Leaving the quotes out of <code>[data-id=\"7\"]</code>, which makes <code>querySelector</code> throw.\n- Reading <code>event.target.dataset</code> in a click handler when the click can land on a child element.\n- Putting tokens or personal data in markup, or passing an attribute value to <code>innerHTML</code>."
         }
       ]
     },
@@ -2284,7 +2411,8 @@
       "javascript",
       "attributes"
     ],
-    "updatedAt": "2026-10-09",
+    "publishedAt": "2025-11-08",
+    "updatedAt": "2026-12-21",
     "incidentCard": {
       "title": "Dataset Safety Check",
       "scenario": "A teammate says, \"Let's put the user's role, plan, and auth token into `data-*` attributes on the button. It keeps everything close to the markup, and users can't really see it anyway.\" Another teammate says, \"Use `data-*` for small, non-sensitive values like IDs or UI actions. They are still in the DOM, JavaScript reads them as strings through `dataset`, and secrets do not belong there.\" Which explanation is better?",
@@ -2309,7 +2437,7 @@
         }
       ],
       "correctOptionId": "data-attributes-are-lightweight-hooks-not-secret-storage",
-      "rereadPrompt": "Re-read the `data-*` best-practice section. These attributes are useful for small custom metadata and JS hooks, but they stay in the DOM, `dataset` gives you strings, and sensitive data should not be stored there."
+      "rereadPrompt": "Re-read the section on what not to put in data attributes. They are useful for small custom values and JavaScript hooks, but they stay in the DOM, `dataset` gives you strings, and sensitive data does not belong there."
     }
   },
   {

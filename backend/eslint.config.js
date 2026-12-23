@@ -24,6 +24,23 @@ module.exports = [
         caughtErrors: 'none',
         ignoreRestSiblings: true,
       }],
+      // Mongoose 9 guards: pre hooks get no next(), the new option gives way to
+      // returnDocument, and array (pipeline) updates need updatePipeline.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "CallExpression[callee.property.name='pre'] > :function[params.length>0]",
+          message: 'Mongoose 9 calls pre hooks without next(). Declare the hook without parameters; return, throw or use an async function instead.',
+        },
+        {
+          selector: "CallExpression[callee.property.name=/^(findOneAndUpdate|findByIdAndUpdate|findOneAndReplace)$/] > ObjectExpression:nth-child(3) > Property:matches([key.name='new'], [key.value='new'])",
+          message: "Use returnDocument: 'after' (or 'before') instead of the deprecated new option.",
+        },
+        {
+          selector: "CallExpression[callee.property.name=/^(updateOne|updateMany|findOneAndUpdate|findByIdAndUpdate)$/][arguments.1.type='ArrayExpression']:not(:has(Property[key.name='updatePipeline'][value.value=true]))",
+          message: 'Mongoose 9 refuses an array (pipeline) update unless the options include updatePipeline: true.',
+        },
+      ],
     },
   },
   {

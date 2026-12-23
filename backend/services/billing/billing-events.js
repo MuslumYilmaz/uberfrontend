@@ -95,7 +95,7 @@ function createBillingEventStore(model, { leaseMs = DEFAULT_LEASE_MS, now = () =
           lastErrorAt: '',
         },
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (event) {

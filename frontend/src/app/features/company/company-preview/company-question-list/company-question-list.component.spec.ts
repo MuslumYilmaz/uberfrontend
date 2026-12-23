@@ -368,10 +368,35 @@ describe('CompanyQuestionListComponent', () => {
     });
 
     it('tells a visitor that the open question\'s outline waits for a free account', () => {
-      const host = create('guest');
+      const openGuide: AuthoredPracticePrompt = {
+        id: 'g-open', title: 'Build the open widget', statement: 'Build it.', whatThisMeasures: 'Care.', clarifyFirst: [],
+        strongAnswer: ['Name the states.'], commonMiss: '', resourceLabel: 'Open', resourcePath: '/react/coding/react-x',
+      };
+      const guided = (process: CompanyInterviewProcess): CompanyInterviewProcess => ({
+        ...process,
+        questions: process.questions!.map((question) => (question.id === 'open-one' ? { ...question, answerGuide: 'g-open' } : question)),
+      });
+      const host = create('guest', { edit: guided, guides: { 'g-open': openGuide } });
       expect(host.querySelector('.cq__intro')?.textContent?.trim()).toBe(
         'The first question is open to read; its answer outline opens with a free account. The others show their topic and what is behind the lock; Premium opens all 3 still locked.',
       );
+      expect(host.querySelector('[data-testid="company-question-offer"]')?.textContent)
+        .toContain('Premium opens each question with its practice task and answer guide where it has one, and every Premium task');
+    });
+
+    // A catalog guide shows no answer guides; buyers read the promise of guides, or of an outline, as one broken.
+    it('promises no answer guide or outline on a page that shows none', () => {
+      let host = create('guest');
+      expect(host.querySelector('.cq__intro')?.textContent?.trim()).toBe(
+        'The first question is open to read. The others show their topic and what is behind the lock; Premium opens all 3 still locked.',
+      );
+      const offer = host.querySelector('[data-testid="company-question-offer"]')?.textContent ?? '';
+      expect(offer).toContain('Premium opens each question with its practice task, and every Premium task');
+      expect(offer).not.toContain('answer guide');
+
+      TestBed.resetTestingModule();
+      host = create('member');
+      expect(host.querySelector('.cq__intro')?.textContent?.trim()).toBe('Premium opens all 4, with their practice tasks.');
     });
 
     it('shows a row marked open to everyone and leaves it out of every locked count', () => {

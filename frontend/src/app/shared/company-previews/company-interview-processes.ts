@@ -5586,6 +5586,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A graph problem that depth-first or breadth-first search solves, then a follow-up that a topological sort solves.',
         promptNotShared: true,
         sources: [AMAZON_BLIND_2022],
+        practice: { label: 'Run tasks in dependency order, refuse a cycle', path: '/javascript/coding/js-dependency-task-runner' },
       },
       {
         id: 'file-explorer-from-ascii-sketch',
@@ -5615,6 +5616,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Solve a simple coding problem, then write unit tests for it, in what the candidate took to be the bar raiser round.',
         promptNotShared: true,
         sources: [AMAZON_SEATTLE_2024],
+        practice: { label: 'Edge cases and boundaries in a small test set', path: '/javascript/trivia/js-testing-edge-cases-strategy' },
       },
       {
         id: 'zero-sum-triplet-in-bst',
@@ -5707,7 +5709,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Course schedule',
         question: 'Course Schedule: decide if all courses can be finished given prerequisites.',
         sources: [AMAZON_BULK_09, AMAZON_BULK_10],
-        practice: { label: 'Transitive dependency and odd cycle detection', path: '/javascript/coding/js-graph-reachability-and-odd-cycle' },
+        practice: { label: 'Run tasks in dependency order, refuse a cycle', path: '/javascript/coding/js-dependency-task-runner' },
       },
       {
         id: 'lru-cache-loop',
@@ -6339,6 +6341,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A LeetCode medium solved with binary search, asked after the React app in the same round.',
         promptNotShared: true,
         sources: [TESLA_T7_INTERN_2025],
+        practice: { label: 'Binary search on sorted and rotated arrays', path: '/javascript/coding/js-binary-search-toolkit' },
       },
       {
         id: 'outlook-email-design',
@@ -6678,6 +6681,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Problems on dynamic programming and sliding windows.',
         promptNotShared: true,
         sources: [WALMART_W35_SDE3],
+        practice: { label: 'Longest common substring and minimum window', path: '/javascript/coding/js-common-substring-and-minimum-window' },
       },
       {
         id: 'predict-the-winner',
@@ -8473,7 +8477,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Course schedule with prerequisites',
         question: 'Decide whether all classes can be taken given prerequisites (topological sort, cycle check).',
         sources: [META_BULK_20],
-        practice: { label: 'Transitive dependency and odd cycle detection', path: '/javascript/coding/js-graph-reachability-and-odd-cycle' },
+        practice: { label: 'Run tasks in dependency order, refuse a cycle', path: '/javascript/coding/js-dependency-task-runner' },
       },
       {
         id: 'this-length-arguments-output',
@@ -10391,6 +10395,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A linked list problem; the account names only the subject.',
         promptNotShared: true,
         sources: [APPLE_UI_2020],
+        practice: { label: 'Linked list: build, delete a node, remove duplicates', path: '/javascript/coding/js-linked-list-toolkit' },
       },
       {
         id: 'first-duplicate-in-string',
@@ -12067,7 +12072,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'React task: call an external API, show the results, then extend it into a small todo flow with add/remove and state updates.',
         sources: [BYTEDANCE_BULK_01, BYTEDANCE_BULK_02],
-        practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
+        practice: { label: 'Todo list with add, toggle and remove', path: '/react/coding/react-todo-list' },
       },
       {
         id: 'valid-parentheses',
@@ -12241,7 +12246,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question:
           'Fetch from an API and render a list of items with images and text, with pagination or infinite scroll; follow-ups on optimisation and error handling.',
         sources: [BYTEDANCE_BULK_06],
-        practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
+        practice: { label: 'Load more, then infinite scroll on a cursor-paged list', path: '/react/coding/react-cursor-list-infinite-scroll' },
       },
       {
         id: 'promise-race-polyfill',
@@ -14521,7 +14526,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Clicking a button on a website',
         question: 'What happens when you click a button on a website? The recruiter asked it as a basic question in a phone interview.',
         sources: [SPOTIFY_STOCKHOLM_JS_2018],
-        practice: { label: 'A button users cannot click', path: '/javascript/trivia/js-button-cannot-be-clicked' },
+        practice: { label: 'What a click does, and a button users cannot click', path: '/javascript/trivia/js-button-cannot-be-clicked' },
       },
       {
         id: 'console-output-order',
@@ -21566,6 +21571,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Basic questions about browsers, DNS and routing.',
         promptNotShared: true,
         sources: [CLOUDFLARE_CF16_2023],
+        practice: { label: 'What happens after you type a URL', path: '/javascript/trivia/js-what-happens-when-you-type-a-url' },
       },
       {
         id: 'missing-data-in-dashboards',

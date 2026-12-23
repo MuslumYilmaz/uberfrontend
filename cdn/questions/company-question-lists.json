@@ -1933,8 +1933,11 @@
           "latest": "2023-01",
           "newUntil": "2023-04-01",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-dependency-task-runner",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {
@@ -1978,8 +1981,11 @@
           "latest": "2024-10",
           "newUntil": "2024-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-testing-edge-cases-strategy",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -2137,7 +2143,7 @@
           "open": false,
           "unlockable": true,
           "practice": {
-            "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+            "route": "/javascript/coding/js-dependency-task-runner",
             "access": "premium"
           },
           "answerGuide": null
@@ -3892,8 +3898,11 @@
           "latest": "2020-08",
           "newUntil": "2020-10-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-linked-list-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -6104,7 +6113,7 @@
           "open": false,
           "unlockable": true,
           "practice": {
-            "route": "/react/coding/react-fetch-list-states",
+            "route": "/react/coding/react-todo-list",
             "access": "free"
           },
           "answerGuide": null
@@ -6408,8 +6417,8 @@
           "open": false,
           "unlockable": true,
           "practice": {
-            "route": "/react/coding/react-fetch-list-states",
-            "access": "free"
+            "route": "/react/coding/react-cursor-list-infinite-scroll",
+            "access": "premium"
           },
           "answerGuide": null
         },
@@ -7653,8 +7662,11 @@
           "latest": "2023-10",
           "newUntil": "2023-12-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/trivia/js-what-happens-when-you-type-a-url",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -13415,7 +13427,7 @@
           "open": false,
           "unlockable": true,
           "practice": {
-            "route": "/javascript/coding/js-graph-reachability-and-odd-cycle",
+            "route": "/javascript/coding/js-dependency-task-runner",
             "access": "premium"
           },
           "answerGuide": null
@@ -20864,8 +20876,11 @@
           "latest": "2025-03",
           "newUntil": "2025-05-30",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-binary-search-toolkit",
+            "access": "free"
+          },
           "answerGuide": null
         },
         {
@@ -22366,8 +22381,11 @@
           "latest": "2024-06",
           "newUntil": "2024-08-29",
           "open": false,
-          "unlockable": false,
-          "practice": null,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-common-substring-and-minimum-window",
+            "access": "premium"
+          },
           "answerGuide": null
         },
         {

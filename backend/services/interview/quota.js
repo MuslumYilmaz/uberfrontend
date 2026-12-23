@@ -95,7 +95,7 @@ async function reserveQuota(userId, requestId, {
       $addToSet: { [field]: requestId },
       $set: { expiresAt },
     },
-    { new: true, session: session || undefined }
+    { returnDocument: 'after', session: session || undefined }
   );
   let updated = await firstUpdate.lean();
 
@@ -136,7 +136,7 @@ async function reserveQuota(userId, requestId, {
           $addToSet: { [field]: requestId },
           $set: { expiresAt },
         },
-        { new: true, session: session || undefined }
+        { returnDocument: 'after', session: session || undefined }
       ).lean();
     }
   }

@@ -26,7 +26,7 @@ router.put('/', requireAuth, async (req, res) => {
     const updated = await User.findByIdAndUpdate(
       req.auth.userId,
       { $set: { companyPlan } },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).select('companyPlan');
     if (!updated) return res.status(404).json({ error: 'User not found' });
     return res.json({ companyPlan: updated.companyPlan });
@@ -50,7 +50,7 @@ router.patch('/', requireAuth, async (req, res) => {
     const updated = await User.findOneAndUpdate(
       { _id: req.auth.userId, companyPlan: { $ne: null } },
       on ? { $addToSet: { [field]: id } } : { $pull: { [field]: id } },
-      { new: true },
+      { returnDocument: 'after' },
     ).select('companyPlan');
     if (!updated) return res.status(404).json({ code: 'COMPANY_PLAN_MISSING', error: 'No company plan yet' });
     return res.json({ companyPlan: updated.companyPlan });

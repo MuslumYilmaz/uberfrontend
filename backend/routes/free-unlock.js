@@ -18,7 +18,7 @@ router.post('/', requireAuth, async (req, res) => {
     const updated = await User.findOneAndUpdate(
       { _id: req.auth.userId, freeUnlock: null },
       { $set: { freeUnlock: parsed.value } },
-      { new: true },
+      { returnDocument: 'after' },
     ).select('freeUnlock');
     if (updated) return res.json({ freeUnlock: updated.freeUnlock });
 

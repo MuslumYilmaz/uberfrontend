@@ -3216,7 +3216,7 @@
     "route": "/html/trivia/html-data-attribute",
     "tech": "html",
     "difficulty": "intermediate",
-    "summary": "data-* attributes are lightweight DOM hooks for custom metadata, testing selectors, or UI behavior flags that JavaScript reads via dataset.",
+    "summary": "data-* attributes store custom values on HTML elements. JavaScript reads them with dataset, where data-user-id becomes dataset.userId, or with getAttribute. Every value is a string, and anyone can see it in DevTools.",
     "tags": [
       "html",
       "data-attributes",
@@ -3226,7 +3226,7 @@
     ],
     "access": "free",
     "estimatedMinutes": 7,
-    "updatedAt": "2026-10-09",
+    "updatedAt": "2026-12-21",
     "schemaVersion": "question.v1",
     "assetRef": "questions/html/trivia.json#html-data-attribute"
   },

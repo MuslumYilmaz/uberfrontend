@@ -388,7 +388,7 @@ function hasArtifactIdentity(value) {
   );
 }
 
-InterviewSessionSchema.pre('validate', function validateFormatContract(next) {
+InterviewSessionSchema.pre('validate', function validateFormatContract() {
   const format = this.format || 'coding';
   if (format === 'coding') {
     if (
@@ -417,7 +417,6 @@ InterviewSessionSchema.pre('validate', function validateFormatContract(next) {
   ) {
     this.invalidate('format', 'System Design interview snapshot is incomplete');
   }
-  next();
 });
 
 InterviewSessionSchema.index(

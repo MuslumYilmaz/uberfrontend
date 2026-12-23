@@ -191,7 +191,7 @@ async function rotateAuthSession(AuthSession, session, user, req) {
         userAgent,
       },
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!rotated) return { session: null, refreshToken: null, conflict: true };
 
