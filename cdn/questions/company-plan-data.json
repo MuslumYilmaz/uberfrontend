@@ -42,11 +42,11 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 75,
+      "react": 79,
       "angular": 23,
       "vue": 23,
-      "javascript": 96,
-      "systemDesign": 28
+      "javascript": 97,
+      "systemDesign": 29
     },
     "familyMembers": {
       "accordion": {
@@ -772,17 +772,17 @@
         "js"
       ]
     },
-    "css-cascade-order": {
-      "id": "css-cascade-order",
-      "title": "Why doesn't my CSS override apply? Cascade, specificity, and !important",
-      "route": "/css/trivia/css-cascade-order",
-      "kind": "trivia",
+    "css-center-div-unknown-size": {
+      "id": "css-center-div-unknown-size",
+      "title": "Center a Div When Its Size Is Unknown",
+      "route": "/css/coding/css-center-div-unknown-size",
+      "kind": "coding",
       "tech": "css",
       "access": "free",
-      "minutes": 10,
+      "minutes": 15,
       "focus": [
-        "concepts",
-        "js"
+        "css",
+        "ui"
       ]
     },
     "css-flexbox-navbar": {
@@ -907,19 +907,6 @@
       "kind": "system-design",
       "access": "premium",
       "minutes": 45
-    },
-    "html-aria-roles": {
-      "id": "html-aria-roles",
-      "title": "What are ARIA roles, and when should you use them?",
-      "route": "/html/trivia/html-aria-roles",
-      "kind": "trivia",
-      "tech": "html",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
     },
     "html-dialog-confirm-a11y": {
       "id": "html-dialog-confirm-a11y",
@@ -1923,6 +1910,19 @@
       "focus": [
         "algo",
         "js"
+      ]
+    },
+    "js-fill-list-from-two-sources": {
+      "id": "js-fill-list-from-two-sources",
+      "title": "Fill a List from Two Async Sources",
+      "route": "/javascript/coding/js-fill-list-from-two-sources",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 25,
+      "focus": [
+        "js",
+        "algo"
       ]
     },
     "js-filter-tree-render-indented": {
@@ -3404,6 +3404,19 @@
         "js"
       ]
     },
+    "react-17-whats-new": {
+      "id": "react-17-whats-new",
+      "title": "What's New in React 17?",
+      "route": "/react/trivia/react-17-whats-new",
+      "kind": "trivia",
+      "tech": "react",
+      "access": "free",
+      "minutes": 10,
+      "focus": [
+        "concepts",
+        "js"
+      ]
+    },
     "react-accordion-faq": {
       "id": "react-accordion-faq",
       "title": "React Accordion / FAQ Component",
@@ -3469,6 +3482,18 @@
         "ui"
       ]
     },
+    "react-bottom-sheet": {
+      "id": "react-bottom-sheet",
+      "title": "Bottom Sheet With Drag and Three Positions",
+      "route": "/react/coding/react-bottom-sheet",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-calculator": {
       "id": "react-calculator",
       "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
@@ -3477,6 +3502,18 @@
       "tech": "react",
       "access": "premium",
       "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
+    "react-chat-rooms": {
+      "id": "react-chat-rooms",
+      "title": "Chat App With Rooms Over a Small API",
+      "route": "/react/coding/react-chat-rooms",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
       "focus": [
         "ui"
       ]
@@ -4201,6 +4238,18 @@
         "ui"
       ]
     },
+    "react-seat-picker": {
+      "id": "react-seat-picker",
+      "title": "Seat Picker With Saved Bookings",
+      "route": "/react/coding/react-seat-picker",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-select-compound-api": {
       "id": "react-select-compound-api",
       "title": "Select With Compound Components (Single + Multi)",
@@ -4461,6 +4510,18 @@
         "ui"
       ]
     },
+    "react-vanilla-hover-menu": {
+      "id": "react-vanilla-hover-menu",
+      "title": "Hover Menu in Plain JavaScript and CSS",
+      "route": "/react/coding/react-vanilla-hover-menu",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 40,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-virtualized-list-recycling": {
       "id": "react-virtualized-list-recycling",
       "title": "Virtualized List: 10,000 Rows, Twenty Nodes",
@@ -4640,6 +4701,14 @@
       "id": "shared-calendar-frontend",
       "title": "Design a Shared Calendar App with Week and Month Views",
       "route": "/system-design/shared-calendar-frontend",
+      "kind": "system-design",
+      "access": "premium",
+      "minutes": 45
+    },
+    "shopping-cart-page-and-widget": {
+      "id": "shopping-cart-page-and-widget",
+      "title": "Design a Shopping Cart Page and Cart Widget",
+      "route": "/system-design/shopping-cart-page-and-widget",
       "kind": "system-design",
       "access": "premium",
       "minutes": 45
@@ -5854,7 +5923,7 @@
       "checkedAt": "2026-11-25",
       "sourceCount": 22,
       "promptCount": 7,
-      "questionCount": 14,
+      "questionCount": 15,
       "variants": [
         {
           "id": "singapore",
@@ -5974,6 +6043,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6114,6 +6186,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6240,6 +6315,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6345,6 +6423,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         },
@@ -6433,6 +6514,9 @@
             },
             {
               "id": "react-usememo-vs-usecallback"
+            },
+            {
+              "id": "react-17-whats-new"
             }
           ]
         }
@@ -8820,7 +8904,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 42,
       "promptCount": 0,
-      "questionCount": 28,
+      "questionCount": 30,
       "variants": [
         {
           "id": "main",
@@ -9026,6 +9110,9 @@
             },
             {
               "id": "react-form-and-table"
+            },
+            {
+              "id": "react-vanilla-hover-menu"
             },
             {
               "id": "rehearsal-booking-com-hackerrank-assessment",
@@ -12643,9 +12730,9 @@
         "Door Dash"
       ],
       "checkedAt": "2026-12-15",
-      "sourceCount": 36,
+      "sourceCount": 37,
       "promptCount": 11,
-      "questionCount": 12,
+      "questionCount": 14,
       "variants": [
         {
           "id": "main",
@@ -12894,7 +12981,13 @@
               ]
             },
             {
+              "id": "react-bottom-sheet"
+            },
+            {
               "id": "react-live-task-list"
+            },
+            {
+              "id": "react-chat-rooms"
             },
             {
               "id": "js-valid-anagram"
@@ -17008,9 +17101,9 @@
       "signature": "Web fundamentals round",
       "framework": "react",
       "checkedAt": "2026-12-15",
-      "sourceCount": 26,
+      "sourceCount": 28,
       "promptCount": 10,
-      "questionCount": 29,
+      "questionCount": 31,
       "variants": [
         {
           "id": "main",
@@ -17243,6 +17336,9 @@
               ]
             },
             {
+              "id": "css-center-div-unknown-size"
+            },
+            {
               "id": "js-text-editor-undo-redo"
             },
             {
@@ -17253,6 +17349,9 @@
             },
             {
               "id": "react-form-and-table"
+            },
+            {
+              "id": "react-seat-picker"
             },
             {
               "id": "component-design-system-architecture"
@@ -21581,7 +21680,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 12,
       "promptCount": 0,
-      "questionCount": 35,
+      "questionCount": 38,
       "variants": [
         {
           "id": "main",
@@ -21850,6 +21949,9 @@
               ]
             },
             {
+              "id": "js-fill-list-from-two-sources"
+            },
+            {
               "id": "js-memoize-function"
             },
             {
@@ -21859,10 +21961,10 @@
               "id": "react-shopping-cart"
             },
             {
-              "id": "css-cascade-order"
+              "id": "react-vanilla-hover-menu"
             },
             {
-              "id": "html-aria-roles"
+              "id": "shopping-cart-page-and-widget"
             }
           ]
         }

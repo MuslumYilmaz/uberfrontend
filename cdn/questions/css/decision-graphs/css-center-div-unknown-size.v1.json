@@ -1,0 +1,60 @@
+{
+  "questionId": "css-center-div-unknown-size",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "code": "/* Given: the page, the size of the boards and the look of the messages. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #0f172a;\n  background: #ffffff;\n}\n\n.port {\n  padding: 16px;\n}\n\n.board {\n  height: 240px;\n  border: 1px solid #94a3b8;\n  background: #e2e8f0;\n}\n\n.board + .board {\n  margin-top: 16px;\n}\n\n.board-low {\n  max-width: 480px;\n  height: 110px;\n}\n\n.message {\n  padding: 16px 20px;\n  border-radius: 8px;\n  color: #ffffff;\n  background: #1e3a5f;\n}\n\n.message p {\n  margin: 0;\n}\n\n.message p + p {\n  margin-top: 8px;\n}\n\n/* The one cell of this grid is as wide as the board and at least as high. The board scrolls when the message is taller. */\n.board {\n  display: grid;\n  overflow: auto;\n}\n\n/* As wide as the text, up to 80% of the board. The auto margins share the free space, and they never go below 0. */\n.message {\n  max-width: 80%;\n  margin: auto;\n}\n",
+      "nodes": [
+        {
+          "id": "d1-grid",
+          "title": "Make the board a grid with one cell",
+          "anchor": {
+            "lineStart": 49,
+            "lineEnd": 49,
+            "snippet": "display: grid;"
+          },
+          "why": "No row or column is given, so the grid has one cell. It is as wide as the board and at least as high, and it grows when the message is taller.",
+          "alternative": "Make the board a flex container with `display: flex`. The auto margins of the message work there too.",
+          "tradeoff": "Both give the same result for one message. With several messages, a grid puts them below each other and flexbox puts them side by side."
+        },
+        {
+          "id": "d2-scroll",
+          "title": "Let the board scroll",
+          "anchor": {
+            "lineStart": 50,
+            "lineEnd": 50,
+            "snippet": "overflow: auto;"
+          },
+          "why": "The height of the board is given, so a taller message does not fit. The board then scrolls, and a board whose message fits does not.",
+          "alternative": "Hide the rest with `overflow: hidden`.",
+          "tradeoff": "It looks tidy, but nobody can scroll to the last lines."
+        },
+        {
+          "id": "d3-limit",
+          "title": "Set a limit, not a width",
+          "anchor": {
+            "lineStart": 55,
+            "lineEnd": 55,
+            "snippet": "max-width: 80%;"
+          },
+          "why": "The message is as wide as its text, because a grid item with auto margins is not stretched. The limit only counts for a long text, which then wraps.",
+          "alternative": "Set `width: 80%`.",
+          "tradeoff": "Every message then takes 80% of its board, also one with two words."
+        },
+        {
+          "id": "d4-auto",
+          "title": "Share the free space with auto margins",
+          "anchor": {
+            "lineStart": 56,
+            "lineEnd": 56,
+            "snippet": "margin: auto;"
+          },
+          "why": "Auto margins split the free space of the cell in halves, across and down. They need no number for the size of the message. In a grid they never go below 0, so a message that is too tall starts at the top edge.",
+          "alternative": "Move the message with `top: 50%`, `left: 50%` and `transform: translate(-50%, -50%)`.",
+          "tradeoff": "This needs no number either, but a message that is too tall sticks out above the board, and nobody can scroll up to its first lines."
+        }
+      ]
+    }
+  }
+}

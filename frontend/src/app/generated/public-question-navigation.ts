@@ -369,6 +369,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "css",
     "kind": "coding",
+    "title": "Center a Div When Its Size Is Unknown",
+    "route": "/css/coding/css-center-div-unknown-size",
+    "access": "free"
+  },
+  {
+    "tech": "css",
+    "kind": "coding",
     "title": "Display & Centering: Center Inline Content",
     "route": "/css/coding/css-inline-centering",
     "access": "free"
@@ -1260,6 +1267,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "coding",
     "title": "Fewest Coins for an Amount (Coin Change)",
     "route": "/javascript/coding/js-fewest-coins",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
+    "title": "Fill a List from Two Async Sources",
+    "route": "/javascript/coding/js-fill-list-from-two-sources",
     "access": "premium"
   },
   {
@@ -2217,6 +2231,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "trivia",
+    "title": "How Do You Stop a Form From Submitting?",
+    "route": "/javascript/trivia/js-prevent-form-submission",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
     "title": "How does GraphQL cache normalization work, and why do new items miss your lists?",
     "route": "/javascript/trivia/js-graphql-client-cache-normalization",
     "access": "free"
@@ -3101,6 +3122,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "What runs in React's render phase, and what runs in the commit phase?",
     "route": "/react/trivia/react-render-vs-commit-phase",
+    "access": "free"
+  },
+  {
+    "tech": "react",
+    "kind": "trivia",
+    "title": "What's New in React 17?",
+    "route": "/react/trivia/react-17-whats-new",
     "access": "free"
   },
   {

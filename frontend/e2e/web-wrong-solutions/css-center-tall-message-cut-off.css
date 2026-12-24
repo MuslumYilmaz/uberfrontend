@@ -1,0 +1,57 @@
+/* Wrong: overflow: hidden. The first line shows, but nobody can scroll to the last one. */
+/* Given: the page, the size of the boards and the look of the messages. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.port {
+  padding: 16px;
+}
+
+.board {
+  height: 240px;
+  border: 1px solid #94a3b8;
+  background: #e2e8f0;
+}
+
+.board + .board {
+  margin-top: 16px;
+}
+
+.board-low {
+  max-width: 480px;
+  height: 110px;
+}
+
+.message {
+  padding: 16px 20px;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #1e3a5f;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message p + p {
+  margin-top: 8px;
+}
+
+/* Wrong: overflow: hidden. The first line shows, but nobody can scroll to the last one. */
+.board {
+  display: grid;
+  overflow: hidden;
+}
+
+.message {
+  max-width: 80%;
+  margin: auto;
+}

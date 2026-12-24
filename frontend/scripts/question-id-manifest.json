@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T13:49:03.853Z",
+  "generatedAt": "2026-12-24T14:25:06.672Z",
   "entries": [
     {
       "tech": "angular",
@@ -450,6 +450,12 @@
       "tech": "css",
       "kind": "coding",
       "id": "css-box-model-margin-padding-border",
+      "file": "css/coding.json"
+    },
+    {
+      "tech": "css",
+      "kind": "coding",
+      "id": "css-center-div-unknown-size",
       "file": "css/coding.json"
     },
     {
@@ -1218,6 +1224,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-file-records-api-sync",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-fill-list-from-two-sources",
       "file": "javascript/coding.json"
     },
     {
@@ -2381,6 +2393,12 @@
     {
       "tech": "javascript",
       "kind": "trivia",
+      "id": "js-prevent-form-submission",
+      "file": "javascript/trivia.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "trivia",
       "id": "js-promise-combinators-all-allsettled-race-any",
       "file": "javascript/trivia.json"
     },
@@ -2633,7 +2651,19 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-bottom-sheet",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-calculator",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-chat-rooms",
       "file": "react/coding.json"
     },
     {
@@ -3005,6 +3035,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-seat-picker",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-select-compound-api",
       "file": "react/coding.json"
     },
@@ -3089,6 +3125,12 @@
     {
       "tech": "react",
       "kind": "coding",
+      "id": "react-vanilla-hover-menu",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
       "id": "react-virtualized-list-recycling",
       "file": "react/coding.json"
     },
@@ -3115,6 +3157,12 @@
       "kind": "coding",
       "id": "react-weekly-calendar",
       "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-17-whats-new",
+      "file": "react/trivia.json"
     },
     {
       "tech": "react",

@@ -2749,5 +2749,444 @@
       "title": "CSS Loading Spinner: A Turning Ring with an Accessible Label",
       "description": "Practise a CSS-only loading spinner: a 48px ring with a turning arc, a linear endless animation, and Loading… text hidden from sight but not from screen readers."
     }
+  },
+  {
+    "id": "css-center-div-unknown-size",
+    "title": "Center a Div When Its Size Is Unknown",
+    "type": "coding",
+    "technology": "css",
+    "difficulty": "easy",
+    "importance": 5,
+    "estimatedMinutes": 15,
+    "tags": [
+      "css",
+      "layout",
+      "centering",
+      "responsive"
+    ],
+    "companies": [
+      "rippling"
+    ],
+    "description": {
+      "summary": "A ferry port shows messages on three boards. With CSS only, put every message in the middle of its board, across and down. You do not know the size of a message: the texts change every day, and one message is taller than its board.",
+      "specs": {
+        "practice": [
+          "Centering a box across and down",
+          "A box that is only as large as its text",
+          "Content that is taller than its container",
+          "One set of rules for every size"
+        ],
+        "requirements": [
+          "Write CSS only, below the `TODO` comment. The HTML and the size of the boards stay as they are.",
+          "Every `.message` is in the middle of its `.board`, across and down, at every window width.",
+          "A message is only as large as its text needs, and at most 80% as wide as its board. A longer text wraps. A message that fills its board and has its text in the middle does not count.",
+          "A message that is taller than its board starts at the top edge of the board, and the board scrolls. The first line can be read, and the last line can be reached. Across, this message is in the middle too.",
+          "The same rules work on every board, for a short text and for a long one."
+        ],
+        "expectedBehaviorIntro": "When you are done:",
+        "expectedBehavior": [
+          "Board 1 has a small box in the middle, with the text `On time`.",
+          "The long message on board 2 wraps. It stays in the middle when the window gets narrower.",
+          "Board 3 shows `First boat 06:10` at the top. Scroll down inside this board, and you can read `Last boat 22:45`."
+        ],
+        "implementationNotes": [
+          "The checks measure where the boxes are, in a window 1024 pixels wide and in one 375 pixels wide. Any CSS that gives the right result passes.",
+          "The checks also give boards 1 and 2 the class `board-low`, to see whether the same rules work there."
+        ],
+        "commonMistakes": [
+          "Writing down numbers that fit one text. They are wrong for the next one.",
+          "Looking only at messages that fit. On board 3 a message can look centered and still have lost its first line."
+        ],
+        "interviewExplanation": "An interviewer can ask this in three steps: a box whose size you know, a box whose size you do not know, and a box that does not fit. Say for each step which of your lines still works, and what it needs to know about the box.",
+        "testingChecklist": [
+          "Make the window narrow and wide again: messages 1 and 2 stay in the middle.",
+          "Scroll board 3 from the first line to the last one and back.",
+          "Read your rules again: no number in them belongs to one text or to one window."
+        ]
+      },
+      "arguments": [
+        {
+          "name": ".board",
+          "type": "container",
+          "desc": "A board with a given height. It scrolls when its message is taller."
+        },
+        {
+          "name": ".message",
+          "type": "box to center",
+          "desc": "Its size comes from its text, up to 80% of the width of the board."
+        }
+      ],
+      "returns": {
+        "type": "style",
+        "desc": "CSS that puts every message in the middle of its board, whatever its size."
+      },
+      "examples": [
+        "Short text: a small box in the middle of the board, 56 pixels high.",
+        "Long text: a box 80% as wide as the board, in the middle.",
+        "Text that does not fit: the box starts at the top edge of the board, in the middle across, and the board scrolls to the last line."
+      ]
+    },
+    "web": {
+      "starterHtml": "<main class=\"port\">\n  <div class=\"board board-1\">\n    <div class=\"message\">On time</div>\n  </div>\n  <div class=\"board board-2\">\n    <div class=\"message\">Strong wind today: the 14:30 boat leaves 40 minutes late, from pier 3. Your ticket is also valid for every later boat. Please wait inside, the hall is open.</div>\n  </div>\n  <div class=\"board board-3 board-low\">\n    <div class=\"message\">\n      <p>First boat 06:10</p>\n      <p>Bikes get on first, then people on foot. Please have your ticket ready at the gate, because every boat leaves again after ten minutes.</p>\n      <p>Dogs travel free.</p>\n      <p>Last boat 22:45</p>\n    </div>\n  </div>\n</main>\n",
+      "starterCss": "/* Given: the page, the size of the boards and the look of the messages. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #0f172a;\n  background: #ffffff;\n}\n\n.port {\n  padding: 16px;\n}\n\n.board {\n  height: 240px;\n  border: 1px solid #94a3b8;\n  background: #e2e8f0;\n}\n\n.board + .board {\n  margin-top: 16px;\n}\n\n.board-low {\n  max-width: 480px;\n  height: 110px;\n}\n\n.message {\n  padding: 16px 20px;\n  border-radius: 8px;\n  color: #ffffff;\n  background: #1e3a5f;\n}\n\n.message p {\n  margin: 0;\n}\n\n.message p + p {\n  margin-top: 8px;\n}\n\n/* TODO: put every message in the middle of its board. The same rules have to work on all three boards. */\n.board {\n}\n\n.message {\n}\n"
+    },
+    "decisionGraphAsset": "assets/questions/css/decision-graphs/css-center-div-unknown-size.v1.json",
+    "solutionBlock": {
+      "overview": "Make the board a grid and give the message auto margins. The grid has one cell, which is as wide as the board and at least as high. Auto margins split the free space around the message in halves, across and down, so you never need its size. A message that is taller than the board makes the cell taller too. No space is left above it, so it starts at the top edge, and with `overflow: auto` the board scrolls.\n\n### The ways to center a box, compared\nFor each way, an interviewer can ask two things. What does it need to know about the size of the box? And where does the box start when it is taller than the board?\n- **Grid, `margin: auto` on the message** (approach 1). Needs no size. Too tall: starts at the top.\n- **Grid, `place-items: center`.** Needs no size. Too tall: starts at the top, because the row grows with the message. In a row with a fixed height, or with `align-content: center`, the top is cut off.\n- **Flexbox, `margin: auto` on the message.** Needs no size. Too tall: starts at the top.\n- **Flexbox, `justify-content: center` and `align-items: center`.** Needs no size. Too tall: the top is cut off. With `align-items: safe center` the message starts at the top (approach 2).\n- **`position: absolute`, `inset: 0` and `margin: auto`.** Needs a width and a height, or the message fills the board. `fit-content` is enough for both. Too tall: the top is cut off.\n- **`position: absolute`, `top: 50%`, `left: 50%` and `transform: translate(-50%, -50%)`.** Needs no size, because `translate` takes its percentages from the message itself. Without `width: max-content` the message can use only half of the board. Too tall: the top is cut off.\n- **`position: absolute`, `top: 50%`, `left: 50%` and negative margins.** Needs the width and the height as numbers, so it works for one text only.\n\nThe three ways with `position: absolute` also need `position: relative` on the board. Without it, the message is placed in the page and not on the board.\n\n### Why the top is cut off\nThe ways that cut off the top keep the middle of the message on the middle of the board, also when the message is taller. The message then sticks out by the same amount at the top and at the bottom. The board can scroll down to the lower part. It cannot scroll above its own top edge, so nobody can read the first lines.\nIn a grid or a flex container, auto margins never go below 0, so the message starts at the top edge. With `position: absolute` they can go below 0: at the top and at the bottom they become the same negative number. `safe center` centers a message that fits, and starts at the top edge with one that does not.",
+      "approaches": [
+        {
+          "title": "Approach 1: a grid and auto margins",
+          "decisionGraphKey": "approach1",
+          "prose": "1. `display: grid` turns the board into a grid. No row or column is given, so it has one cell: as wide as the board and at least as high.\n2. `margin: auto` splits the free space of this cell: one half left and one half right, one half above and one half below.\n3. A grid item with auto margins is not stretched. It is as wide as its text, and `max-width: 80%` is the limit.\n4. When the message is taller than the board, the cell grows with it. No space is left to split, so the message starts at the top edge, and `overflow: auto` lets the board scroll to the last line.",
+          "codeHtml": "<main class=\"port\">\n  <div class=\"board board-1\">\n    <div class=\"message\">On time</div>\n  </div>\n  <div class=\"board board-2\">\n    <div class=\"message\">Strong wind today: the 14:30 boat leaves 40 minutes late, from pier 3. Your ticket is also valid for every later boat. Please wait inside, the hall is open.</div>\n  </div>\n  <div class=\"board board-3 board-low\">\n    <div class=\"message\">\n      <p>First boat 06:10</p>\n      <p>Bikes get on first, then people on foot. Please have your ticket ready at the gate, because every boat leaves again after ten minutes.</p>\n      <p>Dogs travel free.</p>\n      <p>Last boat 22:45</p>\n    </div>\n  </div>\n</main>\n",
+          "codeCss": "/* Given: the page, the size of the boards and the look of the messages. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #0f172a;\n  background: #ffffff;\n}\n\n.port {\n  padding: 16px;\n}\n\n.board {\n  height: 240px;\n  border: 1px solid #94a3b8;\n  background: #e2e8f0;\n}\n\n.board + .board {\n  margin-top: 16px;\n}\n\n.board-low {\n  max-width: 480px;\n  height: 110px;\n}\n\n.message {\n  padding: 16px 20px;\n  border-radius: 8px;\n  color: #ffffff;\n  background: #1e3a5f;\n}\n\n.message p {\n  margin: 0;\n}\n\n.message p + p {\n  margin-top: 8px;\n}\n\n/* The one cell of this grid is as wide as the board and at least as high. The board scrolls when the message is taller. */\n.board {\n  display: grid;\n  overflow: auto;\n}\n\n/* As wide as the text, up to 80% of the board. The auto margins share the free space, and they never go below 0. */\n.message {\n  max-width: 80%;\n  margin: auto;\n}\n"
+        },
+        {
+          "title": "Approach 2: flexbox with `safe center`",
+          "prose": "1. `justify-content: center` centers across, and `align-items: safe center` centers down. Both are set on the board, and the message gets only its limit.\n2. A flex item is as wide as its text, up to `max-width: 80%`.\n3. `safe` is there for board 3. The line of a flex container that does not wrap is exactly as high as the board. With `center` alone, a taller message sticks out at the top and at the bottom. `safe center` starts at the top edge when the message does not fit.\n4. A browser that does not know `safe` skips the whole declaration, and every message becomes as high as its board. Put `align-items: center` before it, and such a browser still centers all messages that fit.",
+          "codeHtml": "<main class=\"port\">\n  <div class=\"board board-1\">\n    <div class=\"message\">On time</div>\n  </div>\n  <div class=\"board board-2\">\n    <div class=\"message\">Strong wind today: the 14:30 boat leaves 40 minutes late, from pier 3. Your ticket is also valid for every later boat. Please wait inside, the hall is open.</div>\n  </div>\n  <div class=\"board board-3 board-low\">\n    <div class=\"message\">\n      <p>First boat 06:10</p>\n      <p>Bikes get on first, then people on foot. Please have your ticket ready at the gate, because every boat leaves again after ten minutes.</p>\n      <p>Dogs travel free.</p>\n      <p>Last boat 22:45</p>\n    </div>\n  </div>\n</main>\n",
+          "codeCss": "/* Given: the page, the size of the boards and the look of the messages. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #0f172a;\n  background: #ffffff;\n}\n\n.port {\n  padding: 16px;\n}\n\n.board {\n  height: 240px;\n  border: 1px solid #94a3b8;\n  background: #e2e8f0;\n}\n\n.board + .board {\n  margin-top: 16px;\n}\n\n.board-low {\n  max-width: 480px;\n  height: 110px;\n}\n\n.message {\n  padding: 16px 20px;\n  border-radius: 8px;\n  color: #ffffff;\n  background: #1e3a5f;\n}\n\n.message p {\n  margin: 0;\n}\n\n.message p + p {\n  margin-top: 8px;\n}\n\n/* Centered from the board. A message that does not fit starts at the top edge, and the board scrolls. */\n.board {\n  display: flex;\n  justify-content: center;\n  align-items: safe center;\n  overflow: auto;\n}\n\n/* As wide as the text, up to 80% of the board. */\n.message {\n  max-width: 80%;\n}\n"
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "`place-content: center` makes the column only as wide as the text. `max-width: 80%` is then 80% of this column, so even `On time` wraps.",
+          "`top: 50%` and `left: 50%` alone put the top left corner of the message in the middle, not the message.",
+          "`overflow: hidden` on the board looks tidy, but nobody can scroll to the last line of board 3."
+        ],
+        "edgeCases": [
+          "A very long word, such as a web address, can make the column wider than the board, and the message leaves the middle. With `overflow-wrap: anywhere` on the message the word can break.",
+          "If a board may grow with its message, give it `min-height` instead of `height`, and nothing has to scroll. This does not help with `position: absolute`, because such a message does not make its board taller.",
+          "People who use the keyboard must be able to scroll too. In Chromium the Tab key stops at a board that scrolls, and the arrow keys then move its text. For a browser that does not do this, the board needs `tabindex=\"0\"`."
+        ],
+        "techniques": [
+          "Auto margins in a grid or a flex container share the free space in both directions.",
+          "`max-width` is a limit and not a width, so a box with a short text can stay below it.",
+          "`overflow: auto` makes a box scroll only when its content does not fit."
+        ]
+      },
+      "followUp": [
+        "How do you center only across, or only down? Across, `width: fit-content` and `margin: 0 auto` on the message are enough. Down, use `display: grid` and `align-items: center` on the board, and `justify-self: start` on the message so that it stays as wide as its text.",
+        "How do you keep a box in the middle of the window while the page scrolls? Use `position: fixed`, `inset: 0`, `margin: auto` and `fit-content` as width and height. Add `max-height: 100%` and `overflow: auto` in case the box is taller than the window. If an ancestor has a `transform`, the box is placed in this ancestor and not in the window. For a dialog, use a `dialog` element and `showModal()`: the browser then centers it in the window.",
+        "What happens with several boxes on one board? With auto margins on each box, a grid puts every box in the middle of its own row, so the boxes are spread over the board. To keep them together, center them as a group: `justify-items: center`, `align-content: safe center` and a `gap` on the board, and no auto margins.",
+        "What does `text-align: center` on the board do? It centers the lines of text inside the message. The message does not move, because it is a block, and a block is as wide as its parent.",
+        "Why does `margin: 0 auto` not center the message down as well? Its top and bottom margins are 0. `margin: auto` does not help: in normal flow, an auto margin at the top or at the bottom counts as 0. Across it only works for a message that is narrower than the board, for example with `width: fit-content`."
+      ],
+      "relatedLinks": [
+        {
+          "title": "Review what display: flex does",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-display-flex"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review position: relative, absolute and fixed",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-position-relative-absolute-fixed"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review when to use grid and when flexbox",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-grid-vs-flexbox"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Review what the margin property does",
+          "route": [
+            "/",
+            "css",
+            "trivia",
+            "css-margin-property"
+          ],
+          "label": "CSS"
+        },
+        {
+          "title": "Practice centering text and labels",
+          "route": [
+            "/",
+            "css",
+            "coding",
+            "css-inline-centering"
+          ],
+          "label": "CSS"
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN: align-items",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/align-items"
+        },
+        {
+          "title": "MDN: margin",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/margin"
+        },
+        {
+          "title": "MDN: overflow",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/overflow"
+        }
+      ]
+    },
+    "webSolutionHtml": "<main class=\"port\">\n  <div class=\"board board-1\">\n    <div class=\"message\">On time</div>\n  </div>\n  <div class=\"board board-2\">\n    <div class=\"message\">Strong wind today: the 14:30 boat leaves 40 minutes late, from pier 3. Your ticket is also valid for every later boat. Please wait inside, the hall is open.</div>\n  </div>\n  <div class=\"board board-3 board-low\">\n    <div class=\"message\">\n      <p>First boat 06:10</p>\n      <p>Bikes get on first, then people on foot. Please have your ticket ready at the gate, because every boat leaves again after ten minutes.</p>\n      <p>Dogs travel free.</p>\n      <p>Last boat 22:45</p>\n    </div>\n  </div>\n</main>\n",
+    "webSolutionCss": "/* Given: the page, the size of the boards and the look of the messages. */\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #0f172a;\n  background: #ffffff;\n}\n\n.port {\n  padding: 16px;\n}\n\n.board {\n  height: 240px;\n  border: 1px solid #94a3b8;\n  background: #e2e8f0;\n}\n\n.board + .board {\n  margin-top: 16px;\n}\n\n.board-low {\n  max-width: 480px;\n  height: 110px;\n}\n\n.message {\n  padding: 16px 20px;\n  border-radius: 8px;\n  color: #ffffff;\n  background: #1e3a5f;\n}\n\n.message p {\n  margin: 0;\n}\n\n.message p + p {\n  margin-top: 8px;\n}\n\n/* The one cell of this grid is as wide as the board and at least as high. The board scrolls when the message is taller. */\n.board {\n  display: grid;\n  overflow: auto;\n}\n\n/* As wide as the text, up to 80% of the board. The auto margins share the free space, and they never go below 0. */\n.message {\n  max-width: 80%;\n  margin: auto;\n}\n",
+    "frameworkTests": [
+      {
+        "id": "center-wide-boards",
+        "name": "At 1024 px, messages 1 and 2 are in the middle of their boards, across and down",
+        "viewport": {
+          "width": 1024,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectCount",
+            "selector": ".port > .board > .message:only-child",
+            "count": 3
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-1",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 992,
+            "height": 240
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-2",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 992,
+            "height": 240
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            }
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-2 .message",
+            "than": {
+              "selector": ".board-2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "center-narrow-boards",
+        "name": "At 375 px, messages 1 and 2 are still in the middle, also when board 1 is low",
+        "viewport": {
+          "width": 375,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".board-2",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 343,
+            "height": 240
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            }
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-2 .message",
+            "than": {
+              "selector": ".board-2"
+            }
+          },
+          {
+            "type": "addClass",
+            "selector": ".board-1",
+            "className": "board-low"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "message-size",
+        "name": "A message is only as large as its text needs, up to 80% of the board's width",
+        "viewport": {
+          "width": 1024,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectText",
+            "selector": ".board-1 .message",
+            "text": "On time",
+            "match": "equals"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-1 .message",
+            "property": "width",
+            "atMost": 120
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            },
+            "height": 56
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-2 .message",
+            "property": "width",
+            "atLeast": 745,
+            "atMost": 794
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": ".board-2 .message"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-3 .message",
+            "property": "width",
+            "atLeast": 340,
+            "atMost": 384
+          }
+        ]
+      },
+      {
+        "id": "tall-message",
+        "name": "A message taller than its board starts at the top edge, and the board scrolls to the last line",
+        "viewport": {
+          "width": 375,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".board-3",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 343,
+            "height": 110
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-3 .message",
+            "than": {
+              "selector": ".board-3"
+            },
+            "top": 1
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".board-3 .message",
+            "than": {
+              "selector": ".board-3"
+            },
+            "corner": "top-left",
+            "gap": 66
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".board-3 .message",
+            "than": {
+              "selector": ".board-3"
+            },
+            "corner": "top-right",
+            "gap": 66
+          },
+          {
+            "type": "scroll",
+            "selector": ".board-3",
+            "top": 2000
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".board-3 p:last-child",
+            "than": {
+              "selector": ".board-3"
+            },
+            "corner": "bottom-left",
+            "gap": 72
+          },
+          {
+            "type": "expectCorner",
+            "selector": ".board-3 .message",
+            "than": {
+              "selector": ".board-3"
+            },
+            "corner": "bottom-left",
+            "gap": 66
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-3",
+            "property": "overflow-y",
+            "anyOf": [
+              "auto",
+              "scroll"
+            ]
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-2",
+            "property": "overflow-y",
+            "anyOf": [
+              "auto",
+              "scroll"
+            ]
+          },
+          {
+            "type": "addClass",
+            "selector": ".board-2",
+            "className": "board-low"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-2 .message",
+            "than": {
+              "selector": ".board-2"
+            },
+            "top": 1
+          }
+        ]
+      }
+    ],
+    "access": "free",
+    "updatedAt": "2026-12-24",
+    "seo": {
+      "title": "Center a Div of Unknown Size: CSS Interview Exercise",
+      "description": "Practice CSS centering: put boxes of any size in the middle, across and down, with a long text that wraps and a box that is taller than its container."
+    }
   }
 ]

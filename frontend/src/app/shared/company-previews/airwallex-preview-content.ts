@@ -31,7 +31,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Airwallex prep guide',
     subtitle:
-      "Airwallex's 2022 hiring post sets a 60-minute tech screen, a take-home or live coding, a design and problem-solving interview and a final with a senior leader, and a 2026 post says its interviews now test working with AI. Frontend accounts from Singapore and Australia add live React tasks, a take-home review panel and project deep dives. {questions} reported questions sit below the table: a data task, a tree traversal, class and function components and webpack are open, and the React tasks, the take-home with its review and the 2026 online assessments are locked.",
+      "Airwallex's 2022 hiring post sets a 60-minute tech screen, a take-home or live coding, a design and problem-solving interview and a final with a senior leader, and a 2026 post says its interviews now test working with AI. Frontend accounts from Singapore and Australia add live React tasks, a take-home review panel and project deep dives. {questions} reported questions sit below the table: a data task, a tree traversal, React 17, class and function components and webpack are open, and the React tasks, the take-home with its review and the 2026 online assessments are locked.",
     caveat:
       'No frontend account describes an AI round yet, no frontend account from the United States goes past an HR call, and the newest frontend loop, a curated 2026 account, stops after two online assessments, where the candidate withdrew. We found no published solution of the long-running take-home after April 2025.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2019–2026', 'Full practice set requires Premium'],
@@ -135,7 +135,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Round one',
           value:
-            'What React 17 changed; class components against function components; webpack; and micro-frontends. All but the React 17 question have a row in the list.',
+            'What React 17 changed; class components against function components; webpack; and micro-frontends. Each has a row in the list.',
         },
         {
           label: 'Round two',

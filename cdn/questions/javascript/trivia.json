@@ -17280,5 +17280,219 @@
       "factCheckedAt": "2026-12-24",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "js-prevent-form-submission",
+    "title": "How Do You Stop a Form From Submitting?",
+    "description": "Two ways. Cancel it: listen for the submit event on the form and call event.preventDefault(). Or never start it: a button with type=\"button\" does not submit, and the browser does not send a form with an invalid field. The first way also catches the Enter key. Only form.submit() gets past it.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "easy",
+    "tags": [
+      "forms",
+      "events",
+      "event-handling",
+      "dom",
+      "validation",
+      "html",
+      "fetch",
+      "async-await",
+      "browser",
+      "fundamentals"
+    ],
+    "importance": 3,
+    "companies": [
+      "booking-com"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\nThe question comes as \"How do you stop a form from submitting?\" or \"How do you prevent form submission in JavaScript?\", sometimes with \"Name two ways.\" The follow-ups ask what each way lets through."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n1. **Cancel it.** Add a `submit` listener to the form and call `event.preventDefault()`. The browser then does not send the form.\n2. **Never start it.** A button with `type=\"button\"` does not submit. And while a field is invalid, such as an empty `required` one, the browser stops by itself and shows a message at the field.\n\nThe first way catches clicks, Enter and scripts that call `form.requestSubmit()`. Only `form.submit()` gets past it, because it fires no `submit` event."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-route'></i> <strong>What starts a submission</strong>\n\nBefore the request goes out, there are up to three steps: a `click` on the submit button, the browser's validation, and the `submit` event. Some starts skip steps."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Start",
+            "Steps before the request"
+          ],
+          "rows": [
+            [
+              "Click on a submit button",
+              "`click`, validation, `submit` event"
+            ],
+            [
+              "Enter in a text field, with a submit button in the form",
+              "`click` (the browser clicks the first submit button), validation, `submit` event"
+            ],
+            [
+              "Enter in the only text field, without a submit button",
+              "Validation, `submit` event"
+            ],
+            [
+              "A script calls `form.requestSubmit()`",
+              "Validation, `submit` event"
+            ],
+            [
+              "A script calls `form.submit()`",
+              "None, the request goes out at once"
+            ]
+          ],
+          "caption": "Five ways a submission starts, and what happens before the request.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **A `<button>` without a `type`** is a submit button.\n- **Without a submit button,** Enter still sends a form that has only one text field. With two or more, it does nothing. Email, password and number fields count too.\n- **If the first submit button is disabled,** Enter does nothing, even when an enabled one follows.\n- **In a `<textarea>`,** Enter adds a line and never submits.\n\nHow the data is sent: [the default method of a form](/html/trivia/html-form-default-method)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What each way stops, and what gets through</strong>\n\nEach way works at one step: `type=\"button\"` and a disabled button at the `click`, an invalid field at the validation, `preventDefault()` at the `submit` event. A start that skips this step gets through."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Way",
+            "What it stops",
+            "What still gets through"
+          ],
+          "rows": [
+            [
+              "`event.preventDefault()` in the form's `submit` listener, or `return false` in `onsubmit`",
+              "Clicks, Enter and `requestSubmit()`",
+              "`form.submit()`"
+            ],
+            [
+              "`type=\"button\"`",
+              "Clicks on this button",
+              "Enter in a form with one text field, a click on another submit button, `requestSubmit()` and `form.submit()`"
+            ],
+            [
+              "An invalid field: `required`, `type=\"email\"` or `setCustomValidity()`",
+              "Clicks, Enter and `requestSubmit()`",
+              "`form.submit()`. With `novalidate` on the form, every start"
+            ],
+            [
+              "A disabled submit button",
+              "Clicks on it, and Enter if it is the first submit button",
+              "A click on another submit button, `requestSubmit()` and `form.submit()`"
+            ]
+          ],
+          "caption": "Four ways, what they stop, and which starts get past them.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **`form.submit()` skips the event and the validation.** `form.requestSubmit()` runs both.\n- **`setCustomValidity('Taken')` blocks the form until you clear it** with an empty string, for example on `input`.\n- **A disabled button does not say what is missing,** and the Tab key skips it. Leave it enabled, so a click shows the message at the field.\n\nA form with `method=\"dialog\"` closes the `<dialog>` it is in and sends nothing.\n\nNone of this replaces the check on the server, because a request can reach it without your page."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-question'></i> <strong>Where return false works</strong>\n\n- **In the HTML attribute, yes:** `onsubmit=\"return check()\"`. Without the word `return`, the form is sent.\n- **As a property, yes:** `form.onsubmit = () => false`. An `async` function returns a promise, so the form is sent.\n- **In `addEventListener`, no.** The browser ignores what a listener returns.\n- **In jQuery's `.on('submit', ...)`, yes.** jQuery then calls `preventDefault()` and `stopPropagation()`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: check with the server, then send</strong>\n\nThe listener stops the browser, asks the server for a free seat, and then sends the form itself."
+        },
+        {
+          "type": "code",
+          "language": "html",
+          "code": "<form id=\"signup\" action=\"/api/signups\" method=\"post\">\n  <label>Email <input name=\"email\" type=\"email\" required></label>\n  <label>Workshop\n    <select name=\"workshop\">\n      <option value=\"clay\">Clay</option>\n      <option value=\"wood\">Wood</option>\n    </select>\n  </label>\n  <button>Sign up</button> <!-- no type, so it submits -->\n  <p role=\"status\"></p>\n</form>"
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "const form = document.querySelector('#signup');\nconst message = form.querySelector('[role=\"status\"]');\nlet sending = false;\n\nform.addEventListener('submit', async (event) => {\n  event.preventDefault(); // first, before any await\n  if (sending) return; // a second click, Enter or requestSubmit()\n  sending = true;\n  message.textContent = 'Signing you up...';\n  try {\n    message.textContent = await signUp(new FormData(form));\n  } catch {\n    message.textContent = 'That did not work. Please try again.';\n  } finally {\n    sending = false;\n  }\n});\n\nasync function signUp(data) {\n  const check = await fetch(`/api/workshops/${data.get('workshop')}`);\n  if (!check.ok) throw new Error(`Check failed: ${check.status}`);\n  const { freeSeats } = await check.json();\n  if (freeSeats === 0) return 'This workshop is full. Please pick another one.';\n\n  const response = await fetch('/api/signups', { method: 'POST', body: data });\n  if (response.status === 409) return 'The last seat has just been taken.'; // since our check\n  if (!response.ok) throw new Error(`Sign-up failed: ${response.status}`);\n  return 'You are signed up.';\n}"
+        },
+        {
+          "type": "text",
+          "text": "- **`preventDefault()` comes before the first `await`.** Later is too late: while the code waits for the answer, the browser sends the form and leaves the page.\n- **The fields are already checked.** The listener does not run while the email is empty or not an address.\n- **`fetch` does not fail on a 409 or a 500,** so the code reads [the status](/javascript/trivia/http-status-codes)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-hand-pointer'></i> <strong>Listen on the form, not on the button</strong>\n\nA `click` listener on the submit button seems to work, because Enter fires a `click` there too. It misses:\n\n- `requestSubmit()`, which clicks nothing.\n- A second submit button, such as \"Join the waiting list\".\n- Enter in a form with one text field, if your button has `type=\"button\"`.\n- The validation, which runs after the `click`. If the listener calls `preventDefault()`, the fields are never checked.\n\nA `submit` listener on the form catches the first three, and it runs after the validation. `event.submitter` is the button that was used, or `null`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>Double submits</strong>\n\nWhile the first request runs, a second click sends a second one. A normal form does the same until the next page arrives.\n\n- **A flag,** like `sending` in the example, stops clicks, Enter and `requestSubmit()`. Reset it in `finally`, or an error blocks the next try.\n- **Disabling the button** shows that a request is running. Do it in the `submit` listener. In the button's `click` handler it stops the first submission too, because the browser submits only after that handler.\n- **A key for each sign-up,** checked by the server, also covers a second try after a lost connection. See [which requests may be sent again](/javascript/trivia/http-status-codes)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>In React, Angular and Vue</strong>\n\n- **React:** call `event.preventDefault()` in `onSubmit`. `return false` does nothing there. Since React 19, a form also takes a function: `<form action={save}>`. React then stops the browser, passes the `FormData` to `save`, and resets [uncontrolled fields](/react/trivia/react-controlled-vs-uncontrolled) when it is done.\n- **Angular:** in a [template-driven or reactive form](/angular/trivia/angular-template-driven-vs-reactive-forms-which-scales), `(ngSubmit)` already stops the browser. The browser's validation is off there, so check `form.invalid` yourself.\n- **Vue:** `@submit.prevent=\"save\"` calls `preventDefault()` for you, after the browser's validation. See [v-on and its modifiers](/vue/trivia/vue-v-bind-v-on-fundamental-template-syntax).\n\nPractice with [a sign-up form with required fields](/html/coding/html-forms-validation-required) and [an editor that checks before it saves](/react/coding/react-article-translations-editor)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- A \"Show password\" button without a `type`. It is a submit button, so a click sends the form.\n- Code that can fail above `preventDefault()`. If it throws, the form is sent.\n- A button with the name `submit`. It hides the method, and `form.submit()` throws a `TypeError`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"The server says yes. How do you let the browser send the form now?\"** Call `form.submit()`. It fires no `submit` event, so your listener does not run again. The name and value of the clicked button are not sent. `requestSubmit()` would start your listener again."
+        },
+        {
+          "type": "text",
+          "text": "**\"A click does nothing, and no message appears. Where do you look?\"** In the console. A `required` field hidden with CSS blocks the form, and the browser cannot show its message there. Chromium logs that the field is not focusable. An error below `preventDefault()` shows nothing on the page either. If the console is empty, check for a disabled button."
+        },
+        {
+          "type": "text",
+          "text": "**\"Does `stopPropagation()` stop the form?\"** No. It only keeps the event from elements further up. `preventDefault()` stops the form, and the event still goes up. See [bubbling and event delegation](/javascript/trivia/js-event-delegation)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nCancel the `submit` event on the form, give every button that should not send `type=\"button\"`, and know which starts each way misses."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "seo": {
+      "title": "Prevent Form Submission: JavaScript Interview Answer",
+      "description": "Two ways to stop a form from submitting: cancel the submit event with preventDefault(), or never start it. What each way stops and what gets through."
+    },
+    "incidentCard": {
+      "title": "The Sign-Up That Reloads the Page",
+      "scenario": "A sign-up form has one email field and a button with type=\"button\". A click on the button sends the email with fetch, and the page stays. For some users the page reloads instead, and their sign-up is missing. The server log shows GET /workshops?email=... for them, and no POST. What went wrong?",
+      "options": [
+        {
+          "id": "enter-submits-without-the-button",
+          "label": "They pressed Enter. With one text field, the browser submits the form without any button. The code belongs in a submit listener that calls preventDefault()."
+        },
+        {
+          "id": "click-handler-lacks-prevent-default",
+          "label": "The click handler does not call preventDefault(), so on a slow connection the browser submits the form before fetch is done. It has to come first in the handler."
+        },
+        {
+          "id": "clicked-before-the-script",
+          "label": "They clicked before the script had loaded, so the browser submitted the form by itself. The button has to stay disabled until the listener is attached."
+        }
+      ],
+      "correctOptionId": "enter-submits-without-the-button",
+      "rereadPrompt": "Not quite. A button with type=\"button\" never submits the form, whether the script has loaded or not, so no click can cause this GET. Enter can: a form with one text field and no submit button is sent when the user presses Enter. Reread What starts a submission."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know how a form submission starts and at which step it can be stopped, not only that preventDefault() exists.",
+      "tests": [
+        "Two different ways to stop a form: cancel the submit event, or never start a submission",
+        "What each way lets through: Enter without a submit button, requestSubmit() and form.submit()",
+        "The right order in an async handler: preventDefault() before the first await, a guard against a second submit, then the check and the request"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/js-prevent-form-submission.md",
+      "competitorReview": "content-reviews/trivia/javascript/js-prevent-form-submission.json",
+      "primaryKeyword": "prevent form submission",
+      "searchIntent": "A frontend candidate wants a short answer with two different ways to stop a form from submitting, and wants to know what each way still lets through.",
+      "readerPromise": "You can name two ways to stop a form, say what each one stops and what still gets through, and write a submit listener that checks with the server before it sends.",
+      "uniqueAngle": "Every way is tied to the step it works at (click, validation or submit event), so the reader can work out what gets through, and every row was tried in Chromium with real clicks and key presses.",
+      "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

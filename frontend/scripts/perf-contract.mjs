@@ -120,7 +120,10 @@ const THRESHOLDS = {
   // 1,022,206 bytes, so 1_050_000 still leaves room for about eight more cards.
   // Raised from 1_050_000 on 2026-12-24: with the three coding tasks written for reported questions at ElevenLabs,
   // Verkada and Zalando, /coding measured 1,052,537 bytes; 1_075_000 leaves room for about six more cards.
-  codingHtmlBytes: 1_075_000,
+  // Raised from 1_075_000 on 2026-12-24: the card dealing task and the six coding tasks written for reported questions at
+  // DoorDash, Rippling, Booking.com and Zalando brought /coding to 1,075,253 bytes; 1_085_000 leaves room for about three
+  // more cards.
+  codingHtmlBytes: 1_085_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract
@@ -136,7 +139,10 @@ const THRESHOLDS = {
   // guides had used the room kept for Coinbase, and the merged build measured 88,319,891 bytes. The Coinbase guide
   // (235,623 bytes, under the 257 KB guide average) and its five tasks add 601,096 bytes, so 90_000_000 leaves room
   // for two or three more launches of that size.
-  totalHtmlBytes: 90_000_000,
+  // Raised from 90_000_000 on 2026-12-24: the same six tasks, two free theory pages (139 and 179 KB) and a system design
+  // guide brought the total to 90,672,975 bytes. A locked page is about 60 KB, so 91_500_000 leaves room for about
+  // thirteen more.
+  totalHtmlBytes: 91_500_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

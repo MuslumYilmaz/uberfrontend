@@ -1,0 +1,97 @@
+{
+  "questionId": "react-bottom-sheet",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useId, useRef, useState } from 'react';\nimport type { ReactNode } from 'react';\n\n/** The heights of the sheet at half and at full, in per cent of the height of the window. */\nconst HALF = 50;\nconst FULL = 90;\n\n/** A press that has moved by fewer pixels than this is a click. */\nconst SLACK = 5;\n\ninterface BottomSheetProps {\n  open: boolean;\n  title: string;\n  onClose: () => void;\n  children: ReactNode;\n}\n\n/** A press on the handle, from the moment the pointer goes down until it is let go. */\ninterface Press {\n  startY: number;\n  startHeight: number;\n  /** Where the pointer holds the sheet now. */\n  height: number;\n  isDrag: boolean;\n}\n\nexport function BottomSheet({ open, ...sheet }: BottomSheetProps) {\n  // Every opening makes a new sheet, so its height starts at half.\n  return open ? <OpenSheet {...sheet} /> : null;\n}\n\nfunction OpenSheet({ title, onClose, children }: Omit<BottomSheetProps, 'open'>) {\n  const [height, setHeight] = useState(HALF);\n  const press = useRef<Press | null>(null);\n  const skipClick = useRef(false);\n  const handle = useRef<HTMLButtonElement>(null);\n  const titleId = useId();\n  // What had the focus before the sheet. An effect would read it too late: when one sheet takes the place of the other,\n  // the old one has already given the focus back to its own button.\n  const [opener] = useState(() => document.activeElement as HTMLElement | null);\n\n  useEffect(() => {\n    handle.current?.focus();\n    return () => opener?.focus();\n  }, [opener]);\n\n  useEffect(() => {\n    const closeOnEscape = (event: KeyboardEvent) => {\n      if (event.key === 'Escape') onClose();\n    };\n    document.addEventListener('keydown', closeOnEscape);\n    return () => document.removeEventListener('keydown', closeOnEscape);\n  }, [onClose]);\n\n  function follow(y: number) {\n    const current = press.current;\n    if (!current) return;\n    const moved = current.startY - y;\n    if (Math.abs(moved) >= SLACK) current.isDrag = true;\n    if (!current.isDrag) return;\n    const wanted = current.startHeight + (moved / window.innerHeight) * 100;\n    current.height = Math.max(0, Math.min(wanted, FULL));\n    setHeight(current.height);\n  }\n\n  function letGo() {\n    const last = press.current;\n    press.current = null;\n    if (!last?.isDrag) return;\n    // The click of a mouse comes right after this event, before the timer runs. After the drag of a finger there is none.\n    skipClick.current = true;\n    setTimeout(() => {\n      skipClick.current = false;\n    });\n    const distanceTo = (position: number) => Math.abs(position - last.height);\n    const nearest = [0, HALF, FULL].reduce((best, position) => (distanceTo(position) < distanceTo(best) ? position : best));\n    if (nearest === 0) onClose();\n    else setHeight(nearest);\n  }\n\n  return (\n    <>\n      <div className=\"backdrop\" onClick={onClose} />\n      <section className=\"sheet\" role=\"dialog\" aria-labelledby={titleId} style={{ height: `${height}%` }}>\n        <button\n          ref={handle}\n          type=\"button\"\n          className=\"handle\"\n          aria-label={height === FULL ? 'Show less' : 'Show more'}\n          onPointerDown={(event) => {\n            // From now on the handle gets every event of this pointer, wherever the pointer is.\n            event.currentTarget.setPointerCapture(event.pointerId);\n            press.current = { startY: event.clientY, startHeight: height, height, isDrag: false };\n          }}\n          onPointerMove={(event) => follow(event.clientY)}\n          onPointerUp={letGo}\n          onPointerCancel={letGo}\n          onClick={() => {\n            if (!skipClick.current) setHeight(height === FULL ? HALF : FULL);\n          }}\n        />\n        <header className=\"sheet-header\">\n          <h2 id={titleId}>{title}</h2>\n          <button type=\"button\" onClick={onClose}>\n            Close\n          </button>\n        </header>\n        <div className=\"sheet-content\">{children}</div>\n      </section>\n    </>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-new-sheet",
+          "title": "Every opening makes a new sheet",
+          "anchor": {
+            "lineStart": 29,
+            "lineEnd": 29,
+            "snippet": "return open ? <OpenSheet {...sheet} /> : null;"
+          },
+          "why": "React throws the state away when the sheet closes. The next opening starts at half, also when the page closed the sheet without a call of `onClose`, and no listener is left while it is closed.",
+          "alternative": "Keep one component on the page and set its height back in an effect when `open` changes.",
+          "tradeoff": "That is useful when the sheet has to move out of the window as it closes. But you have to set back every value yourself, and each effect needs a condition for the closed sheet."
+        },
+        {
+          "id": "n2-focus",
+          "title": "The focus comes in and goes back",
+          "anchor": {
+            "lineStart": 43,
+            "lineEnd": 45,
+            "snippet": "handle.current?.focus();\n    return () => opener?.focus();\n  }, [opener]);"
+          },
+          "why": "`opener` is what had the focus before the sheet: the button that was pressed. It never changes, so the effect runs once per opening and not again when the page renders. Safari does not focus a button on a click with the mouse, so there only people who press it with the keyboard get the focus back.",
+          "alternative": "Put the key listener into the same effect, with `onClose` in the list.",
+          "tradeoff": "You write one effect fewer. But the page passes a new `onClose` at every render, the effect runs again, and the focus jumps from the content to the handle."
+        },
+        {
+          "id": "n3-from-the-start",
+          "title": "Every move is measured from the start",
+          "anchor": {
+            "lineStart": 61,
+            "lineEnd": 61,
+            "snippet": "const wanted = current.startHeight + (moved / window.innerHeight) * 100;"
+          },
+          "why": "`moved` is the distance between the place of the press and the place of the pointer now. The sheet keeps its distance to the pointer, also after the pointer was above full.",
+          "alternative": "Add the distance since the last move to the current height.",
+          "tradeoff": "You store one value fewer. But the limit at full swallows a part of the distance, and the handle is no longer under the pointer when it comes back."
+        },
+        {
+          "id": "n4-after-the-drag",
+          "title": "The click of a drag is skipped",
+          "anchor": {
+            "lineStart": 71,
+            "lineEnd": 74,
+            "snippet": "skipClick.current = true;\n    setTimeout(() => {\n      skipClick.current = false;\n    });"
+          },
+          "why": "The click of a mouse comes right after the release, before the timer runs. Everything after it counts again, also when no click came.",
+          "alternative": "Clear the flag in `onClick`.",
+          "tradeoff": "That needs no timer. But after the drag of a finger there is no click, so the flag stays and swallows the next press of Enter."
+        },
+        {
+          "id": "n5-nearest",
+          "title": "Three numbers and the smallest distance",
+          "anchor": {
+            "lineStart": 76,
+            "lineEnd": 76,
+            "snippet": "const nearest = [0, HALF, FULL].reduce((best, position) => (distanceTo(position) < distanceTo(best) ? position : best));"
+          },
+          "why": "Closed is a position like the others here, with the height 0. The code has no border values in it, and one more position is one more number in the list.",
+          "alternative": "Compare the height with the two middles, 25 and 70.",
+          "tradeoff": "It is shorter to read for three positions. The two numbers have to change whenever `HALF` or `FULL` does."
+        },
+        {
+          "id": "n6-backdrop",
+          "title": "The backdrop stands beside the sheet",
+          "anchor": {
+            "lineStart": 83,
+            "lineEnd": 83,
+            "snippet": "<div className=\"backdrop\" onClick={onClose} />"
+          },
+          "why": "A click inside the sheet never passes the backdrop on its way up. A press that begins in the sheet and ends on the backdrop is a click on neither of them.",
+          "alternative": "Put the sheet into the backdrop, and close when `event.target` is the backdrop.",
+          "tradeoff": "The backdrop can then place the sheet. But the click of a press that ends outside goes to the backdrop as well, so you have to remember where the press began."
+        },
+        {
+          "id": "n7-capture",
+          "title": "The handle keeps the pointer",
+          "anchor": {
+            "lineStart": 92,
+            "lineEnd": 92,
+            "snippet": "event.currentTarget.setPointerCapture(event.pointerId);"
+          },
+          "why": "All later events of this pointer go to the handle until it is let go, also outside the sheet and the window. The listeners stay on the button and need no cleanup.",
+          "alternative": "Add listeners for the moves and the release to `window` when the pointer goes down.",
+          "tradeoff": "That works as well. But you have to remove the listeners when the pointer is let go, and also when the sheet closes during a drag."
+        }
+      ]
+    }
+  }
+}

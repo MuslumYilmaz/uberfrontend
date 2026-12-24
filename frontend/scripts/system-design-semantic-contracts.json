@@ -3240,6 +3240,218 @@
           ]
         }
       ]
+    },
+    "shopping-cart-page-and-widget": {
+      "assertions": [
+        {
+          "id": "one-server-cart-one-store-per-tab",
+          "target": "visible",
+          "require": [
+            "Both show one cart, which lives on the server",
+            "Each tab has one store with two parts",
+            "a black box behind its API",
+            "show what it holds and never call the API",
+            "two copies would disagree"
+          ]
+        },
+        {
+          "id": "number-on-cached-pages",
+          "target": "visible",
+          "require": [
+            "A shared cache sends the same HTML to everybody",
+            "an empty slot of fixed width",
+            "Without a cart there is no cookie and no request",
+            "the shared cache could store Set-Cookie"
+          ]
+        },
+        {
+          "id": "quantity-is-set-not-added",
+          "target": "all",
+          "require": [
+            "one request that sets the final number",
+            "Rejected alternative: a plus-one request per click",
+            "can be repeated without harm",
+            "baseVersion"
+          ]
+        },
+        {
+          "id": "order-of-changes",
+          "target": "visible",
+          "require": [
+            "One line has one request on its way at a time",
+            "never overwritten without notice",
+            "a conflict only if that same line changed",
+            "Counts for its own line; the newer cart stays"
+          ]
+        },
+        {
+          "id": "guest-cart-merged-once",
+          "target": "visible",
+          "require": [
+            "merges the guest's cart into the account once",
+            "For the same sku the larger number stays",
+            "retires the guest cart in one step",
+            "a sum would count it twice"
+          ]
+        },
+        {
+          "id": "server-decides-prices-and-stock",
+          "target": "visible",
+          "require": [
+            "the total waits for the server",
+            "checkout waits for the shopper's decision",
+            "Stays visible, outside the total",
+            "Asking costs one more click"
+          ]
+        },
+        {
+          "id": "tabs-without-polling",
+          "target": "visible",
+          "require": [
+            "versions of two carts cannot be compared",
+            "checks when it becomes visible",
+            "Polling is worse"
+          ]
+        },
+        {
+          "id": "cart-button-and-panel",
+          "target": "visible",
+          "require": [
+            "a popover that is not modal",
+            "Escape closes it and returns the focus",
+            "not once per press",
+            "A phone keeps the plain link"
+          ]
+        },
+        {
+          "id": "failure-is-never-an-empty-cart",
+          "target": "visible",
+          "require": [
+            "never an empty cart",
+            "so it counts once",
+            "the shop still works"
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "LineIssue",
+          "requiredLiterals": [
+            "price-up",
+            "price-down",
+            "less-stock",
+            "not-sold"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "CartLine",
+          "requiredMembers": [
+            "sku",
+            "name",
+            "quantity",
+            "unitPriceMinor",
+            "issues"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "CartSummary",
+          "requiredMembers": [
+            "cartRef",
+            "version",
+            "itemCount"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "Cart",
+          "requiredMembers": [
+            "currency",
+            "lines",
+            "discountMinor",
+            "totalMinor",
+            "broughtByAccount"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "Refusal",
+          "requiredLiterals": [
+            "changed-elsewhere",
+            "not-sold",
+            "price-moved",
+            "not-enough-stock"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "PendingQuantity",
+          "requiredMembers": [
+            "wanted",
+            "sent",
+            "baseVersion"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "CartState",
+          "requiredMembers": [
+            "summary",
+            "cart",
+            "pending",
+            "refusals"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "AddRequest",
+          "requiredMembers": [
+            "requestId",
+            "sku",
+            "quantity",
+            "shownPriceMinor"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "SetQuantityRequest",
+          "requiredMembers": [
+            "quantity",
+            "cartRef",
+            "baseVersion",
+            "acceptedPriceMinor"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "CartReply",
+          "requiredLiterals": [
+            "saved",
+            "refused"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "CheckoutReply",
+          "requiredLiterals": [
+            "ready",
+            "review"
+          ]
+        },
+        {
+          "group": "shopping-cart-page-and-widget-contract",
+          "name": "CartApi",
+          "requiredMembers": [
+            "summary",
+            "read",
+            "add",
+            "setQuantity",
+            "checkout"
+          ]
+        }
+      ]
     }
   }
 }

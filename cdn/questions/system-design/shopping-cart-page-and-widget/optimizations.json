@@ -1,0 +1,97 @@
+{
+  "key": "O",
+  "title": "Optimizations",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "When a part of the cart fails",
+      "columns": [
+        "Trouble",
+        "What the shopper sees",
+        "What the code does"
+      ],
+      "rows": [
+        [
+          "Service silent on a shop page",
+          "The page works and keeps the last number",
+          "Ends the check after two seconds"
+        ],
+        [
+          "Service silent on the cart page",
+          "Error and retry button, never an empty cart",
+          "Renders without lines, reads again on retry"
+        ],
+        [
+          "Add refused or without a reply",
+          "Reason, or \"Could not confirm, try again\"",
+          "Repeats the same requestId, so it counts once"
+        ],
+        [
+          "Shopper leaves during the pause",
+          "The new number on the next page",
+          "Sends it at once; the fetch outlives the page"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Several tabs without polling"
+    },
+    {
+      "type": "text",
+      "text": "After each confirmed change, TabChannel sends cartRef, version and itemCount over a BroadcastChannel. A tab with only the number takes it from the message; a tab with lines reads the cart again. A page behind the Back button hears nothing, so every tab also checks when it becomes visible. Polling is worse: eight tabs asking every 30 seconds send 16 requests a minute for numbers nobody looks at. The cost: a change on another device waits for the next look."
+    },
+    {
+      "type": "checklist",
+      "title": "Cart tests with the numbers from the example",
+      "items": [
+        "Press plus three times quickly; assert one request that sets 5 on version 32.",
+        "Change two lines and deliver version 34 before 33; assert that 34 stays and both saving marks clear.",
+        "Lose the reply to an add and repeat it; assert one bowl more, not two.",
+        "Sign in with 2 bowls as a guest and 1 in the account; assert 2.",
+        "Load a cached page with and without a cart; assert no layout shift, and no request without a cart."
+      ]
+    },
+    {
+      "type": "text",
+      "text": "After the release, watch failed adds by reason, the time until the number is visible, how often the check corrects the cookie, refused changes per hundred and, where browsers report it, layout shift that starts in the header. Frequent corrections mean carts change on other devices; many \"changed-elsewhere\" refusals mean tabs miss each other's messages."
+    },
+    {
+      "type": "links",
+      "title": "Technical references",
+      "editorialRole": "references",
+      "items": [
+        {
+          "label": "RFC 9111: HTTP Caching",
+          "href": "https://www.rfc-editor.org/rfc/rfc9111",
+          "description": "Caches may store Set-Cookie."
+        },
+        {
+          "label": "RFC 9110: HTTP Semantics",
+          "href": "https://www.rfc-editor.org/rfc/rfc9110",
+          "description": "Idempotent methods and 409."
+        },
+        {
+          "label": "MDN Broadcast Channel API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API",
+          "description": "Messages between tabs."
+        },
+        {
+          "label": "web.dev: Back/forward cache",
+          "href": "https://web.dev/articles/bfcache",
+          "description": "Pages that return with old data."
+        },
+        {
+          "label": "MDN Popover API",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+          "description": "Escape and focus return built in."
+        },
+        {
+          "label": "WCAG status messages",
+          "href": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+          "description": "Announcing without moving focus."
+        }
+      ]
+    }
+  ]
+}

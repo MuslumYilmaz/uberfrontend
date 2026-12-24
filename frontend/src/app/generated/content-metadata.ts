@@ -1540,8 +1540,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 693,
-  "premiumPracticeCount": 282,
+  "totalQuestions": 702,
+  "premiumPracticeCount": 288,
   "companyCounts": {
     "agoda": {
       "all": 14,
@@ -1558,9 +1558,9 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "airwallex": {
-      "all": 5,
+      "all": 6,
       "coding": 4,
-      "trivia": 1,
+      "trivia": 2,
       "system": 0,
       "debug": 0
     },
@@ -1600,9 +1600,9 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "booking-com": {
-      "all": 16,
-      "coding": 10,
-      "trivia": 5,
+      "all": 18,
+      "coding": 11,
+      "trivia": 6,
       "system": 1,
       "debug": 0
     },
@@ -1656,8 +1656,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "doordash": {
-      "all": 10,
-      "coding": 9,
+      "all": 12,
+      "coding": 11,
       "trivia": 1,
       "system": 0,
       "debug": 0
@@ -1740,8 +1740,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "rippling": {
-      "all": 15,
-      "coding": 12,
+      "all": 17,
+      "coding": 14,
       "trivia": 1,
       "system": 1,
       "debug": 1
@@ -1817,10 +1817,10 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "zalando": {
-      "all": 22,
-      "coding": 5,
+      "all": 25,
+      "coding": 7,
       "trivia": 16,
-      "system": 1,
+      "system": 2,
       "debug": 0
     }
   }

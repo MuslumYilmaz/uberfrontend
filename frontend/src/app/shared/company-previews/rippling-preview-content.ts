@@ -4,12 +4,12 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
  * Rippling frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts), and the prompts here are the answer guides of ten of its locked headline rows, one
  * prompt per row. The locked rows added on 2026-12-23 (memoize, currying, the closing modal, this) and 2026-12-24 (the
- * component API) link their exercise and have no guide. The guide names no source (`sourceDisplay: 'year'`): rows and
- * rounds show the years their accounts give, and the method note says how the questions were collected. The research
- * record is docs/references/company-questions/rippling.md (its page package of 2026-12-16). Question-bank items and
- * early-career rows follow the headline rows in groups of their own, outside the count. Open sections (decoders, FAQ,
- * free practice, plan intro) name a locked row by its topic only and never link its practice task. Nothing here is a
- * leaked, confirmed or official Rippling question.
+ * component API, the seat booking take-home) link their exercise and have no guide. The guide names no source
+ * (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the method note says how the
+ * questions were collected. The research record is docs/references/company-questions/rippling.md (its page package of
+ * 2026-12-16). Question-bank items and early-career rows follow the headline rows in groups of their own, outside the
+ * count. Open sections (decoders, FAQ, free practice, plan intro) name a locked row by its topic only and never link its
+ * practice task. Nothing here is a leaked, confirmed or official Rippling question.
  */
 export const RIPPLING_PREVIEW_TITLE = 'Rippling Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const RIPPLING_PREVIEW_H1 = 'Rippling Frontend Interview Questions';
@@ -30,10 +30,10 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Rippling prep guide',
     subtitle:
-      'Between 2024 and 2026, frontend and frontend-leaning candidates went through a recruiter call, a technical screen run as pair programming, a talk with the hiring manager, and an onsite of web fundamentals, frontend system design and an algorithm round. The {questions} reported questions under the table come from those loops and from loops of 2020 to 2022, which gave most of the JavaScript and CSS fundamentals; tasks that only question banks list, and the early-career rows, have groups of their own after them and stay out of that number.',
+      'Between 2024 and 2026, frontend and frontend-leaning candidates went through a recruiter call, a technical screen run as pair programming, a talk with the hiring manager, and an onsite of web fundamentals, frontend system design and an algorithm round. The {questions} reported questions under the table come from those loops, from loops of 2020 to 2022, which gave most of the JavaScript and CSS fundamentals, and from one take-home of 2018; tasks that only question banks list, and the early-career rows, have groups of their own after them and stay out of that number.',
     caveat:
-      'Only one recent frontend loop is told in full in public: a 2024 US loop for a full-stack role with a frontend focus. A 2025 account adds the four onsite rounds a frontend candidate was told about. About half of the questions date from 2020 to 2022; each row shows its years. Rippling posts most frontend work under full-stack titles, so a frontend candidate can meet a backend-flavoured screen, and loops differ by team, level and country. No Rippling page sets a rule on AI tools; the accounts of an opt-in AI-assisted format, from 2025 and 2026, come from general engineering loops.',
-    chips: ['{#questions} reported questions', 'Reported 2020–2026', 'Full practice set requires Premium'],
+      'Only one recent frontend loop is told in full in public: a 2024 US loop for a full-stack role with a frontend focus. A 2025 account adds the four onsite rounds a frontend candidate was told about. More than half of the questions date from 2018 to 2022; each row shows its years. Rippling posts most frontend work under full-stack titles, so a frontend candidate can meet a backend-flavoured screen, and loops differ by team, level and country. No Rippling page sets a rule on AI tools; the accounts of an opt-in AI-assisted format, from 2025 and 2026, come from general engineering loops.',
+    chips: ['{#questions} reported questions', 'Reported 2018–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
     kicker: 'Study priorities',
@@ -48,9 +48,9 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked December 2026',
     title: 'Few recent frontend loops, many full-stack ones: how far the Rippling evidence goes',
     paragraphs: [
-      'This guide rests on {reports} public reports: forum posts and interview reviews written after a loop, community tips, a comment under a question thread, and lists kept by prep sites. About half come from frontend-titled loops, most of those from 2020 to 2022; where an account gives a level or a place, it is mostly mid-level or senior, in the United States or India. Question-bank items, early-career rows and behavioural questions each sit apart from the headline count, and general engineering loops inform only the notes, the hiring manager material and the FAQ.',
+      'This guide rests on {reports} public reports: forum posts and interview reviews written after a loop, community tips, a comment under a question thread, a take-home that candidates published in 2018, and lists kept by prep sites. About half come from frontend-titled loops, most of those from 2020 to 2022; where an account gives a level or a place, it is mostly mid-level or senior, in the United States or India. Question-bank items, early-career rows and behavioural questions each sit apart from the headline count, and general engineering loops inform only the notes, the hiring manager material and the FAQ.',
       "Rippling's own careers pages, {official} of them, give the engineering interview kit, the kit for all roles and the leadership principles its behavioural questions draw on. Its engineering blog says React runs almost all of its web interfaces, which is context rather than interview evidence. No Rippling page we found says whether you may use AI tools in an interview.",
-      'A few reported tasks are named here and not in the list. A 2026 prep note for a mid-level frontend loop names a custom React hook for infinite scroll over cursor pagination. Frontend loops from 2018 to 2022 also asked for debounce, a flatten that goes level by level, centring in CSS and a Redux-like store; in 2018 a seat-reservation take-home came first.',
+      'A few reported tasks are named here and not in the list. A 2026 prep note for a mid-level frontend loop names a custom React hook for infinite scroll over cursor pagination. First rounds of 2022 also asked for debounce, a flatten that goes level by level and a Redux-like store.',
     ],
   },
   roundSpotlights: [
@@ -208,7 +208,7 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked Rippling questions',
     intro:
-      'Ten of the locked rows open onto an answer guide of ours, not of Rippling\'s; the other five lead straight to a practice page. Eight of the ten guides finish on a coding task with automatic checks and a worked solution, two of them on the same schema form; the other two finish on a system design walkthrough, one of which is free.',
+      'Ten of the locked rows open onto an answer guide of ours, not of Rippling\'s; the other six lead straight to a practice page. Eight of the ten guides finish on a coding task with automatic checks and a worked solution, two of them on the same schema form; the other two finish on a system design walkthrough, one of which is free.',
     itemListName: 'Rippling frontend interview answer guides',
     items: [
       {
@@ -600,7 +600,7 @@ export const RIPPLING_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'How we collected these questions',
     paragraphs: [
       'We started from what candidates posted in public about their Rippling interviews, and from Rippling\'s careers pages. A row stands for one task, however many accounts describe it. A task that only a prep site\'s list names never counts as an account and is marked as a listing; most such tasks sit in a group of their own, as do the early-career rows.',
-      "Behavioural questions keep the kind of loop they come from in their label, since few come from frontend loops. Algorithm rounds from general engineering loops, and a take-home from 2018, appear only in the notes above. Every row is written in our words, years are given instead of sources, and no candidate's code is used. Rippling's teams and countries run different loops, so treat the list as what candidates met.",
+      "Behavioural questions keep the kind of loop they come from in their label, since few come from frontend loops. Algorithm rounds from general engineering loops appear only in the notes above. Every row is written in our words, years are given instead of sources, and no candidate's code is used. Rippling's teams and countries run different loops, so treat the list as what candidates met.",
     ],
   },
   cta: {

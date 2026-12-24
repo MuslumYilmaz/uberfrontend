@@ -97,6 +97,7 @@ const pilotExpectations = {
   'schema-driven-admin-forms': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
   'pet-adoption-app-front-to-back': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
   'electric-meter-usage-portal': { targetLevel: 'mid', timeboxMinutes: 15, guidedMock: false },
+  'shopping-cart-page-and-widget': { targetLevel: 'senior', timeboxMinutes: 20, guidedMock: false },
 };
 
 for (const [id, expected] of Object.entries(pilotExpectations)) {
@@ -1050,6 +1051,64 @@ assert.match(meterPortalContractCode, /kwh: number \| null;/);
 assert.match(meterPortalContractCode, /interface UsageSeries \{[^}]*timeZone: string;[^}]*revision: string;/);
 // An admin lookup always carries a reason.
 assert.match(meterPortalContractCode, /searchAccounts\(text: string, reason: string, signal: AbortSignal\)/);
+
+const shoppingCart = bundleText('shopping-cart-page-and-widget');
+const shoppingCartContractCode = ['data', 'interfaces']
+  .flatMap((section) => read('shopping-cart-page-and-widget', section).blocks)
+  .filter((block) => block.type === 'code' && block.language === 'typescript')
+  .map((block) => block.code)
+  .join('\n');
+assert.match(shoppingCart, /an empty slot of fixed width/i, 'A cached page must not carry the number');
+assert.match(shoppingCart, /Shop pages set none: the shared cache could store Set-Cookie/i, 'A cached page must not set a cart cookie');
+assert.match(shoppingCart, /the total waits for the server/i, 'The browser must not compute the final total');
+assert.match(shoppingCart, /one request that sets the final number/i, 'A quantity request must set, not add');
+assert.match(shoppingCart, /never overwritten without notice/i, 'A change from another tab must not be lost silently');
+assert.match(shoppingCart, /For the same sku the larger number stays/i, 'The merge at sign-in must state its rule');
+assert.match(shoppingCart, /checkout waits for the shopper's decision/i, 'A changed line must be confirmed by the shopper');
+assert.match(shoppingCart, /versions of two carts cannot be compared/i, 'A guest version must not be compared with an account version');
+assert.match(shoppingCart, /never an empty cart/i, 'A failed read must not look like an empty cart');
+for (const contract of [
+  'LineIssue',
+  'CartLine',
+  'CartSummary',
+  'Cart',
+  'Refusal',
+  'PendingQuantity',
+  'CartState',
+  'AddRequest',
+  'SetQuantityRequest',
+  'CartReply',
+  'CheckoutReply',
+  'CartApi',
+]) {
+  assert.match(
+    shoppingCartContractCode,
+    new RegExp(`(?:interface|type)\\s+${contract}\\b`),
+    `Shopping cart must define ${contract}`,
+  );
+}
+// A quantity request names the final number, the cart and the version it was based on, so it can be repeated.
+assert.match(shoppingCartContractCode, /interface SetQuantityRequest \{\n  quantity: number;\n  cartRef: string;\n  baseVersion: number;/);
+assert.doesNotMatch(shoppingCartContractCode, /\b(?:delta|increment|change)\s*:/, 'A quantity request must not carry a difference');
+// An add does add, so it carries an id that lets the server count a repeated one once.
+assert.match(shoppingCartContractCode, /interface AddRequest \{\n  requestId: string;/);
+// The header and the other tabs get a number and a version, never prices.
+assert.match(shoppingCartContractCode, /interface CartSummary \{\n  cartRef: string;\n  version: number;\n  itemCount: number;\n\}/);
+// The locked page shows these texts to everybody, so they name the topics and not the rules.
+const shoppingCartMeta = read('shopping-cart-page-and-widget', 'meta');
+const shoppingCartEntry = index.find((item) => item.id === 'shopping-cart-page-and-widget');
+assert.doesNotMatch(
+  JSON.stringify([
+    shoppingCartMeta.description,
+    shoppingCartMeta.seo,
+    shoppingCartMeta.premiumPreview,
+    shoppingCartMeta.practice.candidatePrompt,
+    shoppingCartMeta.practice.constraints,
+    shoppingCartEntry.discovery,
+  ]),
+  /\b(?:larger|merge[ds]?|baseVersion|409|refus\w+|conflict\w*)\b/i,
+  'Public cart texts must not give away the locked rules',
+);
 
 const autosave = bundleText('multi-step-form-autosave');
 assert.match(autosave, /schemaVersion/);

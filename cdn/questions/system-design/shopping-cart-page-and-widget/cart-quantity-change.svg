@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="scw-change-title scw-change-desc">
+  <title id="scw-change-title">One quantity change, from three clicks to a final number</title>
+  <desc id="scw-change-desc">Time runs downwards. The line shows 2, confirmed at version 32. Three clicks on plus make it show 5 and the word saving at once, while CartStore keeps 2 as confirmed and 5 as wanted and waits 400 milliseconds for another click. Then one PUT request sets the quantity 5 with baseVersion 32. CartService checks the version of this line, then the stock. If 5 are in stock, it answers 200 with version 33 and the line shows 5 as final. If only 4 are left, it answers 409 with version 32, the line returns to 2 and says that only 4 are left, with a button that sets 4.</desc>
+  <rect width="960" height="640" rx="24" fill="#f7f9fc"/>
+  <g font-family="Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#172033">Three clicks, one request, one final number</text>
+    <text x="160" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">Line on the page</text>
+    <text x="480" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">CartStore</text>
+    <text x="800" y="94" font-size="17" font-weight="700" fill="#46536b" text-anchor="middle">CartService</text>
+    <rect x="24" y="344" width="912" height="122" rx="14" fill="#eaf6ef" stroke="#8cc3a4" stroke-width="1.5"/>
+    <rect x="24" y="482" width="912" height="122" rx="14" fill="#fdf0ea" stroke="#e3a98f" stroke-width="1.5"/>
+    <rect x="40" y="112" width="240" height="68" rx="12" fill="#ffffff" stroke="#9aa7bc" stroke-width="2"/>
+    <text x="56" y="142" font-size="19" font-weight="700" fill="#172033">2 bowls</text>
+    <text x="56" y="167" font-size="16" fill="#46536b">confirmed, version 32</text>
+    <rect x="40" y="252" width="240" height="68" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="56" y="282" font-size="19" font-weight="700" fill="#172033">5 bowls</text>
+    <text x="56" y="307" font-size="16" fill="#46536b">saving</text>
+    <rect x="360" y="186" width="240" height="134" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="376" y="216" font-size="19" font-weight="700" fill="#172033">confirmed 2, wanted 5</text>
+    <text x="376" y="241" font-size="16" fill="#46536b">waits 400 ms for</text>
+    <text x="376" y="264" font-size="16" fill="#46536b">another click, then sends</text>
+    <text x="376" y="287" font-size="16" fill="#46536b">only the last number</text>
+    <rect x="680" y="186" width="240" height="134" rx="12" fill="#ffffff" stroke="#315ee8" stroke-width="2"/>
+    <text x="696" y="216" font-size="19" font-weight="700" fill="#172033">PUT, quantity 5</text>
+    <text x="696" y="241" font-size="16" fill="#46536b">baseVersion 32</text>
+    <text x="696" y="264" font-size="16" fill="#46536b">checks the version of this</text>
+    <text x="696" y="287" font-size="16" fill="#46536b">line, then the stock</text>
+    <text x="40" y="369" font-size="16" font-weight="700" fill="#1f7a4a">If 5 are in stock</text>
+    <text x="40" y="507" font-size="16" font-weight="700" fill="#b93a0a">If only 4 are left</text>
+    <rect x="40" y="382" width="240" height="68" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="56" y="412" font-size="19" font-weight="700" fill="#172033">5 bowls</text>
+    <text x="56" y="437" font-size="16" fill="#46536b">final</text>
+    <rect x="360" y="382" width="240" height="68" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="376" y="412" font-size="19" font-weight="700" fill="#172033">confirmed 5</text>
+    <text x="376" y="437" font-size="16" fill="#46536b">version 33</text>
+    <rect x="680" y="382" width="240" height="68" rx="12" fill="#ffffff" stroke="#1f7a4a" stroke-width="2"/>
+    <text x="696" y="412" font-size="19" font-weight="700" fill="#172033">200</text>
+    <text x="696" y="437" font-size="16" fill="#46536b">saved as version 33</text>
+    <rect x="40" y="520" width="240" height="68" rx="12" fill="#ffffff" stroke="#b93a0a" stroke-width="2"/>
+    <text x="56" y="550" font-size="19" font-weight="700" fill="#172033">2 bowls</text>
+    <text x="56" y="575" font-size="16" fill="#46536b">Only 4 left</text>
+    <rect x="190" y="552" width="74" height="28" rx="6" fill="#ffffff" stroke="#46536b" stroke-width="1.5"/>
+    <text x="227" y="572" font-size="16" font-weight="700" fill="#172033" text-anchor="middle">Set 4</text>
+    <rect x="360" y="520" width="240" height="68" rx="12" fill="#ffffff" stroke="#b93a0a" stroke-width="2"/>
+    <text x="376" y="550" font-size="19" font-weight="700" fill="#172033">confirmed 2</text>
+    <text x="376" y="575" font-size="16" fill="#46536b">version 32</text>
+    <rect x="680" y="520" width="240" height="68" rx="12" fill="#ffffff" stroke="#b93a0a" stroke-width="2"/>
+    <text x="696" y="550" font-size="19" font-weight="700" fill="#172033">409</text>
+    <text x="696" y="575" font-size="16" fill="#46536b">not-enough-stock, 4 left</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 180V250" stroke="#315ee8"/>
+    <path d="M160 250m-8 -12 8 12 8-12" stroke="#315ee8"/>
+    <path d="M280 286H358" stroke="#315ee8"/>
+    <path d="M358 286m-12 -8 12 8-12 8" stroke="#315ee8"/>
+    <path d="M600 286H678" stroke="#315ee8"/>
+    <path d="M678 286m-12 -8 12 8-12 8" stroke="#315ee8"/>
+    <path d="M680 416H602" stroke="#1f7a4a"/>
+    <path d="M602 416m12 -8-12 8 12 8" stroke="#1f7a4a"/>
+    <path d="M360 416H282" stroke="#1f7a4a"/>
+    <path d="M282 416m12 -8-12 8 12 8" stroke="#1f7a4a"/>
+    <path d="M680 554H602" stroke="#b93a0a"/>
+    <path d="M602 554m12 -8-12 8 12 8" stroke="#b93a0a"/>
+    <path d="M360 554H282" stroke="#b93a0a"/>
+    <path d="M282 554m12 -8-12 8 12 8" stroke="#b93a0a"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="172" y="222" font-size="16" font-weight="700" fill="#315ee8">plus, plus, plus</text>
+  </g>
+</svg>

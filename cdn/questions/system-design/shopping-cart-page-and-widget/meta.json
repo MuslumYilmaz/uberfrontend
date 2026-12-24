@@ -1,0 +1,123 @@
+{
+  "id": "shopping-cart-page-and-widget",
+  "title": "Design a Shopping Cart Page and Cart Widget",
+  "description": "Design the cart page of an online shop and the cart widget in its header: one cart behind two views, shop pages from a shared cache, guests who sign in, several open tabs, and prices and stock that change.",
+  "tags": [
+    "accessibility",
+    "api-calls",
+    "caching",
+    "concurrency",
+    "cookies",
+    "ecommerce",
+    "error-handling",
+    "frontend-architecture",
+    "http-cache",
+    "keyboard",
+    "lazy-loading",
+    "state-management"
+  ],
+  "companies": [
+    "zalando"
+  ],
+  "type": "system-design",
+  "sections": [
+    {
+      "key": "R",
+      "title": "Requirements",
+      "file": "requirements.json"
+    },
+    {
+      "key": "A",
+      "title": "Architecture",
+      "file": "architecture.json"
+    },
+    {
+      "key": "D",
+      "title": "Data",
+      "file": "data.json"
+    },
+    {
+      "key": "I",
+      "title": "Interfaces",
+      "file": "interfaces.json"
+    },
+    {
+      "key": "O",
+      "title": "Optimizations",
+      "file": "optimizations.json"
+    }
+  ],
+  "updatedAt": "2026-12-24",
+  "seo": {
+    "title": "Shopping Cart Frontend System Design",
+    "description": "Design a shopping cart page and header widget: one cart in two views, cached shop pages, guests, several tabs, and prices and stock that change."
+  },
+  "premiumPreview": {
+    "summary": "Design the cart page and the header cart widget of an online shop whose pages come from a shared cache, for shoppers who start as guests and keep several tabs open.",
+    "learningOutcomes": [
+      "Put a personal number into a header that every visitor receives from the same cache, without a jump.",
+      "Feed the cart page and the header widget from one cart, and decide what each of them loads and when.",
+      "Plan for a guest who signs in with a cart, and for the same cart in several tabs.",
+      "Keep the server in charge of prices, stock and totals while the page stays quick to use."
+    ],
+    "unlockDescription": "Premium unlocks the worked example from a guest's first add to a total, the typed store and request contracts, two diagrams, the rules for replies and failures, and the test list."
+  },
+  "editorial": {
+    "draftSource": "content-drafts/system-design/shopping-cart-page-and-widget.md",
+    "primaryKeyword": "shopping cart frontend system design",
+    "searchIntent": "Prepare a frontend system design answer for a shopping cart page and a header cart widget that show one cart on cached pages.",
+    "readerPromise": "The reader can explain where the cart lives, how a cached page gets its cart number without a layout shift, how quantity changes are saved in order, how a guest's cart joins the account, and how changed prices, stock and other tabs are handled.",
+    "uniqueAngle": "Follow one shopper from two bowls added as a guest through sign-in, a refused quantity, a second tab and a price rise, with the same numbers in every table and diagram.",
+    "factCheckedAt": "2026-12-24",
+    "reviewedBy": "FrontendAtlas editorial",
+    "companyEvidence": [
+      {
+        "company": "zalando",
+        "evidenceType": "reported-interview-question",
+        "sourceUrl": "https://www.glassdoor.com/Interview/Zalando-Interview-E613421-RVW44658497.htm",
+        "sourceTitle": "Zalando senior frontend engineer interview, Germany, February 2021 (candidate review)",
+        "checkedAt": "2026-12-23"
+      }
+    ]
+  },
+  "practice": {
+    "targetLevel": "senior",
+    "timeboxMinutes": 20,
+    "candidatePrompt": "Design the cart page of an online shop and the cart widget in its header, which shows the number of items and opens a short list. Shop pages come from a cache, and many guests sign in later. Shoppers keep several tabs open while prices and stock change. Explain where the cart lives, how the header gets its number, and how a changed quantity is saved. Then cover sign-in and a silent cart service.",
+    "constraints": [
+      "Shop pages are cached and the same for everybody.",
+      "The server decides prices, discounts and stock.",
+      "The work ends at the checkout button."
+    ],
+    "expectedDecisions": [
+      "Keep the HTML of cached pages free of the number: an empty slot of fixed width, filled from a cookie the server sets and corrected by one small request.",
+      "Let the cart page and the header read one store per tab that holds the confirmed cart and the pending quantities; each request sets a final number and names the version it is based on.",
+      "Let the server merge the guest's cart once at sign-in and decide prices and stock, and ask the shopper before checkout when a line costs more or runs short."
+    ],
+    "prerequisites": [
+      "HTTP caching",
+      "Cookies",
+      "Idempotent requests"
+    ],
+    "coreSkills": [
+      "Personal data on cached pages",
+      "Pending and confirmed state",
+      "Versioned writes",
+      "Sync between tabs"
+    ],
+    "guidedMock": false,
+    "evaluationSpine": {
+      "mustCover": [
+        "Both views read one store; the server owns the cart.",
+        "Cached HTML holds a fixed slot, never the number."
+      ],
+      "strongSignals": [
+        "A request sets the quantity and names its cart version.",
+        "The server merges a guest's cart once, by a stated rule."
+      ],
+      "expertStretch": "Comparing versions only within one cart, across tabs.",
+      "redFlag": "Computing the final total in the browser."
+    }
+  },
+  "contentSchemaVersion": 2
+}

@@ -1790,6 +1790,26 @@
     "assetRef": "questions/css/coding.json#css-box-model-margin-padding-border"
   },
   {
+    "id": "css-center-div-unknown-size",
+    "family": "question",
+    "title": "Center a Div When Its Size Is Unknown",
+    "route": "/css/coding/css-center-div-unknown-size",
+    "tech": "css",
+    "difficulty": "easy",
+    "summary": "A ferry port shows messages on three boards. With CSS only, put every message in the middle of its board, across and down.",
+    "tags": [
+      "css",
+      "layout",
+      "centering",
+      "responsive"
+    ],
+    "access": "free",
+    "estimatedMinutes": 15,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/css/coding.json#css-center-div-unknown-size"
+  },
+  {
     "id": "css-font-family",
     "family": "question",
     "title": "CSS font stacks: how font-family fallbacks work and fail",
@@ -4892,6 +4912,27 @@
     "assetRef": "questions/javascript/coding.json#js-fewest-coins"
   },
   {
+    "id": "js-fill-list-from-two-sources",
+    "family": "question",
+    "title": "Fill a List from Two Async Sources",
+    "route": "/javascript/coding/js-fill-list-from-two-sources",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript function that fills a row of radio stations from two lists on a server. The stations that a user follows come first, popular ones follow, and no station appears twice.",
+    "tags": [
+      "async",
+      "promises",
+      "arrays",
+      "deduplication",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-fill-list-from-two-sources"
+  },
+  {
     "id": "js-filter-tree-render-indented",
     "family": "question",
     "title": "Filter a Tree by Substring and Render It Indented",
@@ -5472,6 +5513,32 @@
     "updatedAt": "2026-04-10",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/trivia.json#web-performance-optimize-load-time"
+  },
+  {
+    "id": "js-prevent-form-submission",
+    "family": "question",
+    "title": "How Do You Stop a Form From Submitting?",
+    "route": "/javascript/trivia/js-prevent-form-submission",
+    "tech": "javascript",
+    "difficulty": "easy",
+    "summary": "Two ways. preventDefault(). Or never start it: a button with type=\"button\" does not submit, and the browser does not send a form with an invalid field. The first way also catches the Enter key. submit() gets past it.",
+    "tags": [
+      "forms",
+      "events",
+      "event-handling",
+      "dom",
+      "validation",
+      "html",
+      "fetch",
+      "async-await",
+      "browser",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#js-prevent-form-submission"
   },
   {
     "id": "js-graphql-client-cache-normalization",
@@ -9561,6 +9628,32 @@
     "assetRef": "questions/react/coding.json#react-form-and-table"
   },
   {
+    "id": "react-bottom-sheet",
+    "family": "question",
+    "title": "Bottom Sheet With Drag and Three Positions",
+    "route": "/react/coding/react-bottom-sheet",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the bottom sheet of a hiking map in React and TypeScript. It is closed, half open or fully open, the user drags it by its handle, and it opens and closes without dragging too.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "event-handlers",
+      "drag-drop",
+      "dialog",
+      "focus",
+      "keyboard",
+      "accessibility",
+      "css"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-bottom-sheet"
+  },
+  {
     "id": "react-vanilla-dropdown-port",
     "family": "question",
     "title": "Build a Dropdown as a JavaScript Class, Then Port It to React",
@@ -9679,6 +9772,32 @@
     "updatedAt": "2026-07-09",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-nothing-return-value"
+  },
+  {
+    "id": "react-chat-rooms",
+    "family": "question",
+    "title": "Chat App With Rooms Over a Small API",
+    "route": "/react/coding/react-chat-rooms",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a chat with several rooms in React and TypeScript: join with a name, choose a room from a list, see who is in it, and read and send its messages through a small API.",
+    "tags": [
+      "react",
+      "typescript",
+      "state-management",
+      "async",
+      "api-calls",
+      "effects",
+      "forms",
+      "lists",
+      "layout",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-chat-rooms"
   },
   {
     "id": "react-chat-streaming-ui",
@@ -10271,6 +10390,33 @@
     "updatedAt": "2026-04-04",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-higher-order-components"
+  },
+  {
+    "id": "react-vanilla-hover-menu",
+    "family": "question",
+    "title": "Hover Menu in Plain JavaScript and CSS",
+    "route": "/react/coding/react-vanilla-hover-menu",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the navigation menu of a museum in plain TypeScript and CSS, without a framework: a panel of links opens when the pointer rests on its entry for 300 ms, and it works with a finger and a keyboard too.",
+    "tags": [
+      "react",
+      "typescript",
+      "css",
+      "dom",
+      "event-handlers",
+      "timers",
+      "keyboard",
+      "focus",
+      "accessibility",
+      "aria",
+      "positioning"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-vanilla-hover-menu"
   },
   {
     "id": "react-default-vs-named-exports-runtime-break",
@@ -11450,6 +11596,31 @@
     "assetRef": "questions/react/coding.json#react-file-upload-dropzone-progress"
   },
   {
+    "id": "react-seat-picker",
+    "family": "question",
+    "title": "Seat Picker With Saved Bookings",
+    "route": "/react/coding/react-seat-picker",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write the booking page of a planetarium in React and TypeScript: enter a name and a number of seats, choose exactly that many on the plan of the hall, and find the bookings again after a reload.",
+    "tags": [
+      "react",
+      "typescript",
+      "forms",
+      "derived-state",
+      "state-management",
+      "local-storage",
+      "event-handlers",
+      "accessibility",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-seat-picker"
+  },
+  {
     "id": "react-select-compound-api",
     "family": "question",
     "title": "Select With Compound Components (Single + Multi)",
@@ -12051,6 +12222,30 @@
     "updatedAt": "2026-11-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/trivia.json#react-render-vs-commit-phase"
+  },
+  {
+    "id": "react-17-whats-new",
+    "family": "question",
+    "title": "What's New in React 17?",
+    "route": "/react/trivia/react-17-whats-new",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "React 17 has no new features for developers. It prepares later upgrades: a large app can move to a newer React in parts, with two versions on one page.",
+    "tags": [
+      "react",
+      "events",
+      "event-handling",
+      "event-delegation",
+      "effects",
+      "jsx",
+      "dom",
+      "error-handling"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-17-whats-new"
   },
   {
     "id": "react-18-whats-new",
@@ -12770,6 +12965,34 @@
     "updatedAt": "2026-12-01",
     "schemaVersion": "question.v1",
     "assetRef": "questions/system-design/shared-calendar-frontend/meta.json"
+  },
+  {
+    "id": "shopping-cart-page-and-widget",
+    "family": "question",
+    "title": "Design a Shopping Cart Page and Cart Widget",
+    "route": "/system-design/shopping-cart-page-and-widget",
+    "tech": "system-design",
+    "difficulty": "hard",
+    "summary": "Design the cart page and the header cart widget of an online shop whose pages come from a shared cache, for shoppers who start as guests and keep several tabs open.",
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "cookies",
+      "ecommerce",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "keyboard",
+      "lazy-loading",
+      "state-management"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/system-design/shopping-cart-page-and-widget/meta.json"
   },
   {
     "id": "notification-toast-system",

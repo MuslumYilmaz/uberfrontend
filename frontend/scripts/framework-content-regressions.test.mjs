@@ -173,7 +173,7 @@ function assertFrameworkCssFormatting() {
       canonicalRoot: path.join(repoRoot, 'cdn', 'sb'),
       mirrorRoot: path.join(repoRoot, 'frontend', 'src', 'assets', 'sb'),
     }),
-    { assets: 357, cssSources: 429, changedAssets: 0, changedCssSources: 0 },
+    { assets: 365, cssSources: 437, changedAssets: 0, changedCssSources: 0 },
     'The full framework CSS corpus must stay canonical and exactly mirrored'
   );
 }
@@ -6793,6 +6793,10 @@ for (const [id, solvedIn] of [
   ['react-landing-page-design-spec', ['src/App.css', 'src/Landing.tsx']],
   ['react-floor-plan-editor', ['src/App.css', 'src/Editor.tsx']],
   ['react-shuffle-and-deal-cards', ['src/App.css', 'src/CardTable.tsx']],
+  ['react-chat-rooms', ['src/App.css', 'src/Chat.tsx']],
+  ['react-bottom-sheet', ['src/App.css', 'src/BottomSheet.tsx']],
+  ['react-seat-picker', ['src/App.css', 'src/SeatPicker.tsx']],
+  ['react-vanilla-hover-menu', ['src/App.css', 'src/setUpMenu.ts']],
 ]) {
   const question = json('cdn/questions/react/coding.json').find((entry) => entry.id === id);
   assert.ok(question, id);
@@ -6823,7 +6827,7 @@ const WEB_STEP_TYPES = new Set(['expectExists', 'expectText', 'expectNoText', 'e
   'waitForCount', 'expectAttribute', 'expectClass', 'expectChecked', 'expectStandsOut', 'expectColor', 'expectReferenced',
   'expectIndented', 'expectPlaced', 'expectName', 'expectLiveRegion', 'scroll', 'expectStyle', 'expectDeclared',
   'expectLayout', 'expectVisible', 'expectValidity', 'expectNoOverflow', 'addClass', 'removeClass', 'expectLabelled',
-  'expectDescription', 'expectCorner', 'expectBox', 'expectOnTop']);
+  'expectDescription', 'expectCorner', 'expectBox', 'expectOnTop', 'expectCentered']);
 for (const tech of ['html', 'css']) {
   for (const question of json(`cdn/questions/${tech}/coding.json`)) {
     const label = `${tech}/${question.id}`;

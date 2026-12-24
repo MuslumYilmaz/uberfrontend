@@ -1,0 +1,65 @@
+{
+  "key": "R",
+  "title": "Requirements",
+  "blocks": [
+    {
+      "type": "steps",
+      "title": "A cart page and its widget in twenty minutes",
+      "editorialRole": "timeboxed-answer",
+      "steps": [
+        {
+          "title": "Set the scope of the cart",
+          "text": "The page shows every line and the total, the header widget the number of items and a short list. Both show one cart, which lives on the server and may belong to a guest. Payment after the checkout button and the inside of the cart service, a black box behind its API, are out of scope."
+        },
+        {
+          "title": "Show the number on cached pages",
+          "text": "A shared cache sends the same HTML to everybody, so the number cannot be in it. The HTML holds a cart link with an empty slot of fixed width. A few lines of inline script fill the slot from a small cookie that the server sets, and one request after load checks the number. Without a cart there is no cookie and no request."
+        },
+        {
+          "title": "Let both views read one store",
+          "text": "Each tab has one store with two parts: the last cart the server confirmed, and the quantities the shopper has asked for since. Page and header compute what they show from both, so they agree even while a change is saving; two copies would disagree after the first refusal. The panel loads its code on pointer or focus, and its lines when it opens."
+        },
+        {
+          "title": "Save a quantity as a final number",
+          "text": "A click shows the new quantity at once and marks the line as saving; the total waits for the server, because discounts depend on the whole cart. Quick clicks become one request that sets the final number and names the cart version it is based on. If the server refuses, its number returns with a reason next to the line."
+        },
+        {
+          "title": "Cover sign-in, shop changes and failures",
+          "text": "At sign-in the server merges the guest's cart into the account once and keeps the larger number per product. A higher price, less stock or a product no longer sold shows on its line, and checkout waits for the shopper's decision. Tabs tell each other about new versions and ask again when they become visible. If the cart service is silent, the shop still works."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rejected alternative: a plus-one request per click",
+      "text": "Three quick clicks would be three requests, and a user would see the number jump as replies arrive. After a lost reply the browser cannot know whether the click counted: repeating \"plus one\" may add a bowl, not repeating it may lose one. A request that sets 5 can be repeated without harm. The cost is a short pause, because the store waits for the last click."
+    },
+    {
+      "type": "links",
+      "title": "Related guides and practice",
+      "items": [
+        {
+          "label": "Checkout and payment flow",
+          "href": "/system-design/resilient-checkout-payment-flow",
+          "description": "Takes over at the checkout button."
+        },
+        {
+          "label": "Preferences on several devices",
+          "href": "/system-design/cross-device-preferences-sync",
+          "description": "Versions for settings edited offline."
+        },
+        {
+          "label": "Car rental booking",
+          "href": "/system-design/car-rental-booking-frontend",
+          "description": "Offers held for a time; a cart holds no stock."
+        },
+        {
+          "label": "React shopping cart exercise",
+          "href": "/react/coding/react-shopping-cart",
+          "description": "Lines, quantities and totals in one component."
+        }
+      ]
+    }
+  ]
+}

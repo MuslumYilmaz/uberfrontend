@@ -127,6 +127,7 @@
 /companies/xai/preview
 /companies/zalando/preview
 /css/coding/css-box-model-margin-padding-border
+/css/coding/css-center-div-unknown-size
 /css/coding/css-flexbox-navbar
 /css/coding/css-fluid-clamp
 /css/coding/css-forms-pseudoclasses
@@ -313,6 +314,7 @@
 /javascript/coding/js-fetch-json-timeout
 /javascript/coding/js-fewest-coins
 /javascript/coding/js-file-records-api-sync
+/javascript/coding/js-fill-list-from-two-sources
 /javascript/coding/js-filter-tree-render-indented
 /javascript/coding/js-first-missing-positive
 /javascript/coding/js-flag-suspicious-transactions
@@ -507,6 +509,7 @@
 /javascript/trivia/js-page-iframe-communication
 /javascript/trivia/js-passing-by-value-and-by-reference
 /javascript/trivia/js-performance-profiling-workflow
+/javascript/trivia/js-prevent-form-submission
 /javascript/trivia/js-promise-combinators-all-allsettled-race-any
 /javascript/trivia/js-promises-async-await
 /javascript/trivia/js-prototypal-inheritance
@@ -559,7 +562,9 @@
 /react/coding/react-article-translations-editor
 /react/coding/react-autocomplete-search-starter
 /react/coding/react-battery-site-layout
+/react/coding/react-bottom-sheet
 /react/coding/react-calculator
+/react/coding/react-chat-rooms
 /react/coding/react-chat-streaming-ui
 /react/coding/react-chessboard-click-highlight
 /react/coding/react-chips-input-autocomplete
@@ -621,6 +626,7 @@
 /react/coding/react-progress-bar-thresholds
 /react/coding/react-role-aware-routes
 /react/coding/react-schema-form-submit
+/react/coding/react-seat-picker
 /react/coding/react-select-compound-api
 /react/coding/react-shopping-cart
 /react/coding/react-shuffle-and-deal-cards
@@ -635,12 +641,14 @@
 /react/coding/react-transfer-list
 /react/coding/react-use-effect-once
 /react/coding/react-vanilla-dropdown-port
+/react/coding/react-vanilla-hover-menu
 /react/coding/react-virtualized-list-recycling
 /react/coding/react-voice-service-wiring
 /react/coding/react-watchlist-change-request
 /react/coding/react-webhook-deliveries-four-tasks
 /react/coding/react-weekly-calendar
 /react/interview-questions
+/react/trivia/react-17-whats-new
 /react/trivia/react-18-whats-new
 /react/trivia/react-code-splitting-module-federation
 /react/trivia/react-component-library-theming
@@ -726,6 +734,7 @@
 /system-design/scalable-notifications-feed
 /system-design/schema-driven-admin-forms
 /system-design/shared-calendar-frontend
+/system-design/shopping-cart-page-and-widget
 /system-design/ui-component-state-from-mock
 /system-design/web-file-browser
 /tools/cv

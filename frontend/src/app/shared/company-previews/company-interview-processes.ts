@@ -5365,6 +5365,11 @@ const RIPPLING_GD_MAY_2020: InterviewProcessSource = {
   location: 'India',
   outcome: 'declined offer',
 };
+// Added 2026-12-24, scanned for secrets and never linked: two candidates' repositories of one take-home, dated by their
+// first commits. Neither holds the brief; the second is only a build. A third solution is an archive that the scan
+// cannot read, so it is not cited.
+const RIPPLING_GH_SEATS_APR_2018 = report('Candidate', 'https://github.com/gauravAit/rippling-task', '2018-04');
+const RIPPLING_GH_SEATS_MAY_2018 = report('Candidate', 'https://github.com/reddysridhar53/ripplingUI', '2018-05');
 // Two forum posts on 2022 first rounds that the record held as notes until older loops became rows.
 const RIPPLING_S15_2022: InterviewProcessSource = {
   ...report('Discuss post', 'https://leetcode.com/discuss/post/5591034/rippling-frontend-engineer-round-1-by-an-g4ts/', '2022-03'),
@@ -5543,6 +5548,11 @@ const DOORDASH_GD_MAY_2021: InterviewProcessSource = {
   outcome: 'no offer',
 };
 const DOORDASH_GH_CHAT_TAKE_HOME_2017 = report('Candidate', 'https://github.com/amituuush/proj', '2017-03');
+// A second take-home, scanned the same way: one candidate's bottom sheet, with the task in its notes.
+const DOORDASH_GH_BOTTOM_SHEET_2021: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/arnoldsandoval/interview-doordash', '2021-07'),
+  role: 'Design Technologist',
+};
 
 // Coinbase, added 2026-12-16 from docs/references/coinbase-questions-and-process-2026-12.md (record ids in the trailing
 // comments: forum thread numbers, OF for official pages, BL and NK for the other two sites). The guide names no source
@@ -13427,9 +13437,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // loops repeat), the stock table that polls, the popup plugin, display values and doctype, the layout, result card
     // and run-packing tasks of the 2016 test, and two take-homes, the 2014 hotel page and the 2013 sorted list, which
     // name no round because the table has no take-home stage. A question from the technical interview of 2013 to 2020
-    // (two developers, by phone or video or in the office) counts under the frontend coding stage. Known but without an
-    // exercise, and so not listed yet: the hover menu and two ways to stop a form's submission. Left out by content:
-    // the A/B testing, business metrics, prioritisation and confirmation-page questions.
+    // (two developers, by phone or video or in the office) counts under the frontend coding stage. Last came two with
+    // exercises of their own: the hover menu and the two ways to stop a form's submission. Left out by content: the A/B
+    // testing, business metrics, prioritisation and confirmation-page questions.
     questions: [
       {
         id: 'autocomplete-search-box',
@@ -13567,6 +13577,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         premiumTask: { label: 'Order book: add orders, flash changed rows, move streamed trades', path: '/react/coding/react-order-book-flash-and-stream' },
       },
       {
+        id: 'hover-menu',
+        round: 'Frontend coding',
+        kind: 'UI build',
+        topic: 'Menu that opens on hover',
+        question:
+          'Build a navigation menu whose dropdown opens on hover. In one 2016 interview it had to wait until the pointer had rested on the entry for 300 ms; a solution that a candidate published in 2017 has submenus as well.',
+        sources: [BOOKINGCOM_GH_ASSIGNMENTS_2017, BOOKINGCOM_GD_DEC_2016, BOOKINGCOM_GD_JUN_2016],
+        practice: { label: 'Hover menu in plain JavaScript and CSS', path: '/react/coding/react-vanilla-hover-menu' },
+      },
+      {
         id: 'popup-jquery-plugin',
         round: 'Frontend coding',
         kind: 'UI build',
@@ -13700,6 +13720,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         open: true,
         sources: [BOOKINGCOM_GD_SEP_2013, BOOKINGCOM_GD_JUN_2013],
         practice: { label: 'Basic HTML document structure', path: '/html/coding/html-basic-structure' },
+      },
+      {
+        id: 'stop-a-form-submission',
+        round: 'Frontend coding',
+        kind: 'Web fundamentals',
+        topic: 'Stopping a form submission',
+        question:
+          'Name two different ways to keep a form from being submitted. The 2017 interview that asked this also wanted a form with validation in plain JavaScript and an explanation of event bubbling.',
+        open: true,
+        sources: [BOOKINGCOM_GD_APR_2017],
+        practice: { label: 'How to stop a form from submitting', path: '/javascript/trivia/js-prevent-form-submission' },
       },
       {
         id: 'hoisting',
@@ -15915,7 +15946,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Coding challenge',
             format:
-              'An assessment done at home: a Codility challenge of two to three hours in accounts from 2021 to 2024. In 2021 and 2024 it paired a React task with a Node one, and in 2022 it was easy algorithm problems. Two candidates, one in each of 2021 and 2022, give 60% as the score to pass. The 2020 account named no platform and gave three working days for a React question and an API design question; a Codility test of 2018 set a browser task with no framework, and an online assessment of 2023 a JavaScript function to extend and an algorithm puzzle.',
+              'An assessment done at home: a Codility challenge of two to three hours in accounts from 2021 to 2024. In 2021 and 2024 it paired a React task with a Node one, and in 2022 it was easy algorithm problems. Two candidates, one in each of 2021 and 2022, give 60% as the score to pass. The 2020 account named no platform and gave three working days for a React question and an API design question; a Codility test of 2018 set a promise function and a browser task with no framework, and an online assessment of 2023 a JavaScript function to extend and an algorithm puzzle.',
             appliesTo: ZALANDO_ROLE,
             sources: [
               ZALANDO_HOW_WE_HIRE,
@@ -15991,16 +16022,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // class-to-function refactor and the talk about monitoring, errors and authentication. Also added on 2026-12-24: two
     // live-coding tasks of the 2015 loop, filed under the coding interview although the account does not say which of its
     // interviews asked them, and one task of the 2018 Codility test, in our own words because the test's screens forbid
-    // copying. The other 2018 to 2019 Codility tasks on GitHub stay out for that reason. Last came two with exercises of
-    // their own: the promisify helper of the 2023 assessment, whose algorithm puzzle stays out by content, and the 2022
-    // HTTP status codes. Without an exercise, and so not listed yet: the 2021 cart page and widget design and the 2015
-    // hover menu. Left out for want of a subject: the 2020 assessment's React question (ZA2), the 2019 "Basic and
-    // Advanced JavaScript + FrameWork questions" (ZA3) and the 2021 manager's simple coding task; they stay in the
-    // table. Left out by content: the 2015 prime numbers question (a plain algorithm), the 2020 API design question
-    // (ZA2), the 2022 backend API design, the 2021 Node endpoints and microservices question, the 2024 system design
-    // with a load balancer and database reads and writes (ZA1), the same round's Docker, CI/CD, automated testing and
-    // Git hooks topics (ZA1), and the 2019 advice to expect an e-commerce system design (ZA3), which names neither the
-    // task nor whether it was frontend.
+    // copying. Last came five with exercises of their own: the promisify helper of the 2023 assessment, whose algorithm
+    // puzzle stays out by content, the 2022 HTTP status codes, the 2021 cart page and widget, the 2015 hover menu, and
+    // the brand names of the 2018 test, a summary in our own words for the same reason. The other 2018 to 2019 Codility
+    // tasks on GitHub stay out. Left out for want of a subject: the 2020 assessment's React question (ZA2), the 2019
+    // "Basic and Advanced JavaScript + FrameWork questions" (ZA3) and the 2021 manager's simple coding task; they stay
+    // in the table. Left out by content: the 2015 prime numbers question (a plain algorithm), the 2020 API design
+    // question (ZA2), the 2022 backend API design, the 2021 Node endpoints and microservices question, the 2024 system
+    // design with a load balancer and database reads and writes (ZA1), the same round's Docker, CI/CD, automated testing
+    // and Git hooks topics (ZA1), and the 2019 advice to expect an e-commerce system design (ZA3), which names neither
+    // the task nor whether it was frontend.
     questions: [
       {
         id: 'search-box-take-home',
@@ -16198,6 +16229,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Cancelling async work with AbortController', path: '/javascript/coding/js-abortable-helpers' },
       },
       {
+        id: 'cart-page-and-widget',
+        round: 'Final: system design',
+        kind: 'Frontend system design',
+        topic: 'Cart page and cart widget',
+        question:
+          'Design the cart page of an online shop and the cart widget that goes with it. It was the problem of the one-hour system design interview in a 2021 senior loop, and the account gives no further requirements.',
+        sources: [ZALANDO_GD_DECLINED_2021],
+        practice: { label: 'Design a shopping cart page and cart widget', path: '/system-design/shopping-cart-page-and-widget' },
+      },
+      {
+        id: 'liked-then-popular-brands',
+        round: 'Coding challenge',
+        kind: 'JavaScript',
+        topic: 'Liked brands, then popular ones',
+        question:
+          'Write a function that gives, through a promise, exactly as many brand names as the caller asks for: the ones the user has liked first, popular ones to make up the number, and none twice. If both together are too few, the promise rejects with an error class of your own. Like the comment boxes, it is from an online test of 2018, so it may no longer be in use.',
+        sources: [ZALANDO_GH_CODILITY_2018],
+        practice: { label: 'Fill a list from two async sources', path: '/javascript/coding/js-fill-list-from-two-sources' },
+      },
+      {
         id: 'comment-boxes-over-http',
         round: 'Coding challenge',
         kind: 'UI build',
@@ -16206,6 +16257,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Fill each comment box on a page with comments requested over HTTP, in plain browser JavaScript: a data attribute on the box says how many, and they must stay in order. The 2018 online test also wanted a loading text while a box waits and an empty box if the request fails.',
         sources: [ZALANDO_GH_CODILITY_2018],
         practice: { label: 'React list with loading, error and empty states', path: '/react/coding/react-fetch-list-states' },
+      },
+      {
+        id: 'hover-menu',
+        round: 'Final: coding',
+        kind: 'UI build',
+        topic: 'Menu that opens on hover',
+        question:
+          'Make a menu that pops up when the pointer moves over its entry, in HTML and CSS with JavaScript or jQuery. It was one of the live-coding tasks of a 2015 loop.',
+        sources: [ZALANDO_GD_BERLIN_2015],
+        practice: { label: 'Hover menu in plain JavaScript and CSS', path: '/react/coding/react-vanilla-hover-menu' },
       },
       {
         id: 'function-over-class-components',
@@ -24602,9 +24663,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     ],
     // Removed on 2026-11-28 as outside frontend: the account transfers above a floor, the number triangle path and the
     // connected components count. Added on 2026-12-23: the receipt entries page and two questions of the 2021 loop. That
-    // loop's questions on webpack and micro-frontends followed on 2026-12-24, each with a similar exercise. React 17
-    // has none yet, so only the guide's round decoder names it. The second round also went into Node memory leaks
-    // (backend) and security (no question given); neither is a row.
+    // loop's questions on webpack and micro-frontends followed on 2026-12-24, each with a similar exercise, and React 17
+    // once it had a page of its own. The second round also went into Node memory leaks (backend) and security (no
+    // question given); neither is a row.
     questions: [
       {
         id: 'fetch-process-and-show-data',
@@ -24706,6 +24767,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           'Build an entries page that reads like a receipt: a table of names and amounts, and a form that adds a row. The notes put styling second, leave virtualization aside and trust the input at first, with validation as the next step. The task is known only from a public code sandbox of November 2026 that carries the name of an Airwallex frontend interview, so it may be a rehearsal rather than a live round.',
         sources: [AIRWALLEX_GH_SANDBOX_2026],
         practice: { label: 'Form and table (React)', path: '/react/coding/react-form-and-table' },
+      },
+      {
+        id: 'react-17-changes',
+        round: 'Technical round 1',
+        kind: 'React concepts',
+        topic: 'What React 17 changed',
+        question: 'What is new in React 17? It was the current version when the first round of a 2021 loop asked this.',
+        open: true,
+        sources: [AIRWALLEX_GH_NOTES_2021],
+        practice: { label: "What's new in React 17", path: '/react/trivia/react-17-whats-new' },
       },
       {
         id: 'class-and-function-components',
@@ -25302,7 +25373,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       "Rippling's engineering interview kit lists a technical screen run as pair programming, a departmental screen with the hiring manager, two coding rounds and a system design round, and its kit for all roles adds a recruiter screen and a behavioural panel. Frontend and frontend-leaning accounts from 2024 to 2026 follow that outline: a technical screen that was either a React list growing into infinite scroll or a key-value store with transactions, a hiring manager conversation, and an onsite of web fundamentals, frontend system design and an algorithm round. Frontend loops from 2020 to 2022 opened with JavaScript and CSS fundamentals instead.",
     caveat:
-      'Only one recent frontend loop for experienced candidates is public in full, a 2024 US loop for a full-stack role with a frontend focus, and a 2025 account adds the list of onsite rounds. Rippling posts most frontend work under full-stack titles, so a screen can lean towards the backend. About half of the questions come from loops of 2020 to 2022, and those rounds may have changed since. Question-bank items and early-career rows sit in groups of their own, and general engineering loops inform only the notes.',
+      'Only one recent frontend loop for experienced candidates is public in full, a 2024 US loop for a full-stack role with a frontend focus, and a 2025 account adds the list of onsite rounds. Rippling posts most frontend work under full-stack titles, so a screen can lean towards the backend. More than half of the questions come from 2018 to 2022, and those rounds may have changed since. Question-bank items and early-career rows sit in groups of their own, and general engineering loops inform only the notes.',
     checkedAt: '2026-12-15',
     sourceDisplay: 'year',
     variants: [
@@ -25383,11 +25454,12 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // 2026-12-23. Loops from 2020 to 2022 had been notes only; now they give a row where the catalog has the exercise,
     // and two question-bank rows, the task runner and bind, moved up because an account describes each.
     // `component-api-design` followed on 2026-12-24 with a similar exercise; the same candidate's forum post (S17)
-    // remembers it as a generic tabs or accordion component. Still notes, in the guide's source boundary: a 2026 prep
-    // note that names its task too briefly, and from the older loops debounce, a level-by-level flatten, centring and
-    // flex widths, a Redux-like store and the 2018 seat take-home. General loops' algorithm rows stay in the record. In
-    // the question-bank and early-career groups a row with a Premium task is locked (owner, 12-17); the rest stay open
-    // and link free practice or none.
+    // remembers it as a generic tabs or accordion component. Later that day came two with exercises of their own: the
+    // same candidate's div to centre, and the seat booking take-home of 2018, which closes the headline rows and names
+    // no round because the table has no take-home stage. Still notes, in the guide's source boundary: a 2026 prep note
+    // that names its task too briefly, and from the older loops debounce, a level-by-level flatten, flex widths and a
+    // Redux-like store. General loops' algorithm rows stay in the record. In the question-bank and early-career groups a
+    // row with a Premium task is locked (owner, 12-17); the rest stay open and link free practice or none.
     questions: [
       {
         id: 'pagination-and-promises-topics',
@@ -25671,6 +25743,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Cascade, specificity and !important', path: '/css/trivia/css-cascade-order' },
       },
       {
+        id: 'centre-a-div',
+        round: 'JavaScript coding',
+        kind: 'Web fundamentals',
+        topic: 'Centring a div in a div',
+        question:
+          'Centre a div inside another div with CSS alone. Then the follow-up: the size of the inner div is not known in advance. A senior candidate met both in the first round of a 2021 loop.',
+        open: true,
+        sources: [RIPPLING_GD_MAY_2021],
+        practice: { label: 'Center a div when its size is unknown', path: '/css/coding/css-center-div-unknown-size' },
+      },
+      {
         id: 'box-sizing-coding-question',
         round: 'JavaScript coding',
         kind: 'Web fundamentals',
@@ -25691,6 +25774,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         open: true,
         sources: [RIPPLING_GD_MAY_2020],
         practice: { label: 'useImperativeHandle and refs', path: '/react/trivia/react-useimperativehandle-forwardref' },
+      },
+      {
+        id: 'seat-booking-take-home',
+        kind: 'UI build',
+        topic: 'Seat booking take-home',
+        question:
+          'Build a page that books cinema seats. Enter a name and how many seats you need, then pick exactly that many from rows that show which seats are free, chosen and taken. A confirmed booking joins a list, and its seats are still taken after a reload. Two candidates published this take-home in April and May 2018 without its brief, so this is what they built, not what was asked.',
+        sources: [RIPPLING_GH_SEATS_MAY_2018, RIPPLING_GH_SEATS_APR_2018],
+        practice: { label: 'Seat picker with saved bookings', path: '/react/coding/react-seat-picker' },
       },
       {
         id: 'event-emitter',
@@ -25917,8 +26009,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // Package of 2026-12-16 (record section 2): 9 headline rows, then five rows that rest only on a question bank
     // (moved out of the headline after the blind read, owner 12-18), the entry-level row and five general-loop rows.
     // `types-of-testing` closed the headline rows on 2026-12-23. The two rows before it, on the candidate's own
-    // take-home, came on 2026-12-24 from loops of 2017 to 2021, each with a similar exercise. The chat-app take-home
-    // itself stays a note until the catalog has an exercise for it.
+    // take-home, came on 2026-12-24 from loops of 2017 to 2021, each with a similar exercise. The two take-homes before
+    // them, the chat app and the 2021 bottom sheet, followed once each had an exercise of its own. They name no round,
+    // because the table has no take-home stage.
     // A grouped row with a Premium task or an answer guide is locked (owner, 12-17); the other grouped rows stay open
     // and link free practice or none. Record rows 13 and 26 are notes, not rows.
     questions: [
@@ -26020,6 +26113,24 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [DOORDASH_S33_2026, DOORDASH_S1_2026],
         practice: { label: 'Live delivery tracking over Server-Sent Events', path: '/react/coding/react-live-delivery-tracking-sse' },
         answerGuide: 'delivery-tracking-ai-session',
+      },
+      {
+        id: 'chat-app-take-home',
+        kind: 'UI build',
+        topic: 'Chat app take-home',
+        question:
+          'Build a chat app on a small API server that comes with the task, in any framework. A first screen takes a username. After it, a panel of fixed width shows who you are, how long you have been online and the rooms; the rest of the window is the chosen room, with its people and its messages from oldest to newest. Messages are read and posted room by room, and a new one scrolls the list to the bottom. A 2017 copy of the task allows about two hours and later ones three to six; solutions were judged on readable, testable code and on how the app is to use. Nothing after 2021 mentions it.',
+        sources: [DOORDASH_GD_MAR_2019, DOORDASH_GD_SEP_2017, DOORDASH_GH_CHAT_TAKE_HOME_2017],
+        practice: { label: 'Chat app with rooms over a small API', path: '/react/coding/react-chat-rooms' },
+      },
+      {
+        id: 'draggable-bottom-sheet',
+        kind: 'UI build',
+        topic: 'Draggable bottom sheet',
+        question:
+          'Build a bottom sheet that other screens can reuse. It is dismissed, collapsed or expanded, and a finger drags it from one state to another. Its content scrolls without moving the page behind it, a button closes it and a tap outside may too, the caller is told when it opens and closes, and it carries the ARIA attributes it needs. This take-home of 2021 allowed three to four hours and was set for a Design Technologist, not for a frontend engineer.',
+        sources: [DOORDASH_GH_BOTTOM_SHEET_2021],
+        practice: { label: 'Bottom sheet with drag and three positions', path: '/react/coding/react-bottom-sheet' },
       },
       {
         id: 'extend-your-take-home',

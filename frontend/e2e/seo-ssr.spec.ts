@@ -1509,9 +1509,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Rippling',
     path: '/companies/rippling/preview',
-    title: 'Rippling Frontend Interview Questions: 29 Reported + Prep Guide',
+    title: 'Rippling Frontend Interview Questions: 31 Reported + Prep Guide',
     description:
-      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 29 reported questions.',
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 31 reported questions.',
     h1: 'Rippling Frontend Interview Questions',
     kicker: 'Public Rippling prep guide',
     headings: [
@@ -1537,9 +1537,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'DoorDash',
     path: '/companies/doordash/preview',
-    title: 'DoorDash Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'DoorDash Frontend Interview Questions: 14 Reported + Prep Guide',
     description:
-      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 12 reported questions.',
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 14 reported questions.',
     h1: 'DoorDash Frontend Interview Questions',
     kicker: 'Public DoorDash prep guide',
     headings: [
@@ -1620,9 +1620,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Airwallex',
     path: '/companies/airwallex/preview',
-    title: 'Airwallex Frontend Interview Questions: 14 Reported + Prep Guide',
+    title: 'Airwallex Frontend Interview Questions: 15 Reported + Prep Guide',
     description:
-      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 14 reported questions.',
+      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 15 reported questions.',
     h1: 'Airwallex Frontend Interview Questions',
     kicker: 'Public Airwallex prep guide',
     headings: [

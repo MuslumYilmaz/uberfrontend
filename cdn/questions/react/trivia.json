@@ -7471,5 +7471,234 @@
       "factCheckedAt": "2026-12-04",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "react-17-whats-new",
+    "title": "What's New in React 17?",
+    "description": "React 17 has no new features for developers. It prepares later upgrades: a large app can move to a newer React in parts, with two versions on one page. For that, React 17 attaches its event listeners to the root container and no longer to document. Some behavior changed too: event objects are not reused, onScroll does not bubble, and the cleanup of useEffect runs later. This can break old code.",
+    "type": "trivia",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "tags": [
+      "react",
+      "events",
+      "event-handling",
+      "event-delegation",
+      "effects",
+      "jsx",
+      "dom",
+      "error-handling"
+    ],
+    "importance": 3,
+    "companies": [
+      "airwallex"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\n\"What's new in React 17?\" sounds like a question about features, but the right first sentence is that there are none. Interviewers ask it to hear what you say next: what changed anyway, and how React handles events today. Most of these changes are still there in React 18 and 19."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n- **No new features for developers.** No new hook and no new component API.\n- **It prepares later upgrades.** Two versions of React can share a page without disturbing each other's events, so a large app can move in parts.\n- **For that, events moved.** React attaches its listeners to the root container, the element your app is rendered into. Before, they sat on `document`.\n- **Some behavior changed too.** Event objects are not reused, `onScroll` does not bubble, and the cleanup of `useEffect` runs later. Old code can depend on all of this, so it is a major version."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What changed, and what to do</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Change",
+            "What you notice",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "Listeners sit on the root container, no longer on `document`",
+              "`stopPropagation()` in a React handler also keeps the event from your own listeners on `document`",
+              "Add such a listener with `{ capture: true }`"
+            ],
+            [
+              "The same change, for two versions of React on one page",
+              "`stopPropagation()` in the inner tree also keeps the event from the outer tree",
+              "Use 17 or later for both"
+            ],
+            [
+              "`onScroll` no longer bubbles",
+              "The `onScroll` of a parent does not run when a child scrolls",
+              "Put the handler on the element that scrolls, or use `onScrollCapture` on the parent"
+            ],
+            [
+              "`onFocus` and `onBlur` use `focusin` and `focusout` underneath",
+              "Nothing in most apps: both still bubble in React. A `focus` event that a test creates by hand no longer reaches `onFocus`",
+              "Create `focusin` or `focusout` in the test"
+            ],
+            [
+              "Capture handlers such as `onClickCapture` use real capture listeners",
+              "They run before your own listeners inside the root, even if one of those stops the event",
+              "Check code that relies on the old order: your listeners first, then React"
+            ],
+            [
+              "No event pooling: event objects are not reused",
+              "`event.target` can be read later, for example in a timeout. In 16, it was `null` by then",
+              "Delete `event.persist()`. It still exists, but does nothing"
+            ]
+          ],
+          "caption": "Events. All of this still holds in React 18 and 19.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Change",
+            "What you notice",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "When a component is removed, the cleanup of `useEffect` runs later: its elements have already left the page",
+              "`ref.current` can be `null` in the cleanup",
+              "Copy `ref.current` into a variable inside the effect, as in the second example, or use [`useLayoutEffect`](/react/trivia/react-useeffect-vs-uselayouteffect)"
+            ],
+            [
+              "A `forwardRef` or `memo` component that returns `undefined` is an error",
+              "The error \"Nothing was returned from render\", as for every other component at that time",
+              "Return `null`. Since React 18, [`undefined` is allowed](/react/trivia/react-render-nothing-return-value)"
+            ],
+            [
+              "Component stacks are built from the stack traces of the browser",
+              "The stack that an [error boundary](/react/trivia/react-error-boundaries-what-they-solve) receives names file and line of most components, also in production",
+              "Give the source maps to your error tool. Keep rendering free of side effects: React calls some components again to build the stack"
+            ],
+            [
+              "New JSX transform",
+              "A file with JSX does not need `import React`",
+              "Turn it on in the build tool. It also works with 16.14, 15.7 and 0.14.10"
+            ]
+          ],
+          "caption": "Effects, errors and tools.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Two of these have a page of their own:\n\n- **Events:** React still uses one set of listeners for the whole app instead of one for every element. Only the place is new. [How React finds the right handler](/react/trivia/react-why-event-delegation).\n- **JSX:** with the new transform, the build tool adds the import that JSX needs. It is often named as the new feature of 17. But in 17 it is an optional setting of the build tool, and older versions have it too. [The old and the new output](/react/trivia/react-jsx-transform-and-why-not-required)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a click outside closes a menu</strong>\n\nA filter menu closes when the user clicks anywhere else, so it listens for clicks on `document`. On the same page, a click on a product card opens the product. A click on the star in the card must not do that, so the star calls `stopPropagation()`."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "import { useEffect, useRef, useState } from 'react';\n\nfunction FilterMenu() {\n  const [open, setOpen] = useState(false);\n  const menuRef = useRef(null);\n\n  useEffect(() => {\n    if (!open) return;\n    // Copied now, because the ref can be null later\n    const menu = menuRef.current;\n\n    function onDocumentClick(event) {\n      if (!menu.contains(event.target)) setOpen(false);\n    }\n\n    // Capture phase: runs before any React handler can stop the click\n    const options = { capture: true };\n    document.addEventListener('click', onDocumentClick, options);\n    return () => {\n      document.removeEventListener('click', onDocumentClick, options);\n    };\n  }, [open]);\n\n  return (\n    <div ref={menuRef}>\n      <button aria-expanded={open} onClick={() => setOpen(!open)}>\n        Filter\n      </button>\n      {open && <FilterOptions />}\n    </div>\n  );\n}\n\n// Sits in a product card that opens on a click\nfunction StarButton({ onStar }) {\n  function handleClick(event) {\n    // The star must not open the card\n    event.stopPropagation();\n    onStar();\n  }\n  return <button onClick={handleClick}>Star</button>;\n}"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Listener on document",
+            "React 16",
+            "React 17 and later"
+          ],
+          "rows": [
+            [
+              "Without `{ capture: true }`",
+              "The menu closes",
+              "**The menu stays open**"
+            ],
+            [
+              "With `{ capture: true }`, as in the code",
+              "The menu closes",
+              "The menu closes"
+            ]
+          ],
+          "caption": "The menu is open, and the user clicks a star.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "- **React 16:** React's own listener sat on `document` too. When the star's handler ran, the click had already arrived there. `stopPropagation()` was too late for the other listeners on `document`.\n- **React 17 and later:** the star's handler runs when the click arrives at the root container. The click stops there and never reaches `document`. Any other script that listens there, for example to count clicks, misses it too.\n- **With `{ capture: true }`:** a click first travels down from `document` to the star, and then back up. This listener runs on the way down, before any React handler.\n\nPass the same option to `removeEventListener`, or the listener stays. Before an upgrade, search your code for `document.addEventListener`. The two phases are explained in [bubbling and capturing](/javascript/trivia/js-event-delegation). To practice, build [a dropdown that closes on an outside click](/react/coding/react-vanilla-dropdown-port) or [an autocomplete that cleans up its listeners](/react/coding/react-autocomplete-search-starter)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>Example: a ref in the cleanup of an effect</strong>\n\nA list watches all its rows with one `IntersectionObserver`. When a row is removed, the cleanup of its effect stops watching it."
+        },
+        {
+          "type": "code",
+          "language": "jsx",
+          "code": "function Row({ observer, children }) {\n  const rowRef = useRef(null);\n\n  useEffect(() => {\n    const row = rowRef.current;\n    observer.observe(row);\n    // In the cleanup, rowRef.current can be null, so use the copy\n    return () => observer.unobserve(row);\n  }, [observer]);\n\n  return <li ref={rowRef}>{children}</li>;\n}"
+        },
+        {
+          "type": "text",
+          "text": "Old code often reads `rowRef.current` in the cleanup instead. That worked in 16, because the cleanup ran before the row left the page. Since 17, the ref is `null` by then, and `unobserve(null)` throws an error. In 18 and 19, React then removes the whole app from the page, unless an error boundary catches the error. The lint rule `exhaustive-deps` warns about such code."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-layer-group'></i> <strong>Two versions of React on one page</strong>\n\nOne tree sits inside the other. For example, the app already runs on React 18, and an old dialog, loaded only when it opens, still runs on 17. This was possible before 17 too, but every version listened on `document`, so `stopPropagation()` in the dialog could not keep a click from the app around it. Now each version listens on its own root container.\n\nThis can be worth it for a large app that few people still work on, when one big upgrade is too much work. The cost: the user downloads two copies of React, and the two trees do not share context. For most apps, it is better to upgrade everything at once."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>Does it still matter with React 18 and 19?</strong>\n\n- **React 18** added `createRoot`, automatic batching and concurrent rendering, and it allows `undefined` as a return value. An app on 18 that still calls `ReactDOM.render` stays close to 17: no automatic batching and no concurrent rendering. More in [What's new in React 18?](/react/trivia/react-18-whats-new)\n- **React 19** removed `ReactDOM.render` and requires the new JSX transform.\n- **The event changes stayed.** The menu and the star behave the same in 17, 18 and 19."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Naming hooks, concurrent rendering or automatic batching as new in 17. Hooks came with 16.8, the other two with 18.\n- Saying that nothing changed. There are no new features, but some changes can break an app.\n- Saying that every element now has its own listener. React still delegates; only the place moved."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"Why is it a major version if it has no new features?\"** Because it can break code that works. A listener on `document`, the `onScroll` of a parent or a ref that is read in a cleanup can behave differently after the upgrade.\n\n**\"Can a listener on `document` still get a click that a React handler stops?\"** Yes, in two cases. The first is a listener for the capture phase. The second is an app that renders the whole page: then `document` itself is the root container, and `stopPropagation()` does not stop other listeners on the same node.\n\n**\"What was `event.persist()` for?\"** React 16 reused event objects: after the handler, it set their fields to `null` and used them for the next event. `persist()` kept an object for later. Since 17, there is nothing to keep. Only `event.currentTarget` is still cleared after the handler, as in the browser, so read it at once."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nReact 17 has no new features. It moved the event listeners from `document` to the root container, so that two versions of React can share a page. That move, and the later cleanup of effects, are what can break an old app."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "seo": {
+      "title": "What's New in React 17? Changes and Interview Answer",
+      "description": "React 17 has no new features, but it moved event listeners to the root and changed effect cleanup. What can break, how to fix it, and what to say."
+    },
+    "incidentCard": {
+      "title": "The Menu That Stays Open",
+      "scenario": "A shop moved its app from React 16 to 17. The filter menu listens for clicks on document and closes on every click outside. Since the upgrade, it stays open when the user clicks the star on a product card. A click anywhere else on the page still closes it. What is the cause?",
+      "options": [
+        {
+          "id": "effect-runs-later",
+          "label": "Effects run later in 17, so the listener on document is not there yet when the star is clicked. The menu has to add it in useLayoutEffect."
+        },
+        {
+          "id": "document-gets-no-clicks",
+          "label": "React 17 handles every click at the root container and does not pass it on to document. The menu has to listen on the root container instead."
+        },
+        {
+          "id": "star-stops-the-click",
+          "label": "The star stops its click. Since 17, that happens at the root container, before the click reaches document. The menu has to listen in the capture phase."
+        }
+      ],
+      "correctOptionId": "star-stops-the-click",
+      "rereadPrompt": "Not quite. Other clicks still close the menu, so its listener is there, and clicks do reach document. Only the click on the star is stopped, and since React 17 this happens at the root container. Reread Example: a click outside closes a menu."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you know that React 17 has no new features for developers, and whether you can explain the changes that can still break an app.",
+      "tests": [
+        "Why the event listeners moved from document to the root container, and what that means for stopPropagation()",
+        "What else changed: event pooling, onScroll, capture handlers, the cleanup of useEffect, component stacks and the JSX transform",
+        "What came only later: createRoot, automatic batching and concurrent rendering in 18, the end of ReactDOM.render in 19"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/react-17-whats-new.md",
+      "competitorReview": "content-reviews/trivia/react/react-17-whats-new.json",
+      "primaryKeyword": "what's new in react 17",
+      "searchIntent": "A frontend candidate wants to know what React 17 changed, why it has no new features, and which changes can break an app that comes from React 16.",
+      "readerPromise": "You can say in under a minute what React 17 changed and why, explain the move of the event listeners with one example, and tell what came only with 18 and 19.",
+      "uniqueAngle": "One click on a page with a menu shows the main change in React 16 and since 17, and the behavior described for 17 and later was run in Chromium with React 18.3.1, also with ReactDOM.render, and React 19.3.1.",
+      "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

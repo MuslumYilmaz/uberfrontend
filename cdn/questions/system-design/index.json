@@ -1,5 +1,76 @@
 [
   {
+    "id": "shopping-cart-page-and-widget",
+    "title": "Design a Shopping Cart Page and Cart Widget",
+    "description": "Design the cart page of an online shop and the cart widget in its header: one cart behind two views, shop pages from a shared cache, guests who sign in, several open tabs, and prices and stock that change.",
+    "discovery": {
+      "teaser": "Every visitor gets the same cached page, yet the header has to show each shopper's own number of items, in every tab, without a jump.",
+      "guideLabel": "Follow one cart through the shop"
+    },
+    "tags": [
+      "accessibility",
+      "api-calls",
+      "caching",
+      "concurrency",
+      "cookies",
+      "ecommerce",
+      "error-handling",
+      "frontend-architecture",
+      "http-cache",
+      "keyboard",
+      "lazy-loading",
+      "state-management"
+    ],
+    "companies": [
+      "zalando"
+    ],
+    "type": "system-design",
+    "access": "premium",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24",
+    "difficulty": "hard",
+    "contentSchemaVersion": 2,
+    "practice": {
+      "targetLevel": "senior",
+      "timeboxMinutes": 20,
+      "candidatePrompt": "Design the cart page of an online shop and the cart widget in its header, which shows the number of items and opens a short list. Shop pages come from a cache, and many guests sign in later. Shoppers keep several tabs open while prices and stock change. Explain where the cart lives, how the header gets its number, and how a changed quantity is saved. Then cover sign-in and a silent cart service.",
+      "constraints": [
+        "Shop pages are cached and the same for everybody.",
+        "The server decides prices, discounts and stock.",
+        "The work ends at the checkout button."
+      ],
+      "expectedDecisions": [
+        "Keep the HTML of cached pages free of the number: an empty slot of fixed width, filled from a cookie the server sets and corrected by one small request.",
+        "Let the cart page and the header read one store per tab that holds the confirmed cart and the pending quantities; each request sets a final number and names the version it is based on.",
+        "Let the server merge the guest's cart once at sign-in and decide prices and stock, and ask the shopper before checkout when a line costs more or runs short."
+      ],
+      "prerequisites": [
+        "HTTP caching",
+        "Cookies",
+        "Idempotent requests"
+      ],
+      "coreSkills": [
+        "Personal data on cached pages",
+        "Pending and confirmed state",
+        "Versioned writes",
+        "Sync between tabs"
+      ],
+      "guidedMock": false,
+      "evaluationSpine": {
+        "mustCover": [
+          "Both views read one store; the server owns the cart.",
+          "Cached HTML holds a fixed slot, never the number."
+        ],
+        "strongSignals": [
+          "A request sets the quantity and names its cart version.",
+          "The server merges a guest's cart once, by a stated rule."
+        ],
+        "expertStretch": "Comparing versions only within one cart, across tabs.",
+        "redFlag": "Computing the final total in the browser."
+      }
+    }
+  },
+  {
     "id": "shared-calendar-frontend",
     "title": "Design a Shared Calendar App with Week and Month Views",
     "description": "Design a shared calendar frontend: week and month views fetched by week-aligned ranges, a normalised GraphQL cache that survives paging, recurring events kept in their own time zone, and edits two people make at once.",
