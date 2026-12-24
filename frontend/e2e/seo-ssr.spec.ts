@@ -832,7 +832,6 @@ const EDITORIAL_NOTE_CASES = [
       'Common questions about Uber frontend interviews',
     ],
     markers: [
-      'data-testid="company-editorial-intro"',
       'data-testid="company-reports-describe"',
       'data-testid="company-interview-process"',
       'data-testid="company-prep-steps"',

@@ -1809,7 +1809,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'online-assessment',
             stage: 'Online assessment',
             kinds: ['coding'],
-            note: 'HackerRank in the official guide; a 35-minute CodeSignal test in a 2022 account.',
+            note: 'HackerRank in the official guide; CodeSignal in accounts from 2022 and 2024.',
           },
           { id: 'phone-screen', stage: 'Phone screen', kinds: ['coding'] },
           { id: 'algorithms-and-data-structures', stage: 'Algorithms and data structures', kinds: ['coding'] },

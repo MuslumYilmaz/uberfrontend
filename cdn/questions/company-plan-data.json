@@ -19430,8 +19430,8 @@
       "signature": "Frontend specialization",
       "framework": "javascript",
       "mixed": true,
-      "checkedAt": "2026-11-13",
-      "sourceCount": 38,
+      "checkedAt": "2026-12-24",
+      "sourceCount": 47,
       "promptCount": 0,
       "questionCount": 55,
       "variants": [
@@ -19445,8 +19445,8 @@
             ],
             "who": "L4 to L5A candidates"
           },
-          "sourceCount": 12,
-          "newestReport": "2026-01",
+          "sourceCount": 24,
+          "newestReport": "2026-05",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -19480,7 +19480,7 @@
               "kinds": [
                 "coding"
               ],
-              "note": "HackerRank in the official guide; a 35-minute CodeSignal test in a 2022 account.",
+              "note": "HackerRank in the official guide; CodeSignal in accounts from 2022 and 2024.",
               "focus": [
                 "algo",
                 "css",
@@ -19497,10 +19497,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Medium",
-                  "date": "2022-11"
+                  "label": "Candidate",
+                  "date": "2026-05"
                 }
-              ]
+              ],
+              "moreSources": 3
             },
             {
               "id": "phone-screen",
@@ -19521,15 +19522,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Candidate",
+                  "date": "2026-04"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-10"
+                  "label": "Medium",
+                  "date": "2026-03"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 7
             },
             {
               "id": "algorithms-and-data-structures",
@@ -19552,11 +19553,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Medium",
+                  "date": "2026-03"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 8
             },
             {
               "id": "frontend-specialization",
@@ -19580,11 +19581,11 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Candidate",
+                  "date": "2026-05"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 6
             },
             {
               "id": "system-design",
@@ -19592,7 +19593,7 @@
               "kinds": [
                 "design"
               ],
-              "note": "A separate design round in every account that describes the onsite; the official guide has none after the screen.",
+              "note": "A separate design round in 13 accounts from 2022 to January 2026; the official guide has none after the screen.",
               "focus": [
                 "ui"
               ],
@@ -19602,15 +19603,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-11"
+                  "label": "Medium",
+                  "date": "2026-01"
                 },
                 {
                   "label": "LeetCode",
-                  "date": "2025-09"
+                  "date": "2025-11"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 11
             },
             {
               "id": "collaboration-and-leadership",
@@ -19633,7 +19634,7 @@
                   "date": "2025-11"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 7
             }
           ],
           "tasks": [

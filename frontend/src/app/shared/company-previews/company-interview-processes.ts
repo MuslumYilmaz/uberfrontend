@@ -1739,9 +1739,10 @@ const UBER_FE_BENGALURU_2018: InterviewProcessSource = {
 };
 // Added 2026-12-01 from the frontend question search of 2026-11-30 (reports/sirket-sorulari-kontrol-2026-12-01.md).
 // FrontendLead dates are the posts' publication months unless a post gives the interview month; posts that read as
-// translated re-posts keep the month they were posted. The Medium post was re-read through the author's feed on 2026-12-01.
+// translated re-posts keep the month they were posted. The Medium post was re-read through the author's feed on 2026-12-24;
+// it was published in August 2026 and gives January 2026 as the interview month.
 const UBER_MEDIUM_SENIOR_2026: InterviewProcessSource = {
-  ...report('Medium', 'https://medium.com/@anjaliraheja1850/uber-senior-frontend-engineer-interview-experience-2026-ddc9dd742dbd', '2026-08'),
+  ...report('Medium', 'https://medium.com/@anjaliraheja1850/uber-senior-frontend-engineer-interview-experience-2026-ddc9dd742dbd', '2026-01'),
   role: 'Senior frontend engineer',
 };
 const UBER_FL_FE_2026: InterviewProcessSource = {
@@ -1780,6 +1781,43 @@ const UBER_FL_ONSITE_2024: InterviewProcessSource = {
 const UBER_FL_SE2_2023: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-at-uber-full/1091', '2023-11'),
   role: 'Software engineer 2 (frontend)',
+};
+// Added 2026-12-24 for accounts of tasks the page already had: eight forum posts, saved on 2026-11-30 and compared with
+// the live pages on 2026-12-24, and a Medium account of a March 2026 loop, published in June 2026 and read through its
+// author's feed. The three Medium posts from 2022, 2024 and January 2026 were read again the same way that day. The 2024
+// posts read as translated. Post 244 is a shorter copy of 1092, so it is not a second account. Post 1100 reports an offer
+// without saying it was accepted, so it carries no outcome.
+const UBER_MEDIUM_L4_2026: InterviewProcessSource = {
+  ...report('Medium', 'https://medium.com/@maitri1198/my-uber-l4-frontend-interview-97dbdf780f77', '2026-03'),
+  role: 'Frontend engineer (L4)',
+  outcome: 'no offer',
+};
+const UBER_FL_SDE2_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/uber-frontend-interview-experience-2025/3017', '2025-12'),
+  role: 'SDE 2 (frontend)',
+};
+const UBER_FL_SENIOR_SCREEN_DEC_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-experience/3005', '2025-12'),
+  role: 'Senior frontend engineer',
+};
+const UBER_FL_WEB_TEAM_2024 = report('Candidate', 'https://frontendlead.com/discuss/t/interview-uber-web-interview-experience-uber/1102', '2024-08');
+const UBER_FL_FE_AUG_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-uber/1093', '2024-08'),
+  role: 'Frontend engineer',
+  outcome: 'in progress',
+};
+const UBER_FL_FREIGHT_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/js-questions-uber-frontend-rounds/1092', '2024-06'),
+  role: 'Frontend engineer (Uber Freight)',
+};
+const UBER_FL_VIRTUAL_ONSITE_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-virtual-onsite-at-uber/1101', '2024-06'),
+  role: 'Frontend engineer',
+};
+const UBER_FL_LOOP_MAY_2024 = report('Candidate', 'https://frontendlead.com/discuss/t/uber-interview-experience-full/1100', '2024-05');
+const UBER_FL_FE_MARCH_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/uber-frontend-interview-experience/254', '2024-03'),
+  role: 'Frontend engineer',
 };
 
 const STRIPE_CAREERS = official('Stripe: Careers FAQ', 'https://stripe.com/careers');
@@ -11174,10 +11212,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   uber: {
     summary:
-      'Uber\'s frontend interview guide lists a 30-minute recruiter call, a HackerRank assessment and a 60-minute phone screen on coding plus design and architecture, then three 60-minute interviews: algorithms and data structures, depth in specialization, and collaboration and leadership. Candidate accounts from 2018 to 2026 fill in the rounds, and every one that describes the onsite adds a separate design round.',
+      'The rounds follow Uber\'s frontend interview guide. Each text adds what candidates met, in accounts from 2018 to May 2026. The design round is theirs: the guide does not list one after the phone screen.',
     caveat:
-      'Three accounts from 2021 and 2022 name CodeSignal rather than HackerRank; a 2025 candidate told by HR to expect an algorithms round got something else, and a 2026 candidate says recruiters often point to algorithms when rounds hold other tasks. The guide says steps may vary by role, location and business needs. The question list also keeps the frontend, algorithm and behavioural questions of two full-stack loops, from 2024 and 2026.',
-    checkedAt: '2026-11-13',
+      'No account describes a whole frontend loop from 2026; the longest stops after three rounds. The question list also keeps the frontend, algorithm and behavioural questions of two full-stack loops, from 2024 and 2026.',
+    checkedAt: '2026-12-24',
     variants: [
       {
         title: 'Frontend engineers, L3 to L5A',
@@ -11192,49 +11230,108 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Online assessment',
             format:
-              'A HackerRank coding assessment in the official guide, which gives no length or content. In a 2022 loop it was a 35-minute CodeSignal test of two algorithm questions and eight multiple-choice questions, mostly on what JavaScript and CSS code outputs; a senior engineer\'s story on Uber\'s careers site describes a small challenge in vanilla JavaScript.',
+              'A HackerRank coding assessment in the official guide; two tests, in 2022 and 2024, ran on CodeSignal. In accounts from 2022 to May 2026 it had two coding questions, usually algorithms. In 2022 and 2023 it took 35 minutes and added five to eight multiple-choice questions, in 2022 on what JavaScript and CSS code outputs. A senior engineer\'s story on Uber\'s site has a small challenge in vanilla JavaScript.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2],
+            sources: [UBER_GUIDE, UBER_STORY, UBER_FL_FE_2026, UBER_FL_LOOP_MAY_2024, UBER_FL_SE2_2023, UBER_UB2],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'Phone screen',
             format:
-              '60 minutes online in the official guide, on coding plus design and architecture. Candidates from 2021 to 2025 got a UI build (on CodeSignal in 2021, in React in 2022, in any framework in 2025 for the poll widget that opens the question list), a JavaScript utility on CodeSignal in a 2022 senior screen, or algorithm and JavaScript questions in 2025 loops. The 2022 senior interviewer did not expect a working solution, and in a 2025 India loop this round decided within ten minutes whether the other four ran the same day.',
+              '60 minutes online in the official guide, on coding plus design and architecture. Candidates from 2021 to 2026 got a small UI build (in React, or in any framework for the poll widget that opens the question list), a JavaScript task or an algorithm. A January 2026 senior screen on CodeSignal put eight multiple-choice questions on JavaScript before the coding. The interviewer of a 2022 senior screen did not expect a working solution, and in a 2025 India loop this round decided within ten minutes whether the other four ran the same day.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_UB_CODESIGNAL_2021, UBER_UB1, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L4_POLL_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_FL_SENIOR_PHONE_2026,
+              UBER_MEDIUM_L4_2026,
+              UBER_MEDIUM_SENIOR_2026,
+              UBER_UB5,
+              UBER_L4_POLL_2025,
+              UBER_UB4,
+              UBER_UB1,
+              UBER_UB3,
+              UBER_UB_CODESIGNAL_2021,
+            ],
             practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
           },
           {
             stage: 'Algorithms and data structures',
             format:
-              '60 minutes in the official guide, as Interview 1 (Coding 1). A senior engineer\'s story on Uber\'s site says any language is allowed. Each account from 2022 to 2025 that describes it had one problem for the hour, medium to hard in a 2022 loop that only had to pass a few test cases; a 2022 Bengaluru account calls it the bar raiser round. In a 2025 India loop the round labelled problem solving held a JavaScript question instead, and a 2025 candidate whom HR told to expect a DSA round got something else.',
+              '60 minutes in the official guide, as Interview 1 (Coding 1). A senior engineer\'s story on Uber\'s site says any language is allowed. Most accounts had one problem for the hour, medium to hard in a 2022 loop that only had to pass a few test cases; a 2024 senior loop and a March 2026 L4 loop had two. That L4 loop and a 2025 India loop put asynchronous JavaScript here. Two candidates whom HR told to expect algorithms, in 2024 and 2025, got something else.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025, UBER_UB_ROUNDS_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_STORY,
+              UBER_MEDIUM_L4_2026,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_UB_ROUNDS_2025,
+              UBER_FL_FE_AUG_2024,
+              UBER_BULK_09,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Build a tree from a flat list', path: '/javascript/coding/js-build-tree-from-flat-list' },
           },
           {
             stage: 'Frontend specialization',
             format:
-              '60 minutes in the official guide, as Interview 2: depth in specialization (Coding 2). Candidates from 2022 to 2025 got a UI build or a JavaScript problem: machine coding in vanilla JavaScript on DOM manipulation and asynchronous code in 2022, a UI component in any framework or vanilla JavaScript in a 2022 Bengaluru loop, vanilla JavaScript at the interviewer\'s request in a 2025 India loop and a React build with MDN open in a 2025 L5A loop. A 2025 candidate who prepared for a UI build got a JavaScript problem and was allowed to search the web.',
+              '60 minutes in the official guide, as Interview 2: depth in specialization (Coding 2). Candidates from 2022 to 2026 got a UI build or a JavaScript problem. The builds were in React in a 2025 L5A and a March 2026 L4 loop, in vanilla JavaScript at the interviewer\'s request in a 2025 India loop, and in any framework in a 2022 Bengaluru loop. The JavaScript problems were on DOM code and asynchronous code in 2022, on asynchronous code again in 2025 and on timers in May 2026.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_STORY,
+              UBER_FL_FE_2026,
+              UBER_MEDIUM_L4_2026,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Todo list with local state', path: '/react/coding/react-todo-list' },
           },
           {
             stage: 'System design',
             format:
-              'A separate design round in every account that describes the onsite; the official guide has none after the screen. Where the 2022 and 2025 accounts give a length it is an hour on one product: requirements first, then component architecture, API design and data flow, data models, client storage and performance, on a CodeSignal whiteboard in 2022. Its place varies: after both coding rounds had been passed in a 2022 Medium loop and a 2025 L5A loop, first in a 2022 Bengaluru loop, where it opened with a project the candidate was proud of.',
+              'A separate design round in 13 accounts from 2022 to January 2026; the official guide has none after the screen. Where accounts give a length it is an hour on one product: requirements first, then component architecture, API design and data flow, data models, client storage and performance. A January 2026 candidate wrote no code. Its place varies: after both coding rounds had been passed in a 2022 Medium loop and a 2025 L5A loop, first in a 2022 Bengaluru loop, where it opened with a project the candidate was proud of.',
             appliesTo: 'Mid and senior levels',
-            sources: [UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025],
+            sources: [
+              UBER_STORY,
+              UBER_MEDIUM_SENIOR_2026,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_FL_ONSITE_2024,
+              UBER_FL_LOOP_MAY_2024,
+              UBER_BULK_09,
+              UBER_BULK_11,
+              UBER_BULK_12,
+              UBER_FL_SE2_2023,
+              UBER_BULK_10,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Collaboration and leadership',
             format:
-              '60 minutes in the official guide, as Interview 3: collaboration and leadership. Accounts call it the leadership and collaboration, behavioural or hiring manager round: situations in which you applied Uber\'s values in the 2022 Medium loop, which brought an offer, past projects and work experience in 2022 and 2025 loops, and a walkthrough of previous projects over 1 hour 45 minutes in a 2025 L5A loop. In a 2025 India loop the recruiter said only a strong hire from the hiring manager would have moved the candidate forward.',
+              '60 minutes in the official guide, as Interview 3: collaboration and leadership. Accounts call it the leadership and collaboration, behavioural or hiring manager round, and three loops in 2023 and 2024 had two such talks. Topics were Uber\'s values in a 2022 loop that brought an offer, past projects and work experience in most others, and previous projects over 1 hour 45 minutes in a 2025 L5A loop. In a 2025 India loop the recruiter said only a strong hire from the hiring manager would have moved the candidate forward.',
             appliesTo: UBER_ROLE,
-            sources: [UBER_GUIDE, UBER_STORY, UBER_UB2, UBER_UB3, UBER_UB4, UBER_UB5, UBER_L5A_BANGALORE_2025],
+            sources: [
+              UBER_GUIDE,
+              UBER_STORY,
+              UBER_UB5,
+              UBER_L5A_BANGALORE_2025,
+              UBER_UB4,
+              UBER_FL_ONSITE_2024,
+              UBER_BULK_09,
+              UBER_FL_SE2_2023,
+              UBER_UB2,
+              UBER_UB3,
+            ],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
         ],
@@ -11249,7 +11346,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // the 2026 full-stack screen's question from a company-tagged list, and the 2025 round announced as DSA that the
     // account does not describe. Not used: the rounds after the screen in the 2025 L4 post and the round before the first
     // coding round in the 2025 L5A post, whose saved text stops or starts mid-sentence, and the 2021 screen's third part
-    // without setTimeout, which that candidate only read about afterwards.
+    // without setTimeout, which that candidate only read about afterwards. No row yet, for want of an exercise: the next
+    // larger palindrome of the May 2026 account, the company hierarchy check of the March 2026 L4 loop, the compound words
+    // of the 2023 senior phone interview and the spreadsheet design of the May 2024 onsite. The quick questions of that L4
+    // loop on hoisting and on call, apply and bind have free pages (js-hoisting, js-call-apply-bind) and could get rows.
     questions: [
       {
         id: 'real-time-poll-widget',
@@ -11257,8 +11357,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Real-time poll widget',
         question:
-          'In a 2025 L4 screening round, build a voting poll in React or another framework: four options, each a button; a click adds a vote, and every option\'s share of the votes updates at once, drawn as a coloured bar that moves smoothly as votes come in. A 2026 L5A candidate, who calls it the famous poll widget question, was then asked to make the options dynamic, entered through a form input.',
-        sources: [UBER_L4_POLL_2025, UBER_UB6],
+          'Build a voting poll in React or another framework: four options, each a button; a click adds a vote, and every option\'s share of the votes updates at once, drawn as a coloured bar that moves smoothly as votes come in. That was a 2025 L4 screening round; a senior screen in December 2025 had the same four options with their shares. A 2026 L5A candidate, who calls it the famous poll widget question, was then asked to make the options dynamic, entered through a form input.',
+        sources: [UBER_UB6, UBER_FL_SENIOR_SCREEN_DEC_2025, UBER_L4_POLL_2025],
         practice: { label: 'Voting poll with whole percentages', path: '/react/coding/react-poll-percentages' },
       },
       {
@@ -11305,8 +11405,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Concurrency-limited async map',
         question:
-          'Implement mapLimit: run an asynchronous, callback-style function over an array of inputs with at most a given number of calls in flight, then hand every output, in input order, to a final callback. The solution has to work for any such function, not only the getNameById example the prompt supplies.',
-        sources: [UBER_UB1],
+          'Implement mapLimit: run an asynchronous, callback-style function over an array of inputs with at most a given number of calls in flight, then hand every output, in input order, to a final callback. The solution has to work for any such function, not only the getNameById example the prompt supplies. A January 2026 senior screen asked for a version with promises: the limit is optional, and the next task starts as soon as one finishes.',
+        sources: [UBER_MEDIUM_SENIOR_2026, UBER_FL_L4_PHONE_2025, UBER_FL_FE_AUG_2024, UBER_FL_FREIGHT_2024, UBER_BULK_07, UBER_UB1],
         practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
       },
       {
@@ -11315,8 +11415,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Progress bars added on click',
         question:
-          'Make every click of a button add a progress bar that fills smoothly over a few seconds. The follow-up limits how many bars fill at once, so with a limit of three a fourth click waits until the first bar is full.',
-        sources: [UBER_UB_CODESIGNAL_2021],
+          'Make every click of a button add a progress bar that fills smoothly over a few seconds. The follow-up limits how many bars fill at once, so with a limit of three a fourth click waits until the first bar is full. In a 2024 account each bar waited for the one before it, and the last question was how to add pause and resume.',
+        sources: [UBER_FL_FE_MARCH_2024, UBER_UB_CODESIGNAL_2021],
         practice: { label: 'Progress bar with threshold colours', path: '/react/coding/react-progress-bar-thresholds' },
       },
       {
@@ -11324,8 +11424,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Phone screen',
         kind: 'Algorithm',
         topic: 'Kth lowest elements of an array',
-        question: 'Find the kth lowest elements of an array, which the candidate calls simple and solved with a heap kept to a fixed size.',
-        sources: [UBER_UB5],
+        question:
+          'Find the kth lowest elements of an array, which a 2025 candidate calls simple and solved with a heap kept to a fixed size. A 2024 account went from the smallest to the second smallest to the kth, and names quickselect.',
+        sources: [UBER_UB5, UBER_BULK_06],
         practice: { label: 'Quicksort, smaller counts and the k smallest values', path: '/javascript/coding/js-quicksort-ranks-and-k-smallest' },
       },
       {
@@ -11334,8 +11435,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Memoizing async functions',
         question:
-          'Memoize a function that returns a promise, so the results of asynchronous calls are cached, in the JavaScript round that opened a 2024 full-stack loop; it took 25 minutes of a 45-minute interview.',
-        sources: [UBER_FULLSTACK_2024],
+          'Memoize a function that returns a promise, so the results of asynchronous calls are cached, in the JavaScript round that opened a 2024 full-stack loop; it took 25 minutes of a 45-minute interview. In another 2024 onsite the function handed its result to a callback instead of returning a promise.',
+        sources: [UBER_FULLSTACK_2024, UBER_FL_VIRTUAL_ONSITE_2024],
         practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
       },
       {
@@ -11362,9 +11463,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Phone screen',
         kind: 'React concepts',
         topic: 'React performance',
-        question: 'React questions, mostly about performance, after a React UI component build in the screening round.',
+        question:
+          'React questions, mostly about performance, after a React UI component build in the screening round. In a December 2025 account the task was a basic component, then performance improvements to it.',
         promptNotShared: true,
-        sources: [UBER_UB3],
+        sources: [UBER_FL_SDE2_2025, UBER_UB3],
         practice: { label: 'useMemo versus useCallback', path: '/react/trivia/react-usememo-vs-usecallback' },
       },
       {
@@ -11373,8 +11475,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'File tree with an optimised search',
         question:
-          'Build a file and folder list like an online code editor\'s sidebar, with a search whose lookup is optimised rather than a plain scan of the list.',
-        sources: [UBER_FL_SENIOR_FIRST_2025],
+          'Build a file and folder list like an online code editor\'s sidebar, with a search whose lookup is optimised rather than a plain scan of the list. A March 2026 L4 loop had the same build in its specialization round: folders open and close on their own, and the search highlights matching files and opens the folders that lead to them.',
+        sources: [UBER_MEDIUM_L4_2026, UBER_FL_SENIOR_FIRST_2025],
         practice: { label: 'File explorer tree', path: '/react/coding/react-file-explorer' },
       },
       {
@@ -11468,6 +11570,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Chainable ride queue', path: '/javascript/coding/js-chainable-ride-queue' },
       },
       {
+        id: 'concurrency-scheduler',
+        round: 'Algorithms and data structures',
+        kind: 'JavaScript',
+        topic: 'Task scheduler with a concurrency limit',
+        question:
+          'Write a scheduler in JavaScript that runs tasks with at most a given number running at once. In a March 2026 L4 loop it was a queue of asynchronous tasks, after a graph problem in the same round; a 2024 onsite called it a frontend task scheduler.',
+        sources: [UBER_MEDIUM_L4_2026, UBER_FL_LOOP_MAY_2024, UBER_FE_BENGALURU_2018],
+        practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
+      },
+      {
         id: 'objects-meeting-time',
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
@@ -11482,8 +11594,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
         topic: 'Task order from dependencies',
-        question: 'Print an order in which a set of tasks can run, given the tasks each one depends on: a topological sort.',
-        sources: [UBER_UB3],
+        question:
+          'Print an order in which a set of tasks can run, given the tasks each one depends on: a topological sort. Two later accounts made the tasks asynchronous: in 2023 independent tasks had to run at the same time, and in 2024 each task came with a timer, a callback and its dependencies.',
+        sources: [UBER_FL_WEB_TEAM_2024, UBER_BULK_10, UBER_UB3],
         practice: { label: 'Async tasks in dependency order', path: '/javascript/coding/js-dependency-task-runner' },
       },
       {
@@ -11537,8 +11650,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Algorithms and data structures',
         kind: 'Algorithm',
         topic: 'Number of islands',
-        question: 'Number of islands in a grid.',
-        sources: [UBER_BULK_09],
+        question:
+          'Number of islands in a grid. In a March 2026 L4 screen the follow-ups counted land that touches only at a corner, then only the islands that stay clear of the border.',
+        sources: [UBER_MEDIUM_L4_2026, UBER_BULK_09],
         practice: { label: 'Number of islands as land is added', path: '/javascript/coding/js-islands-as-land-is-added' },
       },
       {
@@ -11692,8 +11806,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'Google Calendar design',
         question:
-          'Design a calendar application like Google Calendar; in one of two 2025 loops the interviewer pressed on GraphQL queries for paginated week and month views and on how caching works with GraphQL.',
-        sources: [UBER_UB4, UBER_UB5],
+          'Design a calendar application like Google Calendar, in two 2025 loops and a 2023 senior onsite; in one of the 2025 loops the interviewer pressed on GraphQL queries for paginated week and month views and on how caching works with GraphQL.',
+        sources: [UBER_UB5, UBER_UB4, UBER_BULK_10],
         practice: { label: 'Shared calendar design', path: '/system-design/shared-calendar-frontend' },
       },
       // A separate row: the 2022 task was a collaborative calendar, a different set of requirements.
@@ -11746,14 +11860,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Design a real-time messaging inbox', path: '/system-design/messaging-inbox-frontend' },
       },
       {
-        id: 'concurrency-scheduler',
-        kind: 'JavaScript',
-        topic: 'Task scheduler with a concurrency limit',
-        question: 'Write a scheduler in JavaScript that runs tasks with at most a given number running at once.',
-        sources: [UBER_FE_BENGALURU_2018],
-        practice: { label: 'Concurrency-limited map', path: '/javascript/coding/js-concurrency-map-limit' },
-      },
-      {
         id: 'async-event-emitter',
         kind: 'JavaScript',
         topic: 'Event emitter with async callbacks',
@@ -11795,12 +11901,12 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       {
         id: 'previous-projects-walkthrough',
         question: 'Walk through the projects you have worked on.',
-        sources: [UBER_L5A_BANGALORE_2025, UBER_UB4, UBER_FULLSTACK_2024, UBER_UB3],
+        sources: [UBER_L5A_BANGALORE_2025, UBER_UB4, UBER_FULLSTACK_2024, UBER_BULK_05, UBER_BULK_09, UBER_BULK_10, UBER_UB3],
       },
       {
         id: 'proud-and-not-proud',
         question: 'Talk about a project you are proud of, and about things in your work you are not proud of.',
-        sources: [UBER_UB3],
+        sources: [UBER_FL_SE2_2023, UBER_UB3],
       },
       {
         id: 'interesting-project-or-situation',
@@ -11815,8 +11921,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'conflict-with-team-or-pm',
-        question: 'Tell me about a conflict with a team member or a product manager.',
-        sources: [UBER_FULLSTACK_2026],
+        question: 'Tell me about a conflict with a team member or a product manager. A 2023 onsite asked how you would handle a disagreement with a colleague.',
+        sources: [UBER_FULLSTACK_2026, UBER_BULK_11],
       },
       {
         id: 'collaborative-and-end-to-end-projects',

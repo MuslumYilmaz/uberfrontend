@@ -159,21 +159,21 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       label: 'Frontend Engineering Interview Guide',
       url: 'https://jobs.uber.com/en/uber-interview-guide/frontend-engineering-interview-guide/',
       covers:
-        'A recruiter conversation, a HackerRank assessment, a 60-minute technical phone screen on coding and design, then three 60-minute interviews: algorithms and data structures, depth in specialisation, and collaboration and leadership.',
-      checkedAt: CHECKED,
+        'A recruiter conversation, a HackerRank assessment, a 60-minute technical phone screen on coding and design, then three 60-minute interviews: algorithms and data structures, depth in specialisation, and collaboration and leadership. Its FAQ rules out AI tools unless the recruiter says otherwise.',
+      checkedAt: CHECKED_DEC_24,
     },
     {
       label: 'Landing the job at Uber: Front-End Engineer',
       url: 'https://jobs.uber.com/en/people-stories/interview-prep/landing-the-job-at-uber-front-end-engineer/',
       covers:
         'An Uber engineer\'s account of the loop: a vanilla JavaScript assessment, algorithms, web specialisation, system design and a hiring manager conversation, with advice to cap practice problems at 20 minutes.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_24,
     },
     {
       label: 'Get interview ready',
       url: 'https://jobs.uber.com/en/get-interview-ready/',
       covers: 'The hub that links the Uber interview guides; its Engineering Interview Guide links the frontend, backend, data and iOS guides.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_24,
     },
   ],
   openai: [

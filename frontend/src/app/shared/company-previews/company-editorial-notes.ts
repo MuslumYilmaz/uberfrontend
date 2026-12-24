@@ -781,31 +781,21 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'Uber publishes its frontend interview loop on its careers site. This page sets those steps beside what candidates reported between 2018 and 2026, round by round, then lists the questions they were asked; the poll widget reported in 2025 and 2026 is open to every reader.',
+        'Uber publishes its frontend loop: a recruiter call, a HackerRank assessment, a 60-minute phone screen, then three 60-minute interviews on algorithms, your frontend specialization, and collaboration and leadership. Candidates met two differences: a test on CodeSignal, and usually a separate design round. The theme that keeps coming back is asynchronous JavaScript without a library, in 22 of the 45 accounts on this page, from 2018 to May 2026.',
     },
-    intro: [
-      'Uber’s frontend engineering interview guide, linked below, covers levels L3 to L6+ and says the steps may vary by role, location and business needs; a senior engineer based in Chile describes his own loop on the same careers site. The rest comes from candidates: LeetCode posts from 2021 to 2026, a 2022 Medium account of a frontend loop that brought an offer, Taro accounts from Bengaluru (2018 and 2022) and Brazil (2025), and two full-stack loops, on Medium in 2024 and LeetCode in 2026, used only for their frontend, algorithm and behavioural questions. Four accounts place the candidate in India and one in Brazil; the others do not say where.',
-    ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
       title: 'The official loop and what candidates met',
       paragraphs: [
-        'The guide describes a 30-minute call with a recruiter or sourcer, a HackerRank coding assessment, a 60-minute online phone screen on coding plus design and architecture, then three 60-minute interviews: algorithms and data structures, depth in specialization, and collaboration and leadership. The senior engineer’s story and the accounts that describe the onsite also have a separate design round.',
+        'Uber’s guide covers levels L3 to L6+ and says the steps can change with the role, the place and the business. Of the accounts that name a place, four are from India and one is from Brazil.',
       ],
       bullets: [
         {
-          text: 'Accounts from 2021 and 2022 name CodeSignal rather than HackerRank: a 2021 phone screen in its sandbox, a 2022 senior screen, and a 35-minute test in 2022 of two algorithm questions and eight multiple-choice questions, mostly on what JavaScript and CSS code outputs.',
-          link: { label: 'See the assessment stage', fragment: 'uber-interview-process-1-stage-online-assessment' },
+          text: 'The phone screen was a small UI build, a JavaScript task or an algorithm, so prepare all three. By Uber’s guide it also sets your first level, and the panel decides the final one after the loop.',
+          link: { label: 'See the phone screen', fragment: 'uber-interview-process-1-stage-phone-screen' },
         },
         {
-          text: 'The phone screen was a UI build (in any framework, in React or on CodeSignal), a JavaScript utility, or algorithm and JavaScript questions. A 2022 interviewer did not expect a working solution, and a 2025 India screen decided within ten minutes whether the other four rounds ran the same day.',
-          link: { label: 'See the phone screen stage', fragment: 'uber-interview-process-1-stage-phone-screen' },
-        },
-        {
-          text: 'The specialization round was a UI build or a JavaScript problem: vanilla JavaScript in a 2022 loop and, at the interviewer’s request, in a 2025 India loop; React with MDN open in a 2025 L5A loop. The 2022 Medium account, whose loop brought an offer, says Uber scored the two coding rounds together before the design and hiring manager rounds, and the 2025 L5A account says both had to be passed.',
-        },
-        {
-          text: 'Recruiter labels can differ from what a round holds: a 2025 candidate whom HR told to expect an algorithms round got something else, and a 2026 candidate, after recruiters and Uber’s documents pointed to algorithms, got the poll widget. In a 2025 India loop the recruiter said a strong hire from the hiring manager was needed to move forward.',
+          text: 'The pace differs. A 2025 loop in India held all its rounds on one day, once the first had gone well. A 2023 loop took less than three weeks from the online test to the answer.',
         },
       ],
     },
@@ -815,16 +805,16 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         kicker: 'Round decoder',
         title: 'The Uber depth in specialization round: a UI build or a JavaScript problem',
         lede: [
-          'Uber’s frontend guide lists it as Interview 2, Software Engineering: Depth in Specialization (Coding 2), a 60-minute interview that follows the algorithms interview; the senior engineer’s story on Uber’s site calls it Specialization (Web). Candidates describe one UI build or one JavaScript problem in the hour, and two loops asked for vanilla JavaScript.',
-          'A 2025 candidate called it the riskiest interview of the loop because it can be either kind, and got a JavaScript problem after preparing a UI build. A 2022 candidate who received an offer and a 2025 L5A candidate say the two coding rounds decide whether the design and hiring manager rounds go ahead.',
+          'Uber’s guide calls it Interview 2, Depth in Specialization (Coding 2), and gives it 60 minutes. Candidates met a UI build, a JavaScript problem or, in a 2024 senior loop, both. A 2025 candidate called it the riskiest interview of the loop for that reason: they had prepared a UI build and got a JavaScript problem.',
+          'Prepare asynchronous JavaScript first. In at least 9 of the 22 accounts with such a task it came after the phone screen, from 2022 to May 2026, twice in the round for algorithms.',
         ],
         facts: [
-          { label: 'Position in the loop', value: 'Interview 2 of the three after the phone screen in the official guide. A 2022 Medium loop and a 2025 L5A loop had it as the second of two coding rounds that decided whether the design and hiring manager rounds went ahead; a 2022 Bengaluru loop and a 2025 loop held it after the design round.' },
-          { label: 'What you build', value: 'A UI component or small app, or a JavaScript problem. A 2022 round tested DOM manipulation and asynchronous code in vanilla JavaScript; a 2025 L5A round was a React build.' },
-          { label: 'Framework', value: 'Vanilla JavaScript in a 2022 loop and, at the interviewer’s request, in a 2025 India loop; any framework or vanilla JavaScript in a 2022 Bengaluru loop; React in the 2025 L5A loop in Bangalore.' },
-          { label: 'What you may look up', value: 'MDN documentation in the 2025 L5A loop; in another 2025 loop the interviewer let the candidate search the web during a JavaScript problem.' },
-          { label: 'What the interviewer looks for', value: 'Modular, functional JavaScript, DOM manipulation, ES6 and problem solving, in the 2022 Medium loop that brought an offer.' },
-          { label: 'Sources', value: 'Uber’s frontend guide and the engineer’s story, a 2022 Medium account, a 2022 Taro account from Bengaluru and LeetCode posts from 2025; the page’s closing sources list links each of them.' },
+          { label: 'Position in the loop', value: 'The second of the three interviews after the phone screen in Uber’s guide. In a 2022 loop and a 2025 L5A loop, the two coding rounds decided whether the design and hiring manager rounds went ahead.' },
+          { label: 'What you build', value: 'A component or a small app, or a JavaScript problem with DOM code, timers, promises or callbacks.' },
+          { label: 'Framework', value: 'React in a 2025 L5A loop and a March 2026 L4 loop. Vanilla JavaScript in a 2022 loop and, at the interviewer’s request, in a 2025 India loop. Any framework in a 2022 Bengaluru loop.' },
+          { label: 'What you may look up', value: 'MDN in the 2025 L5A loop, and the web during a JavaScript problem in another 2025 loop.' },
+          { label: 'What the interviewer looks for', value: 'Modular, functional JavaScript, DOM work, ES6 and problem solving in a 2022 loop that brought an offer. In March 2026 the interviewer asked which components re-render.' },
+          { label: 'Where candidates fell short', value: 'Plain JavaScript. A 2025 candidate’s feedback named their code without React as the weak point, a March 2026 candidate was told to get faster at it, and a May 2026 candidate failed a timer task they did not know.' },
         ],
         practiceLink: { label: 'Build a dropdown in vanilla JavaScript, then port it to React', path: '/react/coding/react-vanilla-dropdown-port' },
         processLink: { label: 'See the specialization row in the reported process', fragment: 'uber-interview-process-1-stage-frontend-specialization' },
@@ -852,7 +842,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Retry a promise-returning function with delay',
           path: '/javascript/coding/js-retry-with-delay',
           access: 'free',
-          why: 'Promises and timers without a UI, for the JavaScript problems candidates reported from 2018 to 2025.',
+          why: 'Promises and timers without a UI: the asynchronous JavaScript that 22 of the 45 accounts describe.',
         },
         {
           label: 'Valid Parentheses',
@@ -864,7 +854,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Design a real-time messaging inbox',
           path: '/system-design/messaging-inbox-frontend',
           access: 'premium',
-          why: 'For the hour-long design round: requirements, components, API and data flow, data models, client storage and performance, the areas the 2022 and 2025 accounts were questioned on, on a product none of them reports.',
+          why: 'For the hour-long design round: requirements, components, API and data flow, data models, client storage and performance, the areas the 2022 and 2025 accounts were questioned on.',
         },
       ],
     },
@@ -873,12 +863,24 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
       title: 'Common questions about Uber frontend interviews',
       items: [
         {
+          question: 'Is the online assessment on HackerRank or CodeSignal?',
+          answer: 'Uber’s guide says HackerRank. The five accounts that name a platform, from 2021 to January 2026, all say CodeSignal: two for the online test and three for a live coding round. The test had two coding questions, usually algorithms, in the four accounts that describe it, from 2022 to May 2026. In 2022 and 2023 it took 35 minutes and added five to eight multiple-choice questions.',
+        },
+        {
+          question: 'Can I use AI in the interview?',
+          answer: 'Not unless your recruiter says so. Uber’s frontend guide, read in December 2026, rules out AI tools, from chat assistants to code completion, and expects you to explain your reasoning without them. It adds that some technical interviews have an AI agent inside the coding environment, and that the recruiter tells you beforehand if yours does.',
+        },
+        {
+          question: 'Which round is the bar raiser?',
+          answer: 'It is not a fixed one, and Uber’s guide does not use the word. Four accounts do: for a talk about projects and behaviour in 2023 and in March 2024, and for a coding round in a 2022 Bengaluru loop and in a June 2024 account. Ask your recruiter whether your loop has one.',
+        },
+        {
           question: 'Is design a separate round?',
-          answer: 'The guide folds design and architecture into the phone screen and lists no design interview after it. The senior engineer’s story on Uber’s site and the accounts that describe the onsite have a separate design round, an hour long where the 2022 and 2025 accounts give its length.',
+          answer: 'Usually. The guide folds design and architecture into the phone screen and lists no design interview after it. But 13 accounts from 2022 to January 2026, and the senior engineer’s story on Uber’s site, have a separate design round, an hour long where they give its length.',
         },
         {
           question: 'Do recruiter labels match the rounds?',
-          answer: 'Not reliably. A 2025 candidate whom HR told to expect an algorithms round got something else, a 2026 candidate got the poll widget after recruiters and Uber’s documents pointed to algorithms, and a 2025 candidate who prepared a UI build for the specialization round got a JavaScript problem. The 2026 candidate’s advice is to be ready for JavaScript and asynchronous code, React, and a medium algorithm with a hard follow-up in any round.',
+          answer: 'Not reliably. Three candidates, from 2024 to 2026, were told to expect algorithms and got something else, such as a JavaScript task in 2024 and the poll widget in 2026. A 2025 candidate who had prepared a UI build for the specialization round got a JavaScript problem. The 2026 candidate’s advice is to be ready for JavaScript and asynchronous code, React, and a medium algorithm with a hard follow-up in any round.',
         },
         {
           question: 'Which language should I use?',

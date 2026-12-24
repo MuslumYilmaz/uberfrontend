@@ -21983,7 +21983,7 @@
         },
         {
           "stage": "Algorithms and data structures",
-          "count": 10
+          "count": 11
         },
         {
           "stage": "Frontend specialization",
@@ -21994,14 +21994,14 @@
           "count": 6
         }
       ],
-      "roundNotStated": 4,
-      "newestAccount": "2026-08",
+      "roundNotStated": 3,
+      "newestAccount": "2026-05",
       "questions": [
         {
           "id": "real-time-poll-widget",
           "round": "Phone screen",
           "kind": "UI build",
-          "accounts": 2,
+          "accounts": 3,
           "banks": 0,
           "latest": "2026-04",
           "newUntil": "2026-06-29",
@@ -22078,10 +22078,10 @@
           "id": "map-limit",
           "round": "Phone screen",
           "kind": "JavaScript",
-          "accounts": 1,
+          "accounts": 6,
           "banks": 0,
-          "latest": "2022-08",
-          "newUntil": "2022-10-30",
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22094,10 +22094,10 @@
           "id": "progress-bars-on-click",
           "round": "Phone screen",
           "kind": "UI build",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
-          "latest": "2021-02",
-          "newUntil": "2021-04-29",
+          "latest": "2024-03",
+          "newUntil": "2024-05-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22110,7 +22110,7 @@
           "id": "kth-lowest-elements",
           "round": "Phone screen",
           "kind": "Algorithm",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
           "latest": "2025-11",
           "newUntil": "2026-01-29",
@@ -22126,7 +22126,7 @@
           "id": "promise-memoization",
           "round": "Phone screen",
           "kind": "JavaScript",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
           "latest": "2024-11",
           "newUntil": "2025-01-29",
@@ -22171,10 +22171,10 @@
           "id": "react-performance-questions",
           "round": "Phone screen",
           "kind": "React concepts",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
-          "latest": "2022-04",
-          "newUntil": "2022-06-29",
+          "latest": "2025-12",
+          "newUntil": "2026-03-01",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22187,10 +22187,10 @@
           "id": "file-tree-with-search",
           "round": "Phone screen",
           "kind": "UI build",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
-          "latest": "2025-12",
-          "newUntil": "2026-03-01",
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22344,6 +22344,22 @@
           "answerGuide": null
         },
         {
+          "id": "concurrency-scheduler",
+          "round": "Algorithms and data structures",
+          "kind": "JavaScript",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-concurrency-map-limit",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
           "id": "objects-meeting-time",
           "round": "Algorithms and data structures",
           "kind": "Algorithm",
@@ -22363,10 +22379,10 @@
           "id": "task-order-dependencies",
           "round": "Algorithms and data structures",
           "kind": "Algorithm",
-          "accounts": 1,
+          "accounts": 3,
           "banks": 0,
-          "latest": "2022-04",
-          "newUntil": "2022-06-29",
+          "latest": "2024-08",
+          "newUntil": "2024-10-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22456,10 +22472,10 @@
           "id": "number-of-islands",
           "round": "Algorithms and data structures",
           "kind": "Algorithm",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
-          "latest": "2024-03",
-          "newUntil": "2024-05-30",
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22712,7 +22728,7 @@
           "id": "calendar-app-design",
           "round": "System design",
           "kind": "Frontend system design",
-          "accounts": 2,
+          "accounts": 3,
           "banks": 0,
           "latest": "2025-11",
           "newUntil": "2026-01-29",
@@ -22762,8 +22778,8 @@
           "kind": "Frontend system design",
           "accounts": 2,
           "banks": 0,
-          "latest": "2026-08",
-          "newUntil": "2026-10-30",
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -22800,22 +22816,6 @@
           "unlockable": true,
           "practice": {
             "route": "/system-design/messaging-inbox-frontend",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "concurrency-scheduler",
-          "round": null,
-          "kind": "JavaScript",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2018-10",
-          "newUntil": "2018-12-30",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-concurrency-map-limit",
             "access": "premium"
           },
           "answerGuide": null
