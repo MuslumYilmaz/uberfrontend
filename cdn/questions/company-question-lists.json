@@ -9180,15 +9180,15 @@
       ]
     },
     "datadog": {
-      "total": 21,
+      "total": 25,
       "rounds": [
         {
           "stage": "Technical screen",
-          "count": 6
+          "count": 9
         },
         {
           "stage": "React live coding",
-          "count": 4
+          "count": 6
         },
         {
           "stage": "Take-home project",
@@ -9203,8 +9203,8 @@
           "count": 6
         }
       ],
-      "roundNotStated": 2,
-      "newestAccount": "2025-11",
+      "roundNotStated": 1,
+      "newestAccount": "2026-11",
       "questions": [
         {
           "id": "real-time-sortable-table",
@@ -9237,6 +9237,38 @@
             "access": "premium"
           },
           "answerGuide": "incremental-live-coding-on-tables"
+        },
+        {
+          "id": "monitor-list-react-table",
+          "round": "React live coding",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-files-table-select-all",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "movie-search-page",
+          "round": "React live coding",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-debounced-search",
+            "access": "premium"
+          },
+          "answerGuide": null
         },
         {
           "id": "parse-data-into-existing-app",
@@ -9290,10 +9322,10 @@
           "id": "word-repetitions-in-paragraph",
           "round": "Technical screen",
           "kind": "Algorithm",
-          "accounts": 2,
+          "accounts": 4,
           "banks": 0,
-          "latest": "2024-10",
-          "newUntil": "2024-12-30",
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -9301,6 +9333,38 @@
             "access": "premium"
           },
           "answerGuide": "ordering-and-filtering-under-time"
+        },
+        {
+          "id": "tree-search-dfs",
+          "round": "Technical screen",
+          "kind": "Algorithm",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-03",
+          "newUntil": "2026-05-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-sum-tree-values",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "largest-path-sum-in-tree",
+          "round": "Technical screen",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-11",
+          "newUntil": "2027-01-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-tree-path-between-nodes",
+            "access": "premium"
+          },
+          "answerGuide": null
         },
         {
           "id": "sum-of-leaf-nodes",
@@ -9314,6 +9378,22 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/coding/js-dom-find-node",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "abbreviation-fits-word",
+          "round": "Technical screen",
+          "kind": "Algorithm",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-word-abbreviation",
             "access": "premium"
           },
           "answerGuide": null
@@ -9386,10 +9466,10 @@
           "id": "string-pattern-matching",
           "round": "Second coding round",
           "kind": "Algorithm",
-          "accounts": 4,
+          "accounts": 5,
           "banks": 0,
-          "latest": "2024-10",
-          "newUntil": "2024-12-30",
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -9482,10 +9562,10 @@
           "id": "monitors-app-design",
           "round": "Frontend system design",
           "kind": "Frontend system design",
-          "accounts": 1,
+          "accounts": 2,
           "banks": 0,
-          "latest": "2024-10",
-          "newUntil": "2024-12-30",
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
           "open": false,
           "unlockable": true,
           "practice": {
@@ -9507,22 +9587,6 @@
           "practice": {
             "route": "/react/coding/react-pagination-table",
             "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "tree-search-dfs",
-          "round": null,
-          "kind": "Algorithm",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2021-04",
-          "newUntil": "2021-06-29",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-filter-tree-render-indented",
-            "access": "free"
           },
           "answerGuide": null
         },

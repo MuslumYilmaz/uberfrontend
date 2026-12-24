@@ -1642,8 +1642,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "datadog": {
-      "all": 10,
-      "coding": 7,
+      "all": 11,
+      "coding": 8,
       "trivia": 0,
       "system": 3,
       "debug": 0

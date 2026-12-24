@@ -11728,16 +11728,16 @@
       "name": "Datadog",
       "signature": "React live coding",
       "framework": "react",
-      "checkedAt": "2026-11-13",
-      "sourceCount": 16,
+      "checkedAt": "2026-12-24",
+      "sourceCount": 21,
       "promptCount": 5,
-      "questionCount": 21,
+      "questionCount": 25,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, mostly in Europe",
-          "sourceCount": 14,
-          "newestReport": "2025-11",
+          "sourceCount": 19,
+          "newestReport": "2026-11",
           "rounds": [
             {
               "id": "recruiter-screen",
@@ -11752,15 +11752,15 @@
                   "date": "2026-10"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-11"
+                  "label": "Candidate",
+                  "date": "2026-11"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2025-09"
+                  "label": "Taro",
+                  "date": "2025-11"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 8
             },
             {
               "id": "technical-screen",
@@ -11768,26 +11768,26 @@
               "kinds": [
                 "coding"
               ],
-              "note": "40–60 minutes on CoderPad: two easy or medium algorithm problems in JavaScript or TypeScript.",
+              "note": "40–60 minutes on CoderPad: usually two easy or medium algorithm problems in JavaScript or TypeScript.",
               "focus": [
                 "algo",
                 "js"
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2026-11"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2026-03"
+                },
+                {
                   "label": "Taro",
                   "date": "2025-11"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 9
             },
             {
               "id": "react-live-coding",
@@ -11801,19 +11801,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-09"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2025-07"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2025-05"
+                  "label": "Candidate",
+                  "date": "2025-08"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 7
             },
             {
               "id": "take-home-project",
@@ -11853,19 +11853,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-07"
                 },
                 {
                   "label": "Taro (approx.)",
                   "date": "2024-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "frontend-system-design",
@@ -11879,19 +11879,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-09"
                 },
                 {
                   "label": "Taro (approx.)",
                   "date": "2025-07"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-10"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 8
             },
             {
               "id": "experience-and-values",
@@ -11905,19 +11905,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-10"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2025-09"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2025-07"
-                },
-                {
-                  "label": "LeetCode",
-                  "date": "2025-05"
+                  "label": "Candidate",
+                  "date": "2025-08"
                 }
               ],
-              "moreSources": 6
+              "moreSources": 8
             },
             {
               "id": "team-match",
@@ -12092,6 +12092,9 @@
                 "second-coding-round"
               ],
               "prompt": true
+            },
+            {
+              "id": "js-word-abbreviation"
             }
           ]
         }

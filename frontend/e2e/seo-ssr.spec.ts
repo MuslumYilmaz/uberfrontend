@@ -945,12 +945,13 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Datadog',
     path: '/companies/datadog/preview',
-    title: 'Datadog Frontend Interview Questions: 21 Reported + Prep Guide',
+    title: 'Datadog Frontend Interview Questions: 25 Reported + Prep Guide',
     description:
-      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 21 reported questions.',
+      'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and 25 reported questions.',
     h1: 'Datadog Frontend Interview Questions',
     kicker: 'Public Datadog prep guide',
     headings: [
+      'Datadog asks about its own product: monitors and alerts in three kinds of round',
       'What Datadog frontend loops reward: tables of moving data, and algorithms done cleanly',
       'Who wrote these Datadog accounts, and what they leave out',
       'questions candidates reported',
@@ -960,7 +961,7 @@ const AUTHORED_GUIDE_CASES = [
       'Free practice for the Datadog rounds',
       'Sources (',
     ],
-    trustFragment: 'most from senior frontend loops in France, Spain and Portugal',
+    trustFragment: 'most of them anonymous reviews re-posted on Taro',
     resources: [
       '/react/coding/react-fetch-list-states',
       '/react/trivia/react-keys-in-lists',

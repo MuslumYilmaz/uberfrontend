@@ -50,7 +50,7 @@
             }
           ],
           "set": {
-            "total": 21
+            "total": 25
           }
         }
       ],
@@ -207,6 +207,18 @@
           "slug": "datadog",
           "reports": [
             {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/datadog-frontend-tech-screen/3353",
+              "publisher": "Candidate",
+              "date": "2026-03"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/datadog-fe-interview/1653",
+              "publisher": "Candidate",
+              "date": "2025-03"
+            },
+            {
               "label": "Taro: Datadog senior frontend developer interview, 2024",
               "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-frontend-developer-valbonne-october-1-2024-accepted-offer-positive-47d59048/",
               "publisher": "Taro",
@@ -226,14 +238,14 @@
             "title": "Solve an ordering, filtering or counting exercise under time"
           },
           "set": {
-            "total": 21
+            "total": 25
           }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 4,
       "range": {
         "from": "2024-10",
-        "to": "2024-10"
+        "to": "2026-03"
       }
     },
     "javascript/js-shallow-clone": {
@@ -338,7 +350,7 @@
             }
           ],
           "set": {
-            "total": 21
+            "total": 25
           }
         }
       ],
@@ -1443,7 +1455,7 @@
             "title": "Solve an ordering, filtering or counting exercise under time"
           },
           "set": {
-            "total": 21
+            "total": 25
           }
         }
       ],
@@ -1535,7 +1547,7 @@
             }
           ],
           "set": {
-            "total": 21
+            "total": 25
           }
         }
       ],
@@ -4628,12 +4640,27 @@
           "set": {
             "total": 22
           }
+        },
+        {
+          "slug": "datadog",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://enginebogie.com/interview/experience/datadog-senior-frontend-developer/411",
+              "publisher": "Candidate",
+              "date": "2025-08"
+            }
+          ],
+          "round": "Technical screen",
+          "set": {
+            "total": 25
+          }
         }
       ],
-      "reportCount": 2,
+      "reportCount": 3,
       "range": {
         "from": "2020-09",
-        "to": "2024-04"
+        "to": "2025-08"
       }
     },
     "javascript/js-first-missing-positive": {
@@ -5695,6 +5722,12 @@
           "slug": "datadog",
           "reports": [
             {
+              "label": "Candidate",
+              "url": "https://frontendlead.com/discuss/t/datadog-frontend-interview-onsite/2788",
+              "publisher": "Candidate",
+              "date": "2025-10"
+            },
+            {
               "label": "Taro: Datadog senior software engineer (frontend) loop in France, October 2024",
               "url": "https://www.jointaro.com/interviews/companies/datadog/experiences/senior-software-engineer-frontend-france-october-1-2024-accepted-offer-positive-3bd8f875/",
               "publisher": "Taro",
@@ -5725,14 +5758,14 @@
           ],
           "round": "Second coding round",
           "set": {
-            "total": 21
+            "total": 25
           }
         }
       ],
-      "reportCount": 4,
+      "reportCount": 5,
       "range": {
         "from": "2021-04",
-        "to": "2024-10"
+        "to": "2025-10"
       }
     },
     "javascript/js-quicksort-ranks-and-k-smallest": {
@@ -6836,7 +6869,7 @@
             "title": "Build a table of real-time data that sorts by any column"
           },
           "set": {
-            "total": 21
+            "total": 25
           }
         },
         {

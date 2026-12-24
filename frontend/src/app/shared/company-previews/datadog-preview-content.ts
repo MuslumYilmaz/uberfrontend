@@ -2,10 +2,12 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 
 /**
  * Datadog frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts); the five prompts here are the answer guides of several of them. The questions come
- * from anonymous interview reviews re-posted on Taro (2021 to 2025), most of them senior loops in France, Spain and
- * Portugal; a 2025 LeetCode post adds to the process table only. Datadog's candidate experience and AI guideline pages
- * give the official steps. Nothing here is a leaked, confirmed or official Datadog question.
+ * (company-interview-processes.ts); the five prompts here are the answer guides of several of them. Twelve accounts are
+ * anonymous interview reviews re-posted on Taro (2021 to 2025). Five forum posts (2025 and 2026), a LeetCode post and a
+ * review on a prep site (both 2025) add to the process table and the question list only. Datadog's candidate experience
+ * and AI guideline pages give the official steps. Nothing here is a leaked, confirmed or official Datadog question.
+ * The study priorities, role lenses, walkthrough and 7-day plan are blurred for readers without Premium, so what every
+ * reader should see stands in the hero, the round section, the source notes and the FAQ.
  */
 const DATADOG_TARO = 'https://www.jointaro.com/interviews/companies/datadog/experiences';
 const DATADOG_VALBONNE_URL = `${DATADOG_TARO}/senior-frontend-developer-valbonne-october-1-2024-accepted-offer-positive-47d59048/`;
@@ -37,7 +39,7 @@ export const DATADOG_PREVIEW_DESCRIPTION =
   'Datadog frontend interview: the CoderPad algorithm screen, React live coding, the take-home, frontend system design on Excalidraw and {#questions} reported questions.';
 export const DATADOG_PREVIEW_CANONICAL_PATH = '/companies/datadog/preview';
 export const DATADOG_PREVIEW_TRUST_NOTE =
-  'The questions come from candidates\' anonymous reviews re-posted on Taro, most from senior frontend loops in France, Spain and Portugal, and are retold in our words. Datadog has confirmed none of them, and the answer guides are FrontendAtlas\'s. Datadog\'s own pages describe its steps only in general terms, so ask your recruiter which rounds your role runs and in what order.';
+  'The questions come from candidates\' public accounts, most of them anonymous reviews re-posted on Taro, and are retold in our words. Datadog has confirmed none of them, and the answer guides are FrontendAtlas\'s. Datadog\'s own pages describe its steps only in general terms, so ask your recruiter which rounds your role runs and in what order.';
 
 export const DATADOG_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'datadog',
@@ -50,25 +52,48 @@ export const DATADOG_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Datadog prep guide',
     subtitle:
-      'Datadog frontend accounts from 2021 to 2025, most of them senior loops in France, Spain and Portugal, describe a recruiter call, an algorithm screen on CoderPad, an hour of React live coding, a harder coding round, frontend system design on Excalidraw, an experience and values interview and team matching. Under the rounds are {questions} questions from those accounts; the first, a React table of real-time data, is open.',
+      'Datadog\'s first coding round is algorithms on CoderPad, not React. In 5 of the 7 accounts since 2024 that name its task, it was a text or a tree problem, and the newest, from November 2026, had a tree problem again. React comes in a later hour that often starts from a table and can grow one requirement at a time. A design round on the same kind of live data and a values interview complete the loop. Under the rounds are {questions} reported questions; the first, a React table of real-time data, is open.',
     caveat:
-      'The order and number of rounds change from loop to loop: one 2024 candidate traded the React hour for a take-home, and some loops held a round in person at an office while others stayed virtual. Outside Europe there are only a 2021 New York account and a 2024 account from Brazil.',
-    chips: ['{#questions} reported questions', '{#reports} public reports, 2021–2025', 'Full practice set requires Premium'],
+      'The order and number of rounds change from loop to loop: one 2024 candidate traded the React hour for a take-home, and some loops held a round in person at an office while others stayed virtual. Most accounts that name a place are from France, Spain or Portugal.',
+    chips: ['{#questions} reported questions', '{#reports} public reports, 2021–2026', 'Full practice set requires Premium'],
   },
+  roundSpotlights: [
+    {
+      id: 'own-product',
+      kicker: 'Round decoder',
+      title: 'Datadog asks about its own product: monitors and alerts in three kinds of round',
+      lede: [
+        'Datadog sells monitoring software, and many of its tasks come from there. Monitors and alerts alone came up in four accounts, from 2021 to October 2025.',
+      ],
+      facts: [
+        { label: 'Design round', value: 'Monitors were the subject in two accounts, from October 2024 and October 2025. Seven accounts name a design task, and in six of them it was a screen of a monitoring product.' },
+        { label: 'React round', value: 'The October 2025 onsite used the same subject in two rounds, once to design and once to build in React.' },
+        { label: 'Take-home', value: 'Three candidates had a small app that watches a system and raises alerts, two in 2021 and one in October 2024.' },
+        { label: 'Our advice', value: 'Read the first pages of Datadog\'s public documentation on monitors, logs and dashboards, so that the words in a task are not new to you.' },
+      ],
+      practiceLink: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
+      processLink: { label: 'See the design round in the reported process', fragment: 'datadog-interview-process-1-stage-frontend-system-design' },
+    },
+  ],
   studyPriorities: {
     kicker: 'Study priorities',
     title: 'What Datadog frontend loops reward: tables of moving data, and algorithms done cleanly',
     paragraphs: [
-      'The Datadog frontend rounds keep returning to data that changes while you look at it. The open question asks for a React table of real-time data that sorts by any column; other loops built a table up step by step with filters and sorting, parsed data into an existing app, or set a take-home that charts load over time and raises alerts. The hired September 2025 Paris candidate gives the tactic for the step-by-step hour: finish each step, and leave optimisations such as a context provider or virtualisation alone.',
-      'The design round keeps to the same ground: a Live Tail view of real-time logs, a real-time event viewer, a component for log data of any size, a dashboard of widgets, an app for monitors. The algorithm rounds are the other half, on CoderPad in JavaScript or TypeScript: string problems such as counting repeated words or matching a pattern without regular expressions, and tree problems solved with depth-first search. Either half can end a loop; a 2025 candidate in Spain lost a coding round by over-engineering a tag-matching problem that plain loops would have solved.',
+      'The React rounds keep returning to data on a screen. The open question asks for a table of real-time data that sorts by any column. Other loops built a table up step by step with filters and sorting, showed a list of monitors in a table, searched movies through an API or parsed data into an existing app.',
+      'The hired September 2025 Paris candidate gives the tactic for the step-by-step hour: finish each step, and leave optimisations such as a context provider or virtualisation alone.',
+      'The design round keeps to the same ground: a Live Tail view of real-time logs, a real-time event viewer, a component for log data of any size, a dashboard of widgets, an app for monitors.',
+      'The algorithm rounds are the other half, on CoderPad in JavaScript or TypeScript: text problems such as counting words or matching a pattern without regular expressions, and tree problems solved with depth-first search. The March 2026 candidate advises practising depth-first search and the sums of subtrees.',
+      'Either half can end a loop: a 2025 candidate in Spain lost a coding round by over-engineering a tag-matching problem that plain loops would have solved.',
     ],
   },
   sourceBoundary: {
-    kicker: 'Source boundary · checked November 2026',
+    kicker: 'Source boundary · checked December 2026',
     title: 'Who wrote these Datadog accounts, and what they leave out',
     paragraphs: [
-      '{reports} public accounts sit behind this guide. All but one are anonymous reviews re-posted on Taro from frontend loops between 2021 and 2025; the other is a 2025 LeetCode post on a Paris role, whose offer was withdrawn after team matching had been scheduled. Most come from senior candidates in France, Spain and Portugal, many of them hired, and Taro dates many reviews to the first of a month, a placeholder rather than the interview date.',
-      'They show which rounds came up and what some candidates were asked; they cannot fix an order, and only a 2021 New York account describes a US loop. Datadog\'s candidate experience page lists an initial screen, face-to-face interviews in rounds or panels with one step expected in person, a take-home project and an executive interview for some roles; no frontend account reports the executive interview. Its AI guidelines rule out AI tools in live coding unless you are told in advance. Ask the recruiter for the order of your rounds, whether a take-home replaces the React hour, and which step is in person.',
+      '{reports} public accounts sit behind this guide. Twelve are anonymous reviews re-posted on Taro, from loops between 2021 and 2025. Five are posts on a candidate forum, from March 2025 to November 2026. The other two, both from 2025, are a review on a prep site and a LeetCode post on a Paris role, whose offer was withdrawn after team matching had been scheduled.',
+      'Most of the candidates were senior, and eight were hired. The two accounts from 2026 stop at the technical screen, so the later rounds rest on accounts from 2025 and before. Six accounts name no place; the others are from France, Spain and Portugal, except one from New York (2021) and one from Brazil (2024). Taro dates many reviews to the first of a month, a placeholder rather than the interview date.',
+      'Datadog\'s candidate experience page lists an initial screen, face-to-face interviews in rounds or panels with one step expected in person, a take-home project and an executive interview for some roles; no frontend account reports the executive interview. Its AI guidelines rule out AI tools in live coding unless you are told in advance.',
+      'Ask the recruiter for the order of your rounds, whether a take-home replaces the React hour, and which step is in person.',
     ],
   },
   roleLenses: {
@@ -235,7 +260,7 @@ export const DATADOG_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     intro:
       'Seven days in the order Datadog loops tend to run: the CoderPad screen, the React hour, the harder coding round, the design round and the experience interview, then a mock of the whole day.',
     days: [
-      { day: 'Day 1', focus: 'Algorithm screen: two easy-to-medium problems in 40 to 60 minutes on CoderPad, in JavaScript or TypeScript, talking through each step.', artifact: 'Four solved problems with the complexity stated and the edge cases you tested.' },
+      { day: 'Day 1', focus: 'Algorithm screen: two easy-to-medium problems in 40 to 60 minutes, one on text and one on a tree, in JavaScript or TypeScript, talking through each step.', artifact: 'Four solved problems with the complexity stated and the edge cases you tested.' },
       { day: 'Day 2', focus: 'The open question: a React table of real-time data that sorts by any column, built inside an hour with stable row identity.', artifact: 'A working table that keeps its sort and selection while rows update.' },
       { day: 'Day 3', focus: 'Growing tasks: an hour in which a partner adds one requirement at a time, the shape the hired 2025 Paris candidate describes for the React round.', artifact: 'A time log with working code at every step.' },
       { day: 'Day 4', focus: 'Harder coding round: one medium-to-hard problem whose criteria change halfway, solved first and tidied after.', artifact: 'Two problems where you changed the solution after a new criterion.' },
@@ -248,11 +273,11 @@ export const DATADOG_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Preparation FAQ',
     title: 'Common Datadog frontend interview preparation questions',
     items: [
-      { question: 'What questions does Datadog ask in a frontend interview?', answer: 'It depends on the round. The CoderPad screen sets easy-to-medium algorithm problems, such as counting the repeated words in a paragraph, and the later coding round one harder problem, such as matching a pattern without regular expressions. The React hour has asked for a table of real-time data that sorts by any column, a table built up step by step with filters and sorting, or parsing data into an existing app. The design round asks for the frontend of a screen whose data keeps changing: a Live Tail view of logs, an event viewer, a dashboard of widgets. The experience and values interview starts from a past project, then turns to behavioural questions: why Datadog, a conflict at work, tough feedback.' },
-      { question: 'Are these the real Datadog questions?', answer: 'They are questions candidates reported in anonymous reviews re-posted on Taro, retold in our words. Datadog has not confirmed any of them. A few problems recur in two to four reviews; most rows rest on one account. The outlines that answer them, and the tasks to practise on, come from FrontendAtlas.' },
-      { question: 'How much algorithm practice does a Datadog frontend loop need?', answer: 'Most loops have two algorithm rounds: a screen of 40 to 60 minutes with two easy-to-medium problems on CoderPad, and later a single harder problem. A 2023 candidate could search MDN during the screen, and a 2024 Madrid candidate solved the screen problems together with the interviewer.' },
+      { question: 'What questions does Datadog ask in a frontend interview?', answer: 'It depends on the round. The CoderPad screen sets easy-to-medium algorithm problems, most often on text or on a tree, and a later coding round a harder one. The React hour asked for a table in four of the seven accounts that describe its task, one of them the open question. The design round asks for the frontend of a screen whose data keeps changing, such as logs, events or monitors. The experience and values interview starts from a past project, then turns to behavioural questions: why Datadog, a conflict at work, tough feedback.' },
+      { question: 'Are these the real Datadog questions?', answer: 'They are questions candidates reported in public accounts, retold in our words. Datadog has not confirmed any of them. Six problems come up in two to five accounts; every other row rests on one. The outlines that answer them, and the tasks to practise on, come from FrontendAtlas.' },
+      { question: 'How much algorithm practice does a Datadog frontend loop need?', answer: 'Most loops have two algorithm rounds: a screen of 40 to 60 minutes with two easy-to-medium problems on CoderPad, and later a single harder problem. Start with text and tree problems, the subject of the screen in 5 of the 7 accounts since 2024 that name it. A 2023 candidate could search MDN during the screen, and a 2024 Madrid candidate solved the screen problems together with the interviewer.' },
       { question: 'Should I build virtualisation in the React round?', answer: 'The hired September 2025 Paris candidate advises against it: the exercise grows one part at a time, so finish each step and skip optimisations such as a context provider or virtualisation.' },
-      { question: 'Is there a take-home project?', answer: 'For some roles. Datadog\'s candidate experience page lists one, and its AI guidelines expect the work to be your own and to be discussed live afterwards. A 2024 France candidate chose a take-home over the live React round, with 4 to 6 suggested hours, and two 2021 accounts had one as a separate step.' },
+      { question: 'Is there a take-home project?', answer: 'For some roles. Datadog\'s candidate experience page lists one, and its AI guidelines expect the work to be your own and to be discussed live afterwards. A 2024 France candidate chose a take-home over the live React round, with 4 to 6 suggested hours, and two 2021 accounts had one as a separate step. No account from 2025 or 2026 mentions one.' },
       { question: 'Can I use AI tools in a Datadog interview?', answer: 'Not in live coding or technical assessments unless you are told otherwise in advance, according to Datadog\'s AI guidelines for interviews. Some roles run AI-assisted coding interviews in which AI tools are allowed and expected, and candidates are told beforehand. No frontend account here describes one.' },
       { question: 'Is any step in person?', answer: 'Datadog\'s page says one step is expected in person. In the accounts, the 2025 Paris candidate had the design round at the Paris office and a 2024 Madrid offer followed a visit to the Madrid office, while the 2024 candidate whose React round gave the open question interviewed entirely online.' },
     ],
@@ -285,7 +310,7 @@ export const DATADOG_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       { label: DATADOG_LISBON_LABEL, url: DATADOG_LISBON_URL, note: 'A senior loop without an offer, rated positive: an HR screen, LeetCode-style exercises on a call with an interviewer who explained well, then an on-site interview.', kind: 'report' },
       { label: DATADOG_LISBON_2024_LABEL, url: DATADOG_LISBON_2024_URL, note: 'A short review rated negative: a coding interview, then a design interview the candidate later learned they had failed; a promised feedback session never took place.', kind: 'report' },
       { label: DATADOG_PARIS_2021_LABEL, url: DATADOG_PARIS_2021_URL, note: 'A hired senior engineer in 2021: live coding of two simple functions, a take-home, live coding of one function of average difficulty, frontend system design and a hiring-manager interview mixing behavioural and technical talk.', kind: 'report' },
-      { label: DATADOG_NEW_YORK_2021_LABEL, url: DATADOG_NEW_YORK_2021_URL, note: 'The only US account: a recruiter call the day after a referral, a tech screen on Zoom, a take-home given as 4 to 6 hours in one place and 6 to 8 in another, then an on-site with a front-end coding round, a design round and several conversations. No offer.', kind: 'report' },
+      { label: DATADOG_NEW_YORK_2021_LABEL, url: DATADOG_NEW_YORK_2021_URL, note: 'The only account placed in the US: a recruiter call the day after a referral, a tech screen on Zoom, a take-home given as 4 to 6 hours in one place and 6 to 8 in another, then an on-site with a front-end coding round, a design round and several conversations. No offer.', kind: 'report' },
       { label: 'Datadog: Candidate experience', url: DATADOG_CANDIDATE_EXPERIENCE_URL, note: 'Official description of the hiring steps: an initial screen with a recruiter or hiring manager, face-to-face interviews in rounds or panels with one step expected in person, a take-home project, an executive interview for some roles, then selection. It does not describe frontend questions.', kind: 'official' },
       { label: 'Datadog: AI guidelines for interviews', url: DATADOG_AI_GUIDELINES_URL, note: 'Official rules on AI tools: none in live coding or technical assessments unless you are told otherwise, AI-assisted coding interviews for some roles announced in advance, and take-home work that must be your own and is discussed live.', kind: 'official' },
     ],

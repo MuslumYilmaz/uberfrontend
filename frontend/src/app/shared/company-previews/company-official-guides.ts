@@ -238,13 +238,13 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.datadoghq.com/candidate-experience/',
       covers:
         'The hiring steps: an initial screen with a recruiter and/or the hiring manager, interviews that may run in several rounds or panels with one step expected in person, a take-home project and an executive interview for some roles, then selection.',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_24,
     },
     {
       label: 'AI guidelines for interviews',
       url: 'https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/',
       covers: 'AI-assisted coding interviews for certain roles, announced in advance; otherwise no AI tools during live coding interviews.',
-      checkedAt: CHECKED_OCT_20,
+      checkedAt: CHECKED_DEC_24,
     },
   ],
   elevenlabs: [

@@ -2131,8 +2131,8 @@ const BOOKINGCOM_GH_HOTEL_PAGE_2014: InterviewProcessSource = {
   role: 'Front-end developer',
 };
 
-// The Datadog Taro pages and both official pages were read again on 2026-11-13; LeetCode was not (blocked), so DD7 rests
-// on the 2026-10-20 reading in docs/references/company-interview-processes-2026-10.md.
+// The Datadog Taro pages were read again on 2026-11-13, both official pages on 2026-12-24; LeetCode was not (blocked), so
+// DD7 rests on the 2026-10-20 reading in docs/references/company-interview-processes-2026-10.md.
 const DATADOG_CANDIDATE_EXPERIENCE = official('Datadog: Candidate experience', 'https://careers.datadoghq.com/candidate-experience/');
 const DATADOG_TARO = 'https://www.jointaro.com/interviews/companies/datadog/experiences';
 const DATADOG_DD1 = report('Taro (approx.)', `${DATADOG_TARO}/senior-frontend-developer-valbonne-october-1-2024-accepted-offer-positive-47d59048/`, '2024-10');
@@ -2162,6 +2162,31 @@ const DATADOG_BULK_01: InterviewProcessSource = {
   role: 'Senior Frontend Engineer',
 };
 const DATADOG_LISBON_2024 = report('Taro (approx.)', `${DATADOG_TARO}/software-engineer-front-end-lisbon-lisbon-district-june-1-2024-no-offer-negative-945bab75/`, '2024-06');
+// Added 2026-12-24: four forum posts and a review, saved on 2026-11-30 and compared with the live pages on 2026-12-24.
+// None names a place. The author of the March 2026 post described the same interview two days earlier (3347), which is
+// not a second account. The post of March 2025 names no round. The review of August 2025 reports an offer and does not
+// say it was accepted, so it carries no outcome.
+const DATADOG_FL_SCREEN_NOV_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/senior-frontend-engineer-datadog/3691', '2026-11'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+};
+const DATADOG_FL_SCREEN_MARCH_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/datadog-frontend-tech-screen/3353', '2026-03'),
+  role: 'Mid-level frontend engineer',
+};
+const DATADOG_FL_ONSITE_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/datadog-frontend-interview-onsite/2788', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const DATADOG_EB_LOOP_AUG_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://enginebogie.com/interview/experience/datadog-senior-frontend-developer/411', '2025-08'),
+  role: 'Senior frontend developer',
+};
+const DATADOG_FL_MARCH_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/datadog-fe-interview/1653', '2025-03'),
+  role: 'Mid-level frontend engineer',
+};
 
 const INTUIT_HIRING = official('Intuit: Hiring process', 'https://www.intuit.com/careers/hiring-process/');
 const INTUIT_TARO = 'https://www.jointaro.com/interviews/companies/intuit/experiences';
@@ -13346,10 +13371,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   datadog: {
     summary:
-      'Datadog\'s candidate experience page describes an initial screen, face-to-face interviews in rounds or panels with one step expected in person, and a take-home project and an executive interview for some roles. Frontend accounts from 2021 to 2025, most of them senior loops in France, Spain and Portugal, describe a recruiter screen, an algorithm screen on CoderPad, an hour of React live coding or a take-home, a harder coding round, frontend system design on Excalidraw, experience and values, then team matching.',
+      'Datadog\'s candidate experience page describes an initial screen, face-to-face interviews in rounds or panels with one step expected in person, and a take-home project and an executive interview for some roles. Frontend accounts from 2021 to November 2026, most of them from senior candidates, describe a recruiter screen, an algorithm screen on CoderPad, an hour of React live coding or a take-home, a harder coding round, frontend system design on Excalidraw, experience and values, then team matching.',
     caveat:
-      'Round order and count vary between loops, and one 2024 candidate could choose the take-home instead of React live coding. Some loops held a round in person at an office while others stayed fully virtual, no frontend account reports the executive interview, and the only US account is a 2021 New York loop.',
-    checkedAt: '2026-11-13',
+      'Round order and count vary between loops, and no frontend account reports the executive interview. The two accounts from 2026 name no place and stop at the technical screen; the only one placed in the US is a 2021 New York loop.',
+    checkedAt: '2026-12-24',
     variants: [
       {
         title: 'Frontend engineers, mostly in Europe',
@@ -13358,20 +13383,56 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             stage: 'Recruiter screen',
             format: 'About 30 minutes with a recruiter on your background and a past project, on Zoom in one account.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_CANDIDATE_EXPERIENCE, DATADOG_DD1, DATADOG_DD2, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD6, DATADOG_DD9, DATADOG_DD10, DATADOG_DD11],
+            sources: [
+              DATADOG_CANDIDATE_EXPERIENCE,
+              DATADOG_FL_SCREEN_NOV_2026,
+              DATADOG_DD1,
+              DATADOG_DD2,
+              DATADOG_DD3,
+              DATADOG_DD4,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD9,
+              DATADOG_DD10,
+              DATADOG_DD11,
+            ],
           },
           {
             stage: 'Technical screen',
-            format: '40–60 minutes on CoderPad: two easy or medium algorithm problems in JavaScript or TypeScript.',
+            format: '40–60 minutes on CoderPad: usually two easy or medium algorithm problems in JavaScript or TypeScript.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD6, DATADOG_DD9, DATADOG_DD10, DATADOG_DD12],
+            sources: [
+              DATADOG_FL_SCREEN_NOV_2026,
+              DATADOG_FL_SCREEN_MARCH_2026,
+              DATADOG_DD9,
+              DATADOG_EB_LOOP_AUG_2025,
+              DATADOG_BULK_01,
+              DATADOG_DD1,
+              DATADOG_DD3,
+              DATADOG_DD4,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD10,
+              DATADOG_DD12,
+            ],
             practice: { label: 'Valid Parentheses', path: '/javascript/coding/js-valid-parentheses' },
           },
           {
             stage: 'React live coding',
             format: 'One hour of React on CoderPad with an engineer; in some loops the task grows one requirement at a time.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD2, DATADOG_DD3, DATADOG_DD5, DATADOG_DD6, DATADOG_DD7, DATADOG_DD8, DATADOG_DD10],
+            sources: [
+              DATADOG_FL_ONSITE_OCT_2025,
+              DATADOG_DD2,
+              DATADOG_EB_LOOP_AUG_2025,
+              DATADOG_DD8,
+              DATADOG_DD7,
+              DATADOG_DD1,
+              DATADOG_DD3,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD10,
+            ],
             practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
           },
           {
@@ -13384,13 +13445,14 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             stage: 'Second coding round',
             format: 'One hour on CoderPad: a harder algorithm problem or a product-focused task, with follow-up changes.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD8, DATADOG_DD10, DATADOG_DD12],
+            sources: [DATADOG_FL_ONSITE_OCT_2025, DATADOG_DD8, DATADOG_DD1, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD10, DATADOG_DD12],
           },
           {
             stage: 'Frontend system design',
             format: 'One hour on Excalidraw with an engineer: the UI, API endpoints and performance; at an office in some loops.',
             appliesTo: DATADOG_ROLE,
             sources: [
+              DATADOG_FL_ONSITE_OCT_2025,
               DATADOG_DD1,
               DATADOG_DD2,
               DATADOG_DD3,
@@ -13408,7 +13470,19 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
             stage: 'Experience and values',
             format: 'A project deep dive and behavioural questions, sometimes split into two rounds.',
             appliesTo: DATADOG_ROLE,
-            sources: [DATADOG_DD1, DATADOG_DD2, DATADOG_DD3, DATADOG_DD4, DATADOG_DD5, DATADOG_DD6, DATADOG_DD7, DATADOG_DD8, DATADOG_DD12],
+            sources: [
+              DATADOG_FL_ONSITE_OCT_2025,
+              DATADOG_DD2,
+              DATADOG_EB_LOOP_AUG_2025,
+              DATADOG_DD8,
+              DATADOG_DD7,
+              DATADOG_DD1,
+              DATADOG_DD3,
+              DATADOG_DD4,
+              DATADOG_DD5,
+              DATADOG_DD6,
+              DATADOG_DD12,
+            ],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
@@ -13426,6 +13500,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // covered (DD3, DD6), a "simple coding test" (DD5) and a medium/hard problem with system design (DD10). Taro's
     // site-wide "Datadog Interview Questions" panel is tied to no account. Behavioural questions are in
     // behaviouralQuestions, open.
+    // Added 2026-12-24: four rows and the other accounts of DATADOG_FL_* and DATADOG_EB_*. The March 2026 screen walks a
+    // file system and then sums folders, so it stands with the depth-first search row, not with the leaf nodes. The monitor
+    // list of October 2025 names neither live data nor sorting, so it is a row of its own beside the open question.
     questions: [
       {
         id: 'real-time-sortable-table',
@@ -13447,6 +13524,26 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [DATADOG_DD8, DATADOG_DD2],
         practice: { label: 'React filterable and searchable list', path: '/react/coding/react-filterable-user-list' },
         answerGuide: 'incremental-live-coding-on-tables',
+      },
+      {
+        id: 'monitor-list-react-table',
+        round: 'React live coding',
+        kind: 'React build',
+        topic: 'Monitor list in a React table',
+        question:
+          'Show a list of monitors in React, in a table that is easy to read and use. It came up in a senior onsite in October 2025, whose design round was about the same list.',
+        sources: [DATADOG_FL_ONSITE_OCT_2025],
+        practice: { label: 'Downloadable files table', path: '/react/coding/react-files-table-select-all' },
+      },
+      {
+        id: 'movie-search-page',
+        round: 'React live coding',
+        kind: 'React build',
+        topic: 'Movie search page with pagination',
+        question:
+          'Build a page that searches movies through a paginated API: a search bar for the title, controls to move through the pages of results, and a link from each movie to its IMDb page. Follow-ups were about large data sets, a better user experience and a structure fit for production.',
+        sources: [DATADOG_EB_LOOP_AUG_2025],
+        practice: { label: 'React debounced search with a fake API', path: '/react/coding/react-debounced-search' },
       },
       {
         id: 'parse-data-into-existing-app',
@@ -13485,10 +13582,31 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Technical screen',
         kind: 'Algorithm',
         topic: 'Word repetitions in a paragraph',
-        question: 'Count how many times the words in a paragraph are repeated.',
-        sources: [DATADOG_DD4, DATADOG_DD1],
+        question:
+          'Count how many times the words in a paragraph are repeated. A March 2026 screen asked for the most common word, and a March 2025 account built a map of word counts.',
+        sources: [DATADOG_FL_SCREEN_MARCH_2026, DATADOG_FL_MARCH_2025, DATADOG_DD4, DATADOG_DD1],
         practice: { label: 'Find the maximum occurring character', path: '/javascript/coding/js-max-char' },
         answerGuide: 'ordering-and-filtering-under-time',
+      },
+      {
+        id: 'tree-search-dfs',
+        round: 'Technical screen',
+        kind: 'Algorithm',
+        topic: 'Depth-first search on a file tree',
+        question:
+          'Walk a tree with depth-first search. In a March 2026 screen the tree was a file system: first a plain walk, then the folder whose files add up to the most bytes. A March 2025 account also had a file directory question, and a 2021 account had to find information in a tree.',
+        sources: [DATADOG_FL_SCREEN_MARCH_2026, DATADOG_FL_MARCH_2025, DATADOG_DD12],
+        practice: { label: 'Sum tree with node changes', path: '/javascript/coding/js-sum-tree-values' },
+      },
+      {
+        id: 'largest-path-sum-in-tree',
+        round: 'Technical screen',
+        kind: 'Algorithm',
+        topic: 'Largest path sum in a tree',
+        question:
+          'Find the largest path sum in a binary tree, a LeetCode-style problem. The account does not say whether a path has to start at the root.',
+        sources: [DATADOG_FL_SCREEN_NOV_2026],
+        practice: { label: 'Path between two tree nodes', path: '/javascript/coding/js-tree-path-between-nodes' },
       },
       {
         id: 'sum-of-leaf-nodes',
@@ -13498,6 +13616,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'A depth-first search problem: sum the leaf nodes of a binary tree.',
         sources: [DATADOG_DD4],
         practice: { label: 'Find a node in a tree with DFS', path: '/javascript/coding/js-dom-find-node' },
+      },
+      {
+        id: 'abbreviation-fits-word',
+        round: 'Technical screen',
+        kind: 'Algorithm',
+        topic: 'Matching an abbreviation to a word',
+        question:
+          'Given a word and an abbreviation in which a number stands for that many skipped letters, say whether the abbreviation fits the word: a2le fits apple, a10e does not, and no number may start with a zero. It was the first of four one-hour rounds.',
+        sources: [DATADOG_EB_LOOP_AUG_2025],
+        practice: { label: 'Word abbreviation', path: '/javascript/coding/js-word-abbreviation' },
       },
       {
         id: 'ordering-and-filtering',
@@ -13544,7 +13672,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'String pattern matching',
         question:
           'Write a function that checks whether a string matches a pattern, without regular expressions. In the 2023 loop the interviewer brought new criteria mid-session, and approaches included two pointers, dynamic programming, depth-first search and recursion.',
-        sources: [DATADOG_DD4, DATADOG_DD1, DATADOG_DD12, DATADOG_DD3],
+        sources: [DATADOG_FL_ONSITE_OCT_2025, DATADOG_DD4, DATADOG_DD1, DATADOG_DD12, DATADOG_DD3],
         practice: { label: 'Pattern matching without regular expressions', path: '/javascript/coding/js-pattern-matching' },
       },
       {
@@ -13601,8 +13729,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'App for handling monitors',
         question:
-          'Design an app that handles monitors. The candidate kept to the frontend design and its key endpoints and treated the backend as a black box.',
-        sources: [DATADOG_DD4],
+          'Design an app that handles monitors. A 2024 candidate kept to the frontend design and its key endpoints and treated the backend as a black box; an October 2025 onsite asked for the interface of the monitor list.',
+        sources: [DATADOG_FL_ONSITE_OCT_2025, DATADOG_DD4],
         practice: { label: 'Monitors and alerts console design', path: '/system-design/monitors-and-alerts-console' },
       },
       {
@@ -13614,15 +13742,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [DATADOG_DD2],
         practice: { label: 'Paginated data table', path: '/react/coding/react-pagination-table' },
-      },
-      {
-        id: 'tree-search-dfs',
-        kind: 'Algorithm',
-        topic: 'Finding information in a tree',
-        question: 'Find information in a tree with depth-first search, in one of the account\'s two live-coding rounds.',
-        promptNotShared: true,
-        sources: [DATADOG_DD12],
-        practice: { label: 'Filter a tree and render it indented', path: '/javascript/coding/js-filter-tree-render-indented' },
       },
       {
         id: 'feature-or-major-bug-approach',
@@ -13666,8 +13785,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'long-difficult-project',
-        question: 'What was the most interesting or difficult project you worked on that took a long time to complete?',
-        sources: [DATADOG_DD12],
+        question: 'What was the biggest, most interesting or most difficult project you worked on, one that took a long time to complete?',
+        sources: [DATADOG_EB_LOOP_AUG_2025, DATADOG_DD12],
       },
     ],
   },

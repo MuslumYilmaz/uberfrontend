@@ -13473,7 +13473,8 @@
     "technology": "javascript",
     "companies": [
       "shopee",
-      "stripe"
+      "stripe",
+      "datadog"
     ],
     "sources": [
       {
