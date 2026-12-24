@@ -169,4 +169,5 @@ test('the repository build keys records by tech/id, carries no solution content 
   // The file is fetched on client-side navigation only (the prerendered page carries its own record), so a few hundred
   // kilobytes on disk, about 60 KB gzipped, is the budget; split it per tech before raising this.
   assert.ok(renderTaskEvidence(payload).length < 400 * 1024, 'task-evidence.json stays under 400 KB');
+  assert.deepEqual(JSON.parse(renderTaskEvidence(payload)), payload, 'the rendered text parses back to the whole payload');
 });

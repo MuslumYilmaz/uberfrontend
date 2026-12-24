@@ -4,8 +4,8 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
  * Meta frontend interview guide. The reported questions live with the process table (company-interview-processes.ts);
  * the seven prompts here are the answer guides of seven of them, the first one open. The rounds come from Meta's
  * hiring process page and its two Front End Engineer prep pages with the guides they link to; the questions come from
- * candidates' own posts on Taro, Blind and Medium from 2020 to 2025, re-read in November 2026. Nothing here is a
- * leaked, confirmed or official Meta question.
+ * candidates' own posts on Taro, Blind, Medium and a candidate forum from 2020 to 2026. Nothing here is a leaked,
+ * confirmed or official Meta question.
  */
 const META_LONDON_2021_URL =
   'https://www.jointaro.com/interviews/companies/meta/experiences/front-end-developer-intern-london-england-december-1-2021-no-offer-positive-4f6ff45b/';
@@ -36,7 +36,7 @@ export const META_PREVIEW_DESCRIPTION =
   'Meta front end engineer interview: the recruiter call, the JavaScript screen, the loop\'s coding, design and behavioural rounds, and {#questions} reported questions.';
 export const META_PREVIEW_CANONICAL_PATH = '/companies/meta/preview';
 export const META_PREVIEW_TRUST_NOTE =
-  'Every reported question on this page was posted by a Meta front end candidate on Taro, Blind or Medium between 2020 and 2025 and is retold in our words, and FrontendAtlas wrote the answer guides. Meta\'s own guides set out the rounds with a few example questions, one of which a 2025 account reports in nearly the same words, and what your recruiter says about your loop outranks both.';
+  'Every reported question on this page was posted by a Meta candidate on Taro, Blind, Medium or a forum between 2020 and 2026 and is retold in our words, and FrontendAtlas wrote the answer guides. Meta\'s own guides set out the rounds with a few example questions, one of which a 2025 account reports in nearly the same words, and what your recruiter says about your loop outranks both.';
 
 export const META_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'meta',
@@ -49,10 +49,10 @@ export const META_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Meta prep guide',
     subtitle:
-      'Meta\'s own pages lay out the Front End Engineer process: a recruiter call, a JavaScript screen with one engineer, then a loop of coding, UI architecture and design, and behavioural interviews. Candidates\' posts from 2020 to 2025 report {questions} questions, listed after the rounds; the first, writing JavaScript\'s map from scratch in a 2021 internship round, is open to all.',
+      'Meta\'s own pages lay out the Front End Engineer process: a recruiter call, a JavaScript screen with one engineer, then a loop of coding, UI architecture and design, and behavioural interviews. Candidates\' posts from 2020 to 2026 report {questions} questions, listed after the rounds; the first, writing JavaScript\'s map from scratch in a 2021 internship round, is open to all.',
     caveat:
-      'Most of the accounts are from 2021 and 2022, and several candidates said their questions matched or resembled ones already posted online. Meta\'s hiring page now describes an AI assistant in CoderPad for select roles while its front end guides rule out AI tools, so ask your recruiter which rules your rounds follow.',
-    chips: ['{#questions} reported questions', '{#reports} public reports, 2020–2025', 'Full practice set requires Premium'],
+      'Most of the accounts are from 2024 and 2025, and several candidates said their questions matched or resembled ones already posted online. Meta\'s hiring page now describes an AI assistant in CoderPad for select roles while its front end guides rule out AI tools, so ask your recruiter which rules your rounds follow.',
+    chips: ['{#questions} reported questions', '{#reports} public reports, 2020–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
     kicker: 'Study priorities',
@@ -67,7 +67,7 @@ export const META_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     title: 'What Meta\'s pages set out, and what the candidates\' posts add',
     paragraphs: [
       'Meta\'s hiring process page describes a recruiter conversation, an initial screening and a full loop over about 2 to 3 months, a practice session in the interview tool, and an AI assistant in CoderPad that select roles now use. Meta\'s Front End Engineer pages describe a 60-minute initial interview with an engineer and a loop of at least three conversations, and the guides they link to give a 45-minute screen, 4 to 6 loop interviews with the coding in JavaScript, a 45-minute design interview without code and a 45-minute behavioural interview. The pages were re-read in November 2026; the guides were read in October and November 2026.',
-      '{reports} candidate accounts describe the rounds and supply the questions: posts on Taro, Blind and Medium from 2020 to 2025, most of them from 2021 and 2022 and a few from internship processes. Taro gives many of its accounts the 1st of a month as their date, so those months are approximate; several posts end at the screen, and none mentions the AI assistant. Ask your recruiter how many interviews your level gets, which tool and language each one uses, and whether the AI assistant applies to you.',
+      '{reports} candidate accounts describe the rounds and supply the questions: posts on Taro, Blind, Medium and a forum from 2020 to 2026, most from 2024 and 2025 and a few from internships. Taro gives many of its accounts the 1st of a month as their date, so those months are approximate; several posts end at the screen, and none mentions the AI assistant. Ask your recruiter how many interviews your level gets, which tool and language each one uses, and whether the AI assistant applies to you.',
     ],
   },
   // The behavioural row of the process table links here. Meta's Front End interview guide (a PDF downloaded from the
@@ -336,7 +336,7 @@ export const META_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Preparation FAQ',
     title: 'Common Meta frontend interview preparation questions',
     items: [
-      { question: 'Are these the real Meta questions?', answer: 'Each was posted by a candidate on Taro, Blind or Medium between 2020 and 2025 and is retold here in our words. Meta\'s guides describe the rounds and give a few example questions, one of which a 2025 account repeats almost word for word; FrontendAtlas wrote the answer guides.' },
+      { question: 'Are these the real Meta questions?', answer: 'Each comes from a candidate\'s post on Taro, Blind, Medium or a forum from 2020 to 2026, retold in our words. Meta\'s guides describe the rounds and give a few example questions, one of which a 2025 account repeats almost word for word; FrontendAtlas wrote the answer guides.' },
       { question: 'Is the front end track like Meta\'s general software engineer loop?', answer: 'Meta\'s front end guides ask for JavaScript, rule out dynamic programming and put a UI architecture and design interview in the loop. Most reported coding questions are plain JavaScript and DOM work, but a 2020 loop, a 2021 interview and a 2025 screen asked classic algorithm problems, and in 2023 a recruiter suggested LeetCode practice for a screen whose one question turned out to be a JavaScript one.' },
       { question: 'What happens in the design interview?', answer: 'Meta\'s guide gives it 45 minutes with no coding and names Excalidraw among the loop\'s tools; Meta\'s hiring page now says design interviews run in CoderPad with Mermaid markdown and the same AI assistant as the coding interview. A 2022 L5 candidate was told in feedback that both coding rounds and the behavioural interview went well and this one did not. The design questions candidates reported are in the list above.' },
       { question: 'Can I use an AI assistant during the interview?', answer: 'Meta\'s hiring page says select roles now include an authorised AI assistant in CoderPad, with Claude, ChatGPT, Gemini and Meta\'s models to choose from, that candidates are expected to use it, and that no outside AI tools are allowed. The AI-native coding interview it describes lists TypeScript but not JavaScript, while the front end guides ask for JavaScript and rule out AI tools such as ChatGPT. No account here mentions the assistant, so ask your recruiter which rules your rounds follow.' },

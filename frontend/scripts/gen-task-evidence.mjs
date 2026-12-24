@@ -191,8 +191,9 @@ export function buildTaskEvidence({ catalog, processes, questionLists, guideTitl
   return { payload: { schemaVersion: 1, tasks }, warnings };
 }
 
-export function renderTaskEvidence(payload) {
-  return `${JSON.stringify(payload, null, 2)}\n`;
+export function renderTaskEvidence({ schemaVersion, tasks }) {
+  const records = Object.entries(tasks).map(([key, task]) => `    ${JSON.stringify(key)}: ${JSON.stringify(task)}`);
+  return `{\n  "schemaVersion": ${schemaVersion},\n  "tasks": {\n${records.join(',\n')}\n  }\n}\n`;
 }
 
 export function buildFromRepo(cdnRoot = path.join(repoRoot, 'cdn')) {

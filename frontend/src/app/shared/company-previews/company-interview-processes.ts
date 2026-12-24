@@ -1217,6 +1217,88 @@ const META_FL_TORONTO_2021: InterviewProcessSource = {
   location: 'Canada',
   outcome: 'no offer',
 };
+// Added 2026-12-24: saved accounts of questions the page already had, which its rows had not counted. Each text was read
+// beside its row. Dates are the posts' publication months.
+const META_FL_3351: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/facebook-front-end-engineer-phone-screen/3351', '2026-03'),
+  role: 'Front end engineer (level 4)',
+};
+const META_FL_3091: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-initial-frontend-ui-screen/3091', '2026-01'),
+  role: 'Frontend engineer (E4)',
+};
+const META_FL_2918: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-front-end-engineer-phone-screen/2918', '2025-11'),
+  role: 'Senior front end engineer',
+};
+const META_FL_2715: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-phone-screen/2715', '2025-10'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_2642: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-questions/2642', '2025-09'),
+  role: 'Frontend engineer',
+};
+const META_FL_2627: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/onsite-interview-meta/2627', '2025-09'),
+  role: 'Frontend engineer (L5)',
+};
+const META_FL_2590: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-engineer/2590', '2025-09'),
+  role: 'Frontend engineer (IC4)',
+};
+// The onsite of the loop whose phone screen is META_FL_E5_PHONE_AUG_2025, by the same candidate; that post names the role.
+const META_FL_2364: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-coding-onsite/2364', '2025-08'),
+  role: 'Frontend engineer (E5)',
+};
+const META_FL_1748: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-phone-screen-interview/1748', '2025-04'),
+  role: 'Senior front end engineer',
+  outcome: 'in progress',
+};
+const META_FL_835: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/frontend-intern-meta-interview/835', '2024-05'),
+  role: 'Front end intern',
+};
+const META_FL_753: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-problems/753', '2024-05'),
+  role: 'Front end developer',
+};
+const META_FL_867: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-meta/867', '2024-04'),
+  role: 'Frontend engineer',
+};
+const META_FL_756: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-virtual-onsite-at-meta-full/756', '2024-03'),
+  role: 'Frontend engineer',
+};
+const META_FL_810: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-tech-screen/810', '2024-02'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
+const META_FL_751: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-virtual-onsite/751', '2024-02'),
+  role: 'Frontend engineer',
+};
+const META_FL_812: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/new-grad-frontend-position-meta/812', '2024-01'),
+  role: 'Frontend engineer, new graduate',
+};
+const META_FL_754: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/frontend-phone-screen-facebook/754', '2024-01'),
+  role: 'Frontend engineer',
+};
+const META_FL_843: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/virtual-onsite-facebook-frontend-role/843', '2023-12'),
+  role: 'Frontend engineer',
+};
+const META_FL_795: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/meta-frontend-interview-phone-screen/795', '2023-11'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
 
 const MICROSOFT_HIRING_TIPS = official('Microsoft: Hiring tips', 'https://careers.microsoft.com/v2/global/en/hiring-tips');
 const MICROSOFT_STUDENTS = official('Microsoft: Student interviewing', 'https://careers.microsoft.com/v2/global/en/hiring-tips/student-interviewing');
@@ -8416,7 +8498,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   meta: {
     title: 'Meta Front End Engineer interview process',
     summary:
-      'Meta\'s hiring page describes a recruiter conversation, an initial screening and a full loop, and its Front End Engineer guides describe a JavaScript screen with an engineer, then 4 to 6 interviews of JavaScript coding, UI architecture and design, and behavioural questions. Full-time accounts from 2020 to 2025 describe rounds of the same kinds; internship candidates in 2021 and 2022 had a recruiter call and one or two JavaScript interviews.',
+      'Meta\'s hiring page describes a recruiter conversation, an initial screening and a full loop, and its Front End Engineer guides describe a JavaScript screen with an engineer, then 4 to 6 interviews of JavaScript coding, UI architecture and design, and behavioural questions. Full-time accounts from 2020 to 2026 describe rounds of the same kinds; internship candidates in 2021 and 2022 had a recruiter call and one or two JavaScript interviews.',
     caveat:
       'Meta\'s pages and guides differ on details: the screen is 60 minutes on the prep page and 45 in its guide, and the loop is at least three conversations on the page and 4 to 6 interviews in the guide. Meta\'s hiring page says select roles now have an AI assistant in CoderPad that candidates are expected to use, and lists TypeScript but not JavaScript for its AI-native coding interview, while the front end guides ask for JavaScript and rule out AI tools. No account mentions the assistant, so confirm the format with your recruiter.',
     checkedAt: '2026-11-13',
@@ -8514,8 +8596,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Corresponding node in twin DOM trees',
         question:
-          'Traverse up a DOM tree from a given node, then repeat the same traversal on a similar tree. It came in the same internship coding round as the map question.',
-        sources: [META_ME1],
+          'Traverse up a DOM tree from a given node, then repeat the same traversal on a similar tree. An internship coding round paired it with the map question.',
+        sources: [META_FL_E5_ONSITE_2025, META_FL_2590, META_FL_FE_EXPERIENCE_2024, META_FL_835, META_FL_EXPERIENCE_2024, META_FL_843, META_FL_795, META_ME1],
         practice: { label: 'Find the corresponding node in twin DOM trees', path: '/javascript/coding/js-dom-twin-node' },
         answerGuide: 'twin-dom-tree-node',
       },
@@ -8533,8 +8615,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Internship recruiter call',
         kind: 'JavaScript',
         topic: 'Closures',
-        question: 'What is a closure? One of the basic JavaScript questions recruiters asked in internship processes in 2021 and 2022.',
-        sources: [META_ME2, META_ME1],
+        question: 'What is a closure? One of the basic JavaScript questions recruiters asked in calls from 2021 to 2024.',
+        sources: [META_BULK_23, META_BULK_24, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_FL_HR_2023, META_ME2, META_ME1],
         practice: { label: 'Explain closures', path: '/javascript/trivia/js-closures' },
       },
       {
@@ -8543,7 +8625,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Differences between var, let and const',
         question: 'How do var, let and const differ? Part of a recruiter\'s short JavaScript quiz for a 2022 internship.',
-        sources: [META_ME2],
+        sources: [META_BULK_25, META_FL_RECRUITER_2024, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_FL_HR_2023, META_ME2],
         practice: { label: 'Hoisting and the temporal dead zone', path: '/javascript/trivia/js-hoisting' },
       },
       {
@@ -8561,9 +8643,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Internship recruiter call',
         kind: 'Algorithm',
         topic: 'Stacks and queues',
-        question: 'A recruiter\'s screening call for a 2021 London internship covered stacks and queues among basic JavaScript concepts.',
-        promptNotShared: true,
-        sources: [META_ME1],
+        question: 'What are a stack and a queue, and how would you write a stack in JavaScript? A basic question in recruiter calls.',
+        sources: [META_BULK_24, META_BULK_25, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_ME1],
         practice: { label: 'Stack versus queue in JavaScript', path: '/javascript/trivia/js-queue-vs-stack' },
       },
       {
@@ -8582,7 +8663,21 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Store keyed by DOM elements',
         question:
           'Write a DOMStore class whose set, get and has methods take a DOM element as the key, so a value stored for one element is found again for that element. It was the first of two problems in a 2022 first technical interview.',
-        sources: [META_ME3],
+        sources: [
+          META_FL_3351,
+          META_FL_ONSITE_2026,
+          META_FL_2715,
+          META_FL_E5_PHONE_AUG_2025,
+          META_FL_L5_ONSITE_2025,
+          META_FL_REJECTION_2024,
+          META_FL_FE_EXPERIENCE_2024,
+          META_FL_756,
+          META_FL_810,
+          META_FL_751,
+          META_FL_812,
+          META_BULK_30,
+          META_ME3,
+        ],
         practice: { label: 'Map versus a plain object', path: '/javascript/trivia/js-map-vs-object' },
       },
       {
@@ -8592,7 +8687,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Memoization',
         question:
           'Explain memoization, then write a function that caches the results of earlier calls: the second of two problems in a 2022 first technical interview that the interviewer stopped after 50 minutes.',
-        sources: [META_ME3],
+        sources: [META_FL_2918, META_FL_L5_ONSITE_2025, META_FL_REJECTION_2024, META_FL_835, META_FL_867, META_FL_INTERN_2024, META_BULK_32, META_ME3],
         practice: { label: 'Memoization', path: '/javascript/coding/js-memoize-function' },
         answerGuide: 'memoize-with-cache-keys',
       },
@@ -8613,7 +8708,25 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Event emitter',
         question:
           'Build an event emitter that keeps the events registered on it and calls them later: one of two problems on the browser and JavaScript, not algorithms, in a 2024 technical video interview.',
-        sources: [META_ME9],
+        sources: [
+          META_FL_ONSITE_2026,
+          META_FL_3091,
+          META_FL_2715,
+          META_FL_2642,
+          META_FL_E5_PHONE_2025,
+          META_FL_2590,
+          META_FL_1748,
+          META_BULK_29,
+          META_FL_753,
+          META_FL_QUESTIONS_2024,
+          META_ME9,
+          META_BULK_28,
+          META_BULK_30,
+          META_FL_NEW_GRAD_2024,
+          META_FL_754,
+          META_FL_INTERN_2024,
+          META_FL_843,
+        ],
         practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
       },
       {
@@ -8661,7 +8774,23 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Filtering items by exclusions',
         question:
           'Given an array of item objects and an array of { k, v } exclusions, return the items that match none of the exclusions. Then make the slow nested-loop version fast, for example by indexing the exclusions in a map of sets, and give its complexity.',
-        sources: [META_FL_ONSITE_2026, META_FL_E5_PHONE_2025, META_FL_L5_ONSITE_2025, META_FL_QUESTIONS_2024, META_FL_NEW_GRAD_2024],
+        sources: [
+          META_FL_ONSITE_2026,
+          META_FL_E5_PHONE_2025,
+          META_FL_L5_ONSITE_2025,
+          META_FL_FE_EXPERIENCE_2024,
+          META_BULK_29,
+          META_FL_835,
+          META_FL_753,
+          META_FL_QUESTIONS_2024,
+          META_FL_810,
+          META_FL_NEW_GRAD_2024,
+          META_FL_EXPERIENCE_2024,
+          META_FL_754,
+          META_BULK_30,
+          META_BULK_32,
+          META_FL_795,
+        ],
         practice: { label: 'Map and Set for fast lookups', path: '/javascript/trivia/js-map-set-get' },
       },
       {
@@ -8882,7 +9011,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'JavaScript',
         topic: 'Render virtual DOM to real DOM',
         question: 'Render a virtual DOM description into real DOM; follow-up adds function components.',
-        sources: [META_BULK_28],
+        sources: [META_FL_E5_ONSITE_SEPT_2025, META_BULK_28, META_BULK_32],
         practice: { label: 'Build DOM elements from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
@@ -8922,7 +9051,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Number of islands',
         question:
           'Given a two-dimensional grid of 1s and 0s, count the connected islands: asked in a 2020 New York loop whose four 45-minute interviews included two on basic algorithms.',
-        sources: [META_ME7],
+        sources: [META_BULK_31, META_ME7],
         practice: { label: 'Maze traversal in a grid', path: '/javascript/coding/js-maze-path' },
       },
       {
@@ -8932,7 +9061,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Building a DOM from JSON',
         question:
           'Build a DOM from JSON: one of the JavaScript function tasks, beside flattening nested arrays and recursion, in the two coding rounds of a 2025 Menlo Park loop that ended in an offer.',
-        sources: [META_ME11],
+        sources: [META_FL_2627, META_FL_2364, META_ME11, META_FL_835],
         practice: { label: 'Build a DOM renderer from a nested object', path: '/javascript/coding/js-dom-renderer' },
       },
       {
@@ -9029,7 +9158,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Autocomplete component design',
         question:
           'Design the front end of one specific component, such as an autocomplete or a typeahead, rather than of a whole product. A 2022 L5 candidate who had prepared the front end of systems such as Facebook or Instagram was caught out by it.',
-        sources: [META_ME4, META_ME6],
+        sources: [META_FL_ONSITE_2026, META_FL_2590, META_FL_L5_ONSITE_2025, META_BULK_29, META_FL_EXPERIENCE_2024, META_BULK_32, META_ME4, META_ME6],
         practice: { label: 'Real-time search with debounce and caching', path: '/system-design/realtime-search-debounce-cache' },
         answerGuide: 'autocomplete-component-design',
       },
@@ -9096,7 +9225,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Clearing all pending timeouts',
         question:
           'Write a clearAllTimeout that cancels every timer still pending: listed among the JavaScript questions of a 2021 Facebook screen, and asked in a 2022 internship technical interview whose coding questions, the candidate says, came from a practice site.',
-        sources: [META_ME2, META_ME6],
+        sources: [META_FL_E5_ONSITE_2025, META_FL_2627, META_FL_2364, META_FL_FE_EXPERIENCE_2024, META_FL_751, META_FL_INTERN_2024, META_ME2, META_ME6],
         practice: { label: 'Timer manager', path: '/javascript/coding/js-timer-manager' },
         answerGuide: 'clear-all-timeout',
       },
@@ -9106,7 +9235,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         topic: 'Flattening a nested array',
         question:
           'Flatten a nested array: listed among the JavaScript questions of a 2021 Facebook screen, and among the tasks of the two coding rounds in a 2025 loop.',
-        sources: [META_ME11, META_ME6],
+        sources: [META_FL_E5_ONSITE_2025, META_ME11, META_BULK_29, META_ME6],
         practice: { label: 'Flatten with depth', path: '/javascript/coding/js-flatten-depth' },
       },
       {

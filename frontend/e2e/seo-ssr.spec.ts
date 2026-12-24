@@ -1073,7 +1073,7 @@ const AUTHORED_GUIDE_CASES = [
       'Common Meta frontend interview preparation questions',
       'Sources (',
     ],
-    trustFragment: 'posted by a Meta front end candidate',
+    trustFragment: 'posted by a Meta candidate',
     resources: [
       '/javascript/coding/js-array-foreach',
       '/javascript/coding/js-debounce',
