@@ -66128,7 +66128,7 @@
         "requirements": [
           "Write the feed in `src/Feed.tsx` and its layout at the end of `src/App.css`. The other files are given, and you may add more.",
           "The cards: each sighting is one element with the class `card`. It shows the whole text in an element with the class `card-text`, the id, and the time in a `<time>` element: `formatTime(createdAt)` is its text and `createdAt` its `dateTime`. The newest sighting comes first.",
-          "Step 1, the grid: show the six `localSightings` from `src/sightings.ts`. On a wide screen the cards stand in three columns and two rows, read from left to right. On a phone they stand in one column, and nothing scrolls sideways. The cards in a row have the same height, and every text stays inside its card, however long it is.",
+          "Step 1, the grid: show the six `localSightings` from `src/sightings.ts`. On a wide screen the cards stand in three columns and two rows, read from left to right. On a phone they stand in one column, and nothing scrolls sideways. The cards in a row have the same height, and every text stays inside its card, however long it is, without a scroll bar in the card.",
           "Step 2, the API: show the sightings from `fetchSightings()` in `src/api.ts` instead. Send one request when the page loads and one for each click on `Try again`. While a request runs, show `Loading sightings`, no cards and no error. When a request fails, show `Could not load sightings`, a button `Try again` and no cards. When the message changes, a screen reader announces the new one."
         ],
         "expectedBehavior": [

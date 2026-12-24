@@ -12187,7 +12187,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-feed-card-grid-waiting',
       title: 'Follow the first request',
-      why: buildProgressAwareWhy(snapshot, 'This check reads the page before the first answer, right after the failure, and again a second later. It looks for the messages, for cards, for a live region around the failure and for the number of requests.'),
+      why: buildProgressAwareWhy(snapshot, 'This check reads the page before the first answer, right after the failure, and again a second later. It looks for the messages and for cards, counts the requests, and checks that a screen reader announces the failure.'),
       actions: [
         'Run the preview again and write down what the page shows from the start until the failure.',
         'Look at the line that counts the requests, right after the failure and some seconds later.',
@@ -12211,7 +12211,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Bring the cards on the screen and compare the first one with the example under Expected behavior.',
         'Find two sightings from the same day. Does the later one come first?',
         'Inspect a time element in the browser, and compare its text and its dateTime with createdAt.',
-        'Make one text in the given data five times as long. Can you still read all of it?',
+        'Make one text in the given data five times as long. Can you read all of it without scrolling inside the card?',
       ],
       confidence: 0.78,
     }),
