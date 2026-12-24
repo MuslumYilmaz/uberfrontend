@@ -2143,7 +2143,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'frontend-system-design',
             stage: 'Frontend system design',
             kinds: ['design'],
-            note: 'Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.',
+            note: "Officially a design compared with other approaches; image sites in 2024, a component's API in 2021.",
           },
           { id: 'algorithm-round', stage: 'Algorithm round', kinds: ['coding'] },
           {

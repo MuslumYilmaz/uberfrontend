@@ -3,7 +3,7 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
 /**
  * ElevenLabs frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the prompts here are the answer guides of ten of them. The sources are public,
- * candidate-sourced pages on Taro, Aced and PracHub and a question bank ElevenLabs candidates add to on Aced. Nothing
+ * candidate-sourced pages, mostly on Taro, Aced and PracHub, and the question bank candidates add to on Aced. Nothing
  * here is a leaked, confirmed or official ElevenLabs question, and the accounts cannot establish a fixed loop.
  */
 const ELEVENLABS_BANK_URL = 'https://www.aced.io/guides/elevenlabs-software-engineer-interview/questions';
@@ -50,7 +50,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public ElevenLabs prep guide',
     subtitle:
-      'Accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, an hour-long round with an engineer, a product or design round and a final conversation with the CTO or a founder. Below: how each round runs, and the {questions} questions those candidates reported. The first question is open to every reader with its answer guide, as is every question without one; the other answer guides come with Premium.',
+      'Accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, an hour-long round with an engineer, a product or design round and a final conversation with the CTO or a founder. Below: how each round runs, and the {questions} questions those candidates reported. The first question is open to every reader with its answer guide; most of the others, and their answer guides, come with Premium.',
     caveat:
       'Most accounts come from Taro and a prep site and describe full-stack or general software engineering loops; none is for a purely frontend title, and the assessment\'s shape varies from loop to loop.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2024–2026', 'Full practice set requires Premium'],
@@ -68,7 +68,7 @@ export const ELEVENLABS_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'What the accounts settle, what they leave open, and what to ask',
     paragraphs: [
-      'Every account used here is a candidate\'s own report of a loop from 2024 to 2026, published on Taro or on two prep sites (one of them marks its account as curated and edited), and ElevenLabs candidates fill the question bank of a prep site. Most loops were full-stack or general software engineering; no account is for a purely frontend title. Together they show which rounds and questions some loops had, but rarely how a question was worded, which format runs this year or how a particular team interviews.',
+      'Every account used here is a candidate\'s own report of a loop from 2024 to 2026, most of them published on Taro or on two prep sites (one of the two marks its account as curated and edited), and ElevenLabs candidates fill the question bank of a prep site. Most loops were full-stack or general software engineering; no account is for a purely frontend title. Together they show which rounds and questions some loops had, but rarely how a question was worded, which format runs this year or how a particular team interviews.',
       'Ask the recruiter which assessment you will get, what the live round is built on and whether AI tools are allowed; a 2025 Python round banned LLMs. The careers site lists the teams and roles, which helps with product context; its FAQ names only the usual steps (a pre-screen, virtual interviews, a hiring-manager conversation and a final round with a founder or Bar Raiser) and leaves the details to your recruiting partner.',
     ],
   },

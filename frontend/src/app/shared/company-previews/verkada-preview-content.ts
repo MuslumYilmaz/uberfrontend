@@ -2,11 +2,13 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Verkada frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its six locked rows. The guide
- * names no source (`sourceDisplay: 'year'`): the rows and rounds show the years their accounts give, and the method
- * note says how the questions were collected. The take-homes known only from solutions candidates published are
- * described in a decoder, in our own words, with no brief, data or design file. Open sections (decoders, FAQ, free
- * practice, plan days) name a locked row by its topic only and never link its practice task. Nothing here is a
+ * (company-interview-processes.ts), and the prompts here are the answer guides of six of its locked rows; the camera
+ * thumbnail row, added on 2026-12-24, links its exercise and has no guide. The guide names no source
+ * (`sourceDisplay: 'year'`): the rows and rounds show the years their accounts give, and the method note says how the
+ * questions were collected. The other take-homes known only from solutions candidates published are described in a
+ * decoder, in our own words, with no brief, data or design file. Open sections (decoders, FAQ, free practice, plan
+ * days) name a locked row by its topic only and never link its practice task. One exception: the free practice list has
+ * linked the virtualized list since before the thumbnail row, and the browser tests expect it there. Nothing here is a
  * leaked, confirmed or official Verkada question.
  */
 export const VERKADA_PREVIEW_TITLE = 'Verkada Frontend Interview Questions: {#questions} Reported + Prep Guide';
@@ -15,7 +17,7 @@ export const VERKADA_PREVIEW_DESCRIPTION =
   'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and {#questions} reported questions.';
 export const VERKADA_PREVIEW_CANONICAL_PATH = '/companies/verkada/preview';
 export const VERKADA_PREVIEW_TRUST_NOTE =
-  "Each row traces to a candidate's own account of a Verkada loop or, when the row says so, to a question bank. We retell every account in our own words without adding to it. Nothing here is leaked, Verkada has confirmed nothing, and the answer guides are written by FrontendAtlas. Most accounts cover a single round, so a row tells you what one candidate met in one year.";
+  "Each row traces to a candidate's own account of a Verkada loop, to take-home solutions that candidates published or, when the row says so, to a question bank. We retell every account in our own words without adding to it. Nothing here is leaked, Verkada has confirmed nothing, and the answer guides are written by FrontendAtlas. Most accounts cover a single round, so a row tells you what one candidate met in one year.";
 
 export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'verkada',
@@ -31,7 +33,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       'Frontend accounts from 2023 to 2026 describe a recruiter call, a live coding screen on video and an onsite at the San Mateo office, and most screens reported in 2025 asked for a video player built from still frames. Below the table sit {questions} reported questions; the ones that name only a topic are open.',
     caveat:
       'Most 2025 and 2026 accounts are short posts about one coding round. A senior onsite from 2025 is described by its topics only, and the newest to describe a task is from 2024. No intern or new-grad frontend account could be read, and the take-homes that candidates published solutions for end in 2024.',
-    chips: ['{#questions} reported questions', '{#reports} public reports, 2019–2026', 'Full practice set requires Premium'],
+    chips: ['{#questions} reported questions', '{#reports} public reports, 2018–2026', 'Full practice set requires Premium'],
   },
   studyPriorities: {
     kicker: 'Study priorities',
@@ -46,7 +48,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked November 2026',
     title: 'Short posts, one round each: how far the Verkada evidence goes',
     paragraphs: [
-      'Behind the rows are {reports} public reports. Short forum posts from 2025 and 2026 each describe one coding round; interview-experience pages from 2019 to 2025 give the shape of a loop and a question or two; a 2025 thread asks what the algorithm round of a frontend onsite holds; and a 2021 blog post on a backend loop for a full-time role supplies the culture questions. Three rows rest on question banks alone and say so, and no account of an intern or new-grad frontend loop could be read.',
+      'Behind the rows are {reports} public reports. Short forum posts from 2025 and 2026 each describe one coding round; interview-experience pages from 2019 to 2025 give the shape of a loop and a question or two; solutions published in 2018 and 2021 show an older take-home; a 2025 thread asks what the algorithm round of a frontend onsite holds; and a 2021 blog post on a backend loop for a full-time role supplies the culture questions. Three rows rest on question banks alone and say so, and no account of an intern or new-grad frontend loop could be read.',
       "Verkada's careers page lists four stages, and its candidate privacy policy says interviews may be recorded and analysed with AI tools that support human decisions and make no hiring decision. Those {official} pages are what Verkada itself says, and neither says whether candidates may use AI tools. The eight frontend and UI postings read in November 2026 are all in San Mateo, and five of them say the work is onsite. Three things only the recruiter can settle: how many rounds your team holds, whether one is an algorithm round, and whether any part is a take-home or a coding session on your own machine.",
     ],
   },
@@ -155,7 +157,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: '2018 to 2021',
           value:
-            "A page that scrolls through about a month of camera thumbnails, one every 20 seconds, three per row in time order. Each image's address comes from its timestamp, with no list to fetch; several solutions kept only the rows near the viewport while the scroll height covered the whole month.",
+            'A long scrolling timeline of thumbnails from one camera. The locked take-home row in the list describes the task.',
         },
         {
           label: '2021',
@@ -171,7 +173,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           value: 'A React take-home with a week to work on it, for a candidate who came through a staffing agency. The account does not describe the task.',
         },
       ],
-      practiceLink: { label: 'Practise a list that keeps only the rows on screen', path: '/react/coding/react-virtualized-list-recycling' },
+      practiceLink: { label: 'Free: design a list that loads as you scroll', path: '/system-design/infinite-scroll-list' },
       processLink: { label: 'See the 2019 take-home in the reported process', fragment: 'verkada-interview-process-3-stage-take-home' },
     },
   ],
@@ -205,7 +207,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked Verkada questions',
     intro:
-      'Every locked row has an answer guide written by FrontendAtlas, not by Verkada. Each one links a practice task: five are coding tasks whose checks run against your code, with a reference solution to compare against, and one is a system design walkthrough.',
+      'Six of the locked rows have an answer guide written by FrontendAtlas, not by Verkada; the camera thumbnail take-home leads straight to its exercise. Each guide links a practice task: five are coding tasks whose checks run against your code, with a reference solution to compare against, and one is a system design walkthrough.',
     itemListName: 'Verkada frontend interview answer guides',
     items: [
       {
@@ -425,7 +427,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these real Verkada interview questions?',
         answer:
-          'Apart from three rows that only question banks list, and say so, each one comes from a candidate describing their own Verkada interview, retold in our words; Verkada has confirmed none of them, and none is leaked. Treat a row as one candidate\'s experience, not a script.',
+          'Apart from three rows that only question banks list, and say so, each one comes from a candidate describing their own Verkada interview or, for one older take-home, from solutions that candidates published, retold in our words; Verkada has confirmed none of them, and none is leaked. Treat a row as one candidate\'s experience, not a script.',
       },
       {
         question: 'Does Verkada ask LeetCode questions in frontend interviews?',
@@ -492,7 +494,7 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       },
       {
         label: 'Virtualized list: 10,000 rows, twenty nodes',
-        description: 'The idea behind several solutions to the older scrolling-timeline take-home: only the rows on screen exist in the page.',
+        description: 'Ten thousand rows drawn with about twenty nodes: a window that follows the scroll position, and a jump to any row.',
         path: '/react/coding/react-virtualized-list-recycling',
       },
       {
@@ -506,14 +508,14 @@ export const VERKADA_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Method',
     title: 'How we collected these questions',
     paragraphs: [
-      'We read public, first-person interview reports that candidates posted on interview-experience sites, discussion forums and personal blogs, and public code repositories where candidates shared their own solutions to take-homes and assessments. A question is listed when a report describes it well enough to practise. Summaries on prep sites confirm a report but do not replace one, except for the three questions that rest on them alone, which are marked as listed in a question bank.',
+      'We read public, first-person interview reports that candidates posted on interview-experience sites, discussion forums and personal blogs, and public code repositories where candidates shared their own solutions to take-homes and assessments. A question is listed when a report or a published solution describes it well enough to practise. Summaries on prep sites confirm a report but do not replace one, except for the three questions that rest on them alone, which are marked as listed in a question bank.',
       "Every question is in our own words, and take-homes are described from what candidates published, with our own data and wording; we never copy a company's brief, data or design files. The year beside a question is the year it was reported; for a forum post, the year it was posted. We also read Verkada's careers page, its candidate privacy policy and its frontend postings. Teams and levels vary, so treat this as what candidates reported, not as a fixed script.",
     ],
   },
   cta: {
     kicker: 'Full company practice',
     title: 'Continue with the full Verkada practice set',
-    copy: 'Premium opens each locked Verkada row with its answer guide, and the frame player, its controller, the design-spec screen and grid selection as tasks with checks and reference solutions.',
+    copy: 'Premium opens each locked Verkada row and its answer guide where it has one, and the frame player, its controller, the design-spec screen and grid selection as tasks with checks and reference solutions.',
     buttonLabel: 'Unlock the full Verkada practice set',
     src: 'company_preview_verkada',
   },

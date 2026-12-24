@@ -4,9 +4,9 @@ import type { AuthoredCompanyPreview } from '../../shared/company-previews/autho
  * xAI (now SpaceXSI) frontend interview guide. The reported questions live with the process table
  * (company-interview-processes.ts); the one prompt here is the answer guide of the open question, the chat
  * interface from the London account on Taro (August 2025). The frontend rounds come from closed official
- * postings (March 2025 to February 2026); the other questions come from a Specialist account on Taro and two
- * frontend posts on FrontendLead, and the behavioural ones mostly from general software-engineer accounts on Aced and
- * Taro. Nothing here is a leaked, confirmed or official xAI
+ * postings (March 2025 to February 2026); the other questions come from a Specialist account on Taro, two
+ * frontend posts on FrontendLead and, since 2026-12-24, a candidate's published solution, and the behavioural ones
+ * mostly from general software-engineer accounts on Aced and Taro. Nothing here is a leaked, confirmed or official xAI
  * question, and closed postings plus a few accounts cannot establish the current loop.
  */
 const XAI_LONDON_REPORT_URL =
@@ -35,7 +35,7 @@ export const XAI_PREVIEW_DESCRIPTION =
   'Prepare for an xAI (SpaceXSI) frontend interview with {#questions} reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.';
 export const XAI_PREVIEW_CANONICAL_PATH = '/companies/xai/preview';
 export const XAI_PREVIEW_TRUST_NOTE =
-  'The questions come from candidates\' public pages on Taro, a prep site and a candidate forum and are given in our words, not leaked, confirmed or official xAI questions; the answer guide is our own. The frontend rounds rest on closed postings and one London account, and what the engineers running your process tell you outranks both.';
+  'The questions come from candidates\' public pages on Taro, a prep site and a candidate forum, and in one case from a published solution. They are given in our words, not leaked, confirmed or official xAI questions; the answer guide is our own. The frontend rounds rest on closed postings and one London account, and what the engineers running your process tell you outranks both.';
 
 export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   slug: 'xai',
@@ -50,7 +50,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     subtitle:
       'Closed xAI postings from 2025 to early 2026 describe a 15-minute screen, a small React app written in TypeScript, a UI rebuilt from a screenshot in HTML and CSS and a last stage with the team or a founding engineer; the London postings say every interview runs on Google Meet. Under the table are the {questions} questions candidates reported; the first, a chat interface built in React while an engineer reviews the code, is open.',
     caveat:
-      'xAI merged into SpaceX (the merger closed on 2 February 2026), rebranded as SpaceXAI in July 2026 and as SpaceXSI in October 2026, with SpaceXAI LLC as the legal entity; on 21 October 2026 the job board still lived at the xai slug. Every frontend posting that described a loop had been removed by 25 February 2026, most of them in January and February 2026, and three candidate accounts come from frontend roles, two of them short forum posts.',
+      'xAI merged into SpaceX (the merger closed on 2 February 2026), rebranded as SpaceXAI in July 2026 and as SpaceXSI in October 2026, with SpaceXAI LLC as the legal entity; on 21 October 2026 the job board still lived at the xai slug. Every frontend posting that described a loop had been removed by 25 February 2026, most of them in January and February 2026, and three candidate accounts come from frontend roles, two of them short forum posts; a published solution to a frontend assessment adds one more question.',
     chips: ['{#questions} reported questions', 'React, TypeScript, HTML/CSS, Tailwind', 'Full practice set requires Premium'],
   },
   studyPriorities: {
@@ -65,7 +65,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked October 2026',
     title: 'What closed postings and a few accounts can show, and what to ask your interviewers',
     paragraphs: [
-      '{sources} public pages stand behind this guide, all listed under Sources. The frontend rounds come from closed official postings for London and Bay Area roles between March 2025 and February 2026, and from one Frontend Engineer account on Taro (August 2025) with a 15-minute phone interview and an hour of pair coding on a chat interface in React. Two short posts by frontend candidates on a candidate forum, from October and December 2025, add a stopwatch build, the flag of Iceland in CSS, an output question on object keys and a project question. The other questions come from a "Software Engineer Specialist" account with JavaScript and React interviews after a CodeSignal assessment; the behavioural questions also draw on general software-engineer accounts on Taro and a prep site from 2025, none of them a frontend loop.',
+      '{sources} public pages stand behind this guide, all listed under Sources. The frontend rounds come from closed official postings for London and Bay Area roles between March 2025 and February 2026, and from one Frontend Engineer account on Taro (August 2025) with a 15-minute phone interview and an hour of pair coding on a chat interface in React. Two short posts by frontend candidates on a candidate forum, from October and December 2025, add a stopwatch build, the flag of Iceland in CSS, an output question on object keys and a project question. A solution one candidate published in February 2025 as an xAI frontend assessment adds an employee dashboard in four levels, a task other companies may share. The other questions come from a "Software Engineer Specialist" account with JavaScript and React interviews after a CodeSignal assessment; the behavioural questions also draw on general software-engineer accounts on Taro and a prep site from 2025, none of them a frontend loop.',
       'Every posting with a loop is closed, so the table is a record of 2025 and early 2026, not of the merged company: on 21 October 2026 the job board at the xai slug listed one frontend-titled opening and no engineering posting with an interview section. The careers page says engineers rather than recruiters evaluate applications; ask whoever contacts you which of these rounds your team still runs, whether the CSS round expects Tailwind and whether AI tools are allowed.',
     ],
   },
@@ -155,7 +155,7 @@ export const XAI_COMPANY_PREVIEW: AuthoredCompanyPreview = {
       {
         question: 'Are these the real xAI questions?',
         answer:
-          'They are questions candidates reported on Taro, a prep site and a candidate forum, given here in our words, not leaked or confirmed xAI questions. The React, JavaScript and CSS ones come from a London frontend loop, a senior frontend round posted on a candidate forum and a Specialist loop, the behavioural ones mostly from general software-engineer loops; the closed postings describe rounds, not questions. The answer guide and the practice tasks are FrontendAtlas\'s own.',
+          'They are questions candidates reported on Taro, a prep site and a candidate forum, plus one known from a candidate\'s published solution, all given here in our words, not leaked or confirmed xAI questions. The other React, JavaScript and CSS ones come from a London frontend loop, a senior frontend round posted on a candidate forum and a Specialist loop, the behavioural ones mostly from general software-engineer loops; the closed postings describe rounds, not questions. The answer guide and the practice tasks are FrontendAtlas\'s own.',
       },
       {
         question: 'Is xAI still called xAI?',

@@ -89,7 +89,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {
@@ -123,7 +123,7 @@
             "title": "Implement lodash-style flatten, map and reduce"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -443,7 +443,7 @@
           ],
           "round": "Final: take-home review",
           "set": {
-            "total": 28
+            "total": 33
           }
         },
         {
@@ -458,7 +458,7 @@
             }
           ],
           "set": {
-            "total": 18
+            "total": 28
           }
         }
       ],
@@ -565,7 +565,7 @@
             }
           ],
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {
@@ -593,7 +593,7 @@
           "reports": [],
           "round": "Technical screen",
           "set": {
-            "total": 28
+            "total": 29
           }
         },
         {
@@ -750,7 +750,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 28
+            "total": 29
           }
         },
         {
@@ -927,7 +927,7 @@
           ],
           "round": "Final: coding",
           "set": {
-            "total": 28
+            "total": 33
           }
         },
         {
@@ -1084,7 +1084,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 28
           }
         }
       ],
@@ -1760,7 +1760,7 @@
           ],
           "round": "JavaScript coding",
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -2239,7 +2239,7 @@
             }
           ],
           "set": {
-            "total": 10
+            "total": 12
           }
         }
       ],
@@ -2384,7 +2384,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -2656,7 +2656,7 @@
             }
           ],
           "set": {
-            "total": 10
+            "total": 12
           }
         }
       ],
@@ -2774,7 +2774,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -2985,7 +2985,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -3101,7 +3101,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 14
           }
         }
       ],
@@ -3286,7 +3286,7 @@
             }
           ],
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {
@@ -3382,7 +3382,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -3425,7 +3425,7 @@
             "title": "Mark re-recorded dubbing lines for review and roll the status up to the file"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -3466,7 +3466,7 @@
             "title": "Write the controller of a frame player as a small state machine"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -3500,7 +3500,7 @@
             "title": "Run async tasks in lanes by name, with cancel and clear"
           },
           "set": {
-            "total": 12
+            "total": 14
           }
         },
         {
@@ -3584,7 +3584,7 @@
             "title": "Add undo and redo to text edits"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -3596,22 +3596,28 @@
               "publisher": "Personal blog",
               "date": "2026-11",
               "note": "A technical interview asked for three methods of a given JavaScript TextEditor class, roughly write, delete and undo. This item practises the same text buffer and edit history and adds a cursor and redo."
+            },
+            {
+              "label": "Candidate",
+              "url": "https://www.glassdoor.com/Interview/ElevenLabs-Interview-E9081894-RVW106181722.htm",
+              "publisher": "Candidate",
+              "date": "2026-11"
             }
           ],
           "round": "Live technical round",
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
-      "reportCount": 7,
+      "reportCount": 8,
       "range": {
         "from": "2024-04",
         "to": "2026-11"
@@ -4024,7 +4030,7 @@
           "slug": "verkada",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -5128,7 +5134,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 19
+            "total": 21
           }
         }
       ],
@@ -5991,7 +5997,7 @@
           ],
           "round": "Coding assessment",
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -6236,7 +6242,7 @@
             "title": "Exchange rates as a graph"
           },
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -6272,7 +6278,7 @@
             "title": "A key-value store that can take back its writes"
           },
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -6308,7 +6314,7 @@
             "title": "Caching calls that have not finished yet"
           },
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -6398,7 +6404,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 28
           }
         }
       ],
@@ -6644,7 +6650,7 @@
           "slug": "zalando",
           "reports": [],
           "set": {
-            "total": 28
+            "total": 33
           }
         }
       ],
@@ -6719,7 +6725,7 @@
           ],
           "round": "Frontend coding",
           "set": {
-            "total": 18
+            "total": 28
           }
         }
       ],
@@ -6878,7 +6884,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -6940,7 +6946,7 @@
           ],
           "round": "Coding challenge",
           "set": {
-            "total": 28
+            "total": 33
           }
         },
         {
@@ -6986,7 +6992,7 @@
           ],
           "round": "Frontend coding",
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {
@@ -7377,7 +7383,7 @@
             "title": "Build a chat interface in React during a one-hour pairing session"
           },
           "set": {
-            "total": 7
+            "total": 8
           }
         },
         {
@@ -7392,7 +7398,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -7403,7 +7409,7 @@
             "title": "Server-Sent Events without duplicates"
           },
           "set": {
-            "total": 10
+            "total": 12
           }
         }
       ],
@@ -7433,7 +7439,7 @@
           "slug": "airbnb",
           "reports": [],
           "set": {
-            "total": 19
+            "total": 21
           }
         }
       ],
@@ -7549,7 +7555,7 @@
             "title": "Write a timer class, then build a React app around it"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -7669,7 +7675,7 @@
             }
           ],
           "set": {
-            "total": 7
+            "total": 8
           }
         },
         {
@@ -7684,7 +7690,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 11
+            "total": 12
           }
         },
         {
@@ -7699,7 +7705,7 @@
           ],
           "round": "Coding exercise",
           "set": {
-            "total": 12
+            "total": 14
           }
         },
         {
@@ -7718,7 +7724,7 @@
             "title": "Pacing a four-step list screen in one hour"
           },
           "set": {
-            "total": 28
+            "total": 29
           }
         },
         {
@@ -7733,7 +7739,7 @@
           ],
           "round": "Technical phone screen",
           "set": {
-            "total": 10
+            "total": 12
           }
         },
         {
@@ -7860,7 +7866,7 @@
             "title": "Fix a React bug in the CoderPad round, beside three other tasks"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8018,7 +8024,7 @@
             "title": "Build a file explorer from nested data in React"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -8032,7 +8038,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -8075,7 +8081,7 @@
             "title": "Build a component in plain JavaScript, then port it to a framework"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -8094,7 +8100,7 @@
             "title": "Build a menu component in React"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -8168,7 +8174,7 @@
             "title": "Synchronise audio playback with transcript highlighting"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8255,7 +8261,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 19
+            "total": 21
           }
         }
       ],
@@ -8417,7 +8423,7 @@
             "title": "Keep a React app fast with a large dataset"
           },
           "set": {
-            "total": 12
+            "total": 14
           }
         },
         {
@@ -8608,7 +8614,7 @@
             "title": "Wire a React component to a voice service you only know from its types"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8661,7 +8667,7 @@
             "title": "Play a video built from still frames without a second timer"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -8720,7 +8726,7 @@
             "title": "Build a screen from a design file against the clock"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         },
         {
@@ -8785,7 +8791,7 @@
             "title": "Select cells in a grid with the pointer and the keyboard"
           },
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -8832,7 +8838,7 @@
             "title": "Build a JSON viewer in React in stages, with a toggle on every object"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8879,7 +8885,7 @@
             "title": "Build a nested to-do list"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8920,7 +8926,7 @@
             "title": "Plan and defend a 3-hour take-home"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8983,7 +8989,7 @@
             }
           ],
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -9038,7 +9044,7 @@
           "slug": "doordash",
           "reports": [],
           "set": {
-            "total": 10
+            "total": 12
           }
         },
         {
@@ -9455,14 +9461,14 @@
             "title": "Product cards from a REST API, typed and priced"
           },
           "set": {
-            "total": 10
+            "total": 12
           }
         },
         {
           "slug": "verkada",
           "reports": [],
           "set": {
-            "total": 11
+            "total": 12
           }
         }
       ],
@@ -9522,7 +9528,7 @@
             }
           ],
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {
@@ -9536,7 +9542,7 @@
           "slug": "rippling",
           "reports": [],
           "set": {
-            "total": 28
+            "total": 29
           }
         },
         {
@@ -9721,7 +9727,7 @@
             "title": "When the form works and the round still fails"
           },
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -9762,7 +9768,7 @@
             "title": "From Load more to an observer, with no listener added"
           },
           "set": {
-            "total": 28
+            "total": 29
           }
         }
       ],
@@ -9809,7 +9815,7 @@
             "title": "The 45-minute slider screen"
           },
           "set": {
-            "total": 10
+            "total": 12
           }
         }
       ],
@@ -9850,7 +9856,7 @@
             "title": "Rehearsing the AI-assisted session as a frontend engineer"
           },
           "set": {
-            "total": 10
+            "total": 12
           }
         }
       ],
@@ -10283,7 +10289,7 @@
             }
           ],
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {
@@ -10429,7 +10435,7 @@
           "slug": "airbnb",
           "reports": [],
           "set": {
-            "total": 19
+            "total": 21
           }
         }
       ],
@@ -10759,7 +10765,7 @@
             }
           ],
           "set": {
-            "total": 18
+            "total": 28
           }
         }
       ],
@@ -10871,7 +10877,7 @@
           "slug": "airbnb",
           "reports": [],
           "set": {
-            "total": 19
+            "total": 21
           }
         }
       ],
@@ -11095,7 +11101,7 @@
             }
           ],
           "set": {
-            "total": 7
+            "total": 8
           }
         },
         {
@@ -11153,7 +11159,7 @@
             }
           ],
           "set": {
-            "total": 7
+            "total": 8
           }
         },
         {
@@ -11161,7 +11167,7 @@
           "reports": [],
           "round": "Technical phone screen",
           "set": {
-            "total": 10
+            "total": 12
           }
         }
       ],
@@ -11231,7 +11237,7 @@
             }
           ],
           "set": {
-            "total": 7
+            "total": 8
           }
         }
       ],
@@ -11363,7 +11369,7 @@
           "slug": "booking-com",
           "reports": [],
           "set": {
-            "total": 18
+            "total": 28
           }
         },
         {

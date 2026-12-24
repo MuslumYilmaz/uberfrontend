@@ -5480,9 +5480,9 @@
       "signature": "UI coding round",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 28,
+      "sourceCount": 30,
       "promptCount": 0,
-      "questionCount": 19,
+      "questionCount": 21,
       "variants": [
         {
           "id": "main",
@@ -5809,7 +5809,7 @@
       "checkedAt": "2026-11-25",
       "sourceCount": 22,
       "promptCount": 7,
-      "questionCount": 12,
+      "questionCount": 14,
       "variants": [
         {
           "id": "singapore",
@@ -6974,7 +6974,7 @@
       "checkedAt": "2026-11-13",
       "sourceCount": 18,
       "promptCount": 5,
-      "questionCount": 12,
+      "questionCount": 13,
       "variants": [
         {
           "id": "us",
@@ -8773,9 +8773,9 @@
       "signature": "Fit interview",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 34,
+      "sourceCount": 42,
       "promptCount": 0,
-      "questionCount": 18,
+      "questionCount": 28,
       "variants": [
         {
           "id": "main",
@@ -12595,9 +12595,9 @@
         "Door Dash"
       ],
       "checkedAt": "2026-12-15",
-      "sourceCount": 32,
+      "sourceCount": 36,
       "promptCount": 11,
-      "questionCount": 10,
+      "questionCount": 12,
       "variants": [
         {
           "id": "main",
@@ -12863,9 +12863,9 @@
       "signature": "Timed coding assessment",
       "framework": "react",
       "checkedAt": "2026-11-21",
-      "sourceCount": 24,
+      "sourceCount": 25,
       "promptCount": 10,
-      "questionCount": 12,
+      "questionCount": 13,
       "variants": [
         {
           "id": "main",
@@ -12877,7 +12877,7 @@
             ],
             "who": "senior, full-stack and frontend-leaning candidates"
           },
-          "sourceCount": 20,
+          "sourceCount": 21,
           "newestReport": "2026-11",
           "rounds": [
             {
@@ -12958,7 +12958,7 @@
                   "date": "2026-11"
                 }
               ],
-              "moreSources": 10
+              "moreSources": 11
             },
             {
               "id": "product-or-design-round",
@@ -15925,9 +15925,9 @@
       "signature": "AI-enabled coding",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 51,
+      "sourceCount": 53,
       "promptCount": 10,
-      "questionCount": 12,
+      "questionCount": 13,
       "variants": [
         {
           "id": "frontend",
@@ -16496,7 +16496,7 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 22,
+      "sourceCount": 23,
       "promptCount": 0,
       "questionCount": 15,
       "variants": [
@@ -16959,7 +16959,7 @@
       "checkedAt": "2026-12-15",
       "sourceCount": 26,
       "promptCount": 10,
-      "questionCount": 28,
+      "questionCount": 29,
       "variants": [
         {
           "id": "main",
@@ -17045,9 +17045,13 @@
               "kinds": [
                 "design"
               ],
-              "note": "Officially a design compared with other approaches; frontend accounts from 2024 describe image sites.",
+              "note": "Officially a design compared with other approaches; image sites in 2024, a component's API in 2021.",
+              "focus": [
+                "ui"
+              ],
               "sources": [],
               "years": [
+                "2021",
                 "2024"
               ]
             },
@@ -19767,9 +19771,9 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 30,
+      "sourceCount": 32,
       "promptCount": 6,
-      "questionCount": 11,
+      "questionCount": 12,
       "variants": [
         {
           "id": "frontend",
@@ -21205,9 +21209,9 @@
         "x.ai"
       ],
       "checkedAt": "2026-10-21",
-      "sourceCount": 20,
+      "sourceCount": 21,
       "promptCount": 1,
-      "questionCount": 7,
+      "questionCount": 8,
       "variants": [
         {
           "id": "main",
@@ -21517,14 +21521,14 @@
       "signature": "Take-home review",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 9,
+      "sourceCount": 11,
       "promptCount": 0,
-      "questionCount": 28,
+      "questionCount": 33,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, Berlin",
-          "sourceCount": 9,
+          "sourceCount": 11,
           "newestReport": "2024-07",
           "rounds": [
             {
@@ -21570,7 +21574,7 @@
                   "date": "2022-02"
                 }
               ],
-              "moreSources": 4
+              "moreSources": 5
             },
             {
               "id": "hiring-manager",
@@ -21674,7 +21678,7 @@
                   "date": "2021-02"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "final-system-design",

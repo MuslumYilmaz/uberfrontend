@@ -2,13 +2,14 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * DoorDash frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of its seven locked headline rows and of four
- * locked question-bank rows, one prompt per row. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the
- * method note says how the questions were collected. The research record is docs/references/company-questions/doordash.md
- * (its page package of 2026-12-16). Rows that rest only on a question bank, the entry-level row and the general-loop
- * algorithm rows follow the headline rows in groups of their own, outside the count. Open sections (decoders, FAQ, free
- * practice, plan intro) name a locked row by its topic only and never link its practice task. Nothing here is a leaked,
- * confirmed or official DoorDash question.
+ * (company-interview-processes.ts), and the prompts here are the answer guides of seven of its nine locked headline
+ * rows and of four locked question-bank rows, one prompt per row. The two rows on the candidate's own take-home, added
+ * on 2026-12-24, link their exercise and have no guide. The guide names no source (`sourceDisplay: 'year'`): rows and
+ * rounds show the years their accounts give, and the method note says how the questions were collected. The research
+ * record is docs/references/company-questions/doordash.md (its page package of 2026-12-16). Rows that rest only on a
+ * question bank, the entry-level row and the general-loop algorithm rows follow the headline rows in groups of their
+ * own, outside the count. Open sections (decoders, FAQ, free practice, plan intro) name a locked row by its topic only
+ * and never link its practice task. Nothing here is a leaked, confirmed or official DoorDash question.
  */
 export const DOORDASH_PREVIEW_TITLE = 'DoorDash Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const DOORDASH_PREVIEW_H1 = 'DoorDash Frontend Interview Questions';
@@ -47,9 +48,9 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Source boundary · checked December 2026',
     title: 'Mostly second-hand, one full-stack account: how far the DoorDash evidence goes',
     paragraphs: [
-      'The DoorDash evidence is {reports} public reports: forum posts written before and after a loop, a review of a 2017 loop, tips candidates left on a community page, a newsletter\'s account, write-ups that question banks keep, and their task lists. Only a handful come from frontend-titled loops, and the one full first-hand account of a recent loop is a full-stack one. Rows that rest only on a question bank, the entry-level row and the general-loop algorithm rows sit in groups after the headline rows and outside their count, and the behavioural questions come from full-stack and general loops.',
+      'The DoorDash evidence is {reports} public reports: forum posts written before and after a loop, reviews of loops from 2017 to 2021, a take-home one candidate published in 2017, tips candidates left on a community page, a newsletter\'s account, write-ups that question banks keep, and their task lists. About a third come from frontend-titled loops, and the one full first-hand account of a recent loop is a full-stack one. Rows that rest only on a question bank, the entry-level row and the general-loop algorithm rows sit in groups after the headline rows and outside their count, and the behavioural questions come from full-stack and general loops.',
       "DoorDash's own pages, {official} of them, give the web screen guide, a 2021 preparation post, the 2026 post on the AI-assisted session, the 2025 rules on AI in interviews, and the operating principles. The screen guide carries no date and may predate the newer rounds. The 2021 post also links an example coding question, the time spent in each room worked out from enter and exit events; no candidate account reports it, so it is not a row here.",
-      'From 2017 to 2021 candidates published a chat-app take-home built against a mock API in any framework, and the 2021 post describes a coding round in which you add or change a feature in the app you built, as a 2017 onsite did. No take-home is reported after 2021.',
+      'From 2017 to 2021 candidates published a chat-app take-home built against a mock API in any framework, and the onsite of those years came back to the app. No take-home is reported after 2021, so the rows about your own app matter only if your loop starts with one.',
     ],
   },
   roundSpotlights: [
@@ -223,7 +224,7 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked DoorDash questions',
     intro:
-      'Each locked headline row has an answer guide that FrontendAtlas wrote, not DoorDash, with a practice task to finish on, and so do the four locked tasks that only a question bank lists; their guides come last. Seven of the eleven tasks test your code against checks and include our reference solution, three are system design walkthroughs and one is a written concept answer. The two slider guides share a task, which covers the screen and the onsite.',
+      'Seven of the locked headline rows have an answer guide that FrontendAtlas wrote, not DoorDash, with a practice task to finish on, and so do the four locked tasks that only a question bank lists; their guides come last. The two rows about your own take-home lead straight to a practice page. Seven of the eleven tasks test your code against checks and include our reference solution, three are system design walkthroughs and one is a written concept answer. The two slider guides share a task, which covers the screen and the onsite.',
     itemListName: 'DoorDash frontend interview answer guides',
     items: [
       {
@@ -650,7 +651,7 @@ export const DOORDASH_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Method',
     title: 'How we collected these questions',
     paragraphs: [
-      "DoorDash's frontend loop is mostly described second-hand, so we read widely: posts candidates wrote before and after their rounds, tips left on a community page, write-ups and task lists in question banks, and DoorDash's own preparation pages and engineering posts. A row stands for one task, and a row that rests only on a question bank says so in its text and sits in a group of its own.",
+      "DoorDash's frontend loop is mostly described second-hand, so we read widely: posts candidates wrote before and after their rounds, reviews of older loops, tips left on a community page, write-ups and task lists in question banks, and DoorDash's own preparation pages and engineering posts. A row stands for one task, and a row that rests only on a question bank says so in its text and sits in a group of its own.",
       "Rows show the years of their accounts instead of where they came from. The question-bank rows, the entry-level row and the general-loop algorithm questions sit apart from the count, and the behavioural drill says which loops its questions come from. Everything is in our own words; no candidate's code, no starter and no DoorDash material is reproduced.",
     ],
   },

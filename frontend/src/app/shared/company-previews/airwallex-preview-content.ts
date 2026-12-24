@@ -2,13 +2,15 @@ import type { AuthoredCompanyPreview } from './authored-company-preview.model';
 
 /**
  * Airwallex frontend interview guide. The reported questions live with the process table
- * (company-interview-processes.ts), and the prompts here are the answer guides of seven of its locked rows; the two
- * added on 2026-12-23, the receipt page and base components, link their exercise and have no guide. The guide names no
- * source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts give, and the method note says how the
- * questions were collected. The take-home known from candidates' published solutions and a 2021 candidate's notes
- * from mainland China are described in decoders, in our own words, with no brief, brand or repository. Open sections
- * (decoders, FAQ, free practice, plan days) name a locked row by its topic only and never link its free practice task.
- * Nothing here is a leaked or confirmed Airwallex question.
+ * (company-interview-processes.ts), and the prompts here are the answer guides of seven of its locked rows; the receipt
+ * page and base components, added on 2026-12-23, and micro-frontends, added on 2026-12-24, link their exercise and
+ * have no guide. The guide names no source (`sourceDisplay: 'year'`): rows and rounds show the years their accounts
+ * give, and the method note says how the questions were collected. The take-home known from candidates' published
+ * solutions and a 2021 candidate's notes from mainland China are described in decoders, in our own words, with no
+ * brief, brand or repository. Open sections (decoders, FAQ, free practice, plan days) name a locked row by its topic
+ * only and never link its free practice task. One exception: the free practice list has linked the module federation
+ * page since before the micro-frontends row, and the browser tests expect it there. Nothing here is a leaked or
+ * confirmed Airwallex question.
  */
 export const AIRWALLEX_PREVIEW_TITLE = 'Airwallex Frontend Interview Questions: {#questions} Reported + Prep Guide';
 export const AIRWALLEX_PREVIEW_H1 = 'Airwallex Frontend Interview Questions';
@@ -29,7 +31,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
   hero: {
     kicker: 'Public Airwallex prep guide',
     subtitle:
-      "Airwallex's 2022 hiring post sets a 60-minute tech screen, a take-home or live coding, a design and problem-solving interview and a final with a senior leader, and a 2026 post says its interviews now test working with AI. Frontend accounts from Singapore and Australia add live React tasks, a take-home review panel and project deep dives. {questions} reported questions sit below the table: a data task, a tree traversal and a comparison of class and function components are open, and the React tasks, the take-home with its review and the 2026 online assessments are locked.",
+      "Airwallex's 2022 hiring post sets a 60-minute tech screen, a take-home or live coding, a design and problem-solving interview and a final with a senior leader, and a 2026 post says its interviews now test working with AI. Frontend accounts from Singapore and Australia add live React tasks, a take-home review panel and project deep dives. {questions} reported questions sit below the table: a data task, a tree traversal, class and function components and webpack are open, and the React tasks, the take-home with its review and the 2026 online assessments are locked.",
     caveat:
       'No frontend account describes an AI round yet, no frontend account from the United States goes past an HR call, and the newest frontend loop, a curated 2026 account, stops after two online assessments, where the candidate withdrew. We found no published solution of the long-running take-home after April 2025.',
     chips: ['{#questions} reported questions', '{#reports} public reports, 2019–2026', 'Full practice set requires Premium'],
@@ -133,11 +135,11 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
         {
           label: 'Round one',
           value:
-            'What React 17 changed; whether class and function components differ in memory and performance; how webpack works, whether you have written a loader or a plugin, and how you would optimise performance; and micro-frontends, where the candidate guessed the interviewer wanted to hear how several apps share common libraries.',
+            'What React 17 changed; class components against function components; webpack; and micro-frontends. All but the React 17 question have a row in the list.',
         },
         {
           label: 'Round two',
-          value: 'Your projects; how you think about designing base components; micro-frontends again, with single-spa; questions related to security; and, asked in English, a mistake you made and how you fixed it.',
+          value: 'Your projects; how you think about designing base components; micro-frontends again; questions related to security; and, asked in English, a mistake you made and how you fixed it.',
         },
         {
           label: 'Language',
@@ -148,7 +150,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
           value: "One candidate's notes, with the place inferred and no interview date given. Airwallex's 2026 frontend postings still name micro-frontends and single-spa, but this loop may be historical.",
         },
       ],
-      practiceLink: { label: 'Free: code splitting and module federation in React', path: '/react/trivia/react-code-splitting-module-federation' },
+      practiceLink: { label: 'Free: webpack 4 to 5, and Vite', path: '/javascript/trivia/js-webpack-5-vs-4-and-vite' },
     },
   ],
   roleLenses: {
@@ -180,7 +182,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Answer guides',
     title: 'Answer guides for the locked Airwallex questions',
     intro:
-      'Seven of the locked rows have an answer guide by FrontendAtlas; none comes from Airwallex. The receipt page and the base components question lead straight to their exercise. Guides that link a coding task send you to checks that run against your code and a reference solution.',
+      'Seven of the locked rows have an answer guide by FrontendAtlas; none comes from Airwallex. The receipt page and the questions on base components and micro-frontends lead straight to their exercise. Guides that link a coding task send you to checks that run against your code and a reference solution.',
     itemListName: 'Airwallex frontend interview answer guides',
     items: [
       {
@@ -488,7 +490,7 @@ export const AIRWALLEX_COMPANY_PREVIEW: AuthoredCompanyPreview = {
     kicker: 'Method',
     title: 'How we collected these questions',
     paragraphs: [
-      "We read first-person interview reports that candidates published on interview-review sites and community forums, interview notes candidates shared publicly, and Airwallex's careers posts and job postings, up to 25 November 2026; three rows joined on 23 December. A question is listed once with the years it was reported. Frontend questions stay, with the general ones frontend candidates also meet, such as algorithms, behavioural questions and take-home reviews; backend-only topics such as database design are left out.",
+      "We read first-person interview reports that candidates published on interview-review sites and community forums, interview notes candidates shared publicly, and Airwallex's careers posts and job postings, up to 25 November 2026; three rows joined on 23 December and two on 24 December. A question is listed once with the years it was reported. Frontend questions stay, with the general ones frontend candidates also meet, such as algorithms, behavioural questions and take-home reviews; backend-only topics such as database design are left out.",
       'A take-home whose brief is known only from the solutions candidates published is described in our own words, without the brief\'s wording or brand, and a single curated account backs two rows, which say so. Rounds vary by office, team and year, so practise each row as one candidate\'s report.',
     ],
   },

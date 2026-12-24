@@ -114,7 +114,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 12 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 13 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [
@@ -340,7 +340,7 @@ const AUTHORED_GUIDE_SMOKE = [
     route: '/companies/xai/preview',
     title: 'xAI (now SpaceXSI) Frontend Interview Questions and Process Guide',
     description:
-      'Prepare for an xAI (SpaceXSI) frontend interview with 7 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
+      'Prepare for an xAI (SpaceXSI) frontend interview with 8 reported questions and the rounds from public postings and reports: chat UI, TS app, CSS screenshot.',
     h1: 'xAI (now SpaceXSI) Frontend Interview Questions',
     kicker: 'Public xAI prep guide',
     headings: [
@@ -453,9 +453,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Anduril',
     route: '/companies/anduril/preview',
-    title: 'Anduril Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'Anduril Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Prepare for an Anduril frontend interview with 12 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
+      'Prepare for an Anduril frontend interview with 13 reported questions from public reports: the file explorer screen, two coding rounds, design, behavioral.',
     h1: 'Anduril Frontend Interview Questions',
     kicker: 'Public Anduril prep guide',
     headings: [
@@ -653,9 +653,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Verkada',
     route: '/companies/verkada/preview',
-    title: 'Verkada Frontend Interview Questions: 11 Reported + Prep Guide',
+    title: 'Verkada Frontend Interview Questions: 12 Reported + Prep Guide',
     description:
-      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 11 reported questions.',
+      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 12 reported questions.',
     h1: 'Verkada Frontend Interview Questions',
     kicker: 'Public Verkada prep guide',
     headings: [
@@ -709,9 +709,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Rippling',
     route: '/companies/rippling/preview',
-    title: 'Rippling Frontend Interview Questions: 28 Reported + Prep Guide',
+    title: 'Rippling Frontend Interview Questions: 29 Reported + Prep Guide',
     description:
-      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 28 reported questions.',
+      'Rippling frontend interview: a React list that grows into infinite scroll, a form built from a data schema, image-site design and 29 reported questions.',
     h1: 'Rippling Frontend Interview Questions',
     kicker: 'Public Rippling prep guide',
     headings: [
@@ -737,9 +737,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'DoorDash',
     route: '/companies/doordash/preview',
-    title: 'DoorDash Frontend Interview Questions: 10 Reported + Prep Guide',
+    title: 'DoorDash Frontend Interview Questions: 12 Reported + Prep Guide',
     description:
-      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 10 reported questions.',
+      'DoorDash frontend interview: a 45-minute slider screen, the onsite that extends it, the AI-assisted working session and 12 reported questions.',
     h1: 'DoorDash Frontend Interview Questions',
     kicker: 'Public DoorDash prep guide',
     headings: [
@@ -793,9 +793,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Notion',
     route: '/companies/notion/preview',
-    title: 'Notion Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and 12 reported questions.',
+      'Notion frontend interview: a React screen on CodeSignal, an AI-enabled coding round, the intern take-home and 13 reported questions.',
     h1: 'Notion Frontend Interview Questions',
     kicker: 'Public Notion prep guide',
     headings: [
@@ -821,9 +821,9 @@ const AUTHORED_GUIDE_SMOKE = [
   {
     label: 'Airwallex',
     route: '/companies/airwallex/preview',
-    title: 'Airwallex Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'Airwallex Frontend Interview Questions: 14 Reported + Prep Guide',
     description:
-      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 12 reported questions.',
+      'Airwallex frontend interview: live React tasks, a take-home with a review panel, AI in its 2026 interviews and 14 reported questions.',
     h1: 'Airwallex Frontend Interview Questions',
     kicker: 'Public Airwallex prep guide',
     headings: [
