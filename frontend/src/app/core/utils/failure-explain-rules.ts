@@ -12094,7 +12094,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 110,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['both orders show every tool']),
+      anyFailingTestNameIncludes(snapshot, ['each show the right order']),
     buildHint: (snapshot) => ({
       ruleId: 'react-four-pull-requests-review-orders',
       title: 'Read the list again after every step',

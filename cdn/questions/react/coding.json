@@ -64305,7 +64305,7 @@
           "With `seat-picker` set to Off, all three passengers see `Seat given at check-in` and the summary says `Given at check-in`. Back on Server value, the seat buttons return and the request list has not grown."
         ],
         "implementationNotes": [
-          "The preview runs React 18 without StrictMode. Every run starts with an empty request list, and the first request for `bike-spaces` fails while later ones work.",
+          "The preview runs React 18 without StrictMode. It renders `App` and does not run `src/index.tsx`, so a provider goes into `src/App.tsx`. Every run starts with an empty request list, and the first request for `bike-spaces` fails while later ones work.",
           "Two details are up to you: what a place shows while a failed flag is asked for again, `fallback` or `placeholder`, and whether taking the override off a failed flag asks again or goes back to `fallback`.",
           "The checks open and close the trip summary, change the switches in the development panel, and read the page and the request list."
         ],
@@ -64538,7 +64538,7 @@
           },
           {
             "type": "wait",
-            "durationMs": 300
+            "durationMs": 1500
           },
           {
             "type": "expectCount",
@@ -64554,6 +64554,24 @@
             "selector": ".request[data-flag=\"bike-spaces\"]",
             "count": 2,
             "timeoutMs": 500
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".summary",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "selector": ".summary-toggle"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"bike-spaces\"]",
+            "count": 2
           },
           {
             "type": "click",
@@ -64746,6 +64764,31 @@
             "count": 0
           },
           {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"split-payment\"]",
+            "value": "server"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".payment .placeholder",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".request[data-flag=\"split-payment\"]",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": ".override[data-flag=\"split-payment\"]",
+            "value": "on"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".pay-split",
+            "count": 1
+          },
+          {
             "type": "waitForCount",
             "selector": ".bike-call",
             "count": 1,
@@ -64805,6 +64848,11 @@
             "type": "setValue",
             "selector": ".override[data-flag=\"bike-spaces\"]",
             "value": "server"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bike-add",
+            "count": 0
           },
           {
             "type": "waitForCount",
@@ -64920,7 +64968,7 @@
     "frameworkTests": [
       {
         "id": "four-pulls-both-orders",
-        "name": "Both orders show every tool with its deposit, and a borrowed tool with its due date",
+        "name": "\"Newest first\" and \"Name\" each show the right order, with every deposit and due date",
         "steps": [
           {
             "type": "waitForCount",
@@ -65079,6 +65127,13 @@
           {
             "type": "expectNoText",
             "selector": ".tool",
+            "index": 0,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
             "index": 2,
             "text": "Due back",
             "match": "contains"
@@ -65087,6 +65142,27 @@
             "type": "expectNoText",
             "selector": ".tool",
             "index": 3,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
+            "index": 4,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
+            "index": 6,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
+            "index": 7,
             "text": "Due back",
             "match": "contains"
           },
@@ -65898,6 +65974,129 @@
             "selector": ".tool-status",
             "index": 4,
             "text": "Borrowed"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "name"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Angle grinder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "click",
+            "by": {
+              "label": "Only tools I can borrow now"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 2,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Ladder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "click",
+            "by": {
+              "label": "Only tools I can borrow now"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 9,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Angle grinder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "steamer"
           }
         ]
       }
@@ -66001,7 +66200,7 @@
           {
             "type": "mockStorage",
             "entries": {
-              "bird-club-server": "{\"failures\":0,\"delay\":50,\"sightings\":[{\"id\":\"S-318\",\"createdAt\":\"2026-06-01T18:25:00.000Z\",\"text\":\"A redstart sings on the barn roof.\"},{\"id\":\"S-304\",\"createdAt\":\"2026-06-01T21:10:00.000Z\",\"text\":\"The barn owls behind the mill have three chicks. We watched from the lane between nine and ten in the evening, and the parents came in eleven times, mostly with voles and once with a small frog. The oldest chick already walks along the beam and stretches its wings, while the youngest stays at the back and waits until the others have eaten. If you want to see them, stand by the gate, keep dogs on a lead and use no lights, because the birds stop coming as soon as someone shines a torch at the opening. The farmer leaves the gate open until eleven and asks everybody to close it on the way out, because the sheep are in the lower field this week. There is room for about ten people on the lane, and the bench by the ditch is a good place for anyone who cannot stand for long. We were six on Monday and stayed until it was too dark to see the opening. If the weather holds, the chicks will leave the mill in about three weeks, and we would like to have somebody there every evening until then.\"},{\"id\":\"S-321\",\"createdAt\":\"2026-05-28T04:50:00.000Z\",\"text\":\"One quail called from the barley.\"},{\"id\":\"S-312\",\"createdAt\":\"2026-05-31T05:30:00.000Z\",\"text\":\"A hobby hunted dragonflies over the pond.\"},{\"id\":\"S-309\",\"createdAt\":\"2026-06-02T07:05:00.000Z\",\"text\":\"Nine lapwings on the wet field.\"},{\"id\":\"S-326\",\"createdAt\":\"2026-05-30T09:40:00.000Z\",\"text\":\"I counted the nests in the sand martin wall today, and there are more than ever before. From the far bank of the river I saw 84 holes, and birds went in and out of at least 60 of them. The rain last week washed away the lower part of the wall on the left, so nobody should walk there, and the fence that the town put up last year lies in the water. Please tell the office if you see children on the wall. I will count again in two weeks and write down how many holes are still in use, and I would be glad about company. We meet at the ferry at half past eight, and the walk takes about forty minutes each way. Bring something to sit on, because the grass on the far bank is wet until noon. If it rains we wait for the next dry morning. In the past ten years the wall had 31 holes in the worst summer and 72 in the best one, so this year is already a record, and the first young birds are not even out yet. The man at the ferry says that he has seen a falcon over the river twice this week, always around noon, and that the martins leave the wall all at once when it comes. I have not seen it myself. If you have a telescope, please bring it, because the holes near the top are hard to tell from shadows with binoculars alone. I also need someone who writes the numbers down while I count, since I lost my place twice today and had to start again.\"}]}"
+              "bird-club-server": "{\"failures\":0,\"delay\":50,\"sightings\":[{\"id\":\"S-318\",\"createdAt\":\"2026-06-01T18:25:00.000Z\",\"text\":\"A redstart sings on the barn roof.\"},{\"id\":\"S-304\",\"createdAt\":\"2026-06-01T21:10:00.000Z\",\"text\":\"The barn owls behind the mill have three chicks. We watched from the lane between nine and ten in the evening, and the parents came in eleven times, mostly with voles and once with a small frog. The oldest chick already walks along the beam and stretches its wings, while the youngest stays at the back and waits until the others have eaten. If you want to see them, stand by the gate, keep dogs on a lead and use no lights, because the birds stop coming as soon as someone shines a torch at the opening. The farmer leaves the gate open until eleven and asks everybody to close it on the way out, because the sheep are in the lower field this week. There is room for about ten people on the lane, and the bench by the ditch is a good place for anyone who cannot stand for long. We were six on Monday and stayed until it was too dark to see the opening. If the weather holds, the chicks will leave the mill in about three weeks, and we would like to have somebody there every evening until then.\"},{\"id\":\"S-321\",\"createdAt\":\"2026-05-28T04:50:00.000Z\",\"text\":\"One quail called from the barley.\"},{\"id\":\"S-312\",\"createdAt\":\"2026-05-31T05:30:00.000Z\",\"text\":\"A hobby hunted dragonflies over the pond.\"},{\"id\":\"S-309\",\"createdAt\":\"2026-06-02T07:05:00.000Z\",\"text\":\"Nine lapwings on the wet field.\"},{\"id\":\"S-326\",\"createdAt\":\"2026-05-30T09:40:00.000Z\",\"text\":\"I counted the nests in the sand martin wall today, and there are more than ever before. From the far bank of the river I saw 84 holes, and birds went in and out of at least 60 of them. The rain last week washed away the lower part of the wall on the left, so nobody should walk there, and the fence that the town put up last year lies in the water. Please tell the office if you see children on the wall. I will count again in two weeks and write down how many holes are still in use, and I would be glad about company. We meet at the ferry at half past eight, and the walk takes about forty minutes each way. Bring something to sit on, because the grass on the far bank is wet until noon. If it rains we wait for the next dry morning. In the past ten years the wall had 31 holes in the worst summer and 72 in the best one, so this year is already a record, and the first young birds are not even out yet. The man at the ferry says that he has seen a falcon over the river twice this week, always around noon, and that the martins leave the wall all at once when it comes. I have not seen it myself. If you have a telescope, please bring it, because the holes near the top are hard to tell from shadows with binoculars alone. I also need someone who writes the numbers down while I count, since I lost my place twice today and had to start again. Here is how we count, for everybody who has not been there before. We start at the old willow on the left and go along the wall to the iron post on the right, one metre at a time. One of us looks through the telescope and calls out each hole, and another one makes a mark on a printed photo of the wall. A hole counts as used when a bird goes in or comes out, or when we see a young bird at the opening. We watch each part for five minutes, and when nothing moves we write down that the hole is empty. After the first round we have a break, and then we change places and count once more from the other side. If the two numbers are more than five apart, we do a third round. Last year we needed a third round twice, both times because of the wind, which makes the reeds in front of the lower holes move all the time. The photos and the pencils are in the green box at the ferry, and I will bring two clipboards. Please do not put the photos online, because people came with ladders three years ago after a picture of the wall was in the newspaper. The numbers go to the river office on the same evening, and they decide whether the path stays closed until September. They also asked us to note other birds that use the bank. Today I saw two wagtails, a kingfisher that came past four times and a pair of mallards with seven ducklings under the willow. The ferry costs two euros and the man takes cash only, but he lets us keep the telescope in his hut overnight. There is no shade on the far bank, so bring a hat and enough to drink. Dogs have to stay at home this time, because the last one scared the whole colony off the wall for twenty minutes. If you would like to come, send me a short message by Thursday, so that I know how many photos to print.\"}]}"
             }
           },
           {
@@ -66167,7 +66366,7 @@
             "type": "expectText",
             "selector": ".card-text",
             "index": 4,
-            "text": "my place twice today and had to start again.",
+            "text": "so that I know how many photos to print.",
             "match": "contains"
           },
           {
@@ -66203,7 +66402,7 @@
             "selector": ".card",
             "index": 4,
             "property": "height",
-            "atLeast": 300
+            "atLeast": 800
           }
         ]
       },
@@ -66218,7 +66417,7 @@
           {
             "type": "mockStorage",
             "entries": {
-              "bird-club-server": "{\"failures\":0,\"delay\":50,\"sightings\":[{\"id\":\"S-318\",\"createdAt\":\"2026-06-01T18:25:00.000Z\",\"text\":\"A redstart sings on the barn roof.\"},{\"id\":\"S-304\",\"createdAt\":\"2026-06-01T21:10:00.000Z\",\"text\":\"The barn owls behind the mill have three chicks. We watched from the lane between nine and ten in the evening, and the parents came in eleven times, mostly with voles and once with a small frog. The oldest chick already walks along the beam and stretches its wings, while the youngest stays at the back and waits until the others have eaten. If you want to see them, stand by the gate, keep dogs on a lead and use no lights, because the birds stop coming as soon as someone shines a torch at the opening. The farmer leaves the gate open until eleven and asks everybody to close it on the way out, because the sheep are in the lower field this week. There is room for about ten people on the lane, and the bench by the ditch is a good place for anyone who cannot stand for long. We were six on Monday and stayed until it was too dark to see the opening. If the weather holds, the chicks will leave the mill in about three weeks, and we would like to have somebody there every evening until then.\"},{\"id\":\"S-321\",\"createdAt\":\"2026-05-28T04:50:00.000Z\",\"text\":\"One quail called from the barley.\"},{\"id\":\"S-312\",\"createdAt\":\"2026-05-31T05:30:00.000Z\",\"text\":\"A hobby hunted dragonflies over the pond.\"},{\"id\":\"S-309\",\"createdAt\":\"2026-06-02T07:05:00.000Z\",\"text\":\"Nine lapwings on the wet field.\"},{\"id\":\"S-326\",\"createdAt\":\"2026-05-30T09:40:00.000Z\",\"text\":\"I counted the nests in the sand martin wall today, and there are more than ever before. From the far bank of the river I saw 84 holes, and birds went in and out of at least 60 of them. The rain last week washed away the lower part of the wall on the left, so nobody should walk there, and the fence that the town put up last year lies in the water. Please tell the office if you see children on the wall. I will count again in two weeks and write down how many holes are still in use, and I would be glad about company. We meet at the ferry at half past eight, and the walk takes about forty minutes each way. Bring something to sit on, because the grass on the far bank is wet until noon. If it rains we wait for the next dry morning. In the past ten years the wall had 31 holes in the worst summer and 72 in the best one, so this year is already a record, and the first young birds are not even out yet. The man at the ferry says that he has seen a falcon over the river twice this week, always around noon, and that the martins leave the wall all at once when it comes. I have not seen it myself. If you have a telescope, please bring it, because the holes near the top are hard to tell from shadows with binoculars alone. I also need someone who writes the numbers down while I count, since I lost my place twice today and had to start again.\"}]}"
+              "bird-club-server": "{\"failures\":0,\"delay\":50,\"sightings\":[{\"id\":\"S-318\",\"createdAt\":\"2026-06-01T18:25:00.000Z\",\"text\":\"A redstart sings on the barn roof.\"},{\"id\":\"S-304\",\"createdAt\":\"2026-06-01T21:10:00.000Z\",\"text\":\"The barn owls behind the mill have three chicks. We watched from the lane between nine and ten in the evening, and the parents came in eleven times, mostly with voles and once with a small frog. The oldest chick already walks along the beam and stretches its wings, while the youngest stays at the back and waits until the others have eaten. If you want to see them, stand by the gate, keep dogs on a lead and use no lights, because the birds stop coming as soon as someone shines a torch at the opening. The farmer leaves the gate open until eleven and asks everybody to close it on the way out, because the sheep are in the lower field this week. There is room for about ten people on the lane, and the bench by the ditch is a good place for anyone who cannot stand for long. We were six on Monday and stayed until it was too dark to see the opening. If the weather holds, the chicks will leave the mill in about three weeks, and we would like to have somebody there every evening until then.\"},{\"id\":\"S-321\",\"createdAt\":\"2026-05-28T04:50:00.000Z\",\"text\":\"One quail called from the barley.\"},{\"id\":\"S-312\",\"createdAt\":\"2026-05-31T05:30:00.000Z\",\"text\":\"A hobby hunted dragonflies over the pond.\"},{\"id\":\"S-309\",\"createdAt\":\"2026-06-02T07:05:00.000Z\",\"text\":\"Nine lapwings on the wet field.\"},{\"id\":\"S-326\",\"createdAt\":\"2026-05-30T09:40:00.000Z\",\"text\":\"I counted the nests in the sand martin wall today, and there are more than ever before. From the far bank of the river I saw 84 holes, and birds went in and out of at least 60 of them. The rain last week washed away the lower part of the wall on the left, so nobody should walk there, and the fence that the town put up last year lies in the water. Please tell the office if you see children on the wall. I will count again in two weeks and write down how many holes are still in use, and I would be glad about company. We meet at the ferry at half past eight, and the walk takes about forty minutes each way. Bring something to sit on, because the grass on the far bank is wet until noon. If it rains we wait for the next dry morning. In the past ten years the wall had 31 holes in the worst summer and 72 in the best one, so this year is already a record, and the first young birds are not even out yet. The man at the ferry says that he has seen a falcon over the river twice this week, always around noon, and that the martins leave the wall all at once when it comes. I have not seen it myself. If you have a telescope, please bring it, because the holes near the top are hard to tell from shadows with binoculars alone. I also need someone who writes the numbers down while I count, since I lost my place twice today and had to start again. Here is how we count, for everybody who has not been there before. We start at the old willow on the left and go along the wall to the iron post on the right, one metre at a time. One of us looks through the telescope and calls out each hole, and another one makes a mark on a printed photo of the wall. A hole counts as used when a bird goes in or comes out, or when we see a young bird at the opening. We watch each part for five minutes, and when nothing moves we write down that the hole is empty. After the first round we have a break, and then we change places and count once more from the other side. If the two numbers are more than five apart, we do a third round. Last year we needed a third round twice, both times because of the wind, which makes the reeds in front of the lower holes move all the time. The photos and the pencils are in the green box at the ferry, and I will bring two clipboards. Please do not put the photos online, because people came with ladders three years ago after a picture of the wall was in the newspaper. The numbers go to the river office on the same evening, and they decide whether the path stays closed until September. They also asked us to note other birds that use the bank. Today I saw two wagtails, a kingfisher that came past four times and a pair of mallards with seven ducklings under the willow. The ferry costs two euros and the man takes cash only, but he lets us keep the telescope in his hut overnight. There is no shade on the far bank, so bring a hat and enough to drink. Dogs have to stay at home this time, because the last one scared the whole colony off the wall for twenty minutes. If you would like to come, send me a short message by Thursday, so that I know how many photos to print.\"}]}"
             }
           },
           {
@@ -66516,6 +66715,12 @@
             "count": 0
           },
           {
+            "type": "expectLiveRegion",
+            "by": {
+              "text": "Could not load sightings"
+            }
+          },
+          {
             "type": "waitForCount",
             "by": {
               "role": "button",
@@ -66586,18 +66791,18 @@
             "count": 0
           },
           {
-            "type": "expectText",
-            "selector": ".card",
-            "index": 0,
-            "text": "A stork flew over the village at first light.",
-            "match": "contains"
+            "type": "expectCount",
+            "by": {
+              "text": "A stork flew over the village at first light."
+            },
+            "count": 1
           },
           {
-            "type": "expectText",
-            "selector": ".card",
-            "index": 5,
-            "text": "Six swifts are back above the market square.",
-            "match": "contains"
+            "type": "expectCount",
+            "by": {
+              "text": "Six swifts are back above the market square."
+            },
+            "count": 1
           },
           {
             "type": "wait",

@@ -75,7 +75,7 @@
             "lineEnd": 113,
             "snippet": "kept.moves.push({ time, money: balanceOf(closed, time), activity: activityOf(closed) });"
           },
-          "why": "The kept wristband gets the money at the time of the combine, so its earlier balances do not change.",
+          "why": "The kept wristband gets the money at the time of the combine, so its earlier balances do not change. Every waiting gift has been looked at before this line, so a refused combine has moved nothing.",
           "alternative": "Copy all movements of the closed wristband into the list of the kept one.",
           "tradeoff": "The balance now would be the same, but balanceAt would show the money of the closed wristband in the past of the kept one."
         },
@@ -129,7 +129,7 @@
             "lineEnd": 74,
             "snippet": "this.#waiting.set(this.#giftCount, { from, to, amount, returnsAt: time + GIFT_WAITS_MS });"
           },
-          "why": "accept needs one gift by its id, and the return needs the oldest gift first. A Map does both: it finds a key at once, and a loop over it follows the order of insertion.",
+          "why": "accept needs one gift by its id, and the return needs the oldest gift first. A Map does both: it finds a key at once, and a loop over it follows the order of insertion. The id comes from a counter and not from the size of the Map, so no later gift gets the number of one that is done.",
           "alternative": "Keep the gifts in an array.",
           "tradeoff": "The order is the same, but accept has to search the array and take an entry out of the middle."
         },
@@ -153,7 +153,7 @@
             "lineEnd": 99,
             "snippet": "changeBalance(gift.from, gift.returnsAt, gift.amount);"
           },
-          "why": "The call that finds a gift that is over can come much later. The history has to say when the money was back, not when somebody looked.",
+          "why": "The call that finds a gift that is over can come much later. The history has to say when the money was back, not when somebody looked. accept starts with this step too, or its own entry would stand before an earlier one.",
           "alternative": "Use the time of the current call.",
           "tradeoff": "Every balance now stays right, so only a question about the past shows the mistake."
         },
