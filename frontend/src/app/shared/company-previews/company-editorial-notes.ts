@@ -225,7 +225,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'From candidates’ posts on Blind, LeetCode and Taro and one blog post on a prep site, dated 2020 to 2025, written here in our words. Many come from new-graduate, intern and Singapore loops, and none is confirmed by ByteDance or TikTok.',
+          answer: 'From candidates’ posts on Blind, LeetCode, Taro, Juejin, a forum and a prep site, dated 2020 to 2026, written here in our words. Many come from new-graduate, intern and Singapore loops, and none is confirmed by ByteDance or TikTok.',
         },
       ],
     },
@@ -1036,7 +1036,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         },
         {
           question: 'Where do the reported questions come from?',
-          answer: 'From candidates’ posts on Taro, Blind, Medium and LeetCode dated 2019 to 2026, written here in our words; two full-stack loops and two 2026 interviews that came through outside channels add their frontend and algorithm questions. None is confirmed by Apple.',
+          answer: 'From candidates’ posts on Taro, Blind, Medium, LeetCode and a forum dated 2019 to 2026, in our words; two full-stack loops and two 2026 interviews that came through outside channels add their frontend and algorithm questions. None is confirmed by Apple.',
         },
       ],
     },

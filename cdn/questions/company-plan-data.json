@@ -6431,7 +6431,7 @@
         "AWS"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 66,
+      "sourceCount": 73,
       "promptCount": 7,
       "questionCount": 84,
       "variants": [
@@ -7321,7 +7321,7 @@
       "framework": "react",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 40,
+      "sourceCount": 42,
       "promptCount": 0,
       "questionCount": 84,
       "variants": [
@@ -9029,7 +9029,7 @@
         "TikTok"
       ],
       "checkedAt": "2026-11-13",
-      "sourceCount": 54,
+      "sourceCount": 56,
       "promptCount": 0,
       "questionCount": 91,
       "variants": [
@@ -13672,7 +13672,7 @@
       "signature": "Hiring committee",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 54,
+      "sourceCount": 57,
       "promptCount": 5,
       "questionCount": 65,
       "variants": [
@@ -13983,7 +13983,7 @@
       "signature": "Craft demonstration",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 31,
+      "sourceCount": 35,
       "promptCount": 5,
       "questionCount": 46,
       "variants": [
@@ -15613,7 +15613,7 @@
       "framework": "javascript",
       "mixed": true,
       "checkedAt": "2026-11-13",
-      "sourceCount": 25,
+      "sourceCount": 27,
       "promptCount": 5,
       "questionCount": 24,
       "variants": [
@@ -18611,7 +18611,7 @@
       "signature": "Bug squash",
       "framework": "javascript",
       "checkedAt": "2026-11-13",
-      "sourceCount": 33,
+      "sourceCount": 40,
       "promptCount": 0,
       "questionCount": 22,
       "variants": [

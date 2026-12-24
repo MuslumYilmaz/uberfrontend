@@ -237,7 +237,7 @@ const AUTHORED_GUIDE_SMOKE = [
     kicker: 'Public Amazon prep guide',
     headings: [
       'What Amazon front end loops reward: a working widget early, and a story for every principle',
-      'What Amazon\'s page fixes, what candidates add, and the gap after 2024',
+      'What Amazon\'s page fixes, what candidates add, and what stays unknown',
       'Amazon Leadership Principles questions for front end engineers: what was asked',
       'questions candidates reported',
       'Scope a coding-round component before writing the first line',
@@ -246,7 +246,7 @@ const AUTHORED_GUIDE_SMOKE = [
       'Free practice for the skills Amazon\'s rounds draw on',
       'Sources (',
     ],
-    trustFragment: 'own posts on LeetCode Discuss, Blind and Medium between 2019 and 2025',
+    trustFragment: 'own posts on LeetCode Discuss, Blind, Medium and a forum between 2019 and 2026',
     resources: [
       '/react/coding/react-autocomplete-search-starter',
       '/system-design/infinite-scroll-list',
