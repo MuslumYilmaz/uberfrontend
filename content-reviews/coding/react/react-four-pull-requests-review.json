@@ -8,7 +8,7 @@
   "checksHash": "ae7f78bf01950e6a56c59f749452d236ebc850494600eb7db7714b000e49bd65",
   "reviewedAt": "2026-12-24",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -51,6 +51,8 @@
   },
   "accepted": {
     "A5": "Known limit, accepted by the owner: the list of tools in src/server.ts is fixed, so a solution that types in the ids of the two tools in repair passes. Borrowing during the checks gives a second state for the labels, the box and the due dates.",
-    "C3": "Known limit, accepted by the owner: the check runner cannot change the time zone, so a due date that is formatted in local time passes at UTC and east of it and fails west of it. The page's own code and the sample solution use UTC."
+    "C3": "Known limit, accepted by the owner: the check runner cannot change the time zone, so a due date that is formatted in local time passes at UTC and east of it and fails west of it. The page's own code and the sample solution use UTC.",
+    "A4": "Known limits, accepted by the owner: no check clicks the button of a tool that was already borrowed, so a button that only looks disabled and still lends the tool again passes (variant a4-9). A due date in local time and typed-in ids pass too (see C3 and A5). The checks cannot see whether each repair got a test, because the runner does not run Jest; the page says that the preview does not run the tests.",
+    "B4": "Known limits, accepted by the owner: no check clicks the button of a tool that was already borrowed, so a button that only looks disabled and still lends the tool again passes (variant a4-9). A due date in local time and typed-in ids pass too (see C3 and A5). The checks cannot see whether each repair got a test, because the runner does not run Jest; the page says that the preview does not run the tests."
   }
 }

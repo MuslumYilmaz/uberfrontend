@@ -8,7 +8,7 @@
   "checksHash": "a761530d7ba9f65598285ee20cae2be4749f425a0d2ef8135d3f3ccb47e1ee50",
   "reviewedAt": "2026-12-24",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -48,5 +48,10 @@
       "haiku"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known limits, accepted by the owner: three rare wrong solutions pass. One returns the gifts that moved in a combine late, one gives the number of an expired gift out again, and one keeps the gifts of all ledgers in one table (variants a4-7, a4-8 and a4-9). The page does not say how capital letters or digits sort; the tests rank lowercase ids only, so every usual alphabetical order passes.",
+    "B4": "Known limits, accepted by the owner: three rare wrong solutions pass. One returns the gifts that moved in a combine late, one gives the number of an expired gift out again, and one keeps the gifts of all ledgers in one table (variants a4-7, a4-8 and a4-9). The page does not say how capital letters or digits sort; the tests rank lowercase ids only, so every usual alphabetical order passes.",
+    "C2": "Owner override: the same gap as variant a4-7. No test reads the balance between the return of a gift that moved in a combine and the return of a later gift of the kept wristband. Only a solution that keeps a queue of gifts per wristband can differ there."
   }
 }

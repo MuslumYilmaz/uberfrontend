@@ -8,7 +8,7 @@
   "checksHash": "6237483ceb9262f4875a0e3bdfeb3313a66d8a3eec9dfe1615aeae76765ce614",
   "reviewedAt": "2026-12-24",
   "mode": "full",
-  "result": "needs-attention",
+  "result": "pass",
   "rules": {
     "A1": "pass",
     "A2": "pass",
@@ -46,5 +46,10 @@
       "sonnet"
     ],
     "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Known limits, accepted by the owner: three rare wrong solutions pass. In one, a place that appears while the server is still busy ignores the override; in one, an Off override waits for the server's answer; and one asks for a failed flag again only once in total (variants a4-3, a4-4 and a4-5). The given service fails only the first request, so the last one never shows. A solution that shares no request fails two checks instead of one.",
+    "B4": "Known limits, accepted by the owner: three rare wrong solutions pass. In one, a place that appears while the server is still busy ignores the override; in one, an Off override waits for the server's answer; and one asks for a failed flag again only once in total (variants a4-3, a4-4 and a4-5). The given service fails only the first request, so the last one never shows. A solution that shares no request fails two checks instead of one.",
+    "A5": "Owner override: the same gaps as A4 under another rule. Before an answer and after a failure, overrides are tested with On only, and the given service has no second failure."
   }
 }
