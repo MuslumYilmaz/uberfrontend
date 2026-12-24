@@ -17,8 +17,12 @@ type StripRow = {
   locked: boolean;
   /** "Onsite · Jul 2019 · LeetCode Discuss": the round, the newest report's month and its publisher. */
   where: string;
-  /** The newest report's note. */
+  /** The note of the newest report that has one, and "Blind, Oct 2021: " when an older report wrote it. */
   note: string;
+  noteFrom: string;
+  /** The reports the row names, newest first, and "12 more accounts" for the rest. */
+  shown: readonly TaskEvidenceReport[];
+  more: string;
   /** A locked row keeps the note's first words readable before the blur. */
   lead: string;
   rest: string;
@@ -29,6 +33,8 @@ export const COMPANY_STRIP_PROVENANCE_FULL =
   'Self-reported accounts. The task is modelled on them, not copied, and they are not official questions.';
 
 const MARKS_SHOWN = 5;
+/** A row names up to six reports and counts the rest: most of a long list would repeat one neutral label. */
+const REPORTS_SHOWN = 6;
 const LEAD_WORDS = 3;
 
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many);
@@ -117,18 +123,18 @@ const companyNoun = (count: number) => plural(count, 'company', 'companies');
                   @if (row.note) {
                     @if (row.locked) {
                       <p class="company-strip__text company-strip__text--locked">
-                        <span>{{ row.lead }}</span>
+                        <span>{{ row.noteFrom }}{{ row.lead }}</span>
                         <span class="premium-locked" data-nosnippet aria-hidden="true">{{ row.rest }}</span>
                       </p>
                     } @else {
-                      <p class="company-strip__text">{{ row.note }}</p>
+                      <p class="company-strip__text">{{ row.noteFrom }}{{ row.note }}</p>
                     }
                   } @else if (!row.company.reports.length && !row.locked) {
                     <p class="company-strip__text">No public report quotes it.</p>
                   }
                   @if (!row.locked) {
                     <div class="company-strip__links">
-                      @for (report of row.company.reports; track report.url) {
+                      @for (report of row.shown; track report.url) {
                         @if (linked(report.url)) {
                           <a
                             class="company-strip__link"
@@ -140,6 +146,7 @@ const companyNoun = (count: number) => plural(count, 'company', 'companies');
                           <span class="company-strip__report">{{ reportLabel(report) }}</span>
                         }
                       }
+                      @if (row.more) {<span class="company-strip__report" data-testid="company-strip-more">{{ row.more }}</span>}
                       @if (row.company.followUp; as followUp) {
                         @if (mode() === 'member') {
                           <a class="company-strip__link" [routerLink]="['/companies', row.company.slug, 'preview']">Follow-up guide: {{ followUp.title }}</a>
@@ -244,7 +251,7 @@ export class CompanyStripComponent {
     }
     const others = this.lockedReported().length;
     if (openReported) {
-      if (!others) return [plain('Reported in an interview at '), strong(this.brand(open).label)];
+      if (!others) return [plain(open.reports.length === 1 ? 'Reported in an interview at ' : 'Reported in interviews at '), strong(this.brand(open).label)];
       return [plain('Reported in interviews at '), strong(this.brand(open).label), plain(' and '), strong(`${others} more ${companyNoun(others)}`)];
     }
     if (others) {
@@ -356,10 +363,21 @@ export class CompanyStripComponent {
     return month ? `${report.publisher}, ${month}` : report.publisher;
   }
 
+  /** Reports a reader can open keep their place first; the newest of the others fill up the row. Their order stays. */
+  private shownReports(reports: readonly TaskEvidenceReport[]): readonly TaskEvidenceReport[] {
+    if (reports.length <= REPORTS_SHOWN) return reports;
+    const linked = reports.filter((report) => this.linked(report.url));
+    const kept = new Set([...linked, ...reports.filter((report) => !this.linked(report.url))].slice(0, REPORTS_SHOWN));
+    return reports.filter((report) => kept.has(report));
+  }
+
   private row(company: TaskEvidenceCompany, locked: boolean): StripRow {
     const newest = company.reports[0];
+    const shown = this.shownReports(company.reports);
+    const hidden = company.reports.length - shown.length;
     const where = [company.round ?? '', newest ? formatReportMonth(newest.date) : '', newest?.publisher ?? ''].filter(Boolean).join(' · ');
-    const note = newest?.note ?? '';
+    const noted = company.reports.find((report) => report.note);
+    const note = noted?.note ?? '';
     const words = note.split(' ');
     const brand = this.brand(company);
     const leadCount = locked ? this.readableLeadWords(words, brand) : 0;
@@ -369,6 +387,10 @@ export class CompanyStripComponent {
       locked,
       where,
       note,
+      // The head shows the newest report and notes say "this loop", so an older report's note names its report.
+      noteFrom: noted && noted !== newest ? `${this.reportLabel(noted)}: ` : '',
+      shown,
+      more: hidden ? `${hidden} more ${plural(hidden, 'account', 'accounts')}` : '',
       lead: locked ? words.slice(0, leadCount).join(' ') : '',
       rest: locked ? words.slice(leadCount).join(' ') : '',
     };
