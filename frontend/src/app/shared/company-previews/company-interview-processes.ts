@@ -2576,6 +2576,9 @@ const ZALANDO_GD_BERLIN_2015: InterviewProcessSource = {
   outcome: 'no offer',
 };
 const ZALANDO_GH_CODILITY_2018 = report('Candidate', 'https://github.com/ayushtuli1/zalando-Codility', '2018-03');
+// Another candidate's repository, scanned on 2026-12-24. Its name and description say 2023; its only commits are from
+// April 2024, so that is its date here. It gives no role, no platform and no outcome.
+const ZALANDO_GH_ASSESSMENT_2023 = report('Candidate', 'https://github.com/zacbe/zalando-code-assessment-2023', '2024-04');
 const ZALANDO_ROLE = 'Frontend engineers';
 
 // xAI merged into SpaceX (closed 2026-02-02), rebranded as SpaceXAI in July 2026 and SpaceXSI in October 2026; the board slug is still
@@ -3443,6 +3446,9 @@ const ELEVENLABS_GD_NOV_2026: InterviewProcessSource = {
   location: 'Ireland',
   outcome: 'no offer',
 };
+// Added 2026-12-24, scanned for secrets and never linked: a candidate's repository of a frontend take-home, first
+// commit 2026-08-21. It holds no brief, no role and no outcome, only the finished page and the candidate's notes.
+const ELEVENLABS_GH_LANDING_2026 = report('Candidate', 'https://github.com/andypyle/elevenlabs-frontend-assessment', '2026-08');
 
 // Waymo's hiring page gives the stage structure. The one complete frontend loop is a PracHub account that the
 // site marks as curated and edited, so its label says so. Re-read 2026-11-13 for the question list: the PracHub
@@ -4583,6 +4589,10 @@ const VERKADA_GD_JUN_2025: InterviewProcessSource = {
 // thumbnail take-home, an early one and the latest. The row gives the years and tools of all eight.
 const VERKADA_GH_THUMBNAILS_2018 = report('Candidate', 'https://github.com/dtonys/verkada-react', '2018-05');
 const VERKADA_GH_THUMBNAILS_2021 = report('Candidate', 'https://github.com/aboekhoff/verkada-takehome', '2021-01');
+// Added 2026-12-24 as well, scanned and never linked: one of the six solutions of the floor plan take-home, all from
+// November 2021, and a candidate's own write-up of a coding interview with the same plan, dated by its first commit.
+const VERKADA_GH_FLOOR_PLAN_2021 = report('Candidate', 'https://github.com/adamwth/verkada-frontend-challenge', '2021-11');
+const VERKADA_GH_FLOOR_PLAN_2024 = report('Candidate', 'https://github.com/xzigraz/storybook/blob/main/app/verkada/page.tsx', '2024-12');
 const VERKADA_FE_ROLE = 'Frontend engineers in the accounts';
 
 // Notion, added 2026-11-26 from docs/references/notion-questions-and-process-2026-11.md (ids in the trailing comments).
@@ -15367,7 +15377,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'Zalando\'s hiring page describes a 30-minute talent acquisition call, a case study such as a coding exercise, a hiring manager conversation and three to five final interviews. Frontend accounts posted from 2020 to 2024, four of them from Berlin, describe a take-home, mostly on Codility, then final interviews: in 2024 a review of the take-home, JavaScript fundamentals, system design and a manager conversation, and in 2021 an hour each of theory, JavaScript coding and system design, spread over a few days. The 2020 onsite and a 2022 loop also had a coding interview, and a 2015 loop had live coding in two of its steps.',
     caveat:
-      'Zalando\'s own pages disagree on whether the hiring manager comes before or after the coding challenge. Only one detailed account is from after 2022, a 2024 senior one from Berlin. It supplies more of the reported questions than any other account; most of the rest come from loops of 2021 and 2022, and a few from 2015 and 2018.',
+      'Zalando\'s own pages disagree on whether the hiring manager comes before or after the coding challenge. Only one detailed account is from after 2022, a 2024 senior one from Berlin. It supplies more of the reported questions than any other account; most of the rest come from loops of 2021 and 2022, and a few from 2015, 2018 and 2023.',
     checkedAt: '2026-11-13',
     variants: [
       {
@@ -15382,7 +15392,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Coding challenge',
             format:
-              'An assessment done at home: a Codility challenge of two to three hours in accounts from 2021 to 2024. In 2021 and 2024 it paired a React task with a Node one, and in 2022 it was easy algorithm problems. Two candidates, one in each of 2021 and 2022, give 60% as the score to pass. The 2020 account named no platform and gave three working days for a React question and an API design question; a Codility test of 2018 set a browser task with no framework.',
+              'An assessment done at home: a Codility challenge of two to three hours in accounts from 2021 to 2024. In 2021 and 2024 it paired a React task with a Node one, and in 2022 it was easy algorithm problems. Two candidates, one in each of 2021 and 2022, give 60% as the score to pass. The 2020 account named no platform and gave three working days for a React question and an API design question; a Codility test of 2018 set a browser task with no framework, and an online assessment of 2023 a JavaScript function to extend and an algorithm puzzle.',
             appliesTo: ZALANDO_ROLE,
             sources: [
               ZALANDO_HOW_WE_HIRE,
@@ -15393,6 +15403,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ZALANDO_GD_TEAM_LEAD_2021,
               ZALANDO_GD_SIX_WEEKS_2022,
               ZALANDO_GH_CODILITY_2018,
+              ZALANDO_GH_ASSESSMENT_2023,
             ],
             practice: { label: 'React fetch and render a list', path: '/react/coding/react-fetch-list-states' },
           },
@@ -15451,20 +15462,22 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         ],
       },
     ],
-    // The first 14 rows are from 2026-11-13: all but the 2022 Codility problems (ZA4) come from the 2024 senior account
-    // (ZA1), re-read through its republished copy. The three senior reviews of 2021 and 2022 gave the rows added on
-    // 2026-12-23, where the catalog has the exercise, and two more on 2026-12-24, where it has a similar one: the 2022
+    // Of the first 15 rows, 14 are from 2026-11-13: all but the 2022 Codility problems (ZA4) come from the 2024 senior
+    // account (ZA1), re-read through its republished copy. The three senior reviews of 2021 and 2022 gave the rows added
+    // on 2026-12-23, where the catalog has the exercise, and two more on 2026-12-24, where it has a similar one: the 2022
     // class-to-function refactor and the talk about monitoring, errors and authentication. Also added on 2026-12-24: two
     // live-coding tasks of the 2015 loop, filed under the coding interview although the account does not say which of its
     // interviews asked them, and one task of the 2018 Codility test, in our own words because the test's screens forbid
-    // copying. The other 2018 to 2019 Codility tasks on GitHub stay out for that reason. Without an exercise, and so not
-    // listed yet: the 2021 cart page and widget design, the 2022 HTTP status codes and the 2015 hover menu. Left out for
-    // want of a subject: the 2020 assessment's React question (ZA2), the 2019 "Basic and Advanced JavaScript + FrameWork
-    // questions" (ZA3) and the 2021 manager's simple coding task; they stay in the table. Left out by content: the 2015
-    // prime numbers question (a plain algorithm), the 2020 API design question (ZA2), the 2022 backend API design, the
-    // 2021 Node endpoints and microservices question, the 2024 system design with a load balancer and database reads and
-    // writes (ZA1), the same round's Docker, CI/CD, automated testing and Git hooks topics (ZA1), and the 2019 advice to
-    // expect an e-commerce system design (ZA3), which names neither the task nor whether it was frontend.
+    // copying. The other 2018 to 2019 Codility tasks on GitHub stay out for that reason. Last came two with exercises of
+    // their own: the promisify helper of the 2023 assessment, whose algorithm puzzle stays out by content, and the 2022
+    // HTTP status codes. Without an exercise, and so not listed yet: the 2021 cart page and widget design and the 2015
+    // hover menu. Left out for want of a subject: the 2020 assessment's React question (ZA2), the 2019 "Basic and
+    // Advanced JavaScript + FrameWork questions" (ZA3) and the 2021 manager's simple coding task; they stay in the
+    // table. Left out by content: the 2015 prime numbers question (a plain algorithm), the 2020 API design question
+    // (ZA2), the 2022 backend API design, the 2021 Node endpoints and microservices question, the 2024 system design
+    // with a load balancer and database reads and writes (ZA1), the same round's Docker, CI/CD, automated testing and
+    // Git hooks topics (ZA1), and the 2019 advice to expect an e-commerce system design (ZA3), which names neither the
+    // task nor whether it was frontend.
     questions: [
       {
         id: 'search-box-take-home',
@@ -15485,6 +15498,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         promptNotShared: true,
         sources: [ZALANDO_ZA4],
         practice: { label: 'Capitalize words, a string warm-up', path: '/javascript/coding/js-capitalize-words' },
+      },
+      {
+        id: 'promisify-helper',
+        round: 'Coding challenge',
+        kind: 'JavaScript',
+        topic: 'Promisify helper',
+        question:
+          'Extend a given promisify function. A flag tells it which kind of function it gets: one that reports through an error-first callback, or a plain one. Either way it must return a function that gives a promise and takes any number of arguments, and it must return a fixed string when it is given no function at all. A candidate published the task in April 2024, in a repository named for an online assessment of 2023.',
+        sources: [ZALANDO_GH_ASSESSMENT_2023],
+        practice: { label: 'Promisify callback and plain functions', path: '/javascript/coding/js-promisify' },
       },
       {
         id: 'debounce-from-scratch',
@@ -15725,6 +15748,17 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         open: true,
         sources: [ZALANDO_GD_DECLINED_2021],
         practice: { label: 'HTTP caching and 304 responses', path: '/javascript/trivia/http-caching-basics' },
+      },
+      {
+        id: 'http-status-codes',
+        round: 'Final: system design',
+        kind: 'Web fundamentals',
+        topic: 'HTTP status codes',
+        question: 'HTTP status codes in depth, in the 2022 round that asked for the design of a backend API. The account names no single code.',
+        promptNotShared: true,
+        open: true,
+        sources: [ZALANDO_GD_SIX_WEEKS_2022],
+        practice: { label: 'HTTP status codes for frontend developers', path: '/javascript/trivia/http-status-codes' },
       },
       {
         id: 'css-media-queries',
@@ -19139,7 +19173,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     summary:
       'ElevenLabs says steps vary by role and most processes include a pre-screen, virtual interviews with a possible skills assessment, a hiring-manager conversation and a final round with a founder or Bar Raiser. Full-stack, frontend-leaning and software engineer accounts from 2024 to 2026 describe a timed coding assessment that often comes before the recruiter call, a live technical round with an engineer, a product or design round and a final conversation.',
     caveat:
-      'No account covers a purely frontend title: these are full-stack and general engineering loops. The assessment changed shape from loop to loop, and one 2025 loop had no system design round while a 2024 loop did.',
+      'No account covers a purely frontend title: these are full-stack and general engineering loops, and the one frontend take-home among the sources was published without its brief. The assessment changed shape from loop to loop, and one 2025 loop had no system design round while a 2024 loop did.',
     checkedAt: '2026-11-21',
     variants: [
       {
@@ -19164,7 +19198,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Coding assessment',
             format:
-              'Usually the first technical step: a timed test, about 90 minutes in three accounts, sometimes on CoderPad, setting React or JavaScript tasks beside LeetCode-style problems. Two 2024 accounts call it asynchronous and give no length; one 2025 loop used a take-home instead and another a Python algorithm round, where the candidate was told not to use LLMs.',
+              'Usually the first technical step: a timed test, about 90 minutes in three accounts, sometimes on CoderPad, setting React or JavaScript tasks beside LeetCode-style problems. Two 2024 accounts call it asynchronous and give no length; one 2025 loop used a take-home instead and another a Python algorithm round, where the candidate was told not to use LLMs. A frontend take-home that a candidate published in August 2026 was a page to build from a design.',
             appliesTo: 'Most loops',
             sources: [
               ELEVENLABS_EL1_SENIOR_2026,
@@ -19177,6 +19211,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               ELEVENLABS_EL8_SENIOR_2026,
               ELEVENLABS_EL10_2024,
               ELEVENLABS_EC3_2025,
+              ELEVENLABS_GH_LANDING_2026,
             ],
             // The free starter modelled on a 2026 assessment account; a locked row's practice task would give its lock away.
             practice: { label: 'React autocomplete starter', path: '/react/coding/react-autocomplete-search-starter' },
@@ -19243,15 +19278,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // Left out by content: duplicate-file scanning, async database processing, an ML system design, a security
     // scenario and the airline rescheduling case. Left out for want of a subject: "one larger task live", "typical
     // TypeScript and React problem-solving exercises", a changing-constraints problem, a LeetCode variant in a Google
-    // Doc and a product round in a sketching app. Known but without an exercise, and so not listed yet: the 2026
-    // landing-page take-home, from a candidate's GitHub repository. Behavioural questions are in behaviouralQuestions,
-    // open. A question is locked only when its unlock gives more than its topic (a constraint or follow-up, an answer
-    // guide or a Premium task); the rest are marked open.
+    // Doc and a product round in a sketching app. Behavioural questions are in behaviouralQuestions, open. A question is
+    // locked only when its unlock gives more than its topic (a constraint or follow-up, an answer guide or a Premium
+    // task); the rest are marked open.
     // Removed on 2026-11-28 as outside frontend: the growth loop's key-account product question and the general loops'
     // folder permissions, spoken prefix, next larger number, merged stones, shirt colours, maps and queues, merged
     // sorted lists, linked list reversal and longest substring rows, with their answer guides.
     // Added 2026-12-24: the React component with undo and redo, a separate task from the text editor class, which is
-    // plain JavaScript from a skeleton and has no redo.
+    // plain JavaScript from a skeleton and has no redo; and the 2026 landing page, with an exercise of its own. Its
+    // source holds no brief, so the row lists what the finished page has and does not call it the list of requirements.
     questions: [
       {
         id: 'audio-transcript-highlight',
@@ -19286,6 +19321,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [ELEVENLABS_EL6_2026, ELEVENLABS_EL7_SENIOR_2026, ELEVENLABS_EL1_SENIOR_2026, ELEVENLABS_EL8_SENIOR_2026, ELEVENLABS_EL4_2024],
         // No practice task of its own: the free autocomplete starter its guide suggests is linked in the open sections.
         answerGuide: 'timed-assessment-react-and-algorithms',
+      },
+      {
+        id: 'landing-page-from-a-design',
+        round: 'Coding assessment',
+        kind: 'React build',
+        topic: 'Landing page from a design',
+        question:
+          'Build a responsive landing page from a design. A candidate published this frontend take-home in August 2026 without its brief, so this is what they built, which may go beyond what was asked: feature, statistic and use-case cards, a strip of logos that scrolls, an FAQ accordion, a video that opens in a dialog with a mute button, and numbers that count up. Sections that appear on scroll were their own addition. They put the work at about eight hours.',
+        sources: [ELEVENLABS_GH_LANDING_2026],
+        practice: { label: 'Build a landing page from a design spec, with tests and a reference solution', path: '/react/coding/react-landing-page-design-spec' },
       },
       {
         id: 'dubbing-review-interface',
@@ -23148,7 +23193,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         title: 'A frontend loop with a take-home, United States, 2019',
-        note: 'One account, through a staffing agency; it reports no later stage and does not describe the take-home. The camera thumbnail row comes from solutions candidates published from 2018 to 2021, and the guide covers later take-homes.',
+        note: 'One account, through a staffing agency; it reports no later stage and does not describe the take-home. The camera thumbnail row comes from solutions candidates published from 2018 to 2021 and the floor plan row from solutions of 2021 and a 2024 write-up; the guide covers the other take-homes.',
         stages: [
           {
             stage: 'Agency and recruiter call',
@@ -23166,8 +23211,8 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
     ],
     // Removed on 2026-11-28 as outside frontend: the periods of camera motion above a threshold from general software
-    // loops. Added on 2026-12-24: the camera thumbnail page, with a similar exercise. The 2021 floor plan take-home has
-    // none yet, so only the guide's take-home decoder tells it.
+    // loops. Added on 2026-12-24: the camera thumbnail page, with a similar exercise, and the floor plan, with its own.
+    // The floor plan has no round: it was a take-home in 2021 and a timed interview, of no stated stage, in 2024.
     questions: [
       {
         id: 'fetch-and-display-a-list',
@@ -23253,6 +23298,15 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [VERKADA_FL7_2026],
         practice: { label: 'Implement Promise.all, for loading the two APIs at once', path: '/javascript/coding/js-promise-all' },
         answerGuide: 'hover-video-cards',
+      },
+      {
+        id: 'floor-plan-camera-placement',
+        kind: 'React build',
+        topic: 'Cameras on a floor plan',
+        question:
+          'Draw a floor plan from a small two-dimensional array of walls and open cells, and let the user place cameras on it: on open cells only, at most one on each. Then save the placements in a structure you design. That was a take-home in 2021, where dragging a camera into place and giving it a direction were extras. A candidate who met the plan in a timed coding interview, written up in 2024, also had to remove a camera with a click; the second part, a dropdown for placing other devices, was left unfinished when the time ran out.',
+        sources: [VERKADA_GH_FLOOR_PLAN_2024, VERKADA_GH_FLOOR_PLAN_2021],
+        practice: { label: 'Floor plan editor with a saved layout', path: '/react/coding/react-floor-plan-editor' },
       },
       {
         id: 'fix-broken-javascript',

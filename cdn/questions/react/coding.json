@@ -66823,5 +66823,3664 @@
         ]
       }
     ]
+  },
+  {
+    "id": "react-landing-page-design-spec",
+    "title": "Build a Landing Page From a Design Spec",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 60,
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "css",
+      "layout",
+      "responsive",
+      "timers",
+      "effects",
+      "accessibility",
+      "dialog"
+    ],
+    "companies": [
+      "elevenlabs"
+    ],
+    "description": {
+      "summary": "A library lends drills, ladders and other tools to its neighbors. Build its landing page from the written design below, in React and TypeScript: a hero with a film, a moving strip of partner names, three cards, and three numbers that count up. You have 60 minutes, reading included.",
+      "specs": {
+        "requirements": [
+          "**Files:** write the page in `src/Landing.tsx` and its styles at the end of `src/App.css`. The other files are given. Read `src/content.ts`, `src/useOnScreen.ts`, `src/FilmPlayer.tsx` and the variables in `src/App.css` first.",
+          "**Page:** hero, partner strip, cards and numbers, in this order. Apart from the words on the buttons, every text, name and number comes from `content`, and the checks replace them. `hero-text`, `card` and the other names below are class names: the checks find the parts of your page by them.",
+          "**Width:** the content is 1120 px wide and centered, like the content of the header. A narrower page keeps 20 px free on each side.",
+          "**Two layouts:** the wide one is for pages of 1440 px and more, the phone one for pages of 375 px and less. Neither of them scrolls sideways. In between you decide.",
+          "**Hero:** `hero-picture` holds `<HeroPicture />`. `hero-text` holds the title, the text and a button `Watch the film`. Wide: two equal columns with 64 px between them, the picture on the left. Phone: the text, and 32 px below it the picture.",
+          "**Cards:** a `card` holds a title, and its text in `card-text`. The cards in a row are equally high. Each card shows its whole text, however long it is, without a scroll bar in the card.",
+          "**Numbers:** a `stat` holds a label, and its number in `stat-number`, which holds nothing else.",
+          "**Cards and numbers, layout:** on a wide page three equal columns with 24 px between them, on a phone one below the other with 16 px between them.",
+          "**Partner strip, layout:** `partner-strip` reaches from one edge of the page to the other and cuts off what does not fit. The names stand in one row. Each name you see is a `partner`, 160 px wide, with 40 px to the next one.",
+          "**Partner strip, movement:** a CSS animation moves the names to the left, 40 px every second. It starts with the first partner at the left edge and goes on without an end, a gap or a jump, also with three partners on a page 2000 px wide.",
+          "**Partner strip, control:** a button `Pause partners` stops the names where they are and then reads `Play partners`. The next click lets them go on from there. A screen reader reads each partner once.",
+          "**Counting:** the numbers show zero, such as `0` or `0%`, until they come on the screen for the first time. Then they count up to their values in 2 seconds, and they do it once: scrolling away does not stop them, and coming back does not start them again. Every step is a whole number in the format of `numberText`.",
+          "**Film:** `Watch the film` opens a modal dialog with the title of the film and `<FilmPlayer />`. The film plays, and it starts without sound every time. One button reads `Turn sound on` or `Turn sound off`, and does what it says.",
+          "**End of the film:** Escape and a button `Close` close the dialog. Then no player is left on the page, and the focus is back on `Watch the film`.",
+          "**Less motion:** `lessMotion` is true for people who ask their system for less motion. Then the strip stands still until somebody clicks `Play partners`, and the numbers show their values at once."
+        ],
+        "expectedBehavior": [
+          "On a page 1440 px wide, `hero-picture` starts 160 px from the left edge and `hero-text` 752 px.",
+          "With the six given partners the strip looks as it did at the start after 30 seconds, and with three partners after 15.",
+          "At an even speed the numbers read `6,240`, `825` and `48%` after one second, and `12,480`, `1,650` and `96%` at the end."
+        ],
+        "implementationNotes": [
+          "The dark bar at the bottom of the page is a tool for you and the checks. It says how wide the page is and whether the strip moves. It also shows the strip as it looks at any second, and switches `lessMotion`, which starts the page again.",
+          "The checks run your page in a frame that is never drawn. You cannot rely on `requestAnimationFrame` and `IntersectionObserver` there, so use the given `useOnScreen` and count with a timer.",
+          "A native `<dialog>` works, and so does an element of your own with `role=\"dialog\"` and `aria-modal=\"true\"`.",
+          "The preview starts narrow. To see the wide layout, hide the description, drag the edge of the editor and zoom out.",
+          "Other spaces, fonts and colors are up to you. The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`."
+        ],
+        "techFocus": [
+          "Turning a written design into components and CSS",
+          "An endless strip that can be stopped",
+          "Numbers that count up once",
+          "A film in a modal dialog"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "`Landing` puts four components in order: `Hero` with the film, `Partners`, `Cards` and `Numbers`. The layout comes first, and it is complete before anything moves. Then come the strip, the counting and the film, each in a component that keeps its own state. One CSS animation moves the strip, one timer counts all three numbers, and the film is on the page only while its dialog is open.",
+      "approaches": [
+        {
+          "title": "Components first, then the layout, then the motion",
+          "prose": "1. Minutes 0 to 5: read the design and the given files, and split the page before you write any CSS. Look for what repeats and for what changes while the page is open. The cards and the numbers repeat the same three columns, so they share one class. The strip knows whether it moves, the numbers know how far they have counted, and the film knows whether its sound is on. Each of these three gets a component of its own.\n2. Minutes 5 to 20: put everything on the page that does not move. Write the markup in the order in which a phone shows it, then the styles for the phone, and then one media query for the wide layout. Let the numbers show their values and the strip stand still. After 20 minutes the page is complete: every text is there, and both layouts fit the design. From here on you only add to a page that you could already hand in.\n3. The width is one line, `min(1120px, 100% - 40px)`: at most 1120 px, and always 20 px free on each side. The hero has its text first in the markup, and `order: -1` moves the picture to the left on a wide page. The cards are items of a CSS grid. They stretch to the height of their row by themselves, so no card needs a height.\n4. Minutes 20 to 35, the strip: one name and the space after it are 200 px wide. The track moves by one whole list of names and then starts again. At this moment the second list stands exactly where the first one stood, so nobody sees the change. `Partners` writes the number of names into a CSS variable, and the animation moves 200 px and takes 5 seconds for every name. There are enough lists for a page 4000 px wide and one more, because the first one moves out during a round. All lists after the first one have `aria-hidden`.\n5. Minutes 35 to 45, the numbers: `share` says how much of every value is shown, and one timer moves it from 0 to 1. It is worked out from the time that has passed, not from the number of ticks. A slow computer shows fewer steps, but it still ends after 2 seconds, and `Math.min` makes the last step exact. `started` only goes from false to true, so scrolling changes nothing after the start.\n6. Minutes 45 to 55, the film: `Film` is on the page only while the dialog is open. So the player starts from the beginning every time, without sound, and nothing plays on after closing. `showModal()` blocks the page behind the dialog and lets Escape close it, and `close()` puts the focus back where it was. This is why the Close button calls `close()`, and React removes the dialog only after its `close` event.\n7. Minutes 55 to 60: look at the page at 1440 px, at 375 px and in between, use it with the keyboard only, switch on less motion in the dark bar, and run the checks.\n\n**The decisions about motion**\n- The strip starts by itself and never ends, so people need a way to stop it. Moving text draws the eyes away from the rest of the page, and some people cannot read it at all. The accessibility guidelines (WCAG 2.2.2) ask for such a control when something moves by itself for more than five seconds beside other content.\n- Less motion does not mean less content. For people who ask for it the strip stands still at first, and the button is there for everybody who wants to see all the partners. The numbers show their values at once, because the counting adds nothing to them. The film needs no rule: it plays only after a click.\n- The counting is only for the eyes. A screen reader can read the page at any moment, also in the middle of the count, and would then say a wrong number. So the counting number has `aria-hidden`, and the full value stands beside it from the start, visually hidden.\n\n**When your page differs from the design**\n- Say it yourself, before a reviewer finds it: the place, what the design says, what you built, why, and what a change would cost. For example: \"Partner strip: the design allows no gap on any page. This strip has none up to 4000 px, because the number of lists is fixed. To fill every page we would have to measure its width, which takes about six more lines.\"\n- Do the same where the design says nothing. It leaves out the pages between 375 and 1440 px. The solution uses the wide layout from 800 px on, because a card still has 237 px there. It is one number in `App.css`.\n- Ask first when the answer changes the work. When it does not, decide, go on, and write the decision down.\n\n**Follow-ups an interviewer asks**\n- How would you test this page with pictures? Take a screenshot at 375 px and at 1440 px, always in the same browser, and compare it with the last one that a person approved. Everything that moves has to stand still first: ask the browser for less motion, wait for the pictures and the fonts, and keep the film closed. Such a test finds a broken layout, but not a button that does nothing, so the behavior needs tests of its own.\n- What would you measure for the loading speed? The time until the largest part of the first screen is there (Largest Contentful Paint), how much the page jumps while nobody touches it (Cumulative Layout Shift), and how fast it answers clicks and keys (Interaction to Next Paint). Measure on a slow phone with a slow network first, and then with real visitors. In a real landing page the hero picture is a photo, and often this largest part. Load it early, and give it a width and a height, so that nothing moves when it arrives. Load nothing of the film before somebody opens it.\n- What changes when the film comes from a video service? The player is then a page of its own in an `<iframe>`. Load it only after the click, because it brings its own scripts and may set cookies, and give the `<iframe>` a title. The sound button can no longer pass a prop. It sends a message in the way the service describes, and it has to wait until the player is ready. Keys pressed inside the `<iframe>` go to the other page, so the Close button has to stand outside it, where everybody can see it.\n- How would you hand the page over to a team with a design system? Replace the colors and spaces by its tokens, and the buttons and the dialog by its components. Then test the dialog again, because a ready one can behave differently, for example close on a click beside it. The strip and the numbers stay as two small components that get their data as props. Hand each of them over with an example for every state, such as three names, many names and less motion, and with its tests."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Two copies of the names. They look right in the narrow preview, but on a page 1440 px wide a gap runs through the strip.",
+          "`translateX(-50%)` on a row with `gap: 40px`. No gap follows the last name, so half of the row is 20 px short, and the strip jumps in every round.",
+          "A cleanup that stops the timer when the numbers leave the screen, and a flag that says they have started. Somebody who scrolls away too early finds numbers that stopped halfway.",
+          "A native dialog that leaves the page without `close()`. It looks closed, but the focus is lost."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-landing-page-design-spec.v1.json",
+      "openFile": "/src/Landing.tsx",
+      "storageKey": "v2:ui:react:react-landing-page-design-spec"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-landing-page-design-spec-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-landing-page-design-spec.v1.json",
+    "premiumPreview": {
+      "summary": "Build the landing page of a tool library from a written design, in React and TypeScript: a responsive layout, a moving strip of partner names, numbers that count up, and a film in a dialog.",
+      "learningOutcomes": [
+        "Read a written design, and split the page into components before you write CSS.",
+        "Build a layout that fits the design on a wide page and on a phone.",
+        "Add motion that people can stop, and show less of it to those who ask for that.",
+        "Open a film in a dialog that also works with a keyboard and a screen reader."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-24",
+    "seo": {
+      "title": "React Landing Page Exercise: Build It From a Design Spec",
+      "description": "Practice a 60-minute React and TypeScript exercise: build a responsive landing page from a written design, with moving names and a film in a dialog."
+    },
+    "frameworkTests": [
+      {
+        "id": "landing-wide",
+        "name": "Shows every text, and lays out the hero, the cards and the numbers as the design says on a wide page",
+        "viewport": {
+          "width": 1680,
+          "height": 4000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false,\"hero\":{\"title\":\"One shed for the whole street\",\"text\":\"Forty households share one shed. Come in, look around, and take what you need for the weekend.\"},\"cards\":[{\"title\":\"Tell us your plan\",\"text\":\"We know which tool does the job.\"},{\"title\":\"Sign the card\",\"text\":\"Every loan starts with a card. Write down your name, your street and the number on the tool, and tell us when you want to bring it back. A volunteer then shows you the tool: how to switch it on, how to change the blade or the bit, and what to do when it gets stuck. Ask as often as you like, because nobody expects you to know a tile cutter from the start. Before you leave, look at the tool together with the volunteer. Is the cable whole, does the battery hold, is a part missing? We write everything down, so that nobody has to argue about it later. Some tools come with a case. Count the parts in it before you go home, and count them again before you bring it back. Gloves, glasses and ear protection are free, and you take them with you for every tool that cuts, grinds or is loud. Please wear them. If a tool breaks while you use it, stop, take out the plug and call us. This happens, and in most cases you pay nothing. You pay for a new part only if the tool was used for something it is not made for, such as a wood saw for metal. If you need the tool for longer, call us two days before the loan ends. We look whether somebody waits for it, and if nobody does, you can keep it for another week. Large tools are different. Ladders, the cement mixer and the floor sander go out for three days, because many people ask for them, and you need a car or a friend with one. Never carry a ladder on a bicycle. For the cement mixer you need a second person, and you have to wash it before the cement gets hard. Bring it back clean, or we have to charge you for an hour of work. When you come back, put the tool on the green table and not on the shelf. A volunteer tests it, writes down that it is here again and puts it in its place. If you found a trick that makes the work easier, tell us, and we write it on the back of the card for the next person. You can also bring your own tools and give them to the library. We take everything that works and that fits through the door, and we repair a lot of what does not work. Every first Saturday of the month there is a repair table, where you can learn how to fix a lamp, a chair or a bicycle. Bring something that is broken and some time. We have coffee, and the children can build something from the wood that is left over. If you want to help, one evening a month is enough.\"},{\"title\":\"Come back\",\"text\":\"Put the tool on the green table.\"}],\"stats\":[{\"value\":48250,\"unit\":\"\",\"label\":\"evenings of work\"},{\"value\":7316,\"unit\":\"\",\"label\":\"repairs by volunteers\"},{\"value\":87,\"unit\":\"%\",\"label\":\"of members live in this street\"}]}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".hero-text",
+            "index": 0,
+            "text": "One shed for the whole street",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".hero-text",
+            "index": 0,
+            "text": "Forty households share one shed. Come in, look around, and take what you need for the weekend.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".hero-text",
+            "index": 0,
+            "text": "Watch the film",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".hero-picture .picture",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 0,
+            "text": "Tell us your plan",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 0,
+            "text": "We know which tool does the job.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 1,
+            "text": "Sign the card",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 1,
+            "text": "Every loan starts with a card. Write down your",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 1,
+            "text": "want to help, one evening a month is enough.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 2,
+            "text": "Come back",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 2,
+            "text": "Put the tool on the green table.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat",
+            "index": 0,
+            "text": "evenings of work",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat",
+            "index": 1,
+            "text": "repairs by volunteers",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat",
+            "index": 2,
+            "text": "of members live in this street",
+            "match": "contains"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-picture",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0,
+            "width": 528
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-text",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 592,
+            "width": 528
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 1,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 381.33,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 1,
+            "than": {
+              "selector": ".card"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 2,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 762.67,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 2,
+            "than": {
+              "selector": ".card"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 1,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 381.33,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 1,
+            "than": {
+              "selector": ".stat"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 2,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 762.67,
+            "width": 357.33
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 2,
+            "than": {
+              "selector": ".stat"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "above",
+            "than": {
+              "selector": ".stat"
+            },
+            "atLeast": 0,
+            "atMost": 500
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "above",
+            "than": {
+              "selector": ".stat"
+            },
+            "atLeast": 0,
+            "atMost": 500
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 2,
+            "side": "above",
+            "than": {
+              "selector": ".stat"
+            },
+            "atLeast": 0,
+            "atMost": 500
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card-text",
+            "index": 1,
+            "side": "above",
+            "than": {
+              "selector": ".stat"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 1,
+            "property": "height",
+            "atLeast": 600
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          }
+        ]
+      },
+      {
+        "id": "landing-phone",
+        "name": "On a phone: one column in reading order with the spaces of the design, and nothing scrolls sideways",
+        "viewport": {
+          "width": 375,
+          "height": 6000
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false,\"partners\":[\"Dunnock Glass\",\"Pellwick Paint\",\"Thornsby Tiles\"],\"cards\":[{\"title\":\"Tell us your plan\",\"text\":\"We know which tool does the job.\"},{\"title\":\"Sign the card\",\"text\":\"Every loan starts with a card. Write down your name, your street and the number on the tool, and tell us when you want to bring it back. A volunteer then shows you the tool: how to switch it on, how to change the blade or the bit, and what to do when it gets stuck. Ask as often as you like, because nobody expects you to know a tile cutter from the start. Before you leave, look at the tool together with the volunteer. Is the cable whole, does the battery hold, is a part missing? We write everything down, so that nobody has to argue about it later. Some tools come with a case. Count the parts in it before you go home, and count them again before you bring it back. Gloves, glasses and ear protection are free, and you take them with you for every tool that cuts, grinds or is loud. Please wear them. If a tool breaks while you use it, stop, take out the plug and call us. This happens, and in most cases you pay nothing. You pay for a new part only if the tool was used for something it is not made for, such as a wood saw for metal. If you need the tool for longer, call us two days before the loan ends. We look whether somebody waits for it, and if nobody does, you can keep it for another week. Large tools are different. Ladders, the cement mixer and the floor sander go out for three days, because many people ask for them, and you need a car or a friend with one. Never carry a ladder on a bicycle. For the cement mixer you need a second person, and you have to wash it before the cement gets hard. Bring it back clean, or we have to charge you for an hour of work. When you come back, put the tool on the green table and not on the shelf. A volunteer tests it, writes down that it is here again and puts it in its place. If you found a trick that makes the work easier, tell us, and we write it on the back of the card for the next person. You can also bring your own tools and give them to the library. We take everything that works and that fits through the door, and we repair a lot of what does not work. Every first Saturday of the month there is a repair table, where you can learn how to fix a lamp, a chair or a bicycle. Bring something that is broken and some time. We have coffee, and the children can build something from the wood that is left over. If you want to help, one evening a month is enough.\"},{\"title\":\"Come back\",\"text\":\"Put the tool on the green table.\"}]}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 200
+          },
+          {
+            "type": "expectCount",
+            "selector": ".partner-strip",
+            "count": 1
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".hero-text"
+            },
+            "gap": 32
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner-strip",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".hero-picture"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "below",
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "below",
+            "than": {
+              "selector": ".card"
+            },
+            "gap": 16
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 2,
+            "side": "above",
+            "than": {
+              "selector": ".stat"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 1,
+            "side": "below",
+            "than": {
+              "selector": ".stat"
+            },
+            "gap": 16
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card-text",
+            "index": 1,
+            "side": "above",
+            "than": {
+              "selector": ".stat"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 1,
+            "property": "height",
+            "atLeast": 600
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-text",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-text",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".hero-picture",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".hero-picture",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 1,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".card",
+            "index": 2,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 2,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 0,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 1,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 1,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectBox",
+            "selector": ".stat",
+            "index": 2,
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".stat",
+            "index": 2,
+            "side": "left",
+            "than": {
+              "selector": ".site-header-inner"
+            },
+            "atLeast": -335,
+            "atMost": -320
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          }
+        ]
+      },
+      {
+        "id": "landing-strip",
+        "name": "The partner strip has no gap and no jump, stops and goes on where it was, and names each partner once",
+        "viewport": {
+          "width": 1920,
+          "height": 1200
+        },
+        "media": {
+          "prefers-reduced-motion": "no-preference"
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false,\"partners\":[\"Dunnock Glass\",\"Pellwick Paint\",\"Thornsby Tiles\"]}"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Dunnock Glass"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Pellwick Paint"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Thornsby Tiles"
+            },
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".partner",
+            "index": 3,
+            "text": "Dunnock Glass",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Pause partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "paused",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
+            "value": "0"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner-strip",
+            "index": 0,
+            "than": {
+              "selector": "html"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner-strip",
+            "index": 0,
+            "side": "left",
+            "than": {
+              "selector": "html"
+            },
+            "atLeast": -1920,
+            "atMost": -1905
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 0,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 0,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 1,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 200,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 1,
+            "than": {
+              "selector": ".partner"
+            },
+            "top": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
+            "value": "14.5"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 3,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 20,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 3,
+            "than": {
+              "selector": ".partner"
+            },
+            "top": 0
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 12,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 1820,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 12,
+            "than": {
+              "selector": ".partner"
+            },
+            "top": 0
+          },
+          {
+            "type": "setValue",
+            "selector": ".strip-second",
+            "value": "108108005"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 1,
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "left": 0,
+            "width": 160
+          },
+          {
+            "type": "expectBox",
+            "selector": ".partner",
+            "index": 1,
+            "than": {
+              "selector": ".partner"
+            },
+            "top": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Play partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner",
+            "index": 1,
+            "side": "left",
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "atLeast": -160,
+            "atMost": -100
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Pause partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "paused",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".partner",
+            "index": 1,
+            "side": "left",
+            "than": {
+              "selector": ".partner-strip"
+            },
+            "atLeast": -160,
+            "atMost": -100
+          },
+          {
+            "type": "click",
+            "selector": ".less-motion"
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Play partners"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".strip-state",
+            "index": 0,
+            "text": "moving",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Pause partners"
+            },
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "landing-numbers",
+        "name": "The numbers wait until they are on the screen, count up once in 2 seconds and end on the exact values",
+        "viewport": {
+          "width": 390,
+          "height": 1200
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false,\"hero\":{\"title\":\"One shed for the whole street\",\"text\":\"Every loan starts with a card. Write down your name, your street and the number on the tool, and tell us when you want to bring it back. A volunteer then shows you the tool: how to switch it on, how to change the blade or the bit, and what to do when it gets stuck. Ask as often as you like, because nobody expects you to know a tile cutter from the start. Before you leave, look at the tool together with the volunteer. Is the cable whole, does the battery hold, is a part missing? We write everything down, so that nobody has to argue about it later. Some tools come with a case. Count the parts in it before you go home, and count them again before you bring it back. Gloves, glasses and ear protection are free, and you take them with you for every tool that cuts, grinds or is loud. Please wear them. If a tool breaks while you use it, stop, take out the plug and call us. This happens, and in most cases you pay nothing. You pay for a new part only if the tool was used for something it is not made for, such as a wood saw for metal. If you need the tool for longer, call us two days before the loan ends. We look whether somebody waits for it, and if nobody does, you can keep it for another week. Large tools are different. Ladders, the cement mixer and the floor sander go out for three days, because many people ask for them, and you need a car or a friend with one. Never carry a ladder on a bicycle. For the cement mixer you need a second person, and you have to wash it before the cement gets hard. Bring it back clean, or we have to charge you for an hour of work. When you come back, put the tool on the green table and not on the shelf. A volunteer tests it, writes down that it is here again and puts it in its place. If you found a trick that makes the work easier, tell us, and we write it on the back of the card for the next person. You can also bring your own tools and give them to the library. We take everything that works and that fits through the door, and we repair a lot of what does not work. Every first Saturday of the month there is a repair table, where you can learn how to fix a lamp, a chair or a bicycle. Bring something that is broken and some time. We have coffee, and the children can build something from the wood that is left over. If you want to help, one evening a month is enough.\"},\"stats\":[{\"value\":48250,\"unit\":\"\",\"label\":\"evenings of work\"},{\"value\":7316,\"unit\":\"\",\"label\":\"repairs by volunteers\"},{\"value\":87,\"unit\":\"%\",\"label\":\"of members live in this street\"}]}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stat-number",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "wait",
+            "durationMs": 800
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "0"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "0"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "0%"
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 99999
+          },
+          {
+            "type": "scroll",
+            "selector": "body",
+            "top": 99999
+          },
+          {
+            "type": "wait",
+            "durationMs": 1200
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "0"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "48,250"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": ".",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "0"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "7,316"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": ".",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": ",",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "%",
+            "match": "contains"
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 0
+          },
+          {
+            "type": "scroll",
+            "selector": "body",
+            "top": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "48,250",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "7,316",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "87%",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "scroll",
+            "selector": "html",
+            "top": 99999
+          },
+          {
+            "type": "scroll",
+            "selector": "body",
+            "top": 99999
+          },
+          {
+            "type": "wait",
+            "durationMs": 300
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "48,250"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "7,316"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "87%"
+          },
+          {
+            "type": "click",
+            "selector": ".less-motion"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 0,
+            "text": "48,250"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 1,
+            "text": "7,316"
+          },
+          {
+            "type": "expectText",
+            "selector": ".stat-number",
+            "index": 2,
+            "text": "87%"
+          }
+        ]
+      },
+      {
+        "id": "landing-film",
+        "name": "The film opens in a modal dialog, plays, starts without sound every time, and one button turns the sound on and off",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false,\"film\":{\"title\":\"A Saturday in the shed\"}}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            },
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": "dialog:modal, dialog[aria-modal=\"true\"], [role=\"dialog\"][aria-modal=\"true\"]",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "by": {
+              "role": "dialog"
+            },
+            "text": "A Saturday in the shed",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".film-player",
+            "count": 1
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-playing",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-muted",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Turn sound off"
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Turn sound on"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-muted",
+            "expected": "false"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Turn sound on"
+            },
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Turn sound off"
+            }
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-muted",
+            "expected": "true"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Turn sound on"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Close"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-playing",
+            "expected": "true"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".film-player",
+            "attribute": "data-muted",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Turn sound on"
+            },
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "landing-film-close",
+        "name": "Escape and Close end the film: no player is left on the page, and the focus is back on Watch the film",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "tool-library": "{\"lessMotion\":false}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            },
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".film-player",
+            "count": 0
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".film-player",
+            "count": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Close"
+            }
+          },
+          {
+            "type": "key",
+            "key": "Escape"
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".film-player",
+            "count": 0,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 1,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".film-player",
+            "count": 1
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Close"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Close"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "dialog"
+            },
+            "count": 0,
+            "timeoutMs": 2000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".film-player",
+            "count": 0,
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectFocused",
+            "by": {
+              "role": "button",
+              "name": "Watch the film"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "react-floor-plan-editor",
+    "title": "Floor Plan Editor With a Saved Layout",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 3,
+    "estimatedMinutes": 45,
+    "tags": [
+      "react",
+      "typescript",
+      "state-management",
+      "grid",
+      "event-handlers",
+      "local-storage",
+      "accessibility",
+      "responsive"
+    ],
+    "companies": [
+      "verkada"
+    ],
+    "description": {
+      "summary": "An exhibition team decides where the lamps, speakers and projectors of a hall stand. Write their editor in React and TypeScript: draw the floor plan, place and remove devices, save the layout as text and load it again. You design the format of that text. The hall is rebuilt in June, so the plan can change after a layout was saved.",
+      "specs": {
+        "requirements": [
+          "Write the editor in `src/Editor.tsx` and its styles at the end of `src/App.css`. The other files are given, and you may add more. The lists `Device` and `Direction` and the buttons `Save layout` and `Load layout` are already in the editor, but they do nothing yet.",
+          "The plan: draw the `plan` prop inside the element with the class `plan`. Every open cell is a `<button>`. Its `aria-label` says where it is and what stands there: `Row 2, column 3: empty` or `Row 2, column 3: speaker facing east`. Rows are counted from the top and columns from the left, starting with 1. A wall is not a button, but it keeps its place in the grid.",
+          "The devices: a click on an empty cell places a device of the chosen type and direction there, and a click on a device removes it. A cell with a device shows the given `<DeviceMark>`. The lists show the choice, which is `lamp` and `north` at the start. A new choice counts for all clicks after it, also after a load or on another plan. It does not change the devices that already stand.",
+          "The summary: the element with the class `summary` counts the devices and follows every change. Its form is `Devices: 3, lamps: 1, speakers: 2, projectors: 0, left out: 0`.",
+          "Save and load: the layout is every device with its place, its type and its direction. `Save layout` writes it as one text with `saveText()` from `src/storage.ts`. `Load layout` reads that text with `loadText()` and replaces the layout with the saved one, also when the saved one is empty. `Reopen the editor` starts the editor again without its state, and `Load layout` then brings the saved layout back. When nothing has been saved yet, `Load layout` changes nothing. The format of the text is up to you, and no check reads it.",
+          "Another plan: the button above the editor swaps the `plan` prop for a plan of the same size on which some of the walls stand in other places. A device whose cell is a wall on the current plan is left out: it is not drawn, and the summary counts it only under `left out`. It still belongs to the layout: it is saved and loaded with the others, and it is back when its cell is open again.",
+          "On a page 320 px wide nothing scrolls sideways, and every cell is at least 24 px wide and high."
+        ],
+        "expectedBehavior": [
+          "Choose `speaker` and `east` and click the first open cell. Its name changes from `Row 1, column 3: empty` to `Row 1, column 3: speaker facing east`, the cell shows `S→`, and the summary says `Devices: 1, lamps: 0, speakers: 1, projectors: 0, left out: 0`.",
+          "Place a device in row 2, column 8 and click `Show the June plan`. The cell is a wall now, the device is gone, and the summary ends with `left out: 1`. Click `Show the March plan`, and the device stands there again."
+        ],
+        "implementationNotes": [
+          "Under the editor the page shows the stored text and the button `Reopen the editor`. Every run of the preview starts with nothing stored.",
+          "The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`."
+        ],
+        "techFocus": [
+          "A grid whose cells hold objects",
+          "A text format for saved data",
+          "Saved data that is older than the plan",
+          "A plan that fits on a phone"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "`Editor` keeps one record, `layout`: the key is a cell, and the value is the type and the direction of its device. The plan stays a prop. Walls, names, marks and numbers are worked out from the plan and the record at every render, so a new plan needs no code of its own. The saved text is this record as JSON.",
+      "approaches": [
+        {
+          "title": "Draw the page from the plan and the layout",
+          "prose": "1. Minutes 0 to 5: read the page and the given files, and say how you see the task: \"There are two kinds of data. The plan belongs to the building and comes in as a prop. The layout belongs to the user and says which device stands where. I keep them apart, because each of them can change without the other. I draw the plan, and for every open cell I look up whether the layout has a device for it. What I save is the layout alone.\" The interviewer now knows your data before you have written a line.\n2. Minutes 5 to 20: `layout` is a record. The key is the row and the column, such as `2-3`, and one key holds one device, so a cell cannot have two. The chosen type and direction are two more values. A device gets its own copy of them when it is placed, and a later choice does not reach it.\n3. `cells` goes through the plan at every render. It gives each cell its name, says whether it is a wall, and looks up its device. A wall never gets one, whatever the layout says. An open cell becomes a button, and a wall an empty element, so the columns stay in line. The grid gets its number of columns from the plan and not from the width of the page.\n4. A click makes a new record, without the device of the cell or with a new one in it. React compares the new object with the old one. If you change the old record and pass it on again, React sees no difference and does not draw the page.\n5. Minutes 20 to 30: `drawn` holds the devices on open cells, and `leftOut` is the number of the others. Nobody has to update these numbers after a click, a load or a new plan.\n6. The saved text says for every device where it stands, what it is and where it faces. It leaves out the walls, because an old text would bring old walls back. It also leaves out names and numbers, which follow from the rest, and the chosen type and direction, which belong to the tool and not to the hall.\n7. `load` asks for `null` first, because then nothing has been saved. Any other text replaces the whole record, also with an empty one. The chosen type and direction stay as they are.\n8. Minutes 30 to 35, the other plan: click the button above the editor and compare the page with the rule. There is nothing left to write. Every device is compared with the current plan where the page is drawn, and not in `load`, because the plan can change before a load and after it. If `load` threw away what does not fit, the next save would lose these devices for good, and they would not be back when their cells are open again.\n9. Minutes 35 to 45: the columns share the width of the page equally, and `aspect-ratio` makes every cell as high as it is wide. On a page 320 px wide a cell is about 30 px wide. Then run the checks, and say what you left out, such as a text that cannot be read.\n\n**Follow-ups an interviewer asks**\n- Which parts of the saved data would you version, and why? The format: a number in the text says how to read it, so a later editor can still open an old layout. The plan: write down which plan the layout was made for, and the page can say why devices are left out. A device needs no version of its own as long as one person edits.\n- How would you add dragging? A drag ends in one update: the device leaves its old key and gets a new one, and a wall or a taken cell refuses it. Pointer events cover mouse and touch. Keep a way without dragging, such as a click on the device and a click on its new cell.\n- How would you add undo? Every change makes a new record and leaves the old one as it was. Keep the earlier records in a list, and undo goes back to the last of them. A load is a step too, because it replaces everything.\n- Two people edit the same plan. What changes? With one text for the whole layout, the last save wins, and the work of the other person is lost. Send one change per cell to a server instead. Two changes are then in conflict only when they are about the same cell, and the page can show that.\n- What if the text cannot be read? `JSON.parse` throws. Catch the error, keep the layout that is on the page, and say what happened. A text can also be correct JSON and hold a type that you do not know, so look at every device before you use it."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Devices written into the plan array. Walls and devices can then only change together, and a loaded layout brings its old walls with it.",
+          "Numbers in a state of their own. A click updates them, and the load or the new plan is forgotten.",
+          "`JSON.stringify` with a `Map`. It returns `{}` and no error, so the loaded layout is empty.",
+          "A load that throws away the devices that do not fit. The next save loses them, and the old plan does not bring them back."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-floor-plan-editor.v1.json",
+      "openFile": "/src/Editor.tsx",
+      "storageKey": "v2:ui:react:react-floor-plan-editor"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-floor-plan-editor-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-floor-plan-editor.v1.json",
+    "premiumPreview": {
+      "summary": "Write an editor for a small floor plan in React and TypeScript: place and remove devices on a grid with walls, choose the direction they face, then save the layout and load it again in a format you design.",
+      "learningOutcomes": [
+        "Draw a floor plan from a two-dimensional array, with a button for every open cell and none for a wall.",
+        "Keep track of cells that hold a device with a type and a direction.",
+        "Count the devices in total and per type, and keep the numbers correct after every click.",
+        "Design a text format for a layout, and get the same layout back from it."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-24",
+    "seo": {
+      "title": "React Floor Plan Editor: Place Devices, Save and Load",
+      "description": "Practice a floor plan editor in React and TypeScript: place and remove devices on a grid with walls, then save the layout and load it again."
+    },
+    "frameworkTests": [
+      {
+        "id": "floor-plan-cells",
+        "name": "Draws every open cell as a button in its place, named by its row and column, and no button for a wall",
+        "viewport": {
+          "width": 800,
+          "height": 900
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".plan button",
+            "count": 40,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "text": "Row 2, column 8: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "Row 3, column 9: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 2:\"]",
+            "text": "Row 6, column 2: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "Row 6, column 7: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "above",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "left",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "right",
+            "atMost": -12
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "above",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "left",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "right",
+            "atMost": -12
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 3:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 6:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "above",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "left",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "right",
+            "atMost": -12
+          }
+        ]
+      },
+      {
+        "id": "floor-plan-phone",
+        "name": "On a page 320 px wide nothing scrolls sideways, and every cell is in its place and at least 24 px wide and high",
+        "viewport": {
+          "width": 320,
+          "height": 900
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": ".plan"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "above",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "left",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "right",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": "html"
+            },
+            "side": "right",
+            "atMost": -24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 2:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 3:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 4:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 5:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 6:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 7:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 8:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "above",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "left",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "right",
+            "atMost": -12
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 3:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 5:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 6:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 7:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": ".plan"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 2:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 4:\"]"
+            },
+            "side": "left",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 8:\"]"
+            },
+            "side": "right",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+            },
+            "side": "above",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 4, column 3:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "than": {
+              "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+            },
+            "side": "above",
+            "atLeast": -8
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "above",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "below",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "left",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": ".plan"
+            },
+            "side": "right",
+            "atMost": -12
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "than": {
+              "selector": "html"
+            },
+            "side": "right",
+            "atMost": -24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 2:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 3:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 4:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 5:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 6:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 7:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 8:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "property": "width",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 4, column 3:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "property": "height",
+            "atLeast": 24
+          },
+          {
+            "type": "expectStyle",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "property": "height",
+            "atLeast": 24
+          }
+        ]
+      },
+      {
+        "id": "floor-plan-place",
+        "name": "Places the chosen device on an empty cell, removes it with the next click, and leaves the other devices as they are",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 0
+          },
+          {
+            "type": "expectValue",
+            "selector": "select[name=\"device\"]",
+            "value": "lamp"
+          },
+          {
+            "type": "expectValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "north"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "L↑",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 1
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "speaker"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "east"
+          },
+          {
+            "type": "expectValue",
+            "selector": "select[name=\"device\"]",
+            "value": "speaker"
+          },
+          {
+            "type": "expectValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "east"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "L↑",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: speaker facing east",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "S→",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "L↑",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "projector"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "west"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "Row 6, column 7: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "Row 3, column 9: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: speaker facing east",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "S→",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 4
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"] .device-mark"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "south"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: projector facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "P↓",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: empty",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "lamp"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: lamp facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "L↓",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "Row 3, column 9: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "floor-plan-counts",
+        "name": "Counts the devices in total and per type after every click",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 0, lamps: 0, speakers: 0, projectors: 0",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 1, lamps: 1, speakers: 0, projectors: 0",
+            "match": "contains"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "speaker"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "south"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 1, lamps: 1, speakers: 0, projectors: 0",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 2, lamps: 1, speakers: 1, projectors: 0",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 1, speakers: 2, projectors: 0",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 2, lamps: 1, speakers: 1, projectors: 0",
+            "match": "contains"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "projector"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "south"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 1, speakers: 1, projectors: 1",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 2, lamps: 0, speakers: 1, projectors: 1",
+            "match": "contains"
+          }
+        ]
+      },
+      {
+        "id": "floor-plan-other-plan",
+        "name": "Leaves out the devices whose cells are walls on the current plan, counts them, and brings them back with their cells, also after saving and loading",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "speaker"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "west"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "projector"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "south"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 6, column 2:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 1, speakers: 1, projectors: 1, left out: 0",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": ".other-plan"
+          },
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan button",
+            "count": 38
+          },
+          {
+            "type": "expectCount",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": "button[aria-label^=\"Row 6, column 2:\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 1
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "Row 3, column 9: speaker facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]",
+            "text": "S←",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "text": "Row 4, column 5: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 1, lamps: 0, speakers: 1, projectors: 0, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "text": "Row 4, column 5: projector facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "text": "P↓",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 2, lamps: 0, speakers: 1, projectors: 1, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save layout"
+            }
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 4, column 4:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 0, speakers: 1, projectors: 2, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": ".other-plan"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "text": "Row 2, column 8: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 2, column 8:\"]",
+            "text": "L↑",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 2:\"]",
+            "text": "Row 6, column 2: projector facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 6, column 2:\"]",
+            "text": "P↓",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": "button[aria-label^=\"Row 4, column 5:\"]",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 1, speakers: 1, projectors: 1, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 9:\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "lamp"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "east"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 2, speakers: 0, projectors: 1, left out: 2",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Load layout"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan button",
+            "count": 40
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 5, column 2:\"]",
+            "text": "Row 5, column 2: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 3, lamps: 1, speakers: 1, projectors: 1, left out: 1",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "selector": ".other-plan"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 2
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 4, column 4:\"]",
+            "text": "Row 4, column 4: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": ".summary",
+            "text": "Devices: 2, lamps: 0, speakers: 1, projectors: 1, left out: 2",
+            "match": "contains"
+          }
+        ]
+      },
+      {
+        "id": "floor-plan-save-load",
+        "name": "Loads the saved layout in place of the current one without changing the choice, also when it is empty or the editor was reopened, and changes nothing before the first save",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Load layout"
+            }
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "L↑",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 1
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stored code",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "speaker"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "east"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "projector"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "west"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save layout"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".stored code",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 2
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"device\"]",
+            "value": "speaker"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"direction\"]",
+            "value": "south"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Load layout"
+            }
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: lamp facing north",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "L↑",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: speaker facing east",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "S→",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "Row 6, column 7: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: empty",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: speaker facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "S↓",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save layout"
+            }
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Reopen the editor"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Load layout"
+            }
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "Row 1, column 3: speaker facing south",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]",
+            "text": "S↓",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "Row 1, column 9: speaker facing east",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]",
+            "text": "S→",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "Row 6, column 7: projector facing west",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]",
+            "text": "P←",
+            "match": "contains"
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 3:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 1, column 9:\"]"
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 6, column 7:\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 0
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Save layout"
+            }
+          },
+          {
+            "type": "click",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 1
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Load layout"
+            }
+          },
+          {
+            "type": "expectName",
+            "selector": "button[aria-label^=\"Row 3, column 1:\"]",
+            "text": "Row 3, column 1: empty",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan .device-mark",
+            "count": 0
+          }
+        ]
+      }
+    ]
   }
 ]

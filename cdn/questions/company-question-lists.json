@@ -10354,11 +10354,11 @@
       ]
     },
     "elevenlabs": {
-      "total": 13,
+      "total": 14,
       "rounds": [
         {
           "stage": "Coding assessment",
-          "count": 4
+          "count": 5
         },
         {
           "stage": "Live technical round",
@@ -10416,6 +10416,22 @@
           "unlockable": true,
           "practice": null,
           "answerGuide": "timed-assessment-react-and-algorithms"
+        },
+        {
+          "id": "landing-page-from-a-design",
+          "round": "Coding assessment",
+          "kind": "React build",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-landing-page-design-spec",
+            "access": "premium"
+          },
+          "answerGuide": null
         },
         {
           "id": "dubbing-review-interface",
@@ -22800,7 +22816,7 @@
       ]
     },
     "verkada": {
-      "total": 12,
+      "total": 13,
       "rounds": [
         {
           "stage": "Technical screen",
@@ -22815,7 +22831,7 @@
           "count": 1
         }
       ],
-      "roundNotStated": 5,
+      "roundNotStated": 6,
       "newestAccount": "2026-03",
       "questions": [
         {
@@ -22945,6 +22961,22 @@
             "access": "premium"
           },
           "answerGuide": "hover-video-cards"
+        },
+        {
+          "id": "floor-plan-camera-placement",
+          "round": null,
+          "kind": "React build",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-12",
+          "newUntil": "2025-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-floor-plan-editor",
+            "access": "premium"
+          },
+          "answerGuide": null
         },
         {
           "id": "fix-broken-javascript",
@@ -24494,11 +24526,11 @@
       ]
     },
     "zalando": {
-      "total": 33,
+      "total": 35,
       "rounds": [
         {
           "stage": "Coding challenge",
-          "count": 3
+          "count": 4
         },
         {
           "stage": "Hiring manager",
@@ -24515,6 +24547,10 @@
         {
           "stage": "Final: coding",
           "count": 7
+        },
+        {
+          "stage": "Final: system design",
+          "count": 1
         }
       ],
       "roundNotStated": 0,
@@ -24549,6 +24585,22 @@
           "practice": {
             "route": "/javascript/coding/js-capitalize-words",
             "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "promisify-helper",
+          "round": "Coding challenge",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2024-04",
+          "newUntil": "2024-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-promisify",
+            "access": "premium"
           },
           "answerGuide": null
         },
@@ -24932,6 +24984,22 @@
           "unlockable": false,
           "practice": {
             "route": "/javascript/trivia/http-caching-basics",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "http-status-codes",
+          "round": "Final: system design",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2022-02",
+          "newUntil": "2022-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/http-status-codes",
             "access": "free"
           },
           "answerGuide": null

@@ -916,7 +916,7 @@ const AUTHORED_GUIDE_CASES = [
     path: '/companies/elevenlabs/preview',
     title: 'ElevenLabs Frontend Interview Questions and Coding Assessment Guide',
     description:
-      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 13 reported questions.',
+      'ElevenLabs frontend interview: the coding assessment (a timed test, sometimes on CoderPad, or a take-home), the live technical round and 14 reported questions.',
     h1: 'ElevenLabs Frontend Interview Questions',
     kicker: 'Public ElevenLabs prep guide',
     headings: [
@@ -1453,9 +1453,9 @@ const AUTHORED_GUIDE_CASES = [
   {
     label: 'Verkada',
     path: '/companies/verkada/preview',
-    title: 'Verkada Frontend Interview Questions: 12 Reported + Prep Guide',
+    title: 'Verkada Frontend Interview Questions: 13 Reported + Prep Guide',
     description:
-      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 12 reported questions.',
+      'Verkada frontend interview: a video player built from still frames, a UI from a design file, a grid to select from and 13 reported questions.',
     h1: 'Verkada Frontend Interview Questions',
     kicker: 'Public Verkada prep guide',
     headings: [

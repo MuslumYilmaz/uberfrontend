@@ -16887,5 +16887,398 @@
       "factCheckedAt": "2026-12-12",
       "reviewedBy": "FrontendAtlas editorial"
     }
+  },
+  {
+    "id": "http-status-codes",
+    "title": "HTTP Status Codes for Frontend Developers",
+    "description": "The first digit tells the interface what happened. 2xx: the request worked. 3xx: the answer is at another address, or the browser's saved copy is still good. 4xx: the request is the problem, so sending it again unchanged rarely helps. 5xx: the server failed, and the same request may work later. From that, the interface decides whether to show data, ask for sign-in, mark a form field, wait, or offer another try.",
+    "type": "trivia",
+    "technology": "javascript",
+    "difficulty": "intermediate",
+    "tags": [
+      "http",
+      "fetch",
+      "api-calls",
+      "error-handling",
+      "headers",
+      "forms",
+      "rate-limiting",
+      "loading-states",
+      "ux",
+      "fundamentals"
+    ],
+    "importance": 4,
+    "companies": [
+      "zalando"
+    ],
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-info'></i> <strong>Where this comes up</strong>\n\nHTTP status codes come up as a direct question, such as \"401 or 403?\", and in a design round, where you design the API for a screen and pick a code for every outcome. Both test whether you know what each code tells the interface to do next. The examples use one product, a tool for booking meeting rooms."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\n- **2xx: it worked.** Show the data or confirm the action.\n- **3xx: look somewhere else.** The browser handles this by itself, so your code normally sees only the final answer.\n- **4xx: the request is the problem.** Something has to change first: the user signs in, corrects a field or opens something else. After a 429, waiting is enough.\n- **5xx: the server failed.** The user did nothing wrong, and the same request may work later.\n\nTreat a code you do not know like the first code of its class: an unknown 4xx like 400, an unknown 5xx like 500."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>What each code means for the screen</strong>"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does"
+          ],
+          "rows": [
+            [
+              "`200` OK",
+              "The request worked, and the answer normally has a body",
+              "Show the data. An empty list is a 200 too: show the empty state"
+            ],
+            [
+              "`201` Created",
+              "A new item exists. `Location` can hold its address",
+              "Show the new item or open its page"
+            ],
+            [
+              "`202` Accepted",
+              "The server took the job but has not finished it",
+              "Show that the work is running, and ask a status address for the result"
+            ],
+            [
+              "`204` No Content",
+              "It worked, and there is no body",
+              "Update the screen with what you already have. Do not parse a body"
+            ]
+          ],
+          "caption": "2xx: it worked. Nothing here has to be sent again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does"
+          ],
+          "rows": [
+            [
+              "`301`, `308`",
+              "Moved for good",
+              "Change the address in your code"
+            ],
+            [
+              "`302`, `307`",
+              "Moved for now",
+              "Keep using the old address"
+            ],
+            [
+              "`303` See Other",
+              "The result is at another address, to be read with a GET",
+              "Nothing. Typical after a normal form submit"
+            ],
+            [
+              "`304` Not Modified",
+              "The browser's saved copy is still good",
+              "Nothing. `fetch` normally returns the saved copy as a 200"
+            ]
+          ],
+          "caption": "3xx: look somewhere else. The browser follows redirects by itself, so there is nothing to send again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does",
+            "Send it again?"
+          ],
+          "rows": [
+            [
+              "`400` Bad Request",
+              "The server cannot or will not process the request as sent",
+              "If the body names fields, mark them. If not, show a general error and log it: it is usually a bug in the page",
+              "Only after a fix"
+            ],
+            [
+              "`401` Unauthorized",
+              "Not signed in, or the session has ended",
+              "Ask for sign-in, then bring the user back",
+              "Yes, after sign-in"
+            ],
+            [
+              "`403` Forbidden",
+              "This user may not do this",
+              "Say that access is missing. Do not open the sign-in page",
+              "No"
+            ],
+            [
+              "`404` Not Found",
+              "Nothing at this address, or the server does not want to say",
+              "Say that it was not found, and offer a way back",
+              "No"
+            ],
+            [
+              "`409` Conflict",
+              "The request does not fit the current state of the data",
+              "Show the conflict and let the user decide",
+              "After the user has decided"
+            ],
+            [
+              "`410` Gone",
+              "It was here and is gone for good",
+              "Say that it was removed, and drop saved links to it",
+              "No"
+            ],
+            [
+              "`412` Precondition Failed",
+              "A condition such as `If-Match` failed: the data changed after the page loaded it",
+              "Load the new version and keep the user's text",
+              "With the new version"
+            ],
+            [
+              "`422` Unprocessable Content",
+              "The server can read the request, but a value breaks a rule",
+              "Show the message next to the field",
+              "After a correction"
+            ],
+            [
+              "`429` Too Many Requests",
+              "Too many requests in a short time",
+              "Wait, and tell the user",
+              "Yes, after the time in `Retry-After`"
+            ]
+          ],
+          "caption": "4xx: the request is the problem.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Status",
+            "What it means",
+            "What the interface does",
+            "Send it again?"
+          ],
+          "rows": [
+            [
+              "`500` Internal Server Error",
+              "The server's own code failed",
+              "Say that the problem is on our side, and offer another try",
+              "GET yes, POST only with a key"
+            ],
+            [
+              "`502` Bad Gateway",
+              "A gateway got no usable answer from the server behind it",
+              "The same message",
+              "GET yes, POST only with a key"
+            ],
+            [
+              "`503` Service Unavailable",
+              "Too much load, or maintenance",
+              "Say when to come back, if `Retry-After` tells you",
+              "After the wait, POST only with a key"
+            ],
+            [
+              "`504` Gateway Timeout",
+              "A gateway got no answer from the server behind it in time",
+              "The same message. The work may already be done",
+              "GET yes, POST only with a key"
+            ]
+          ],
+          "caption": "5xx: the server failed. The key for a POST is explained under Which requests may be sent again.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "On a 304, the server confirms that the browser's saved copy is still good and sends no body. How the two agree on that is in [HTTP caching: Cache-Control, ETag and 304](/javascript/trivia/http-caching-basics)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code-compare'></i> <strong>The pairs interviewers ask about</strong>\n\n**401 or 403?** After a 401, signing in helps. After a 403, signing in again does not. The names mislead: 401 is called Unauthorized but means not signed in.\n\n- The session ends while someone fills in the booking form: 401. Ask for sign-in and bring them back to the filled form.\n- A guest opens the page for managing rooms: 403. If you send them to the sign-in page, they sign in and get the same 403 again.\n- Some services answer 404 instead, because a 403 can confirm that the item exists. Use a text that fits both: \"This booking does not exist, or you cannot open it.\""
+        },
+        {
+          "type": "text",
+          "text": "**301 or 302, and what do 307 and 308 add?** After a 301 or 302, the browser sends a POST on as a GET without its body. After a 307 or 308, method and body stay. A browser may save a 301 or 308 and skip the old address next time, so test a move with 302 or 307 first."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Moved",
+            "A POST becomes a GET",
+            "The method stays"
+          ],
+          "rows": [
+            [
+              "For good",
+              "`301`",
+              "`308`"
+            ],
+            [
+              "For now",
+              "`302`",
+              "`307`"
+            ]
+          ],
+          "caption": "Moved for good or for now, and what happens to a POST. A 303 always means: read the result with a GET.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Example: the booking endpoint moves from `/book` to `/bookings` with a 301, and the form still posts to `/book`. The server receives `GET /bookings` and answers 200 with a list. The page shows success, and nothing was booked. With a 308, the POST would have arrived."
+        },
+        {
+          "type": "text",
+          "text": "**400 or 422?** 400: the server cannot read the request, for example because the JSON is broken. That is a bug in our code. 422: it can read the request, but a value breaks a rule, such as a booking that ends before it starts. That message belongs next to the end time. Many APIs use 400 for both, so let the body decide: if it names fields, mark them.\n\n**404 or 410?** 404: nothing is here, and the server does not say whether that will change. 410: it was here and will not come back. A typing error in the address is a 404. For a cancelled booking, a 410 lets the page say \"This booking was cancelled\" and remove it from the recent list.\n\n**500, 502, 503 or 504?** They say who failed:\n\n- 500: the server's own code failed.\n- 502: the server behind a gateway gave no usable answer.\n- 504: the server behind a gateway did not answer in time.\n- 503: the server is overloaded or down for maintenance.\n\nThe user can fix none of these. For 500, 502 and 504, say: \"We could not load your bookings. Please try again.\" For a 503 with `Retry-After`, say when to come back. The number belongs in your log, where it tells the team which server to look at. After a 502 or 504, the booking may have been saved anyway, so load the list before you send it again."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-code'></i> <strong>From a status to a screen</strong>\n\nA screen needs only a few states: data, nothing there, sign in, not allowed, conflict, fix the form, wait, and try again later. One function can turn every outcome into one of them."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Turns every outcome of a request into one of the few states a screen can show.\nexport async function requestState(url, options) {\n  let response;\n  let text;\n  try {\n    response = await fetch(url, options); // resolves on 404 and 500 too\n    text = await response.text(); // '' for a 204, where response.json() would throw\n  } catch (error) {\n    if (error.name === 'AbortError') throw error; // cancelled by our own code\n    return { state: 'tryLater' }; // offline, timed out or blocked by CORS: there is no status\n  }\n\n  const { status, headers } = response;\n  const body = parseJson(text);\n\n  if (response.ok && body !== undefined) return { state: 'data', data: body };\n  if (status === 401) return { state: 'signIn' };\n  if (status === 403) return { state: 'notAllowed' };\n  if (status === 404 || status === 410) return { state: 'notFound' };\n  if (status === 409 || status === 412) return { state: 'conflict' };\n  if ((status === 422 || status === 400) && body?.errors) return { state: 'fixForm', errors: body.errors };\n  if (status === 429 || status === 503) return { state: 'wait', ms: waitTime(headers.get('Retry-After')) };\n  return { state: 'tryLater', status }; // 500, 502, 504, an unknown code, or a 200 with an HTML page\n}\n\nfunction parseJson(text) {\n  if (text === '') return null; // no body is fine\n  try {\n    return JSON.parse(text);\n  } catch {\n    return undefined; // not JSON, for example the error page of a gateway\n  }\n}\n\n// Retry-After holds a number of seconds or a date.\nfunction waitTime(value, fallback = 5_000) {\n  if (!value) return fallback; // not sent, or hidden by CORS\n  const ms = /^\\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now();\n  return Number.isNaN(ms) ? fallback : Math.max(0, ms);\n}"
+        },
+        {
+          "type": "text",
+          "text": "The traps it handles:\n\n- **`fetch` resolves on 404 and 500.** It rejects only when there is no answer your code may read. See [fetch and Axios compared](/javascript/trivia/js-axios-vs-ajax-fetch-xhr).\n- **`response.json()` throws when the body is not JSON.** A 204 has no body, and a gateway can send an HTML page with its 502. So read the text first.\n- **Some failures have no status.** A refused connection and a CORS failure both arrive as a `TypeError`. [Why CORS hides the answer](/javascript/trivia/js-secure-cors-handling).\n- **A redirect to a sign-in page looks like success.** If the server answers an ended session with a 302 to an HTML page, your code sees a 200 with HTML. An API should answer 401.\n- **`Retry-After` has two forms:** a number of seconds, such as `120`, or a date. On another origin, your code can read it only if the server lists it in `Access-Control-Expose-Headers`.\n\nThe form has two jobs around this function. While the request runs, it turns the button off, so a double click sends one booking. After an error, it keeps what the user typed."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-diagram-project'></i> <strong>Picking codes when you design the API</strong>\n\nList what can happen on the screen, including the bad outcomes, and give each one a code. Then the page can decide what to show without reading the text of a message."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "What happens",
+            "Answer",
+            "Why"
+          ],
+          "rows": [
+            [
+              "A booking is created",
+              "`201` with `Location` and the booking",
+              "The page can show it without another request"
+            ],
+            [
+              "A booking is cancelled",
+              "`204`",
+              "There is nothing to send back"
+            ],
+            [
+              "No room is free at that time",
+              "`200` with an empty list",
+              "The search worked. A 404 would say that the address is wrong"
+            ],
+            [
+              "A report over a whole year is exported",
+              "`202` with the address of the job",
+              "The page asks that address until the file is ready"
+            ],
+            [
+              "The end is before the start",
+              "`422` that names the field",
+              "The form marks the field"
+            ],
+            [
+              "Someone else took the room a moment ago",
+              "`409`",
+              "The server found the conflict itself. The user picks another time"
+            ],
+            [
+              "Two people edit the same booking",
+              "`412`",
+              "The page sent a condition: the `ETag` it had loaded, as `If-Match`. The second save carries an old one"
+            ],
+            [
+              "Too many searches in a row",
+              "`429` with `Retry-After`",
+              "The page knows how long to wait"
+            ]
+          ],
+          "caption": "One screen for booking rooms, and the code for each outcome.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "Error bodies have a standard format, problem details (RFC 9457). It defines members such as `type`, `title`, `status` and `detail`, and you may add your own. Here, `errors` names the field:"
+        },
+        {
+          "type": "code",
+          "language": "http",
+          "code": "HTTP/1.1 422 Unprocessable Content\nContent-Type: application/problem+json\n\n{\n  \"type\": \"https://rooms.example/problems/invalid-booking\",\n  \"title\": \"The booking is not valid\",\n  \"status\": 422,\n  \"errors\": [\n    { \"pointer\": \"#/endsAt\", \"detail\": \"The end must be after the start.\" }\n  ]\n}"
+        },
+        {
+          "type": "text",
+          "text": "**Why not 200 with `{ \"error\": ... }`?** Everything that reads the status then takes the failure for a success: `response.ok` is `true`, a cache may store the answer, and monitoring counts no error. GraphQL is the known exception: its servers often answer 200 and list problems under `errors`, because one answer can hold data and errors together."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-repeat'></i> <strong>Which requests may be sent again</strong>\n\n- **GET, HEAD and OPTIONS are safe.** They only read, so you may repeat them.\n- **PUT and DELETE are idempotent.** Two identical requests leave the server in the same state as one. A second DELETE may answer 404, and the booking is still gone.\n- **POST and PATCH are neither by default.** After a lost connection, a 502 or a 504, you do not know whether the work was done. A second POST can book the room twice.\n\nBefore you repeat a POST, give it a key: create one per user action with `crypto.randomUUID()`, send it with every try, and let the server answer a known key with the first result. The usual header, `Idempotency-Key`, is still a draft, so client and server have to agree on it.\n\nYour code may repeat a request by itself after a failed connection, 429, 502, 503 or 504. Wait longer each time, respect `Retry-After`, and stop after a few tries. After a 500, leave the next try to the user: the same request often fails the same way again.\n\nPractice with [a list with loading, error and empty states](/react/coding/react-fetch-list-states) and [a retry with a delay](/javascript/coding/js-retry-with-delay)."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common mistakes</strong>\n\n- Handling errors only in `catch`. A 404 never gets there; check `response.ok`.\n- Sending every 403 to the sign-in page.\n- Answering 404 for a search without results.\n- Showing one red message for everything. A 401, a 422 and a 503 need different next steps."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>Likely follow-ups</strong>\n\n**\"The server log says 502, but the page gets only `TypeError: Failed to fetch`. Why?\"** The 502 came from a gateway that did not add the CORS headers, so the browser hides the status from your code. The developer tools still show it in the details of the request. The fix belongs on the gateway.\n\n**\"Several requests get a 401 at the same moment. What do you do?\"** Renew the session once while the others wait, then send each request again, once. If that fails, ask for sign-in. Without the limit, the page can loop."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nThe first digit says who has to act, the exact code picks the state of the screen, and the method decides whether the request may be sent again."
+        }
+      ]
+    },
+    "access": "free",
+    "updatedAt": "2026-12-24",
+    "publishedAt": "2026-12-24",
+    "seo": {
+      "title": "HTTP Status Codes: Interview Questions for Frontend",
+      "description": "What HTTP status codes mean for the interface: 401 vs 403, 301 vs 302, 400 vs 422 and 502 vs 504, what fetch does on each, and when to send again."
+    },
+    "incidentCard": {
+      "title": "Booking Saved, but Not There",
+      "scenario": "The team moved the booking endpoint from /api/book to /api/bookings and left a 301 on the old address. The form still posts to the old one. It now shows \"Booking saved\", but no booking exists, and the server log shows GET /api/bookings with status 200. What went wrong?",
+      "options": [
+        {
+          "id": "fetch-stops-at-post-redirects",
+          "label": "fetch does not follow a redirect for a POST, so the form took the 301 itself for success. It has to read Location and send the POST again."
+        },
+        {
+          "id": "post-became-get",
+          "label": "After a 301, the browser sends the POST on as a GET without its body. The old address needs a 308, and the form needs the new address."
+        },
+        {
+          "id": "answer-was-not-201",
+          "label": "The new endpoint answered 200 instead of 201, so the new booking was treated as a read and dropped. It has to answer 201 with Location."
+        }
+      ],
+      "correctOptionId": "post-became-get",
+      "rereadPrompt": "Not quite. fetch follows redirects by itself, and the status in the answer does not decide what the server stores. The log shows a GET: after a 301, a POST is sent on as a GET without its body. Reread The pairs interviewers ask about."
+    },
+    "interviewFocus": {
+      "summary": "This interview question tests whether you can turn a status code into the right next step for the user, and pick the right code for each outcome when you design an API.",
+      "tests": [
+        "What the first digit tells, and how to separate 401 from 403, 301 from 302, 400 from 422, 404 from 410, and 500 from 502, 503 and 504",
+        "What fetch does with each: it resolves on error statuses, follows redirects, and has no status after a CORS failure",
+        "Which code fits each outcome of a screen, and which requests may be sent again"
+      ]
+    },
+    "editorial": {
+      "draftSource": "content-drafts/trivia/http-status-codes.md",
+      "competitorReview": "content-reviews/trivia/javascript/http-status-codes.json",
+      "primaryKeyword": "http status codes",
+      "searchIntent": "A frontend candidate wants to know what the common HTTP status codes mean, how the often confused pairs differ, and which code to pick in an API design round.",
+      "readerPromise": "You can say what each common status code tells the interface to do, separate the pairs interviewers ask about, turn a fetch response into the states of a screen, and pick codes when you design an API.",
+      "uniqueAngle": "Every code is tied to what the screen does next and to whether the request may be sent again, and what fetch does on each status and redirect was run against a local server in Node and Chromium.",
+      "factCheckedAt": "2026-12-24",
+      "reviewedBy": "FrontendAtlas editorial"
+    }
   }
 ]

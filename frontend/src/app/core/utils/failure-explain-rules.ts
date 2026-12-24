@@ -12336,6 +12336,389 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-promisify-kind',
+    questionId: 'js-promisify',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['true or left out', 'arguments alone', 'follows the promise']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-kind',
+      title: 'Check which kind of function your code sees',
+      why: buildProgressAwareWhy(snapshot, 'These checks pass the option in every allowed way. For a plain function they read what it receives and what becomes of its result.'),
+      actions: [
+        'Call promisify without options, with an empty object and with takesCallback true. Log which kind your code sees each time.',
+        'Promisify a plain function that logs everything it receives, and compare this with the arguments of the call.',
+        'Try a plain function that returns 0, one that returns nothing, and an async function that throws.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-callback',
+    questionId: 'js-promisify',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['to its callback', 'every argument', 'first one is falsy', 'gets as its error']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-callback',
+      title: 'Compare what goes in with what comes out',
+      why: buildProgressAwareWhy(snapshot, 'These checks record what fn receives. Then they call the callback with different values and read how the promise settles.'),
+      actions: [
+        'Log what fn receives for a call without arguments, with one argument, and with six arguments that include undefined.',
+        'Call the callback without arguments, with null and 0, and with a string as the error. Write down what should happen in each case and compare it with what your promise does.',
+        'Let fn return a number before it calls the callback, and see which of the two values the promise resolves with.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-outcome',
+    questionId: 'js-promisify',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['an error that fn throws', 'first outcome']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-outcome',
+      title: 'Follow a throw from fn to the caller',
+      why: buildProgressAwareWhy(snapshot, 'In these checks fn throws before it has called the callback or after it, or it calls the callback twice.'),
+      actions: [
+        'Let fn throw in its first line, once for each kind of function. Find out whether your call throws, the promise rejects, or the promise stays pending.',
+        'Let fn call the callback and throw in the next line. Find the line of your code that decides how the promise settles, and check whether a later line can change it.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-calls',
+    questionId: 'js-promisify',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['its own result', 'once per call']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-calls',
+      title: 'Look at when fn runs and what calls share',
+      why: buildProgressAwareWhy(snapshot, 'One check counts the runs of fn before a call, when the call returns and after a second call. The other starts three calls and finishes them in another order.'),
+      actions: [
+        'Log a line inside fn and one right after the call, and check which comes first.',
+        'Note where your code keeps the promise and the functions that settle it, and which of these places a second call would use too.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-this',
+    questionId: 'js-promisify',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['the this of the call']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-this',
+      title: 'Compare this in both functions',
+      why: buildProgressAwareWhy(snapshot, 'This check stores one promisified function on two objects and calls it on each of them.'),
+      actions: [
+        'Store your new function on an object, call it there, and log this inside the new function and inside fn.',
+        'Where the two differ, look at what stands between them. Do this for both kinds of function.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-input',
+    questionId: 'js-promisify',
+    priority: 75,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['is not a function']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-input',
+      title: 'Look at the moment of the exception',
+      why: buildProgressAwareWhy(snapshot, 'This check passes values that are not functions to promisify and never calls what it returns.'),
+      actions: [
+        'Write a line that contains only the call of promisify with a string, and see what this line does.',
+        'Try undefined, a number and an empty object too, and look at the type of the error.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-promisify-default',
+    questionId: 'js-promisify',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-promisify-default',
+      title: 'Begin with one argument and a callback',
+      why: buildProgressAwareWhy(snapshot, 'The callback half works on its own, so you can write and test it before the plain functions.'),
+      actions: [
+        'Get a function with one argument and a callback to work first, with one result and one error.',
+        'Go on with other numbers of arguments, then with plain functions.',
+        'At the end, go through the task line by line and ask what your code does when fn throws.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-wide',
+    questionId: 'react-landing-page-design-spec',
+    priority: 130,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['as the design says on a wide page']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-wide',
+      title: 'Measure the wide layout',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1680 px wide with other texts, and the text of one card is very long. It measures where the hero, the cards and the numbers start, how wide they are, and where the cards end.'),
+      actions: [
+        'Make the preview at least 1440 px wide; the dark bar says how wide it is. Then compare the edges of your content with those of the header.',
+        'Inspect the hero, a card and a number in the browser, and compare their widths and the spaces between them with the design.',
+        'Make one card text in `src/content.ts` twenty times as long. Look at the cards beside it and at the end of the long text.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-phone',
+    questionId: 'react-landing-page-design-spec',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a phone']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-phone',
+      title: 'Look at the page as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 375 px wide, with a very long text in one card. It reads the order of the parts and the spaces that the design names for a phone, and it looks for anything that is wider than the page.'),
+      actions: [
+        'Make the preview 375 px wide, and read the page from top to bottom. Is the order the one of the design?',
+        'Measure the space in the hero and the space between two cards. The design has other numbers for a phone than for a wide page.',
+        'If the page scrolls sideways, find the first element that sticks out on the right.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-strip',
+    questionId: 'react-landing-page-design-spec',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The partner strip']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-strip',
+      title: 'Look at the strip second by second',
+      why: buildProgressAwareWhy(snapshot, 'This check uses three partners on a page 1920 px wide. It stops the strip, measures the names at 0 seconds, shortly before a round ends and after many rounds, starts it again and stops it, and then looks at the strip with less motion.'),
+      actions: [
+        'Take three partners out of `src/content.ts`, pause the strip, and show it at second 0, 14.5 and 15 with the field in the dark bar. Second 0 and second 15 should look the same, and at 14.5 the strip should be full up to its right edge.',
+        'Read the word after `Strip` in the dark bar before and after a click on the button. It should change between `moving` and `paused`, and the names should stay where they are.',
+        'Tick `Less motion`, and see whether the button still starts the strip.',
+        'Inspect the names in the browser. How many times would a screen reader read each one?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-numbers',
+    questionId: 'react-landing-page-design-spec',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The numbers wait']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-numbers',
+      title: 'Scroll away in the middle of the count',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the numbers before they are on the screen, about one second after they come on it, after scrolling away and back, and with less motion. It uses other values than your page.'),
+      actions: [
+        'Tick `Less motion` in the dark bar and remove the tick, which starts the page again. Wait three seconds at the top, and then scroll down to the numbers. Do they start at `0`?',
+        'Scroll away while they count, wait three seconds and come back. Are they complete, and do they stand still?',
+        'Watch the commas, the unit and the decimals while the numbers change, and not only at the end.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-film',
+    questionId: 'react-landing-page-design-spec',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['The film opens']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-film',
+      title: 'Open the film twice',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the film, clicks the sound button several times, closes the film with the sound on, and opens it again. Each time it reads the text of the button and what the player was told.'),
+      actions: [
+        'Open the film. Does it move, and does the line under it say that the sound is off?',
+        'Compare the text of the button with that line after every click.',
+        'Turn the sound on, close the film and open it again. What does the line say now?',
+        'Inspect the dialog. How does a screen reader learn that the page behind it is blocked?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-film-close',
+    questionId: 'react-landing-page-design-spec',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Escape and Close']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-film-close',
+      title: 'Use the film with the keyboard only',
+      why: buildProgressAwareWhy(snapshot, 'This check opens the film, moves the focus to `Close` and presses Escape. Then it opens the film again and clicks `Close`. After each of them it looks for a player on the page and reads where the focus is.'),
+      actions: [
+        'Reach `Watch the film` with the Tab key, open it with Enter, go to `Close` with Tab and press Escape. Press Enter once more: does the film open again?',
+        'Do the same with `Close` instead of Escape. Each of the two ways can fail on its own.',
+        'Search the page in the browser for `film-player` before you open the film and after you close it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-landing-page-design-spec-default',
+    questionId: 'react-landing-page-design-spec',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-landing-page-design-spec-default',
+      title: 'Start with what does not move',
+      why: buildProgressAwareWhy(snapshot, 'The checks find the parts of the page by their class names, such as `hero-text` and `card`. The two layout checks need no motion and no film.'),
+      actions: [
+        'Put every text from `src/content.ts` on the page first, with the class names of the design.',
+        'Then do the phone layout and the wide layout, and run the checks for the first time.',
+        'Add the strip, the counting and the film one after another.',
+      ],
+      confidence: 0.7,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-cells',
+    questionId: 'react-floor-plan-editor',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Draws every open cell as a button']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-cells',
+      title: 'Compare the plan on the page with src/plans.ts',
+      why: buildProgressAwareWhy(snapshot, 'This check shows the March plan on a wide page. It counts the buttons, reads the names of seven open cells from the first to the last, looks for a button in the place of a wall, and compares the places of some cells, first without devices and then with a row full of them.'),
+      actions: [
+        'Inspect the first and the last cell of the third row in the browser. Compare their names with the row and the column you see.',
+        'Count the buttons in the fourth row, and compare it with the same row in src/plans.ts.',
+        'Make the preview as wide as you can. Does the first open cell of the first row stand above the third cell of the third row, also when you fill the third row with devices?',
+        'Compare one name character by character with the example on the page.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-place',
+    questionId: 'react-floor-plan-editor',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Places the chosen device']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-place',
+      title: 'Follow one cell through several clicks',
+      why: buildProgressAwareWhy(snapshot, 'This check places devices of every type and direction, and removes some of them while another device is chosen. It reads the lists, the names and the marks in between.'),
+      actions: [
+        'Place a lamp, then choose another type and another direction. Do the lists show your choice, and do the mark and the name of the lamp still say the same?',
+        'Click the mark of a device while another type is chosen. What does the cell show after the first click, and what after the second one?',
+        'Place devices in the first and the last column of several rows. Does each click change one cell and no other?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-counts',
+    questionId: 'react-floor-plan-editor',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Counts the devices in total']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-counts',
+      title: 'Read the summary after each click',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the summary before the first click, and again after devices are placed, chosen and removed.'),
+      actions: [
+        'Place two speakers and remove one. After each click, compare the numbers with what you see on the plan.',
+        'Compare the words, the commas and the order with the form on the page.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-save-load',
+    questionId: 'react-floor-plan-editor',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Loads the saved layout in place']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-save-load',
+      title: 'Compare the plan at the save with the plan after the load',
+      why: buildProgressAwareWhy(snapshot, 'This check loads before the first save. Then it saves three layouts one after another, the last one empty, changes the devices after each save, and loads. After the first load it places a device without a new choice, and before the second one it reopens the editor.'),
+      actions: [
+        'Run the preview again, place one device and click Load layout before you save anything. Then save a plan without devices, place one, and load.',
+        'Save devices of every type and every direction, and read the stored text under the editor. Does it say everything that you see on the plan, and can each part of it mean only one thing?',
+        'After a save, place and remove a few devices, click Reopen the editor and then Load layout. Compare every cell with the plan at the time of the save.',
+        'Choose a device and a direction, load a layout, and click an empty cell. Is the new device the one you chose?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-other-plan',
+    questionId: 'react-floor-plan-editor',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Leaves out the devices whose cells']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-other-plan',
+      title: 'Follow one device through a change of the plan',
+      why: buildProgressAwareWhy(snapshot, 'This check places devices on cells that are walls in June, goes to the June plan and back, saves in June and loads in March. After each step it reads the walls, the devices and the summary.'),
+      actions: [
+        'Place a device in row 2, column 8. Go to the June plan and back, and compare the plan and the summary at each step.',
+        'Follow this device through your code: where is it while the June plan has a wall in its place?',
+        'On the June plan, place a device in row 4, column 5 and save. Go to the March plan, change something, and load. Which walls, which devices and which numbers do you expect?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-phone',
+    questionId: 'react-floor-plan-editor',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a page 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-phone',
+      title: 'Look at the plan as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide, first without devices, then with one, and then with a whole row of them. It measures every column and every row.'),
+      actions: [
+        'Make the preview as narrow as you can, and fill the third row with devices. Does the page scroll sideways, or a part of it?',
+        'Look at the first open cell of the first row. Does it stand above the third column of the third row?',
+        'Inspect a cell in the last column, and read its width and its height.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-floor-plan-editor-default',
+    questionId: 'react-floor-plan-editor',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-floor-plan-editor-default',
+      title: 'Start with the empty plan',
+      why: buildProgressAwareWhy(snapshot, 'Every check looks for the open cells first. It finds a cell by the start of its aria-label, such as Row 1, column 3.'),
+      actions: [
+        'Draw the March plan first, with a name for every open cell and with the walls in their places.',
+        'Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

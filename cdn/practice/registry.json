@@ -5790,6 +5790,32 @@
     "assetRef": "questions/javascript/trivia.json#http-caching-basics"
   },
   {
+    "id": "http-status-codes",
+    "family": "question",
+    "title": "HTTP Status Codes for Frontend Developers",
+    "route": "/javascript/trivia/http-status-codes",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "The first digit tells the interface what happened. 2xx: the request worked. 3xx: the answer is at another address, or the browser's saved copy is still good.",
+    "tags": [
+      "http",
+      "fetch",
+      "api-calls",
+      "error-handling",
+      "headers",
+      "forms",
+      "rate-limiting",
+      "loading-states",
+      "ux",
+      "fundamentals"
+    ],
+    "access": "free",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/trivia.json#http-status-codes"
+  },
+  {
     "id": "js-implement-instanceof",
     "family": "question",
     "title": "Implement `instanceof`",
@@ -7048,6 +7074,27 @@
     "updatedAt": "2026-11-11",
     "schemaVersion": "question.v1",
     "assetRef": "questions/javascript/coding.json#js-promise-any"
+  },
+  {
+    "id": "js-promisify",
+    "family": "question",
+    "title": "Promisify Callback and Plain Functions",
+    "route": "/javascript/coding/js-promisify",
+    "tech": "javascript",
+    "difficulty": "intermediate",
+    "summary": "Write one JavaScript helper that turns an old function into one that returns a promise. It handles error-first callbacks and plain functions, with any number of arguments.",
+    "tags": [
+      "promises",
+      "callbacks",
+      "async",
+      "higher-order-functions",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 25,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-promisify"
   },
   {
     "id": "js-prototype-vs-proto",
@@ -9542,6 +9589,32 @@
     "assetRef": "questions/react/coding.json#react-vanilla-dropdown-port"
   },
   {
+    "id": "react-landing-page-design-spec",
+    "family": "question",
+    "title": "Build a Landing Page From a Design Spec",
+    "route": "/react/coding/react-landing-page-design-spec",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Build the landing page of a tool library from a written design, in React and TypeScript: a responsive layout, a moving strip of partner names, numbers that count up, and a film in a dialog.",
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "css",
+      "layout",
+      "responsive",
+      "timers",
+      "effects",
+      "accessibility",
+      "dialog"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 60,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-landing-page-design-spec"
+  },
+  {
     "id": "react-calculator",
     "family": "question",
     "title": "Calculator Widget: Chained Operations and a Nine-Digit Display",
@@ -9990,6 +10063,30 @@
     "updatedAt": "2026-10-19",
     "schemaVersion": "question.v1",
     "assetRef": "questions/react/coding.json#react-file-explorer"
+  },
+  {
+    "id": "react-floor-plan-editor",
+    "family": "question",
+    "title": "Floor Plan Editor With a Saved Layout",
+    "route": "/react/coding/react-floor-plan-editor",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write an editor for a small floor plan in React and TypeScript: place and remove devices on a grid with walls, choose the direction they face, then save the layout and load it again in a format you design.",
+    "tags": [
+      "react",
+      "typescript",
+      "state-management",
+      "grid",
+      "event-handlers",
+      "local-storage",
+      "accessibility",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 45,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-floor-plan-editor"
   },
   {
     "id": "react-four-pull-requests-review",

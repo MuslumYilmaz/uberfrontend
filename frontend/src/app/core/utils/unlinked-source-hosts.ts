@@ -34,7 +34,9 @@ const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [
   ['teamblind.com', '/post/can-anyone-share-there-interview-experience-of-frontend-software-engineer-1-role-for-rippling-ne6bxbft'],
   ['github.com', '/aboekhoff/verkada-takehome'],
   ['github.com', '/ACGCET/notion-frontend-challenge'],
+  ['github.com', '/adamwth/verkada-frontend-challenge'],
   ['github.com', '/amituuush/proj'],
+  ['github.com', '/andypyle/elevenlabs-frontend-assessment'],
   ['github.com', '/Ashok-kumar140/helper'],
   ['github.com', '/ayushtuli1/zalando-Codility'],
   ['github.com', '/curiousYi/airwallex-frontend-interview'],
@@ -49,7 +51,9 @@ const UNLINKED_PATHS: ReadonlyArray<readonly [string, string]> = [
   ['github.com', '/shmiko/booking-assignment'],
   ['github.com', '/thatdevguy-clee/notion-take-home-test'],
   ['github.com', '/wakqasahmed/tech-test-booking-com'],
+  ['github.com', '/xzigraz/storybook'],
   ['github.com', '/yangshun/front-end-interview-handbook'],
+  ['github.com', '/zacbe/zalando-code-assessment-2023'],
 ];
 
 function hostMatches(host: string, domain: string): boolean {

@@ -1,0 +1,164 @@
+{
+  "contentId": "http-status-codes",
+  "tech": "javascript",
+  "query": "http status codes",
+  "reviewedAt": "2026-12-24",
+  "reviewedBy": "AI draft, author approval pending",
+  "selection": {
+    "querySource": "seo_primary_keyword",
+    "greatFrontendRelevant": true,
+    "greatFrontendReasonIfOmitted": ""
+  },
+  "competitors": [
+    {
+      "label": "MDN: HTTP response status codes",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+      "category": "canonical_docs",
+      "selectionReason": "The reference most developers open for a status code. The pages for 401 and 302 under the same path were read as well.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "ours",
+        "followUpConfusion": "tie"
+      },
+      "winReason": "MDN is more complete and more exact on each single code, and it separates 401 from 403 and 302 from 307 as clearly as we do, so followUpConfusion stays a tie. It is a reference for the protocol, though: the pages read give no step from a status to a screen and no fetch code, while our page names the step for every code and has a tested function that turns a response into the states of a screen.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "The session ends while someone fills in the booking form: 401.",
+          "After a 502 or 504, the booking may have been saved anyway, so load the list before you send it again."
+        ],
+        "actionableExamples": [
+          "One function can turn every outcome into one of them.",
+          "Turns every outcome of a request into one of the few states a screen can show."
+        ]
+      },
+      "theirStrengths": [
+        "Covers about 60 codes, each with a page of its own and a link to the specification; our page covers the 23 a frontend engineer meets most.",
+        "States single facts precisely: 401 means unauthenticated in spite of its name, and 307 and 308 keep the method."
+      ],
+      "theirGaps": [
+        "Does not say what an interface should do on a status; the nearest advice is for servers, such as a friendly page with a 503.",
+        "Does not say that fetch resolves on 4xx and 5xx.",
+        "Describes 502, 503 and 504 in one entry each, without a comparison."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Its entries for 413, 429 and 503 mention limits and Retry-After, but not what a page does with them."
+        ],
+        "actionableExamples": [
+          "The main page has no code; the pages for 401 and 302 show raw HTTP messages with WWW-Authenticate and Location."
+        ],
+        "followUpConfusion": [
+          "Says that 401 is about missing sign-in and that a server answering 403 knows the client, and the page for 302 says that a POST is sent again as a GET. It implies the difference between 400 and 422 without naming it."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [],
+        "followUpConfusion": [
+          "Add one line on codes that a page meets less often, such as 405, 413 and 415, with a link to the MDN list, since MDN explains every code and our page stops at 23."
+        ]
+      }
+    },
+    {
+      "label": "GreatFrontEnd: REST API interview questions for frontend developers",
+      "url": "https://www.greatfrontend.com/blog/rest-api-interview-questions-for-frontend-devs",
+      "category": "interview_prep",
+      "selectionReason": "Written for the same reader. About a third of its 30 questions are on status codes and error handling. The site has no page on status codes alone.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its fetch helper, request samples, sentences to say and timed drill are as useful as our function and our outcome table, so actionableExamples stays a tie. Compared on status codes, our page covers the situations of its scenarios that concern a status (saving a form, a validation error, a double click, a request that CORS blocks) and adds production cases it has no counterpart for: an ended session that arrives as a 200 with HTML, a 502 or 504 after which the booking may exist, two people editing one record, and long-running work. It names 422 next to 400 without the difference and leaves out the redirect and gateway codes, which our page explains pair by pair.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "If the server answers an ended session with a 302 to an HTML page, your code sees a 200 with HTML.",
+          "the booking may have been saved anyway, so load the list before you send it again.",
+          "While the request runs, it turns the button off, so a double click sends one booking."
+        ],
+        "followUpConfusion": [
+          "After a 301 or 302, the browser sends a POST on as a GET without its body.",
+          "Many APIs use 400 for both, so let the body decide: if it names fields, mark them.",
+          "502: the server behind a gateway gave no usable answer."
+        ]
+      },
+      "theirStrengths": [
+        "Opens with five product scenarios, among them saving a profile form with its interface states and a double click on a pay button.",
+        "Has a typed fetch helper that handles a 204, JSON and text bodies, plus sentences to say in the interview and a 45-minute drill on the contract of a profile page.",
+        "Maps 400 or 422, 401, 403, 404, 409, 429 and 500 to what the interface shows, and explains idempotency keys."
+      ],
+      "theirGaps": [
+        "Nothing on 301, 302, 307 and 308 or on what happens to a POST; redirects appear only in the list of classes.",
+        "No 410, 412, 502, 503 or 504, and 422 is named next to 400 without the difference.",
+        "Gives Retry-After one sentence, without its two forms, and names no standard format for error bodies."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "Five scenarios come before the definitions, and a table maps seven groups of codes to what the interface shows. The profile form is worked through state by state, in more depth than our booking form, but no scenario has a redirect, a gateway failure, a second editor or long-running work."
+        ],
+        "actionableExamples": [
+          "The fetch helper throws an error that carries status and body, and the page adds request samples, sentences to say and a timed drill. Our function goes further on Retry-After and HTML error pages, but our page has no drill."
+        ],
+        "followUpConfusion": [
+          "Clear on 200, 201 and 204, on 401 and 403, on a 404 that hides a resource and on fetch resolving on error statuses; silent on redirects, on 400 against 422 and on the gateway codes."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a short sample answer for the design round, spoken outcome by outcome, since GreatFrontEnd gives sentences to say and a timed drill."
+        ],
+        "followUpConfusion": []
+      }
+    },
+    {
+      "label": "Pusher: Understanding HTTP response status codes in frontend applications",
+      "url": "https://pusher.com/tutorials/http-response-codes-part-1",
+      "category": "tutorial_reference",
+      "selectionReason": "A two-part tutorial from November 2018 with the same topic and the same reader. Part 1 explains the codes; part 2 (http-response-codes-part-2) builds a small server and pages that call fetch.",
+      "verdicts": {
+        "realWorldUseCases": "ours",
+        "actionableExamples": "tie",
+        "followUpConfusion": "ours"
+      },
+      "winReason": "Its server lets the reader see each code and a changed method in the network panel, which our page cannot offer, so actionableExamples stays a tie although its code is dated. Its pages mostly show the message of the server in an alert, while ours names the step for each code. It explains 401 and 403, 404 and 410 and the redirects well, but it leaves out 422, Retry-After, repeated requests and the fact that fetch resolves on error statuses.",
+      "ourEvidence": {
+        "realWorldUseCases": [
+          "A guest opens the page for managing rooms: 403.",
+          "If the server answers an ended session with a 302 to an HTML page, your code sees a 200 with HTML."
+        ],
+        "followUpConfusion": [
+          "It rejects only when there is no answer your code may read.",
+          "Before you repeat a POST, give it a key"
+        ]
+      },
+      "theirStrengths": [
+        "The reader can run its server and watch a 301 or 302 turn a POST into a GET in the browser.",
+        "Explains 401 and 403, 404 and 410, and 502 and 504 clearly, with a registration flow as the example."
+      ],
+      "theirGaps": [
+        "Nothing on 422, Retry-After, sending a request again or a format for error bodies.",
+        "Never says that fetch resolves on error statuses.",
+        "Its form code reads the values once at page load, so the request sends empty fields."
+      ],
+      "theirEvidence": {
+        "realWorldUseCases": [
+          "The examples are a registration flow, a members-only page and a missing page; the pages show the message of the server in an alert, and only a 204 is checked, on update."
+        ],
+        "actionableExamples": [
+          "Real requests in the browser for 2xx and 3xx, and in an API client for 4xx and 5xx, on a small Express server from the time of Node 8."
+        ],
+        "followUpConfusion": [
+          "Says that 301 and 302 may turn a POST into a GET and that 307 and 308 keep it, and compares 502 with 504; it does not cover validation errors, waiting times or repeated requests."
+        ]
+      },
+      "nextActions": {
+        "realWorldUseCases": [],
+        "actionableExamples": [
+          "Add a small server that the reader can run to watch a 301 turn a POST into a GET, since Pusher has one and our page only describes the result."
+        ],
+        "followUpConfusion": []
+      }
+    }
+  ]
+}

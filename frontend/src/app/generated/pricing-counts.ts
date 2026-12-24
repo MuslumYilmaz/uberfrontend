@@ -32,9 +32,9 @@ export const PRICING_COUNTS: PricingCounts = {
   "premiumRehearsals": 5,
   "areas": {
     "react": {
-      "total": 83,
+      "total": 85,
       "free": 11,
-      "premium": 72,
+      "premium": 74,
       "premiumHard": 8
     },
     "angular": {
@@ -50,9 +50,9 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 0
     },
     "javascript": {
-      "total": 166,
+      "total": 167,
       "free": 71,
-      "premium": 95,
+      "premium": 96,
       "premiumHard": 18
     },
     "debug": {
@@ -74,8 +74,8 @@ export const PRICING_COUNTS: PricingCounts = {
       "premiumHard": 14
     },
     "trivia": {
-      "total": 282,
-      "free": 279,
+      "total": 283,
+      "free": 280,
       "premium": 3,
       "premiumHard": 1
     },

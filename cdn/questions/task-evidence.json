@@ -443,7 +443,7 @@
           ],
           "round": "Final: take-home review",
           "set": {
-            "total": 33
+            "total": 35
           }
         },
         {
@@ -927,7 +927,7 @@
           ],
           "round": "Final: coding",
           "set": {
-            "total": 33
+            "total": 35
           }
         },
         {
@@ -2384,7 +2384,7 @@
             }
           ],
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -2774,7 +2774,7 @@
             }
           ],
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -3382,7 +3382,7 @@
             }
           ],
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -3425,7 +3425,7 @@
             "title": "Mark re-recorded dubbing lines for review and roll the status up to the file"
           },
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -3466,7 +3466,7 @@
             "title": "Write the controller of a frame player as a small state machine"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -3606,7 +3606,7 @@
           ],
           "round": "Live technical round",
           "set": {
-            "total": 13
+            "total": 14
           }
         },
         {
@@ -4030,7 +4030,7 @@
           "slug": "verkada",
           "reports": [],
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -5997,7 +5997,7 @@
           ],
           "round": "Coding assessment",
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -6384,6 +6384,38 @@
       "companies": [],
       "reportCount": 0
     },
+    "javascript/js-promisify": {
+      "checks": {
+        "count": 13,
+        "first": "resolves with the result that fn passes to its callback, not with what fn returns"
+      },
+      "approaches": [
+        "One new Promise for both kinds",
+        "An async function for plain functions"
+      ],
+      "companies": [
+        {
+          "slug": "zalando",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://github.com/zacbe/zalando-code-assessment-2023",
+              "publisher": "Candidate",
+              "date": "2024-04"
+            }
+          ],
+          "round": "Coding challenge",
+          "set": {
+            "total": 35
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2024-04",
+        "to": "2024-04"
+      }
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,
@@ -6650,7 +6682,7 @@
           "slug": "zalando",
           "reports": [],
           "set": {
-            "total": 33
+            "total": 35
           }
         }
       ],
@@ -6884,7 +6916,7 @@
             }
           ],
           "set": {
-            "total": 13
+            "total": 14
           }
         },
         {
@@ -6946,7 +6978,7 @@
           ],
           "round": "Coding challenge",
           "set": {
-            "total": 33
+            "total": 35
           }
         },
         {
@@ -7398,7 +7430,7 @@
             }
           ],
           "set": {
-            "total": 13
+            "total": 14
           }
         },
         {
@@ -7690,7 +7722,7 @@
           ],
           "round": "Technical screen",
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -7866,7 +7898,7 @@
             "title": "Fix a React bug in the CoderPad round, beside three other tasks"
           },
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -8174,7 +8206,7 @@
             "title": "Synchronise audio playback with transcript highlighting"
           },
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -8614,7 +8646,7 @@
             "title": "Wire a React component to a voice service you only know from its types"
           },
           "set": {
-            "total": 13
+            "total": 14
           }
         }
       ],
@@ -8667,7 +8699,7 @@
             "title": "Play a video built from still frames without a second timer"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -8726,7 +8758,7 @@
             "title": "Build a screen from a design file against the clock"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         },
         {
@@ -8791,7 +8823,7 @@
             "title": "Select cells in a grid with the pointer and the keyboard"
           },
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -9468,7 +9500,7 @@
           "slug": "verkada",
           "reports": [],
           "set": {
-            "total": 12
+            "total": 13
           }
         }
       ],
@@ -10023,6 +10055,73 @@
       ],
       "companies": [],
       "reportCount": 0
+    },
+    "react/react-landing-page-design-spec": {
+      "checks": {
+        "count": 6,
+        "first": "Shows every text, and lays out the hero, the cards and the numbers as the design says on a wide page"
+      },
+      "approaches": [
+        "Components first, then the layout, then the motion"
+      ],
+      "companies": [
+        {
+          "slug": "elevenlabs",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://github.com/andypyle/elevenlabs-frontend-assessment",
+              "publisher": "Candidate",
+              "date": "2026-08"
+            }
+          ],
+          "round": "Coding assessment",
+          "set": {
+            "total": 14
+          }
+        }
+      ],
+      "reportCount": 1,
+      "range": {
+        "from": "2026-08",
+        "to": "2026-08"
+      }
+    },
+    "react/react-floor-plan-editor": {
+      "checks": {
+        "count": 6,
+        "first": "Draws every open cell as a button in its place, named by its row and column, and no button for a wall"
+      },
+      "approaches": [
+        "Draw the page from the plan and the layout"
+      ],
+      "companies": [
+        {
+          "slug": "verkada",
+          "reports": [
+            {
+              "label": "Candidate",
+              "url": "https://github.com/xzigraz/storybook/blob/main/app/verkada/page.tsx",
+              "publisher": "Candidate",
+              "date": "2024-12"
+            },
+            {
+              "label": "Candidate",
+              "url": "https://github.com/adamwth/verkada-frontend-challenge",
+              "publisher": "Candidate",
+              "date": "2021-11"
+            }
+          ],
+          "set": {
+            "total": 13
+          }
+        }
+      ],
+      "reportCount": 2,
+      "range": {
+        "from": "2021-11",
+        "to": "2024-12"
+      }
     },
     "angular/angular-contact-form-starter": {
       "checks": {

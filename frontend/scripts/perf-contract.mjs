@@ -118,7 +118,9 @@ const THRESHOLDS = {
   // bytes of cards and brought /coding to 1,005,989 bytes; a card is still about 3.3 KB.
   // Both raises met on 2026-12-20, when dev was merged into the Coinbase branch: the merged /coding page measured
   // 1,022,206 bytes, so 1_050_000 still leaves room for about eight more cards.
-  codingHtmlBytes: 1_050_000,
+  // Raised from 1_050_000 on 2026-12-24: with the three coding tasks written for reported questions at ElevenLabs,
+  // Verkada and Zalando, /coding measured 1,052,537 bytes; 1_075_000 leaves room for about six more cards.
+  codingHtmlBytes: 1_075_000,
   // Raised from 80_000_000 on 2026-12-05: the same waves, two trivia pages of theirs and the OAuth token storage page
   // brought the prerendered HTML to 81,322,399 bytes; a free coding page adds 100 to 120 KB, a locked one about 50 KB.
   // Raised from 82_000_000 on 2026-12-09: three long free trivia pages (Prism in Angular SSR, mocked API vs contract

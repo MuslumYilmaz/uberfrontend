@@ -1671,6 +1671,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Promisify Callback and Plain Functions",
+    "route": "/javascript/coding/js-promisify",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Querystring Helper 1: Implement `parseQueryString`",
     "route": "/javascript/coding/js-querystring-parse-1",
     "access": "free"
@@ -2289,6 +2296,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
     "kind": "trivia",
     "title": "HTTP Caching in Frontend: Cache-Control, ETag, Last-Modified, and 304",
     "route": "/javascript/trivia/http-caching-basics",
+    "access": "free"
+  },
+  {
+    "tech": "javascript",
+    "kind": "trivia",
+    "title": "HTTP Status Codes for Frontend Developers",
+    "route": "/javascript/trivia/http-status-codes",
     "access": "free"
   },
   {

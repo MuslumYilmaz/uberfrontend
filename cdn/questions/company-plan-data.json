@@ -42,10 +42,10 @@
       "design": "/guides/system-design-blueprint"
     },
     "premiumCounts": {
-      "react": 72,
+      "react": 74,
       "angular": 23,
       "vue": 23,
-      "javascript": 95,
+      "javascript": 96,
       "systemDesign": 28
     },
     "familyMembers": {
@@ -990,19 +990,6 @@
       "id": "html-parsing-rendering",
       "title": "How does the browser handle HTML parsing and rendering order?",
       "route": "/html/trivia/html-parsing-rendering",
-      "kind": "trivia",
-      "tech": "html",
-      "access": "free",
-      "minutes": 10,
-      "focus": [
-        "concepts",
-        "js"
-      ]
-    },
-    "html-semantic-elements": {
-      "id": "html-semantic-elements",
-      "title": "What are semantic HTML elements?",
-      "route": "/html/trivia/html-semantic-elements",
       "kind": "trivia",
       "tech": "html",
       "access": "free",
@@ -2666,6 +2653,19 @@
         "js"
       ]
     },
+    "js-promisify": {
+      "id": "js-promisify",
+      "title": "Promisify Callback and Plain Functions",
+      "route": "/javascript/coding/js-promisify",
+      "kind": "coding",
+      "tech": "javascript",
+      "access": "premium",
+      "minutes": 25,
+      "focus": [
+        "js",
+        "algo"
+      ]
+    },
     "js-prototypal-inheritance": {
       "id": "js-prototypal-inheritance",
       "title": "How does prototypal inheritance work in JavaScript?",
@@ -3814,6 +3814,18 @@
         "ui"
       ]
     },
+    "react-floor-plan-editor": {
+      "id": "react-floor-plan-editor",
+      "title": "Floor Plan Editor With a Saved Layout",
+      "route": "/react/coding/react-floor-plan-editor",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 45,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-form-and-table": {
       "id": "react-form-and-table",
       "title": "Bookings Form and Table: Validation, Sorting and Removal",
@@ -3949,6 +3961,18 @@
       "focus": [
         "concepts",
         "js"
+      ]
+    },
+    "react-landing-page-design-spec": {
+      "id": "react-landing-page-design-spec",
+      "title": "Build a Landing Page From a Design Spec",
+      "route": "/react/coding/react-landing-page-design-spec",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 60,
+      "focus": [
+        "ui"
       ]
     },
     "react-like-button": {
@@ -12863,9 +12887,9 @@
       "signature": "Timed coding assessment",
       "framework": "react",
       "checkedAt": "2026-11-21",
-      "sourceCount": 25,
+      "sourceCount": 26,
       "promptCount": 10,
-      "questionCount": 13,
+      "questionCount": 14,
       "variants": [
         {
           "id": "main",
@@ -12877,7 +12901,7 @@
             ],
             "who": "senior, full-stack and frontend-leaning candidates"
           },
-          "sourceCount": 21,
+          "sourceCount": 22,
           "newestReport": "2026-11",
           "rounds": [
             {
@@ -12925,14 +12949,14 @@
                 },
                 {
                   "label": "Candidate",
-                  "date": "2026-07"
+                  "date": "2026-08"
                 },
                 {
-                  "label": "Taro",
+                  "label": "Candidate",
                   "date": "2026-07"
                 }
               ],
-              "moreSources": 7
+              "moreSources": 8
             },
             {
               "id": "live-technical-round",
@@ -13195,6 +13219,9 @@
               "rounds": [
                 "coding-assessment"
               ]
+            },
+            {
+              "id": "react-landing-page-design-spec"
             }
           ]
         }
@@ -19771,9 +19798,9 @@
       "signature": "Video player from still frames",
       "framework": "react",
       "checkedAt": "2026-11-25",
-      "sourceCount": 32,
+      "sourceCount": 34,
       "promptCount": 6,
-      "questionCount": 12,
+      "questionCount": 13,
       "variants": [
         {
           "id": "frontend",
@@ -19939,10 +19966,10 @@
               "id": "react-dashboard-with-filters"
             },
             {
-              "id": "js-closures"
+              "id": "react-floor-plan-editor"
             },
             {
-              "id": "react-stale-state-closures"
+              "id": "js-closures"
             }
           ]
         },
@@ -20061,6 +20088,9 @@
               "id": "react-dashboard-with-filters"
             },
             {
+              "id": "react-floor-plan-editor"
+            },
+            {
               "id": "js-closures"
             },
             {
@@ -20151,6 +20181,9 @@
             },
             {
               "id": "react-dashboard-with-filters"
+            },
+            {
+              "id": "react-floor-plan-editor"
             },
             {
               "id": "js-closures"
@@ -21521,14 +21554,14 @@
       "signature": "Take-home review",
       "framework": "react",
       "checkedAt": "2026-11-13",
-      "sourceCount": 11,
+      "sourceCount": 12,
       "promptCount": 0,
-      "questionCount": 33,
+      "questionCount": 35,
       "variants": [
         {
           "id": "main",
           "title": "Frontend engineers, Berlin",
-          "sourceCount": 11,
+          "sourceCount": 12,
           "newestReport": "2024-07",
           "rounds": [
             {
@@ -21558,7 +21591,8 @@
               "note": "An assessment at home: a Codility challenge of two to three hours in accounts from 2021 to 2024.",
               "focus": [
                 "algo",
-                "ui"
+                "ui",
+                "js"
               ],
               "sources": [
                 {
@@ -21570,11 +21604,11 @@
                   "date": "2024-07"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2022-02"
+                  "label": "Candidate",
+                  "date": "2024-04"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 6
             },
             {
               "id": "hiring-manager",
@@ -21794,6 +21828,9 @@
               "id": "js-memoize-function"
             },
             {
+              "id": "js-promisify"
+            },
+            {
               "id": "react-shopping-cart"
             },
             {
@@ -21801,9 +21838,6 @@
             },
             {
               "id": "html-aria-roles"
-            },
-            {
-              "id": "html-semantic-elements"
             }
           ]
         }
