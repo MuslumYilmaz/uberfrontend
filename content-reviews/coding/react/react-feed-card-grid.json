@@ -1,0 +1,52 @@
+{
+  "id": "react-feed-card-grid",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "56dbe513e689b1cdd04e07d935a68a66fad0192b75fdec04eb45aa8a32dfe449",
+  "pageHash": "fae8252b76cd3d368a98bb593a5ad996c78487e76174f175bf2d480a06a1bdf0",
+  "checksHash": "06b248eaaa07c56137bcac5bcb3122569f1507004cbedf4163e928f66c3e8755",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "review",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 4,
+      "passedAllChecks": 4
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  }
+}

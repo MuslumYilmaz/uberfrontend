@@ -1,0 +1,56 @@
+{
+  "id": "react-four-pull-requests-review",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "0d4423dec216519e3f24df3377d3f7270d33f0af474f1684d693488011c97e5e",
+  "pageHash": "37ce022eafa4bb431b4f437afcb3171a026842205c39d753e0b3684efcd6cf90",
+  "checksHash": "ae7f78bf01950e6a56c59f749452d236ebc850494600eb7db7714b000e49bd65",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "review",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 5,
+      "passedAllChecks": 5
+    },
+    "A4": {
+      "count": 4,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A5": "Known limit, accepted by the owner: the list of tools in src/server.ts is fixed, so a solution that types in the ids of the two tools in repair passes. Borrowing during the checks gives a second state for the labels, the box and the due dates.",
+    "C3": "Known limit, accepted by the owner: the check runner cannot change the time zone, so a due date that is formatted in local time passes at UTC and east of it and fails west of it. The page's own code and the sample solution use UTC."
+  }
+}

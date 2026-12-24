@@ -1,0 +1,50 @@
+{
+  "id": "react-feature-flag-component",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "4f5d0253a2f296956f4f5d04b889f37bce61585d76497ae3fcc3683f23be70b8",
+  "pageHash": "f61ab00e9a4b473b6f9f956e94414250e107c2bb38de5bf2616dd8badb7453c3",
+  "checksHash": "6237483ceb9262f4875a0e3bdfeb3313a66d8a3eec9dfe1615aeae76765ce614",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "needs-attention",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 1,
+    "passedAllChecks": 1,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 2,
+      "passedAllChecks": 2
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet"
+    ],
+    "reviewer": "sonnet"
+  }
+}
