@@ -20,9 +20,9 @@ import { fileURLToPath } from 'node:url';
 import {
   RULE_IDS,
   assetSourcePath,
-  assistantChanges,
   formatRecord,
   itemHashes,
+  judgedScenario,
   openReviewRules,
   parseAnswerFiles,
   readCatalogItems,
@@ -260,43 +260,58 @@ function checkTargets(checks) {
   return [...seen];
 }
 
-/** The request an assistant was given and each of its changes, as a reader sees them before writing a verdict. */
-async function renderAssistantChanges(scenario) {
+/** What a reader judges before the workspace opens: an assistant's changes to one request, or open pull requests. */
+async function renderJudgedEntries(scenario) {
   const { loadTsModule } = await import('./load-ts-module.mjs');
   const { diffLines, foldUnchanged } = loadTsModule(path.join(frontendRoot, 'src/app/core/utils/line-diff.util.ts'));
   const sign = { same: ' ', added: '+', removed: '-' };
   const diff = (file) => foldUnchanged(diffLines(file.before, file.after))
     .map((row) => (row.kind === 'gap' ? `@@ ${row.lines} unchanged lines @@` : `${sign[row.kind]}${row.text}`)).join('\n');
   const { mergeRequest: request, changes } = scenario;
+  const words = scenario.format === 'pulls'
+    ? {
+        request: 'What you are reviewing',
+        entries: '## The pull requests\nAll of them are open against the same main branch, and the starter holds main with all of them merged. The reader approves or blocks each one in writing, says what the AI reviewer\'s comment on it is worth, and sums up for the team before the workspace opens.',
+        one: 'Pull request',
+        note: 'The author\'s description',
+      }
+    : {
+        request: 'What the assistant was asked',
+        entries: '## The assistant\'s changes\nThe starter holds all of them. The reader accepts, fixes or rejects each one in writing and sends one message back before the workspace opens.',
+        one: 'Change',
+        note: 'The assistant\'s note',
+      };
   return [
-    `## What the assistant was asked\n${request.description}\n\n${request.issue.title}:\n${renderValue(request.issue.requirements)}`,
-    '## The assistant\'s changes\nThe starter holds all of them. The reader accepts, fixes or rejects each one in writing and sends one message back before the workspace opens.',
+    `## ${words.request}\n${request.description}\n\n${request.issue.title}:\n${renderValue(request.issue.requirements)}`,
+    words.entries,
     ...changes.map((change, index) => [
-      `### Change ${index + 1}: ${change.title}`,
-      `The assistant's note: ${change.note}`,
+      `### ${words.one} ${index + 1}: ${change.title}`,
+      `${words.note}: ${change.note}`,
       ...change.files.map((file) => `File: ${file.path}\n${fence('diff', diff(file))}`),
+      ...(change.finding ? [`The AI reviewer's comment: ${change.finding}`] : []),
     ].join('\n\n')),
   ].join('\n\n');
 }
 
 /** The sample verdicts and message, which the page shows only after the repair; for the reviewer, never for a solver. */
-const renderSampleReview = ({ changes, sampleReview }) => [
+const renderSampleReview = ({ format, changes, sampleReview }) => [
   '## Sample review (the page shows it after the repair)',
   sampleReview.summary,
   ...changes.map((change, index) => [
     `${index + 1}. ${change.title}: ${change.sample.verdict}. ${change.sample.reason}`,
     `How to find it: ${change.sample.check}`,
+    ...(change.sample.finding ? [`The AI reviewer's comment: ${change.sample.finding}`] : []),
     ...(change.sample.repair ? [`What to do: ${change.sample.repair}`] : []),
   ].join('\n')),
-  `Message back to the assistant: ${sampleReview.message}`,
+  `${format === 'pulls' ? 'Summary for the team' : 'Message back to the assistant'}: ${sampleReview.message}`,
   'Judge these too: report a wrong verdict, reason or repair as a finding under B3, and page text that gives a verdict away under B2.',
   'The checks are off while the reader judges the changes, and their names are on the page only after a run. A visitor without Premium reads the first name; the others are blurred.',
 ].join('\n\n');
 
 async function describeItem(entry, surface) {
   const { item } = entry;
-  const scenario = assistantChanges(item, readWorkingTree);
-  const page = [`# ${item.title}`, renderDescription(item.description), ...(scenario ? [await renderAssistantChanges(scenario)] : [])];
+  const scenario = judgedScenario(item, readWorkingTree);
+  const page = [`# ${item.title}`, renderDescription(item.description), ...(scenario ? [await renderJudgedEntries(scenario)] : [])];
   let starter;
   if (surface === 'js') {
     starter = { 'solution.js': item.starterCode };

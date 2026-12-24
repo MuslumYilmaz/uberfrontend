@@ -9945,6 +9945,30 @@
     "assetRef": "questions/react/coding.json#react-file-explorer"
   },
   {
+    "id": "react-four-pull-requests-review",
+    "family": "question",
+    "title": "Four Pull Requests and an AI Reviewer: Approve or Block",
+    "route": "/react/coding/react-four-pull-requests-review",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Review four open pull requests on a small React and TypeScript page, each with a comment by an AI reviewer. Approve or block each one, repair the code and compare with a sample review.",
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "props",
+      "state",
+      "lists",
+      "testing",
+      "debugging"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 55,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-four-pull-requests-review"
+  },
+  {
     "id": "react-code-entry",
     "family": "question",
     "title": "Four-Digit Code Entry with Focus, Paste and a Server Check",

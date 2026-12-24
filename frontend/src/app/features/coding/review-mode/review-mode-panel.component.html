@@ -1,7 +1,7 @@
 <section class="review-mode" data-testid="review-mode-panel" aria-labelledby="review-mode-title">
   <header class="review-mode__header">
     <div class="review-mode__header-copy">
-      <p class="review-mode__eyebrow">{{ isFind() ? 'Case: find the bug' : isChanges() ? "An AI assistant's changes" : 'Merge request review' }}</p>
+      <p class="review-mode__eyebrow">{{ isFind() ? 'Case: find the bug' : judging()?.eyebrow ?? 'Merge request review' }}</p>
       <h1 id="review-mode-title">{{ scenario.mergeRequest.title }}</h1>
       <p class="review-mode__timer" data-testid="review-mode-timer">{{ timerLabel() }}</p>
     </div>
@@ -158,9 +158,9 @@
         </section>
       }
     }
-  } @else if (isChanges()) {
+  } @else if (judging(); as words) {
     <ol class="review-mode__steps" aria-label="Review steps">
-      <li [class.is-current]="phase() === 'review'" [attr.aria-current]="phase() === 'review' ? 'step' : null">Judge each change</li>
+      <li [class.is-current]="phase() === 'review'" [attr.aria-current]="phase() === 'review' ? 'step' : null">{{ words.judge }}</li>
       <li [class.is-current]="phase() === 'fix'" [attr.aria-current]="phase() === 'fix' ? 'step' : null">Repair the code</li>
       <li [class.is-current]="phase() === 'compare'" [attr.aria-current]="phase() === 'compare' ? 'step' : null">Compare with a sample review</li>
     </ol>
@@ -168,17 +168,17 @@
     @switch (phase()) {
       @case ('review') {
         <section class="review-mode__request" aria-labelledby="review-mode-request">
-          <h2 id="review-mode-request">What the assistant was asked</h2>
-          <p>{{ scenario.mergeRequest.description }}</p>
+          <h2 id="review-mode-request">{{ words.request }}</h2>
+          <p><fa-inline-code [text]="scenario.mergeRequest.description"></fa-inline-code></p>
           <h3>{{ scenario.mergeRequest.issue.title }}</h3>
           <ul>
             @for (requirement of scenario.mergeRequest.issue.requirements; track $index) {
-              <li>{{ requirement }}</li>
+              <li><fa-inline-code [text]="requirement"></fa-inline-code></li>
             }
           </ul>
         </section>
 
-        <section class="review-mode__changes" aria-label="The assistant's changes">
+        <section class="review-mode__changes" [attr.aria-label]="words.list">
           @for (change of changes(); track change.id; let changeIndex = $index) {
             <details class="review-mode__change" [open]="changeIndex === 0" [attr.data-testid]="'review-mode-change-' + changeIndex">
               <summary class="review-mode__change-head">
@@ -187,22 +187,23 @@
               </summary>
               <div class="review-mode__change-body">
                 <div class="review-mode__own">
-                  <p class="review-mode__own-label">The assistant's note</p>
-                  <p>{{ change.note }}</p>
+                  <p class="review-mode__own-label">{{ words.note }}</p>
+                  <p><fa-inline-code [text]="change.note"></fa-inline-code></p>
                 </div>
-                <ng-container [ngTemplateOutlet]="changeFiles" [ngTemplateOutletContext]="{ $implicit: change, number: changeIndex + 1 }"></ng-container>
+                <ng-container [ngTemplateOutlet]="changeFiles" [ngTemplateOutletContext]="{ $implicit: change, name: words.one + ' ' + (changeIndex + 1) }"></ng-container>
+                <ng-container [ngTemplateOutlet]="aiComment" [ngTemplateOutletContext]="{ $implicit: change }"></ng-container>
                 <fieldset class="review-mode__choices">
-                  <legend>Your verdict on this change</legend>
-                  @for (option of verdictOptions; track option.value) {
+                  <legend>{{ words.legend }}</legend>
+                  @for (option of words.options; track option.value) {
                     <label class="review-mode__choice">
                       <input type="radio" [name]="'review-mode-verdict-' + change.id" [value]="option.value"
                         [checked]="verdicts()[change.id] === option.value" (change)="setVerdict(change.id, option.value)"
                         [attr.data-testid]="'review-mode-verdict-' + changeIndex + '-' + option.value" />
-                      <span><strong>{{ option.label }}</strong>: {{ option.hint }}</span>
+                      <span><strong>{{ verdictLabel(option.value) }}</strong>: {{ option.hint }}</span>
                     </label>
                   }
                 </fieldset>
-                <fa-field label="Why, and how you checked it" hint="Name the line, and the case that proves your point.">
+                <fa-field [label]="words.comment" [hint]="words.commentHint">
                   <span class="fa-input review-mode__input">
                     <textarea rows="4" [value]="commentFor(change.id)" (input)="setComment(change.id, $event)"
                       [attr.data-testid]="'review-mode-comment-' + changeIndex"></textarea>
@@ -213,7 +214,7 @@
           }
         </section>
 
-        <fa-field label="Your message back to the assistant" hint="One message: what to keep, what to repair and how, and what to take out.">
+        <fa-field [label]="words.message" [hint]="words.messageHint">
           <span class="fa-input review-mode__input">
             <textarea rows="5" [value]="summary()" (input)="setSummary($event)" data-testid="review-mode-summary"></textarea>
           </span>
@@ -222,17 +223,14 @@
           <button type="button" faButton variant="primary" data-testid="review-mode-start-fixes" (click)="go('fix')">
             Done: repair the code
           </button>
-          <p class="review-mode__muted" data-testid="review-mode-judged">You have judged {{ judged() }} of {{ changes().length }} changes.</p>
+          <p class="review-mode__muted" data-testid="review-mode-judged">You have judged {{ judged() }} of {{ changes().length }} {{ words.many }}.</p>
         </div>
       }
 
       @case ('fix') {
         <section class="review-mode__fix" aria-labelledby="review-mode-fix">
           <h2 id="review-mode-fix">Repair the code</h2>
-          <p>
-            Make the code match your verdicts in the workspace, the tests included, then run the checks. They read the
-            repaired page. Your reasons and your message wait for the sample review.
-          </p>
+          <p>{{ words.fix }}</p>
           @for (change of changes(); track change.id; let changeIndex = $index) {
             <details class="review-mode__change" [attr.data-testid]="'review-mode-own-change-' + changeIndex">
               <summary class="review-mode__change-head">
@@ -242,24 +240,25 @@
               <div class="review-mode__change-body">
                 @if (commentFor(change.id).trim()) {
                   <div class="review-mode__own">
-                    <p class="review-mode__own-label">Your reason</p>
+                    <p class="review-mode__own-label">{{ words.own }}</p>
                     <p class="review-mode__own-text">{{ commentFor(change.id) }}</p>
                   </div>
                 }
-                <ng-container [ngTemplateOutlet]="changeFiles" [ngTemplateOutletContext]="{ $implicit: change, number: changeIndex + 1 }"></ng-container>
+                <ng-container [ngTemplateOutlet]="changeFiles" [ngTemplateOutletContext]="{ $implicit: change, name: words.one + ' ' + (changeIndex + 1) }"></ng-container>
+                <ng-container [ngTemplateOutlet]="aiComment" [ngTemplateOutletContext]="{ $implicit: change }"></ng-container>
               </div>
             </details>
           }
           @if (summary().trim()) {
             <div class="review-mode__own">
-              <p class="review-mode__own-label">Your message back to the assistant</p>
+              <p class="review-mode__own-label">{{ words.message }}</p>
               <p class="review-mode__own-text">{{ summary() }}</p>
             </div>
           } @else {
-            <p class="review-mode__muted">You wrote no message to the assistant. Go back and write one before you repair the code.</p>
+            <p class="review-mode__muted">{{ words.noMessage }}</p>
           }
           <div class="review-mode__actions">
-            <button type="button" faButton variant="ghost" (click)="go('review')">Back to the changes</button>
+            <button type="button" faButton variant="ghost" (click)="go('review')">Back to the {{ words.many }}</button>
             <button type="button" faButton variant="primary" data-testid="review-mode-compare" (click)="go('compare')">
               Compare with a sample review
             </button>
@@ -270,7 +269,7 @@
       @case ('compare') {
         <section class="review-mode__sample" data-testid="review-mode-sample" aria-labelledby="review-mode-sample">
           <h2 id="review-mode-sample">A sample review</h2>
-          <p>{{ scenario.sampleReview.summary }}</p>
+          <p><fa-inline-code [text]="scenario.sampleReview.summary"></fa-inline-code></p>
           <ol class="review-mode__comments">
             @for (change of changes(); track change.id; let changeIndex = $index) {
               <li class="review-mode__comment" [attr.data-testid]="'review-mode-sample-change-' + changeIndex">
@@ -281,27 +280,30 @@
                   <span>Yours</span>
                   <ng-container [ngTemplateOutlet]="verdictPill" [ngTemplateOutletContext]="{ $implicit: verdicts()[change.id] }"></ng-container>
                 </p>
-                <p>{{ change.sample.reason }}</p>
-                <p><strong>How to find it.</strong> {{ change.sample.check }}</p>
+                <p><fa-inline-code [text]="change.sample.reason"></fa-inline-code></p>
+                <p><strong>How to find it.</strong>&ngsp;<fa-inline-code [text]="change.sample.check"></fa-inline-code></p>
+                @if (change.sample.finding; as worth) {
+                  <p><strong>The AI reviewer's comment.</strong>&ngsp;<fa-inline-code [text]="worth"></fa-inline-code></p>
+                }
                 @if (change.sample.repair; as repair) {
-                  <p><strong>What to do.</strong> {{ repair }}</p>
+                  <p><strong>What to do.</strong>&ngsp;<fa-inline-code [text]="repair"></fa-inline-code></p>
                 }
                 @if (commentFor(change.id).trim()) {
                   <div class="review-mode__own">
-                    <p class="review-mode__own-label">Your reason</p>
+                    <p class="review-mode__own-label">{{ words.own }}</p>
                     <p class="review-mode__own-text">{{ commentFor(change.id) }}</p>
                   </div>
                 }
               </li>
             }
           </ol>
-          <h3>A sample message back to the assistant</h3>
-          <p class="review-mode__own-text" data-testid="review-mode-sample-message">{{ scenario.sampleReview.message }}</p>
-          <h3>Your message</h3>
+          <h3>{{ words.sampleMessage }}</h3>
+          <p class="review-mode__own-text" data-testid="review-mode-sample-message"><fa-inline-code [text]="scenario.sampleReview.message"></fa-inline-code></p>
+          <h3>{{ words.ownMessage }}</h3>
           @if (summary().trim()) {
             <p class="review-mode__own-text">{{ summary() }}</p>
           } @else {
-            <p class="review-mode__muted">You wrote no message this time.</p>
+            <p class="review-mode__muted">{{ words.noOwnMessage }}</p>
           }
           <div class="review-mode__actions">
             <button type="button" faButton variant="ghost" (click)="go('fix')">Back to the code</button>
@@ -419,11 +421,11 @@
   }
 </section>
 
-<!-- A changed file: its path, how many lines the change adds and removes, and the diff. Under an assistant's change the
-     change is the heading, and its number tells two diffs of one file apart. -->
-<ng-template #fileDiff let-file let-change="change">
+<!-- A changed file: its path, how many lines the change adds and removes, and the diff. Under an assistant's change or a
+     pull request that one is the heading, and its name with the number tells two diffs of one file apart. -->
+<ng-template #fileDiff let-file let-name="name">
   <header class="review-mode__file-head">
-    @if (change) {
+    @if (name) {
       <p class="review-mode__path">{{ file.path }}</p>
     } @else {
       <h2 class="review-mode__path">{{ file.path }}</h2>
@@ -433,7 +435,7 @@
       <span class="review-mode__stat review-mode__stat--removed">-{{ file.removed }}</span>
     </span>
   </header>
-  <div class="review-mode__diff" role="region" [attr.aria-label]="(change ? 'Change ' + change + ' in ' : 'Changes in ') + file.path" tabindex="0">
+  <div class="review-mode__diff" role="region" [attr.aria-label]="(name ?? 'Changes') + ' in ' + file.path" tabindex="0">
     <table class="review-mode__table">
       <caption class="review-mode__sr">Line-by-line changes in {{ file.path }}</caption>
       <tbody>
@@ -455,10 +457,19 @@
   </div>
 </ng-template>
 
-<ng-template #changeFiles let-change let-number="number">
+<ng-template #changeFiles let-change let-name="name">
   @for (file of change.files; track file.path) {
     <div class="review-mode__file">
-      <ng-container [ngTemplateOutlet]="fileDiff" [ngTemplateOutletContext]="{ $implicit: file, change: number }"></ng-container>
+      <ng-container [ngTemplateOutlet]="fileDiff" [ngTemplateOutletContext]="{ $implicit: file, name: name }"></ng-container>
+    </div>
+  }
+</ng-template>
+
+<ng-template #aiComment let-change>
+  @if (change.finding) {
+    <div class="review-mode__own">
+      <p class="review-mode__own-label">The AI reviewer's comment</p>
+      <p><fa-inline-code [text]="change.finding"></fa-inline-code></p>
     </div>
   }
 </ng-template>

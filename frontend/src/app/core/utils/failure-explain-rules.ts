@@ -12088,6 +12088,58 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-four-pull-requests-review-orders',
+    questionId: 'react-four-pull-requests-review',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['both orders show every tool']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-four-pull-requests-review-orders',
+      title: 'Read the list again after every step',
+      why: buildProgressAwareWhy(snapshot, 'This check changes the order several times and borrows two tools on the way. After each step it reads the rows again.'),
+      actions: [
+        'Do the same in the preview, and compare every row with the expected behavior on the page.',
+        'Name the place where the list is kept, and find every line that can change it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-four-pull-requests-review-labels',
+    questionId: 'react-four-pull-requests-review',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['on the shelf and no others', 'ticking the box']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-four-pull-requests-review-labels',
+      title: 'Look at one row of each label',
+      why: buildProgressAwareWhy(snapshot, 'These checks count the buttons that work, borrow tools and click in other rows. They also read the list with the box ticked and without it.'),
+      actions: [
+        'In the preview, find one row of each of the four labels. Look at the whole row, first without the box and then with it.',
+        'Search the code for status, and list every place that decides something from it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-four-pull-requests-review-default',
+    questionId: 'react-four-pull-requests-review',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-four-pull-requests-review-default',
+      title: 'Start from your four verdicts',
+      why: buildProgressAwareWhy(snapshot, 'The checks read the page with all four pull requests merged, so they fail until the code matches the expected behavior on the page.'),
+      actions: [
+        'Take one pull request that you blocked, and write down the case that goes wrong before you change a line.',
+        'Try that case in the preview, repair it, and run the checks again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

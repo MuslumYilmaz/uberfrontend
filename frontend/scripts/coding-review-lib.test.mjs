@@ -112,6 +112,19 @@ test('an assistant\'s changes are part of the task they open on, and no other it
   const prose = itemHashes(item, read({ changes: [{ ...scenario.changes[0], sample: { verdict: 'fix', reason: 'It counts an order twice.' } }] }));
   assert.deepEqual(prose, base);
 
+  // Pull requests are the task in the same way, the AI reviewer's comment on each one included.
+  const pulls = (finding, worth) => repo(catalogFiles([], { [scenarioPath]: JSON.stringify({
+    ...scenario,
+    format: 'pulls',
+    changes: [{ ...scenario.changes[0], finding, sample: { verdict: 'block', reason: 'Counts twice.', finding: worth } }],
+  }) }));
+  const pullsItem = { ...item, reviewModeFormat: 'pulls' };
+  const pullsBase = itemHashes(pullsItem, pulls('No problems found.', 'It read the diff alone.'));
+  const finding = itemHashes(pullsItem, pulls('The count is slow.', 'It read the diff alone.'));
+  assert.notEqual(finding.pageHash, pullsBase.pageHash);
+  assert.equal(finding.checksHash, pullsBase.checksHash);
+  assert.deepEqual(itemHashes(pullsItem, pulls('No problems found.', 'It never opened the other file.')), pullsBase);
+
   // A merge request review shows its code in the starter, so its record stays with the hash it was written for.
   const review = reactItem({ reviewModeAsset: item.reviewModeAsset });
   assert.deepEqual(itemHashes(review, read()), itemHashes(reactItem(), read()));

@@ -89,6 +89,43 @@ const CHANGES: ReviewModeScenario = {
   sampleReview: { summary: 'Keep one, take one out.', comments: [], message: 'Keep the count. Take the sort out.' },
 };
 
+const PULLS: ReviewModeScenario = {
+  ...CHANGES,
+  id: 'orders-pulls',
+  title: 'Orders pull requests',
+  format: 'pulls',
+  sessionMinutes: 55,
+  supportedQuestions: { react: 'react-orders-pulls' },
+  mergeRequest: {
+    title: 'Two pull requests for the orders page',
+    description: 'Both are open against main.',
+    issue: { title: 'What the team expects', requirements: ['The list keeps its order.'] },
+    files: [],
+  },
+  changes: [
+    {
+      id: 'price',
+      title: 'Show prices in euros',
+      note: 'Prices were bare numbers.',
+      finding: 'The formatter in `price.ts` is created on every call.',
+      files: [{ path: 'src/price.ts', before: 'export const price = String;\n', after: 'export const price = euros;\n' }],
+      sample: { verdict: 'approve', reason: 'It only changes the text.', check: 'Read who calls it.', finding: 'Right, and no reason to wait.' },
+    },
+    {
+      id: 'sort',
+      title: 'Sort by name',
+      note: 'People look for a name.',
+      finding: 'No problems found.',
+      files: [{ path: 'src/OrderList.tsx', before: 'orders;\n', after: 'orders.sort();\n' }],
+      sample: {
+        verdict: 'block', reason: 'It sorts the shared list.', check: 'Turn the sorting off again.',
+        finding: 'It read the diff alone.', repair: 'Sort a copy.',
+      },
+    },
+  ],
+  sampleReview: { summary: 'One can merge.', comments: [], message: 'Merge the prices. The sorting has to wait.' },
+};
+
 describe('ReviewModePanelComponent', () => {
   let fixture: ComponentFixture<ReviewModePanelComponent>;
   let host: HTMLElement;
@@ -270,16 +307,61 @@ describe('ReviewModePanelComponent', () => {
     expect(pills('review-mode-sample-change-1')).toEqual(['Reject', 'Reject']);
     const sample = host.querySelector('[data-testid="review-mode-sample"]')?.textContent;
     expect(sample).toContain('Nobody asked for it.');
-    expect(sample).toContain('Take the sort out.');
+    // A label and its text keep the space between them.
+    expect(sample).toContain('How to find it. Read the request again.');
+    expect(sample).toContain('What to do. Take the sort out.');
     expect(host.querySelector('[data-testid="review-mode-sample-message"]')?.textContent).toBe('Keep the count. Take the sort out.');
+    localStorage.removeItem(reviewDraftKey(questionId));
+  });
+
+  it('approves or blocks pull requests beside an AI reviewer\'s comment, and weighs that comment only in the sample', () => {
+    const questionId = 'react-orders-pulls';
+    localStorage.removeItem(reviewDraftKey(questionId));
+    fixture = TestBed.createComponent(ReviewModePanelComponent);
+    fixture.componentRef.setInput('scenario', PULLS);
+    fixture.componentRef.setInput('questionId', questionId);
+    fixture.detectChanges();
+    host = fixture.nativeElement as HTMLElement;
+    const text = (testId: string) => host.querySelector(`[data-testid="${testId}"]`)?.textContent ?? '';
+
+    expect(host.querySelector('.review-mode__eyebrow')?.textContent).toBe('Pull request review');
+    // Each pull request brings what its author says, its diff and the AI reviewer's comment, in that order.
+    const first = text('review-mode-change-0');
+    const order = ['Prices were bare numbers.', 'export const price = euros;', 'The formatter in price.ts is created on every call.', 'Can it merge?'];
+    expect(order.map((part) => first.indexOf(part))).toEqual(order.map((part) => first.indexOf(part)).sort((a, b) => a - b));
+    expect(order.every((part) => first.includes(part))).toBeTrue();
+    expect(host.querySelector('.review-mode__diff')?.getAttribute('aria-label')).toBe('Pull request 1 in src/price.ts');
+    // Names from the code read as code.
+    expect(host.querySelector('[data-testid="review-mode-change-0"] fa-inline-code code')?.textContent).toBe('price.ts');
+    // Two verdicts here: an assistant's accept, fix and reject belong to the other format.
+    expect(Array.from(host.querySelectorAll('input[type="radio"]')).map((input) => (input as HTMLInputElement).value))
+      .toEqual(['approve', 'block', 'approve', 'block']);
+
+    click('review-mode-verdict-0-approve');
+    click('review-mode-verdict-1-block');
+    type('review-mode-comment-1', 'sort() changes the list in place.');
+    type('review-mode-summary', 'The sorting has to wait.');
+    expect(text('review-mode-judged').trim()).toBe('You have judged 2 of 2 pull requests.');
+    expect(readReviewDraft(questionId)?.verdicts).toEqual({ price: 'approve', sort: 'block' });
+    expect(host.textContent).not.toContain('It read the diff alone.');
+
+    click('review-mode-start-fixes');
+    expect(text('review-mode-own-change-1')).toContain('sort() changes the list in place.');
+    expect(host.textContent).not.toContain('It read the diff alone.');
+
+    click('review-mode-compare');
+    expect(text('review-mode-sample-change-1')).toContain("The AI reviewer's comment. It read the diff alone.");
+    expect(text('review-mode-sample-change-1')).toContain('What to do. Sort a copy.');
+    expect(text('review-mode-sample-message')).toBe('Merge the prices. The sorting has to wait.');
     localStorage.removeItem(reviewDraftKey(questionId));
   });
 
   it('reads only the verdicts it knows from a stored draft', () => {
     localStorage.setItem(reviewDraftKey(QUESTION_ID), JSON.stringify({
-      open: true, startedAt: Date.now(), phase: 'review', comments: {}, summary: '', verdicts: { count: 'accept', sort: 'maybe', other: 3 },
+      open: true, startedAt: Date.now(), phase: 'review', comments: {}, summary: '',
+      verdicts: { count: 'accept', price: 'block', sort: 'maybe', other: 3, proto: 'toString' },
     }));
-    expect(readReviewDraft(QUESTION_ID)?.verdicts).toEqual({ count: 'accept' });
+    expect(readReviewDraft(QUESTION_ID)?.verdicts).toEqual({ count: 'accept', price: 'block' });
     // A draft from before the verdicts, or one with something else in their place, has none.
     localStorage.setItem(reviewDraftKey(QUESTION_ID), JSON.stringify({ open: true, startedAt: Date.now(), phase: 'review', comments: {}, summary: '' }));
     expect(readReviewDraft(QUESTION_ID)?.verdicts).toEqual({});

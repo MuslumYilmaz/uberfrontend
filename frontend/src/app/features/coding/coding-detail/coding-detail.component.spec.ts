@@ -4374,6 +4374,13 @@ describe('CodingDetailComponent', () => {
       expect(find('review-mode-entry')?.textContent).not.toContain('merge request');
       // The finished page would give the verdicts away, so only a task to build offers it.
       expect(previewButton()).toBeUndefined();
+      component.question.set({ ...component.question()!, reviewModeFormat: 'pulls' });
+      fixture.detectChanges();
+      expect(find('review-mode-entry')?.textContent).toContain('Review the pull requests, then repair the code');
+      expect(find('review-mode-entry')?.textContent).not.toContain('assistant');
+      expect(previewButton()).toBeUndefined();
+      component.question.set({ ...component.question()!, reviewModeFormat: 'changes' });
+      fixture.detectChanges();
 
       load.and.returnValue(of({
         ...reviewScenario,

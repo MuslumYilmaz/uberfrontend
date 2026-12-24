@@ -213,6 +213,16 @@ const ASSISTANT_CHANGES_SOLUTION = readCanonicalFiles(
   '../cdn/sb/react/solution/react-ai-assistant-three-changes-solution.v1.json',
 );
 
+const PULL_REQUESTS_SOLUTION = readCanonicalFiles(
+  '../cdn/sb/react/solution/react-four-pull-requests-review-solution.v1.json',
+);
+const PULL_REQUESTS = JSON.parse(
+  readFileSync(join(process.cwd(), '../cdn/questions/review-modes/tool-library-pull-requests.v1.json'), 'utf8'),
+) as {
+  mergeRequest: { title: string };
+  changes: Array<{ title: string; finding: string; sample: { verdict: 'approve' | 'block'; finding: string } }>;
+};
+
 const DEBOUNCE_PRESSURE_SOLUTIONS = {
   react: readCanonicalFiles(
     '../cdn/sb/react/solution/react-debounced-search-pressure-solution.v1.json',
@@ -2640,6 +2650,87 @@ test.describe('Framework checks against the production SSR build', () => {
     }
     await expect(sample).toContainText('A refusal puts the whole list back: mark 1044, then 1045.');
     await expect(sample.getByTestId('review-mode-sample-message')).toContainText('Put back only the refused order');
+    await expectNoHorizontalOverflow(page);
+  });
+
+  test('Pull requests are approved or blocked in writing, repaired in the workspace and compared with the sample', async ({
+    page,
+    baseURL,
+  }) => {
+    if (!baseURL) throw new Error('Playwright baseURL is required for the premium review test');
+    const pulls = PULL_REQUESTS.changes;
+    const verdicts = pulls.map(({ sample }) => (sample.verdict === 'block' ? 'Block' : 'Approve'));
+    const shown = (text: string) => text.replaceAll('`', '');
+    await seedPremiumSession(page, baseURL);
+    await page.goto('/react/coding/react-four-pull-requests-review');
+    await expect(page.getByTestId('coding-detail-page')).toBeVisible({ timeout: 30_000 });
+    await waitForFrameworkPreview(page, '.tool');
+    await expect(page.getByTestId('review-mode-entry')).toContainText('Review the pull requests, then repair the code');
+    // The finished page would give the verdicts away, so this task does not offer it.
+    await expect(page.getByRole('button', { name: 'Preview what you need to build' })).toHaveCount(0);
+
+    await page.getByTestId('review-mode-start').click();
+    const panel = page.getByTestId('review-mode-panel');
+    await expect(panel.getByRole('heading', { level: 1 })).toHaveText(PULL_REQUESTS.mergeRequest.title);
+    await expect(page.getByTestId('review-mode-timer')).toHaveText('55 of 55 min left');
+    const solutionTab = page.getByTestId('coding-solution-tab').filter({ visible: true });
+    await expect(page.getByTestId('framework-run-checks')).toBeDisabled();
+    await expect(page.getByTestId('framework-rehearsal-clock')).toHaveText('Write the review first: fixes and checks open after it');
+    await expect(solutionTab).toBeDisabled();
+
+    // The preview runs the page with every pull request merged, so a reader can try what the texts claim: a tool in repair
+    // can be borrowed.
+    const grinder = livePreview(page).locator('.tool[data-id="angle-grinder"]');
+    await expect(grinder.locator('.tool-status')).toHaveText('In repair');
+    await grinder.getByRole('button', { name: 'Borrow Angle grinder' }).click();
+    await expect(grinder.locator('.tool-status')).toHaveText('Borrowed');
+
+    for (const [index, pull] of pulls.entries()) {
+      const request = page.getByTestId(`review-mode-change-${index}`);
+      if (index > 0) await request.locator('summary').click();
+      await expect(request).toContainText(shown(pull.finding));
+      await page.getByTestId(`review-mode-verdict-${index}-${pull.sample.verdict}`).check();
+      await page.getByTestId(`review-mode-comment-${index}`).fill(`My review of pull request ${index + 1}`);
+    }
+    await expect(page.getByTestId('review-mode-judged')).toHaveText('You have judged 4 of 4 pull requests.');
+    await expect(panel).not.toContainText('A sample review');
+    for (const { sample } of pulls) await expect(panel).not.toContainText(shown(sample.finding));
+    await page.getByTestId('review-mode-summary').fill('Two can merge now, two have to change first.');
+    await expectNoHorizontalOverflow(page);
+
+    // The reviews stay on this device and come back after a reload.
+    await page.reload();
+    await expect(page.getByTestId('review-mode-judged')).toHaveText('You have judged 4 of 4 pull requests.', { timeout: 30_000 });
+    await expect(page.getByTestId('review-mode-comment-0')).toHaveValue('My review of pull request 1');
+    await expect(page.getByTestId('review-mode-summary')).toHaveValue('Two can merge now, two have to change first.');
+
+    await page.getByTestId('review-mode-start-fixes').click();
+    for (const [index, verdict] of verdicts.entries()) {
+      await expect(page.getByTestId(`review-mode-own-change-${index}`).locator('.review-mode__severity')).toHaveText(verdict);
+    }
+    await expect(solutionTab).toBeDisabled();
+    await waitForFrameworkPreview(page, '.tool');
+    const starter = await runChecks(page, 3);
+    await expect(starter.locator('.framework-check-results__summary')).toHaveText('0/3 passed');
+    await loadCanonicalBundle(page, {
+      'src/borrowing.ts': PULL_REQUESTS_SOLUTION['src/borrowing.ts'],
+      'src/ToolList.tsx': PULL_REQUESTS_SOLUTION['src/ToolList.tsx'],
+    });
+    await rebuildPreview(page, '.tool');
+    const repaired = await runChecks(page, 3);
+    await expect(repaired.locator('.framework-check-results__summary')).toHaveText('3/3 passed');
+    await dismissPostPassPrompt(page);
+
+    await page.getByTestId('review-mode-compare').click();
+    await expect(solutionTab).toBeEnabled();
+    const sampleReview = page.getByTestId('review-mode-sample');
+    for (const [index, { sample }] of pulls.entries()) {
+      const compared = sampleReview.getByTestId(`review-mode-sample-change-${index}`);
+      await expect(compared.locator('.review-mode__severity')).toHaveText([verdicts[index], verdicts[index]]);
+      await expect(compared).toContainText(shown(sample.finding));
+      await expect(compared).toContainText(`My review of pull request ${index + 1}`);
+    }
+    await expect(sampleReview).toContainText('Two can merge now, two have to change first.');
     await expectNoHorizontalOverflow(page);
   });
 

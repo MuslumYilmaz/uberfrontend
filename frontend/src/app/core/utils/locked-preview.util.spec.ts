@@ -105,6 +105,8 @@ describe('locked preview builder', () => {
     expect(withChanges?.unlockDescription).toBe(
       'Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion. It opens as a review of an AI assistant\'s changes: accept, fix or reject each one in writing, repair the code, then compare with a sample review.',
     );
+    const withPulls = buildLockedPreviewForCoding({ ...withAsset, reviewModeFormat: 'pulls' }, { candidates, tech: 'react', kind: 'coding' });
+    expect(withPulls?.unlockDescription).toContain('It opens as a review of pull requests, each with an AI reviewer\'s comment:');
 
     // A framework task promises only the checks it has, even where an authored preview repeats the generic line.
     const framework = { ...q, technology: undefined };

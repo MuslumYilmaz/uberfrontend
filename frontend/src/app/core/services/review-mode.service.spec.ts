@@ -132,6 +132,49 @@ describe('ReviewModeService', () => {
     expect(service.normalize(REVIEW_PAYLOAD)?.changes).toBeUndefined();
   });
 
+  it('keeps pull requests with an AI reviewer\'s comment each, and drops a scenario that mixes the formats up', () => {
+    const approved = {
+      id: 'price',
+      title: 'Show prices in euros',
+      note: 'Prices were bare numbers.',
+      finding: 'The formatter is created on every call.',
+      files: [{ path: 'src/price.ts', before: 'export const price = String;\n', after: 'export const price = euros;\n' }],
+      sample: { verdict: 'approve', reason: 'It only changes the text.', check: 'Read who calls it.', finding: 'Right, and no reason to wait.' },
+    };
+    const blocked = {
+      id: 'sort',
+      title: 'Sort by name',
+      note: 'People look for a name.',
+      finding: 'No problems found.',
+      files: [{ path: 'src/OrderList.tsx', before: 'orders;\n', after: 'orders.sort();\n' }],
+      sample: { verdict: 'block', reason: 'It sorts the shared list.', check: 'Turn it off again.', finding: 'It read the diff alone.', repair: 'Sort a copy.' },
+    };
+    const payload = {
+      ...REVIEW_PAYLOAD,
+      format: 'pulls',
+      mergeRequest: { ...REVIEW_PAYLOAD.mergeRequest, files: undefined },
+      changes: [approved, blocked],
+      sampleReview: { summary: 'One can merge.', message: 'Merge the prices.' },
+    };
+    const scenario = service.normalize(payload);
+    expect(scenario?.format).toBe('pulls');
+    expect(scenario?.changes?.map((entry) => [entry.finding, entry.sample.verdict, entry.sample.finding, entry.sample.repair])).toEqual([
+      ['The formatter is created on every call.', 'approve', 'Right, and no reason to wait.', undefined],
+      ['No problems found.', 'block', 'It read the diff alone.', 'Sort a copy.'],
+    ]);
+    const withSecond = (part: object) => service.normalize({ ...payload, changes: [approved, { ...blocked, ...part }] });
+    // The comment and what it is worth come together, and a pull request has the verdicts of its own format.
+    expect(withSecond({ finding: '' })).toBeNull();
+    expect(withSecond({ sample: { ...blocked.sample, finding: '' } })).toBeNull();
+    expect(withSecond({ sample: { ...blocked.sample, verdict: 'reject' } })).toBeNull();
+    expect(withSecond({ sample: { ...blocked.sample, verdict: 'approve' } })).toBeNull();
+    expect(withSecond({ sample: { ...blocked.sample, repair: '' } })).toBeNull();
+    expect(service.normalize({ ...payload, format: 'changes' })).toBeNull();
+    const change = { ...approved, finding: undefined, sample: { verdict: 'accept', reason: 'Fine.', check: 'Read it.' } };
+    expect(service.normalize({ ...payload, format: 'changes', changes: [change] })).not.toBeNull();
+    expect(service.normalize({ ...payload, format: 'changes', changes: [{ ...change, finding: 'No problems found.' }] })).toBeNull();
+  });
+
   it('only loads files from the review-mode folder', async () => {
     expect(await firstValueFrom(service.load('assets/questions/pressure-modes/counter.v1.json'))).toBeNull();
   });

@@ -9984,6 +9984,17 @@
       "companies": [],
       "reportCount": 0
     },
+    "react/react-four-pull-requests-review": {
+      "checks": {
+        "count": 3,
+        "first": "Both orders show every tool with its deposit, and a borrowed tool with its due date"
+      },
+      "approaches": [
+        "Find the case that decides each verdict, then make a small repair"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "angular/angular-contact-form-starter": {
       "checks": {
         "count": 7,

@@ -133,6 +133,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-looping-image-carousel', 'premium'],
   ['react', 'react-ai-assistant-three-changes', 'premium'],
   ['react', 'react-feature-flag-component', 'premium'],
+  ['react', 'react-four-pull-requests-review', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1520,6 +1521,21 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-off-overrides-are-ignored.tsx', file: 'src/flags.tsx', fails: ['flag-override-everywhere'] },
   { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-overrides-live-in-the-places.tsx', file: 'src/flags.tsx', fails: ['flag-override-everywhere'] },
   { framework: 'react', id: 'react-feature-flag-component', premium: true, fixture: 'react-feature-flag-an-override-drops-the-answer.tsx', file: 'src/flags.tsx', fails: ['flag-override-early'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-only-the-sort-repaired.tsx', fails: ['four-pulls-borrowing', 'four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-only-the-status-repaired.tsx', fails: ['four-pulls-both-orders'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-memo-as-the-ai-wrote-it.tsx', fails: ['four-pulls-both-orders'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-memo-forgets-the-list.tsx', fails: ['four-pulls-both-orders', 'four-pulls-borrowing', 'four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-copy-in-app.tsx', fails: ['four-pulls-both-orders'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-repaired-only-in-the-row.tsx', fails: ['four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-repaired-only-in-the-box.tsx', fails: ['four-pulls-borrowing'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-repair-shown-as-reserved.tsx', fails: ['four-pulls-borrowing'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-button-only-says-disabled.tsx', fails: ['four-pulls-borrowing'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-cast-hides-the-new-status.tsx', fails: ['four-pulls-borrowing', 'four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-tools-in-repair-taken-out.tsx', fails: ['four-pulls-both-orders', 'four-pulls-borrowing', 'four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-sort-taken-out.tsx', fails: ['four-pulls-both-orders', 'four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-due-dates-taken-out.tsx', fails: ['four-pulls-both-orders'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-puts-back-the-first-list.tsx', fails: ['four-pulls-both-orders', 'four-pulls-borrowing', 'four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-box-remembers-its-tools.tsx', fails: ['four-pulls-only-borrowable'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

@@ -173,7 +173,7 @@ function assertFrameworkCssFormatting() {
       canonicalRoot: path.join(repoRoot, 'cdn', 'sb'),
       mirrorRoot: path.join(repoRoot, 'frontend', 'src', 'assets', 'sb'),
     }),
-    { assets: 347, cssSources: 419, changedAssets: 0, changedCssSources: 0 },
+    { assets: 349, cssSources: 421, changedAssets: 0, changedCssSources: 0 },
     'The full framework CSS corpus must stay canonical and exactly mirrored'
   );
 }
@@ -6652,29 +6652,36 @@ for (const framework of PRESSURE_FRAMEWORKS) {
 // A merge request review opens the workspace on the change under review, so every sample comment must sit on the
 // line it quotes in both, and each comment marked as checked has its check.
 const REVIEW_SEVERITIES = new Set(['blocker', 'major', 'minor', 'nit']);
-const REVIEW_VERDICTS = new Set(['accept', 'fix', 'reject']);
+// The formats judged entry by entry, with their verdicts: the first one of each leaves nothing to do.
+const REVIEW_VERDICTS = { changes: ['accept', 'fix', 'reject'], pulls: ['approve', 'block'] };
 const reviewScenarios = new Map();
 
-// An assistant's changes follow each other: each starts from the code the one before it left, and each has a sample
-// verdict with a way to reach it. Only an accepted change leaves nothing to do.
-function assertAssistantChanges(scenario, label) {
-  assert.ok(!scenario.mergeRequest.files?.length && !scenario.sampleReview.comments?.length, `${label}: files and sample verdicts sit on the changes`);
-  assert.ok(scenario.sampleReview.message?.trim(), `${label}: needs a sample message back to the assistant`);
-  assert.ok(scenario.changes?.length >= 2, `${label}: needs two changes or more`);
-  assert.equal(new Set(scenario.changes.map((change) => change.id)).size, scenario.changes.length, `${label}: change ids must be unique`);
+// Each entry has a sample verdict with a way to reach it. An assistant's changes follow each other: each starts from the
+// code the one before it left. Pull requests are open against the same main branch, so no two of them touch one file and
+// each can merge alone; an AI reviewer commented on each, and the sample says what that is worth.
+function assertJudgedEntries(scenario, format, label) {
+  assert.ok(!scenario.mergeRequest.files?.length && !scenario.sampleReview.comments?.length, `${label}: files and sample verdicts sit on the entries`);
+  assert.ok(scenario.sampleReview.message?.trim(), `${label}: needs a sample message`);
+  assert.ok(scenario.changes?.length >= 2, `${label}: needs two entries or more`);
+  assert.equal(new Set(scenario.changes.map((change) => change.id)).size, scenario.changes.length, `${label}: entry ids must be unique`);
   const code = new Map();
   for (const change of scenario.changes) {
     const name = `${label}: "${change.title}"`;
-    assert.ok(change.title?.trim() && change.note?.trim() && change.files?.length, `${name} needs a title, the assistant's note and files`);
-    assert.ok(REVIEW_VERDICTS.has(change.sample.verdict), `${name} has an unknown verdict`);
+    assert.ok(change.title?.trim() && change.note?.trim() && change.files?.length, `${name} needs a title, a note and files`);
+    assert.ok(REVIEW_VERDICTS[format].includes(change.sample.verdict), `${name} has an unknown verdict`);
     assert.ok(change.sample.reason?.trim() && change.sample.check?.trim(), `${name} needs a reason and a way to find it`);
-    assert.equal(Boolean(change.sample.repair?.trim()), change.sample.verdict !== 'accept', `${name} says what to do unless it is accepted`);
+    assert.equal(Boolean(change.sample.repair?.trim()), change.sample.verdict !== REVIEW_VERDICTS[format][0], `${name} says what to do unless nothing is wrong`);
+    assert.equal(Boolean(change.finding?.trim()), format === 'pulls', `${name}: an AI reviewer comments on every pull request and on no other entry`);
+    assert.equal(Boolean(change.sample.finding?.trim()), format === 'pulls', `${name}: the sample weighs the AI reviewer's comment`);
     for (const entry of change.files) {
       assert.notEqual(entry.before, entry.after, `${name}: ${entry.path} must change`);
-      if (code.has(entry.path)) assert.equal(entry.before, code.get(entry.path), `${name}: ${entry.path} must start where the change before it ended`);
+      if (format === 'pulls') assert.ok(!code.has(entry.path), `${name}: ${entry.path} belongs to another pull request`);
+      else if (code.has(entry.path)) assert.equal(entry.before, code.get(entry.path), `${name}: ${entry.path} must start where the change before it ended`);
       code.set(entry.path, entry.after);
     }
   }
+  // A round in which every pull request gets the same verdict trains nothing.
+  if (format === 'pulls') assert.equal(new Set(scenario.changes.map((change) => change.sample.verdict)).size, 2, `${label}: needs a pull request to approve and one to block`);
 }
 for (const file of fs.readdirSync(path.join(repoRoot, 'cdn/questions/review-modes'))) {
   const label = `review mode ${file}`;
@@ -6682,9 +6689,9 @@ for (const file of fs.readdirSync(path.join(repoRoot, 'cdn/questions/review-mode
   const scenario = json(`cdn/questions/review-modes/${file}`);
   assert.ok(scenario.sessionMinutes > 0, `${label}: needs a session length`);
   const format = scenario.format ?? 'review';
-  assert.ok(['review', 'find', 'changes'].includes(format), `${label}: the format must be review, find or changes`);
-  if (format === 'changes') {
-    assertAssistantChanges(scenario, label);
+  assert.ok(['review', 'find', ...Object.keys(REVIEW_VERDICTS)].includes(format), `${label}: the format must be review, find, changes or pulls`);
+  if (REVIEW_VERDICTS[format]) {
+    assertJudgedEntries(scenario, format, label);
     reviewScenarios.set(`assets/questions/review-modes/${file}`, scenario);
     continue;
   }
@@ -6711,18 +6718,18 @@ for (const framework of PRESSURE_FRAMEWORKS) {
     const scenario = reviewScenarios.get(question.reviewModeAsset);
     assert.ok(scenario, `${question.id}: reviewModeAsset ${question.reviewModeAsset} is not a review file`);
     const format = scenario.format ?? 'review';
-    assert.ok(format === 'review' || format === 'changes', `${question.id}: a framework task's review is a merge request or an assistant's changes`);
+    assert.notEqual(format, 'find', `${question.id}: a find case is for plain JavaScript`);
     // The page and the lock page name the format before the scenario loads.
-    assert.equal(question.reviewModeFormat, format === 'changes' ? 'changes' : undefined, `${question.id}: reviewModeFormat must name its scenario's format`);
+    assert.equal(question.reviewModeFormat, REVIEW_VERDICTS[format] ? format : undefined, `${question.id}: reviewModeFormat must name its scenario's format`);
     assert.equal(scenario.supportedQuestions[framework], question.id, `${question.id}: its review must list it for ${framework}`);
     assert.equal(scenario.access, question.access, `${question.id}: the review and the task share their access`);
     const starter = json(`cdn/${question.sdk.asset.replace(/^assets\//, '')}`);
-    if (format === 'changes') {
-      // The workspace opens with every change in place.
+    if (REVIEW_VERDICTS[format]) {
+      // The workspace opens with every entry in place.
       const left = new Map(scenario.changes.flatMap((change) => change.files.map((entry) => [entry.path, entry.after])));
-      for (const [file, after] of left) assert.equal(fileCode(starter, file), after, `${question.id}: the starter's ${file} must be the code the last change left`);
-      const open = scenario.changes.filter((change) => change.sample.verdict !== 'accept').length;
-      assert.ok((question.frameworkTests ?? []).length >= open, `${question.id}: needs a check for each change that is not accepted`);
+      for (const [file, after] of left) assert.equal(fileCode(starter, file), after, `${question.id}: the starter's ${file} must be the code the last entry left`);
+      const open = scenario.changes.filter((change) => change.sample.verdict !== REVIEW_VERDICTS[format][0]).length;
+      assert.ok((question.frameworkTests ?? []).length >= open, `${question.id}: needs a check for each entry with something to do`);
       continue;
     }
     for (const entry of scenario.mergeRequest.files) {
@@ -6777,24 +6784,31 @@ assert.match(fileCode(changesStarter, 'src/App.tsx'), /\.sort\(/);
 assert.doesNotMatch(fileCode(changesSolution, 'src/App.tsx'), /previousOrders|\.sort\(/);
 assert.equal(fileCode(changesSolution, 'src/api.ts'), fileCode(changesStarter, 'src/api.ts'), 'the stand-in server is not part of the repair');
 
-// The feature flag task is solved in src/flags.tsx alone: every other file is the same in the starter and the solution,
-// and the walkthrough explains that file.
-const flagQuestion = json('cdn/questions/react/coding.json').find((entry) => entry.id === 'react-feature-flag-component');
-assert.ok(flagQuestion);
-assert.equal(flagQuestion.access, 'premium');
-assert.equal(flagQuestion.sdk.openFile, '/src/flags.tsx');
-const flagStarter = json('cdn/sb/react/question/react-feature-flag-component.v1.json');
-const flagSolution = json('cdn/sb/react/solution/react-feature-flag-component-solution.v1.json');
-assert.deepEqual(
-  Object.keys(flagSolution.files).filter((file) => flagSolution.files[file] !== flagStarter.files[file]),
-  ['src/flags.tsx'],
-  'the feature flag solution changes only the file the task is solved in'
-);
-const flagGraph = json(`cdn/${flagQuestion.decisionGraphAsset.replace(/^assets\//, '')}`).variants.approach1;
-assert.equal(flagGraph.code, fileCode(flagSolution, 'src/flags.tsx'), 'the feature flag walkthrough must mirror the solution');
-const flagLines = flagGraph.code.split('\n');
-for (const { id, anchor } of flagGraph.nodes) {
-  assert.ok(flagLines.slice(anchor.lineStart - 1, anchor.lineEnd).join('\n').includes(anchor.snippet), `${id}: the feature flag anchor must contain its snippet`);
+// These Premium React tasks are solved in the files named here: every other file is the same in the starter and the
+// solution. A walkthrough explains the file the editor opens.
+for (const [id, solvedIn] of [
+  ['react-feature-flag-component', ['src/flags.tsx']],
+  ['react-four-pull-requests-review', ['src/ToolList.test.tsx', 'src/ToolList.tsx', 'src/borrowing.test.ts', 'src/borrowing.ts']],
+]) {
+  const question = json('cdn/questions/react/coding.json').find((entry) => entry.id === id);
+  assert.ok(question, id);
+  assert.equal(question.access, 'premium', id);
+  const starter = json(`cdn/${question.sdk.asset.replace(/^assets\//, '')}`);
+  const solution = json(`cdn/${question.solutionAsset.replace(/^assets\//, '')}`);
+  assert.deepEqual(
+    Object.keys(solution.files).filter((file) => solution.files[file] !== starter.files[file]).sort(),
+    solvedIn,
+    `${id}: the solution changes only the files the task is solved in`
+  );
+  if (!question.decisionGraphAsset) continue;
+  const openFile = question.sdk.openFile.replace(/^\//, '');
+  assert.ok(solvedIn.includes(openFile), `${id}: the editor opens a file the task is solved in`);
+  const graph = json(`cdn/${question.decisionGraphAsset.replace(/^assets\//, '')}`).variants.approach1;
+  assert.equal(graph.code, fileCode(solution, openFile), `${id}: the walkthrough must mirror the solution`);
+  const lines = graph.code.split('\n');
+  for (const { id: node, anchor } of graph.nodes) {
+    assert.ok(lines.slice(anchor.lineStart - 1, anchor.lineEnd).join('\n').includes(anchor.snippet), `${id}, ${node}: the anchor must contain its snippet`);
+  }
 }
 
 // Every HTML/CSS task is checked on its preview: two checks or more, with ids of their own and steps the check runner

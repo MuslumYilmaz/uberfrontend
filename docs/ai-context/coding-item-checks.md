@@ -121,9 +121,11 @@ Source: `src/app/features/coding/coding-detail/opaque-dom-check-runner.ts`.
   - `<input type="number" max>` blocks submitting out-of-range values, so a clamping task must not set `max`.
 - **Pressure mode** opens only with at most 6 rounds and at most 6 checks in total (`pressure-mode.service.ts`). The catalog list has no cap, so merge the last rounds. `PressureFlowContract.checkCounts` is cumulative per round.
 - **Review mode** (`reviewModeAsset`, a file under `cdn/questions/review-modes/`) opens a task on something to judge in writing before the workspace unlocks. `framework-content-regressions.test.mjs` holds each format to its rules.
-  - `review` is a merge request, `find` is plain JavaScript read without running it, and `changes` is what an AI assistant did for one request, each change accepted, fixed or rejected.
-  - A `changes` task also sets `reviewModeFormat: 'changes'`, and its starter is the code the last change leaves. Its hash covers the request, the notes, the diffs and the sample verdicts, because the review command shows them to the solvers and the reviewer.
-  - Its wrong solutions start with the ones that keep a change the sample review does not accept.
+  - `review` is a merge request, `find` is plain JavaScript read without running it, `changes` is what an AI assistant did for one request, each change accepted, fixed or rejected, and `pulls` is a set of open pull requests, each with an AI reviewer's comment, approved or blocked.
+  - A `changes` or `pulls` task also sets `reviewModeFormat` to its format, and its starter holds every entry's code. Its hash covers the request, the notes, the AI reviewer's comments, the diffs and the sample verdicts, because the review command shows them to the solvers and the reviewer.
+  - Each change starts from the code the one before it left. Pull requests all start from the same main branch, so no two of them may touch one file.
+  - Prove what the entries say about their tests: run each entry's test file against its own code in Jest, and the solution's tests against the starter.
+  - Its wrong solutions start with the ones that keep an entry the sample review does not accept.
 - **Editor.** It runs TypeScript 5.4.5 (`monaco-editor` 0.52.2), not the repo's 5.9.3. React files see only the stub in `src/app/monaco-editor.component.ts`, so a starter can compile in the repo and still show markers in the editor.
 - **Runner edits.** Runner code runs inside the frame as text, and syntax the production build turns into a module helper (object spread) breaks there while Karma passes. Prove runner edits with a prod build and Playwright.
 

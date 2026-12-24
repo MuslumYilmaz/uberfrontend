@@ -13,7 +13,6 @@ import {
   signal,
 } from '@angular/core';
 import {
-  REVIEW_MODE_VERDICTS,
   ReviewModeChange,
   ReviewModeComment,
   ReviewModeDraft,
@@ -26,6 +25,7 @@ import {
 import { DiffGap, DiffRow, diffLines, diffStats, foldUnchanged, linesOf } from '../../../core/utils/line-diff.util';
 import { FaButtonComponent } from '../../../shared/ui/button/fa-button.component';
 import { FaFieldComponent } from '../../../shared/ui/field/fa-field.component';
+import { InlineCodeComponent } from '../../../shared/ui/inline-code/inline-code.component';
 
 const SEVERITY_ORDER: readonly ReviewModeSeverity[] = ['blocker', 'major', 'minor', 'nit'];
 const SEVERITY_LABELS: Readonly<Record<ReviewModeSeverity, string>> = {
@@ -42,11 +42,67 @@ const FIND_SEVERITY_LABELS: Readonly<Record<ReviewModeSeverity, string>> = {
   nit: 'Style',
 };
 
-const VERDICT_OPTIONS: readonly { readonly value: ReviewModeVerdict; readonly label: string; readonly hint: string }[] = [
-  { value: 'accept', label: 'Accept', hint: 'keep it as it is' },
-  { value: 'fix', label: 'Fix', hint: 'keep the idea and repair it' },
-  { value: 'reject', label: 'Reject', hint: 'take it out' },
-];
+const VERDICT_LABELS: Readonly<Record<ReviewModeVerdict, string>> = {
+  accept: 'Accept',
+  fix: 'Fix',
+  reject: 'Reject',
+  approve: 'Approve',
+  block: 'Block',
+};
+
+/** What the page calls the entries that are judged one by one: an assistant's changes, or pull requests. */
+const CHANGES_TEXT = {
+  eyebrow: "An AI assistant's changes",
+  judge: 'Judge each change',
+  request: 'What the assistant was asked',
+  list: "The assistant's changes",
+  one: 'Change',
+  many: 'changes',
+  note: "The assistant's note",
+  legend: 'Your verdict on this change',
+  options: [
+    { value: 'accept', hint: 'keep it as it is' },
+    { value: 'fix', hint: 'keep the idea and repair it' },
+    { value: 'reject', hint: 'take it out' },
+  ] as readonly { readonly value: ReviewModeVerdict; readonly hint: string }[],
+  comment: 'Why, and how you checked it',
+  commentHint: 'Name the line, and the case that proves your point.',
+  own: 'Your reason',
+  message: 'Your message back to the assistant',
+  messageHint: 'One message: what to keep, what to repair and how, and what to take out.',
+  fix: 'Make the code match your verdicts in the workspace, the tests included, then run the checks. They read the '
+    + 'repaired page. Your reasons and your message wait for the sample review.',
+  noMessage: 'You wrote no message to the assistant. Go back and write one before you repair the code.',
+  sampleMessage: 'A sample message back to the assistant',
+  ownMessage: 'Your message',
+  noOwnMessage: 'You wrote no message this time.',
+};
+
+const PULLS_TEXT: typeof CHANGES_TEXT = {
+  eyebrow: 'Pull request review',
+  judge: 'Review each pull request',
+  request: 'What you are reviewing',
+  list: 'The pull requests',
+  one: 'Pull request',
+  many: 'pull requests',
+  note: "The author's description",
+  legend: 'Can it merge?',
+  options: [
+    { value: 'approve', hint: 'it can merge, even if you have remarks' },
+    { value: 'block', hint: 'something in it must change before it merges' },
+  ],
+  comment: 'Your review',
+  commentHint: "What it changes, the line and the case that decide it, and whether the AI reviewer's comment holds.",
+  own: 'Your review',
+  message: 'Your summary for the team',
+  messageHint: 'What can merge now, what must change first, and why.',
+  fix: 'Repair what you blocked in the workspace, the tests included, then run the checks. They read the page with every '
+    + 'pull request merged. Your reviews and your summary wait for the sample review.',
+  noMessage: 'You wrote no summary for the team. Go back and write one before you repair the code.',
+  sampleMessage: 'A sample summary for the team',
+  ownMessage: 'Your summary',
+  noOwnMessage: 'You wrote no summary this time.',
+};
 
 /** A marked line of a find case: its key in the draft, where it sits and what the reader wrote. */
 type Finding = {
@@ -78,7 +134,7 @@ export function readReviewDraft(questionId: string): ReviewModeDraft | null {
       ...(Number.isFinite(value.interviewStartedAt) ? { interviewStartedAt: Number(value.interviewStartedAt) } : {}),
       phase,
       comments: Object.fromEntries(Object.entries(comments).filter(([, text]) => typeof text === 'string')) as Record<string, string>,
-      verdicts: Object.fromEntries(Object.entries(verdicts).filter(([, verdict]) => REVIEW_MODE_VERDICTS.includes(verdict))),
+      verdicts: Object.fromEntries(Object.entries(verdicts).filter(([, verdict]) => Object.hasOwn(VERDICT_LABELS, verdict))),
       summary: typeof value.summary === 'string' ? value.summary : '',
       example: typeof value.example === 'string' ? value.example : '',
     };
@@ -102,7 +158,7 @@ type FileView = {
   readonly removed: number;
 };
 
-/** One of the assistant's changes, with its diffs ready to show. */
+/** One of the assistant's changes or one pull request, with its diffs ready to show. */
 type ChangeView = Omit<ReviewModeChange, 'files'> & { readonly files: readonly FileView[] };
 
 function fileView(file: ReviewModeFile): FileView {
@@ -114,13 +170,14 @@ function fileView(file: ReviewModeFile): FileView {
  * The merge request review: read the request and its diff, comment in writing, implement the top fixes in the
  * workspace beside it, then compare with a sample review. A find case reads code instead: work an example by hand,
  * mark the lines that are wrong and say why, compare with a sample answer, and only then fix it. An assistant's changes
- * are judged one by one: accept, fix or reject each, write one message back, repair the code, then compare. The draft
- * stays on this device.
+ * are judged one by one: accept, fix or reject each, write one message back, repair the code, then compare. Pull
+ * requests go the same way: approve or block each, weigh the AI reviewer's comment on it, and sum up for the team. The
+ * draft stays on this device.
  */
 @Component({
   selector: 'app-review-mode-panel',
   standalone: true,
-  imports: [FaButtonComponent, FaFieldComponent, NgTemplateOutlet],
+  imports: [FaButtonComponent, FaFieldComponent, InlineCodeComponent, NgTemplateOutlet],
   templateUrl: './review-mode-panel.component.html',
   styleUrl: './review-mode-panel.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -134,7 +191,6 @@ export class ReviewModePanelComponent implements OnChanges {
   @Output() readonly phaseChange = new EventEmitter<ReviewModePhase>();
 
   readonly phase = signal<ReviewModePhase>('review');
-  readonly verdictOptions = VERDICT_OPTIONS;
   readonly comments = signal<Readonly<Record<string, string>>>({});
   readonly verdicts = signal<Readonly<Record<string, ReviewModeVerdict>>>({});
   readonly summary = signal('');
@@ -147,7 +203,11 @@ export class ReviewModePanelComponent implements OnChanges {
 
   readonly files = computed<readonly FileView[]>(() => (this.scenarioSignal()?.mergeRequest.files ?? []).map(fileView));
 
-  readonly isChanges = computed(() => this.scenarioSignal()?.format === 'changes');
+  /** The texts of a review that is judged entry by entry, or null for one that comments on files. */
+  readonly judging = computed(() => {
+    const format = this.scenarioSignal()?.format;
+    return format === 'changes' ? CHANGES_TEXT : format === 'pulls' ? PULLS_TEXT : null;
+  });
 
   readonly changes = computed<readonly ChangeView[]>(() => (this.scenarioSignal()?.changes ?? [])
     .map((change) => ({ ...change, files: change.files.map(fileView) })));
@@ -231,7 +291,7 @@ export class ReviewModePanelComponent implements OnChanges {
   }
 
   verdictLabel(verdict: ReviewModeVerdict | undefined): string {
-    return VERDICT_OPTIONS.find((option) => option.value === verdict)?.label ?? 'Not judged yet';
+    return verdict ? VERDICT_LABELS[verdict] : 'Not judged yet';
   }
 
   setVerdict(changeId: string, verdict: ReviewModeVerdict): void {
@@ -278,7 +338,7 @@ export class ReviewModePanelComponent implements OnChanges {
     return row.kind === 'removed' ? '' : row.newLine;
   }
 
-  /** The text on a file or on a change: one without a text yet has no key, and a textarea would print undefined. */
+  /** The text on a file or on an entry: one without a text yet has no key, and a textarea would print undefined. */
   commentFor(key: string): string {
     return this.comments()[key] ?? '';
   }

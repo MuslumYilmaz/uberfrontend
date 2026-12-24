@@ -64815,5 +64815,1092 @@
         ]
       }
     ]
+  },
+  {
+    "id": "react-four-pull-requests-review",
+    "title": "Four Pull Requests and an AI Reviewer: Approve or Block",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 55,
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "props",
+      "state",
+      "lists",
+      "testing",
+      "debugging"
+    ],
+    "description": {
+      "summary": "Four pull requests are open on a small React and TypeScript page, and an AI reviewer has commented on each. Decide for each one whether it can merge, and whether the comment is right. Then repair the code and compare with a sample review. The pull requests and the comments were written in advance, so no assistant runs on this page.",
+      "specs": {
+        "requirements": [
+          "Start the review with the button at the end of this description. For each pull request, read the description of its author, the diff and the comment of the AI reviewer. The preview runs the page with all four merged, so you can try what the texts claim.",
+          "Approve or block each pull request, and write why: what it changes, the line and the case that decide it, and whether the AI reviewer is right. Then write one summary for the team.",
+          "Then repair the code in the workspace, so that all four can merge. Each pull request keeps what it adds, and each repair gets a test.",
+          "Leave `src/server.ts` as it is, and keep what the checks read: the classes `.tool` and `.tool-status`, the attribute `data-id`, the `select` with its values `newest` and `name`, the label of the box, and button names such as `Borrow Ladder`."
+        ],
+        "expectedBehavior": [
+          "The list shows all nine tools. Each row has the deposit, for example \"Deposit €12.50\", and one of four labels: \"On the shelf\", \"Reserved\", \"Borrowed\" or \"In repair\".",
+          "The row of a borrowed tool, and no other row, says when the tool is due back, for example \"Due back 4 Mar\".",
+          "People can borrow the tools on the shelf and no others: only these have a `Borrow` button that works. When the server has answered, the row shows the tool as borrowed, with its date.",
+          "With the box \"Only tools I can borrow now\" ticked, the list shows the tools on the shelf and no others.",
+          "\"Newest first\" shows the tools in the order in which the server sends them. \"Name\" sorts them from A to Z. Both also work with the box ticked."
+        ],
+        "implementationNotes": [
+          "The server in `src/server.ts` is a stand-in. It answers after half a second and starts over on every run. Its calendar always says 1 March 2027, so a new loan is due back on 15 March.",
+          "The preview does not run the tests, which use Jest and React Testing Library. Read them as part of each pull request.",
+          "The checks cover the repaired page. Compare your verdicts and your summary with the sample review."
+        ],
+        "techFocus": [
+          "Reviewing pull requests",
+          "Checking an AI reviewer's comments",
+          "Telling a blocking problem from a remark",
+          "Reading unfamiliar TypeScript",
+          "Repairing code with a small change"
+        ]
+      }
+    },
+    "starterCodeHint": "Review first: start the review on this page and judge all four pull requests. Then repair the code in the workspace, and leave `src/server.ts` as it is.",
+    "solutionBlock": {
+      "overview": "The deposits and the due dates can merge as they are. The tools in repair and the sorting have to change first. `canBorrow` now names every status, so a tool in repair has no button and is not on the list of tools that people can borrow. `ToolList` sorts a copy, so \"Newest first\" shows the order of the server again. Two new tests cover the two repairs, and both fail on the code before the repair.",
+      "approaches": [
+        {
+          "title": "Find the case that decides each verdict, then make a small repair",
+          "prose": "For each pull request, work out three things before you read the comment on it: what changes for the people who use the page, which code outside the diff depends on that change, and which case the tests leave out. Then treat the comment as a claim, and find the line that proves it or the line that disproves it.\n\n1. Deposits: `formatDeposit` has one caller in the app, and the new text is right. The comment is right as well: every call creates a formatter. With nine tools nobody notices, so it can wait. Approve.\n2. Tools in repair: the type `ToolStatus` gets a new value. The labels are a `Record<ToolStatus, string>`, so the compiler asked for a new one. `canBorrow` in `src/borrowing.ts` is a `switch` whose `default` answers `true`, so it did the same for `repair`, and no compiler error pointed at it. The row and the box both use it. Block, and repair `canBorrow`.\n3. Sorting: while the box is not ticked, `visible` is the array in the state of `App`. `sort` changes that array, so the order of the server is gone after the first sort. Block, and sort a copy. `useMemo` around the same `sort` would leave the problem where it is.\n4. Due dates: every tool on the page comes from `readTool`, which makes a tool `borrowed` only if `due_back` has a value. So `dueBack` is never `null` in the row. Approve.\n\nThe repaired `canBorrow` has no `default`. With `strict` on, as in `tsconfig.json`, the compiler then reports every new status that nobody has decided on. An object typed as `Record<ToolStatus, boolean>` does the same. `return status === 'free'` is shorter and also safe: a new status cannot be borrowed until someone allows it. For the list, the type `readonly Tool[]` on the prop `tools` makes the compiler refuse a `sort` that changes the array.\n\nWhen you explain a verdict to an interviewer, name the case with it: \"I would block this one. The angle grinder is in repair, and I can still borrow it.\""
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Reading only the diff: the line that goes wrong with the tools in repair is in a file that the pull request does not touch.",
+          "Taking \"all tests pass\" as proof. It is true here, and the tests of both blocked pull requests leave out the case that goes wrong.",
+          "Blocking a pull request because the comment on it is right. A remark can be right and still wait.",
+          "Repairing the new status only in the row: the box still lists the tools in repair."
+        ],
+        "techniques": [
+          "When a type gets a new value, search for every place that decides something from it.",
+          "For every `sort`, ask which array it changes and who else reads that array.",
+          "Follow a value back to the place where it is made before you add a check for it.",
+          "In a review, name the line, the case that goes wrong and the smallest repair."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-four-pull-requests-review.v1.json",
+      "openFile": "/src/App.tsx",
+      "storageKey": "v2:ui:react:react-four-pull-requests-review"
+    },
+    "reviewModeAsset": "assets/questions/review-modes/tool-library-pull-requests.v1.json",
+    "reviewModeFormat": "pulls",
+    "solutionAsset": "assets/sb/react/solution/react-four-pull-requests-review-solution.v1.json",
+    "premiumPreview": {
+      "summary": "Review four open pull requests on a small React and TypeScript page, each with a comment by an AI reviewer. Approve or block each one, repair the code and compare with a sample review.",
+      "learningOutcomes": [
+        "Decide whether a pull request can merge, and name the case that decides it.",
+        "Check an AI reviewer's comment before you act on it.",
+        "Tell a problem that blocks a merge from a remark that can wait.",
+        "Repair a pull request with a small change and a test."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "previewSample": {
+      "label": "The AI reviewer's comment on one of the pull requests",
+      "quote": "formatDeposit creates a new Intl.NumberFormat on every call, so once per tool on every render. Creating a formatter is far slower than using one. Create it once, outside the function.",
+      "note": "Is it right, and does it keep the pull request from merging? The task has the diff, the running page and three more comments to check."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-23",
+    "seo": {
+      "title": "React Code Review Practice: Four Pull Requests",
+      "description": "Review four open pull requests on a React and TypeScript page and check an AI reviewer's comments. Repair the code, then compare with a sample review."
+    },
+    "frameworkTests": [
+      {
+        "id": "four-pulls-both-orders",
+        "name": "Both orders show every tool with its deposit, and a borrowed tool with its due date",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 9,
+            "timeoutMs": 8000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "pressure-washer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 3,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 5,
+            "attribute": "data-id",
+            "expected": "sewing-machine"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 6,
+            "attribute": "data-id",
+            "expected": "hedge-trimmer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 7,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Deposit €15.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 1,
+            "text": "Deposit €40.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 2,
+            "text": "Deposit €10.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 3,
+            "text": "Deposit €30.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 4,
+            "text": "Deposit €12.50",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 5,
+            "text": "Deposit €7.50",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 6,
+            "text": "Deposit €35.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 7,
+            "text": "Deposit €120.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 8,
+            "text": "Deposit €25.00",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 1,
+            "text": "Due back 4 Mar",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 5,
+            "text": "Due back 12 Mar",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
+            "index": 2,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
+            "index": 3,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".tool",
+            "index": 8,
+            "text": "Due back",
+            "match": "contains"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "name"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Angle grinder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 3,
+            "attribute": "data-id",
+            "expected": "hedge-trimmer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 5,
+            "attribute": "data-id",
+            "expected": "pressure-washer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 6,
+            "attribute": "data-id",
+            "expected": "sewing-machine"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 7,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 6,
+            "text": "Deposit €7.50",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool",
+            "index": 6,
+            "text": "Due back 12 Mar",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow Ladder"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool-status",
+            "index": 4,
+            "text": "Borrowed",
+            "timeoutMs": 8000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 4,
+            "text": "Due back 15 Mar",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Angle grinder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "newest"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "pressure-washer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 3,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 5,
+            "attribute": "data-id",
+            "expected": "sewing-machine"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 6,
+            "attribute": "data-id",
+            "expected": "hedge-trimmer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 7,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 2,
+            "text": "Borrowed"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow Wallpaper steamer"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool-status",
+            "index": 4,
+            "text": "Borrowed",
+            "timeoutMs": 8000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "pressure-washer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "name"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Angle grinder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 8,
+            "text": "Borrowed"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "newest"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "pressure-washer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          }
+        ]
+      },
+      {
+        "id": "four-pulls-borrowing",
+        "name": "People can borrow the tools on the shelf and no others",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 9,
+            "timeoutMs": 8000
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 0,
+            "text": "On the shelf"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 1,
+            "text": "Borrowed"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 2,
+            "text": "On the shelf"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 3,
+            "text": "Reserved"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 4,
+            "text": "On the shelf"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 5,
+            "text": "Borrowed"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 6,
+            "text": "In repair"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 7,
+            "text": "Reserved"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 8,
+            "text": "In repair"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".tool button:enabled:not([aria-disabled=\"true\"])",
+            "count": 3
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Borrow Tile cutter"
+            },
+            "disabled": false
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Borrow Ladder"
+            },
+            "disabled": false
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Borrow Wallpaper steamer"
+            },
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "selector": ".tool > :last-child",
+            "index": 3
+          },
+          {
+            "type": "click",
+            "selector": ".tool > :last-child",
+            "index": 6
+          },
+          {
+            "type": "click",
+            "selector": ".tool > :last-child",
+            "index": 8
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow Tile cutter"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool-status",
+            "index": 0,
+            "text": "Borrowed",
+            "timeoutMs": 8000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".tool button:enabled:not([aria-disabled=\"true\"])",
+            "count": 2
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Borrow Ladder"
+            },
+            "disabled": false
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Borrow Wallpaper steamer"
+            },
+            "disabled": false
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow Wallpaper steamer"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool-status",
+            "index": 4,
+            "text": "Borrowed",
+            "timeoutMs": 8000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".tool button:enabled:not([aria-disabled=\"true\"])",
+            "count": 1
+          },
+          {
+            "type": "expectDisabled",
+            "by": {
+              "role": "button",
+              "name": "Borrow Ladder"
+            },
+            "disabled": false
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 2,
+            "text": "On the shelf"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 3,
+            "text": "Reserved"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 6,
+            "text": "In repair"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 8,
+            "text": "In repair"
+          }
+        ]
+      },
+      {
+        "id": "four-pulls-only-borrowable",
+        "name": "Ticking the box leaves the tools that people can borrow now, in both orders",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 9,
+            "timeoutMs": 8000
+          },
+          {
+            "type": "click",
+            "by": {
+              "label": "Only tools I can borrow now"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "name"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Ladder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Borrow Wallpaper steamer"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 2,
+            "timeoutMs": 8000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Ladder",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "setValue",
+            "selector": "select",
+            "value": "newest"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "click",
+            "by": {
+              "label": "Only tools I can borrow now"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".tool",
+            "count": 9,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".tool",
+            "index": 0,
+            "text": "Tile cutter",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 0,
+            "attribute": "data-id",
+            "expected": "tile-cutter"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 1,
+            "attribute": "data-id",
+            "expected": "pressure-washer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 2,
+            "attribute": "data-id",
+            "expected": "ladder"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 3,
+            "attribute": "data-id",
+            "expected": "cordless-drill"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 4,
+            "attribute": "data-id",
+            "expected": "steamer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 5,
+            "attribute": "data-id",
+            "expected": "sewing-machine"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 6,
+            "attribute": "data-id",
+            "expected": "hedge-trimmer"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 7,
+            "attribute": "data-id",
+            "expected": "floor-sander"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".tool",
+            "index": 8,
+            "attribute": "data-id",
+            "expected": "angle-grinder"
+          },
+          {
+            "type": "expectText",
+            "selector": ".tool-status",
+            "index": 4,
+            "text": "Borrowed"
+          }
+        ]
+      }
+    ]
   }
 ]

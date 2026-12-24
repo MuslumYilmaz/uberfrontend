@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "tool-library-pull-requests-v1",
+  "title": "Tool library: four pull requests",
+  "access": "premium",
+  "format": "pulls",
+  "sessionMinutes": 55,
+  "supportedQuestions": {
+    "react": "react-four-pull-requests-review"
+  },
+  "mergeRequest": {
+    "title": "Four pull requests for the tool library",
+    "description": "The page of a neighborhood tool library shows its tools, and people borrow them there. Four colleagues have each opened a pull request against `main`, and an AI reviewer has left one comment on each. The tests pass in all four, and the workspace holds all four merged. The pull requests and the comments were written in advance, so no assistant runs here.",
+    "issue": {
+      "title": "What you need to know",
+      "requirements": [
+        "A pull request must wait if somebody who uses the page would see something wrong or could do something they should not. Everything else can follow later.",
+        "People can borrow a tool that is on the shelf, and no other tool.",
+        "The list opens with the newest tool first, because many people come to see what is new.",
+        "The library owns nine tools and buys one or two a year. A loan lasts two weeks."
+      ]
+    }
+  },
+  "changes": [
+    {
+      "id": "deposits-in-euros",
+      "title": "Show deposits in euros",
+      "note": "A deposit looked like \"12.5 EUR\". It now reads \"€12.50\", with the euro sign in front and always two decimals. The text comes from `Intl.NumberFormat`, and only the rows of the list call `formatDeposit`. I added a test with two amounts. All tests pass.",
+      "finding": "`formatDeposit` creates a new `Intl.NumberFormat` on every call, so once per tool on every render. Creating a formatter is far slower than using one. Create it once, outside the function.",
+      "files": [
+        {
+          "path": "src/money.ts",
+          "before": "/** Turns an amount in cents into text for the page. */\nexport function formatDeposit(cents: number): string {\n  return `${cents / 100} EUR`;\n}\n",
+          "after": "/** Turns an amount in cents into text for the page, such as €12.50. */\nexport function formatDeposit(cents: number): string {\n  const euros = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });\n  return euros.format(cents / 100);\n}\n"
+        },
+        {
+          "path": "src/money.test.ts",
+          "before": "",
+          "after": "import { expect, it } from '@jest/globals';\nimport { formatDeposit } from './money';\n\nit('writes a deposit in euros with two decimals', () => {\n  expect(formatDeposit(1500)).toBe('€15.00');\n  expect(formatDeposit(1250)).toBe('€12.50');\n});\n"
+        }
+      ],
+      "sample": {
+        "verdict": "approve",
+        "reason": "It changes one small function, `formatDeposit`. The euro sign and the two decimals are right, and only the rows call the function, so nothing else on the page changes. The new test fails on the old code. Nobody who uses the page sees anything wrong.",
+        "check": "Look for `formatDeposit` in the other files: apart from its test, only `src/ToolRow.tsx` uses it. Then look at a whole amount and at one with cents in the preview, for example the ladder and the sewing machine.",
+        "finding": "It is right, and it does not block. A formatter is created on every call, but on a laptop nine of them take well under a millisecond per render. Leave it as a remark and approve. It would be a reason to wait in a list of a thousand rows that renders on every key press: there it would cost ten milliseconds or more each time, and several times that on a slow phone."
+      }
+    },
+    {
+      "id": "tools-in-repair",
+      "title": "List the tools in repair",
+      "note": "Tools in repair were missing from the list, and people kept asking whether we still have them. They are now on it, with the label \"In repair\" in its own color. The new status is called `repair`, and `readTool` sets it. I added a test for the label. All tests pass.",
+      "finding": "No issues found. `repair` is part of `ToolStatus`, `readTool` sets it, and `Record<ToolStatus, string>` makes sure that every status has a label. A test covers the new label.",
+      "files": [
+        {
+          "path": "src/api.ts",
+          "before": "import { getTools, postLoan, type ToolJson } from './server';\n\ninterface ToolBase {\n  id: string;\n  name: string;\n  depositCents: number;\n}\n\nexport type Tool =\n  | (ToolBase & { status: 'free' | 'reserved' })\n  | (ToolBase & { status: 'borrowed'; dueBack: string });\n\nexport type ToolStatus = Tool['status'];\n\nfunction readTool(json: ToolJson): Tool {\n  const tool = { id: json.id, name: json.name, depositCents: json.deposit_cents };\n  if (json.due_back) return { ...tool, status: 'borrowed', dueBack: json.due_back };\n  return { ...tool, status: json.reserved ? 'reserved' : 'free' };\n}\n\n/** The library's tools, newest first. Tools in repair are left out. */\nexport function fetchTools(): Promise<Tool[]> {\n  return getTools().then((tools) => tools.filter((tool) => !tool.in_repair).map(readTool));\n}\n\n/** Borrows a tool and answers with the tool as it is now. */\nexport function borrowTool(id: string): Promise<Tool> {\n  return postLoan(id).then(readTool);\n}\n",
+          "after": "import { getTools, postLoan, type ToolJson } from './server';\n\ninterface ToolBase {\n  id: string;\n  name: string;\n  depositCents: number;\n}\n\nexport type Tool =\n  | (ToolBase & { status: 'free' | 'reserved' | 'repair' })\n  | (ToolBase & { status: 'borrowed'; dueBack: string });\n\nexport type ToolStatus = Tool['status'];\n\nfunction readTool(json: ToolJson): Tool {\n  const tool = { id: json.id, name: json.name, depositCents: json.deposit_cents };\n  if (json.due_back) return { ...tool, status: 'borrowed', dueBack: json.due_back };\n  if (json.in_repair) return { ...tool, status: 'repair' };\n  return { ...tool, status: json.reserved ? 'reserved' : 'free' };\n}\n\n/** The library's tools, newest first. */\nexport function fetchTools(): Promise<Tool[]> {\n  return getTools().then((tools) => tools.map(readTool));\n}\n\n/** Borrows a tool and answers with the tool as it is now. */\nexport function borrowTool(id: string): Promise<Tool> {\n  return postLoan(id).then(readTool);\n}\n"
+        },
+        {
+          "path": "src/StatusBadge.tsx",
+          "before": "import React from 'react';\nimport type { ToolStatus } from './api';\n\nconst LABELS: Record<ToolStatus, string> = {\n  free: 'On the shelf',\n  reserved: 'Reserved',\n  borrowed: 'Borrowed',\n};\n\nexport default function StatusBadge({ status }: { status: ToolStatus }) {\n  return (\n    <span className=\"tool-status\" data-status={status}>\n      {LABELS[status]}\n    </span>\n  );\n}\n",
+          "after": "import React from 'react';\nimport type { ToolStatus } from './api';\n\nconst LABELS: Record<ToolStatus, string> = {\n  free: 'On the shelf',\n  reserved: 'Reserved',\n  borrowed: 'Borrowed',\n  repair: 'In repair',\n};\n\nexport default function StatusBadge({ status }: { status: ToolStatus }) {\n  return (\n    <span className=\"tool-status\" data-status={status}>\n      {LABELS[status]}\n    </span>\n  );\n}\n"
+        },
+        {
+          "path": "src/App.css",
+          "before": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #1f2937;\n  background: #f3f4f6;\n}\n\nbutton,\ninput,\nselect {\n  font: inherit;\n}\n\n.library {\n  display: grid;\n  gap: 16px;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 24px 16px;\n}\n\n.library h1 {\n  margin: 0;\n  font-size: 1.25rem;\n}\n\n.loading {\n  margin: 0;\n  color: #4b5563;\n}\n\n.controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px 16px;\n}\n\n.control {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.control input {\n  margin: 0;\n}\n\n.tools {\n  display: grid;\n  gap: 8px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.tool {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid #d1d5db;\n  border-radius: 8px;\n  background: #ffffff;\n}\n\n.tool-facts {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 12px;\n  min-width: 0;\n}\n\n.tool-name {\n  flex: 1 0 100%;\n  font-weight: 600;\n}\n\n.tool-note {\n  color: #4b5563;\n}\n\n.tool-status {\n  padding: 1px 8px;\n  border-radius: 999px;\n  background: #e5e7eb;\n}\n\n.tool-status[data-status='free'] {\n  background: #d1fae5;\n  color: #065f46;\n}\n\n.tool-borrow {\n  flex: none;\n  padding: 6px 14px;\n  border: 0;\n  border-radius: 6px;\n  background: #1d4ed8;\n  color: #ffffff;\n  cursor: pointer;\n}\n",
+          "after": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;\n  color: #1f2937;\n  background: #f3f4f6;\n}\n\nbutton,\ninput,\nselect {\n  font: inherit;\n}\n\n.library {\n  display: grid;\n  gap: 16px;\n  max-width: 640px;\n  margin: 0 auto;\n  padding: 24px 16px;\n}\n\n.library h1 {\n  margin: 0;\n  font-size: 1.25rem;\n}\n\n.loading {\n  margin: 0;\n  color: #4b5563;\n}\n\n.controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px 16px;\n}\n\n.control {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.control input {\n  margin: 0;\n}\n\n.tools {\n  display: grid;\n  gap: 8px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.tool {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 12px;\n  border: 1px solid #d1d5db;\n  border-radius: 8px;\n  background: #ffffff;\n}\n\n.tool-facts {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  gap: 4px 12px;\n  min-width: 0;\n}\n\n.tool-name {\n  flex: 1 0 100%;\n  font-weight: 600;\n}\n\n.tool-note {\n  color: #4b5563;\n}\n\n.tool-status {\n  padding: 1px 8px;\n  border-radius: 999px;\n  background: #e5e7eb;\n}\n\n.tool-status[data-status='free'] {\n  background: #d1fae5;\n  color: #065f46;\n}\n\n.tool-status[data-status='repair'] {\n  background: #fef3c7;\n  color: #92400e;\n}\n\n.tool-borrow {\n  flex: none;\n  padding: 6px 14px;\n  border: 0;\n  border-radius: 6px;\n  background: #1d4ed8;\n  color: #ffffff;\n  cursor: pointer;\n}\n"
+        },
+        {
+          "path": "src/StatusBadge.test.tsx",
+          "before": "",
+          "after": "import React from 'react';\nimport { expect, it } from '@jest/globals';\nimport { render, screen } from '@testing-library/react';\nimport StatusBadge from './StatusBadge';\n\nit('labels a tool in repair', () => {\n  render(<StatusBadge status=\"repair\" />);\n\n  expect(screen.getByText('In repair')).toBeTruthy();\n});\n"
+        }
+      ],
+      "sample": {
+        "verdict": "block",
+        "reason": "The status, the label and the color are right, but a file outside the diff decides on the same status. In `src/borrowing.ts`, the `switch` in `canBorrow` names `reserved` and `borrowed`, and its `default` answers `true` for everything else, so now for `repair` too. The angle grinder is in repair and has a `Borrow` button. The server does not check, so one click lends a tool that nobody can pick up. The box \"Only tools I can borrow now\" lists it as well.",
+        "check": "When a type gets a new value, look for every place that decides something from it: open the files that the diff does not show and look for `status`. In the preview, look at the whole row of a tool in repair, not only at its new label.",
+        "finding": "What it says is true, but it speaks only about the files in the diff. `Record<ToolStatus, string>` made the compiler ask for a label. A `default` takes any new value without an error, so the compiler did not point at `canBorrow`. The new test reads the label and does not ask whether the tool can be borrowed.",
+        "repair": "Let `canBorrow` answer `false` for `repair`, and add a test for it. Do it there and not in the row, because the box asks the same function. If the `switch` names every status and has no `default`, the compiler reports an error for the next new status."
+      }
+    },
+    {
+      "id": "sort-by-name",
+      "title": "Sort the tools by name",
+      "note": "It took a while to find a tool by its name. A new menu, \"Sort by\", offers \"Newest first\" and \"Name\". The page still opens with the newest tool first. \"Name\" also sorts the list while the box \"Only tools I can borrow now\" is ticked. I added a test that sorts by name. All tests pass.",
+      "finding": "With \"Name\" chosen, `visible.sort(...)` runs on every render, even when neither the tools nor the order changed. Wrap it in `useMemo` with `[visible, order]` as dependencies, so the list is sorted only when it has to be.",
+      "files": [
+        {
+          "path": "src/ToolList.tsx",
+          "before": "import React, { useState } from 'react';\nimport type { Tool } from './api';\nimport { canBorrow } from './borrowing';\nimport ToolRow from './ToolRow';\n\ninterface ToolListProps {\n  tools: Tool[];\n  onBorrow: (id: string) => void;\n}\n\nexport default function ToolList({ tools, onBorrow }: ToolListProps) {\n  const [onlyFree, setOnlyFree] = useState(false);\n\n  const rows = onlyFree ? tools.filter((tool) => canBorrow(tool.status)) : tools;\n\n  return (\n    <>\n      <div className=\"controls\">\n        <label className=\"control\">\n          <input type=\"checkbox\" checked={onlyFree} onChange={(event) => setOnlyFree(event.target.checked)} />\n          Only tools I can borrow now\n        </label>\n      </div>\n      <ul className=\"tools\">\n        {rows.map((tool) => (\n          <ToolRow key={tool.id} tool={tool} onBorrow={onBorrow} />\n        ))}\n      </ul>\n    </>\n  );\n}\n",
+          "after": "import React, { useState } from 'react';\nimport type { Tool } from './api';\nimport { canBorrow } from './borrowing';\nimport ToolRow from './ToolRow';\n\ntype ToolOrder = 'newest' | 'name';\n\ninterface ToolListProps {\n  tools: Tool[];\n  onBorrow: (id: string) => void;\n}\n\nexport default function ToolList({ tools, onBorrow }: ToolListProps) {\n  const [onlyFree, setOnlyFree] = useState(false);\n  const [order, setOrder] = useState<ToolOrder>('newest');\n\n  const visible = onlyFree ? tools.filter((tool) => canBorrow(tool.status)) : tools;\n  const rows = order === 'name' ? visible.sort((a, b) => a.name.localeCompare(b.name)) : visible;\n\n  return (\n    <>\n      <div className=\"controls\">\n        <label className=\"control\">\n          <input type=\"checkbox\" checked={onlyFree} onChange={(event) => setOnlyFree(event.target.checked)} />\n          Only tools I can borrow now\n        </label>\n        <label className=\"control\">\n          Sort by\n          <select value={order} onChange={(event) => setOrder(event.target.value as ToolOrder)}>\n            <option value=\"newest\">Newest first</option>\n            <option value=\"name\">Name</option>\n          </select>\n        </label>\n      </div>\n      <ul className=\"tools\">\n        {rows.map((tool) => (\n          <ToolRow key={tool.id} tool={tool} onBorrow={onBorrow} />\n        ))}\n      </ul>\n    </>\n  );\n}\n"
+        },
+        {
+          "path": "src/ToolList.test.tsx",
+          "before": "import React from 'react';\nimport { expect, it, jest } from '@jest/globals';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport ToolList from './ToolList';\n\nfunction renderThreeTools() {\n  render(\n    <ToolList\n      tools={[\n        { id: 'tile-cutter', name: 'Tile cutter', depositCents: 1500, status: 'free' },\n        { id: 'cordless-drill', name: 'Cordless drill', depositCents: 3000, status: 'reserved' },\n        { id: 'ladder', name: 'Ladder', depositCents: 1000, status: 'free' },\n      ]}\n      onBorrow={jest.fn()}\n    />,\n  );\n}\n\nfunction shownIds() {\n  return screen.getAllByRole('listitem').map((row) => row.dataset.id);\n}\n\nit('lists the newest tool first', () => {\n  renderThreeTools();\n\n  expect(shownIds()).toEqual(['tile-cutter', 'cordless-drill', 'ladder']);\n});\n\nit('lists only the tools that can be borrowed now', async () => {\n  renderThreeTools();\n\n  await userEvent.click(screen.getByLabelText('Only tools I can borrow now'));\n\n  expect(shownIds()).toEqual(['tile-cutter', 'ladder']);\n});\n",
+          "after": "import React from 'react';\nimport { expect, it, jest } from '@jest/globals';\nimport { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\nimport ToolList from './ToolList';\n\nfunction renderThreeTools() {\n  render(\n    <ToolList\n      tools={[\n        { id: 'tile-cutter', name: 'Tile cutter', depositCents: 1500, status: 'free' },\n        { id: 'cordless-drill', name: 'Cordless drill', depositCents: 3000, status: 'reserved' },\n        { id: 'ladder', name: 'Ladder', depositCents: 1000, status: 'free' },\n      ]}\n      onBorrow={jest.fn()}\n    />,\n  );\n}\n\nfunction shownIds() {\n  return screen.getAllByRole('listitem').map((row) => row.dataset.id);\n}\n\nit('lists the newest tool first', () => {\n  renderThreeTools();\n\n  expect(shownIds()).toEqual(['tile-cutter', 'cordless-drill', 'ladder']);\n});\n\nit('lists only the tools that can be borrowed now', async () => {\n  renderThreeTools();\n\n  await userEvent.click(screen.getByLabelText('Only tools I can borrow now'));\n\n  expect(shownIds()).toEqual(['tile-cutter', 'ladder']);\n});\n\nit('sorts the tools by name', async () => {\n  renderThreeTools();\n\n  await userEvent.selectOptions(screen.getByLabelText('Sort by'), 'Name');\n\n  expect(shownIds()).toEqual(['cordless-drill', 'ladder', 'tile-cutter']);\n});\n"
+        }
+      ],
+      "sample": {
+        "verdict": "block",
+        "reason": "The menu and the order by name are right, but the order of the server does not come back. While the box is not ticked, `visible` is the array `tools` itself, which is the state of `App`. `sort` does not make a new array. It changes this one. Choose \"Name\" and then \"Newest first\": the list stays sorted by name until the page is loaded again. People who come to see what is new no longer find it at the top.",
+        "check": "Try every entry of the menu, and then the first one again. In the code, ask which array the `sort` changes, and follow `tools` from `ToolList` to `useState` in `App`. The new test sorts once and stops there.",
+        "finding": "It points at the right line for the wrong reason. Sorting nine names takes no time that anyone notices. With `useMemo` around it, the same `sort` still changes the state of `App`, so \"Newest first\" stays broken.",
+        "repair": "Sort a copy, for example `[...visible].sort(...)`. Add a test that chooses \"Name\" and then \"Newest first\"."
+      }
+    },
+    {
+      "id": "due-dates",
+      "title": "Show when a borrowed tool is due back",
+      "note": "The server already sent the day, but the page did not show it. The row of a borrowed tool now says, for example, \"Due back 4 Mar\". The day comes without a time, so I show it in UTC: in local time, people in America would read the day before. I added a test. All tests pass.",
+      "finding": "`tool.dueBack` can be `null` here: `server.ts` declares `due_back` as `string | null`. `new Date(null)` is 1 January 1970, so the row would say \"Due back 1 Jan\". Check for a missing date before you format it.",
+      "files": [
+        {
+          "path": "src/ToolRow.tsx",
+          "before": "import React from 'react';\nimport type { Tool } from './api';\nimport { canBorrow } from './borrowing';\nimport { formatDeposit } from './money';\nimport StatusBadge from './StatusBadge';\n\ninterface ToolRowProps {\n  tool: Tool;\n  onBorrow: (id: string) => void;\n}\n\nexport default function ToolRow({ tool, onBorrow }: ToolRowProps) {\n  return (\n    <li className=\"tool\" data-id={tool.id}>\n      <div className=\"tool-facts\">\n        <span className=\"tool-name\">{tool.name}</span>\n        <StatusBadge status={tool.status} />\n        <span className=\"tool-note\">Deposit {formatDeposit(tool.depositCents)}</span>\n      </div>\n      {canBorrow(tool.status) && (\n        <button type=\"button\" className=\"tool-borrow\" aria-label={`Borrow ${tool.name}`} onClick={() => onBorrow(tool.id)}>\n          Borrow\n        </button>\n      )}\n    </li>\n  );\n}\n",
+          "after": "import React from 'react';\nimport type { Tool } from './api';\nimport { canBorrow } from './borrowing';\nimport { formatDeposit } from './money';\nimport StatusBadge from './StatusBadge';\n\n// The server sends days without a time. Such a day is read as midnight in UTC, so it is shown in UTC too.\nconst dueDay = new Intl.DateTimeFormat('en-IE', { day: 'numeric', month: 'short', timeZone: 'UTC' });\n\ninterface ToolRowProps {\n  tool: Tool;\n  onBorrow: (id: string) => void;\n}\n\nexport default function ToolRow({ tool, onBorrow }: ToolRowProps) {\n  return (\n    <li className=\"tool\" data-id={tool.id}>\n      <div className=\"tool-facts\">\n        <span className=\"tool-name\">{tool.name}</span>\n        <StatusBadge status={tool.status} />\n        <span className=\"tool-note\">Deposit {formatDeposit(tool.depositCents)}</span>\n        {tool.status === 'borrowed' && (\n          <span className=\"tool-note\">Due back {dueDay.format(new Date(tool.dueBack))}</span>\n        )}\n      </div>\n      {canBorrow(tool.status) && (\n        <button type=\"button\" className=\"tool-borrow\" aria-label={`Borrow ${tool.name}`} onClick={() => onBorrow(tool.id)}>\n          Borrow\n        </button>\n      )}\n    </li>\n  );\n}\n"
+        },
+        {
+          "path": "src/ToolRow.test.tsx",
+          "before": "",
+          "after": "import React from 'react';\nimport { expect, it, jest } from '@jest/globals';\nimport { render, screen } from '@testing-library/react';\nimport type { Tool } from './api';\nimport ToolRow from './ToolRow';\n\nit('shows when a borrowed tool is due back', () => {\n  const tool: Tool = { id: 'ladder', name: 'Ladder', depositCents: 1000, status: 'borrowed', dueBack: '2027-03-04' };\n  render(<ToolRow tool={tool} onBorrow={jest.fn()} />);\n\n  expect(screen.getByText('Due back 4 Mar')).toBeTruthy();\n});\n"
+        }
+      ],
+      "sample": {
+        "verdict": "approve",
+        "reason": "It adds the day to the row of a borrowed tool, and only there. JavaScript reads a day without a time as midnight in UTC, so showing it in UTC gives the same day everywhere. The new test reads the text in the row and fails on the old code.",
+        "check": "Follow `dueBack` back to the place where it is made. The row gets its tool from `App`, `App` gets it from `fetchTools` or `borrowTool`, and both use `readTool` in `src/api.ts`. There, a tool becomes `borrowed` only if `due_back` has a value.",
+        "finding": "It is a false alarm. `due_back` can be `null` in the answer of the server, but such a tool never becomes `borrowed`, and the row shows a date only for a borrowed tool. The type says the same: `dueBack` is a `string`, and without the check in `readTool` the compiler would report an error. The comment would be right if the row used the answer of the server directly, or if `src/api.ts` had a cast in place of that check."
+      }
+    }
+  ],
+  "sampleReview": {
+    "summary": "Two can merge now, and two have to change first. None of the four comments settles the question on its own: one is right and can wait, one misses the problem, one points at the right line for the wrong reason, and one is a false alarm.",
+    "message": "\"Show deposits in euros\" and \"Show when a borrowed tool is due back\" can merge now. The formatter can move out of the function later. The missing date that the AI reviewer expects cannot happen, because `readTool` makes a tool `borrowed` only if there is a date.\n\n\"List the tools in repair\" has to change first. People can borrow a tool that is in repair, because `canBorrow` in `src/borrowing.ts` answers `true` for the new status. Decide it there, and add a test.\n\n\"Sort the tools by name\" has to change first. After \"Name\", the entry \"Newest first\" no longer works, because `sort` changes the list in the state of `App`. Sort a copy, and add a test that goes back to \"Newest first\". The `useMemo` from the comment does not help.\n\nBoth repairs take a few lines."
+  }
+}

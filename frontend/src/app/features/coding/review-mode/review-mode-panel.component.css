@@ -286,7 +286,8 @@
   font-size: 13px;
 }
 
-/* An assistant's changes: one box each, open for the one being read, with the reader's verdict on its first line. */
+/* An assistant's changes or pull requests: one box each, open for the one being read, with the reader's verdict on its
+   first line. */
 .review-mode__changes {
   display: grid;
   gap: var(--fa-space-3);
@@ -433,8 +434,9 @@
   color: var(--uf-status-info-text);
 }
 
-/* The verdicts on an assistant's changes. */
-.review-mode__severity--accept {
+/* The verdicts on an assistant's changes and on pull requests. */
+.review-mode__severity--accept,
+.review-mode__severity--approve {
   border-color: var(--uf-status-success-border);
   background: var(--uf-status-success-bg);
   color: var(--uf-status-success-text);
@@ -446,7 +448,8 @@
   color: var(--uf-status-warn-text);
 }
 
-.review-mode__severity--reject {
+.review-mode__severity--reject,
+.review-mode__severity--block {
   border-color: var(--uf-status-danger-border);
   background: var(--uf-status-danger-bg);
   color: var(--uf-status-danger-text);

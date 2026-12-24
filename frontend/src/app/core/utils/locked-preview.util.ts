@@ -115,6 +115,8 @@ export const CODING_FIND_CASE_UNLOCK =
   'It opens as a case: work an example by hand, mark the lines that are wrong and say why without running the code, then compare with a sample answer and fix it.';
 export const CODING_ASSISTANT_CHANGES_UNLOCK =
   'It opens as a review of an AI assistant\'s changes: accept, fix or reject each one in writing, repair the code, then compare with a sample review.';
+export const CODING_PULL_REQUESTS_UNLOCK =
+  'It opens as a review of pull requests, each with an AI reviewer\'s comment: approve or block each one in writing, repair the code, then compare with a sample review.';
 
 export const SYSTEM_DESIGN_PREMIUM_UNLOCK_DESCRIPTION =
   'Premium unlocks the full architecture walkthrough, evaluation rubric, trade-offs, and failure-mode analysis.';
@@ -712,6 +714,7 @@ export const buildLockedPreviewForCoding = (
 
 const reviewModeUnlock = (q: CodingLockedPreviewQuestion, tech: string | undefined): string => {
   if (q.reviewModeFormat === 'changes') return CODING_ASSISTANT_CHANGES_UNLOCK;
+  if (q.reviewModeFormat === 'pulls') return CODING_PULL_REQUESTS_UNLOCK;
   return tech === 'javascript' ? CODING_FIND_CASE_UNLOCK : CODING_REVIEW_MODE_UNLOCK;
 };
 

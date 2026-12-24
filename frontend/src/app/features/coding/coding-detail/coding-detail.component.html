@@ -286,8 +286,8 @@
             <ng-container *ngIf="descSpecs() as specs">
 
               <!-- Secondary on purpose, as in the HTML and CSS workspace: it swaps the preview for the reference result.
-                   Where an assistant's changes are judged, that result would give the verdicts away. -->
-              <div *ngIf="isFrameworkTech() && workspaceAvailable() && question()?.reviewModeFormat !== 'changes'" class="mt-6">
+                   Where changes or pull requests are judged, that result would give the verdicts away. -->
+              <div *ngIf="isFrameworkTech() && workspaceAvailable() && !question()?.reviewModeFormat" class="mt-6">
                 <button faButton size="sm" type="button" (click)="openFrameworkSolutionPreview()">
                   <app-fa-glyph class="fa-btn__icon" icon="pi pi-eye"></app-fa-glyph>
                   <span>Preview what you need to build</span>
@@ -1141,7 +1141,7 @@
       class="pressure-entry"
       data-testid="review-mode-entry"
     >
-      <div *ngIf="question()?.reviewModeFormat === 'changes'; else mergeRequestEntry">
+      <div *ngIf="question()?.reviewModeFormat === 'changes'">
         <p class="pressure-entry__eyebrow">An AI assistant's changes</p>
         <h2>Judge the changes, then repair the code</h2>
         <p>
@@ -1149,17 +1149,23 @@
           code in the workspace and compare with a sample review.
         </p>
       </div>
-      <ng-template #mergeRequestEntry>
-        <div>
-          <p class="pressure-entry__eyebrow">Merge request review</p>
-          <h2>Review the change, then fix it</h2>
-          <p>
-            Read the merge request and comment on it in writing, implement the top fixes in the workspace, then
-            compare your review with a sample one. The written review and the interview each run on their own
-            clock, as the reports describe them.
-          </p>
-        </div>
-      </ng-template>
+      <div *ngIf="question()?.reviewModeFormat === 'pulls'">
+        <p class="pressure-entry__eyebrow">Pull request review</p>
+        <h2>Review the pull requests, then repair the code</h2>
+        <p>
+          Decide in writing whether each pull request can merge, and what its AI reviewer's comment is worth. Then
+          repair the code in the workspace and compare with a sample review.
+        </p>
+      </div>
+      <div *ngIf="!question()?.reviewModeFormat">
+        <p class="pressure-entry__eyebrow">Merge request review</p>
+        <h2>Review the change, then fix it</h2>
+        <p>
+          Read the merge request and comment on it in writing, implement the top fixes in the workspace, then
+          compare your review with a sample one. The written review and the interview each run on their own
+          clock, as the reports describe them.
+        </p>
+      </div>
       <button type="button" faButton variant="primary" data-testid="review-mode-start"
         (click)="startReviewMode()">
         Start the review

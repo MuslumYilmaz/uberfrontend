@@ -23,12 +23,16 @@ export function isReviewRelevantPath(filePath) {
     || filePath.startsWith('cdn/questions/review-modes/');
 }
 
+// The review formats that are judged entry by entry: an AI assistant's changes, and pull requests.
+const JUDGED_FORMATS = new Set(['changes', 'pulls']);
+
 /**
- * The scenario of a task that opens on an AI assistant's changes, or null. The request and the changes are the task
- * itself there. The other review formats read code the page already shows, so their hashes leave the scenario out.
+ * The scenario of a task that opens on an AI assistant's changes or on pull requests, or null. What the reader judges is
+ * the task itself there. The other review formats read code the page already shows, so their hashes leave the scenario
+ * out.
  */
-export function assistantChanges(item, readText) {
-  return item?.reviewModeFormat === 'changes' ? parseAsset(readText(assetSourcePath(item.reviewModeAsset))) : null;
+export function judgedScenario(item, readText) {
+  return JUDGED_FORMATS.has(item?.reviewModeFormat) ? parseAsset(readText(assetSourcePath(item.reviewModeAsset))) : null;
 }
 
 function canonical(value) {
@@ -53,14 +57,14 @@ function parseAsset(text) {
 
 /** The asset files an item's hash reads, as repo paths. */
 export function assetSourcePaths(item) {
-  const scenario = item?.reviewModeFormat === 'changes' ? item.reviewModeAsset : null;
+  const scenario = JUDGED_FORMATS.has(item?.reviewModeFormat) ? item.reviewModeAsset : null;
   return [item?.sdk?.asset, item?.solutionAsset, item?.pressureModeAsset, scenario].filter(Boolean).map(assetSourcePath);
 }
 
 /** What a solver sees (`page`) and what a solution is judged by (`checks`). Everything else is left out. */
 export function hashParts(item, readText) {
   const asset = (ref) => (ref ? { ref, content: parseAsset(readText(assetSourcePath(ref))) } : null);
-  const scenario = assistantChanges(item, readText);
+  const scenario = judgedScenario(item, readText);
   const page = {
     title: item.title ?? null,
     description: item.description ?? null,
@@ -69,7 +73,7 @@ export function hashParts(item, readText) {
     starterAsset: asset(item.sdk?.asset),
     starterHtml: item.web?.starterHtml ?? null,
     starterCss: item.web?.starterCss ?? null,
-    // Only a task with such changes has the key, so every other item keeps the hash its record holds.
+    // Only a task with entries to judge has the key, so every other item keeps the hash its record holds.
     ...(scenario ? { request: scenario.mergeRequest, changes: scenario.changes?.map(({ sample, ...shown }) => shown) } : {}),
   };
   const checks = {
