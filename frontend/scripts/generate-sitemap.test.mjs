@@ -52,6 +52,17 @@ test('runtime date output contains no Git provenance or pending dates', () => {
   assert.doesNotMatch(runtime, /abc123|sourceCommit|pending/);
 });
 
+test('runtime date output groups the pages by day and gives every page its own day again', async () => {
+  const report = { revision: 'abc123', routes: {
+    '/b/c': { lastmod: '2026-01-03' }, '/pending': { fingerprint: 'pendinghash' }, '/': { lastmod: '2026-01-03' }, '/a': { lastmod: '2026-01-02' },
+  } };
+  const runtime = [...contentDateFiles(report)].find(([file]) => file.endsWith('.ts'))[1];
+  assert.equal(runtime.split('2026-01-03').length, 2);
+  const code = runtime.replaceAll(': Readonly<Record<string, string>>', '');
+  const { SEO_CONTENT_DATES } = await import(`data:text/javascript,${encodeURIComponent(code)}`);
+  assert.deepEqual(SEO_CONTENT_DATES, { '/': '2026-01-03', '/a': '2026-01-02', '/b/c': '2026-01-03' });
+});
+
 test('CI and Vercel enforce strict dates; local previews remain possible', () => {
   assert.equal(strictSeoEnvironment({}), false);
   assert.equal(strictSeoEnvironment({ CI: 'false' }), false);
