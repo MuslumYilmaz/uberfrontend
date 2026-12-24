@@ -137,6 +137,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-feed-card-grid', 'premium'],
   ['react', 'react-landing-page-design-spec', 'premium'],
   ['react', 'react-floor-plan-editor', 'premium'],
+  ['react', 'react-shuffle-and-deal-cards', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1614,6 +1615,26 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-floor-plan-editor', premium: true, fixture: 'react-floor-plan-editor-devices-stay-on-new-walls.tsx', file: 'src/Editor.tsx', fails: ['floor-plan-other-plan'] },
   { framework: 'react', id: 'react-floor-plan-editor', premium: true, fixture: 'react-floor-plan-editor-left-out-devices-are-deleted.tsx', file: 'src/Editor.tsx', fails: ['floor-plan-other-plan'] },
   { framework: 'react', id: 'react-floor-plan-editor', premium: true, fixture: 'react-floor-plan-editor-total-counts-left-out-devices.tsx', file: 'src/Editor.tsx', fails: ['floor-plan-other-plan'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-deck-rank-by-rank.tsx', file: 'src/CardTable.tsx', fails: ['card-table-deal', 'card-table-look', 'card-table-hand-size', 'card-table-tables', 'card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-five-in-the-code.tsx', file: 'src/CardTable.tsx', fails: ['card-table-deal', 'card-table-look', 'card-table-shuffle', 'card-table-hand-size', 'card-table-tables', 'card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-card-without-its-suit.tsx', file: 'src/CardTable.tsx', fails: ['card-table-deal'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-cards-wider-than-high.tsx', file: 'src/CardTable.tsx', fails: ['card-table-look'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-hand-that-scrolls-sideways.tsx', file: 'src/CardTable.tsx', fails: ['card-table-look'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-colours-by-rank.tsx', file: 'src/CardTable.tsx', fails: ['card-table-look'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-shuffle-keeps-the-old-hand.tsx', file: 'src/CardTable.tsx', fails: ['card-table-shuffle'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-shuffle-keeps-the-place.tsx', file: 'src/CardTable.tsx', fails: ['card-table-shuffle'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-brings-random-cards-to-the-top-only.tsx', file: 'src/CardTable.tsx', fails: ['card-table-shuffle'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-same-shuffled-deck-every-time.tsx', file: 'src/CardTable.tsx', fails: ['card-table-shuffle'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-hand-size-read-once.tsx', file: 'src/CardTable.tsx', fails: ['card-table-hand-size', 'card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-hand-follows-the-size-at-once.tsx', file: 'src/CardTable.tsx', fails: ['card-table-hand-size'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-place-is-deals-times-size.tsx', file: 'src/CardTable.tsx', fails: ['card-table-hand-size'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-shuffles-the-shared-deck.tsx', file: 'src/CardTable.tsx', fails: ['card-table-tables'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-new-order-at-every-drawing.tsx', file: 'src/CardTable.tsx', fails: ['card-table-tables', 'card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-short-last-hand.tsx', file: 'src/CardTable.tsx', fails: ['card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-last-cards-skipped.tsx', file: 'src/CardTable.tsx', fails: ['card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-last-card-twice-at-the-turn.tsx', file: 'src/CardTable.tsx', fails: ['card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-new-order-at-the-end.tsx', file: 'src/CardTable.tsx', fails: ['card-table-end'] },
+  { framework: 'react', id: 'react-shuffle-and-deal-cards', premium: true, fixture: 'react-shuffle-and-deal-cards-second-round-in-the-old-order.tsx', file: 'src/CardTable.tsx', fails: ['card-table-end'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

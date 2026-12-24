@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T13:20:40.324Z",
+  "generatedAt": "2026-12-24T13:49:03.853Z",
   "entries": [
     {
       "tech": "angular",
@@ -3012,6 +3012,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-shopping-cart",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-shuffle-and-deal-cards",
       "file": "react/coding.json"
     },
     {

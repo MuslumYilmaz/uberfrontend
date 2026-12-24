@@ -70482,5 +70482,2720 @@
         ]
       }
     ]
+  },
+  {
+    "id": "react-shuffle-and-deal-cards",
+    "title": "Deck of Cards: Shuffle and Deal Five",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "intermediate",
+    "importance": 4,
+    "estimatedMinutes": 35,
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "props",
+      "components",
+      "event-handlers",
+      "arrays",
+      "algorithms",
+      "css",
+      "responsive"
+    ],
+    "description": {
+      "summary": "Write a card table in React and TypeScript: build a deck of cards, shuffle it and deal hands from the top. The page shows three tables with decks and hands of different sizes. Each table gets its deck and its hand size as props.",
+      "specs": {
+        "requirements": [
+          "Write `createDeck`, `shuffle` and the component `CardTable` in `src/CardTable.tsx`, and the look of the cards at the end of `src/App.css`. The other files are given, and you may add more.",
+          "The deck: `createDeck(suits, ranks)` returns one card for every suit and rank: first all ranks of the first suit, then all ranks of the next one, in the order of the given lists. A table starts with the order of its `deck` prop, whose first card is the top, and with an empty hand.",
+          "`Deal` shows the next `handSize` cards from the top in place of the hand before. The order stays the same until the next shuffle. When the deck runs out in the middle of a hand, the hand goes on with the first card of the same deck, so a hand always has its full number of cards.",
+          "`Shuffle` puts all cards of the deck into a new random order, each of them once, and clears the hand. The next deal starts from the top.",
+          "A new hand size counts from the next deal. It changes neither the cards on the table nor the card that comes next.",
+          "What happens at one table never changes another table.",
+          "The page: every card of the hand is an element with the class `card` inside the element with the class `hand`, in the order of the deal. Its text has the rank and the symbol of the suit from `suitSymbols`. Give every hand to `<HandNames>`, also an empty one. It writes the names under the cards and counts the different hands. The element with the class `next-card` says where the next deal starts: `Next card: 6 of 52` means the sixth of 52 cards, and after the last card it is 1 again.",
+          "The look: a card is 60 px wide and 84 px high, its border included. The text colour of the `card` element is `--card-red` for hearts and diamonds and `--card-dark` for spades and clubs. The cards stand side by side. On a page 320 px wide a long hand goes on in the next row, every card keeps its size, and nothing scrolls sideways."
+        ],
+        "expectedBehavior": [
+          "Table 1: the first deal shows `Ace of spades, 2 of spades, 3 of spades, 4 of spades, 5 of spades` and `Next card: 6 of 52`. The eleventh deal shows `Queen of clubs, King of clubs, Ace of spades, 2 of spades, 3 of spades` and `Next card: 4 of 52`.",
+          "Table 3 has a deck of eight cards and starts with three cards per hand: `10 of clubs, Jack of clubs, Queen of clubs`. Choose 2 cards per hand, and nothing else changes. The next deal shows `King of clubs, 10 of diamonds` and `Next card: 6 of 8`.",
+          "Run the preview again, shuffle table 3 and deal twelve times. `Different hands so far` goes up to `8` and stays there, because the same hands come round again.",
+          "Shuffle and deal at table 2 ten times. Nearly every hand is a new one, and the counts of different first and last cards go up too."
+        ],
+        "implementationNotes": [
+          "The `deck` prop of a table never changes while the page is open, and a hand is never larger than its deck.",
+          "The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`."
+        ],
+        "techFocus": [
+          "Choosing the state of a component",
+          "Functions that build and shuffle a deck",
+          "Props for the deck and the hand size",
+          "Cards that fit on a phone"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "`CardTable` keeps three values: the order of its deck, the place of the next card and the hand. `Deal` reads the next cards from the order and moves the place on. `Shuffle` makes a new order and starts again at the top. The number of cards and the hand size are nowhere in the code, because they come with the props. `createDeck` and `shuffle` stand outside the component. `createDeck` is a pure function, and `shuffle` is one too, except for its random numbers: it returns a new list and leaves the given one as it is.",
+      "approaches": [
+        {
+          "title": "Three values in state, everything else from the props",
+          "prose": "1. Minutes 0 to 5: read the page and the given files, and name the state before you write code. Say it out loud: \"A table has to remember three things: the order of its deck, the place of the next card, and the hand. The deck and the hand size are props. There are two events. Deal changes the hand and the place. Shuffle changes all three.\" The interviewer can now correct you before you have written a line.\n2. Minutes 5 to 9: `createDeck` goes through the suits, and for each suit through the ranks. `flatMap` joins the short lists to one. The function does not know that a deck has 52 cards, so the small deck needs no code of its own.\n3. Minutes 9 to 17, the deal: the first card of the hand is at `next`, the second one place further, and so on. Places are counted from 0, so a deck of 52 cards ends at 51. The remainder `% order.length` turns 52 into 0 and 53 into 1, and the hand goes on with the first card. The same calculation gives the place after the hand. There is no special case for the end of the deck.\n4. The hand comes from the order, but it is a value of its own. If you worked it out from `next` and `handSize` at every render, a new hand size would change the cards that are already on the table.\n5. Minutes 17 to 24, the shuffle: the method of Fisher and Yates goes through the list from the last place to the second one. For each place it picks a random card from the places up to this one, the place itself included, and swaps the two cards, so every order has the same chance.\n6. `shuffle` works on a copy. Tables 2 and 3 get the same array as their `deck` prop. A function that swaps cards inside this array would change the deck of the other table too.\n7. A click on `Shuffle` sets the new order, the first place and an empty hand. React puts the three updates together and draws the page once, so nobody sees an old place in a new deck.\n8. Minutes 24 to 31, the look: the hand is a flex container that may wrap, so the next card starts a new row when it does not fit. `min-height` keeps the room of one row while the hand is empty. A card has a fixed width and height, and a `10` takes no more room than an `A`. The colour is set on the card, and the rank and the symbol inherit it.\n9. Minutes 31 to 35: deal at table 1 until a hand has cards from both ends of the deck. Change the hand size of table 3 between two deals. Shuffle table 2 and deal at table 3. Then run the checks, and say what you left out, such as an animation.\n\n**Follow-ups an interviewer asks**\n- Why not `cards.sort(() => Math.random() - 0.5)`? `sort` needs a comparison that always gives the same answer for the same two cards. With random answers some orders come up more often than others, and which ones depends on the browser. You can sort by random numbers in a fair way: give every card one number first, and then sort by these numbers.\n- How do you test a shuffle? Test what is true for every result: the same cards, each of them once, and the given list has not changed. For an exact order, pass the random function in as an argument, and give it fixed numbers in the test. To see whether it is fair, shuffle three cards 60,000 times and count. Each of the six orders should come up about 10,000 times.\n- What if a hand is larger than the deck? With this code the same card would be in the hand twice. Ask what the product needs: fewer cards in the hand, a second deck, or a hand size that cannot be chosen.\n- Two players take cards from one deck. How do you make sure that they never hold the same card? The order and the place move up to the parent, and each player has a hand. A deal for one player moves the place for both. When the deck starts again from the top, skip the cards that the other player still holds.\n- Another component needs a deck too. What do you do? Move the three values and the two events into a hook, such as `useDeck(deck)`. It returns the hand, the place of the next card and two functions, and `CardTable` only draws."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Shuffling the array from the props, for example with `deck.sort()`. Another table with the same array gets the new order too.",
+          "`Math.random() * (rest.length - 1)` to pick a card from the rest. `Math.random()` never reaches 1, so the last card is never picked and always stays at the end of the deck.",
+          "`order.slice(next, next + handSize)` and nothing more. At the end of the deck the hand is too short.",
+          "The place as the number of deals times the hand size. It is wrong as soon as the hand size changes.",
+          "`useState(handSize)`. React uses this value for the first render only, so a later choice has no effect."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-shuffle-and-deal-cards.v1.json",
+      "openFile": "/src/CardTable.tsx",
+      "storageKey": "v2:ui:react:react-shuffle-and-deal-cards"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-shuffle-and-deal-cards-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-shuffle-and-deal-cards.v1.json",
+    "premiumPreview": {
+      "summary": "Write a card table in React and TypeScript: build a deck of cards, shuffle it and deal hands from the top. The deck and the hand size are set from outside, and you style the cards yourself.",
+      "learningOutcomes": [
+        "Name the state and the events of a card table before you write code.",
+        "Build a deck from a list of suits and a list of ranks, without a fixed number of cards in the code.",
+        "Shuffle a deck so that every order has the same chance, and deal hands from the top.",
+        "Style cards with a rank, a suit and a colour, for a wide page and for a phone."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-24",
+    "seo": {
+      "title": "React Deck of Cards: Shuffle, Deal and Style a Hand of Five",
+      "description": "Practice a card table in React and TypeScript: build a deck of 52 cards, shuffle it, deal hands of five from the top, and style the cards in CSS."
+    },
+    "frameworkTests": [
+      {
+        "id": "card-table-deal",
+        "name": "Builds each deck suit by suit, and deals its cards from the top, hand by hand",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".different-hands",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 1 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "Ace of spades, 2 of spades, 3 of spades, 4 of spades, 5 of spades",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "text": "A",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "text": "2",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "text": "3",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "text": "4",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "text": "5",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 6 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "6 of spades, 7 of spades, 8 of spades, 9 of spades, 10 of spades",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "text": "6",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "text": "7",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "text": "8",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "text": "9",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "text": "10",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 11 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "Jack of spades, Queen of spades, King of spades, Ace of hearts, 2 of hearts",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "text": "J",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "text": "Q",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "text": "K",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "text": "♠",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "text": "A",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "text": "♥",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "text": "2",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "text": "♥",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 16 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs, Jack of clubs, Queen of clubs",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 0,
+            "text": "10",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 0,
+            "text": "♣",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 1,
+            "text": "J",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 1,
+            "text": "♣",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 2,
+            "text": "Q",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 2,
+            "text": "♣",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 4 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "King of clubs, 10 of diamonds, Jack of diamonds",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 0,
+            "text": "K",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 0,
+            "text": "♣",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 1,
+            "text": "10",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 1,
+            "text": "♦",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 2,
+            "text": "J",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand .card",
+            "index": 2,
+            "text": "♦",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 7 of 8",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "card-table-look",
+        "name": "On a page 320 px wide: cards of 60 by 84 px in red and dark, side by side and in rows, and nothing scrolls sideways",
+        "viewport": {
+          "width": 320,
+          "height": 2000
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".different-hands",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-1 .hand .card",
+            "index": 0,
+            "than": {
+              "selector": "#table-1 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "than": {
+              "selector": "#table-1 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-1 .hand .card",
+            "index": 2,
+            "than": {
+              "selector": "#table-1 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "property": "color",
+            "hue": "red"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-1 .hand .card",
+            "index": 3,
+            "than": {
+              "selector": "#table-1 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "property": "color",
+            "hue": "red"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-1 .hand .card",
+            "index": 4,
+            "than": {
+              "selector": "#table-1 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 0,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 0,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 1,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 1,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 2,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 2,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 3,
+            "property": "color",
+            "hue": "grey",
+            "tone": "dark"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 3,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 4,
+            "property": "color",
+            "hue": "red"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 4,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 5,
+            "property": "color",
+            "hue": "red"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 5,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 6,
+            "property": "color",
+            "hue": "red"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 6,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectColor",
+            "selector": "#table-2 .hand .card",
+            "index": 7,
+            "property": "color",
+            "hue": "red"
+          },
+          {
+            "type": "expectBox",
+            "selector": "#table-2 .hand .card",
+            "index": 7,
+            "than": {
+              "selector": "#table-2 .hand"
+            },
+            "width": 60,
+            "height": 84
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "#table-1 .hand"
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "#table-2 .hand"
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#table-1 .hand .card",
+            "index": 1,
+            "than": {
+              "selector": "#table-1 .hand .card"
+            },
+            "side": "right",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#table-2 .hand .card",
+            "index": 1,
+            "than": {
+              "selector": "#table-2 .hand .card"
+            },
+            "side": "right",
+            "atLeast": 0
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#table-2 .hand .card",
+            "index": 7,
+            "than": {
+              "selector": "#table-2 .hand .card"
+            },
+            "side": "below",
+            "atLeast": 0
+          }
+        ]
+      },
+      {
+        "id": "card-table-shuffle",
+        "name": "Shuffle clears the hand, starts from the top, and puts all cards into a new random order every time",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".different-hands",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 1 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Ace of spades, 2 of spades, 3 of spades, 4 of spades, 5 of spades"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 6 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "6 of spades, 7 of spades, 8 of spades, 9 of spades, 10 of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "5 of spades, 6 of spades, 7 of spades, 8 of spades, 9 of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "4 of spades, 5 of spades, 6 of spades, 7 of spades, 8 of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "3 of spades, 4 of spades, 5 of spades, 6 of spades, 7 of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "2 of spades, 3 of spades, 4 of spades, 5 of spades, 6 of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Ace of spades, 2 of spades, 3 of spades, 4 of spades, 5 of spades"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Jack of spades, Queen of spades, King of spades, Ace of hearts, 2 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "10 of spades, Jack of spades, Queen of spades, King of spades, Ace of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "9 of spades, 10 of spades, Jack of spades, Queen of spades, King of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "8 of spades, 9 of spades, 10 of spades, Jack of spades, Queen of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "7 of spades, 8 of spades, 9 of spades, 10 of spades, Jack of spades"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "6 of spades, 7 of spades, 8 of spades, 9 of spades, 10 of spades"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "3 of hearts, 4 of hearts, 5 of hearts, 6 of hearts, 7 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "2 of hearts, 3 of hearts, 4 of hearts, 5 of hearts, 6 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Ace of hearts, 2 of hearts, 3 of hearts, 4 of hearts, 5 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "King of spades, Ace of hearts, 2 of hearts, 3 of hearts, 4 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Queen of spades, King of spades, Ace of hearts, 2 of hearts, 3 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Jack of spades, Queen of spades, King of spades, Ace of hearts, 2 of hearts"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "8 of hearts, 9 of hearts, 10 of hearts, Jack of hearts, Queen of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "7 of hearts, 8 of hearts, 9 of hearts, 10 of hearts, Jack of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "6 of hearts, 7 of hearts, 8 of hearts, 9 of hearts, 10 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "5 of hearts, 6 of hearts, 7 of hearts, 8 of hearts, 9 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "4 of hearts, 5 of hearts, 6 of hearts, 7 of hearts, 8 of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "3 of hearts, 4 of hearts, 5 of hearts, 6 of hearts, 7 of hearts"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "King of hearts, Ace of diamonds, 2 of diamonds, 3 of diamonds, 4 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Queen of hearts, King of hearts, Ace of diamonds, 2 of diamonds, 3 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Jack of hearts, Queen of hearts, King of hearts, Ace of diamonds, 2 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "10 of hearts, Jack of hearts, Queen of hearts, King of hearts, Ace of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "9 of hearts, 10 of hearts, Jack of hearts, Queen of hearts, King of hearts"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "8 of hearts, 9 of hearts, 10 of hearts, Jack of hearts, Queen of hearts"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "5 of diamonds, 6 of diamonds, 7 of diamonds, 8 of diamonds, 9 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "4 of diamonds, 5 of diamonds, 6 of diamonds, 7 of diamonds, 8 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "3 of diamonds, 4 of diamonds, 5 of diamonds, 6 of diamonds, 7 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "2 of diamonds, 3 of diamonds, 4 of diamonds, 5 of diamonds, 6 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "Ace of diamonds, 2 of diamonds, 3 of diamonds, 4 of diamonds, 5 of diamonds"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .hand-names",
+            "text": "King of hearts, Ace of diamonds, 2 of diamonds, 3 of diamonds, 4 of diamonds"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 36 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 1 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 1"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 2"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 3"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 4"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 5"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 6"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 7"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 8"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 9"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 1"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 2"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 3"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 4"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 5"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 6"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 7"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 8"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-ends",
+            "text": "first cards: 1,",
+            "match": "contains"
+          },
+          {
+            "type": "expectNoText",
+            "selector": "#table-2 .different-ends",
+            "text": "last cards: 1",
+            "match": "contains"
+          }
+        ]
+      },
+      {
+        "id": "card-table-hand-size",
+        "name": "A new hand size counts from the next deal, and changes neither the cards on the table nor the next card",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".different-hands",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "2"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs, Jack of clubs",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 3 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "4"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs, Jack of clubs",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 2
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 3 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of clubs, King of clubs, 10 of diamonds, Jack of diamonds",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 7 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "1"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of clubs, King of clubs, 10 of diamonds, Jack of diamonds",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 4
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 7 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 8 of 8",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "card-table-tables",
+        "name": "What happens at one table never changes another table",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".different-hands",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs, Jack of clubs, Queen of clubs",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 3
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs, Jack of clubs, Queen of clubs",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 4 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "King of clubs, 10 of diamonds, Jack of diamonds",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 3
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "No cards yet",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 1",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "2"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "5"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "3"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .different-hands",
+            "text": "Different hands so far: 1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 6 of 52",
+            "match": "equals"
+          }
+        ]
+      },
+      {
+        "id": "card-table-end",
+        "name": "When the deck runs out, the hand goes on with the first card of the same deck, in the same order",
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".different-hands",
+            "count": 3,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "Queen of clubs, King of clubs, Ace of spades, 2 of spades, 3 of spades",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 4 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 1"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .hand-names",
+            "text": "4 of spades, 5 of spades, 6 of spades, 7 of spades, 8 of spades",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-1 .hand .card",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-1 .next-card",
+            "text": "Next card: 9 of 52",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 2"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-2 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "10 of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Jack of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .hand-names",
+            "text": "King of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .different-hands",
+            "text": "Different hands so far: 1",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-2 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 3
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 2 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .different-hands",
+            "text": "Different hands so far: 8",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 1 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .different-hands",
+            "text": "Different hands so far: 8",
+            "match": "equals"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .next-card",
+            "text": "Next card: 5 of 8",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "8"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Jack of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "King of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Jack of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "King of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Shuffle",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "4"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "setValue",
+            "selector": "select[name=\"hand-size\"]",
+            "value": "8"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Deal",
+              "near": {
+                "text": "Table 3"
+              }
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": "#table-3 .hand .card",
+            "count": 8
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Jack of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "King of clubs",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "10 of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Jack of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "Queen of diamonds",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": "#table-3 .hand-names",
+            "text": "King of diamonds",
+            "match": "contains"
+          }
+        ]
+      }
+    ]
   }
 ]

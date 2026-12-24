@@ -12719,6 +12719,139 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-deal',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Builds each deck suit by suit']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-deal',
+      title: 'Compare the first hands with the given lists',
+      why: buildProgressAwareWhy(snapshot, 'This check deals three hands at table 1 and two at table 3, without a shuffle. After each deal it reads the names under the hand, the text of every card and the next card.'),
+      actions: [
+        'Run the preview again and deal twice at table 1. Which card does the second hand start with, and does each card on the table stand in the same place in the line of names?',
+        'Deal at table 3. src/App.tsx says which suits and ranks its deck has. Which card has to come first, and how many cards does the deck have?',
+        'Look at an ace, a 10 and a king. Does each of them show its whole rank and the symbol of its suit?',
+        'Compare the line with the next card with the examples on the page, before the first deal and after it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-look',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a page 320 px wide']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-look',
+      title: 'Look at the cards on a narrow page',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide and deals three hands at table 1 and one at table 2. Then it measures every card, reads its text colour, and looks whether something scrolls sideways.'),
+      actions: [
+        'Make the preview as narrow as you can and deal at table 2. Can you scroll the page or the hand sideways?',
+        'Inspect the first and the last card of a hand. How wide and how high is each of them with its border?',
+        'Deal three times at table 1. The last two of the five cards are hearts. Which cards are red on your page?',
+        'Read the computed color of the card element itself, and not of the rank or the symbol inside it.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-shuffle',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['Shuffle clears the hand']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-shuffle',
+      title: 'Follow the cards through several shuffles',
+      why: buildProgressAwareWhy(snapshot, 'This check shuffles table 1 three times. After the first shuffle it deals seven hands and looks for cards that still follow each other as in a new deck. At table 2 it deals the whole deck as one hand after each of eleven shuffles, looks for every card, and reads the counts under the hand.'),
+      actions: [
+        'Deal once at table 1 and shuffle. What do the hand, the names and the next card say now?',
+        'After a shuffle, deal on at table 1 until the deck ends. Is there a part of the deck where the cards still follow each other as in a new one?',
+        'Shuffle and deal at table 2 about ten times. Is each of the eight cards there once every time? Do the counts of different hands, first cards and last cards go up?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-hand-size',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['A new hand size counts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-hand-size',
+      title: 'Change the hand size between two deals',
+      why: buildProgressAwareWhy(snapshot, 'This check deals two cards at table 3, then four, then one. It reads the hand and the next card after every new size and after every deal.'),
+      actions: [
+        'Choose 2 cards per hand, deal, and choose 4. Has anything on the table changed before you deal again?',
+        'Now deal. The line said which card comes next. Does the hand start with it?',
+        'Deal hands of 2, 4 and 1 cards. After each deal, compare the next card on the page with the number of cards dealt so far.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-tables',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['What happens at one table']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-tables',
+      title: 'Watch the tables that you do not touch',
+      why: buildProgressAwareWhy(snapshot, 'This check shuffles table 2 and deals at table 3, which was never shuffled. Then it shuffles tables 1 and 2 and deals on. At the end it changes the hand size of table 3 and looks at the hand of table 1.'),
+      actions: [
+        'Run the preview again, shuffle table 2 and deal at table 3. Which three cards do you expect there?',
+        'Shuffle table 1, deal there, and change the hand size of table 3 a few times. Does the hand of table 1 stay the same?',
+        'Look at what src/App.tsx gives to tables 2 and 3, and follow it through your code.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-end',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 70,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['When the deck runs out']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-end',
+      title: 'Deal past the last card',
+      why: buildProgressAwareWhy(snapshot, 'This check deals twelve hands at table 1. It shuffles table 2 and deals its whole deck twice. Then it shuffles table 3 and deals there until its eight cards have come round several times.'),
+      actions: [
+        'Deal eleven times at table 1 and compare the hand with the example on the page. Deal once more: which card has to come first?',
+        'Shuffle table 2 and deal twice. Every hand there ends with the last card of the deck. Is the second hand the same as the first one, and what is the next card after each deal?',
+        'Shuffle table 3 and deal twelve times. Does the number of different hands stop at 8?',
+        'Shuffle table 3, deal once, choose 8 cards per hand and deal again. Is each of the eight cards there once?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-shuffle-and-deal-cards-default',
+    questionId: 'react-shuffle-and-deal-cards',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-shuffle-and-deal-cards-default',
+      title: 'Start with one hand at table 1',
+      why: buildProgressAwareWhy(snapshot, 'Every check deals or shuffles first. Then it finds the cards by the class card and reads the names in the line under the hand.'),
+      actions: [
+        'Build the deck and deal one hand at table 1 first, so that five cards and their names are on the page.',
+        'Then follow the requirements from top to bottom, and run the checks after each of them.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -9858,6 +9858,32 @@
     "assetRef": "questions/react/coding.json#react-debug-transcript-sync"
   },
   {
+    "id": "react-shuffle-and-deal-cards",
+    "family": "question",
+    "title": "Deck of Cards: Shuffle and Deal Five",
+    "route": "/react/coding/react-shuffle-and-deal-cards",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "Write a card table in React and TypeScript: build a deck of cards, shuffle it and deal hands from the top. The deck and the hand size are set from outside, and you style the cards yourself.",
+    "tags": [
+      "react",
+      "typescript",
+      "state",
+      "props",
+      "components",
+      "event-handlers",
+      "arrays",
+      "algorithms",
+      "css",
+      "responsive"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 35,
+    "updatedAt": "2026-12-24",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-shuffle-and-deal-cards"
+  },
+  {
     "id": "react-modal-tooltip-portal",
     "family": "question",
     "title": "Delete Dialog and Tooltips Through Portals",
