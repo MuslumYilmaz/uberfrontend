@@ -1304,12 +1304,16 @@
       "total": 84,
       "rounds": [
         {
+          "stage": "Online assessment",
+          "count": 1
+        },
+        {
           "stage": "Phone screen",
           "count": 35
         },
         {
           "stage": "Loop: coding interviews",
-          "count": 33
+          "count": 32
         },
         {
           "stage": "Loop: front-end system design",
@@ -2169,7 +2173,7 @@
         },
         {
           "id": "accordion",
-          "round": "Loop: coding interviews",
+          "round": "Online assessment",
           "kind": "UI build",
           "accounts": 4,
           "banks": 1,
@@ -13417,7 +13421,7 @@
       "rounds": [
         {
           "stage": "Recruiter call",
-          "count": 5
+          "count": 8
         },
         {
           "stage": "Initial technical screen",
@@ -13433,7 +13437,7 @@
         },
         {
           "stage": "Internship recruiter call",
-          "count": 5
+          "count": 2
         },
         {
           "stage": "Technical interviews",
@@ -13493,7 +13497,7 @@
         },
         {
           "id": "closures",
-          "round": "Internship recruiter call",
+          "round": "Recruiter call",
           "kind": "JavaScript",
           "accounts": 7,
           "banks": 0,
@@ -13509,7 +13513,7 @@
         },
         {
           "id": "var-let-const",
-          "round": "Internship recruiter call",
+          "round": "Recruiter call",
           "kind": "JavaScript",
           "accounts": 6,
           "banks": 0,
@@ -13541,7 +13545,7 @@
         },
         {
           "id": "stacks-and-queues",
-          "round": "Internship recruiter call",
+          "round": "Recruiter call",
           "kind": "Algorithm",
           "accounts": 5,
           "banks": 0,

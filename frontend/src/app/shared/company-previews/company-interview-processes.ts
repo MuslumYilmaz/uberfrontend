@@ -6229,7 +6229,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'accordion',
-        round: 'Loop: coding interviews',
+        round: 'Online assessment',
         kind: 'UI build',
         topic: 'Accordion',
         question: 'Build an accordion in plain JavaScript, with a multiselect checkbox that lets several items stay open.',
@@ -8733,7 +8733,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'closures',
-        round: 'Internship recruiter call',
+        round: 'Recruiter call',
         kind: 'JavaScript',
         topic: 'Closures',
         question: 'What is a closure? One of the basic JavaScript questions recruiters asked in calls from 2021 to 2024.',
@@ -8742,10 +8742,10 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'var-let-const',
-        round: 'Internship recruiter call',
+        round: 'Recruiter call',
         kind: 'JavaScript',
         topic: 'Differences between var, let and const',
-        question: 'How do var, let and const differ? Part of a recruiter\'s short JavaScript quiz for a 2022 internship.',
+        question: 'How do var, let and const differ? One of the basic JavaScript questions recruiters asked in calls from 2022 to 2024.',
         sources: [META_BULK_25, META_FL_RECRUITER_2024, META_FL_NEW_GRAD_SCREEN_2024, META_BULK_26, META_FL_HR_2023, META_ME2],
         practice: { label: 'Hoisting and the temporal dead zone', path: '/javascript/trivia/js-hoisting' },
       },
@@ -8761,7 +8761,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       },
       {
         id: 'stacks-and-queues',
-        round: 'Internship recruiter call',
+        round: 'Recruiter call',
         kind: 'Algorithm',
         topic: 'Stacks and queues',
         question: 'What are a stack and a queue, and how would you write a stack in JavaScript? A basic question in recruiter calls.',
