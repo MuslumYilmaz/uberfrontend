@@ -164,7 +164,7 @@ Built 2026-11-25. The pieces:
   It then:
   - runs every reference approach (JS: each `codeJs` and `codeTs`) and the starter through the real checks (A1, A2);
   - asks the blind solvers for code and runs it (B1);
-  - asks one reviewer, giving it this file's "Rules at a glance" (plus "Runner limits" for framework and web items), the page, the starter, the solution, the checks and every result so far;
+  - asks one reviewer, giving it this file's "Rules at a glance" (plus "Runner limits" for framework and web items), the page, the starter, the solution, the checks, the item's hint rules and every result so far;
   - runs the reviewer's A3 and A4 variants through the checks;
   - writes the record, and keeps solver code, variants, raw model output and `report.md` under `reports/coding-reviews/<tech>/<id>/`. `reports/` is excluded from git.
 - **How each call stays blind.** Every call is `claude -p` from a fresh temp folder, with no tools, project settings only, no MCP and no session, and only `HOME`, `USER`, `LOGNAME`, `SHELL`, `PATH`, `TMPDIR`, `LANG` and `TERM` in its environment. `CODING_REVIEW_MODEL_CMD` swaps the executable for a stub, so tests cost no model usage.

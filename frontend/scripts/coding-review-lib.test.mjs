@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   findChangedItems,
   formatRecord,
+  hintRulesFor,
   itemHashes,
   parseAnswerFiles,
   recordPath,
@@ -197,6 +198,22 @@ test('a record covers an item only for the same hash and a passing or skipped re
   assert.equal(recordProblem(entry, formatRecord({ hash: 'abc', mode: 'skip', skipReason: 'typo in the summary' })), null);
 });
 
+test('gives the reviewer the hint rules of one item, and only those', () => {
+  const rule = (ruleId, questionId, needle) => `  {
+    ruleId: '${ruleId}',
+    questionId: '${questionId}',
+    matches: (snapshot) => anyFailingTestNameIncludes(snapshot, ['${needle}']),
+    buildHint: () => ({
+      actions: ['Look at the page.'],
+    }),
+  },`;
+  const mine = [rule('counter-adds', 'react-counter', 'adds one'), rule('counter-resets', 'react-counter', 'resets')];
+  const source = ['const QUESTION_HINT_RULES = [', mine[0], rule('other', 'react-counter-with-steps', 'steps'), mine[1], '];'].join('\n');
+  assert.deepEqual(hintRulesFor('react-counter', source), mine);
+  assert.deepEqual(hintRulesFor('react-unknown', source), []);
+  assert.deepEqual(hintRulesFor('react-counter', null), []);
+});
+
 test('reads answer files whether the File line comes before the block or inside it', () => {
   const fence = '```';
   const before = `File: src/App.tsx\n${fence}tsx\nexport default 1;\n${fence}\n`;
@@ -205,6 +222,14 @@ test('reads answer files whether the File line comes before the block or inside 
   assert.deepEqual(parseAnswerFiles(inside, null), { 'src/App.tsx': 'export default 2;' });
   const both = `File: src/App.css\n${fence}css\n.a {}\n${fence}\n\n${fence}tsx\n// File: src/App.tsx\nexport default 3;\n${fence}`;
   assert.deepEqual(parseAnswerFiles(both, null), { 'src/App.css': '.a {}', 'src/App.tsx': 'export default 3;' });
+});
+
+test('reads every file when empty lines separate a File line from its block', () => {
+  const fence = '```';
+  const spaced = `File: src/Feed.tsx\n\n${fence}tsx\nexport default 5;\n${fence}\n\nFile: src/App.css\n \t\n\n${fence}css\n.b {}\n${fence}\n`;
+  assert.deepEqual(parseAnswerFiles(spaced, 'src/Feed.tsx'), { 'src/Feed.tsx': 'export default 5;', 'src/App.css': '.b {}' });
+  // Text between the two still means that the line belongs to no block.
+  assert.deepEqual(parseAnswerFiles(`File: src/App.css\nas given\n\n${fence}tsx\nexport default 6;\n${fence}`, 'src/Feed.tsx'), { 'src/Feed.tsx': 'export default 6;' });
 });
 
 test('reads a bare block as the default file, and nothing without one', () => {

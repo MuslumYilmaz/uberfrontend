@@ -172,14 +172,20 @@ export function formatRecord(record) {
   return `${JSON.stringify(record, null, 2)}\n`;
 }
 
+/** The hint rules of one item as they stand in failure-explain-rules.ts, so that a reviewer can check them for C4. */
+export function hintRulesFor(id, source) {
+  const rules = String(source ?? '').match(/^ {2}\{\n {4}ruleId: '[\s\S]*?\n {2}\},$/gm) ?? [];
+  return rules.filter((rule) => rule.includes(`\n    questionId: '${id}',\n`));
+}
+
 /**
- * The files in a model's answer: each `File: <path>` line followed by a fenced block, and each fenced block whose first
- * line is `File: <path>` (some models put the line inside the block). Without either, the first fenced block counts as
- * `defaultPath`.
+ * The files in a model's answer: each `File: <path>` line followed by a fenced block, with or without empty lines between
+ * them, and each fenced block whose first line is `File: <path>` (some models put the line inside the block). Without
+ * either, the first fenced block counts as `defaultPath`.
  */
 export function parseAnswerFiles(text, defaultPath) {
   const files = {};
-  const before = /^[ \t]*(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n(`{3,})[^\n]*\n([\s\S]*?)\n\2[ \t]*(?:\n|$)/gm;
+  const before = /^[ \t]*(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n(?:[ \t]*\n)*(`{3,})[^\n]*\n([\s\S]*?)\n\2[ \t]*(?:\n|$)/gm;
   for (const match of text.matchAll(before)) files[match[1].replace(/^\/+/, '')] = match[3];
   const inside = /^[ \t]*(`{3,})[^\n]*\n[ \t]*(?:\/\/[ \t]*)?(?:\*\*)?File:[ \t]*`?([^\s`*]+)`?(?:\*\*)?[ \t]*\n([\s\S]*?)\n\1[ \t]*(?:\n|$)/gm;
   for (const match of text.matchAll(inside)) {

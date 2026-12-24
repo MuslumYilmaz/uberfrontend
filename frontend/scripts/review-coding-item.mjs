@@ -21,6 +21,7 @@ import {
   RULE_IDS,
   assetSourcePath,
   formatRecord,
+  hintRulesFor,
   itemHashes,
   judgedScenario,
   openReviewRules,
@@ -34,6 +35,7 @@ const scriptPath = fileURLToPath(import.meta.url);
 const frontendRoot = path.resolve(path.dirname(scriptPath), '..');
 const repoRoot = path.resolve(frontendRoot, '..');
 const checklistPath = path.join(repoRoot, 'docs/ai-context/coding-item-checks.md');
+const HINT_RULES_PATH = 'frontend/src/app/core/utils/failure-explain-rules.ts';
 const MODEL_TIMEOUT_MS = 20 * 60_000;
 const JS_CANDIDATE_TIMEOUT_MS = 120_000;
 const REVIEWER_RULES = ['A3', 'A4', 'A5', 'B2', 'B3', 'B4', 'B5', 'C1', 'C2', 'C3', 'C4'];
@@ -432,6 +434,7 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
   const checks = surface === 'js'
     ? `## Tests (JavaScript; a TypeScript copy also exists)\n${fence('js', entry.item.tests)}`
     : `## Checks (JSON, as the runner reads them)\n${fence('json', JSON.stringify(entry.item.frameworkTests, null, 2))}`;
+  const hints = hintRulesFor(entry.id, readWorkingTree(HINT_RULES_PATH));
   const ran = [
     ...references.map(({ candidate, result }) => `- Reference ${candidate.label}: ${summarize(result)}`),
     `- Starter: ${summarize(starterResult)}`,
@@ -447,6 +450,9 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
     `## Reference solution\n${references.map(({ candidate }) => `### ${candidate.label}\n${renderFiles(candidate.files ?? {})}`).join('\n\n')}`,
     ...(described.sampleReview ? [described.sampleReview] : []),
     checks,
+    `## Hint rules (for C4)\n${hints.length
+      ? `After a failed run the page shows one of these hints, when the name of a failing check holds one of the quoted needles.\n${fence('ts', hints.join('\n'))}`
+      : 'No hint rule names this exercise.'}`,
     `## What already ran through the real checks\n${ran.join('\n')}`,
     [
       '## Your answer',
