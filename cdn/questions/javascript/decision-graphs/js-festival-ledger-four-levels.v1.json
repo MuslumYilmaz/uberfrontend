@@ -1,0 +1,187 @@
+{
+  "questionId": "js-festival-ledger-four-levels",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "javascript",
+      "code": "const GIFT_WAITS_MS = 60_000;\n\n// What the movements of a wristband add up to, counting those made at or before `at`.\nfunction balanceOf(wristband, at) {\n  let balance = 0;\n  for (const move of wristband.moves) {\n    if (move.time <= at) {\n      balance += move.money;\n    }\n  }\n  return balance;\n}\n\nfunction activityOf(wristband) {\n  let activity = 0;\n  for (const move of wristband.moves) {\n    activity += move.activity;\n  }\n  return activity;\n}\n\nexport default class FestivalLedger {\n  // id -> { id, openedAt, closedAt, moves }. A closed wristband stays, because balanceAt still asks for it.\n  #wristbands = new Map();\n  // gift id -> { from, to, amount, refund }, until the gift is accepted.\n  #gifts = new Map();\n  #giftCount = 0;\n\n  // Level 1\n\n  open(time, id) {\n    if (this.#wristbands.has(id)) {\n      return false;\n    }\n    this.#wristbands.set(id, { id, openedAt: time, closedAt: Infinity, moves: [] });\n    return true;\n  }\n\n  add(time, id, amount) {\n    const wristband = this.#find(id);\n    if (wristband === undefined) {\n      return false;\n    }\n    wristband.moves.push({ time, money: amount, activity: amount });\n    return true;\n  }\n\n  spend(time, id, amount) {\n    const wristband = this.#find(id);\n    if (wristband === undefined || amount > balanceOf(wristband, time)) {\n      return false;\n    }\n    wristband.moves.push({ time, money: -amount, activity: amount });\n    return true;\n  }\n\n  balance(time, id) {\n    const wristband = this.#find(id);\n    return wristband === undefined ? null : balanceOf(wristband, time);\n  }\n\n  // Level 2\n\n  mostActive(time, k) {\n    return [...this.#wristbands.values()]\n      .filter((wristband) => wristband.closedAt === Infinity)\n      .map((wristband) => ({ id: wristband.id, activity: activityOf(wristband) }))\n      .sort((a, b) => b.activity - a.activity || (a.id < b.id ? -1 : 1))\n      .slice(0, k);\n  }\n\n  // Level 3\n\n  offer(time, fromId, toId, amount) {\n    const from = this.#find(fromId);\n    const to = this.#find(toId);\n    if (from === undefined || to === undefined || from === to || amount > balanceOf(from, time)) {\n      return null;\n    }\n    // The way back is written down now, with the time it counts from. accept cancels it.\n    const refund = { time: time + GIFT_WAITS_MS, money: amount, activity: 0 };\n    from.moves.push({ time, money: -amount, activity: 0 }, refund);\n    this.#giftCount += 1;\n    this.#gifts.set(this.#giftCount, { from, to, amount, refund });\n    return this.#giftCount;\n  }\n\n  accept(time, id, giftId) {\n    const gift = this.#gifts.get(giftId);\n    if (gift === undefined || gift.to !== this.#find(id) || time >= gift.refund.time) {\n      return false;\n    }\n    this.#gifts.delete(giftId);\n    gift.refund.money = 0;\n    gift.from.moves.push({ time, money: 0, activity: gift.amount });\n    gift.to.moves.push({ time, money: gift.amount, activity: gift.amount });\n    return true;\n  }\n\n  // Level 4\n\n  combine(time, keptId, closedId) {\n    const kept = this.#find(keptId);\n    const closed = this.#find(closedId);\n    if (kept === undefined || closed === undefined || kept === closed) {\n      return false;\n    }\n    const pair = [kept, closed];\n    const waiting = [...this.#gifts.values()].filter((gift) => time < gift.refund.time);\n    if (waiting.some((gift) => pair.includes(gift.from) && pair.includes(gift.to))) {\n      return false;\n    }\n    kept.moves.push({ time, money: balanceOf(closed, time), activity: activityOf(closed) });\n    for (const gift of waiting) {\n      if (gift.from === closed) {\n        gift.from = kept;\n        kept.moves.push(gift.refund);\n      } else if (gift.to === closed) {\n        gift.to = kept;\n      }\n    }\n    closed.closedAt = time;\n    return true;\n  }\n\n  balanceAt(time, id, at) {\n    const wristband = this.#wristbands.get(id);\n    if (wristband === undefined || at < wristband.openedAt || at >= wristband.closedAt) {\n      return null;\n    }\n    return balanceOf(wristband, at);\n  }\n\n  // The wristband with this id, unless it is closed.\n  #find(id) {\n    const wristband = this.#wristbands.get(id);\n    return wristband?.closedAt === Infinity ? wristband : undefined;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-store-movements",
+          "title": "Store movements, not a balance",
+          "anchor": {
+            "lineStart": 35,
+            "lineEnd": 35,
+            "snippet": "this.#wristbands.set(id, { id, openedAt: time, closedAt: Infinity, moves: [] });"
+          },
+          "why": "Level 4 asks for the balance at an earlier time. A list of movements with their times answers that, and the balance now is the same sum with a later time.",
+          "alternative": "Keep one number per wristband and change it on every call.",
+          "tradeoff": "It is faster to read and enough for levels 1 and 2. Level 3 needs to know when money comes back, and level 4 needs every earlier balance."
+        },
+        {
+          "id": "d2-one-sum-with-a-time",
+          "title": "One sum that takes a time",
+          "anchor": {
+            "lineStart": 7,
+            "lineEnd": 7,
+            "snippet": "if (move.time <= at) {"
+          },
+          "why": "The same function answers for now and for any earlier time. Less than or equal lets every call made at exactly that time count.",
+          "alternative": "Write one sum for balance and a second one for balanceAt.",
+          "tradeoff": "Two versions of the same rule have to be changed together each time a level adds something."
+        },
+        {
+          "id": "d3-return-written-at-the-offer",
+          "title": "Write the return when the gift is offered",
+          "anchor": {
+            "lineStart": 81,
+            "lineEnd": 81,
+            "snippet": "const refund = { time: time + GIFT_WAITS_MS, money: amount, activity: 0 };"
+          },
+          "why": "The money has to be back at a certain time even if nobody calls the class at that time. A movement with a later time does this: every sum leaves it out until its time has come.",
+          "alternative": "At the start of every method, look for gifts that are over and return their money.",
+          "tradeoff": "That is approach 2. It works, but every method that touches a balance has to start with that step."
+        },
+        {
+          "id": "d4-accept-cancels-the-return",
+          "title": "accept cancels the return",
+          "anchor": {
+            "lineStart": 94,
+            "lineEnd": 94,
+            "snippet": "gift.refund.money = 0;"
+          },
+          "why": "The gift and the list of the sender hold the same refund object, so one line is enough. No answer about the past changes, because the time of the refund had not come yet.",
+          "alternative": "Take the refund out of the list of movements.",
+          "tradeoff": "It has to be found in the list first, and after a combine it is in two lists."
+        },
+        {
+          "id": "d5-order-of-the-ranking",
+          "title": "Sort by activity, then by id, then cut",
+          "anchor": {
+            "lineStart": 68,
+            "lineEnd": 68,
+            "snippet": ".sort((a, b) => b.activity - a.activity || (a.id < b.id ? -1 : 1))"
+          },
+          "why": "A difference of 0 counts as false, so equal activity is decided by the ids. The cut to k comes after the sort, so the ids also decide who takes the last place.",
+          "alternative": "Keep the wristbands sorted all the time.",
+          "tradeoff": "Every movement would then have to move an entry. That pays off only when the ranking is asked for much more often than money moves."
+        },
+        {
+          "id": "d6-combine-is-one-movement",
+          "title": "Combining is one movement on the kept side",
+          "anchor": {
+            "lineStart": 113,
+            "lineEnd": 113,
+            "snippet": "kept.moves.push({ time, money: balanceOf(closed, time), activity: activityOf(closed) });"
+          },
+          "why": "The kept wristband gets the money at the time of the combine, so its earlier balances do not change.",
+          "alternative": "Copy all movements of the closed wristband into the list of the kept one.",
+          "tradeoff": "The balance now would be the same, but balanceAt would show the money of the closed wristband in the past of the kept one."
+        },
+        {
+          "id": "d7-the-return-moves-too",
+          "title": "The return of a waiting gift moves too",
+          "anchor": {
+            "lineStart": 117,
+            "lineEnd": 117,
+            "snippet": "kept.moves.push(gift.refund);"
+          },
+          "why": "The return was written into the list of the closed wristband, and nobody adds that list up for a later time. The kept wristband needs the same object in its own list, or the money is lost when the gift is over.",
+          "alternative": "Leave the gifts as they are and let a closed wristband point to the kept one.",
+          "tradeoff": "combine gets shorter, but every later read has to follow the pointers, and more than one when the kept wristband is closed too."
+        },
+        {
+          "id": "d8-the-closed-wristband-stays",
+          "title": "The closed wristband stays in the Map",
+          "anchor": {
+            "lineStart": 122,
+            "lineEnd": 122,
+            "snippet": "closed.closedAt = time;"
+          },
+          "why": "Its movements still answer balanceAt for the time before, and its id stays taken, so open refuses it.",
+          "alternative": "Delete it from the Map.",
+          "tradeoff": "Its past would be gone, and open would accept the id again."
+        }
+      ]
+    },
+    "approach2": {
+      "language": "javascript",
+      "code": "const GIFT_WAITS_MS = 60_000;\n\n// Every change of a balance goes through here, so the history has an entry for each one.\nfunction changeBalance(wristband, time, money) {\n  wristband.balance += money;\n  wristband.history.push({ time, balance: wristband.balance });\n}\n\nexport default class FestivalLedger {\n  // id -> { id, balance, activity, history, isOpen }. The history is in time order.\n  #wristbands = new Map();\n  // gift id -> { from, to, amount, returnsAt }. A Map keeps insertion order, so the oldest gift comes first.\n  #waiting = new Map();\n  #giftCount = 0;\n\n  // Level 1\n\n  open(time, id) {\n    if (this.#wristbands.has(id)) {\n      return false;\n    }\n    this.#wristbands.set(id, { id, balance: 0, activity: 0, history: [{ time, balance: 0 }], isOpen: true });\n    return true;\n  }\n\n  add(time, id, amount) {\n    this.#returnGifts(time);\n    const wristband = this.#find(id);\n    if (wristband === undefined) {\n      return false;\n    }\n    changeBalance(wristband, time, amount);\n    wristband.activity += amount;\n    return true;\n  }\n\n  spend(time, id, amount) {\n    this.#returnGifts(time);\n    const wristband = this.#find(id);\n    if (wristband === undefined || amount > wristband.balance) {\n      return false;\n    }\n    changeBalance(wristband, time, -amount);\n    wristband.activity += amount;\n    return true;\n  }\n\n  balance(time, id) {\n    this.#returnGifts(time);\n    return this.#find(id)?.balance ?? null;\n  }\n\n  // Level 2\n\n  mostActive(time, k) {\n    return [...this.#wristbands.values()]\n      .filter((wristband) => wristband.isOpen)\n      .map(({ id, activity }) => ({ id, activity }))\n      .sort((a, b) => b.activity - a.activity || (a.id < b.id ? -1 : 1))\n      .slice(0, k);\n  }\n\n  // Level 3\n\n  offer(time, fromId, toId, amount) {\n    this.#returnGifts(time);\n    const from = this.#find(fromId);\n    const to = this.#find(toId);\n    if (from === undefined || to === undefined || from === to || amount > from.balance) {\n      return null;\n    }\n    changeBalance(from, time, -amount);\n    this.#giftCount += 1;\n    this.#waiting.set(this.#giftCount, { from, to, amount, returnsAt: time + GIFT_WAITS_MS });\n    return this.#giftCount;\n  }\n\n  accept(time, id, giftId) {\n    this.#returnGifts(time);\n    const gift = this.#waiting.get(giftId);\n    if (gift === undefined || gift.to !== this.#find(id)) {\n      return false;\n    }\n    this.#waiting.delete(giftId);\n    changeBalance(gift.to, time, gift.amount);\n    gift.from.activity += gift.amount;\n    gift.to.activity += gift.amount;\n    return true;\n  }\n\n  // Gives the money of every gift whose time is over back to its sender. All gifts wait equally long,\n  // so the loop can stop at the first one that is still waiting.\n  #returnGifts(time) {\n    for (const [giftId, gift] of this.#waiting) {\n      if (time < gift.returnsAt) {\n        break;\n      }\n      this.#waiting.delete(giftId);\n      changeBalance(gift.from, gift.returnsAt, gift.amount);\n    }\n  }\n\n  // Level 4\n\n  combine(time, keptId, closedId) {\n    this.#returnGifts(time);\n    const kept = this.#find(keptId);\n    const closed = this.#find(closedId);\n    if (kept === undefined || closed === undefined || kept === closed) {\n      return false;\n    }\n    const pair = [kept, closed];\n    const gifts = [...this.#waiting.values()];\n    if (gifts.some((gift) => pair.includes(gift.from) && pair.includes(gift.to))) {\n      return false;\n    }\n    for (const gift of gifts) {\n      if (gift.from === closed) {\n        gift.from = kept;\n      } else if (gift.to === closed) {\n        gift.to = kept;\n      }\n    }\n    changeBalance(kept, time, closed.balance);\n    kept.activity += closed.activity;\n    closed.isOpen = false;\n    closed.history.push({ time, balance: null });\n    return true;\n  }\n\n  balanceAt(time, id, at) {\n    this.#returnGifts(time);\n    const history = this.#wristbands.get(id)?.history ?? [];\n    // Binary search: `low` ends as the number of entries made at or before `at`.\n    let low = 0;\n    let high = history.length;\n    while (low < high) {\n      const middle = Math.floor((low + high) / 2);\n      if (history[middle].time <= at) {\n        low = middle + 1;\n      } else {\n        high = middle;\n      }\n    }\n    return low === 0 ? null : history[low - 1].balance;\n  }\n\n  // The wristband with this id, unless it is closed.\n  #find(id) {\n    const wristband = this.#wristbands.get(id);\n    return wristband?.isOpen ? wristband : undefined;\n  }\n}\n",
+      "nodes": [
+        {
+          "id": "d1-one-function-changes-balances",
+          "title": "One function changes every balance",
+          "anchor": {
+            "lineStart": 6,
+            "lineEnd": 6,
+            "snippet": "wristband.history.push({ time, balance: wristband.balance });"
+          },
+          "why": "The balance and the history always have to agree. With one function that writes both, no method can change one and forget the other.",
+          "alternative": "Change the balance in each method and add the history entry there.",
+          "tradeoff": "Six places in this class change a balance, and one forgotten entry shows only in balanceAt."
+        },
+        {
+          "id": "d2-a-map-as-a-queue",
+          "title": "A Map holds the waiting gifts",
+          "anchor": {
+            "lineStart": 74,
+            "lineEnd": 74,
+            "snippet": "this.#waiting.set(this.#giftCount, { from, to, amount, returnsAt: time + GIFT_WAITS_MS });"
+          },
+          "why": "accept needs one gift by its id, and the return needs the oldest gift first. A Map does both: it finds a key at once, and a loop over it follows the order of insertion.",
+          "alternative": "Keep the gifts in an array.",
+          "tradeoff": "The order is the same, but accept has to search the array and take an entry out of the middle."
+        },
+        {
+          "id": "d3-stop-at-the-first-waiting-gift",
+          "title": "Stop at the first gift that still waits",
+          "anchor": {
+            "lineStart": 95,
+            "lineEnd": 95,
+            "snippet": "if (time < gift.returnsAt) {"
+          },
+          "why": "Every gift waits equally long and the time never goes down, so gifts are over in the order in which they were offered. When one still waits, all later ones do too.",
+          "alternative": "Look at every waiting gift on every call.",
+          "tradeoff": "Also right, but each call then costs as much as there are waiting gifts."
+        },
+        {
+          "id": "d4-the-return-has-its-own-time",
+          "title": "A return keeps its own time",
+          "anchor": {
+            "lineStart": 99,
+            "lineEnd": 99,
+            "snippet": "changeBalance(gift.from, gift.returnsAt, gift.amount);"
+          },
+          "why": "The call that finds a gift that is over can come much later. The history has to say when the money was back, not when somebody looked.",
+          "alternative": "Use the time of the current call.",
+          "tradeoff": "Every balance now stays right, so only a question about the past shows the mistake."
+        },
+        {
+          "id": "d5-search-by-time",
+          "title": "Search the history by time",
+          "anchor": {
+            "lineStart": 139,
+            "lineEnd": 139,
+            "snippet": "if (history[middle].time <= at) {"
+          },
+          "why": "The history is in time order, so each step can leave out half of it. Less than or equal moves past entries with the same time, so the search ends behind the last call made at that time.",
+          "alternative": "Walk through the history from the end.",
+          "tradeoff": "It is shorter and harder to get wrong. For an old time it reads almost the whole history, which is fine in a timed test."
+        },
+        {
+          "id": "d6-a-last-entry-closes",
+          "title": "The history of a closed wristband ends with null",
+          "anchor": {
+            "lineStart": 127,
+            "lineEnd": 127,
+            "snippet": "closed.history.push({ time, balance: null });"
+          },
+          "why": "balanceAt then needs no rule of its own for closed wristbands: the last entry at or before the time gives the answer.",
+          "alternative": "Store the time it was closed and compare it in balanceAt.",
+          "tradeoff": "Also right, and approach 1 does it that way. It is one more condition in balanceAt."
+        }
+      ]
+    }
+  }
+}

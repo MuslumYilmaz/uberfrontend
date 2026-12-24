@@ -1244,6 +1244,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Festival Ledger in Four Levels: One Class for Wristband Money",
+    "route": "/javascript/coding/js-festival-ledger-four-levels",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Fetch JSON with Timeout + Abort",
     "route": "/javascript/coding/js-fetch-json-timeout",
     "access": "free"

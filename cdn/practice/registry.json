@@ -4829,6 +4829,27 @@
     "assetRef": "questions/javascript/coding.json#js-compact"
   },
   {
+    "id": "js-festival-ledger-four-levels",
+    "family": "question",
+    "title": "Festival Ledger in Four Levels: One Class for Wristband Money",
+    "route": "/javascript/coding/js-festival-ledger-four-levels",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write one JavaScript class for a festival where visitors pay with a wristband: it opens wristbands, adds and spends money, and keeps every movement with its time.",
+    "tags": [
+      "classes",
+      "data-structures",
+      "hash-map",
+      "algorithms",
+      "edge-cases"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 90,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-festival-ledger-four-levels"
+  },
+  {
     "id": "js-fetch-json-timeout",
     "family": "question",
     "title": "Fetch JSON with Timeout + Abort",

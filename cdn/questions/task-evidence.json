@@ -6366,6 +6366,18 @@
       "companies": [],
       "reportCount": 0
     },
+    "javascript/js-festival-ledger-four-levels": {
+      "checks": {
+        "count": 30,
+        "first": "Level 1: opens wristbands, adds money and spends it"
+      },
+      "approaches": [
+        "A log of movements per wristband",
+        "Running totals, updated on every call"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

@@ -309,6 +309,7 @@
 /javascript/coding/js-escape-html
 /javascript/coding/js-event-emitter-mini
 /javascript/coding/js-expect-matchers
+/javascript/coding/js-festival-ledger-four-levels
 /javascript/coding/js-fetch-json-timeout
 /javascript/coding/js-fewest-coins
 /javascript/coding/js-file-records-api-sync

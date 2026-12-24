@@ -12251,6 +12251,91 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-1',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 100,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 1: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-1',
+      title: 'Start with level 1: the later levels are built on it',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 1 fails. These tests open wristbands, move money, make calls that must be refused, and look at the balance after each step.'),
+      actions: [
+        'Ask for the balance before and after a refused call, and use the same id again afterwards.',
+        'Compare the exact value each call returns with the page: true, false, null or a number.',
+        'Try an amount equal to the balance, one above it, the id constructor, and two ledgers next to each other.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-2',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 95,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 2: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-2',
+      title: 'Level 2: compare the ranking with one you work out by hand',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 2 fails. Three things can be wrong: the numbers, the order, or which wristbands are in the list.'),
+      actions: [
+        'Write down the activity of each wristband after every call, refused calls included, and compare it with the numbers you return.',
+        'Rank activities with a different number of digits, such as 90 and 105.',
+        'Open three wristbands in an order that is not alphabetical, give them equal activity, and ask for two.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-3',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 90,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 3: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-3',
+      title: 'Level 3: follow one gift from the offer to its end',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 3 fails. Take one gift and write down the balance and the activity of both wristbands before the offer, after it, after accept, and 60,000 ms after the offer.'),
+      actions: [
+        'Leave a gift alone and ask for the balance of the sender 59,999 ms and 60,000 ms after the offer. Make spend or offer the first call at that time as well.',
+        'Accept the same gift twice, and let a third wristband try it.',
+        'Look at mostActive while the gift waits, after it was accepted, and after another gift is over.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-level-4',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 85,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['level 4: ']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-level-4',
+      title: 'Level 4: look at waiting gifts and at the past',
+      why: buildProgressAwareWhy(snapshot, 'A test of level 4 fails. These tests combine wristbands while gifts wait, use the closed id again, and ask for balances at earlier times.'),
+      actions: [
+        'Combine two wristbands while one gift from the closed one and one gift to it are waiting. Then accept one of them, let the other one end, and check every balance.',
+        'Ask balanceAt for the millisecond before and the exact time of each event: open, offer, accept, the end of a gift, combine.',
+        'Call balance at several times, write the answers down, and ask balanceAt for the same times later. The two lists must be equal.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-festival-ledger-four-levels-default',
+    questionId: 'js-festival-ledger-four-levels',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-festival-ledger-four-levels-default',
+      title: 'Go level by level and make level 1 pass first',
+      why: buildProgressAwareWhy(snapshot, 'Every test name starts with its level, and the tests of a level call no method of a later one.'),
+      actions: [
+        'Read all four levels first, then decide what level 1 stores for each wristband.',
+        'Write open, add, spend and balance, run the tests, and look only at the names that start with Level 1.',
+        'Go on to the next level when all tests of the level before it pass.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {
