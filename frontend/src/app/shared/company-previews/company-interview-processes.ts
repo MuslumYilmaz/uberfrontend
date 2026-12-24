@@ -4025,6 +4025,56 @@ const AIRBNB_FL_VIDEO_2023: InterviewProcessSource = {
   ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-experience-at-airbnb/316', '2023-12'),
   role: 'Frontend engineer',
 };
+// Added 2026-12-24: accounts saved on 2026-11-30 that mostly report questions the page already listed, re-read in full and
+// compared with the live posts on 2026-12-24. One person counts once per row: the star rating post of October 2025 and the
+// tabs post of the same month share an author, so each stands on its own row only. The December 2025 comment under the
+// card draw post gives the same details as the second-hand carousel note below and is not counted.
+const AIRBNB_FL_SCREEN_APRIL_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-senior-frontend-engineer-technical-screen/3441', '2026-04'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_FIRST_ROUND_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airnbnb-frontend-interview-screen/3092', '2026-01'),
+  role: 'Senior software engineer (frontend)',
+};
+const AIRBNB_FL_SCREEN_DEC_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-frontend/2965', '2025-12'),
+  role: 'Senior frontend engineer (G9)',
+};
+const AIRBNB_FL_SCREEN_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-sse-frontend-screening/2710', '2025-10'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+};
+const AIRBNB_FL_PHONE_OCT_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-phone-screen-fe-interview/2729', '2025-10'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_BEHAVIOURAL_AUG_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-fe-behavioral/2395', '2025-08'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_DESIGN_JULY_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-fe-senior-interview/2290', '2025-07'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_BEHAVIOURAL_JUNE_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-behavioral/2089', '2025-06'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_SENIOR_PHONE_MAY_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/airbnb-phone-screening-senior-frontend/1811', '2025-05'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_SENIOR_MARCH_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/feedback-on-interview-experience-at-airbnb/318', '2024-03'),
+  role: 'Senior frontend engineer',
+};
+const AIRBNB_FL_DEBUG_PHONE_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-frontend-phone-screen-at-airbnb/317', '2024-03'),
+  role: 'Frontend engineer',
+  outcome: 'no offer',
+};
 // Added 2026-12-23: a 2016 onsite, read in a signed-in browser and cited by its own review page, never linked. A review
 // posted in November 2023 repeats the wording of both its web tasks, so it is not a second account.
 const AIRBNB_GD_ONSITE_2016: InterviewProcessSource = {
@@ -21291,13 +21341,13 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
   },
   airbnb: {
     summary:
-      'Airbnb\'s careers FAQ says the process depends on the position, can involve a test, a video or an event, and makes it a priority that candidates meet several people on the current team. Frontend accounts from 2024 and 2025 describe a recruiter call and a technical screen, then UI and JavaScript coding, frontend system design and a deep dive into a past project, with core values or behavioural questions in some loops.',
+      'Airbnb\'s careers FAQ says the process depends on the position, can involve a test, a video or an event, and makes it a priority that candidates meet several people on the current team. Frontend accounts, most of them from 2024 to April 2026, describe a recruiter call and a technical screen, then UI and JavaScript coding, frontend system design and a deep dive into a past project, with a core values or behavioural interview in some loops.',
     caveat:
-      'Accounts disagree on algorithms: a 2024 front-end developer had none, while two 2025 candidates got a LeetCode-hard problem. Most accounts list tasks without naming the round, so the rows group them by type and give no order. Several accounts carry a software engineer or full-stack title but describe frontend rounds. No full account of a 2026 frontend interview was found, only a candidate\'s note of January 2026 on one task, passed on second-hand. The oldest questions go back to a 2016 onsite and a 2012 take-home.',
-    checkedAt: '2026-11-13',
+      'Most accounts list tasks without naming the round, so the rows group them by type and give no order. Accounts disagree on algorithms: a 2024 front-end developer had none, while two 2025 candidates got a LeetCode-hard problem. Several accounts carry a software engineer or full-stack title but describe frontend rounds. The accounts from 2026 describe a screen or a single task, not a whole loop. The oldest questions go back to a 2016 onsite and a 2012 take-home.',
+    checkedAt: '2026-12-24',
     variants: [
       {
-        title: 'Frontend engineers, mostly 2024 to 2025',
+        title: 'Frontend engineers, mostly 2024 to April 2026',
         stages: [
           {
             stage: 'Recruiter call',
@@ -21309,18 +21359,43 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Technical screen',
             format:
-              'A live coding screen whose content differs from one account to the next. In 2024 the code had to pass every test case, and one interviewer said he would keep adding questions until time ran out. A 2025 full-stack screen gave 40 of its 60 minutes to building UI and the rest to product questions, and a 2025 front-end candidate sent frontend prep material got a LeetCode-hard algorithm problem instead. A 2025 poster\'s later edit says the screen is a common UI component or a design question, and a 2021 account had two screens in HTML, CSS and JavaScript.',
+              'A live coding screen, usually one small interface; a few accounts had a JavaScript task, a debugging session or a LeetCode-hard algorithm problem instead. An April 2024 account had two phone screens, one on UI and one on plain JavaScript, and a 2021 account two in HTML, CSS and JavaScript. A 2025 full-stack screen also had product questions. In 2024 the code had to pass every test case, and one interviewer said he would keep adding questions until time ran out. A 2025 poster\'s later edit says to expect a common UI component or a design question.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB9_FE_2025, AIRBNB_AB17_FULLSTACK_2025, AIRBNB_AB7_SCREEN_2025, AIRBNB_AB12_FE_2024, AIRBNB_AB2_POSTER_2024, AIRBNB_AB6_FE_2021],
+            // The first fourteen are the accounts behind "10 of the 14" in the hero; the first ten built an interface.
+            sources: [
+              AIRBNB_FL_SCREEN_APRIL_2026,
+              AIRBNB_FL_FIRST_ROUND_2026,
+              AIRBNB_FL_SCREEN_OCT_2025,
+              AIRBNB_FL_PHONE_OCT_2025,
+              AIRBNB_AB17_FULLSTACK_2025,
+              AIRBNB_FL_SENIOR_PHONE_MAY_2025,
+              AIRBNB_FL_L5_PHONE_2025,
+              AIRBNB_FL_PHONE_MARCH_2025,
+              AIRBNB_FL_PHONE_2024,
+              AIRBNB_FL_VIDEO_2023,
+              AIRBNB_FL_SCREEN_DEC_2025,
+              AIRBNB_AB9_FE_2025,
+              AIRBNB_FL_DEBUG_PHONE_2024,
+              AIRBNB_FL_FULLSTACK_2024,
+              AIRBNB_AB7_SCREEN_2025,
+              AIRBNB_AB12_FE_2024,
+              AIRBNB_AB2_POSTER_2024,
+              AIRBNB_AB6_FE_2021,
+            ],
             practice: { label: 'React autocomplete search', path: '/react/coding/react-autocomplete-search-starter' },
           },
           {
             stage: 'Coding: UI or React',
             format:
-              'UI built live, in React or with plain DOM code. A 2025 staff loop and a 2022 front-end loop both built a card game, styled in the 2025 version, and the staff candidate found both of that loop\'s coding challenges unrelated to the job. A 2024 frontend candidate finished neither the DOM or React round nor the JavaScript round before time ran out, and a 2024 software engineer who found the loop not difficult advised studying vanilla JavaScript. A 2021 onsite had one HTML, CSS and JavaScript round, and a 2022 commenter joining as a senior front end engineer found the interviews mostly JavaScript and CSS with some React. A 2016 onsite had two web development sessions, an autocomplete and a star rating.',
+              'UI built live, in React or with plain DOM code. The card game of the open question leads, with 7 accounts from 2022 to 2025, one of which had it in the screen. A January 2024 onsite had two UI rounds; a July 2025 onsite had one, beside a JavaScript round. A 2025 staff candidate found both of the loop\'s coding challenges unrelated to the job. A 2024 frontend candidate finished neither the DOM or React round nor the JavaScript round before time ran out, and a 2024 software engineer who found the loop not difficult advised studying vanilla JavaScript. A 2021 onsite had one HTML, CSS and JavaScript round, and a 2022 commenter joining as a senior front end engineer found the interviews mostly JavaScript and CSS with some React. A 2016 onsite had two web development sessions.',
             appliesTo: 'Frontend engineers',
             sources: [
+              AIRBNB_FL_SCREEN_OCT_2025,
+              AIRBNB_FL_SENIOR_ONSITE_2025,
+              AIRBNB_BULK_01,
               AIRBNB_AB10_STAFF_FE_2025,
+              AIRBNB_FL_SENIOR_MARCH_2024,
+              AIRBNB_FL_FULLSTACK_2024,
               AIRBNB_AB1_FE_2022,
               AIRBNB_AB8_SWE_2024,
               AIRBNB_AB12_FE_2024,
@@ -21334,41 +21409,51 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           {
             stage: 'Coding: JavaScript',
             format:
-              'JavaScript coding without a framework. A 2024 frontend loop listed it as a round of its own beside the DOM or React one, a 2024 software engineer had some vanilla JavaScript questions, and a 2024 commenter whose rounds were very frontend-focused was asked about JavaScript fundamentals. In a 2024 senior loop the interviewer gave no feedback and ended the session 15 minutes early.',
+              'JavaScript coding without a framework. A July 2025 senior onsite and a 2024 frontend loop had it as a round of its own beside the UI one, a 2024 software engineer had some vanilla JavaScript questions, and a 2024 commenter whose rounds were very frontend-focused was asked about JavaScript fundamentals. In a 2024 senior loop the interviewer gave no feedback and ended the session 15 minutes early.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB12_FE_2024, AIRBNB_AB8_SWE_2024, AIRBNB_AB2_COMMENT_2024, AIRBNB_AB16_SENIOR_2024],
+            sources: [AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_AB12_FE_2024, AIRBNB_AB8_SWE_2024, AIRBNB_AB2_COMMENT_2024, AIRBNB_AB16_SENIOR_2024],
             practice: { label: 'Frontend fundamentals quiz', path: '/guides/interview-blueprint/quiz' },
           },
           {
             stage: 'Frontend system design',
             format:
-              'A spoken design of a frontend app or component. A 2024 frontend candidate describes state, data, APIs, trade-offs and optimisations, and in 2022 an Airbnb-badged commenter wrote that you architect a project, one of your own or one the interviewer picks, depending on level. In 2025 a staff candidate felt the design round did not fit the role, and another candidate found the question closer to a devops role than to the front-end-heavy job and its prep packet.',
+              'A spoken design of a frontend app or component. Five candidates, from 2022 to July 2025, were given the same kind of app to design. A 2024 frontend candidate describes state, data, APIs, trade-offs and optimisations, and in 2022 an Airbnb-badged commenter wrote that you architect a project, one of your own or one the interviewer picks, depending on level. In 2025 a staff candidate felt the design round did not fit the role, and another candidate found the question closer to a devops role than to the front-end-heavy job and its prep packet.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB13_SWE_2025, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB11_FE_2024, AIRBNB_AB12_FE_2024, AIRBNB_AB1_FE_2022, AIRBNB_AB3_COMMENT_2022],
+            sources: [
+              AIRBNB_AB13_SWE_2025,
+              AIRBNB_FL_DESIGN_JULY_2025,
+              AIRBNB_FL_SENIOR_ONSITE_2025,
+              AIRBNB_BULK_01,
+              AIRBNB_AB10_STAFF_FE_2025,
+              AIRBNB_AB11_FE_2024,
+              AIRBNB_AB12_FE_2024,
+              AIRBNB_AB1_FE_2022,
+              AIRBNB_AB3_COMMENT_2022,
+            ],
             practice: { label: 'Frontend system design blueprint', path: '/guides/system-design-blueprint' },
           },
           {
             stage: 'Experience deep dive',
             format:
-              'One past project discussed in depth, in one account a project the candidate led. A 2025 staff loop had a deep dive into a past project, and in 2024 an Airbnb-badged commenter called it the technical experience interview and believed every engineer gets one. Two 2022 commenters also had an experience round, one of them recalling six interviews in all.',
+              'One past project discussed in depth, in one account a project the candidate led. A January 2024 onsite gave it half an hour, and a July 2025 senior onsite had behavioural questions on past projects. In 2024 an Airbnb-badged commenter called it the technical experience interview and believed every engineer gets one.',
             appliesTo: 'Frontend engineers',
-            sources: [AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB12_FE_2024, AIRBNB_AB20_COMMENT_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022],
+            sources: [AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB12_FE_2024, AIRBNB_FL_FULLSTACK_2024, AIRBNB_AB20_COMMENT_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022],
             practice: { label: 'Behavioural stories', path: '/guides/behavioral/stories' },
           },
           {
             stage: 'Core values or behavioural',
             format:
-              'A core values interview besides the onsite, in a 2024 account from Mexico. A 2024 senior account lists behavioural questions without giving them, and a 2022 commenter recalled one behavioural interview among six.',
+              'Questions on how you work and whether you fit the culture. A January 2024 onsite had two such interviews, and a 2024 account from Mexico had one besides the onsite. The reported questions are open, below the question list.',
             appliesTo: 'Some loops',
-            sources: [AIRBNB_AB11_FE_2024, AIRBNB_AB14_SENIOR_2024, AIRBNB_AB4_COMMENT_2022],
+            sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025, AIRBNB_FL_BEHAVIOURAL_JUNE_2025, AIRBNB_FL_FULLSTACK_2024, AIRBNB_AB11_FE_2024, AIRBNB_AB14_SENIOR_2024, AIRBNB_AB4_COMMENT_2022],
             practice: { label: 'Behavioral interview guide', path: '/guides/behavioral' },
           },
           {
             stage: 'Algorithms',
             format:
-              'Accounts disagree. A 2024 front-end developer in Mexico had no algorithms and a 2022 commenter joining as a senior front end engineer not much, while a 2021 onsite had one array problem and an Airbnb-badged commenter listed one LeetCode-medium problem among the frontend interviews in 2022. In 2025 two candidates got a LeetCode-hard problem, one in the technical screen and one as a 45-minute onsite puzzle.',
+              'Accounts disagree. A 2024 front-end developer in Mexico had no algorithms and a 2022 commenter joining as a senior front end engineer not much, while a 2021 onsite had one array problem and an Airbnb-badged commenter listed one LeetCode-medium problem among the frontend interviews in 2022. A January 2024 onsite had one algorithm round, which the candidate finished 20 minutes early. In 2025 two candidates got a LeetCode-hard problem, one in the technical screen and one as a 45-minute onsite puzzle.',
             appliesTo: 'Some loops',
-            sources: [AIRBNB_AB13_SWE_2025, AIRBNB_AB9_FE_2025, AIRBNB_AB11_FE_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022, AIRBNB_AB6_FE_2021],
+            sources: [AIRBNB_AB13_SWE_2025, AIRBNB_AB9_FE_2025, AIRBNB_AB11_FE_2024, AIRBNB_FL_FULLSTACK_2024, AIRBNB_AB4_COMMENT_2022, AIRBNB_AB3_COMMENT_2022, AIRBNB_AB6_FE_2021],
             practice: { label: 'DSA for frontend loops', path: '/guides/interview-blueprint/dsa-for-fe' },
           },
           {
@@ -21382,10 +21467,11 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     ],
     // Kept by content from software engineer and full-stack loops: the booking widget (AB17), the validated inputs, the
     // retry function and the tree problem (AB18), and the star rating, the Backbone model and the data object class
-    // (AB15, AB16). AB16 and AB19 may be one recurring task, but AB16 gives one line, so they are two rows. Left out
-    // for want of a subject: a simple React component (AB1), a React component and vanilla JavaScript questions (AB8),
-    // the DOM or React round and the app or component design (AB12), designing a UI with best practices (the AB2
-    // commenter), the unnamed LeetCode-hard problems (AB9, AB13), the front-end system design question (AB11), an array
+    // (AB15, AB16). AB16 and AB19 may be one recurring task, but AB16 gives one line, so they are two rows. The Backbone
+    // model stands on the row of AB19 since 2026-12-24, because a December 2025 screen builds such a Model class part by
+    // part. Left out for want of a subject: a simple React component (AB1), a React component and vanilla JavaScript
+    // questions (AB8), the DOM or React round and the app or component design (AB12), designing a UI with best practices
+    // (the AB2 commenter), the unnamed LeetCode-hard problems (AB9, AB13), the front-end system design question (AB11), an array
     // problem and the HTML, CSS and JavaScript screens (AB6), and round counts (AB3, AB4, AB20). Left out as advice
     // rather than an account: the edit to AB7 naming store-style design questions. Left out by content: the rental
     // watchlist design (AB18), which matches cancellations to watches and notifies users, and the backend half of the
@@ -21393,8 +21479,11 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
     // Added 2026-12-23: the autocomplete of the 2016 onsite, whose free-slot problem is an algorithm and stays out. Added
     // 2026-12-24: that onsite's other web session, star ratings inside a form that posts normally, on the star rating row
     // of AB15, which takes its round from it; the timed image carousel of a second-hand note from January 2026, which
-    // names no round; and the 2012 search results take-home, a step that no stage of the table describes. The booking widget
-    // stands as that take-home's second exercise, so its own page does not count the 2012 task as a report of the widget.
+    // names no round itself, so the row takes it from the two screens added below; and the 2012 search results take-home, a
+    // step that no stage of the table describes. The booking widget stands as that take-home's second exercise, so its own
+    // page does not count the 2012 task as a report of the widget.
+    // Added 2026-12-24 as well: the forum accounts of 2023 to 2026 on rows the page already had. Left out: two posts of December
+    // 2026 that show only a title, and a water-on-terrain algorithm of two accounts, which has no exercise in the library.
     questions: [
       {
         id: 'card-game-ui',
@@ -21402,8 +21491,16 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'UI build',
         topic: 'Card game UI',
         question:
-          'Write a simple card game with its interface, and style it as well as making it work. A 2025 staff frontend candidate had it as one of two coding challenges and found both unrelated to the job; a 2022 front-end engineer had to build the interface of a simple card game.',
-        sources: [AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB1_FE_2022],
+          'Build a small card game with its interface, in React or plain JavaScript. An October 2025 account gives the rules: make a deck of 52 cards, shuffle it, and draw the first five from the top. Every draw takes five cards, and when the deck runs out it goes on from the start. The brief fixes both numbers, but the interviewer expected the deck and the hand size to be easy to change. Three other accounts mention styling the cards.',
+        sources: [
+          AIRBNB_FL_SCREEN_OCT_2025,
+          AIRBNB_FL_SENIOR_ONSITE_2025,
+          AIRBNB_BULK_01,
+          AIRBNB_AB10_STAFF_FE_2025,
+          AIRBNB_FL_SENIOR_MARCH_2024,
+          AIRBNB_FL_FULLSTACK_2024,
+          AIRBNB_AB1_FE_2022,
+        ],
         practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
       },
       {
@@ -21412,9 +21509,63 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         kind: 'Frontend system design',
         topic: 'Chat app design',
         question:
-          'Design a chat app. In the 2025 account it was a mobile chat application, and the interviewer wanted detail on WebSockets and on online and offline flows; a 2022 front-end engineer was asked to explain the architecture of a mock chat app.',
-        sources: [AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB1_FE_2022],
+          'Design a chat app. A July 2025 account for a senior role lists offline use, one-to-one chat and group chats, then how the app would work when a chat is opened or created. A February 2025 staff candidate had a mobile chat application, and the interviewer wanted detail on WebSockets and on online and offline flows; a 2022 front-end engineer was asked to explain the architecture of a mock chat app.',
+        sources: [AIRBNB_FL_DESIGN_JULY_2025, AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_BULK_01, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB1_FE_2022],
         practice: { label: 'Real-time messaging inbox case', path: '/system-design/messaging-inbox-frontend' },
+      },
+      {
+        id: 'tabs-component',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Tabs component',
+        question:
+          'Starting from basic HTML and CSS, build tabs where clicking a tab shows its content and highlights it. Follow-ups made the component reusable, improved the given code, or turned it into a small library that initialises any DOM node.',
+        sources: [AIRBNB_FL_SENIOR_2025, AIRBNB_FL_L5_PHONE_2025, AIRBNB_FL_PHONE_MARCH_2025, AIRBNB_FL_PHONE_2024, AIRBNB_FL_VIDEO_2023],
+        practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
+      },
+      {
+        id: 'inputs-with-linked-validators',
+        round: 'Coding: UI or React',
+        kind: 'UI build',
+        topic: 'Form inputs with validators',
+        question:
+          'Build several inputs with validators. An April 2026 technical screen had several inputs, each with a simple check that changes the interface. A September 2025 onsite had three: one checks the length of its value, and another fails when two inputs hold the same value, so editing one input has to re-run the validator of the other. Two more accounts name input validation and give no details.',
+        sources: [AIRBNB_FL_SCREEN_APRIL_2026, AIRBNB_AB18_SWE_2025, AIRBNB_BULK_01, AIRBNB_FL_SENIOR_MARCH_2024],
+        practice: { label: 'Form validation with required fields', path: '/html/coding/html-forms-validation-required' },
+      },
+      {
+        id: 'star-rating',
+        round: 'Coding: UI or React',
+        kind: 'UI build',
+        topic: 'Star rating',
+        question:
+          'Build a star rating that lets the user pick a value and shows it. An October 2025 phone screen started from bare HTML for the stars, left the framework to the candidate and added harder interactions part by part. In two onsites, of January 2024 and 2016, the rating sat inside a form and had to go through the form\'s ordinary submit: the 2024 answer was radio inputs styled as stars, and the 2016 one also had to work for several ratings on one page. A 2024 senior account names the task only.',
+        sources: [AIRBNB_FL_PHONE_OCT_2025, AIRBNB_AB15_SENIOR_2024, AIRBNB_FL_FULLSTACK_2024, AIRBNB_GD_ONSITE_2016],
+        practice: { label: 'React star rating', path: '/react/coding/react-star-rating' },
+      },
+      {
+        id: 'store-data-change-listeners',
+        round: 'Technical screen',
+        kind: 'JavaScript',
+        topic: 'Data store with change listeners',
+        question:
+          'Write a class that holds a set of properties and tells listeners when one of them changes. A December 2025 tech screen built it in four parts: get and set; has and unset; a listener for any change, called with the key, the old value and the new value; then a listener for one named property. A 2019 screen gave usage code for a StoreData class with add, has and on. An April 2024 phone screen asked for a class that can add properties and use listeners, and a 2024 senior account calls the task a Backbone model.',
+        sources: [AIRBNB_FL_SCREEN_DEC_2025, AIRBNB_AB15_SENIOR_2024, AIRBNB_FL_PHONE_2024, AIRBNB_AB19_SCREEN_2019],
+        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
+      },
+      {
+        id: 'timed-image-carousel',
+        round: 'Technical screen',
+        kind: 'UI build',
+        topic: 'Timed image carousel',
+        question:
+          'From a list of images, each with its own display time, build a slideshow that moves on when the time is up. It was the task of a 45-minute first round in January 2026 and of a senior phone screen in May 2025, where the images and their durations came as a JSON file. A note of January 2026, passed on second-hand, adds that it stops at the last image, and gives a follow-up: a countdown on every image that brings in the next one at zero.',
+        sources: [AIRBNB_FL_FIRST_ROUND_2026, AIRBNB_GH_CAROUSEL_2026, AIRBNB_FL_SENIOR_PHONE_MAY_2025],
+        practice: {
+          label: 'Looping image carousel: wrap-around, autoplay that pauses, arrow keys',
+          path: '/react/coding/react-looping-image-carousel',
+        },
+        premiumTask: { label: 'React countdown timer with start, pause and reset', path: '/react/coding/react-countdown-timer' },
       },
       {
         id: 'listing-booking-widget',
@@ -21431,42 +21582,9 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         round: 'Coding: UI or React',
         kind: 'UI build',
         topic: 'Photo gallery',
-        question: 'Build a photo gallery whose pictures update live, with timeouts; it was one of the two coding challenges in the same loop as the open question.',
+        question: 'Build a photo gallery whose pictures update live, with timeouts; a staff frontend candidate had it as one of two coding challenges, beside the card game.',
         sources: [AIRBNB_AB10_STAFF_FE_2025],
         practice: { label: 'React image slider', path: '/react/coding/react-image-slider' },
-      },
-      {
-        id: 'timed-image-carousel',
-        kind: 'UI build',
-        topic: 'Timed image carousel',
-        question:
-          'From a list of images, each with its own display time, build a carousel that moves on when the time is up and stops at the last image. The follow-up puts a countdown on every image, and reaching zero brings in the next one. The source is a candidate\'s note of January 2026, passed on second-hand.',
-        sources: [AIRBNB_GH_CAROUSEL_2026],
-        practice: {
-          label: 'Looping image carousel: wrap-around, autoplay that pauses, arrow keys',
-          path: '/react/coding/react-looping-image-carousel',
-        },
-        premiumTask: { label: 'React countdown timer with start, pause and reset', path: '/react/coding/react-countdown-timer' },
-      },
-      {
-        id: 'inputs-with-linked-validators',
-        round: 'Coding: UI or React',
-        kind: 'UI build',
-        topic: 'Form inputs with validators',
-        question:
-          'Build three inputs with validators: one checks the length of its value, and another fails when two inputs hold the same value, so editing one input has to re-run the validator of the other. The account calls it the onsite frontend question.',
-        sources: [AIRBNB_AB18_SWE_2025],
-        practice: { label: 'Form validation with required fields', path: '/html/coding/html-forms-validation-required' },
-      },
-      {
-        id: 'star-rating',
-        round: 'Coding: UI or React',
-        kind: 'UI build',
-        topic: 'Star rating',
-        question:
-          'Build a star rating as a UI component. In the last interview of a 2016 onsite it sat inside a form: code the star selection, send the chosen value through the form\'s ordinary submit, and make it reusable for several ratings on one page. That candidate tried for CSS alone and, with hints, got most of the way; the 2024 account gives neither details nor a round.',
-        sources: [AIRBNB_AB15_SENIOR_2024, AIRBNB_GD_ONSITE_2016],
-        practice: { label: 'React star rating', path: '/react/coding/react-star-rating' },
       },
       {
         id: 'currying-callbacks-prototypes',
@@ -21504,24 +21622,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         question: 'Write a JavaScript class that stores a data object; the candidate knew the solution was correct only because the test cases passed.',
         sources: [AIRBNB_AB16_SENIOR_2024],
         practice: { label: 'Storage TTL cache', path: '/javascript/coding/js-storage-ttl-cache' },
-      },
-      {
-        id: 'store-data-change-listeners',
-        round: 'Technical screen',
-        kind: 'JavaScript',
-        topic: 'Data store with change listeners',
-        question:
-          'Implement a StoreData class against usage code the interviewer supplies: add and has methods, and listeners registered with an on method for a key that receive the old value, the new value and the key whenever that value changes.',
-        sources: [AIRBNB_AB19_SCREEN_2019],
-        practice: { label: 'Event emitter', path: '/javascript/coding/js-event-emitter-mini' },
-      },
-      {
-        id: 'backbone-model',
-        kind: 'JavaScript',
-        topic: 'Backbone model',
-        question: 'A task the account names only as a Backbone model, without its prompt or its round.',
-        promptNotShared: true,
-        sources: [AIRBNB_AB15_SENIOR_2024],
       },
       {
         id: 'chat-platform-api-trivia',
@@ -21563,16 +21663,6 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         practice: { label: 'Sum tree with node changes', path: '/javascript/coding/js-sum-tree-values' },
       },
       {
-        id: 'tabs-component',
-        round: 'Technical screen',
-        kind: 'UI build',
-        topic: 'Tabs component',
-        question:
-          'Starting from basic HTML and CSS, build tabs where clicking a tab shows its content and highlights it. Follow-ups made the component reusable, improved the given code, or turned it into a small library that initialises any DOM node.',
-        sources: [AIRBNB_FL_SENIOR_2025, AIRBNB_FL_L5_PHONE_2025, AIRBNB_FL_PHONE_MARCH_2025, AIRBNB_FL_PHONE_2024, AIRBNB_FL_VIDEO_2023],
-        practice: { label: 'Tabs switcher', path: '/react/coding/react-tabs-switcher' },
-      },
-      {
         id: 'promise-from-scratch',
         round: 'Technical screen',
         kind: 'JavaScript',
@@ -21607,7 +21697,57 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
       {
         id: 'past-project-in-depth',
         question: 'Talk through a past project in depth; in a 2024 frontend loop, a project you led.',
-        sources: [AIRBNB_AB12_FE_2024, AIRBNB_AB10_STAFF_FE_2025],
+        sources: [AIRBNB_FL_SENIOR_ONSITE_2025, AIRBNB_AB10_STAFF_FE_2025, AIRBNB_AB12_FE_2024, AIRBNB_FL_FULLSTACK_2024],
+      },
+      {
+        id: 'why-airbnb',
+        question: 'Why Airbnb?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'handling-conflict',
+        question: 'How do you handle conflict?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025],
+      },
+      {
+        id: 'mistake-and-lesson',
+        question: 'Tell us about a mistake you made and what you learned from it.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'uncomfortable-environment',
+        question: 'Give an example from your life of entering an uncomfortable environment, and how you got through it.',
+        sources: [AIRBNB_FL_FULLSTACK_2024],
+      },
+      {
+        id: 'wrong-and-changed-your-mind',
+        question: 'Describe a time you were wrong and changed your mind.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025],
+      },
+      {
+        id: 'project-with-ambiguity',
+        question: 'Walk through a project where much was unclear, and how you found your way.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'mission-and-core-values',
+        question: 'How do Airbnb\'s mission and core values show in the way you work?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'project-close-to-the-team',
+        question: 'Describe a project that is close to the work of the team you would join.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_AUG_2025],
+      },
+      {
+        id: 'limited-resources',
+        question: 'Describe a creative solution you found with few resources.',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
+      },
+      {
+        id: 'growth-mindset',
+        question: 'How have you shown a growth mindset in your team?',
+        sources: [AIRBNB_FL_BEHAVIOURAL_JUNE_2025],
       },
     ],
   },

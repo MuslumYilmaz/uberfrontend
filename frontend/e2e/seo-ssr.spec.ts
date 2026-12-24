@@ -864,15 +864,15 @@ const EDITORIAL_NOTE_CASES = [
   {
     label: 'Airbnb',
     path: '/companies/airbnb/preview',
-    title: 'Airbnb Frontend Interview Practice and Official FAQ',
-    h1: 'Airbnb Frontend Interview Practice',
+    title: 'Airbnb Frontend Interview Questions and Process',
+    h1: 'Airbnb Frontend Interview Questions and Process',
     headings: [
-      'A screen that changes, then coding, design and one project in depth',
+      'What changes from one loop to the next',
       'The Airbnb UI coding round: what candidates built and how it went',
       'Common questions about Airbnb frontend interviews',
     ],
     markers: [
-      'data-testid="company-editorial-intro"',
+      'data-testid="company-reports-describe"',
       'data-testid="company-interview-process"',
       'data-testid="company-prep-steps"',
       'data-testid="company-editorial-faqs"',
@@ -4408,7 +4408,7 @@ test.describe('seo-ssr', () => {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
-      after: 'data-testid="company-editorial-intro"',
+      after: 'data-testid="company-reports-describe"',
       before: 'data-testid="company-prep-steps"',
       reportUrl: 'https://www.teamblind.com/post/just-bombed-my-airbnb-coding-interviews-a3idwxsm',
       practicePath: '/react/coding/react-autocomplete-search-starter',

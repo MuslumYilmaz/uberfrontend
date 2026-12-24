@@ -186,7 +186,7 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
     variants: [
       {
         id: 'main',
-        title: 'Frontend engineers, mostly 2024 to 2025',
+        title: 'Frontend engineers, mostly 2024 to April 2026',
         // Most accounts list tasks without naming the round, so the table groups the rows by type and gives no order.
         unordered: true,
         rounds: [
@@ -195,13 +195,13 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
             id: 'technical-screen',
             stage: 'Technical screen',
             kinds: ['coding'],
-            note: 'Content varies by account, from building UI to a LeetCode-hard algorithm problem.',
+            note: 'Usually one small interface, built live; a few accounts had a JavaScript, debugging or algorithm task instead.',
           },
           {
             id: 'coding-ui-or-react',
             stage: 'Coding: UI or React',
             kinds: ['coding'],
-            note: 'UI built live in React or plain DOM code; a card game in a 2025 and a 2022 account.',
+            note: 'UI built live in React or plain DOM code; a card game in 7 accounts from 2022 to 2025.',
           },
           {
             id: 'coding-javascript',

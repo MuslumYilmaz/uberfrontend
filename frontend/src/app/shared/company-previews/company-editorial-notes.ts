@@ -1044,35 +1044,31 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
   },
   airbnb: {
     slug: 'airbnb',
-    title: 'Airbnb Frontend Interview Practice and Official FAQ',
-    h1: 'Airbnb Frontend Interview Practice',
+    title: 'Airbnb Frontend Interview Questions and Process',
+    h1: 'Airbnb Frontend Interview Questions and Process',
     description:
-      'How public Airbnb frontend accounts and the official careers FAQ describe the loop: a technical screen, UI and JavaScript coding, and frontend system design.',
+      'Airbnb’s phone screen is usually one small interface, built live. Then come coding, design and values interviews, from accounts up to April 2026.',
     hero: {
       kicker: 'Public preview and process notes',
       subtitle:
-        'Airbnb’s careers FAQ gives only the general shape of its process, so the loop here comes from people who interviewed for frontend, front-end-heavy and full-stack roles between 2019 and 2025, with one onsite from 2016: a recruiter call, a technical screen that changes from one account to the next, then UI and JavaScript coding, a frontend design round and a deep dive into a past project. The questions they reported follow the rounds, and the first, a card game to build and style, is open to every reader.',
+        'Airbnb’s phone screen is usually one small interface, built live in React, plain JavaScript or a framework of your choice. That was the task in 10 of the 14 accounts that say what a frontend or full-stack screen asked, from December 2023 to April 2026. The onsite adds more coding, a frontend design discussion, and interviews on past projects and core values. The most reported task is a card game, in 7 accounts; it opens the question list below.',
     },
-    intro: [
-      'The careers FAQ, linked below, says the process depends on the position and may involve a test, a video or an event, that meeting several people on the current team is a priority, and that Airbnb aims to answer applications within three to four weeks; it also warns about recruiting scams. The rest comes from candidates: anonymous reviews re-posted on Taro from 2022 to 2025, Blind threads from 2021 to 2024, LeetCode posts from 2019 and 2025, a second-hand note from January 2026, a review of a 2016 onsite, a candidate’s solution to a 2012 take-home, and two prep-site pages about 2025 software engineer loops, edited by the site and published in August 2026. Several accounts carry a software engineer or full-stack title but describe frontend rounds.',
-    ],
     reportsDescribe: {
       kicker: 'What public interview reports describe',
-      title: 'A screen that changes, then coding, design and one project in depth',
+      title: 'What changes from one loop to the next',
       paragraphs: [
-        'After the recruiter call, short in a 2025 account, the technical screen is where accounts differ most: a UI build followed by product questions, a LeetCode-hard problem for a candidate whose prep material promised frontend concepts, and, in one poster’s later edit, a common UI component or a design question. The later rounds, a virtual onsite in a 2022 account, are drawn from one or two UI coding rounds in React or plain DOM code, a JavaScript round, a frontend design discussion, a deep dive into a past project and a core values interview or behavioural questions. Most accounts list tasks without naming their round, so the table groups them by type.',
+        'Airbnb’s careers FAQ gives only the general shape of its process, so the rounds on this page come from candidates, and their loops differ.',
       ],
       bullets: [
         {
-          text: 'The card game, styled in the 2025 version, comes from a 2025 staff loop and a 2022 loop and opens the question list; the other builds the accounts name are listed after it.',
-          link: { label: 'See the UI coding stage', fragment: 'airbnb-interview-process-1-stage-coding-ui-or-react' },
+          text: 'The four screens that were not a small interface: two JavaScript tasks, a debugging session and a LeetCode-hard algorithm problem.',
+          link: { label: 'See the technical screen', fragment: 'airbnb-interview-process-1-stage-technical-screen' },
         },
         {
-          text: 'Algorithms divide the accounts: none for a 2024 front-end developer in Mexico, not much for a 2022 commenter joining as a senior front end engineer, and a LeetCode-hard problem for two 2025 candidates.',
-          link: { label: 'See the algorithms stage', fragment: 'airbnb-interview-process-1-stage-algorithms' },
+          text: 'Two onsites: in January 2024, three coding interviews, a talk about earlier work and two half-hour interviews on culture fit; in July 2025, two coding interviews, a design discussion and questions on past projects.',
         },
         {
-          text: 'Slow recruiting comes up in several accounts: almost two weeks to hear back after a 2022 onsite, a final round months after the first in a 2024 senior account, and months of recruiter silence after team matching in another.',
+          text: 'Waits can be long: almost two weeks to hear back after a 2022 onsite, a final round months after the first in a 2024 senior account, and months of silence after team matching in another.',
         },
       ],
     },
@@ -1082,29 +1078,24 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         kicker: 'Round decoder',
         title: 'The Airbnb UI coding round: what candidates built and how it went',
         lede: [
-          'In the UI coding round you build an interface live, in React or with plain DOM code. A 2025 staff frontend candidate and a 2022 front-end engineer were both asked for a card game, and the 2025 prompt asked for styling as well; that question opens the list below and is open to every reader.',
-          'The 2025 staff loop had two coding challenges, which the candidate found unrelated to the job. In 2024 a frontend candidate whose loop had a DOM or React round and a separate JavaScript round finished neither before time ran out, and a software engineer who found the loop not difficult advised studying vanilla JavaScript.',
+          'The same kind of task comes up in the phone screen and again in the onsite.',
         ],
         facts: [
           {
-            label: 'Position in the loop',
-            value: 'One or two rounds after the technical screen. The rest of the loop can hold a JavaScript round, a design round and a project deep dive, in no order the accounts agree on.',
-          },
-          {
             label: 'What you build',
-            value: 'A card game in a 2025 and a 2022 account, styled as well in the 2025 one. The other builds that accounts name are in the question list, under this round or with no round stated.',
+            value: 'One component. The card game leads, with accounts from 2022 to October 2025; the others are in the question list. Some candidates started from HTML and CSS they were given.',
           },
           {
-            label: 'Framework',
-            value: 'React or plain DOM code in the round list of a 2024 frontend loop. A 2021 onsite had an HTML, CSS and JavaScript round, and a 2022 commenter joining as a senior front end engineer found the interviews mostly JavaScript and CSS with some React.',
+            label: 'How it grows',
+            value: 'The first version is short. Follow-ups ask for a reusable version, for several copies on one page that do not affect each other, or for values the interviewer can change, such as the deck and hand size.',
           },
           {
             label: 'Length',
-            value: 'No account gives this round a length. The 2024 candidate who ran out of time did so in both coding rounds.',
+            value: '45 minutes for a first round in January 2026. In December 2023 the first version had 15 to 20 minutes, and in August 2025 a full-stack screen gave the build 40 of its 60 minutes.',
           },
           {
-            label: 'Sources',
-            value: 'Taro reviews from 2022, 2024 and 2025, Blind posts from 2021, 2022 and 2024, and a review of a 2016 onsite, each listed in the sources at the foot of this page.',
+            label: 'What cost candidates',
+            value: 'One started coding before naming the state and the events, and was rejected in October 2025. One ran out of time in both coding rounds of a 2024 loop. One whose March 2024 screen was a debugging task was told it took too long.',
           },
         ],
         practiceLink: { label: 'Rehearse a turn-based game in React (Premium)', path: '/react/coding/react-tictactoe' },
@@ -1120,7 +1111,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'React autocomplete search',
           path: '/react/coding/react-autocomplete-search-starter',
           access: 'free',
-          why: 'A common UI component, the kind a 2025 poster says the screen can ask for. A 2024 screen counted only code that passed every test case.',
+          why: 'A small interface with state and events, the size of task most phone screens gave. A 2024 screen counted only code that passed every test case.',
         },
         {
           label: 'Frontend fundamentals quiz',
@@ -1138,7 +1129,7 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           label: 'Behavioural stories',
           path: '/guides/behavioral/stories',
           access: 'free',
-          why: 'For the deep dive into one past project, which an Airbnb-badged commenter called the technical experience interview.',
+          why: 'For the deep dive into one past project and the talks on culture: candidates were asked about a mistake, a conflict and a time they changed their mind.',
         },
         {
           label: 'DSA for frontend loops',
@@ -1167,17 +1158,22 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
         {
           question: 'Do Airbnb frontend interviews include algorithm questions?',
           answer:
-            'Accounts disagree. A 2024 front-end developer in Mexico had none and a 2022 commenter joining as a senior front end engineer had not much, while a 2021 onsite had one array problem. In 2025 two candidates got a LeetCode-hard problem, one in a technical screen they had been told would cover frontend concepts and one as a 45-minute onsite puzzle. Ask your recruiter which rounds your loop has.',
+            'Some loops do. Of the 14 accounts since December 2023 that say what the screen asked, one names an algorithm: a LeetCode-hard problem, after prep material on frontend concepts. Onsites in 2021 and January 2024 had one algorithm round, and one in 2025 a 45-minute LeetCode-hard puzzle. A 2024 front-end developer in Mexico had none, and a 2022 commenter joining as a senior front end engineer had not much. Ask your recruiter which rounds your loop has.',
+        },
+        {
+          question: 'What does Airbnb ask in the core values interview?',
+          answer:
+            'Examples from your own work and life. A January 2024 onsite had two half-hour interviews on whether the candidate fits the culture; the hardest question was about an uncomfortable environment they had entered and how they got through it. Two senior frontend candidates had a behavioural interview, in June and August 2025, without saying whether it was the core values one. They were asked why Airbnb, and about a mistake, a conflict, a changed mind, unclear requirements and few resources. The questions themselves are open to every reader, below the question list.',
         },
         {
           question: 'How recent are these accounts?',
           answer:
-            'The newest interviews described took place in 2025, the latest around September; a second-hand note from January 2026 adds one task and nothing about the loop. Two prep-site pages about 2025 software engineer loops came out in August 2026, and no full account of a 2026 frontend interview was found, so check the current format with your recruiter.',
+            'The newest is a senior frontend technical screen from April 2026, and a January 2026 account describes a 45-minute first round. The newest accounts of an onsite are from July and September 2025. No account of a whole 2026 loop was found, so check the current format with your recruiter.',
         },
         {
           question: 'Where do the reported questions come from?',
           answer:
-            'From anonymous reviews re-posted on Taro, Blind threads, LeetCode posts and two prep-site pages edited by the site, about interviews from 2019 to 2025. A review of a 2016 onsite, a candidate’s solution to a 2012 take-home and a second-hand note from January 2026 add a few more. Each question is paraphrased, none is confirmed by Airbnb, and several come from software engineer and full-stack loops, kept because their content is frontend, JavaScript or algorithms.',
+            'From people who interviewed and wrote about it: posts on a candidate forum from December 2023 to April 2026, anonymous reviews re-posted on Taro, Blind threads, LeetCode posts and two prep-site pages edited by the site. A review of a 2016 onsite, a candidate’s solution to a 2012 take-home and a second-hand note from January 2026 add a few more. Each question is paraphrased and none is confirmed by Airbnb. Several come from software engineer and full-stack loops, kept because their content is frontend, JavaScript or algorithms.',
         },
       ],
     },

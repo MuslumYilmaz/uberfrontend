@@ -26,6 +26,7 @@ const CHECKED_NOV_25 = '2026-11-25';
 const CHECKED_DEC_10 = '2026-12-10';
 const CHECKED_DEC_12 = '2026-12-12';
 const CHECKED_DEC_15 = '2026-12-15';
+const CHECKED_DEC_24 = '2026-12-24';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -228,7 +229,7 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       url: 'https://careers.airbnb.com/faq/',
       covers:
         'What the interview process can involve (a test, a video or an event), meeting multiple members of the team, response times and the recruiting-scam warning.',
-      checkedAt: CHECKED,
+      checkedAt: CHECKED_DEC_24,
     },
   ],
   datadog: [

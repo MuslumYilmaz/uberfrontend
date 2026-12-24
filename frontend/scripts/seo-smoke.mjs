@@ -962,10 +962,10 @@ const EDITORIAL_NOTE_SMOKE = [
   {
     label: 'Airbnb',
     route: '/companies/airbnb/preview',
-    title: 'Airbnb Frontend Interview Practice and Official FAQ',
-    h1: 'Airbnb Frontend Interview Practice',
+    title: 'Airbnb Frontend Interview Questions and Process',
+    h1: 'Airbnb Frontend Interview Questions and Process',
     headings: [
-      'A screen that changes, then coding, design and one project in depth',
+      'What changes from one loop to the next',
       'The Airbnb UI coding round: what candidates built and how it went',
       'Common questions about Airbnb frontend interviews',
     ],

@@ -5503,17 +5503,17 @@
       "name": "Airbnb",
       "signature": "UI coding round",
       "framework": "react",
-      "checkedAt": "2026-11-13",
-      "sourceCount": 30,
+      "checkedAt": "2026-12-24",
+      "sourceCount": 41,
       "promptCount": 0,
-      "questionCount": 21,
+      "questionCount": 20,
       "variants": [
         {
           "id": "main",
-          "title": "Frontend engineers, mostly 2024 to 2025",
+          "title": "Frontend engineers, mostly 2024 to April 2026",
           "unordered": true,
-          "sourceCount": 18,
-          "newestReport": "2025-09",
+          "sourceCount": 36,
+          "newestReport": "2026-04",
           "rounds": [
             {
               "id": "recruiter-call",
@@ -5548,8 +5548,9 @@
               "kinds": [
                 "coding"
               ],
-              "note": "Content varies by account, from building UI to a LeetCode-hard algorithm problem.",
+              "note": "Usually one small interface, built live; a few accounts had a JavaScript, debugging or algorithm task instead.",
               "focus": [
+                "debug",
                 "algo",
                 "css",
                 "ui",
@@ -5558,19 +5559,19 @@
               ],
               "sources": [
                 {
-                  "label": "Candidate (curated)",
-                  "date": "2025-08"
+                  "label": "Candidate",
+                  "date": "2026-04"
                 },
                 {
-                  "label": "LeetCode",
-                  "date": "2025-08"
+                  "label": "Candidate",
+                  "date": "2026-01"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-05"
+                  "label": "Candidate",
+                  "date": "2025-12"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 15
             },
             {
               "id": "coding-ui-or-react",
@@ -5578,7 +5579,7 @@
               "kinds": [
                 "coding"
               ],
-              "note": "UI built live in React or plain DOM code; a card game in a 2025 and a 2022 account.",
+              "note": "UI built live in React or plain DOM code; a card game in 7 accounts from 2022 to 2025.",
               "focus": [
                 "css",
                 "ui",
@@ -5586,19 +5587,19 @@
               ],
               "sources": [
                 {
-                  "label": "Taro",
-                  "date": "2025-02"
+                  "label": "Candidate",
+                  "date": "2025-10"
                 },
                 {
-                  "label": "Taro (approx.)",
-                  "date": "2024-12"
+                  "label": "Candidate",
+                  "date": "2025-07"
                 },
                 {
-                  "label": "Blind",
-                  "date": "2024-10"
+                  "label": "Candidate",
+                  "date": "2025-03"
                 }
               ],
-              "moreSources": 5
+              "moreSources": 10
             },
             {
               "id": "coding-javascript",
@@ -5614,19 +5615,19 @@
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-07"
+                },
+                {
                   "label": "Taro (approx.)",
                   "date": "2024-12"
                 },
                 {
                   "label": "Blind",
                   "date": "2024-10"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-07"
                 }
               ],
-              "moreSources": 1
+              "moreSources": 2
             },
             {
               "id": "frontend-system-design",
@@ -5644,15 +5645,15 @@
                   "date": "2025-09"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2025-02"
+                  "label": "Candidate",
+                  "date": "2025-07"
                 },
                 {
-                  "label": "Taro",
-                  "date": "2024-12"
+                  "label": "Candidate",
+                  "date": "2025-07"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 6
             },
             {
               "id": "experience-deep-dive",
@@ -5661,7 +5662,14 @@
                 "people"
               ],
               "note": "One past project discussed in depth, in one account a project the candidate led.",
+              "focus": [
+                "concepts"
+              ],
               "sources": [
+                {
+                  "label": "Candidate",
+                  "date": "2025-07"
+                },
                 {
                   "label": "Taro",
                   "date": "2025-02"
@@ -5669,13 +5677,9 @@
                 {
                   "label": "Blind",
                   "date": "2024-10"
-                },
-                {
-                  "label": "Blind comment",
-                  "date": "2024-03"
                 }
               ],
-              "moreSources": 2
+              "moreSources": 4
             },
             {
               "id": "core-values-or-behavioural",
@@ -5683,24 +5687,25 @@
               "kinds": [
                 "people"
               ],
-              "note": "A core values interview besides the onsite, in a 2024 account from Mexico.",
+              "note": "Questions on how you work and whether you fit the culture.",
               "focus": [
                 "concepts"
               ],
               "sources": [
                 {
+                  "label": "Candidate",
+                  "date": "2025-08"
+                },
+                {
+                  "label": "Candidate",
+                  "date": "2025-06"
+                },
+                {
                   "label": "Taro",
                   "date": "2024-12"
-                },
-                {
-                  "label": "Taro (approx.)",
-                  "date": "2024-12"
-                },
-                {
-                  "label": "Blind comment",
-                  "date": "2022-04"
                 }
-              ]
+              ],
+              "moreSources": 3
             },
             {
               "id": "algorithms",
@@ -5726,7 +5731,7 @@
                   "date": "2024-12"
                 }
               ],
-              "moreSources": 3
+              "moreSources": 4
             },
             {
               "id": "team-matching",

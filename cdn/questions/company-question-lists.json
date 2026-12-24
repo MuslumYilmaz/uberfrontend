@@ -663,11 +663,11 @@
       ]
     },
     "airbnb": {
-      "total": 21,
+      "total": 20,
       "rounds": [
         {
           "stage": "Technical screen",
-          "count": 5
+          "count": 6
         },
         {
           "stage": "Coding: UI or React",
@@ -686,17 +686,17 @@
           "count": 2
         }
       ],
-      "roundNotStated": 6,
-      "newestAccount": "2026-01",
+      "roundNotStated": 4,
+      "newestAccount": "2026-04",
       "questions": [
         {
           "id": "card-game-ui",
           "round": "Coding: UI or React",
           "kind": "UI build",
-          "accounts": 2,
+          "accounts": 7,
           "banks": 0,
-          "latest": "2025-02",
-          "newUntil": "2025-04-29",
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
           "open": true,
           "unlockable": false,
           "practice": {
@@ -709,14 +709,98 @@
           "id": "chat-app-design",
           "round": "Frontend system design",
           "kind": "Frontend system design",
-          "accounts": 2,
+          "accounts": 5,
           "banks": 0,
-          "latest": "2025-02",
-          "newUntil": "2025-04-29",
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
           "open": false,
           "unlockable": true,
           "practice": {
             "route": "/system-design/messaging-inbox-frontend",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "tabs-component",
+          "round": "Technical screen",
+          "kind": "UI build",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-tabs-switcher",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "inputs-with-linked-validators",
+          "round": "Coding: UI or React",
+          "kind": "UI build",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2026-04",
+          "newUntil": "2026-06-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/html/coding/html-forms-validation-required",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "star-rating",
+          "round": "Coding: UI or React",
+          "kind": "UI build",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2025-10",
+          "newUntil": "2025-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-star-rating",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "store-data-change-listeners",
+          "round": "Technical screen",
+          "kind": "JavaScript",
+          "accounts": 4,
+          "banks": 0,
+          "latest": "2025-12",
+          "newUntil": "2026-03-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/javascript/coding/js-event-emitter-mini",
+            "access": "premium"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "timed-image-carousel",
+          "round": "Technical screen",
+          "kind": "UI build",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2026-01",
+          "newUntil": "2026-04-01",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-looping-image-carousel",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-countdown-timer",
             "access": "premium"
           },
           "answerGuide": null
@@ -749,58 +833,6 @@
           "unlockable": true,
           "practice": {
             "route": "/react/coding/react-image-slider",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "timed-image-carousel",
-          "round": null,
-          "kind": "UI build",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2026-01",
-          "newUntil": "2026-04-01",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/react/coding/react-looping-image-carousel",
-            "access": "premium"
-          },
-          "premiumTask": {
-            "route": "/react/coding/react-countdown-timer",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "inputs-with-linked-validators",
-          "round": "Coding: UI or React",
-          "kind": "UI build",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2025-09",
-          "newUntil": "2025-11-29",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/html/coding/html-forms-validation-required",
-            "access": "free"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "star-rating",
-          "round": "Coding: UI or React",
-          "kind": "UI build",
-          "accounts": 2,
-          "banks": 0,
-          "latest": "2024-06",
-          "newUntil": "2024-08-29",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/react/coding/react-star-rating",
             "access": "premium"
           },
           "answerGuide": null
@@ -870,35 +902,6 @@
           "answerGuide": null
         },
         {
-          "id": "store-data-change-listeners",
-          "round": "Technical screen",
-          "kind": "JavaScript",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2019-08",
-          "newUntil": "2019-10-30",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/javascript/coding/js-event-emitter-mini",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "backbone-model",
-          "round": null,
-          "kind": "JavaScript",
-          "accounts": 1,
-          "banks": 0,
-          "latest": "2024-06",
-          "newUntil": "2024-08-29",
-          "open": false,
-          "unlockable": false,
-          "practice": null,
-          "answerGuide": null
-        },
-        {
           "id": "chat-platform-api-trivia",
           "round": null,
           "kind": "Web fundamentals",
@@ -958,22 +961,6 @@
           "unlockable": true,
           "practice": {
             "route": "/javascript/coding/js-sum-tree-values",
-            "access": "premium"
-          },
-          "answerGuide": null
-        },
-        {
-          "id": "tabs-component",
-          "round": "Technical screen",
-          "kind": "UI build",
-          "accounts": 5,
-          "banks": 0,
-          "latest": "2025-10",
-          "newUntil": "2025-12-30",
-          "open": false,
-          "unlockable": true,
-          "practice": {
-            "route": "/react/coding/react-tabs-switcher",
             "access": "premium"
           },
           "answerGuide": null
