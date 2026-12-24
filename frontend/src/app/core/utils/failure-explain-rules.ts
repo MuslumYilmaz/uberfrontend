@@ -11980,6 +11980,114 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'js-retry-exponential-backoff-attempts',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['starts the first attempt', 'counts any error', 'doubles the wait', 'stops after maxAttempts']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-attempts',
+      title: 'Compare the moments at which attempts start',
+      why: buildProgressAwareWhy(snapshot, 'These checks note when each attempt starts and when the promise settles, on a clock that only the test moves.'),
+      actions: [
+        'Take an operation that always fails, baseDelay 100 and maxDelay 1000. Write down the start times you expect and compare them with the list in the failed check.',
+        'Go through a call with maxAttempts 1 and count the attempts and the waits.',
+        'Try an operation that throws before it returns a promise, one that returns 0, and one that fails with an AbortError although nobody aborted.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-decisions',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 95,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['shouldRetry returns false', 'gives the operation the number']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-decisions',
+      title: 'Check what the two functions of the caller receive',
+      why: buildProgressAwareWhy(snapshot, 'The caller passes in two functions, operation and shouldRetry. These checks read their arguments and what happens after shouldRetry returns false.'),
+      actions: [
+        'Log what operation and shouldRetry receive during three failed attempts, once with an operation that rejects and once with one that throws. Compare it with the task.',
+        'Look at which error the promise rejects with after shouldRetry returned false, and at what time.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-cancel',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['already aborted', 'abort during a wait', 'abort during an attempt', 'error of its own', 'ask shouldRetry any more']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-cancel',
+      title: 'Follow one abort through your code',
+      why: buildProgressAwareWhy(snapshot, 'These checks abort before the call, in a wait and while an attempt runs. They read when the promise rejects, with what, and which functions of the caller are still called.'),
+      actions: [
+        'Find out which line of your code runs at the moment of the abort, and how long it takes until the promise rejects.',
+        'Let an attempt go on after the abort, once with a late result and once with a late error, and see what your code does with each.',
+        'Check what the promise rejects with when the attempt fails because of the abort.',
+        'If the message of a failed check is only the reason of the abort, such as "page closed", a promise was rejected and nothing handled it. Look for a promise or an async function that nobody waits for.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-leftovers',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 85,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['leaves no timer', 'leaves no listener']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-leftovers',
+      title: 'Look for what is left when the call is over',
+      why: buildProgressAwareWhy(snapshot, 'These checks end calls in different ways. Then they count the timers that still run out and the listeners that are still on the signal.'),
+      actions: [
+        'List every way in which your promise can settle. For each one, note what happens to the timer and to the listeners you added.',
+        'Read the message of the failed check: it names each ending, and the number says how many timers or listeners were left after it.',
+        'Let the running attempt fail after the abort and see whether your code starts a timer then.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-apart',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 80,
+    matches: (snapshot) => snapshot.passCount > 0 && anyFailingTestNameIncludes(snapshot, ['at the same time apart']),
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-apart',
+      title: 'Look for something that two calls share',
+      why: buildProgressAwareWhy(snapshot, 'This check runs three calls at once. Two of them use one signal and are cancelled. The third has to go on as if it were alone.'),
+      actions: [
+        'Note where each value of a call is kept or changed, and which of these places a second call would use too.',
+        'Start two calls with the same signal, one a little after the other, and check that both reject at the moment of the abort.',
+      ],
+      confidence: 0.8,
+    }),
+  },
+  {
+    ruleId: 'js-retry-exponential-backoff-default',
+    questionId: 'js-retry-exponential-backoff',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'js-retry-exponential-backoff-default',
+      title: 'Begin without the signal',
+      why: buildProgressAwareWhy(snapshot, 'The attempts and the waits can be written and tested before anything is cancelled.'),
+      actions: [
+        'Get a call without a signal to work first: the first attempt, the waits, and the two reasons to give up.',
+        'Then go through the call step by step and ask at each step what has to happen if the signal aborts right there.',
+        'At the end, note what each step has started or added, and when it has to go away again.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

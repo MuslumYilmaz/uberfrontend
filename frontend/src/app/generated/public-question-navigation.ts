@@ -1734,6 +1734,13 @@ export const PUBLIC_QUESTION_NAVIGATION: readonly PublicQuestionNavigationItem[]
   {
     "tech": "javascript",
     "kind": "coding",
+    "title": "Retry with Exponential Backoff and Cancellation",
+    "route": "/javascript/coding/js-retry-exponential-backoff",
+    "access": "premium"
+  },
+  {
+    "tech": "javascript",
+    "kind": "coding",
     "title": "Reverse a String",
     "route": "/javascript/coding/js-reverse-string",
     "access": "premium"

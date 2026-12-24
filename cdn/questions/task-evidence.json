@@ -6354,6 +6354,18 @@
         "to": "2025-04"
       }
     },
+    "javascript/js-retry-exponential-backoff": {
+      "checks": {
+        "count": 14,
+        "first": "starts the first attempt in the same call and resolves with its result"
+      },
+      "approaches": [
+        "A loop whose steps can be aborted",
+        "One promise with a single way out"
+      ],
+      "companies": [],
+      "reportCount": 0
+    },
     "react/react-contact-form-starter": {
       "checks": {
         "count": 8,

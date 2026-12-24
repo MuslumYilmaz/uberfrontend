@@ -7284,6 +7284,28 @@
     "assetRef": "questions/javascript/coding.json#js-retry-with-delay"
   },
   {
+    "id": "js-retry-exponential-backoff",
+    "family": "question",
+    "title": "Retry with Exponential Backoff and Cancellation",
+    "route": "/javascript/coding/js-retry-exponential-backoff",
+    "tech": "javascript",
+    "difficulty": "hard",
+    "summary": "Write a JavaScript function that repeats a failing request. The waits between the attempts grow up to a limit, some errors are not worth another attempt, and the page can cancel the whole call.",
+    "tags": [
+      "async",
+      "promises",
+      "timers",
+      "error-handling",
+      "cancellation",
+      "abort-controller"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 40,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/javascript/coding.json#js-retry-exponential-backoff"
+  },
+  {
     "id": "js-reverse-string",
     "family": "question",
     "title": "Reverse a String",

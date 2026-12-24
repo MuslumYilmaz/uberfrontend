@@ -377,6 +377,7 @@
 /javascript/coding/js-recover-bst-swapped-nodes
 /javascript/coding/js-repeated-character-runs
 /javascript/coding/js-resolve-package-exports
+/javascript/coding/js-retry-exponential-backoff
 /javascript/coding/js-retry-with-delay
 /javascript/coding/js-reverse-string
 /javascript/coding/js-roman-numerals-and-number-words

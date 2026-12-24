@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T18:53:42.141Z",
+  "generatedAt": "2026-12-24T04:17:58.400Z",
   "entries": [
     {
       "tech": "angular",
@@ -1602,6 +1602,12 @@
       "tech": "javascript",
       "kind": "coding",
       "id": "js-resolve-package-exports",
+      "file": "javascript/coding.json"
+    },
+    {
+      "tech": "javascript",
+      "kind": "coding",
+      "id": "js-retry-exponential-backoff",
       "file": "javascript/coding.json"
     },
     {
