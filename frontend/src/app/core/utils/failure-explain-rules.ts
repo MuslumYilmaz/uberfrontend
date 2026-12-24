@@ -12140,6 +12140,117 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
       confidence: 0.7,
     }),
   },
+  {
+    ruleId: 'react-feed-card-grid-wide',
+    questionId: 'react-feed-card-grid',
+    priority: 120,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['three columns, two rows']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-wide',
+      title: 'Measure the cards on a wide page',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 1280 px wide with texts that are longer than the given ones. It counts the columns and rows, and compares where the cards in a row start and end.'),
+      actions: [
+        'Make the preview as wide as you can, and count the columns and the rows.',
+        'Make one text in the given data five times as long. See whether the cards beside it follow, and whether the text stays in its card.',
+        'Inspect the element with the class card: is it as high as its row, or is only something around it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-phone',
+    questionId: 'react-feed-card-grid',
+    priority: 110,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['On a phone']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-phone',
+      title: 'Look at the page as a phone shows it',
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 375 px wide, counts the columns, and looks for anything that is wider than the page.'),
+      actions: [
+        'Make the preview as narrow as you can, and count the columns.',
+        'If the page scrolls sideways, find the first element that sticks out, and which of your widths it follows.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-waiting',
+    questionId: 'react-feed-card-grid',
+    priority: 100,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['one request at the start']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-waiting',
+      title: 'Follow the first request',
+      why: buildProgressAwareWhy(snapshot, 'This check reads the page before the first answer, right after the failure, and again a second later. It looks for the messages, for cards, for a live region around the failure and for the number of requests.'),
+      actions: [
+        'Run the preview again and write down what the page shows from the start until the failure.',
+        'Look at the line that counts the requests, right after the failure and some seconds later.',
+        'Inspect the elements around the message after the failure: what tells a screen reader that its text is new?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-cards',
+    questionId: 'react-feed-card-grid',
+    priority: 90,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['each with its whole text, its id and its time']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-cards',
+      title: 'Read one card after the other',
+      why: buildProgressAwareWhy(snapshot, 'This check reads six cards in order: the text, the id, the shown time and the dateTime of the time element. The server sends other sightings here, two of them with very long texts.'),
+      actions: [
+        'Bring the cards on the screen and compare the first one with the example under Expected behavior.',
+        'Find two sightings from the same day. Does the later one come first?',
+        'Inspect a time element in the browser, and compare its text and its dateTime with createdAt.',
+        'Make one text in the given data five times as long. Can you still read all of it?',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-try-again',
+    questionId: 'react-feed-card-grid',
+    priority: 80,
+    matches: (snapshot) =>
+      snapshot.passCount > 0 &&
+      anyFailingTestNameIncludes(snapshot, ['sends one more request']),
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-try-again',
+      title: 'Follow one click on Try again',
+      why: buildProgressAwareWhy(snapshot, 'This check lets two requests fail. It clicks Try again after each failure, reads the page while the next request runs, and reads it again when the cards are there.'),
+      actions: [
+        'Click Try again and look at the page before the answer comes: which messages are there, which are not, and what tells a screen reader about the new one?',
+        'Set failures to 2 in src/api.ts and click Try again after each failure. Does the second one look like the first one?',
+        'Compare the messages and the number of requests before a click, right after it and when the cards are there.',
+      ],
+      confidence: 0.78,
+    }),
+  },
+  {
+    ruleId: 'react-feed-card-grid-default',
+    questionId: 'react-feed-card-grid',
+    priority: 40,
+    matches: () => true,
+    buildHint: (snapshot) => ({
+      ruleId: 'react-feed-card-grid-default',
+      title: 'Start with the local cards',
+      why: buildProgressAwareWhy(snapshot, 'The checks look for elements with the classes card and card-text. The two layout checks can already pass with the local sightings; the other three need the server.'),
+      actions: [
+        'Finish step 1 first: six cards in the preview, then the layout.',
+        'Then go on to step 2, and run the preview again to see the first request fail.',
+      ],
+      confidence: 0.7,
+    }),
+  },
 ];
 
 function buildSnapshot(input: {

@@ -149,6 +149,7 @@ export const PREMIUM_QUESTION_ROUTES: readonly string[] = [
   "/react/coding/react-endpoint-slider-comments-votes",
   "/react/coding/react-event-log-design-spec",
   "/react/coding/react-feature-flag-component",
+  "/react/coding/react-feed-card-grid",
   "/react/coding/react-file-explorer",
   "/react/coding/react-file-upload-dropzone-progress",
   "/react/coding/react-files-table-select-all",

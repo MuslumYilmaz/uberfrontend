@@ -134,6 +134,7 @@ const FULLY_CHECKED: Array<[Framework, string, 'premium'?]> = [
   ['react', 'react-ai-assistant-three-changes', 'premium'],
   ['react', 'react-feature-flag-component', 'premium'],
   ['react', 'react-four-pull-requests-review', 'premium'],
+  ['react', 'react-feed-card-grid', 'premium'],
 ];
 const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-todo-list', fixture: 'react-todo-wrong.tsx', fails: ['todo-toggle', 'todo-remove', 'todo-clear-completed'] },
@@ -1536,6 +1537,24 @@ const WRONG_SOLUTIONS: WrongCase[] = [
   { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-due-dates-taken-out.tsx', fails: ['four-pulls-both-orders'] },
   { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-puts-back-the-first-list.tsx', fails: ['four-pulls-both-orders', 'four-pulls-borrowing', 'four-pulls-only-borrowable'] },
   { framework: 'react', id: 'react-four-pull-requests-review', premium: true, fixture: 'react-four-pull-requests-box-remembers-its-tools.tsx', fails: ['four-pulls-only-borrowable'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-step-1-only.tsx', file: 'src/Feed.tsx', fails: ['feed-cards', 'feed-waiting', 'feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-local-data-after-the-request.tsx', file: 'src/Feed.tsx', fails: ['feed-cards', 'feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-sorted-by-the-day-only.tsx', file: 'src/Feed.tsx', fails: ['feed-cards'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-time-element-without-datetime.tsx', file: 'src/Feed.tsx', fails: ['feed-cards'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-texts-of-three-lines.tsx', file: 'src/Feed.tsx', fails: ['feed-cards'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-uneven-heights.tsx', file: 'src/Feed.tsx', fails: ['feed-wide'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-the-list-item-stretches-and-the-card-does-not.tsx', file: 'src/Feed.tsx', fails: ['feed-wide'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-one-height-for-all-cards.tsx', file: 'src/Feed.tsx', fails: ['feed-wide'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-css-columns.tsx', file: 'src/Feed.tsx', fails: ['feed-wide'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-three-columns-on-a-phone.tsx', file: 'src/Feed.tsx', fails: ['feed-phone'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-a-phone-scrolls-sideways.tsx', file: 'src/Feed.tsx', fails: ['feed-phone'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-local-cards-while-the-request-runs.tsx', file: 'src/Feed.tsx', fails: ['feed-waiting', 'feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-stuck-in-the-waiting-state.tsx', file: 'src/Feed.tsx', fails: ['feed-waiting', 'feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-asks-again-by-itself-after-a-moment.tsx', file: 'src/Feed.tsx', fails: ['feed-waiting'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-messages-that-nobody-announces.tsx', file: 'src/Feed.tsx', fails: ['feed-waiting', 'feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-the-old-error-beside-the-waiting-message.tsx', file: 'src/Feed.tsx', fails: ['feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-the-second-failure-is-swallowed.tsx', file: 'src/Feed.tsx', fails: ['feed-try-again'] },
+  { framework: 'react', id: 'react-feed-card-grid', premium: true, fixture: 'react-feed-card-grid-two-requests-for-one-click.tsx', file: 'src/Feed.tsx', fails: ['feed-try-again'] },
 ];
 
 const catalogs = new Map<Framework, Array<{ id: string; frameworkTests?: Array<{ id: string; name: string }> }>>();

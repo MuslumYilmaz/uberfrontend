@@ -9923,6 +9923,32 @@
     "assetRef": "questions/react/coding.json#react-feature-flag-component"
   },
   {
+    "id": "react-feed-card-grid",
+    "family": "question",
+    "title": "Feed Card Grid: Local Data First, Then an API",
+    "route": "/react/coding/react-feed-card-grid",
+    "tech": "react",
+    "difficulty": "easy",
+    "summary": "Show a feed as a grid of cards in React and TypeScript, in 20 minutes. Local data comes first, then an API takes its place, with loading and error states.",
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "grid",
+      "responsive",
+      "effects",
+      "async",
+      "api-calls",
+      "loading-states",
+      "error-handling"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 20,
+    "updatedAt": "2026-12-23",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/coding.json#react-feed-card-grid"
+  },
+  {
     "id": "react-file-explorer",
     "family": "question",
     "title": "File Explorer Tree with Keyboard Navigation",

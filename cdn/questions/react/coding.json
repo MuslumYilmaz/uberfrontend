@@ -65902,5 +65902,721 @@
         ]
       }
     ]
+  },
+  {
+    "id": "react-feed-card-grid",
+    "title": "Feed Card Grid: Local Data First, Then an API",
+    "type": "coding",
+    "technology": "react",
+    "difficulty": "easy",
+    "importance": 4,
+    "estimatedMinutes": 20,
+    "tags": [
+      "react",
+      "typescript",
+      "components",
+      "grid",
+      "responsive",
+      "effects",
+      "async",
+      "api-calls",
+      "loading-states",
+      "error-handling"
+    ],
+    "description": {
+      "summary": "The members of a bird club write down which birds they see. Show these sightings as a grid of cards, in React and TypeScript. You have 20 minutes, reading included. In step 1 the sightings come from a file. In step 2 they come from an API that takes about a second and can fail.",
+      "specs": {
+        "requirements": [
+          "Write the feed in `src/Feed.tsx` and its layout at the end of `src/App.css`. The other files are given, and you may add more.",
+          "The cards: each sighting is one element with the class `card`. It shows the whole text in an element with the class `card-text`, the id, and the time in a `<time>` element: `formatTime(createdAt)` is its text and `createdAt` its `dateTime`. The newest sighting comes first.",
+          "Step 1, the grid: show the six `localSightings` from `src/sightings.ts`. On a wide screen the cards stand in three columns and two rows, read from left to right. On a phone they stand in one column, and nothing scrolls sideways. The cards in a row have the same height, and every text stays inside its card, however long it is.",
+          "Step 2, the API: show the sightings from `fetchSightings()` in `src/api.ts` instead. Send one request when the page loads and one for each click on `Try again`. While a request runs, show `Loading sightings`, no cards and no error. When a request fails, show `Could not load sightings`, a button `Try again` and no cards. When the message changes, a screen reader announces the new one."
+        ],
+        "expectedBehavior": [
+          "The first request of every run fails, so every run shows all states: `Loading sightings`, then `Could not load sightings` with `Try again`, and after a click `Loading sightings` again and then six cards. The line under the feed then says `Requests: 2`.",
+          "The server has other sightings than the file. After step 2 the first card shows `A stork flew over the village at first light.`, `S-232` and `3 May, 06:10`."
+        ],
+        "implementationNotes": [
+          "The layout is checked on pages 1280 px and 375 px wide. In between it is up to you. The preview starts narrow: to see the wide layout, hide the description and drag the edge of the editor.",
+          "The two layout checks can pass after step 1 already. Some checks change the server: it sends other sightings with longer texts, its first request works, or its second one fails too.",
+          "The preview runs React 18 without StrictMode and loads only the styles in `src/App.css`."
+        ],
+        "techFocus": [
+          "Splitting a feed into components",
+          "A card grid for wide screens and phones",
+          "Loading, failed and ready states of a request",
+          "Trying again after a failure"
+        ]
+      }
+    },
+    "solutionBlock": {
+      "overview": "`Feed` knows where the request stands, `SightingGrid` puts any list of sightings in order, and `SightingCard` shows one of them. Grid and card get their data as props, so step 2 changes `Feed` and leaves both as they are. The request has one state at a time, loading, failed or ready, so an old error cannot stay beside a new request. The layout is one CSS grid: one column, and three equal ones from 720 px.",
+      "approaches": [
+        {
+          "title": "The request in one component, the cards in others",
+          "prose": "1. Minutes 0 to 3: read the page and the given files. Name the parts you see: the request, the grid and the card.\n2. Minutes 3 to 10, step 1: write `SightingCard` for one sighting and `SightingGrid` for a list. Both get their data as props, and `Feed` passes the local sightings. The grid sorts a copy, because `sort` changes the array it is called on, and a prop belongs to the parent.\n3. The CSS starts with the phone: one column, and three equal ones from 720 px. The items of a CSS grid stretch to the height of their row, so the cards are equally high without a rule for it, and a longer text makes the whole row higher.\n4. Say this before you start step 2: \"The cards are done. They take a list and do not know where it comes from. Now I change only `Feed`: it asks the server, remembers where the request stands, and passes the list on when it is there.\" The interviewer then knows that the working part stays as it is.\n5. Minutes 10 to 17, step 2: the state is one value, `loading`, `failed` or `ready`, and only `ready` has sightings. The page is drawn from this value, so it can never show two states at once.\n6. The effect sends one request for each value of `attempt`. `Try again` goes back to `loading` and raises `attempt`, and the effect runs once more.\n7. Both messages stand in one `<div role=\"status\">` that stays on the page while its content changes. Screen readers announce such changes.\n8. Minutes 17 to 20: look at the page wide and narrow, click `Try again`, run the checks, and say what you left out, such as a test, a time limit for the request, or where the keyboard focus goes when the button disappears.\n\n**Follow-ups an interviewer asks**\n- What belongs in the effect's dependency list? Every value of the component that the effect reads. State setters can stay out, because they never change. `attempt` is there for another reason: the effect does not read it, but a new value means that it has to ask again.\n- What happens when the component goes away while the request runs? The cleanup sets `gone`, and the late answer is ignored. React 18 would ignore that update by itself. The flag matters when two requests overlap, because an old answer must not replace a newer one. With `fetch`, an `AbortController` can also end the request itself.\n- When is a custom hook worth it? When a second component needs the same states, or when you want to test the request without the cards. `useSightings()` would return the state and `tryAgain`. For one feed it only moves the code to another place.\n- How would you load the next page of the feed? The server has to say where the next page starts, for example with a cursor. Keep the cards you have, and give the next request a loading and a failed state of its own below them. The server then has to sort, because the browser knows only a part of the feed."
+        }
+      ],
+      "notes": {
+        "pitfalls": [
+          "Separate values for loading, error and sightings. Forget one of them in `Try again`, and the old error stays on the page.",
+          "A handler for `Try again` that only expects cards. The first failure is shown, but after a second one the loading message never goes away.",
+          "A fixed card height that fits the texts you see. The next longer text leaves its card.",
+          "An effect without a dependency list. It asks the server again after every render."
+        ]
+      }
+    },
+    "sdk": {
+      "asset": "assets/sb/react/question/react-feed-card-grid.v1.json",
+      "openFile": "/src/Feed.tsx",
+      "storageKey": "v2:ui:react:react-feed-card-grid"
+    },
+    "solutionAsset": "assets/sb/react/solution/react-feed-card-grid-solution.v1.json",
+    "decisionGraphAsset": "assets/questions/react/decision-graphs/react-feed-card-grid.v1.json",
+    "premiumPreview": {
+      "summary": "Show a feed as a grid of cards in React and TypeScript, in 20 minutes. Local data comes first, then an API takes its place, with loading and error states.",
+      "learningOutcomes": [
+        "Split a feed so that a new data source leaves the cards as they are.",
+        "Lay out a card grid that works on a wide screen and on a phone.",
+        "Show loading, error and loaded states one at a time, and let the reader try again.",
+        "Plan 20 minutes, and say out loud what each step changes."
+      ],
+      "unlockDescription": "Premium unlocks the runnable workspace, behavioral checks, implementation walkthrough, and edge-case discussion."
+    },
+    "access": "premium",
+    "updatedAt": "2026-12-23",
+    "seo": {
+      "title": "React Feed Card Grid in TypeScript: Local Data, Then an API",
+      "description": "Practice a 20-minute React and TypeScript exercise: show a feed as a grid of cards, first from local data, then from an API with loading and error states."
+    },
+    "frameworkTests": [
+      {
+        "id": "feed-cards",
+        "name": "Shows the sightings as cards, newest first, each with its whole text, its id and its time",
+        "viewport": {
+          "width": 375,
+          "height": 800
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "bird-club-server": "{\"failures\":0,\"delay\":50,\"sightings\":[{\"id\":\"S-318\",\"createdAt\":\"2026-06-01T18:25:00.000Z\",\"text\":\"A redstart sings on the barn roof.\"},{\"id\":\"S-304\",\"createdAt\":\"2026-06-01T21:10:00.000Z\",\"text\":\"The barn owls behind the mill have three chicks. We watched from the lane between nine and ten in the evening, and the parents came in eleven times, mostly with voles and once with a small frog. The oldest chick already walks along the beam and stretches its wings, while the youngest stays at the back and waits until the others have eaten. If you want to see them, stand by the gate, keep dogs on a lead and use no lights, because the birds stop coming as soon as someone shines a torch at the opening. The farmer leaves the gate open until eleven and asks everybody to close it on the way out, because the sheep are in the lower field this week. There is room for about ten people on the lane, and the bench by the ditch is a good place for anyone who cannot stand for long. We were six on Monday and stayed until it was too dark to see the opening. If the weather holds, the chicks will leave the mill in about three weeks, and we would like to have somebody there every evening until then.\"},{\"id\":\"S-321\",\"createdAt\":\"2026-05-28T04:50:00.000Z\",\"text\":\"One quail called from the barley.\"},{\"id\":\"S-312\",\"createdAt\":\"2026-05-31T05:30:00.000Z\",\"text\":\"A hobby hunted dragonflies over the pond.\"},{\"id\":\"S-309\",\"createdAt\":\"2026-06-02T07:05:00.000Z\",\"text\":\"Nine lapwings on the wet field.\"},{\"id\":\"S-326\",\"createdAt\":\"2026-05-30T09:40:00.000Z\",\"text\":\"I counted the nests in the sand martin wall today, and there are more than ever before. From the far bank of the river I saw 84 holes, and birds went in and out of at least 60 of them. The rain last week washed away the lower part of the wall on the left, so nobody should walk there, and the fence that the town put up last year lies in the water. Please tell the office if you see children on the wall. I will count again in two weeks and write down how many holes are still in use, and I would be glad about company. We meet at the ferry at half past eight, and the walk takes about forty minutes each way. Bring something to sit on, because the grass on the far bank is wet until noon. If it rains we wait for the next dry morning. In the past ten years the wall had 31 holes in the worst summer and 72 in the best one, so this year is already a record, and the first young birds are not even out yet. The man at the ferry says that he has seen a falcon over the river twice this week, always around noon, and that the martins leave the wall all at once when it comes. I have not seen it myself. If you have a telescope, please bring it, because the holes near the top are hard to tell from shadows with binoculars alone. I also need someone who writes the numbers down while I count, since I lost my place twice today and had to start again.\"}]}"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".card time",
+            "text": "2 Jun, 07:05",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 6
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card time",
+            "index": 0,
+            "attribute": "datetime",
+            "expected": "2026-06-02T07:05:00.000Z"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card time",
+            "index": 0,
+            "text": "2 Jun, 07:05",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 0,
+            "text": "S-309",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 0,
+            "text": "Nine lapwings on the wet field.",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card time",
+            "index": 1,
+            "attribute": "datetime",
+            "expected": "2026-06-01T21:10:00.000Z"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card time",
+            "index": 1,
+            "text": "1 Jun, 21:10",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 1,
+            "text": "S-304",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 1,
+            "text": "The barn owls behind the mill have three chicks.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 1,
+            "text": "like to have somebody there every evening until then.",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card time",
+            "index": 2,
+            "attribute": "datetime",
+            "expected": "2026-06-01T18:25:00.000Z"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card time",
+            "index": 2,
+            "text": "1 Jun, 18:25",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 2,
+            "text": "S-318",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 2,
+            "text": "A redstart sings on the barn roof.",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card time",
+            "index": 3,
+            "attribute": "datetime",
+            "expected": "2026-05-31T05:30:00.000Z"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card time",
+            "index": 3,
+            "text": "31 May, 05:30",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 3,
+            "text": "S-312",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 3,
+            "text": "A hobby hunted dragonflies over the pond.",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card time",
+            "index": 4,
+            "attribute": "datetime",
+            "expected": "2026-05-30T09:40:00.000Z"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card time",
+            "index": 4,
+            "text": "30 May, 09:40",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 4,
+            "text": "S-326",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 4,
+            "text": "I counted the nests in the sand martin wall",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 4,
+            "text": "my place twice today and had to start again.",
+            "match": "contains"
+          },
+          {
+            "type": "expectAttribute",
+            "selector": ".card time",
+            "index": 5,
+            "attribute": "datetime",
+            "expected": "2026-05-28T04:50:00.000Z"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card time",
+            "index": 5,
+            "text": "28 May, 04:50",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 5,
+            "text": "S-321",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card-text",
+            "index": 5,
+            "text": "One quail called from the barley.",
+            "match": "contains"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".card",
+            "index": 4,
+            "property": "height",
+            "atLeast": 300
+          }
+        ]
+      },
+      {
+        "id": "feed-wide",
+        "name": "On a wide screen: three columns, two rows, the same height in a row, and every text inside its card",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "bird-club-server": "{\"failures\":0,\"delay\":50,\"sightings\":[{\"id\":\"S-318\",\"createdAt\":\"2026-06-01T18:25:00.000Z\",\"text\":\"A redstart sings on the barn roof.\"},{\"id\":\"S-304\",\"createdAt\":\"2026-06-01T21:10:00.000Z\",\"text\":\"The barn owls behind the mill have three chicks. We watched from the lane between nine and ten in the evening, and the parents came in eleven times, mostly with voles and once with a small frog. The oldest chick already walks along the beam and stretches its wings, while the youngest stays at the back and waits until the others have eaten. If you want to see them, stand by the gate, keep dogs on a lead and use no lights, because the birds stop coming as soon as someone shines a torch at the opening. The farmer leaves the gate open until eleven and asks everybody to close it on the way out, because the sheep are in the lower field this week. There is room for about ten people on the lane, and the bench by the ditch is a good place for anyone who cannot stand for long. We were six on Monday and stayed until it was too dark to see the opening. If the weather holds, the chicks will leave the mill in about three weeks, and we would like to have somebody there every evening until then.\"},{\"id\":\"S-321\",\"createdAt\":\"2026-05-28T04:50:00.000Z\",\"text\":\"One quail called from the barley.\"},{\"id\":\"S-312\",\"createdAt\":\"2026-05-31T05:30:00.000Z\",\"text\":\"A hobby hunted dragonflies over the pond.\"},{\"id\":\"S-309\",\"createdAt\":\"2026-06-02T07:05:00.000Z\",\"text\":\"Nine lapwings on the wet field.\"},{\"id\":\"S-326\",\"createdAt\":\"2026-05-30T09:40:00.000Z\",\"text\":\"I counted the nests in the sand martin wall today, and there are more than ever before. From the far bank of the river I saw 84 holes, and birds went in and out of at least 60 of them. The rain last week washed away the lower part of the wall on the left, so nobody should walk there, and the fence that the town put up last year lies in the water. Please tell the office if you see children on the wall. I will count again in two weeks and write down how many holes are still in use, and I would be glad about company. We meet at the ferry at half past eight, and the walk takes about forty minutes each way. Bring something to sit on, because the grass on the far bank is wet until noon. If it rains we wait for the next dry morning. In the past ten years the wall had 31 holes in the worst summer and 72 in the best one, so this year is already a record, and the first young birds are not even out yet. The man at the ferry says that he has seen a falcon over the river twice this week, always around noon, and that the martins leave the wall all at once when it comes. I have not seen it myself. If you have a telescope, please bring it, because the holes near the top are hard to tell from shadows with binoculars alone. I also need someone who writes the numbers down while I count, since I lost my place twice today and had to start again.\"}]}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card-text",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectLayout",
+            "selector": ".card",
+            "columns": 3,
+            "rows": 2
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "right",
+            "than": {
+              "selector": ".card"
+            },
+            "atLeast": 0,
+            "atMost": 120
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 3,
+            "side": "below",
+            "than": {
+              "selector": ".card"
+            },
+            "atLeast": 0,
+            "atMost": 120
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 3,
+            "side": "above",
+            "than": {
+              "selector": ".requests"
+            },
+            "atLeast": 0,
+            "atMost": 240
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 4,
+            "side": "above",
+            "than": {
+              "selector": ".requests"
+            },
+            "atLeast": 0,
+            "atMost": 240
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 5,
+            "side": "above",
+            "than": {
+              "selector": ".requests"
+            },
+            "atLeast": 0,
+            "atMost": 240
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card-text",
+            "index": 4,
+            "side": "above",
+            "than": {
+              "selector": ".requests"
+            },
+            "atLeast": 0
+          }
+        ]
+      },
+      {
+        "id": "feed-phone",
+        "name": "On a phone: one column, and nothing scrolls sideways",
+        "viewport": {
+          "width": 375,
+          "height": 800
+        },
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "bird-club-server": "{\"failures\":0,\"delay\":50}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card-text",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectLayout",
+            "selector": ".card",
+            "columns": 1,
+            "rows": 6
+          },
+          {
+            "type": "expectPlaced",
+            "selector": ".card",
+            "index": 1,
+            "side": "below",
+            "than": {
+              "selector": ".card"
+            },
+            "atLeast": 0
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": "html"
+          }
+        ]
+      },
+      {
+        "id": "feed-waiting",
+        "name": "Sends one request at the start, shows that it is loading, announces that it failed, and offers to try again",
+        "steps": [
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Loading sightings"
+            },
+            "text": "Loading sightings",
+            "match": "contains",
+            "timeoutMs": 700
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "match": "equals",
+            "timeoutMs": 500
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "text": "Could not load sightings",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Loading sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "expectLiveRegion",
+            "by": {
+              "text": "Could not load sightings"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Try again"
+            },
+            "count": 1
+          },
+          {
+            "type": "wait",
+            "durationMs": 1000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 1",
+            "match": "equals",
+            "timeoutMs": 500
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "text": "Could not load sightings",
+            "match": "contains",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "button",
+              "name": "Try again"
+            },
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "feed-try-again",
+        "name": "Every click on Try again sends one more request, announces the loading message without the old error, and then shows the cards or a new failure",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "bird-club-server": "{\"failures\":2}"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Try again"
+            },
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Try again"
+            }
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Loading sightings"
+            },
+            "text": "Loading sightings",
+            "match": "contains",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectLiveRegion",
+            "by": {
+              "text": "Loading sightings"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 2",
+            "match": "equals",
+            "timeoutMs": 500
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "text": "Could not load sightings",
+            "match": "contains",
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Loading sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "role": "button",
+              "name": "Try again"
+            },
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Try again"
+            }
+          },
+          {
+            "type": "waitForText",
+            "by": {
+              "text": "Loading sightings"
+            },
+            "text": "Loading sightings",
+            "match": "contains",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectLiveRegion",
+            "by": {
+              "text": "Loading sightings"
+            }
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 0
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 3",
+            "match": "equals",
+            "timeoutMs": 500
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".card",
+            "count": 6,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Loading sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "text": "Could not load sightings"
+            },
+            "count": 0
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 0,
+            "text": "A stork flew over the village at first light.",
+            "match": "contains"
+          },
+          {
+            "type": "expectText",
+            "selector": ".card",
+            "index": 5,
+            "text": "Six swifts are back above the market square.",
+            "match": "contains"
+          },
+          {
+            "type": "wait",
+            "durationMs": 500
+          },
+          {
+            "type": "waitForText",
+            "selector": ".requests",
+            "text": "Requests: 3",
+            "match": "equals",
+            "timeoutMs": 500
+          },
+          {
+            "type": "expectCount",
+            "selector": ".card",
+            "count": 6
+          }
+        ]
+      }
+    ]
   }
 ]

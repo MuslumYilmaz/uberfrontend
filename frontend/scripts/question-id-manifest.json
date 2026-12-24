@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T04:18:01.066Z",
+  "generatedAt": "2026-12-24T04:18:03.634Z",
   "entries": [
     {
       "tech": "angular",
@@ -2754,6 +2754,12 @@
       "tech": "react",
       "kind": "coding",
       "id": "react-feature-flag-component",
+      "file": "react/coding.json"
+    },
+    {
+      "tech": "react",
+      "kind": "coding",
+      "id": "react-feed-card-grid",
       "file": "react/coding.json"
     },
     {

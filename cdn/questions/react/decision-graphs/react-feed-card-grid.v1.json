@@ -1,0 +1,97 @@
+{
+  "questionId": "react-feed-card-grid",
+  "version": 1,
+  "defaultKey": "approach1",
+  "variants": {
+    "approach1": {
+      "language": "typescript",
+      "code": "import React, { useEffect, useState } from 'react';\nimport { fetchSightings } from './api';\nimport { formatTime, type Sighting } from './sightings';\n\ntype FeedState =\n  | { status: 'loading' }\n  | { status: 'failed' }\n  | { status: 'ready'; sightings: Sighting[] };\n\n/** Gets the sightings and shows where the request stands. */\nexport function Feed() {\n  const [state, setState] = useState<FeedState>({ status: 'loading' });\n  const [attempt, setAttempt] = useState(1);\n\n  useEffect(() => {\n    let gone = false;\n    fetchSightings().then(\n      (sightings) => {\n        if (!gone) setState({ status: 'ready', sightings });\n      },\n      () => {\n        if (!gone) setState({ status: 'failed' });\n      },\n    );\n    return () => {\n      gone = true;\n    };\n  }, [attempt]);\n\n  function tryAgain() {\n    setState({ status: 'loading' });\n    setAttempt(attempt + 1);\n  }\n\n  return (\n    <section aria-label=\"Sightings\">\n      <div role=\"status\">\n        {state.status === 'loading' && <p>Loading sightings</p>}\n        {state.status === 'failed' && <p>Could not load sightings</p>}\n      </div>\n      {state.status === 'failed' && (\n        <button type=\"button\" onClick={tryAgain}>\n          Try again\n        </button>\n      )}\n      {state.status === 'ready' && <SightingGrid sightings={state.sightings} />}\n    </section>\n  );\n}\n\n/** Any list of sightings as cards, newest first. It does not know where they come from. */\nfunction SightingGrid({ sightings }: { sightings: Sighting[] }) {\n  const newestFirst = [...sightings].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));\n\n  return (\n    <ul className=\"sighting-grid\">\n      {newestFirst.map((sighting) => (\n        <SightingCard key={sighting.id} sighting={sighting} />\n      ))}\n    </ul>\n  );\n}\n\nfunction SightingCard({ sighting }: { sighting: Sighting }) {\n  return (\n    <li className=\"card\">\n      <p className=\"card-text\">{sighting.text}</p>\n      <p className=\"card-meta\">\n        <span>{sighting.id}</span>\n        <time dateTime={sighting.createdAt}>{formatTime(sighting.createdAt)}</time>\n      </p>\n    </li>\n  );\n}\n",
+      "nodes": [
+        {
+          "id": "n1-one-state",
+          "title": "One value says where the request stands",
+          "anchor": {
+            "lineStart": 5,
+            "lineEnd": 8,
+            "snippet": "type FeedState =\n  | { status: 'loading' }\n  | { status: 'failed' }\n  | { status: 'ready'; sightings: Sighting[] };"
+          },
+          "why": "The request is in one state at a time, and only the ready state has sightings. A page drawn from this value cannot show an old error beside a running request.",
+          "alternative": "Three separate values for loading, error and sightings.",
+          "tradeoff": "They are quicker to type, but every place that changes one of them has to remember the other two."
+        },
+        {
+          "id": "n2-late-answer",
+          "title": "A late answer changes nothing",
+          "anchor": {
+            "lineStart": 26,
+            "lineEnd": 26,
+            "snippet": "gone = true;"
+          },
+          "why": "React calls this cleanup when the component goes away and before the effect runs again. Both handlers look at the flag before they change the state.",
+          "alternative": "Leave the flag out, because React 18 ignores updates of a component that is gone.",
+          "tradeoff": "That is enough for this page. When two requests can overlap, the older answer may arrive last and replace the newer one."
+        },
+        {
+          "id": "n3-attempt",
+          "title": "A new attempt is a new request",
+          "anchor": {
+            "lineStart": 28,
+            "lineEnd": 28,
+            "snippet": "}, [attempt]);"
+          },
+          "why": "The effect runs after the first render and again when `attempt` changes. That makes one request per load and one per click.",
+          "alternative": "Write one load function, and call it from the effect and from the button.",
+          "tradeoff": "It needs no counter, but the cleanup of the effect then does not reach a request that the button started."
+        },
+        {
+          "id": "n4-try-again",
+          "title": "Try again goes back to the start",
+          "anchor": {
+            "lineStart": 31,
+            "lineEnd": 32,
+            "snippet": "setState({ status: 'loading' });\n    setAttempt(attempt + 1);"
+          },
+          "why": "React puts both updates into one render. The error is gone and the loading message is there before the server has answered.",
+          "alternative": "Set the loading state at the top of the effect.",
+          "tradeoff": "Then no caller can forget it, but React renders once more with the old state before the effect runs."
+        },
+        {
+          "id": "n5-announce",
+          "title": "The region stays and its content changes",
+          "anchor": {
+            "lineStart": 37,
+            "lineEnd": 37,
+            "snippet": "<div role=\"status\">"
+          },
+          "why": "Screen readers announce changes inside a live region that is already on the page. This one is there from the first render on, and only its content changes.",
+          "alternative": "Put `role=\"status\"` or `role=\"alert\"` on each message.",
+          "tradeoff": "That is shorter, and an alert is read at once, but some screen readers skip a status region that appears together with its text."
+        },
+        {
+          "id": "n6-a-list-as-a-prop",
+          "title": "The cards get a list and nothing else",
+          "anchor": {
+            "lineStart": 46,
+            "lineEnd": 46,
+            "snippet": "{state.status === 'ready' && <SightingGrid sightings={state.sightings} />}"
+          },
+          "why": "In step 1 the same grid got the local sightings. Step 2 changes what `Feed` passes on, and not one line of the grid or the card.",
+          "alternative": "Send the request inside the grid component.",
+          "tradeoff": "That is one component less, but the grid can then show only this one feed, and a test of the cards needs the API."
+        },
+        {
+          "id": "n7-sort-a-copy",
+          "title": "Sorted in one place, on a copy",
+          "anchor": {
+            "lineStart": 53,
+            "lineEnd": 53,
+            "snippet": "const newestFirst = [...sightings].sort("
+          },
+          "why": "Local and server sightings get the same order from the same line. The copy leaves the array of the parent as it was.",
+          "alternative": "Sort once, when the answer arrives.",
+          "tradeoff": "It sorts less often, but every new source has to remember it."
+        }
+      ]
+    }
+  }
+}

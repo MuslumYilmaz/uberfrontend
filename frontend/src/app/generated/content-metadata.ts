@@ -1540,8 +1540,8 @@ export const TAG_REGISTRY = {
 };
 
 export const SHOWCASE_STATS = {
-  "totalQuestions": 686,
-  "premiumPracticeCount": 276,
+  "totalQuestions": 687,
+  "premiumPracticeCount": 277,
   "companyCounts": {
     "agoda": {
       "all": 14,

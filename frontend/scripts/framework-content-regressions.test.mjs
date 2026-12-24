@@ -173,7 +173,7 @@ function assertFrameworkCssFormatting() {
       canonicalRoot: path.join(repoRoot, 'cdn', 'sb'),
       mirrorRoot: path.join(repoRoot, 'frontend', 'src', 'assets', 'sb'),
     }),
-    { assets: 349, cssSources: 421, changedAssets: 0, changedCssSources: 0 },
+    { assets: 351, cssSources: 423, changedAssets: 0, changedCssSources: 0 },
     'The full framework CSS corpus must stay canonical and exactly mirrored'
   );
 }
@@ -6789,6 +6789,7 @@ assert.equal(fileCode(changesSolution, 'src/api.ts'), fileCode(changesStarter, '
 for (const [id, solvedIn] of [
   ['react-feature-flag-component', ['src/flags.tsx']],
   ['react-four-pull-requests-review', ['src/ToolList.test.tsx', 'src/ToolList.tsx', 'src/borrowing.test.ts', 'src/borrowing.ts']],
+  ['react-feed-card-grid', ['src/App.css', 'src/Feed.tsx']],
 ]) {
   const question = json('cdn/questions/react/coding.json').find((entry) => entry.id === id);
   assert.ok(question, id);
