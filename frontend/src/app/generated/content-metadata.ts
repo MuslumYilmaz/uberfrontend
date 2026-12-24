@@ -1551,8 +1551,8 @@ export const SHOWCASE_STATS = {
       "debug": 0
     },
     "airbnb": {
-      "all": 6,
-      "coding": 3,
+      "all": 7,
+      "coding": 4,
       "trivia": 2,
       "system": 1,
       "debug": 0

@@ -700,7 +700,7 @@
           "open": true,
           "unlockable": false,
           "practice": {
-            "route": "/react/coding/react-tictactoe",
+            "route": "/react/coding/react-shuffle-and-deal-cards",
             "access": "premium"
           },
           "answerGuide": null

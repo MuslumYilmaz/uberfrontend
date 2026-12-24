@@ -1100,14 +1100,14 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
             value: 'One started coding before naming the state and the events, and was rejected in October 2025. One ran out of time in both coding rounds of a 2024 loop. One whose March 2024 screen was a debugging task was told it took too long.',
           },
         ],
-        practiceLink: { label: 'Rehearse a turn-based game in React (Premium)', path: '/react/coding/react-tictactoe' },
+        practiceLink: { label: 'Rehearse the card game in React (Premium)', path: '/react/coding/react-shuffle-and-deal-cards' },
         processLink: { label: 'See the UI coding row in the reported process', fragment: 'airbnb-interview-process-1-stage-coding-ui-or-react' },
       },
     ],
     prepSteps: {
       kicker: 'How to prepare with this grouping',
       title: 'One item for each reported round',
-      intro: 'Free items first, for the rounds a free task fits; then two Premium items, a small game for the UI coding round, where the open card game sits, and a design case built from a mock.',
+      intro: 'Free items first, for the rounds a free task fits; then two Premium items, the open card game as an exercise with checks and a design case built from a mock.',
       steps: [
         {
           label: 'React autocomplete search',
@@ -1140,10 +1140,10 @@ export const COMPANY_EDITORIAL_NOTES: Readonly<Record<string, CompanyEditorialNo
           why: 'Accounts disagree on algorithms, and two 2025 candidates got a LeetCode-hard problem.',
         },
         {
-          label: 'React tic-tac-toe',
-          path: '/react/coding/react-tictactoe',
+          label: 'Deck of cards: shuffle and deal five',
+          path: '/react/coding/react-shuffle-and-deal-cards',
           access: 'premium',
-          why: 'A turn-based game kept in React state, the nearest task in our library to the card game; our pick, not a reported Airbnb task.',
+          why: 'Our version of the open question: a deck, a shuffle, a hand that goes on from the start, and a hand size you can change.',
         },
         {
           label: 'UI component and state design from a mock',

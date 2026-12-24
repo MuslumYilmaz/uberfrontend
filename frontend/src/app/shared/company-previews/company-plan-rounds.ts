@@ -222,6 +222,8 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
         ],
       },
     ],
+    // One of the card game's seven accounts had it in the screen; the exercise still stands under the UI round only.
+    reportRounds: { 'react-shuffle-and-deal-cards': ['coding-ui-or-react'] },
   },
   airwallex: {
     variants: [

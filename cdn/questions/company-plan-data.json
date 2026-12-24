@@ -4227,6 +4227,18 @@
       ],
       "family": "shopping-cart"
     },
+    "react-shuffle-and-deal-cards": {
+      "id": "react-shuffle-and-deal-cards",
+      "title": "Deck of Cards: Shuffle and Deal Five",
+      "route": "/react/coding/react-shuffle-and-deal-cards",
+      "kind": "coding",
+      "tech": "react",
+      "access": "premium",
+      "minutes": 35,
+      "focus": [
+        "ui"
+      ]
+    },
     "react-snake-game": {
       "id": "react-snake-game",
       "title": "React Snake Game (Grid + Food + Collision)",
@@ -5750,17 +5762,21 @@
           ],
           "tasks": [
             {
+              "id": "react-shuffle-and-deal-cards",
+              "report": {
+                "publisher": "Candidate",
+                "date": "2025-10"
+              },
+              "rounds": [
+                "coding-ui-or-react"
+              ],
+              "lead": true
+            },
+            {
               "id": "react-autocomplete-search-starter",
               "lead": true,
               "rounds": [
                 "technical-screen"
-              ]
-            },
-            {
-              "id": "react-tictactoe",
-              "lead": true,
-              "rounds": [
-                "coding-ui-or-react"
               ]
             },
             {

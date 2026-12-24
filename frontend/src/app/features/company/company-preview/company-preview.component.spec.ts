@@ -786,7 +786,7 @@ describe('CompanyPreviewComponent', () => {
       await createComponent('airbnb', AIRBNB, AUTHORED_COMPANY_PREVIEWS, COMPANY_EDITORIAL_NOTES);
 
       expect(lockedSteps()).toContain(['React autocomplete search', false, false]);
-      expect(lockedSteps()).toContain(['React tic-tac-toe', true, true]);
+      expect(lockedSteps()).toContain(['Deck of cards: shuffle and deal five', true, true]);
       // A blurred step carries no link: the Premium page's address is not in the row.
       expect(host().querySelector('[data-testid="company-prep-steps"] li > div.company-locked a')).toBeNull();
       expect(host().querySelector('[data-testid="company-prep-steps"] li > div:not(.company-locked) a')).not.toBeNull();

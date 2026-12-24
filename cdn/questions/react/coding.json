@@ -70503,6 +70503,19 @@
       "css",
       "responsive"
     ],
+    "companies": [
+      "airbnb"
+    ],
+    "sources": [
+      {
+        "label": "Candidate: Airbnb senior frontend screen, October 2025",
+        "url": "https://frontendlead.com/discuss/t/airbnb-sse-frontend-screening/2710",
+        "company": "airbnb",
+        "publisher": "Candidate",
+        "date": "2025-10",
+        "note": "One self-reported senior frontend screen asked for a card draw game: make a deck of 52 cards, shuffle it, always draw five from the top and go on from the start at the end. The interviewer wanted both numbers easy to change. The tables, wording and checks are ours."
+      }
+    ],
     "description": {
       "summary": "Write a card table in React and TypeScript: build a deck of cards, shuffle it and deal hands from the top. The page shows three tables with decks and hands of different sizes. Each table gets its deck and its hand size as props.",
       "specs": {

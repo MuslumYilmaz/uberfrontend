@@ -21877,7 +21877,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
               AIRBNB_AB4_COMMENT_2022,
               AIRBNB_GD_ONSITE_2016,
             ],
-            practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
+            practice: { label: 'Deck of cards: shuffle and deal five', path: '/react/coding/react-shuffle-and-deal-cards' },
           },
           {
             stage: 'Coding: JavaScript',
@@ -21974,7 +21974,7 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
           AIRBNB_FL_FULLSTACK_2024,
           AIRBNB_AB1_FE_2022,
         ],
-        practice: { label: 'React tic-tac-toe', path: '/react/coding/react-tictactoe' },
+        practice: { label: 'Deck of cards: shuffle and deal five', path: '/react/coding/react-shuffle-and-deal-cards' },
       },
       {
         id: 'chat-app-design',
