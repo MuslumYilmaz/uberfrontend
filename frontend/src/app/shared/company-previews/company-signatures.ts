@@ -18,6 +18,7 @@ export const COMPANY_SIGNATURES: Readonly<Record<string, string>> = {
   cloudflare: 'Orange Cloud Interview',
   crowdstrike: 'Take-home review',
   datadog: 'React live coding',
+  deel: 'Autocomplete take-home',
   disney: 'Code review',
   doordash: 'Slider screen, extended onsite',
   elevenlabs: 'Timed coding assessment',

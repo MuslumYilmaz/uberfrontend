@@ -24,7 +24,8 @@
       "walmart",
       "jpmorgan",
       "shopee",
-      "binance"
+      "binance",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -413,7 +414,9 @@
       "functions"
     ],
     "importance": 5,
-    "companies": [],
+    "companies": [
+      "deel"
+    ],
     "outputChallenge": {
       "language": "javascript",
       "runtime": "browser",
@@ -1063,7 +1066,8 @@
       "crowdstrike",
       "cloudflare",
       "rippling",
-      "visa"
+      "visa",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -3067,7 +3071,8 @@
       "meta",
       "apple",
       "spotify",
-      "walmart"
+      "walmart",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -6395,7 +6400,8 @@
     ],
     "importance": 4,
     "companies": [
-      "spotify"
+      "spotify",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -8384,7 +8390,8 @@
       "agoda",
       "shopee",
       "cloudflare",
-      "binance"
+      "binance",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -13768,7 +13775,8 @@
     ],
     "importance": 4,
     "companies": [
-      "apple"
+      "apple",
+      "deel"
     ],
     "answer": {
       "blocks": [
@@ -17516,7 +17524,8 @@
     ],
     "importance": 4,
     "companies": [
-      "visa"
+      "visa",
+      "deel"
     ],
     "answer": {
       "blocks": [

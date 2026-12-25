@@ -2291,4 +2291,67 @@ export const COMPANY_PLAN_ROUNDS: Readonly<Record<string, CompanyPlanCompany>> =
       },
     ],
   },
+  deel: {
+    variants: [
+      {
+        id: 'main',
+        title: 'Frontend and senior frontend engineers, 2022 to 2026',
+        reported: { levels: ['mid', 'senior'], who: 'candidates for frontend and senior frontend roles' },
+        rounds: [
+          {
+            id: 'recruiter-call',
+            stage: 'Recruiter call',
+            kinds: ['recruiter'],
+            note: 'About 30 minutes on your background, your reasons and your pay. Technical questions can come up this early.',
+          },
+          // Neither post says what the assessment asks, so no task is filed under it.
+          {
+            id: 'online-assessment',
+            stage: 'Online assessment',
+            kinds: ['other'],
+            note: 'For some candidates only. Two short posts mention it, and neither says what it asks.',
+          },
+          {
+            id: 'take-home',
+            stage: 'Take-home',
+            kinds: ['coding'],
+            note: 'An autocomplete in React and TypeScript: up to 90 minutes of work, sent back within 48 hours to seven days.',
+          },
+          {
+            id: 'technical-interview',
+            stage: 'Technical interview',
+            kinds: ['coding'],
+            note: 'About an hour, mostly on React and JavaScript. Some candidates also talked about their take-home.',
+            // The guides of this round; without the picks the plan files their tasks under the take-home.
+            picks: [
+              '/react/trivia/react-take-home-autocomplete-review-questions',
+              '/react/coding/react-debug-api-misuse',
+              '/react/coding/react-use-effect-once',
+              '/react/coding/react-implement-usememo-context',
+              '/react/coding/react-virtualized-list-recycling',
+              '/react/coding/react-cursor-list-infinite-scroll',
+            ],
+          },
+          {
+            id: 'engineering-manager-or-director',
+            stage: 'Engineering manager or director',
+            kinds: ['people'],
+            note: 'About 30 minutes on past work, motivation and pace. In four accounts it is the culture talk as well.',
+          },
+          {
+            id: 'culture-talk',
+            stage: 'Culture talk',
+            kinds: ['people'],
+            note: 'How you would act in a situation, the team and the values. For some it is part of the call before.',
+          },
+          {
+            id: 'offer',
+            stage: 'Offer',
+            kinds: ['outcome'],
+            note: 'One 2025 candidate had it two days after the last talk. Pay follows the country you live in.',
+          },
+        ],
+      },
+    ],
+  },
 };

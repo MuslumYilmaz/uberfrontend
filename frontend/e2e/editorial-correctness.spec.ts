@@ -143,6 +143,10 @@ const publicCopyCases = [
     expected: 'First the app in steps, then small React builds, then one admin screen',
   },
   {
+    path: '/companies/deel/preview',
+    expected: 'The take-home first, then your own code out loud, then React from memory',
+  },
+  {
     path: '/system-design',
     expected: 'Follow this four-step path when you are new to the bank',
   },

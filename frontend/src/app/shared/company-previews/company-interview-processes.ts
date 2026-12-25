@@ -5797,6 +5797,209 @@ const VISA_JUNIOR_2017: InterviewProcessSource = {
   outcome: 'no offer',
 }; // GD-JR-1
 
+// Deel, added 2026-12-25 from docs/references/company-questions/deel.md (record ids in the trailing comments: GD for
+// interview reviews, GH for take-home repos, D and C for forum posts, X for a republished account). The guide names no
+// source (sourceDisplay: 'year'): these constants feed the years, the counts and the checks, and no reporter, site or link
+// reaches the page. Every candidate account is labelled "Candidate"; reviews and take-home repos are cited, never linked.
+// The four repos were scanned for secrets, every commit and every file version, and none was found. Dates are the
+// interview month where an account gives it, else the month of the post; for a repo, the month it was created. Two posts
+// (D4, C1) only name an online assessment, and three (C2, C5, C6) only the offer.
+const DEEL_SOFTWARE_ENGINEER_2026: InterviewProcessSource = {
+  ...report(
+    'Candidate',
+    'https://prachub.com/interview-experiences/deel-software-engineer-interview-with-javascript-and-a-final-manager-call-27306',
+    '2026-09',
+  ),
+  role: 'Software Engineer',
+  outcome: 'no offer',
+}; // X1
+const DEEL_SENIOR_LAGOS_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW105311406.htm', '2026-08'),
+  role: 'Senior Frontend Engineer',
+  location: 'Nigeria',
+  outcome: 'accepted offer',
+}; // GD-SFE-1
+const DEEL_SENIOR_AUG_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW105296217.htm', '2026-08'),
+  role: 'Senior Frontend Software Engineer',
+  outcome: 'no offer',
+}; // GD-SFE-4
+const DEEL_RIO_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW103865171.htm', '2026-03'),
+  role: 'Frontend Engineer',
+  location: 'Brazil',
+  outcome: 'accepted offer',
+}; // GD-FE-1
+const DEEL_SAO_PAULO_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW103074814.htm', '2026-02'),
+  role: 'Front End Developer',
+  location: 'Brazil',
+  outcome: 'no offer',
+}; // GD-FED-1
+const DEEL_ASSESSMENT_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://leetcode.com/discuss/post/7580886/', '2026-02'),
+  role: 'Senior frontend engineer',
+  outcome: 'no offer',
+}; // D4
+const DEEL_OFFER_2026: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/deel-offer-eval-5jafo5eh', '2026-02'),
+  role: 'Full Stack Engineer',
+  location: 'India',
+}; // C2
+const DEEL_DEVELOPER_DEC_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW101710373.htm', '2025-12'),
+  role: 'Frontend Developer',
+  outcome: 'no offer',
+}; // GD-FD-1
+const DEEL_SENIOR_SEP_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW99942153.htm', '2025-09'),
+  role: 'Senior Front End Developer',
+  outcome: 'no offer',
+}; // GD-SFD-3
+const DEEL_FORUM_AUG_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522', '2025-08'),
+  role: 'Frontend engineer, middle level',
+}; // D2
+const DEEL_PORTO_ALEGRE_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW100198329.htm', '2025-07'),
+  role: 'Front End Developer',
+  location: 'Brazil',
+  outcome: 'accepted offer',
+}; // GD-FED-2
+const DEEL_GH_JUL_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/kylengn/deel-frontend-test', '2025-07'),
+  role: 'Frontend Engineer',
+}; // GH-2
+const DEEL_GH_JUN_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/RaphaelGuimaraes/deel-take-home', '2025-06'),
+  role: 'Frontend Engineer',
+}; // GH-3
+const DEEL_FRONTEND_MAY_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW98485750.htm', '2025-05'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-2
+const DEEL_LAGOS_2025: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW94352556.htm', '2025-01'),
+  role: 'Frontend Engineer',
+  location: 'Nigeria',
+  outcome: 'no offer',
+}; // GD-FE-3
+const DEEL_SENIOR_DEC_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW94985335.htm', '2024-12'),
+  role: 'Senior Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-SFE-2
+const DEEL_OFFER_DEC_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/deel-lowballed-offer-onsy0fqq', '2024-12'),
+  location: 'India',
+}; // C6
+const DEEL_FRONT_END_NOV_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW93420236.htm', '2024-11'),
+  role: 'Front End Developer',
+  outcome: 'no offer',
+}; // GD-FED-3
+const DEEL_FRONTEND_OCT_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW92748999.htm', '2024-10'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-4
+const DEEL_ASSESSMENT_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/deel-interview-c0mdugkh', '2024-10'),
+  location: 'India',
+}; // C1
+const DEEL_BRAZIL_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW100206137.htm', '2024-08'),
+  role: 'Frontend Developer',
+  location: 'Brazil',
+  outcome: 'accepted offer',
+}; // GD-FD-2
+const DEEL_FRONTEND_APR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW87704235.htm', '2024-04'),
+  role: 'Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-FE-6
+const DEEL_NEW_YORK_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW93173277.htm', '2024-04'),
+  role: 'Senior Frontend Developer',
+  location: 'United States',
+  outcome: 'no offer',
+}; // GD-SFD-1
+const DEEL_GH_APR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/syntaxPriest/deel_frontend_test', '2024-04'),
+  role: 'Frontend Engineer',
+}; // GH-4
+const DEEL_GH_MAR_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://github.com/Hombre2014/autocomplete', '2024-03'),
+  role: 'Frontend Engineer',
+}; // GH-1
+const DEEL_BENGALURU_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW98956605.htm', '2024-02'),
+  role: 'Frontend Developer',
+  location: 'India',
+  outcome: 'no offer',
+}; // GD-FD-3
+const DEEL_FRONT_END_JAN_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW83720330.htm', '2024-01'),
+  role: 'Front End Developer',
+  outcome: 'no offer',
+}; // GD-FED-4
+const DEEL_OFFER_JAN_2024: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.teamblind.com/post/to-deel-or-not-to-deel-w0paytlx', '2024-01'),
+}; // C5
+const DEEL_FRONTEND_DEC_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW83989994.htm', '2023-12'),
+  role: 'Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-FE-13
+const DEEL_FRONTEND_SEP_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW80681466.htm', '2023-09'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-8
+const DEEL_FRONTEND_JUL_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW89655158.htm', '2023-07'),
+  role: 'Frontend Engineer',
+  outcome: 'no offer',
+}; // GD-FE-5
+const DEEL_FRONTEND_APR_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW76741374.htm', '2023-04'),
+  role: 'Frontend Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-10
+const DEEL_BUENOS_AIRES_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW76030362.htm', '2023-04'),
+  role: 'Frontend Engineer',
+  location: 'Argentina',
+  outcome: 'accepted offer',
+}; // GD-FE-11
+const DEEL_FRONT_END_APR_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW76263995.htm', '2023-04'),
+  role: 'Front End Engineer',
+  outcome: 'accepted offer',
+}; // GD-FE-12
+const DEEL_SENIOR_JAN_2023: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW75971313.htm', '2023-01'),
+  role: 'Senior Frontend Developer',
+  outcome: 'no offer',
+}; // GD-SFD-4
+const DEEL_SENIOR_SEP_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW69067905.htm', '2022-09'),
+  role: 'Senior Frontend Developer',
+  outcome: 'accepted offer',
+}; // GD-SFD-2
+const DEEL_DEVELOPER_AUG_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW68592854.htm', '2022-08'),
+  role: 'Frontend Developer',
+  outcome: 'accepted offer',
+}; // GD-FD-5
+const DEEL_SAO_PAULO_2022: InterviewProcessSource = {
+  ...report('Candidate', 'https://www.glassdoor.com/Interview/Deel-Interview-E3728271-RVW58006275.htm', '2022-01'),
+  role: 'Frontend Developer',
+  location: 'Brazil',
+  outcome: 'no offer',
+}; // GD-FD-4
+
 export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyInterviewProcess>> = {
   amazon: {
     title: 'Amazon Front End Engineer interview process',
@@ -27291,6 +27494,398 @@ export const COMPANY_INTERVIEW_PROCESSES: Readonly<Record<string, CompanyIntervi
         sources: [VISA_FRONT_END_JUN_2023],
         answerCheck: 'You name one change you would make, who it would help and what you would ask before you made it.',
       }, // record row B8
+    ],
+  },
+  deel: {
+    summary:
+      'Deel does not publish how it interviews engineers. Most accounts from 2022 to 2026 show the same outline: a recruiter call, a take-home, a technical interview of about an hour, and a talk with a manager or director. The culture talk is that same call in some accounts and one of its own in others.',
+    caveat:
+      'The order changes: one 2026 candidate began with the hiring manager, and another met a director in the third of five stages. For the online assessment, two short posts are all we have. Ask your recruiter which of these steps are in your own process.',
+    checkedAt: '2026-12-25',
+    sourceDisplay: 'year',
+    variants: [
+      {
+        title: 'Frontend and senior frontend engineers, 2022 to 2026',
+        note:
+          'Accounts with and without "senior" in the title show the same steps, and none is from a staff engineer. Of the 24 candidates who give a length, 17 say two or three weeks; the shortest process took three days and the longest four weeks. Seven of the thirteen who name a place are in Latin America.',
+        stages: [
+          {
+            stage: 'Recruiter call',
+            format:
+              'About 30 minutes on your background, your reasons and your pay. Technical questions can come up this early: one candidate was asked how React renders components, another about TypeScript, and that one says the answers were scored with AI.',
+            appliesTo: 'Both titles; in 2026 one senior candidate met the hiring manager instead',
+            sources: [
+              DEEL_SOFTWARE_ENGINEER_2026,
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_RIO_2026,
+              DEEL_DEVELOPER_DEC_2025,
+              DEEL_FRONTEND_MAY_2025,
+              DEEL_LAGOS_2025,
+              DEEL_BENGALURU_2024,
+              DEEL_FRONT_END_JAN_2024,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_SENIOR_JAN_2023,
+              DEEL_DEVELOPER_AUG_2022,
+            ],
+          },
+          {
+            stage: 'Online assessment',
+            format:
+              'Two short posts mention one. A senior candidate passed it before the first round in 2026. A post from 2024 names HackerRank and 105 minutes, but no role. Neither says what it asks.',
+            appliesTo: 'Some candidates, one of them for a senior role',
+            sources: [DEEL_ASSESSMENT_2026, DEEL_ASSESSMENT_2024],
+          },
+          {
+            stage: 'Take-home',
+            format:
+              'An autocomplete in React and TypeScript with no other library. The brief plans up to 90 minutes of work. Candidates had between 48 hours and seven days to send it back. In sources up to July 2025 the brief also has a written part. Two accounts from 2026 mention a home task and give it no name.',
+            appliesTo: 'Both titles; most of the reviews mention one',
+            sources: [
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_RIO_2026,
+              DEEL_FORUM_AUG_2025,
+              DEEL_GH_JUL_2025,
+              DEEL_GH_JUN_2025,
+              DEEL_FRONTEND_MAY_2025,
+              DEEL_FRONT_END_NOV_2024,
+              DEEL_FRONTEND_OCT_2024,
+              DEEL_FRONTEND_APR_2024,
+              DEEL_GH_APR_2024,
+              DEEL_GH_MAR_2024,
+              DEEL_FRONTEND_DEC_2023,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_FRONTEND_JUL_2023,
+              DEEL_FRONTEND_APR_2023,
+              DEEL_SENIOR_JAN_2023,
+              DEEL_DEVELOPER_AUG_2022,
+              DEEL_SAO_PAULO_2022,
+            ],
+            practice: { label: 'Autocomplete search field (40 minutes, with checks)', path: '/react/coding/react-autocomplete-search-starter' },
+          },
+          {
+            stage: 'Technical interview',
+            format:
+              'About an hour, mostly questions on React and JavaScript. Six of the 17 candidates also talked about their take-home. One built a component and solved an algorithm in the same hour, and two had a live challenge in parts with React debugging in it. One 2026 candidate had to write code from memory, without documentation or AI.',
+            appliesTo: 'Both titles, and one software engineer',
+            sources: [
+              DEEL_SOFTWARE_ENGINEER_2026,
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_RIO_2026,
+              DEEL_SAO_PAULO_2026,
+              DEEL_SENIOR_SEP_2025,
+              DEEL_FRONTEND_MAY_2025,
+              DEEL_LAGOS_2025,
+              DEEL_SENIOR_DEC_2024,
+              DEEL_FRONTEND_OCT_2024,
+              DEEL_FRONTEND_DEC_2023,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_FRONTEND_APR_2023,
+              DEEL_BUENOS_AIRES_2023,
+              DEEL_FRONT_END_APR_2023,
+              DEEL_SENIOR_SEP_2022,
+              DEEL_DEVELOPER_AUG_2022,
+              DEEL_SAO_PAULO_2022,
+            ],
+            practice: {
+              label: 'One hour with short questions, a search bar and an easy algorithm, rehearsed',
+              path: '/react/trivia/react-phone-screen-search-bar-rehearsal',
+            },
+          },
+          {
+            stage: 'Engineering manager or director',
+            format:
+              'About 30 minutes on past work, motivation and pace. One 2024 candidate was turned down after a second talk with a manager, over doubts about motivation. In four accounts this call is also the culture talk.',
+            appliesTo: 'Both titles; one 2023 candidate met the CTO',
+            sources: [
+              DEEL_SOFTWARE_ENGINEER_2026,
+              DEEL_SENIOR_LAGOS_2026,
+              DEEL_SENIOR_AUG_2026,
+              DEEL_RIO_2026,
+              DEEL_SENIOR_DEC_2024,
+              DEEL_FRONTEND_OCT_2024,
+              DEEL_BRAZIL_2024,
+              DEEL_NEW_YORK_2024,
+              DEEL_FRONTEND_SEP_2023,
+              DEEL_FRONTEND_APR_2023,
+              DEEL_DEVELOPER_AUG_2022,
+            ],
+            practice: {
+              label: 'Behavioural drill with the six reported questions',
+              path: '/companies/deel/preview',
+              fragment: 'deel-round-manager-and-culture',
+              drill: true,
+            },
+          },
+          {
+            stage: 'Culture talk',
+            format:
+              'How you would act in a situation, the team and the values. One 2025 candidate had two of them, called "Elevate" and "Culture fit". Another had it with an employee.',
+            appliesTo: 'Some candidates; for others it is part of the call before',
+            sources: [DEEL_RIO_2026, DEEL_FRONTEND_MAY_2025, DEEL_BUENOS_AIRES_2023],
+            practice: {
+              label: 'Behavioural drill with the six reported questions',
+              path: '/companies/deel/preview',
+              fragment: 'deel-round-manager-and-culture',
+              drill: true,
+            },
+          },
+          {
+            stage: 'Offer',
+            format: 'One 2025 candidate had it two days after the last talk. Pay follows the country you live in.',
+            appliesTo: 'Candidates who passed; one of them spoke with the CTO in 2022',
+            sources: [DEEL_OFFER_2026, DEEL_FRONTEND_MAY_2025, DEEL_OFFER_DEC_2024, DEEL_OFFER_JAN_2024, DEEL_DEVELOPER_AUG_2022],
+          },
+        ],
+      },
+    ],
+    // The first row is open, and so are the nine whose practice is free and whose accounts give nothing a lock would add. Row
+    // numbers of the draft and of the record are in the trailing comments.
+    questions: [
+      {
+        id: 'autocomplete-take-home',
+        round: 'Take-home',
+        kind: 'React build',
+        topic: 'Autocomplete take-home',
+        question:
+          'Build an autocomplete in React and TypeScript, with no other library. An asynchronous function filters mock data, each suggestion highlights the part that matches, and you handle the edge cases. The brief asks for function components with hooks, basic CSS and a README, allows no state library, and counts a real API as a bonus.',
+        sources: [
+          DEEL_FORUM_AUG_2025,
+          DEEL_GH_JUL_2025,
+          DEEL_GH_JUN_2025,
+          DEEL_FRONTEND_OCT_2024,
+          DEEL_FRONTEND_APR_2024,
+          DEEL_GH_APR_2024,
+          DEEL_GH_MAR_2024,
+          DEEL_FRONTEND_DEC_2023,
+          DEEL_FRONTEND_JUL_2023,
+          DEEL_SENIOR_JAN_2023,
+          DEEL_DEVELOPER_AUG_2022,
+          DEEL_SAO_PAULO_2022,
+        ],
+        practice: {
+          label: 'Autocomplete search field (40 minutes, on a list of cities; Premium adds a timed mode of 45 minutes in which the requirements change)',
+          path: '/react/coding/react-autocomplete-search-starter',
+        },
+        premiumTask: {
+          label: 'Autocomplete engine in plain JavaScript (the part behind the field: the pause, the cache and the late replies)',
+          path: '/javascript/coding/js-autocomplete-engine',
+        },
+        answerGuide: 'autocomplete-in-ninety-minutes',
+      }, // Q1, record row 10
+      {
+        id: 'defend-and-extend-take-home',
+        round: 'Technical interview',
+        kind: 'Practical coding',
+        topic: 'Defend and extend your take-home',
+        question:
+          'Walk the interviewers through your take-home, say what you would improve with more time, and extend it. Two candidates in 2023 were asked how they would improve their code, and a third how to extend a component. Three more, the last in August 2026, say that the interview went through their solution and name no question.',
+        sources: [DEEL_SENIOR_LAGOS_2026, DEEL_LAGOS_2025, DEEL_SENIOR_DEC_2024, DEEL_FRONTEND_DEC_2023, DEEL_FRONTEND_APR_2023, DEEL_FRONT_END_APR_2023],
+        practice: {
+          label: 'Defend and extend an autocomplete take-home (a written answer: eight things a reviewer tries, a finished project with its README, and what to say)',
+          path: '/react/trivia/react-take-home-autocomplete-review-questions',
+        },
+        premiumTask: { label: 'Invite chips input (the extension to practise: several choices in one field)', path: '/react/coding/react-chips-input-autocomplete' },
+        answerGuide: 'take-home-talk',
+      }, // Q2, record rows 26, 30
+      {
+        id: 'written-react-questions',
+        round: 'Take-home',
+        kind: 'React concepts',
+        topic: 'The eleven written questions',
+        question:
+          'Answer eleven short questions in writing and from memory: ten on React, one on errors in asynchronous code. They cover pure components, context, passing information to a parent, re-renders, fragments, higher-order components, setState, class and function components, styling, and HTML that comes from the server. One account gives 45 minutes for all of them.',
+        sources: [DEEL_GH_JUL_2025, DEEL_FRONTEND_APR_2024, DEEL_GH_MAR_2024, DEEL_SENIOR_JAN_2023, DEEL_DEVELOPER_AUG_2022],
+        practice: {
+          label: 'Why a component re-renders although its props stayed the same (the questions on pure components and re-renders)',
+          path: '/react/trivia/react-rerender-decision-and-render',
+        },
+        answerGuide: 'written-part-answers',
+      }, // Q3, record rows 11-21
+      {
+        id: 'live-react-debugging',
+        round: 'Technical interview',
+        kind: 'React debugging',
+        topic: 'Live React debugging',
+        question:
+          'Find out why a React component misbehaves, and fix it while the interviewers watch. In 2025 this was one of four parts of a live challenge, next to questions, design systems and a TypeScript problem. In 2026 a software engineer had it in the technical interview.',
+        promptNotShared: true,
+        sources: [DEEL_SOFTWARE_ENGINEER_2026, DEEL_SENIOR_SEP_2025],
+        practice: { label: 'Debug a product search (four bug reports and one small feature)', path: '/react/coding/react-debug-api-misuse' },
+        premiumTask: { label: 'Debug a transcript highlight (four more bugs, among them a timer and a late reply)', path: '/react/coding/react-debug-transcript-sync' },
+        answerGuide: 'react-bug-hunt',
+      }, // Q4, record row 3
+      {
+        id: 'useeffect-and-its-problems',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'useEffect and what it can break',
+        question:
+          'What is useEffect for, and which problems can it cause? In February 2026 a candidate had to explain hooks such as useEffect from memory, without documentation or AI. A software engineer whose account is from September was asked about the problems.',
+        sources: [DEEL_SOFTWARE_ENGINEER_2026, DEEL_SAO_PAULO_2026],
+        practice: {
+          label: 'Effect setup and cleanup under Strict Mode (one connection that opens, closes and never doubles)',
+          path: '/react/coding/react-use-effect-once',
+        },
+        premiumTask: { label: 'Debug a component that renders twice (an effect that should not be there)', path: '/react/coding/react-debug-double-render' },
+        answerGuide: 'effects-from-memory',
+      }, // Q5, record row 1
+      {
+        id: 'memoization-and-usecallback',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Memoization and useCallback',
+        question: 'Explain memoization. Where would you use useCallback, and how? The first question is from 2026, the second from the live challenge of 2025.',
+        sources: [DEEL_SENIOR_LAGOS_2026, DEEL_SENIOR_SEP_2025],
+        practice: { label: 'Write useMemo yourself, then a Context provider that uses it', path: '/react/coding/react-implement-usememo-context' },
+        premiumTask: { label: 'Memoize a function in plain JavaScript (the same idea without React)', path: '/javascript/coding/js-memoize-function' },
+        answerGuide: 'memoization-out-loud',
+      }, // Q6, record rows 5, 9
+      {
+        id: 'slow-tables-and-large-data',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Slow tables and large data',
+        question:
+          'How would you make a slow table faster? One candidate got this question in 2024. Two candidates in 2023 name only the topics: performance in React, and a large amount of data that comes from the backend.',
+        sources: [DEEL_FRONTEND_OCT_2024, DEEL_FRONTEND_SEP_2023, DEEL_FRONTEND_APR_2023],
+        practice: { label: 'Virtualized list: 10,000 rows, twenty nodes (30 minutes; only the rows in view)', path: '/react/coding/react-virtualized-list-recycling' },
+        premiumTask: {
+          label: 'Cursor-paged list with infinite scroll (45 minutes; the data arrives page by page)',
+          path: '/react/coding/react-cursor-list-infinite-scroll',
+        },
+        answerGuide: 'slow-table-answer',
+      }, // Q7, record rows 24, 27, 31
+      {
+        id: 'virtual-dom-and-reconciliation',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Virtual DOM and reconciliation',
+        question:
+          'How does React get from a change of state to the screen? One candidate was asked about the virtual DOM, one about reconciliation, and one how React renders components; that last question came in the first call.',
+        open: true,
+        sources: [DEEL_FRONTEND_OCT_2024, DEEL_BRAZIL_2024, DEEL_BENGALURU_2024],
+        practice: { label: 'Reconciliation and the diffing algorithm (a written answer)', path: '/react/trivia/react-diffing-algorithm' },
+      }, // Q8, record row 23
+      {
+        id: 'event-loop',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Event loop',
+        question: 'Explain the event loop.',
+        open: true,
+        sources: [DEEL_SENIOR_LAGOS_2026],
+        practice: { label: 'Event loop visualizer: predict the order, then watch it run', path: '/javascript/trivia/js-event-loop' },
+      }, // Q9, record row 4
+      {
+        id: 'hoisting',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Hoisting',
+        question: 'Explain hoisting.',
+        open: true,
+        sources: [DEEL_SENIOR_LAGOS_2026],
+        practice: { label: 'Hoisting and the temporal dead zone (a written answer)', path: '/javascript/trivia/js-hoisting' },
+      }, // Q10, record row 6
+      {
+        id: 'promises',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'Promises',
+        question: 'What is a promise? The account comes from a software engineer.',
+        open: true,
+        sources: [DEEL_SOFTWARE_ENGINEER_2026],
+        practice: { label: 'Promises, async/await and a .then() that gets undefined (a written answer)', path: '/javascript/trivia/js-promises-async-await' },
+      }, // Q11, record row 2
+      {
+        id: 'lazy-loading',
+        round: 'Technical interview',
+        kind: 'Web fundamentals',
+        topic: 'Lazy loading',
+        question: 'Explain lazy loading.',
+        open: true,
+        sources: [DEEL_SAO_PAULO_2026],
+        practice: { label: 'Lazy loading by hand, with IntersectionObserver (a written answer)', path: '/javascript/trivia/js-lazy-loading-intersection-observer' },
+      }, // Q12, record row 7
+      {
+        id: 'typescript-interface-or-type',
+        round: 'Recruiter call',
+        kind: 'JavaScript',
+        topic: 'TypeScript: interface or type',
+        question: 'What is the difference between an interface and a type in TypeScript?',
+        open: true,
+        sources: [DEEL_DEVELOPER_DEC_2025],
+        practice: { label: 'Interface or type, and what TypeScript adds to JavaScript (a written answer)', path: '/javascript/trivia/js-typescript-interface-vs-type' },
+      }, // Q13, record row 8
+      {
+        id: 'what-a-snippet-prints',
+        round: 'Technical interview',
+        kind: 'JavaScript',
+        topic: 'What a snippet prints',
+        question: 'Say what a few small snippets print. The account does not give the snippets.',
+        open: true,
+        sources: [DEEL_FRONTEND_MAY_2025],
+        practice: { label: 'Predict var hoisting and function shadowing, then run the snippets', path: '/javascript/trivia/js-var-hoisting-shadowing-output' },
+      }, // Q14, record row 22
+      {
+        id: 'lifecycle-and-class-components',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'Lifecycle and class components',
+        question: 'Talk through the lifecycle methods of a React component. The 2022 account names class and function components as the topic.',
+        open: true,
+        sources: [DEEL_FRONTEND_OCT_2024, DEEL_SENIOR_SEP_2022],
+        practice: { label: 'Class and function components: what really differs (a written answer)', path: '/react/trivia/react-functional-vs-class-components' },
+      }, // Q15, record rows 25, 19
+      {
+        id: 'state-management-in-react',
+        round: 'Technical interview',
+        kind: 'React concepts',
+        topic: 'State management in React',
+        question: 'How do you manage state in a React app? The account gives it as a topic, next to caching.',
+        open: true,
+        sources: [DEEL_FRONTEND_SEP_2023],
+        practice: { label: 'Local state, Context or a store: when an app needs Redux (a written answer)', path: '/react/trivia/react-state-management-redux' },
+      }, // Q16, record rows 28, 29
+    ],
+    // Open to everyone. Each check says what the answer should show; the drill under the manager round asks the same six.
+    behaviouralQuestions: [
+      {
+        id: 'project-you-liked-least',
+        question: 'Which project did you like least, and why?',
+        sources: [DEEL_SENIOR_AUG_2026],
+        answerCheck: 'You pick a real project, say what made it hard without blaming a person, and name one thing you do differently since then.',
+      }, // record row B1
+      {
+        id: 'working-at-high-speed',
+        question: 'How do you feel about working at high speed?',
+        sources: [DEEL_PORTO_ALEGRE_2025],
+        answerCheck: 'You describe one fast delivery, what you left out to make the date and how you kept it safe; "Deel Speed" is one of the six values.',
+      }, // record row B2
+      {
+        id: 'why-deel',
+        question: 'What have you heard about Deel, and why do you want to work here?',
+        sources: [DEEL_SENIOR_DEC_2024, DEEL_FRONTEND_JUL_2023, DEEL_SENIOR_JAN_2023],
+        answerCheck:
+          'You say in one sentence what Deel sells, name one part of hiring or paying people abroad that interests you, and connect it to something you have built.',
+      }, // record row B3
+      {
+        id: 'career-in-a-few-years',
+        question: 'What would your ideal career look like in a few years?',
+        sources: [DEEL_NEW_YORK_2024],
+        answerCheck: 'You name a direction that this role moves forward, because doubts about motivation ended the process for the candidate who got this question.',
+      }, // record row B4
+      {
+        id: 'proud-of-earlier-work',
+        question: 'Tell us about something you are proud of from an earlier job.',
+        sources: [DEEL_BUENOS_AIRES_2023],
+        answerCheck: 'You give the result first, then your own part in it, then the decision that was hardest to make.',
+      }, // record row B5
+      {
+        id: 'why-a-developer',
+        question: 'Why did you become a developer?',
+        sources: [DEEL_FRONT_END_APR_2023],
+        answerCheck: 'You answer in under a minute with one moment that really happened, and end with what still holds your interest.',
+      }, // record row B6
     ],
   },
 };

@@ -42,6 +42,7 @@ describe('company branding helpers', () => {
       'coinbase',
       'crowdstrike',
       'datadog',
+      'deel',
       'disney',
       'doordash',
       'elevenlabs',

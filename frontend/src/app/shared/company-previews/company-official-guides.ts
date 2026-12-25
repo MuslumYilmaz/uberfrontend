@@ -27,6 +27,7 @@ const CHECKED_DEC_10 = '2026-12-10';
 const CHECKED_DEC_12 = '2026-12-12';
 const CHECKED_DEC_15 = '2026-12-15';
 const CHECKED_DEC_24 = '2026-12-24';
+const CHECKED_DEC_25 = '2026-12-25';
 
 export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOfficialGuide[]>> = {
   apple: [
@@ -750,6 +751,22 @@ export const COMPANY_OFFICIAL_GUIDES: Readonly<Record<string, readonly CompanyOf
       covers:
         "Visa's public design system: components, patterns and code for React, Angular, CSS and Flutter. Useful reading before a design-system role.",
       checkedAt: CHECKED_DEC_24,
+    },
+  ],
+  deel: [
+    {
+      label: 'The Deel hiring experience',
+      url: 'https://www.deel.com/blog/the-deel-hiring-experience/',
+      covers:
+        'How Deel hires and pays its own people in more than 100 countries, its six values, and one sentence on interviews: they look for people who work hard and deliver good work fast. It names no interview stages.',
+      checkedAt: CHECKED_DEC_25,
+    },
+    {
+      label: 'Deel careers',
+      url: 'https://www.deel.com/careers/',
+      covers:
+        'Open roles by department, the six values, and what Deel says about its pace and workload. It gives no stages either.',
+      checkedAt: CHECKED_DEC_25,
     },
   ],
 };

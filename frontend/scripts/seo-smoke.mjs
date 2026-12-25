@@ -820,6 +820,34 @@ const AUTHORED_GUIDE_SMOKE = [
       'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
   },
   {
+    label: 'Deel',
+    route: '/companies/deel/preview',
+    title: 'Deel Frontend Interview Questions: 16 Reported + Prep Guide',
+    description:
+      'Deel frontend interview: the React and TypeScript autocomplete take-home, the technical interview after it, and 16 reported questions from 2022 to 2026.',
+    h1: 'Deel Frontend Interview Questions',
+    kicker: 'Deel frontend prep guide',
+    headings: [
+      'The take-home first, then your own code out loud, then React from memory',
+      'Who stands behind these questions, and what nobody has reported',
+      'questions candidates reported',
+      'A 7-day Deel frontend interview preparation plan',
+      'Common Deel frontend interview preparation questions',
+      'Free practice around the autocomplete and the hour after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'Deel has confirmed nothing on this page',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/trivia/react-diffing-algorithm',
+      '/javascript/trivia/js-event-loop',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
+  },
+  {
     label: 'Notion',
     route: '/companies/notion/preview',
     title: 'Notion Frontend Interview Questions: 13 Reported + Prep Guide',

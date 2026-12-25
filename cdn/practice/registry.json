@@ -10570,6 +10570,28 @@
     "assetRef": "questions/react/trivia.json#react-take-home-table-review-questions"
   },
   {
+    "id": "react-take-home-autocomplete-review-questions",
+    "family": "question",
+    "title": "How do you defend and extend an autocomplete take-home?",
+    "route": "/react/trivia/react-take-home-autocomplete-review-questions",
+    "tech": "react",
+    "difficulty": "intermediate",
+    "summary": "A reviewer sets the value from outside, cuts the network and presses the down arrow nine times. This answer has the code that survives it, and what to say while they try.",
+    "tags": [
+      "react",
+      "forms",
+      "state-management",
+      "accessibility",
+      "async",
+      "testing"
+    ],
+    "access": "premium",
+    "estimatedMinutes": 7,
+    "updatedAt": "2026-12-25",
+    "schemaVersion": "question.v1",
+    "assetRef": "questions/react/trivia.json#react-take-home-autocomplete-review-questions"
+  },
+  {
     "id": "react-phone-screen-search-bar-rehearsal",
     "family": "question",
     "title": "How do you rehearse a one-hour React screen with JS questions, a search bar and a LeetCode easy?",

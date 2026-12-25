@@ -403,6 +403,9 @@ test('seo: llms.txt is served with public discovery links only', async ({ page }
   expect(text).toContain(
     '[Visa frontend interview questions](https://frontendatlas.com/companies/visa/preview)',
   );
+  expect(text).toContain(
+    '[Deel frontend interview questions](https://frontendatlas.com/companies/deel/preview)',
+  );
 
   ['/dashboard', '/profile', '/admin', '/auth/', '/billing'].forEach((path) => {
     expect(text).not.toContain(path);

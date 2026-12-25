@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:12:08.332Z",
+  "generatedAt": "2026-12-25T14:00:47.546Z",
   "entries": [
     {
       "tech": "angular",
@@ -3384,6 +3384,12 @@
       "tech": "react",
       "kind": "trivia",
       "id": "react-strictmode-double-invoke-effects",
+      "file": "react/trivia.json"
+    },
+    {
+      "tech": "react",
+      "kind": "trivia",
+      "id": "react-take-home-autocomplete-review-questions",
       "file": "react/trivia.json"
     },
     {

@@ -5604,7 +5604,8 @@
       "booking-com",
       "tesla",
       "bloomberg",
-      "coinbase"
+      "coinbase",
+      "deel"
     ],
     "sources": [
       {
@@ -11990,7 +11991,8 @@
       "walmart",
       "disney",
       "cloudflare",
-      "elevenlabs"
+      "elevenlabs",
+      "deel"
     ],
     "sources": [
       {
@@ -17482,7 +17484,8 @@
     "companies": [
       "binance",
       "airwallex",
-      "coinbase"
+      "coinbase",
+      "deel"
     ],
     "sources": [
       {

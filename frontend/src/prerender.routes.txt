@@ -101,6 +101,7 @@
 /companies/coinbase/preview
 /companies/crowdstrike/preview
 /companies/datadog/preview
+/companies/deel/preview
 /companies/disney/preview
 /companies/doordash/preview
 /companies/elevenlabs/preview
@@ -687,6 +688,7 @@
 /react/trivia/react-stale-state-closures
 /react/trivia/react-state-management-redux
 /react/trivia/react-strictmode-double-invoke-effects
+/react/trivia/react-take-home-autocomplete-review-questions
 /react/trivia/react-take-home-table-review-questions
 /react/trivia/react-useeffect-purpose
 /react/trivia/react-useeffect-vs-uselayouteffect

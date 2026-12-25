@@ -9657,6 +9657,307 @@
         }
       ]
     },
+    "deel": {
+      "total": 16,
+      "rounds": [
+        {
+          "stage": "Recruiter call",
+          "count": 1
+        },
+        {
+          "stage": "Take-home",
+          "count": 2
+        },
+        {
+          "stage": "Technical interview",
+          "count": 13
+        }
+      ],
+      "roundNotStated": 0,
+      "newestAccount": "2026-09",
+      "questions": [
+        {
+          "id": "autocomplete-take-home",
+          "round": "Take-home",
+          "kind": "React build",
+          "accounts": 12,
+          "banks": 0,
+          "latest": "2025-08",
+          "newUntil": "2025-10-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/coding/react-autocomplete-search-starter",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/javascript/coding/js-autocomplete-engine",
+            "access": "premium"
+          },
+          "answerGuide": "autocomplete-in-ninety-minutes"
+        },
+        {
+          "id": "defend-and-extend-take-home",
+          "round": "Technical interview",
+          "kind": "Practical coding",
+          "accounts": 6,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-take-home-autocomplete-review-questions",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-chips-input-autocomplete",
+            "access": "premium"
+          },
+          "answerGuide": "take-home-talk"
+        },
+        {
+          "id": "written-react-questions",
+          "round": "Take-home",
+          "kind": "React concepts",
+          "accounts": 5,
+          "banks": 0,
+          "latest": "2025-07",
+          "newUntil": "2025-09-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/trivia/react-rerender-decision-and-render",
+            "access": "free"
+          },
+          "answerGuide": "written-part-answers"
+        },
+        {
+          "id": "live-react-debugging",
+          "round": "Technical interview",
+          "kind": "React debugging",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-09",
+          "newUntil": "2026-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-debug-api-misuse",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-debug-transcript-sync",
+            "access": "premium"
+          },
+          "answerGuide": "react-bug-hunt"
+        },
+        {
+          "id": "useeffect-and-its-problems",
+          "round": "Technical interview",
+          "kind": "React concepts",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-09",
+          "newUntil": "2026-11-29",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-use-effect-once",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-debug-double-render",
+            "access": "premium"
+          },
+          "answerGuide": "effects-from-memory"
+        },
+        {
+          "id": "memoization-and-usecallback",
+          "round": "Technical interview",
+          "kind": "React concepts",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-implement-usememo-context",
+            "access": "premium"
+          },
+          "premiumTask": {
+            "route": "/javascript/coding/js-memoize-function",
+            "access": "premium"
+          },
+          "answerGuide": "memoization-out-loud"
+        },
+        {
+          "id": "slow-tables-and-large-data",
+          "round": "Technical interview",
+          "kind": "React concepts",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2024-10",
+          "newUntil": "2024-12-30",
+          "open": false,
+          "unlockable": true,
+          "practice": {
+            "route": "/react/coding/react-virtualized-list-recycling",
+            "access": "free"
+          },
+          "premiumTask": {
+            "route": "/react/coding/react-cursor-list-infinite-scroll",
+            "access": "premium"
+          },
+          "answerGuide": "slow-table-answer"
+        },
+        {
+          "id": "virtual-dom-and-reconciliation",
+          "round": "Technical interview",
+          "kind": "React concepts",
+          "accounts": 3,
+          "banks": 0,
+          "latest": "2024-10",
+          "newUntil": "2024-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-diffing-algorithm",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "event-loop",
+          "round": "Technical interview",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-event-loop",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "hoisting",
+          "round": "Technical interview",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-08",
+          "newUntil": "2026-10-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-hoisting",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "promises",
+          "round": "Technical interview",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-09",
+          "newUntil": "2026-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-promises-async-await",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "lazy-loading",
+          "round": "Technical interview",
+          "kind": "Web fundamentals",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2026-02",
+          "newUntil": "2026-04-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-lazy-loading-intersection-observer",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "typescript-interface-or-type",
+          "round": "Recruiter call",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-12",
+          "newUntil": "2026-03-01",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-typescript-interface-vs-type",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "what-a-snippet-prints",
+          "round": "Technical interview",
+          "kind": "JavaScript",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2025-05",
+          "newUntil": "2025-07-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/javascript/trivia/js-var-hoisting-shadowing-output",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "lifecycle-and-class-components",
+          "round": "Technical interview",
+          "kind": "React concepts",
+          "accounts": 2,
+          "banks": 0,
+          "latest": "2024-10",
+          "newUntil": "2024-12-30",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-functional-vs-class-components",
+            "access": "free"
+          },
+          "answerGuide": null
+        },
+        {
+          "id": "state-management-in-react",
+          "round": "Technical interview",
+          "kind": "React concepts",
+          "accounts": 1,
+          "banks": 0,
+          "latest": "2023-09",
+          "newUntil": "2023-11-29",
+          "open": true,
+          "unlockable": false,
+          "practice": {
+            "route": "/react/trivia/react-state-management-redux",
+            "access": "free"
+          },
+          "answerGuide": null
+        }
+      ]
+    },
     "disney": {
       "total": 23,
       "rounds": [

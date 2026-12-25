@@ -87,6 +87,11 @@ export const COMPANY_PLAN_PROFILES: Readonly<Record<string, CompanyPlanProfile>>
     framework: 'react',
     evidence: 'One full round is React live coding.',
   },
+  deel: {
+    framework: 'react',
+    aliases: ['Deel Inc'],
+    evidence: 'Every account that names a framework names React, and the take-home brief asks for React with TypeScript.',
+  },
   disney: {
     framework: 'react',
     mixed: true,

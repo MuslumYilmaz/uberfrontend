@@ -142,7 +142,10 @@ const THRESHOLDS = {
   // Raised from 90_000_000 on 2026-12-24: the same six tasks, two free theory pages (139 and 179 KB) and a system design
   // guide brought the total to 90,672,975 bytes. A locked page is about 60 KB, so 91_500_000 leaves room for about
   // thirteen more.
-  totalHtmlBytes: 91_500_000,
+  // Raised from 91_500_000 on 2026-12-25: the Deel guide (201,672 bytes), its locked answer page (76,433 bytes) and the
+  // links to them on other pages brought the total to about 91.63 MB. 92_000_000 leaves room for one more guide with a
+  // locked page.
+  totalHtmlBytes: 92_000_000,
   sentryLazyChunkBytes: 260_000,
   showcaseLazyHeavyBytes: 620_000,
 };

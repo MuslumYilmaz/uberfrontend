@@ -24,6 +24,7 @@ const YEAR_ONLY_FIRST_ROW_LINES: Readonly<Record<string, string>> = {
   doordash: 'Reported once, in 2025',
   coinbase: 'Reported once, in 2025',
   visa: 'Reported by 2 candidates, in 2024 and 2026',
+  deel: 'Reported by 12 candidates, in 2022, 2023, 2024 and 2025',
 };
 const YEAR_ONLY_GUIDES: ReadonlySet<string> = new Set(Object.keys(YEAR_ONLY_FIRST_ROW_LINES));
 const SOURCE_SITE_NAMES =
@@ -1618,6 +1619,34 @@ const AUTHORED_GUIDE_CASES = [
     // A source the process cites; the guide names no source, so it must not link one.
     reportUrl:
       'https://frontendlead.com/discuss/t/visa-staff-software-engineer-ui/3291',
+  },
+  {
+    label: 'Deel',
+    path: '/companies/deel/preview',
+    title: 'Deel Frontend Interview Questions: 16 Reported + Prep Guide',
+    description:
+      'Deel frontend interview: the React and TypeScript autocomplete take-home, the technical interview after it, and 16 reported questions from 2022 to 2026.',
+    h1: 'Deel Frontend Interview Questions',
+    kicker: 'Deel frontend prep guide',
+    headings: [
+      'The take-home first, then your own code out loud, then React from memory',
+      'Who stands behind these questions, and what nobody has reported',
+      'questions candidates reported',
+      'A 7-day Deel frontend interview preparation plan',
+      'Common Deel frontend interview preparation questions',
+      'Free practice around the autocomplete and the hour after it',
+      'How this guide was made',
+    ],
+    trustFragment: 'Deel has confirmed nothing on this page',
+    resources: [
+      '/react/coding/react-autocomplete-search-starter',
+      '/react/trivia/react-diffing-algorithm',
+      '/javascript/trivia/js-event-loop',
+      '/javascript/trivia/http-caching-basics',
+    ],
+    // A source the process cites; the guide names no source, so it must not link one.
+    reportUrl:
+      'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
   },
   {
     label: 'Notion',
@@ -4476,6 +4505,16 @@ test.describe('seo-ssr', () => {
       practicePath: '/react/coding/react-fetch-list-states',
     },
     {
+      path: '/companies/deel/preview',
+      heading: 'Deel frontend interview process',
+      tables: 1,
+      after: '<h1',
+      before: 'id="deel-prep-faq"',
+      reportUrl:
+        'https://frontendlead.com/discuss/t/interview-deel-for-frontend-role/2522',
+      practicePath: '/react/coding/react-autocomplete-search-starter',
+    },
+    {
       path: '/companies/airbnb/preview',
       heading: 'Airbnb frontend interview process',
       tables: 1,
@@ -4488,7 +4527,7 @@ test.describe('seo-ssr', () => {
 
   // Every company with a sourced table.
   const COMPANIES_WITH_PROCESS_TABLES = [
-    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
+    'agoda', 'airbnb', 'airwallex', 'amazon', 'anduril', 'apple', 'binance', 'bloomberg', 'booking-com', 'bytedance', 'capital-one', 'cloudflare', 'coinbase', 'crowdstrike', 'datadog', 'deel', 'disney', 'doordash', 'elevenlabs', 'gitlab', 'google', 'intuit',
     'jpmorgan', 'meta', 'microsoft', 'netflix', 'notion', 'openai', 'revolut', 'rippling', 'servicenow', 'shopee', 'spotify', 'stripe', 'tesla', 'uber',
     'verkada', 'visa', 'walmart', 'waymo', 'xai', 'zalando',
   ];

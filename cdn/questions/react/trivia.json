@@ -437,7 +437,8 @@
     "companies": [
       "apple",
       "zalando",
-      "visa"
+      "visa",
+      "deel"
     ],
     "seo": {
       "title": "Functional vs class components in React: what is the difference?",
@@ -1089,7 +1090,8 @@
     },
     "companies": [
       "netflix",
-      "notion"
+      "notion",
+      "deel"
     ]
   },
   {
@@ -2496,7 +2498,8 @@
       "walmart",
       "disney",
       "verkada",
-      "notion"
+      "notion",
+      "deel"
     ],
     "difficulty": "intermediate",
     "importance": 5,
@@ -3355,7 +3358,8 @@
       "xai",
       "binance",
       "airwallex",
-      "coinbase"
+      "coinbase",
+      "deel"
     ],
     "description": "useMemo caches a computed value, useCallback a function reference. Explain when they prevent real work, when the dependency comparison and retained memory cost more than they save, and the pitfalls (stale closures, non-memoized children) that make memoization a no-op.",
     "seo": {
@@ -3628,7 +3632,8 @@
       "apple",
       "revolut",
       "walmart",
-      "shopee"
+      "shopee",
+      "deel"
     ],
     "seo": {
       "title": "React Reconciliation: How the Diffing Algorithm Works",
@@ -5745,7 +5750,8 @@
       "binance",
       "bloomberg",
       "doordash",
-      "visa"
+      "visa",
+      "deel"
     ],
     "difficulty": "intermediate",
     "importance": 4,
@@ -6416,6 +6422,358 @@
       ],
       "correctOptionId": "page-scoped-selection",
       "rereadPrompt": "Close. Re-read what the table does on a page change: it rebuilds the selection from the rows it renders, so a state that only ever knows the current page cannot remember the other two."
+    }
+  },
+  {
+    "id": "react-take-home-autocomplete-review-questions",
+    "title": "How do you defend and extend an autocomplete take-home?",
+    "technology": "react",
+    "companies": [
+      "deel"
+    ],
+    "difficulty": "intermediate",
+    "importance": 5,
+    "description": "Reviewers open your autocomplete, try to break it, and ask for one more feature. Prepare three things: a value that the parent can set, a clear line between a failed request and an empty result, and a list that scrolls and closes when it should. This page has the code for each, the questions that follow, and a finished project with its README to compare yours with.",
+    "interviewFocus": {
+      "summary": "The review checks whether you know the weak spots of your own component, and whether one more requirement is a small change.",
+      "tests": [
+        "Where the chosen value lives, and where the typed text lives",
+        "What happens to a reply that is late, fails or finds nothing",
+        "Which change you would make first, and why"
+      ]
+    },
+    "answer": {
+      "blocks": [
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-brain'></i> <strong>Short answer</strong>\n\nGive a two-minute tour, name the weak spot you would fix first, and then treat each question as one small change to the code on the screen. For an autocomplete, one change matters most: the parent must be able to set the value. A form that cannot fill or clear your field cannot use it.\n\nIf you have not built one yet, start with the [autocomplete exercise](/react/coding/react-autocomplete-search-starter). Its version keeps the value inside one component. This page takes it from there."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clipboard-list'></i> <strong>What reviewers try</strong>\n\nCandidates describe Deel's frontend take-home as an autocomplete in React and TypeScript, with no other library. Six people who interviewed there between 2023 and 2026 say that a later interview went through their solution. Two were asked how they would improve it, and one how to extend a component. Another candidate listed the feedback they got on theirs, seven points in all. The first seven rows follow that list; the last one is ours."
+        },
+        {
+          "type": "list",
+          "columns": [
+            "They try this",
+            "Your field should",
+            "Then they ask"
+          ],
+          "rows": [
+            [
+              "Set or clear the value from the parent",
+              "Show the new value at once",
+              "Where does the choice live, and where does the text live?"
+            ],
+            [
+              "Type fast, or with extra spaces",
+              "Send one cleaned request after a pause",
+              "What happens to a reply that comes late?"
+            ],
+            [
+              "Press the down arrow past the last visible option",
+              "Scroll the list along and keep the focus in the field",
+              "Why does the browser not do that for you?"
+            ],
+            [
+              "Make the request fail",
+              "Say that loading failed, and offer another try",
+              "How is that different from an empty result?"
+            ],
+            [
+              "Choose an option, or click outside the list",
+              "Close the list both times",
+              "Why does the click on an option not get lost?"
+            ],
+            [
+              "Look at the highlighted row",
+              "Keep the name, the marked letters and the border readable",
+              "Which contrast did you check, and how?"
+            ],
+            [
+              "Type something that matches nothing",
+              "Say so in words",
+              "Does a screen reader hear it?"
+            ],
+            [
+              "Type a single `(`",
+              "Search for it and mark it",
+              "How do you build the marked text?"
+            ]
+          ],
+          "caption": "Eight things a reviewer can try in two minutes.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-right-left'></i> <strong>A value that comes from outside</strong>\n\nTwo things live in this field, and they are easy to mix up: the country somebody chose, and the text somebody is typing. The choice belongs to the parent. The text is yours, and only for as long as it is being typed."
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "type Props = {\n  label: string;\n  value: Country | null;\n  onChange: (next: Country | null) => void;\n  search: Search;\n};\n\nexport function CountryField({ label, value, onChange, search }: Props) {\n  // null: nobody is typing, so the field shows the chosen country\n  const [draft, setDraft] = useState<string | null>(null);\n  const text = draft ?? value?.name ?? '';\n  const query = clean(draft ?? '');\n  // ...\n\n  function edit(next: string) {\n    setDraft(next);\n    setActive(-1);\n    if (next === '') onChange(null); // an emptied field is a choice too\n  }\n\n  function choose(country: Country) {\n    onChange(country);\n    close();\n  }\n\n  // Shortcut: half-typed text is dropped, so the page only ever gets a real country.\n  function close() {\n    setDraft(null);\n    setActive(-1);\n  }"
+        },
+        {
+          "type": "text",
+          "text": "`draft` is `null` unless somebody is typing, so the name on the screen comes straight from `value`. When the parent clears it, the field is empty in the same render. No effect copies the prop into state, so the two cannot disagree.\n\nSay your three decisions out loud, because a reviewer will find them anyway:\n\n- **Half-typed text is dropped** when the focus leaves. The parent only ever gets a country from the list, or `null`.\n- **An emptied field calls `onChange(null)`.** Without that line, the old name comes back on blur.\n- **Escape goes back to the chosen country.** Keeping the typed text is fine too, if you can say why.\n\nFor a plain HTML form, add a hidden input that holds the country code and has a `name`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-clock-rotate-left'></i> <strong>Replies that are late, fail or find nothing</strong>\n\nKeep the answer together with the text it was asked for. Most of the states then follow without extra flags. This is all of `useSuggestions.ts`:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "import { useEffect, useState } from 'react';\nimport type { Country, Search } from './countries';\n\nexport const clean = (raw: string) => raw.trim().replace(/\\s+/g, ' ');\n\ntype Answer = { query: string; options: Country[]; failed: boolean };\n\nexport function useSuggestions(query: string, search: Search) {\n  const [answer, setAnswer] = useState<Answer | null>(null);\n  const [attempt, setAttempt] = useState(0);\n\n  useEffect(() => {\n    if (query === '') return;\n    const controller = new AbortController();\n    const settle = (options: Country[], failed: boolean) => {\n      if (!controller.signal.aborted) setAnswer({ query, options, failed });\n    };\n    // Shortcut for the 90 minutes: no cache, so the same text is asked for twice.\n    const timer = setTimeout(() => {\n      search(query, controller.signal).then(\n        options => settle(options, false),\n        () => settle([], true),\n      );\n    }, 250);\n    return () => {\n      clearTimeout(timer);\n      controller.abort();\n    };\n  }, [query, search, attempt]);\n\n  // An answer counts only for the text it was asked for.\n  const current = answer?.query === query ? answer : null;\n  return {\n    waiting: query !== '' && current === null,\n    failed: current?.failed ?? false,\n    options: current?.options ?? [],\n    retry() {\n      setAnswer(null);\n      setAttempt(n => n + 1);\n    },\n  };\n}"
+        },
+        {
+          "type": "text",
+          "text": "- While a new text waits, the old options are gone, so nobody can choose a result for the word before.\n- A late reply is dropped, even if `search` ignores the signal.\n- A failed request and an empty result stay apart. The first offers another try; the second tells people to change the text.\n\nOne trap is left for the parent. If it writes `search` inline, the function is new on each render, and each render of the parent asks again. Define it outside the component, or wrap it in `useCallback`."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-arrow-down-wide-short'></i> <strong>Scrolling, closing and the lost click</strong>\n\nThree small pieces, each with a question behind it:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "useEffect(() => {\n  listRef.current?.children[active]?.scrollIntoView({ block: 'nearest' });\n}, [active]);\n\nfunction onBlur(event: FocusEvent) {\n  if (!event.currentTarget.contains(event.relatedTarget)) close();\n}\n// ...\n<div className=\"popup\" onMouseDown={event => event.preventDefault()}>"
+        },
+        {
+          "type": "text",
+          "text": "**Scrolling.** The arrow keys do not move the focus; `aria-activedescendant` only names the highlighted option. The browser therefore has no reason to scroll, and you do it yourself. With `block: 'nearest'`, the list moves only when the option is out of view.\n\n**The lost click.** A click starts with a press, and the press moves the focus. If the blur closes the list, the option is gone before the click arrives. `preventDefault()` on the press keeps the focus where it is. The \"Try again\" button inside the popup works for the same reason, and the check in `onBlur` lets keyboard users reach it with Tab.\n\n**The jump.** Give the popup `position: absolute`. In the normal flow, closing it moves everything below, and the click that closed it can miss its button."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-highlighter'></i> <strong>Marking the match</strong>\n\nCut the name at the match and wrap every second piece. React builds the pieces, so nothing the server sends is read as HTML. `Marked.tsx` holds nothing else:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "export function Marked({ text, query }: { text: string; query: string }) {\n  if (query === '') return text;\n  const escaped = query.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n  const parts = text.split(new RegExp(`(${escaped})`, 'gi'));\n  return parts.map((part, i) => (i % 2 === 1 ? <mark key={i}>{part}</mark> : part));\n}"
+        },
+        {
+          "type": "text",
+          "text": "The escape line looks fussy until somebody types `(`: without it, building the expression throws, and the field disappears. Cutting a lower-cased copy is a trap as well. Some letters get longer in lower case, `'İ'.toLowerCase().length` is 2, and the mark then sits one letter off."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-eye'></i> <strong>What people see and hear</strong>\n\n**Contrast.** Text needs a ratio of 4.5 to 1, the border of the field and the color of the highlight 3 to 1. The color picker in the browser tools shows the number. Check the highlighted row on its own: if the mark takes over white text from the row, the letters vanish on yellow.\n\n**Messages.** Put \"Loading\", \"2 found\" and \"No country matches\" into one element with `role=\"status\"` that is on the page from the start. A screen reader then reads each change, and the focus stays in the field."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-puzzle-piece'></i> <strong>When they ask for one more feature</strong>\n\nSay the first move and the price before you type:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "They ask for",
+            "First move",
+            "What it costs"
+          ],
+          "rows": [
+            [
+              "Several countries",
+              "A second component on the same hook. `value` becomes a list, chosen countries leave the options, and Backspace in the empty field removes the last one",
+              "Two components to keep alike, and a remove button with a name for each choice"
+            ],
+            [
+              "5,000 options",
+              "Show the first 50 and write \"50 of 5,000, keep typing\"",
+              "People who want to browse need real pages. If you draw only the visible rows, you have to set `aria-setsize` and `aria-posinset` yourself"
+            ],
+            [
+              "Fewer requests",
+              "Keep recent answers in a `Map` by query",
+              "An answer can be out of date, so decide how long it may live"
+            ],
+            [
+              "An entry that is missing",
+              "A last option, \"Add what you typed\", that calls a separate `onCreate`",
+              "Typing mistakes become data, so ask before you save"
+            ],
+            [
+              "Use it in every form",
+              "Props for `required` and an error text, linked with `aria-describedby`",
+              "Each new prop is a promise to every team that uses it"
+            ]
+          ],
+          "caption": "Five requests, each with a first move and its price.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-vial'></i> <strong>Four tests to write first</strong>\n\n1. Type, press the down arrow and Enter: `onChange` gets the country, and the list closes.\n2. The parent clears the value: the field is empty.\n3. The request fails: the message appears, and \"Try again\" brings the options.\n4. A late reply changes nothing. Here the test itself decides when each reply arrives:"
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "export function manualSearch() {\n  const waiting = new Map<string, (found: Country[]) => void>();\n  return {\n    search: (query: string) =>\n      new Promise<Country[]>(resolve => waiting.set(query, resolve)),\n    reply: (query: string, found: Country[]) => waiting.get(query)?.(found),\n  };\n}"
+        },
+        {
+          "type": "text",
+          "text": "Ask for `po`, then for `pol`. Answer `pol` first and `po` second, and check that the options for `pol` are still there. With fake timers for the pause in typing, the test does not wait at all."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-list-check'></i> <strong>\"What would you improve with more time?\"</strong>\n\nGive an order, and a reason for each step. Start with what a user would notice:\n\n1. The value from outside, if your version keeps it inside. A form cannot use the field without it.\n2. A run with a screen reader and one at 400% zoom, because both find problems that tests miss.\n3. The test for late replies.\n4. A cache, once the network panel shows the same search twice.\n\nYour README can open this talk for you. If it says that half-typed text is dropped on purpose, what a reviewer might have called a bug is now a decision."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-scale-balanced'></i> <strong>A weak and a strong submission</strong>\n\nDeel publishes no scoring. This is our own view of what separates two projects with the same features:"
+        },
+        {
+          "type": "list",
+          "columns": [
+            "Part",
+            "Weak",
+            "Strong"
+          ],
+          "rows": [
+            [
+              "The zip",
+              "`node_modules` is inside, and nothing says how to start it",
+              "Two commands from the README, and it runs"
+            ],
+            [
+              "The README",
+              "The text of the starter template",
+              "Start, decisions, shortcuts, next steps"
+            ],
+            [
+              "The first search",
+              "One `loading` flag: after a failure it spins forever, or the list is just empty",
+              "Waiting, failed and nothing found, each in its own words"
+            ],
+            [
+              "The types",
+              "`any` for the reply",
+              "`Country` and `Search`, named once and shared by the field, the hook and the fake search"
+            ],
+            [
+              "The look",
+              "A yellow mark on a blue row, and no sign of the focus",
+              "Colors that were measured, and a clear focus ring"
+            ],
+            [
+              "A shortcut",
+              "Silence, so it reads as a bug",
+              "A comment where it is, and a line in the README"
+            ],
+            [
+              "Tests",
+              "None, and no word about it",
+              "Two or three for the hard parts, or a line that names the first one"
+            ]
+          ],
+          "caption": "Seven places to look at before you zip the project.",
+          "stackOnMobile": true
+        },
+        {
+          "type": "text",
+          "text": "And a README that does its part:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "# Country field\n\nAn autocomplete in React and TypeScript, without other libraries.\n\n## Start\n\n    npm install\n    npm run dev\n\n## Decisions\n\n- The page owns the chosen country, through `value` and `onChange`.\n  The field owns the text, and only while somebody types.\n- An answer counts only for the text it was asked for, so a slow one\n  cannot replace a newer one.\n- Waiting, failed and nothing found each have a message. The fake search\n  fails once in ten times, so that you can see the second one.\n- The arrow keys move, Enter chooses, Escape goes back to the chosen country.\n\n## Shortcuts\n\n- Half-typed text is dropped when the focus leaves. A form might want to\n  keep it and show a message.\n- No cache: the same text is asked for twice.\n- One choice only, and no paging for long lists.\n\n## With more time\n\n1. A run with a screen reader and one at 400% zoom.\n2. Tests, the late reply first.\n3. A cache, and a real API. Only `searchCountries` would change."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-bug'></i> <strong>Common misses</strong>\n\n- Walking through the code file by file. Start with what a person does in the field.\n- Copying `value` into state with an effect. A parent that passes a new object then wipes out what is being typed.\n- One message for \"failed\" and \"nothing found\".\n- A `multiple` prop that changes what `value` means. Two components are easier to explain.\n- Rewriting the component when they asked for one change."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-user-check'></i> <strong>How to say it</strong>\n\n\"The parent owns the chosen country, and I own the text while somebody types. A reply counts only for the text it was asked for, so a slow one cannot win. I left out several choices and paging, and the README says so. With one more hour, I would try it with a screen reader first and then write the test for late replies. Do you want to see the code, or try to break it?\""
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-circle-check'></i> <strong>Takeaway</strong>\n\nKnow who owns the value, tie each answer to its question, and scroll and close the list on purpose. Then every \"one more thing\" has a place to go."
+        },
+        {
+          "type": "text",
+          "text": "<i class='fa-solid fa-folder-tree'></i> <strong>The whole project, to compare with yours</strong>\n\nBuild your own first. A reviewer asks why you did something, and a copied answer has no why. This version passes the eight checks from the first table.\n\n`useSuggestions.ts`, `Marked.tsx` and the README stand above. The starter around them comes from `npm create vite@latest`, with React and TypeScript chosen and the content of `index.css` deleted.\n\n**`countries.ts`** plays the server. The random wait brings replies back out of order, and one search in ten fails."
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "code": "export type Country = { code: string; name: string };\nexport type Search = (query: string, signal: AbortSignal) => Promise<Country[]>;\n\nconst countries: Country[] = [\n  { code: 'AR', name: 'Argentina' },\n  { code: 'AU', name: 'Australia' },\n  // ... 48 more\n];\n\n// Stands in for an API: slow, out of order, and down once in ten times.\nexport const searchCountries: Search = async (query, signal) => {\n  await new Promise(resolve => setTimeout(resolve, 200 + Math.random() * 800));\n  signal.throwIfAborted();\n  if (Math.random() < 0.1) throw new Error('No connection');\n  const wanted = query.toLowerCase();\n  return countries.filter(country => country.name.toLowerCase().includes(wanted));\n};"
+        },
+        {
+          "type": "text",
+          "text": "**`CountryField.tsx`** is the field. You know most of it from the pieces above:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "import { useEffect, useId, useRef, useState } from 'react';\nimport type { FocusEvent, KeyboardEvent } from 'react';\nimport type { Country, Search } from './countries';\nimport { Marked } from './Marked';\nimport { clean, useSuggestions } from './useSuggestions';\n\ntype Props = {\n  label: string;\n  value: Country | null;\n  onChange: (next: Country | null) => void;\n  search: Search;\n};\n\nexport function CountryField({ label, value, onChange, search }: Props) {\n  // null: nobody is typing, so the field shows the chosen country\n  const [draft, setDraft] = useState<string | null>(null);\n  const text = draft ?? value?.name ?? '';\n  const query = clean(draft ?? '');\n\n  const { waiting, failed, options, retry } = useSuggestions(query, search);\n  const [active, setActive] = useState(-1);\n  const highlighted = options[active]; // undefined at -1\n  const listRef = useRef<HTMLUListElement>(null);\n  const id = useId();\n\n  function edit(next: string) {\n    setDraft(next);\n    setActive(-1);\n    if (next === '') onChange(null); // an emptied field is a choice too\n  }\n\n  function choose(country: Country) {\n    onChange(country);\n    close();\n  }\n\n  // Shortcut: half-typed text is dropped, so the page only ever gets a real country.\n  function close() {\n    setDraft(null);\n    setActive(-1);\n  }\n\n  useEffect(() => {\n    listRef.current?.children[active]?.scrollIntoView({ block: 'nearest' });\n  }, [active]);\n\n  function onKeyDown(event: KeyboardEvent) {\n    if (event.nativeEvent.isComposing) return;\n    if (event.key === 'Escape') close();\n    if (options.length === 0) return;\n    if (event.key === 'ArrowDown') {\n      event.preventDefault();\n      setActive(i => (i + 1) % options.length);\n    }\n    if (event.key === 'ArrowUp') {\n      event.preventDefault();\n      setActive(i => (i <= 0 ? options.length : i) - 1);\n    }\n    if (event.key === 'Enter' && highlighted) {\n      event.preventDefault();\n      choose(highlighted);\n    }\n  }\n\n  function onBlur(event: FocusEvent) {\n    if (!event.currentTarget.contains(event.relatedTarget)) close();\n  }\n\n  const open = options.length > 0;\n  let message = '';\n  if (waiting) message = 'Loading';\n  else if (failed) message = 'The countries did not load.';\n  else if (query !== '') message = open ? `${options.length} found` : `No country matches \"${query}\"`;\n\n  return (\n    <div className=\"field\" onBlur={onBlur}>\n      <label htmlFor={id}>{label}</label>\n      <input\n        id={id}\n        role=\"combobox\"\n        aria-autocomplete=\"list\"\n        aria-expanded={open}\n        aria-controls={`${id}-list`}\n        aria-activedescendant={highlighted && `${id}-${highlighted.code}`}\n        autoComplete=\"off\"\n        value={text}\n        onChange={event => edit(event.target.value)}\n        onKeyDown={onKeyDown}\n      />\n      <div className=\"popup\" onMouseDown={event => event.preventDefault()}>\n        {open && (\n          <ul id={`${id}-list`} role=\"listbox\" aria-label={label} ref={listRef}>\n            {options.map((country, i) => (\n              <li\n                key={country.code}\n                id={`${id}-${country.code}`}\n                role=\"option\"\n                aria-selected={i === active}\n                onClick={() => choose(country)}\n              >\n                <Marked text={country.name} query={query} />\n              </li>\n            ))}\n          </ul>\n        )}\n        <p role=\"status\">{message}</p>\n        {failed && <button type=\"button\" onClick={retry}>Try again</button>}\n      </div>\n    </div>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "**`App.tsx`** has a Clear button outside the field. A reviewer sees at once that the value can come from the parent:"
+        },
+        {
+          "type": "code",
+          "language": "tsx",
+          "code": "import { useState } from 'react';\nimport { searchCountries } from './countries';\nimport type { Country } from './countries';\nimport { CountryField } from './CountryField';\nimport './styles.css';\n\nexport default function App() {\n  const [country, setCountry] = useState<Country | null>(null);\n  return (\n    <main>\n      <div className=\"row\">\n        <CountryField label=\"Country\" value={country} onChange={setCountry} search={searchCountries} />\n        <button type=\"button\" onClick={() => setCountry(null)}>Clear</button>\n      </div>\n      <p>{country ? `Chosen: ${country.name}` : 'Nothing chosen yet'}</p>\n    </main>\n  );\n}"
+        },
+        {
+          "type": "text",
+          "text": "**`styles.css`** takes the popup out of the flow. White on the blue row reaches 6.7 to 1 and the border of the field 4.8 to 1. The match is bold and underlined, so it needs no color of its own:"
+        },
+        {
+          "type": "code",
+          "language": "css",
+          "code": "body {\n  font-family: system-ui, sans-serif;\n}\n\n.row {\n  display: flex;\n  align-items: end;\n  gap: 0.5rem;\n}\n\n.field {\n  position: relative;\n  flex: 0 1 20rem;\n}\n\n.field input {\n  box-sizing: border-box;\n  width: 100%;\n  margin-top: 0.25rem;\n  padding: 0.5rem;\n  border: 1px solid #6b7280;\n  border-radius: 0.25rem;\n  font: inherit;\n}\n\n.field input:focus-visible {\n  outline: 3px solid #1d4ed8;\n}\n\n/* Out of the flow, so opening and closing the list moves nothing. */\n.popup {\n  position: absolute;\n  top: calc(100% + 0.25rem);\n  left: 0;\n  right: 0;\n  z-index: 1;\n  background: #fff;\n  color: #111827;\n  overflow-wrap: anywhere;\n}\n\n.popup ul {\n  max-height: 15rem;\n  margin: 0;\n  padding: 0;\n  overflow-y: auto;\n  border: 1px solid #6b7280;\n  list-style: none;\n}\n\n.popup li {\n  padding: 0.5rem;\n  cursor: pointer;\n}\n\n.popup li:hover {\n  background: #e5e7eb;\n}\n\n.popup li[aria-selected='true'] {\n  background: #1d4ed8;\n  color: #fff;\n}\n\n.popup mark {\n  background: none;\n  color: inherit;\n  font-weight: 700;\n  text-decoration: underline;\n}\n\n.popup p {\n  margin: 0.25rem 0;\n}"
+        }
+      ]
+    },
+    "access": "premium",
+    "premiumPreview": {
+      "summary": "A reviewer sets the value from outside, cuts the network and presses the down arrow nine times. This answer has the code that survives it, and what to say while they try.",
+      "learningOutcomes": [
+        "Let the parent set and clear the value without an effect.",
+        "Tell a late, a failed and an empty reply apart.",
+        "Keep the highlighted option in view and the click on it alive.",
+        "Answer \"what would you improve with more time?\" in order, and price five extensions.",
+        "Compare your own project with a finished one and its README."
+      ],
+      "unlockDescription": "Premium unlocks eight reviewer checks, a finished project in six files and a README, a weak and a strong submission side by side, five extensions with their price, and a short answer to say out loud."
+    },
+    "type": "trivia",
+    "tags": [
+      "react",
+      "forms",
+      "state-management",
+      "accessibility",
+      "async",
+      "testing"
+    ],
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "seo": {
+      "title": "Autocomplete Take-Home Review: Defend and Extend It",
+      "description": "What reviewers try in a React autocomplete take-home, a finished project with its README, five extensions with their price, and what to improve next."
+    },
+    "incidentCard": {
+      "title": "Cleared, but Still on the Screen",
+      "scenario": "In the review you add a Clear button next to your field. It sets the parent's value to null, and a line under the form confirms that nothing is chosen. The field still says Portugal. Its text is state that starts with useState(value?.name ?? ''). What is the cause?",
+      "options": [
+        {
+          "id": "list-still-open",
+          "label": "The list was open when the button was pressed, and React keeps the old text until the list closes."
+        },
+        {
+          "id": "state-starts-once",
+          "label": "State takes its starting value on the first render only. Show the name from the prop, and keep state just for text that is being typed."
+        },
+        {
+          "id": "new-on-change",
+          "label": "The parent passes a new onChange on each render, so the field skips the update. Wrap it in useCallback."
+        }
+      ],
+      "correctOptionId": "state-starts-once",
+      "rereadPrompt": "Not quite. The parent did render again with null, and the field received it. Look at where the text comes from after the first render."
     }
   },
   {
