@@ -10,13 +10,16 @@ import {
     inject,
 } from '@angular/core';
 
+// Includes markup. A second import of prism-markup would replace it and leave script and style inside html plain.
 import 'prismjs';
 import 'prismjs/components/prism-bash';
 import 'prismjs/components/prism-css';
 import 'prismjs/components/prism-javascript';
 import 'prismjs/components/prism-json';
-import 'prismjs/components/prism-markup';
 import 'prismjs/components/prism-typescript';
+// The order matters: jsx copies the javascript and markup grammars as it loads, and tsx copies jsx and typescript.
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-tsx';
 
 declare const Prism: any;
 
