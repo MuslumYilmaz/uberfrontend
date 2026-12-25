@@ -348,16 +348,18 @@ describe('CompanyInterviewProcessComponent', () => {
       fixture.componentRef.setInput('companyLabel', 'Acme');
       fixture.componentRef.setInput('process', {
         ...FIXTURE,
-        // The list's first question is open; the online assessment holds only that one.
+        // The list's first question is open and the online assessment holds only that one; the technical round holds
+        // only a row marked open; system design holds a row marked open and a locked one.
         questions: [
           { id: 'first', round: 'Online assessment', kind: 'Algorithm', topic: 'First', question: 'First?', sources: [report] },
-          { id: 'second', round: 'System design', kind: 'Frontend system design', topic: 'Second', question: 'Second?', sources: [report] },
+          { id: 'second', round: 'System design', kind: 'Frontend system design', topic: 'Second', question: 'Second?', open: true, sources: [report] },
           { id: 'third', round: 'System design', kind: 'Frontend system design', topic: 'Third', question: 'Third?', sources: [report] },
+          { id: 'fourth', round: 'Technical round', kind: 'React concepts', topic: 'Fourth', question: 'Fourth?', open: true, sources: [report] },
           { id: 'unplaced', kind: 'Algorithm', topic: 'Unplaced', question: 'Where?', sources: [report] },
         ],
       });
       fixture.componentRef.setInput('reportedBy', true);
-      fixture.componentRef.setInput('questionCounts', { 'Online assessment': 1, 'System design': 2 });
+      fixture.componentRef.setInput('questionCounts', { 'Online assessment': 1, 'System design': 2, 'Technical round': 1 });
       fixture.componentRef.setInput('roundNotStated', 1);
       fixture.componentRef.setInput('questionsAnchor', 'acme-questions');
       fixture.componentRef.setInput('questionsLocked', true);
@@ -365,12 +367,12 @@ describe('CompanyInterviewProcessComponent', () => {
       const host = fixture.nativeElement as HTMLElement;
       const counts = () => Array.from(host.querySelectorAll<HTMLAnchorElement>('[data-testid="company-interview-process-question-count"]'))
         .map((link) => [link.getAttribute('href'), Boolean(link.querySelector('svg'))]);
-      expect(counts()).toEqual([['#acme-question-first', false], ['#acme-question-second', true]]);
+      expect(counts()).toEqual([['#acme-question-first', false], ['#acme-question-second', true], ['#acme-question-fourth', false]]);
       expect(host.querySelector('[data-testid="company-interview-process-unplaced"] a')?.getAttribute('href')).toBe('#acme-question-unplaced');
       // A member reads every question: no count shows a lock.
       fixture.componentRef.setInput('questionsLocked', false);
       fixture.detectChanges();
-      expect(counts()).toEqual([['#acme-question-first', false], ['#acme-question-second', false]]);
+      expect(counts()).toEqual([['#acme-question-first', false], ['#acme-question-second', false], ['#acme-question-fourth', false]]);
     });
 
     it('offers the first technical round\'s free task to try at once', async () => {
