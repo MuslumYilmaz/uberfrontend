@@ -38,7 +38,7 @@
             "lineEnd": 55,
             "snippet": "max-width: 80%;"
           },
-          "why": "The message is as wide as its text, because a grid item with auto margins is not stretched. The limit only counts for a long text, which then wraps.",
+          "why": "The message is as wide as its text, because a grid item with auto margins is not stretched. The limit only counts for a long text, which then wraps. It is a part of the board, so it is right in every window.",
           "alternative": "Set `width: 80%`.",
           "tradeoff": "Every message then takes 80% of its board, also one with two words."
         },

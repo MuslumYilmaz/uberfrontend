@@ -1,0 +1,60 @@
+{
+  "id": "react-chat-rooms",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "7d9f544aae1a2de9fda3ddc4931406053434f73a9dd7851df949d6996144731a",
+  "pageHash": "ae84b2cce41a6a77711e70974fb634a1a2554b3841926e79529bf9e1cf96975c",
+  "checksHash": "6aca24229d98c3ac97c9a1fe7e84a140d317a6b7fc3c70991881fbbf0e4eba14",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "review",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "review",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "review",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 9
+    },
+    "A4": {
+      "count": 9,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Three wrong solutions pass. One remembers the scroll place of every room and goes back to it. One drops the answer to a message that was sent while its room was loading, so the message is missing until the room opens again; the page leaves it open whether the user can write at that time. One cuts the messages to two lines on a phone. The 25 wrong solutions that are kept as fixtures fail.",
+    "A5": "An exception. The rooms, the people and the messages come from given files, so the checks cannot change them, and the names on the four room buttons could be written into the component. The checks join under three names, open all four rooms and send eight different texts. Spaces around the name, and a name that is in the list of the room already, are tried with one name.",
+    "B4": "Left out are the cases under A4. Whether a text is cut off is measured across only, on the texts that need the most room: the room buttons, the people, and the message with a file name.",
+    "C1": "An exception. The check can fail: six of the kept wrong solutions fail it. Only its last step says nothing about some solutions. It is about a message that is sent while the room is loading. A right page shows six or seven messages then, so the step can only ask that no eighth one stands beside the others, and it sees nothing when every message has an element of its own around it.",
+    "C2": "An exception. In the check for changing rooms, a loading room is read at several moments. The 0.1 s in which the people are in and the messages are not are read once, when Watering opens again.",
+    "C4": "The hint of the check for sending named the wrong room for its last part. It says Watering now. The record does not cover the texts of the hints."
+  }
+}

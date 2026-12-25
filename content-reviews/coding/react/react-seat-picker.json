@@ -1,0 +1,56 @@
+{
+  "id": "react-seat-picker",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "33a4b88124981400e2c37deb3c0b75697e310c9c3c7853bb1f3cb690855857a6",
+  "pageHash": "5f44320f7732d1940393b2669260a8d6d0b32cc2a7496827653a011ace3d112e",
+  "checksHash": "b36b5d12d78150dd5de18ca9e4670b09902daffdbaba9b3371dcbcee32d28226",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "pass",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 9,
+      "passedAllChecks": 7
+    },
+    "A4": {
+      "count": 7,
+      "passedAllChecks": 2
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "An exception. The checks turn down two unusual solutions that look right on the screen. One hides the old message with a style after a booking and leaves its text in the page; an empty element, the `hidden` attribute and no element at all pass. The other one writes the rows back to front in the HTML and turns them round with CSS, so the Tab key starts in the last row. The hints of both checks say what is read. The seven other right trials and the three blind solutions pass.",
+    "A4": "Two wrong solutions pass. In one, every row is a scroll box of its own, and the rows of ten seats move by 4 px on a page 320 px wide. In the other one, a long name without a space makes the page scroll sideways at that width. The 24 wrong solutions that are kept as fixtures fail."
+  }
+}

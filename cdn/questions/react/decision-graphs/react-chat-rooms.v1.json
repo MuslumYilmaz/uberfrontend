@@ -99,7 +99,7 @@
             "lineEnd": 107,
             "snippet": "if (list.current) list.current.scrollTop = list.current.scrollHeight;\n  }, [messages]);"
           },
-          "why": "The effect runs after React has put the new messages into the list and before the browser paints. It runs for a new list and for a sent message, and not while the user types.",
+          "why": "The effect runs after React has put the new messages into the list and before the browser paints. It runs for a new list and for a sent message, and not while the user types. An answer about another room changes nothing here, so the list stays where the user has scrolled it.",
           "alternative": "Call `scrollIntoView()` on the last message.",
           "tradeoff": "It is easy to read and works here. But it moves every element around the message that can scroll, so on a longer page the window would jump too."
         }

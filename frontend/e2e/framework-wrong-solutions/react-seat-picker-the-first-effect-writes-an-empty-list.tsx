@@ -142,5 +142,9 @@ layoutStyles.textContent = `
   width: clamp(24px, 7.5vw, 36px);
   aspect-ratio: 1;
 }
+
+.bookings li {
+  overflow-wrap: anywhere;
+}
 `;
 document.head.append(layoutStyles);

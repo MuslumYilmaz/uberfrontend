@@ -99,7 +99,7 @@
             "lineEnd": 20,
             "snippet": "return Array.isArray(stored) ? stored : [];"
           },
-          "why": "A text that is not JSON ends in the `catch` below, and JSON that is not a list ends here. In both cases the picker starts with an empty list.",
+          "why": "A text that is not JSON ends in the `catch` below, and JSON that is not a list ends here, also a string, which has a `length` too. In both cases the picker starts with an empty list.",
           "alternative": "Trust the text, because this page has written it.",
           "tradeoff": "That is less code. But an older version of the page or a person with the developer tools can leave another text, and then the page fails at every visit."
         }

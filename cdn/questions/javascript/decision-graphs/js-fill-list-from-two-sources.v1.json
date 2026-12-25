@@ -51,7 +51,7 @@
             "lineEnd": 17,
             "snippet": "if (!row.has(station.id)) {"
           },
-          "why": "The id decides, not the object and not the name. The check looks at the whole row, so it does not matter which list the first entry came from.",
+          "why": "The id decides, not the object and not the name. The check looks at the whole row, so it does not matter which list the first entry came from. A later entry is only skipped and stays as it was.",
           "alternative": "Call row.set for every station.",
           "tradeoff": "The order would be right, but a later entry would replace the earlier one."
         },

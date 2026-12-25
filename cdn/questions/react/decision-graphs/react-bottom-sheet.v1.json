@@ -63,7 +63,7 @@
             "lineEnd": 76,
             "snippet": "const nearest = [0, HALF, FULL].reduce((best, position) => (distanceTo(position) < distanceTo(best) ? position : best));"
           },
-          "why": "Closed is a position like the others here, with the height 0. The code has no border values in it, and one more position is one more number in the list.",
+          "why": "Closed is a position like the others here, with the height 0. The code has no border values in it, and one more position is one more number in the list. A drag that went up and came back is measured where it ends.",
           "alternative": "Compare the height with the two middles, 25 and 70.",
           "tradeoff": "It is shorter to read for three positions. The two numbers have to change whenever `HALF` or `FULL` does."
         },

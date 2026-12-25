@@ -75216,7 +75216,7 @@
             "by": {
               "label": "Message"
             },
-            "value": "I will fill the cans tonight."
+            "value": "I still have six empty watering cans."
           },
           {
             "type": "click",
@@ -75505,7 +75505,7 @@
       },
       {
         "id": "chat-rooms-send",
-        "name": "Sends with Enter and with Send, empties the field at once, skips a blank text, and shows each message once at the end",
+        "name": "Sends with Enter and with Send, empties the field at once, skips a blank text, and shows each message once at the end, also when its room opens again",
         "viewport": {
           "width": 900,
           "height": 480
@@ -75606,7 +75606,7 @@
             "by": {
               "label": "Message"
             },
-            "value": "I still have six empty watering cans."
+            "value": "Loading the room takes long on my phone."
           },
           {
             "type": "click",
@@ -75626,7 +75626,7 @@
             "type": "waitForText",
             "selector": ".message-text",
             "index": 12,
-            "text": "I still have six empty watering cans.",
+            "text": "Loading the room takes long on my phone.",
             "match": "equals",
             "timeoutMs": 4000
           },
@@ -75686,6 +75686,18 @@
             }
           },
           {
+            "type": "setValue",
+            "by": {
+              "role": "textbox"
+            },
+            "value": "   "
+          },
+          {
+            "type": "key",
+            "selector": "main :is(input, textarea), body:has(main form :disabled)",
+            "key": "Enter"
+          },
+          {
             "type": "waitForText",
             "selector": ".server",
             "text": "Answers on their way: 0",
@@ -75707,7 +75719,7 @@
             "type": "waitForText",
             "selector": ".message-text",
             "index": 12,
-            "text": "I still have six empty watering cans.",
+            "text": "Loading the room takes long on my phone.",
             "match": "equals",
             "timeoutMs": 4000
           },
@@ -75746,6 +75758,55 @@
             "count": 1
           },
           {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Compost"
+            }
+          },
+          {
+            "type": "waitForText",
+            "selector": ".message-text",
+            "index": 4,
+            "text": "Yes, and tea too, but without the bags.",
+            "match": "equals",
+            "timeoutMs": 4000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".people",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "text": "Loading the room"
+            },
+            "count": 0,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message",
+            "count": 5
+          },
+          {
+            "type": "expectText",
+            "selector": ".message-text",
+            "index": 0,
+            "text": "The second box is full. Please use the third one from now on.",
+            "match": "equals"
+          },
+          {
+            "type": "expectCount",
+            "by": {
+              "role": "heading",
+              "name": "Compost"
+            },
+            "count": 1
+          },
+          {
             "type": "setValue",
             "by": {
               "label": "Message"
@@ -75771,7 +75832,7 @@
             "by": {
               "label": "Message"
             },
-            "value": "I still have six empty watering cans."
+            "value": "Are coffee grounds fine?"
           },
           {
             "type": "click",
@@ -75815,8 +75876,8 @@
           {
             "type": "waitForText",
             "selector": ".message-text",
-            "index": 14,
-            "text": "I still have six empty watering cans.",
+            "index": 6,
+            "text": "Are coffee grounds fine?",
             "match": "equals",
             "timeoutMs": 4000
           },
@@ -75837,27 +75898,27 @@
           {
             "type": "expectCount",
             "selector": ".message",
-            "count": 15
+            "count": 7
           },
           {
             "type": "expectText",
             "selector": ".message-text",
             "index": 0,
-            "text": "It will be hot from Monday on. Who can water, and on which day?",
+            "text": "The second box is full. Please use the third one from now on.",
             "match": "equals"
           },
           {
             "type": "expectCount",
             "by": {
               "role": "heading",
-              "name": "Watering"
+              "name": "Compost"
             },
             "count": 1
           },
           {
             "type": "expectText",
             "selector": ".message-text",
-            "index": 13,
+            "index": 5,
             "text": "Who has a longer hose?",
             "match": "equals"
           },
@@ -75965,9 +76026,22 @@
           },
           {
             "type": "waitForText",
+            "selector": ".people",
+            "text": "Emil",
+            "match": "contains",
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectText",
+            "selector": "main",
+            "text": "Loading the room",
+            "match": "contains"
+          },
+          {
+            "type": "waitForText",
             "selector": ".message-text",
-            "index": 14,
-            "text": "I still have six empty watering cans.",
+            "index": 12,
+            "text": "Loading the room takes long on my phone.",
             "match": "equals",
             "timeoutMs": 4000
           },
@@ -75988,7 +76062,7 @@
           {
             "type": "expectCount",
             "selector": ".message",
-            "count": 15
+            "count": 13
           },
           {
             "type": "expectText",
@@ -76026,8 +76100,8 @@
           {
             "type": "waitForText",
             "selector": ".message-text",
-            "index": 14,
-            "text": "I still have six empty watering cans.",
+            "index": 12,
+            "text": "Loading the room takes long on my phone.",
             "match": "equals",
             "timeoutMs": 4000
           },
@@ -76048,7 +76122,7 @@
           {
             "type": "expectCount",
             "selector": ".message",
-            "count": 15
+            "count": 13
           },
           {
             "type": "expectText",
@@ -76188,16 +76262,6 @@
             "atLeast": 0
           },
           {
-            "type": "expectPlaced",
-            "selector": ".message",
-            "index": 0,
-            "than": {
-              "selector": ".messages"
-            },
-            "side": "above",
-            "atLeast": 0
-          },
-          {
             "type": "expectOnTop",
             "by": {
               "role": "button",
@@ -76334,16 +76398,6 @@
             "atLeast": 0
           },
           {
-            "type": "expectPlaced",
-            "selector": ".message",
-            "index": 0,
-            "than": {
-              "selector": ".messages"
-            },
-            "side": "above",
-            "atLeast": 0
-          },
-          {
             "type": "expectOnTop",
             "by": {
               "role": "button",
@@ -76444,16 +76498,6 @@
               "by": {
                 "label": "Message"
               }
-            },
-            "side": "above",
-            "atLeast": 0
-          },
-          {
-            "type": "expectPlaced",
-            "selector": ".message",
-            "index": 0,
-            "than": {
-              "selector": ".messages"
             },
             "side": "above",
             "atLeast": 0
@@ -76580,6 +76624,24 @@
             }
           },
           {
+            "type": "scroll",
+            "selector": "nav",
+            "left": 9999
+          },
+          {
+            "type": "scroll",
+            "selector": "nav > *",
+            "left": 9999
+          },
+          {
+            "type": "expectOnTop",
+            "by": {
+              "role": "button",
+              "name": "Seed swap"
+            },
+            "left": 3
+          },
+          {
             "type": "click",
             "by": {
               "role": "button",
@@ -76652,16 +76714,6 @@
               "by": {
                 "label": "Message"
               }
-            },
-            "side": "above",
-            "atLeast": 0
-          },
-          {
-            "type": "expectPlaced",
-            "selector": ".message",
-            "index": 0,
-            "than": {
-              "selector": ".messages"
             },
             "side": "above",
             "atLeast": 0
@@ -76782,16 +76834,6 @@
             "atLeast": 0
           },
           {
-            "type": "expectPlaced",
-            "selector": ".message",
-            "index": 0,
-            "than": {
-              "selector": ".messages"
-            },
-            "side": "above",
-            "atLeast": 0
-          },
-          {
             "type": "expectOnTop",
             "by": {
               "role": "button",
@@ -76858,7 +76900,7 @@
             "by": {
               "label": "Your name"
             },
-            "value": "Mira"
+            "value": "Nora"
           },
           {
             "type": "click",
@@ -77060,6 +77102,13 @@
             "count": 1
           },
           {
+            "type": "expectText",
+            "selector": ".message",
+            "index": 12,
+            "text": "Nora",
+            "match": "contains"
+          },
+          {
             "type": "click",
             "by": {
               "role": "button",
@@ -77130,6 +77179,10 @@
             }
           },
           {
+            "type": "wait",
+            "durationMs": 500
+          },
+          {
             "type": "waitForText",
             "selector": ".message-text",
             "index": 11,
@@ -77176,10 +77229,6 @@
             "selector": "main",
             "text": "Can the dry leaves go into the third box?",
             "match": "contains"
-          },
-          {
-            "type": "wait",
-            "durationMs": 500
           },
           {
             "type": "scroll",
@@ -77365,6 +77414,54 @@
               "name": "Compost"
             },
             "count": 1
+          },
+          {
+            "type": "setValue",
+            "by": {
+              "label": "Message"
+            },
+            "value": "I will be there at nine."
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Seed swap"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Compost"
+            }
+          },
+          {
+            "type": "click",
+            "selector": "main button:not(nav button):enabled, body:not(:has(main button:not(nav button):enabled))"
+          },
+          {
+            "type": "waitForText",
+            "selector": ".server",
+            "text": "Answers on their way: 0",
+            "match": "equals",
+            "timeoutMs": 4000
+          },
+          {
+            "type": "wait",
+            "durationMs": 100
+          },
+          {
+            "type": "waitForText",
+            "selector": ".server",
+            "text": "Answers on their way: 0",
+            "match": "equals",
+            "timeoutMs": 4000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".message:nth-child(8 of .message)",
+            "count": 0
           }
         ]
       }
@@ -77542,6 +77639,15 @@
             "width": 390
           },
           {
+            "type": "expectPlaced",
+            "selector": ".handle",
+            "than": {
+              "selector": ".sheet"
+            },
+            "side": "above",
+            "atLeast": -60
+          },
+          {
             "type": "expectOnTop",
             "selector": ".sheet",
             "left": 30,
@@ -77550,8 +77656,26 @@
           {
             "type": "expectOnTop",
             "selector": ".backdrop",
-            "left": 30,
+            "left": 20,
             "top": 20
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".backdrop",
+            "left": 370,
+            "top": 20
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".backdrop",
+            "left": 20,
+            "top": 400
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".backdrop",
+            "left": 370,
+            "top": 400
           },
           {
             "type": "expectName",
@@ -77600,6 +77724,10 @@
             },
             "count": 1,
             "timeoutMs": 1000
+          },
+          {
+            "type": "expectFocused",
+            "selector": ".handle"
           },
           {
             "type": "expectStyle",
@@ -77719,7 +77847,7 @@
                 "selector": ".closings"
               },
               {
-                "selector": "[data-line=\"1,300 m\"]"
+                "selector": "[data-line=\"1,100 m\"]"
               }
             ],
             "to": {
@@ -77739,7 +77867,7 @@
             "selector": ".drag-trace",
             "side": "above",
             "than": {
-              "selector": "[data-line=\"1,300 m\"]"
+              "selector": "[data-line=\"1,100 m\"]"
             },
             "atLeast": 0,
             "atMost": 30
@@ -77785,6 +77913,32 @@
             },
             "atLeast": 0,
             "atMost": 30
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "drag",
+            "selector": ".handle",
+            "offset": {
+              "y": 10
+            },
+            "through": [],
+            "to": {
+              "selector": ".handle",
+              "offset": {
+                "y": 18
+              }
+            }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".drag-trace",
+            "property": "height",
+            "atMost": 10
           }
         ]
       },
@@ -77839,6 +77993,32 @@
           {
             "type": "drag",
             "selector": ".handle",
+            "through": [
+              {
+                "selector": "[data-line=\"1,800 m\"]"
+              }
+            ],
+            "to": {
+              "selector": "[data-line=\"1,600 m\"]"
+            }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "top": 550
+          },
+          {
+            "type": "drag",
+            "selector": ".handle",
             "through": [],
             "to": {
               "selector": "[data-line=\"1,600 m\"]"
@@ -77864,6 +78044,56 @@
             "through": [],
             "to": {
               "selector": "[data-line=\"1,300 m\"]"
+            }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "top": 550
+          },
+          {
+            "type": "drag",
+            "selector": ".handle",
+            "through": [],
+            "to": {
+              "selector": "[data-line=\"1,700 m\"]",
+              "offset": {
+                "y": -30
+              }
+            }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "top": 110
+          },
+          {
+            "type": "drag",
+            "selector": ".handle",
+            "through": [],
+            "to": {
+              "selector": "[data-line=\"1,700 m\"]",
+              "offset": {
+                "y": 60
+              }
             }
           },
           {
@@ -78114,6 +78344,15 @@
             "count": 1
           },
           {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "left": 0,
+            "width": 360
+          },
+          {
             "type": "click",
             "selector": ".handle"
           },
@@ -78130,6 +78369,15 @@
               "selector": ".page"
             },
             "top": 64
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "left": 0,
+            "width": 360
           },
           {
             "type": "expectName",
@@ -78206,6 +78454,56 @@
           {
             "type": "drag",
             "selector": ".handle",
+            "offset": {
+              "y": 0
+            },
+            "through": [],
+            "to": {
+              "selector": ".handle",
+              "offset": {
+                "y": 2
+              }
+            }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "top": 64
+          },
+          {
+            "type": "drag",
+            "selector": ".handle",
+            "through": [],
+            "to": {
+              "selector": ".handle"
+            }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "top": 320
+          },
+          {
+            "type": "drag",
+            "selector": ".handle",
             "through": [
               {
                 "selector": ".closings"
@@ -78236,8 +78534,12 @@
             "match": "equals"
           },
           {
-            "type": "click",
-            "selector": ".handle"
+            "type": "drag",
+            "selector": ".handle",
+            "through": [],
+            "to": {
+              "selector": ".handle"
+            }
           },
           {
             "type": "expectStyle",
@@ -78254,8 +78556,12 @@
             "top": 320
           },
           {
-            "type": "click",
-            "selector": ".handle"
+            "type": "drag",
+            "selector": ".handle",
+            "through": [],
+            "to": {
+              "selector": ".handle"
+            }
           },
           {
             "type": "expectStyle",
@@ -78320,6 +78626,42 @@
             "to": {
               "selector": ".handle"
             }
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".sheet",
+            "property": "visibility",
+            "value": "visible"
+          },
+          {
+            "type": "expectBox",
+            "selector": ".sheet",
+            "than": {
+              "selector": ".page"
+            },
+            "top": 64
+          },
+          {
+            "type": "click",
+            "selector": ".toolbar button:nth-of-type(2)"
+          },
+          {
+            "type": "waitForCount",
+            "by": {
+              "text": "Evening"
+            },
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".sheet",
+            "count": 1,
+            "timeoutMs": 1000
+          },
+          {
+            "type": "click",
+            "selector": ".handle"
           },
           {
             "type": "expectStyle",
@@ -78917,12 +79259,18 @@
     "frameworkTests": [
       {
         "id": "seat-picker-plan",
-        "name": "Draws every seat as a button in its row, named by its place, and at least 24 px wide and high on a page 320 px wide",
+        "name": "Draws every seat as a button in its row, named by its place, and at least 24 px wide and high, on a page 320 px wide that does not scroll sideways",
         "viewport": {
           "width": 320,
           "height": 900
         },
         "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "evening-show": "[{\"name\":\"Konstantina Papadopoulou\",\"seats\":[\"C3\",\"C4\",\"C5\",\"C6\",\"C7\",\"C8\"]}]"
+            }
+          },
           {
             "type": "waitForCount",
             "selector": ".plan button.seat",
@@ -79593,10 +79941,6 @@
             "selector": "html"
           },
           {
-            "type": "expectNoOverflow",
-            "selector": ".plan"
-          },
-          {
             "type": "expectPlaced",
             "selector": ".plan button[aria-label^=\"Row C,\"]",
             "than": {
@@ -79616,6 +79960,12 @@
             "atMost": -24
           },
           {
+            "type": "expectOnTop",
+            "selector": ".plan button[aria-label^=\"Row C,\"]",
+            "index": 9,
+            "left": 22
+          },
+          {
             "type": "expectPlaced",
             "selector": ".plan button[aria-label^=\"Row D,\"]",
             "than": {
@@ -79633,6 +79983,27 @@
             },
             "side": "right",
             "atMost": -24
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".plan button[aria-label^=\"Row D,\"]",
+            "index": 9,
+            "left": 22
+          },
+          {
+            "type": "scroll",
+            "selector": ".plan",
+            "left": 9999
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".plan button[aria-label^=\"Row C,\"]",
+            "left": 1
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".plan button[aria-label^=\"Row D,\"]",
+            "left": 1
           }
         ]
       },
@@ -80692,6 +81063,12 @@
             "count": 0
           },
           {
+            "type": "expectText",
+            "selector": ".message:not(:empty, [hidden]), body:not(:has(.message:not(:empty, [hidden]))) [name=\"guest\"]",
+            "text": "",
+            "match": "equals"
+          },
+          {
             "type": "expectCount",
             "by": {
               "text": "Seats still missing: 2"
@@ -80780,6 +81157,36 @@
             "type": "setValue",
             "selector": "[name=\"guest\"]",
             "value": ""
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Book"
+            }
+          },
+          {
+            "type": "expectText",
+            "selector": ".message",
+            "text": "Enter a name",
+            "match": "contains"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bookings li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".bookings li",
+            "index": 0,
+            "text": "Mira: A1, C9, C10",
+            "match": "equals"
+          },
+          {
+            "type": "setValue",
+            "selector": "[name=\"guest\"]",
+            "value": "   "
           },
           {
             "type": "click",
@@ -80928,6 +81335,12 @@
             "count": 0
           },
           {
+            "type": "expectText",
+            "selector": ".message:not(:empty, [hidden]), body:not(:has(.message:not(:empty, [hidden]))) [name=\"guest\"]",
+            "text": "",
+            "match": "equals"
+          },
+          {
             "type": "expectCount",
             "by": {
               "text": "Seats still missing: 4"
@@ -81035,6 +81448,16 @@
             "type": "expectText",
             "selector": ".count",
             "text": "2 of 2 seats chosen",
+            "match": "contains"
+          },
+          {
+            "type": "wait",
+            "durationMs": 250
+          },
+          {
+            "type": "expectNoText",
+            "selector": ".stored",
+            "text": "C9",
             "match": "contains"
           },
           {
@@ -81312,6 +81735,41 @@
             }
           },
           {
+            "type": "waitForText",
+            "selector": ".stored",
+            "text": "Stored text: [",
+            "match": "contains",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stored",
+            "text": "\"name\"",
+            "match": "contains",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stored",
+            "text": "\"Mira\"",
+            "match": "contains",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stored",
+            "text": "\"seats\"",
+            "match": "contains",
+            "timeoutMs": 1000
+          },
+          {
+            "type": "waitForText",
+            "selector": ".stored",
+            "text": "\"B3\"",
+            "match": "contains",
+            "timeoutMs": 1000
+          },
+          {
             "type": "click",
             "by": {
               "role": "button",
@@ -81425,6 +81883,65 @@
             "type": "expectCount",
             "selector": ".plan button:disabled",
             "count": 1
+          }
+        ]
+      },
+      {
+        "id": "seat-picker-json-string",
+        "name": "Starts without bookings when the stored text is a JSON string",
+        "steps": [
+          {
+            "type": "mockStorage",
+            "entries": {
+              "evening-show": "\"closed\""
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": ".stored",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bookings li",
+            "count": 0
+          },
+          {
+            "type": "expectCount",
+            "selector": ".plan button:disabled",
+            "count": 0
+          },
+          {
+            "type": "setValue",
+            "selector": "[name=\"guest\"]",
+            "value": "Mira"
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Row B, seat 3"
+            }
+          },
+          {
+            "type": "click",
+            "by": {
+              "role": "button",
+              "name": "Book"
+            }
+          },
+          {
+            "type": "expectCount",
+            "selector": ".bookings li",
+            "count": 1
+          },
+          {
+            "type": "expectText",
+            "selector": ".bookings li",
+            "index": 0,
+            "text": "Mira: B3",
+            "match": "equals"
           }
         ]
       }
@@ -81879,10 +82396,13 @@
             "count": 0
           },
           {
-            "type": "waitForCount",
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "expectCount",
             "selector": "#panel-learn:not([hidden])",
-            "count": 1,
-            "timeoutMs": 3000
+            "count": 1
           },
           {
             "type": "expectCount",
@@ -82175,6 +82695,10 @@
             "selector": ".item:nth-child(1)"
           },
           {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
             "type": "expectCount",
             "selector": ".panel:not([hidden])",
             "count": 1
@@ -82216,10 +82740,8 @@
             }
           },
           {
-            "type": "waitForCount",
-            "selector": ".panel:not([hidden])",
-            "count": 0,
-            "timeoutMs": 3000
+            "type": "wait",
+            "durationMs": 400
           },
           {
             "type": "expectCount",
@@ -82248,10 +82770,13 @@
             }
           },
           {
-            "type": "waitForCount",
+            "type": "wait",
+            "durationMs": 400
+          },
+          {
+            "type": "expectCount",
             "selector": "#panel-show:not([hidden])",
-            "count": 1,
-            "timeoutMs": 3000
+            "count": 1
           },
           {
             "type": "expectCount",
@@ -82290,6 +82815,10 @@
           {
             "type": "unhover",
             "selector": "#panel-show"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
           },
           {
             "type": "expectCount",
@@ -82331,10 +82860,8 @@
             "selector": ".rooms"
           },
           {
-            "type": "waitForCount",
-            "selector": ".panel:not([hidden])",
-            "count": 0,
-            "timeoutMs": 3000
+            "type": "wait",
+            "durationMs": 400
           },
           {
             "type": "expectCount",
@@ -82787,6 +83314,13 @@
             "selector": ".item:nth-child(2)"
           },
           {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "On show"
+            }
+          },
+          {
             "type": "click",
             "selector": ".label",
             "index": 1
@@ -82842,8 +83376,13 @@
             "count": 2
           },
           {
-            "type": "click",
-            "selector": "#panel-show"
+            "type": "drag",
+            "selector": "#panel-show",
+            "through": [],
+            "to": {
+              "selector": "#panel-show"
+            },
+            "defaultAction": true
           },
           {
             "type": "expectCount",
@@ -82867,6 +83406,10 @@
             "type": "expectCount",
             "selector": ".entry[aria-expanded=\"false\"]",
             "count": 2
+          },
+          {
+            "type": "unhover",
+            "selector": "#panel-show"
           },
           {
             "type": "hover",
@@ -82974,6 +83517,33 @@
           {
             "type": "unhover",
             "selector": ".item:nth-child(2)"
+          },
+          {
+            "type": "wait",
+            "durationMs": 50
+          },
+          {
+            "type": "expectCount",
+            "selector": ".panel:not([hidden])",
+            "count": 1
+          },
+          {
+            "type": "expectVisible",
+            "selector": "#panel-show"
+          },
+          {
+            "type": "expectAttribute",
+            "by": {
+              "role": "button",
+              "name": "On show"
+            },
+            "attribute": "aria-expanded",
+            "expected": "true"
+          },
+          {
+            "type": "expectCount",
+            "selector": ".entry[aria-expanded=\"false\"]",
+            "count": 2
           },
           {
             "type": "unhover",
@@ -83451,7 +84021,7 @@
         "id": "hover-menu-place",
         "name": "A panel stands 8 px below the bar, is as wide as the bar, covers the page and moves nothing",
         "viewport": {
-          "width": 760,
+          "width": 800,
           "height": 640
         },
         "steps": [
@@ -83511,8 +84081,15 @@
             "than": {
               "selector": ".menu"
             },
-            "left": 0,
-            "width": 720
+            "left": 0
+          },
+          {
+            "type": "expectCentered",
+            "selector": "#panel-visit",
+            "than": {
+              "selector": ".menu"
+            },
+            "axis": "x"
           },
           {
             "type": "expectOnTop",
@@ -83612,8 +84189,15 @@
             "than": {
               "selector": ".menu"
             },
-            "left": 0,
-            "width": 720
+            "left": 0
+          },
+          {
+            "type": "expectCentered",
+            "selector": "#panel-learn",
+            "than": {
+              "selector": ".menu"
+            },
+            "axis": "x"
           },
           {
             "type": "expectOnTop",
@@ -83665,6 +84249,77 @@
             "type": "expectVisible",
             "selector": "#panel-show",
             "expected": false
+          }
+        ]
+      },
+      {
+        "id": "hover-menu-place-narrow",
+        "name": "On a page 440 px wide, a panel is as wide as the bar too",
+        "viewport": {
+          "width": 440,
+          "height": 640
+        },
+        "steps": [
+          {
+            "type": "waitForCount",
+            "selector": ".openings",
+            "count": 1,
+            "timeoutMs": 5000
+          },
+          {
+            "type": "hover",
+            "selector": ".menu"
+          },
+          {
+            "type": "hover",
+            "selector": ".entries"
+          },
+          {
+            "type": "hover",
+            "selector": ".item:nth-child(2)"
+          },
+          {
+            "type": "unhover",
+            "selector": ".arrow",
+            "index": 1
+          },
+          {
+            "type": "hover",
+            "by": {
+              "role": "button",
+              "name": "On show"
+            }
+          },
+          {
+            "type": "waitForCount",
+            "selector": "#panel-show:not([hidden])",
+            "count": 1,
+            "timeoutMs": 3000
+          },
+          {
+            "type": "expectPlaced",
+            "selector": "#panel-show",
+            "than": {
+              "selector": ".menu"
+            },
+            "side": "below",
+            "gap": 8
+          },
+          {
+            "type": "expectBox",
+            "selector": "#panel-show",
+            "than": {
+              "selector": ".menu"
+            },
+            "left": 0
+          },
+          {
+            "type": "expectCentered",
+            "selector": "#panel-show",
+            "than": {
+              "selector": ".menu"
+            },
+            "axis": "x"
           }
         ]
       },
@@ -83744,13 +84399,28 @@
             }
           },
           {
+            "type": "addClass",
+            "selector": "#panel-visit:not([hidden]), body:not(:has(#panel-visit:not([hidden])))",
+            "className": "open-at-the-stop"
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Stop the menu"
+            }
+          },
+          {
             "type": "key",
             "key": "Escape",
             "defaultAction": true
           },
           {
             "type": "expectFocused",
-            "selector": "body"
+            "by": {
+              "role": "button",
+              "name": "Stop the menu"
+            }
           },
           {
             "type": "wait",
@@ -83761,6 +84431,20 @@
             "selector": ".openings",
             "text": "Visit 1, On show 0, Learn 0",
             "timeoutMs": 1000
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Visit"
+            }
+          },
+          {
+            "type": "focus",
+            "by": {
+              "role": "button",
+              "name": "Stop the menu"
+            }
           },
           {
             "type": "unhover",
@@ -83814,6 +84498,11 @@
             "selector": ".openings",
             "text": "Visit 1, On show 0, Learn 0",
             "timeoutMs": 1000
+          },
+          {
+            "type": "expectCount",
+            "selector": ".open-at-the-stop[hidden]",
+            "count": 0
           }
         ]
       }

@@ -99,7 +99,7 @@
             "lineEnd": 57,
             "snippet": "listeners.abort();"
           },
-          "why": "Every listener got the same `signal`, also the one on `document`. Nothing has to be listed a second time, so none can be forgotten.",
+          "why": "Every listener got the same `signal`, also the one on `document`. Nothing has to be listed a second time, so none can be forgotten. After that, a click on an entry does nothing.",
           "alternative": "Call `removeEventListener` for each of them.",
           "tradeoff": "It works in older browsers too. But it needs the same function object that was added, so every handler needs a name, and the two lists have to stay the same."
         }

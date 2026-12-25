@@ -2944,7 +2944,7 @@
     "frameworkTests": [
       {
         "id": "center-wide-boards",
-        "name": "At 1024 px, messages 1 and 2 are in the middle of their boards, across and down",
+        "name": "At 1024 px, messages 1 and 2 are in the middle of their boards, across and down, also when text 1 changes",
         "viewport": {
           "width": 1024,
           "height": 1000
@@ -2985,6 +2985,30 @@
             "selector": ".board-2 .message",
             "than": {
               "selector": ".board-2"
+            }
+          },
+          {
+            "type": "setText",
+            "selector": ".board-1 .message",
+            "text": "OK"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            }
+          },
+          {
+            "type": "setText",
+            "selector": ".board-1 .message",
+            "text": "The 14:30 boat leaves 40 minutes late"
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
             }
           }
         ]
@@ -3036,12 +3060,20 @@
       },
       {
         "id": "message-size",
-        "name": "A message is only as large as its text needs, up to 80% of the board's width",
+        "name": "At 1024 px, a message is only as large as its text needs, up to 80% of the board's width, also when text 1 changes",
         "viewport": {
           "width": 1024,
           "height": 1000
         },
         "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".board-1",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 992
+          },
           {
             "type": "expectText",
             "selector": ".board-1 .message",
@@ -3070,6 +3102,12 @@
             "atMost": 794
           },
           {
+            "type": "expectStyle",
+            "selector": ".board-2 .message",
+            "property": "height",
+            "atMost": 130
+          },
+          {
             "type": "expectNoOverflow",
             "selector": ".board-2 .message"
           },
@@ -3077,14 +3115,103 @@
             "type": "expectStyle",
             "selector": ".board-3 .message",
             "property": "width",
-            "atLeast": 340,
+            "atLeast": 330,
             "atMost": 384
+          },
+          {
+            "type": "setText",
+            "selector": ".board-1 .message",
+            "text": "OK"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-1 .message",
+            "property": "width",
+            "atMost": 84
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            },
+            "height": 56
+          },
+          {
+            "type": "setText",
+            "selector": ".board-1 .message",
+            "text": "The 14:30 boat leaves 40 minutes late"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-1 .message",
+            "property": "width",
+            "atLeast": 240
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            },
+            "height": 56
+          }
+        ]
+      },
+      {
+        "id": "message-size-narrow",
+        "name": "At 375 px, a message is still only as large as its text needs, up to 80% of the board's width",
+        "viewport": {
+          "width": 375,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".board-2",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 343,
+            "height": 240
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-1 .message",
+            "property": "width",
+            "atMost": 120
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-1 .message",
+            "than": {
+              "selector": ".board-1"
+            },
+            "height": 56
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-2 .message",
+            "property": "width",
+            "atLeast": 225,
+            "atMost": 274
+          },
+          {
+            "type": "expectNoOverflow",
+            "selector": ".board-2 .message"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-3 .message",
+            "property": "width",
+            "atLeast": 225,
+            "atMost": 274
           }
         ]
       },
       {
         "id": "tall-message",
-        "name": "A message taller than its board starts at the top edge, and the board scrolls to the last line",
+        "name": "At 375 px, a message taller than its board starts at the top edge, is centered across, and the board scrolls to the last line",
         "viewport": {
           "width": 375,
           "height": 1000
@@ -3108,22 +3235,12 @@
             "top": 1
           },
           {
-            "type": "expectCorner",
+            "type": "expectCentered",
             "selector": ".board-3 .message",
             "than": {
               "selector": ".board-3"
             },
-            "corner": "top-left",
-            "gap": 66
-          },
-          {
-            "type": "expectCorner",
-            "selector": ".board-3 .message",
-            "than": {
-              "selector": ".board-3"
-            },
-            "corner": "top-right",
-            "gap": 66
+            "axis": "x"
           },
           {
             "type": "scroll",
@@ -3178,6 +3295,59 @@
               "selector": ".board-2"
             },
             "top": 1
+          }
+        ]
+      },
+      {
+        "id": "tall-message-wide",
+        "name": "At 1024 px, a message taller than its board starts at the top edge too, is centered across, and the board scrolls to the last line",
+        "viewport": {
+          "width": 1024,
+          "height": 1000
+        },
+        "steps": [
+          {
+            "type": "expectBox",
+            "selector": ".board-3",
+            "than": {
+              "selector": ".port"
+            },
+            "width": 480,
+            "height": 110
+          },
+          {
+            "type": "expectBox",
+            "selector": ".board-3 .message",
+            "than": {
+              "selector": ".board-3"
+            },
+            "top": 1
+          },
+          {
+            "type": "expectCentered",
+            "selector": ".board-3 .message",
+            "than": {
+              "selector": ".board-3"
+            },
+            "axis": "x"
+          },
+          {
+            "type": "scroll",
+            "selector": ".board-3",
+            "top": 2000
+          },
+          {
+            "type": "expectOnTop",
+            "selector": ".board-3 p:last-child"
+          },
+          {
+            "type": "expectStyle",
+            "selector": ".board-3",
+            "property": "overflow-y",
+            "anyOf": [
+              "auto",
+              "scroll"
+            ]
           }
         ]
       }

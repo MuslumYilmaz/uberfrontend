@@ -13044,7 +13044,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'js-fill-list-from-two-sources-arrays',
       title: 'Compare the lists before and after the call',
-      why: buildProgressAwareWhy(snapshot, 'This check fills a row and then looks at the two lists that the api returned.'),
+      why: buildProgressAwareWhy(snapshot, 'This check fills a row. Then it compares the two lists that the api returned, and every station in them, with what they were before.'),
       actions: [
         'Log both lists before the call and after it, and note what is different.',
         'Look up each array method that your code calls on one of these lists, and check whether it returns something new or changes the array itself.',
@@ -13077,7 +13077,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'css-center-div-unknown-size-tall',
       title: 'Look at both ends of the message that does not fit',
-      why: buildProgressAwareWhy(snapshot, 'This check reads board 3 before and after scrolling. The message has to start at the top edge of the board, and its last line has to be reachable. The check also puts the message of board 2 on a low board.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks read board 3 in a narrow window and in a wide one, before and after scrolling. The message has to start at the top edge of the board and stand in the middle across, and its last line has to be reachable. In the narrow window, board 2 is made as low as board 3. It has to scroll too, and its message has to start at the top edge.'),
       actions: [
         'Compare the top of the message with the top edge of board 3. When the message starts above the board, nobody can scroll to its first line.',
         'Ask what your rules do when the message leaves no free space: does half of the missing space go above the board?',
@@ -13094,9 +13094,9 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'css-center-div-unknown-size-size',
       title: 'Let the text decide how large the message is',
-      why: buildProgressAwareWhy(snapshot, 'This check reads the size of the messages in a window 1024 pixels wide: the short one stays small, and the long ones stop at 80% of their board.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks read the size of the messages in a window 1024 pixels wide and in one 375 pixels wide: the short one stays small, and the long ones stop at 80% of their board. In the wide window, message 1 also gets a shorter and a longer text.'),
       actions: [
-        'Look at the dark box of message 1. It has to end shortly after its text, on every side.',
+        'Look at the dark box of message 1. It has to end shortly after its text, on every side. Then change this text in the inspector of the browser. Does the box change with it?',
         'A limit is not a size. The 80% counts for a long text only, and a short text never gets there.',
         'Check what your 80% is taken from. Board 3 is narrower than the others, so its message is narrower too.',
       ],
@@ -13111,11 +13111,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'css-center-div-unknown-size-middle',
       title: 'Find the rule that knows one text or one window',
-      why: buildProgressAwareWhy(snapshot, 'These checks compare the space on all four sides of messages 1 and 2, in a wide window, in a narrow one and on a low board.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks compare the space on all four sides of messages 1 and 2, in a wide window, in a narrow one and on a low board. In the wide window, message 1 also gets a shorter and a longer text.'),
       actions: [
         'Find out which direction is wrong, across or down, and which of your rules is responsible for it.',
-        'When only one window or one board is right, look for a number that you measured, or for a rule that names one board.',
-        'When a message sits a few pixels too far left, look for a scroll bar on a board that does not need one.',
+        'When only one window, one board or one text is right, look for a number that you measured, or for a rule that names one board.',
+        'Change the text of message 1 in the inspector of the browser. Is the box still in the middle when it is smaller or larger?',
       ],
       confidence: 0.78,
     }),
@@ -13186,11 +13186,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-chat-rooms-send',
       title: 'Send two messages in a row in the slow room',
-      why: buildProgressAwareWhy(snapshot, 'This check sends with the button and with Enter, tries a text of spaces, and sends a second message before the answer to the first one. It reads the field after each step and counts the messages, also after a visit to another room.'),
+      why: buildProgressAwareWhy(snapshot, 'This check sends with the button and with Enter, tries a text of spaces with both, and sends a second message before the answer to the first one. It reads the field after each step and counts the messages. At the end it opens Watering again and reads it while it is loading and after that.'),
       actions: [
         'In Compost, send two messages right after each other and type a third text. What does the field hold after each answer?',
         'Count the messages when the line under the chat says 0. Is each of the two there once, and in the right order?',
-        'Open another room and come back. Are the messages the same as before?',
+        'Open another room and come back. Does the page say that the room is loading until its people and its messages are both in? Are the messages the same as before?',
       ],
       confidence: 0.78,
     }),
@@ -13205,10 +13205,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-chat-rooms-on-its-way',
       title: 'Follow one message while you change the room',
-      why: buildProgressAwareWhy(snapshot, 'This check sends a message in Watering, opens another room and comes back before the answer. Then it sends one in Compost, scrolls up in another room before the answer, reads that room again after it, and goes back.'),
+      why: buildProgressAwareWhy(snapshot, 'This check joins as Nora. It sends a message in Watering, opens another room and comes back before the answer. Then it sends one in Compost, scrolls up in another room before the answer, reads that room again after it, and goes back. At the end it opens Compost once more and sends at once, if the page allows it.'),
       actions: [
         'Send a message in Compost, click Watering right after it, and scroll up there. Does anything change in Watering until the line under the chat says 0? Then open Compost.',
         'Send a message in Watering, and click Tool shed and Watering as fast as you can. How often does the message stand there?',
+        'Open Compost and send a message before its list is there, if your page allows it. How often does this message stand in the list when all answers are in?',
         'Look at your state at the moment of the answer. Which room do the messages in it belong to, and have they come in yet?',
       ],
       confidence: 0.78,
@@ -13243,9 +13244,9 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-chat-rooms-phone',
       title: 'Look at the chat as a phone shows it',
-      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 pixels wide and 560 pixels high. It measures the buttons of the rooms, opens Watering and Seed swap, measures the line with the people and the message with a file name in both, and scrolls the list to its end.'),
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 pixels wide and 560 pixels high. It measures the buttons of the rooms and tries to scroll them sideways, opens Watering and Seed swap, measures the line with the people and the message with a file name in both, and scrolls the list to its end.'),
       actions: [
-        'Make the preview as narrow as you can. Does the page scroll sideways, or the list?',
+        'Make the preview as narrow as you can. Does the page scroll sideways, or the list, or the buttons of the rooms?',
         'Open Watering. It has the most people and a message with a file name. Can you read both from the first letter to the last one?',
         'Scroll the list to its end. Can you see the four rooms, the heading, the last message and the field at the same time?',
       ],
@@ -13278,7 +13279,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-bottom-sheet-opens',
       title: 'Open both sheets, one after the other',
-      why: buildProgressAwareWhy(snapshot, 'This check opens the trail sheet in a window 840 px high and looks at its upper edge, its width, its name and the focus. Then it changes the height, switches to the weather sheet and back without closing one, and measures again.'),
+      why: buildProgressAwareWhy(snapshot, 'This check opens the trail sheet in a window 840 px high and looks at its upper edge, its width, its name, the backdrop and the focus. Then it changes the height, switches to the weather sheet and back without closing one, and measures again.'),
       actions: [
         'Open `Weather`, which has little content. Is its upper edge on the line `1,500 m`, and does the sheet reach the bottom of the window?',
         'Open `Trail` and change its height. Go back to the button `Weather` with Shift and Tab and press Enter, then do the same with `Trail`. At which height does it come back?',
@@ -13298,12 +13299,12 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-bottom-sheet-follows',
       title: 'Compare the orange bar with the path of the pointer',
-      why: buildProgressAwareWhy(snapshot, 'This check moves the pointer from half to the top of the window, down to `1,300 m` and up again, then starts another drag at full. After each drag it reads the two ends of the orange bar.'),
+      why: buildProgressAwareWhy(snapshot, 'This check moves the pointer from half to the top of the window, down to `1,100 m` and up again. Then it drags from full, once down and back, and once by a few pixels, held below the middle of the handle. After each of them it reads the orange bar.'),
       actions: [
         'Press the handle, move the mouse fast to the top of the window and hold it there. Where is the upper edge of the sheet?',
-        'Go on to `1,300 m` without letting go. Is the handle under the pointer again?',
+        'Go on to `1,100 m` without letting go. Is the handle under the pointer again?',
         'Move the pointer by a few pixels right after the press. Does the sheet move by the same few pixels, or does it jump?',
-        'Do the same from full.',
+        'Do the same from full, and hold the handle near its lower edge.',
       ],
       confidence: 0.78,
     }),
@@ -13318,12 +13319,12 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-bottom-sheet-click',
       title: 'Write down every event that the handle gets',
-      why: buildProgressAwareWhy(snapshot, 'This check changes the height with clicks and with Enter. Then it drags the sheet to full twice, lets go once over the handle and once above the sheet, and uses the handle again after each drag.'),
+      why: buildProgressAwareWhy(snapshot, 'This check changes the height with clicks, with a press that moves by two pixels, and with Enter. Then it drags the sheet to full twice, lets go once over the handle and once above the sheet, and uses the handle again after each drag. At the end it brings the weather sheet to full. It also measures the width of the trail sheet, at half and at full.'),
       actions: [
-        'Log every pointer event and every click on the handle, with its position. Compare a press without a move with a drag.',
+        'Log every pointer event and every click on the handle, with its position. Compare a press that moves by one or two pixels with a drag.',
         'Drag the sheet to full and let go over the handle. Does it stay at full?',
         'Drag again, let go above the sheet, and then press Enter. Does the first press count?',
-        'Read the name of the handle after each step.',
+        'Read the name of the handle after each step, and compare the height of `Weather` at full with that of `Trail`.',
       ],
       confidence: 0.78,
     }),
@@ -13358,7 +13359,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-bottom-sheet-release',
       title: 'Let go over different lines of the map',
-      why: buildProgressAwareWhy(snapshot, 'This check starts drags at half and at full and lets go over the lines `1,800 m`, `1,600 m`, `1,300 m`, `1,200 m` and `1,100 m`. It measures the upper edge after each one, and reads `Sheets closed` and the focus when the sheet has closed.'),
+      why: buildProgressAwareWhy(snapshot, 'This check starts drags at half and at full, one of them up and back down, and lets go over the lines `1,800 m`, `1,600 m`, `1,300 m`, `1,200 m` and `1,100 m`, and a little above and below `1,700 m`. It measures the upper edge after each one, and reads `Sheets closed` and the focus when the sheet has closed.'),
       actions: [
         'Let go over each of these lines, once from half and once from full. Write down which of the three positions is nearest, and compare it with the sheet.',
         'Drag from full straight down to `1,100 m`. Is the sheet gone, and did `Sheets closed` go up by one?',
@@ -13414,7 +13415,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-seat-picker-plan',
       title: 'Compare the plan with src/hall.ts on a narrow page',
-      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide. It counts the buttons with the class seat, reads the name of every seat from the first row to the last, and measures every row and the seats at both of its ends.'),
+      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 320 px wide, with one booking in the storage. It counts the buttons with the class seat, reads the name of every seat in the order of the HTML, which is also the order of the Tab key, and measures every row and the seats at both of its ends, also after it has tried to scroll the plan sideways.'),
       actions: [
         'Count the seats of the first, the third and the last row, and compare them with src/hall.ts.',
         'Inspect the first and the last seat of row C. Compare their names character by character with the example on the page.',
@@ -13472,9 +13473,9 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-seat-picker-book',
       title: 'Try the bookings that must be refused, then two good ones',
-      why: buildProgressAwareWhy(snapshot, 'This check clicks Book with an empty form, with a name and no seat, with a name of spaces, and with too few seats. Then it makes two bookings, and reads the list, the taken seats and the form after each of them.'),
+      why: buildProgressAwareWhy(snapshot, 'This check clicks Book with an empty form, with a name and no seat, with too few seats, and with a name of spaces, once while seats are missing and once when all of them are chosen. It also makes two bookings, and reads the list, the taken seats, the form and the message after each of them. An old message that is only hidden with a style still counts as a message.'),
       actions: [
-        'Try each of these four forms. Compare the message with the requirements, and look whether the click has changed the form or the list.',
+        'Try each of these forms. Compare the message with the requirements, and look whether the click has changed the form or the list.',
         'Click seat 10 and seat 9 of row C and then a seat of row A, and book them. Compare the new line in the list with the order of the hall.',
         'After a booking, compare the name, the number, the seats, the line under the plan and the message with a page that was opened a moment ago.',
         'Click a taken seat. Does anything on the page change?',
@@ -13492,7 +13493,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-seat-picker-save',
       title: 'Read the stored text under the picker',
-      why: buildProgressAwareWhy(snapshot, 'This check starts with two stored bookings. It opens the page again with a choice that is not booked, and once more after two new bookings. One of them has a name that is already in the list.'),
+      why: buildProgressAwareWhy(snapshot, 'This check starts with two stored bookings. It chooses two seats, looks for them in the stored text, and opens the page again without booking them. Then it makes two bookings and opens the page once more. One of them has a name that is already in the list.'),
       actions: [
         'Make a booking and read the stored text. Does it have the form that the page shows, and is the booking of this moment in it?',
         'Click Open the page again. Compare the list and the taken seats with those before the click.',
@@ -13512,11 +13513,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-seat-picker-unusable-text',
       title: 'Open the page with a text that the picker did not write',
-      why: buildProgressAwareWhy(snapshot, 'This check opens the page with {"B3":"Tomas","B4":"Tomas"} in the storage, and later with half of a stored text. Each time it makes a booking after that and opens the page once more.'),
+      why: buildProgressAwareWhy(snapshot, 'These checks open the page with {"B3":"Tomas","B4":"Tomas"} in the storage, with half of a stored text, and with "closed" in its quotes. Each time they make a booking after that. They also compare the stored text with the example on the page.'),
       actions: [
         'Make a booking, click Cut the stored text in half, and then Open the page again. What does the page show, and what does the console say?',
-        'Then make another booking and open the page again. Is it there?',
-        'Follow the text {"B3":"Tomas","B4":"Tomas"} through your code, from the storage to the list and the plan. What does each step make of it?',
+        'Then make another booking. Does the stored text have the form that the page shows? Open the page again: is the booking there?',
+        'Follow the texts {"B3":"Tomas","B4":"Tomas"} and "closed" through your code, from the storage to the list and the plan. What does each step make of them?',
       ],
       confidence: 0.78,
     }),
@@ -13592,7 +13593,7 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
         'Let the pointer open a panel, go to the next entry and click at once, on its arrow or its text. Is the new panel still open a second later?',
         'Move to an entry, click twice at once and leave the pointer there. Is the panel still closed a second later?',
         'Open a panel with a click, go down to its links and back, and click on the entry again. Then let the pointer open a panel and click twice. Before each click, say who has opened the panel, and compare that with what your script knows.',
-        'Open a panel with a click, click on the white space beside its links, and move away. When does it close?',
+        'Open a panel with a click, and click on the white space beside its links. What does your script hear about the focus, and does the panel stay? Then move away. When does it close?',
       ],
       confidence: 0.78,
     }),
@@ -13623,11 +13624,11 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     priority: 80,
     matches: (snapshot) =>
       snapshot.passCount > 0 &&
-      anyFailingTestNameIncludes(snapshot, ['A panel stands 8 px below the bar']),
+      anyFailingTestNameIncludes(snapshot, ['A panel stands 8 px below the bar', 'a panel is as wide as the bar too']),
     buildHint: (snapshot) => ({
       ruleId: 'react-vanilla-hover-menu-place',
       title: 'Compare the panel with the bar, and the page before with the page after',
-      why: buildProgressAwareWhy(snapshot, 'This check lays the page out 760 px wide and opens the panels of Visit and Learn. It measures the place and the width of the panel, the places of the entries and of the cards, and looks at which element is on top in the middle of the panel.'),
+      why: buildProgressAwareWhy(snapshot, 'These two checks lay the page out 800 px and 440 px wide and open the panels. They measure the place and the width of a panel, the places of the entries and of the cards, and look at which element is on top in the middle of the panel.'),
       actions: [
         'Inspect the panel of Learn. Does it start at the left edge of the bar, and is it as wide as the bar when you change the width of the preview?',
         'Watch the cards while a panel opens. Do they move, or does a part of them cover the panel?',
@@ -13646,10 +13647,10 @@ const QUESTION_HINT_RULES: QuestionHintRule[] = [
     buildHint: (snapshot) => ({
       ruleId: 'react-vanilla-hover-menu-stop',
       title: 'Press Stop the menu and try everything again',
-      why: buildProgressAwareWhy(snapshot, 'This check opens Visit with a click, moves to Learn and stops the menu before the 300 ms are over. Then it presses Escape, rests on On show, clicks on two entries, and reads the line under the page.'),
+      why: buildProgressAwareWhy(snapshot, 'This check opens Visit with a click, moves to Learn and stops the menu before the 300 ms are over. Then it presses Escape, moves the focus to Visit and away again, rests on On show and clicks on two entries. It reads the line under the page, and looks whether a panel that was open has closed.'),
       actions: [
         'Put the focus on Stop the menu, move the pointer to Learn and press Enter at once. Do the numbers under the page change a second later?',
-        'After stopping, rest on every entry, click on every entry and press Escape. No panel may open or close, and Escape may not move the focus.',
+        'After stopping, rest on every entry, click on every entry, go through them with Tab, and press Escape. No panel may open or close, and Escape may not move the focus.',
         'Go through your script and count the places where it starts to listen. Then find what the returned function does about each of them.',
       ],
       confidence: 0.78,
