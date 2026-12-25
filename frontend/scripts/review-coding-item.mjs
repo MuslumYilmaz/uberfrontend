@@ -440,7 +440,7 @@ function reviewerPrompt({ entry, surface, described, references, starterResult, 
     `- Starter: ${summarize(starterResult)}`,
     ...solverResults.map(({ solver, result }) => `- Blind solver ${solver.label} (${solver.model}; saw only the page and the starter): ${summarize(result)}`),
   ];
-  const variantPath = { js: 'solution.js', web: 'index.html and styles.css', framework: 'only the src/ files you change, each whole' }[surface];
+  const variantPath = { js: 'solution.js', web: 'index.html and styles.css', framework: 'only the src/ files you change, each whole. A file you leave out runs as it is in the reference solution, not as in the starter, and that includes its style sheet: when your markup needs other styles, write that file too' }[surface];
   return [
     'Review this frontend coding exercise before it ships. The rules come from the repository checklist; cite their IDs.',
     `## Rules\n${rules.join('\n\n')}`,
