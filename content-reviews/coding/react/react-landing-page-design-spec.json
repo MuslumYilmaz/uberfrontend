@@ -1,0 +1,58 @@
+{
+  "id": "react-landing-page-design-spec",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "23f6ed699871061f66c86cd9977381d5aa6d703493f50d21122c79f49fb28cfd",
+  "pageHash": "f8630f473e107bb94cd24bf16639c1cb16448d3435564e92c9a0f8048d2665c6",
+  "checksHash": "5776d9e69bcefa764f1809785e1019058e68e4b7680f17b899b0da5b118ff840",
+  "reviewedAt": "2026-12-25",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "review",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "review",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 15,
+      "passedAllChecks": 12
+    },
+    "A4": {
+      "count": 14,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A3": "An exception. The checks turn down two right solutions. One puts an extra copy of the names to the left of the page, and the checks look for the first `partner` at the left edge. The other one names all partners in one sentence for screen readers, and the check looks for an element that holds one name; with an element for each name it passes all eleven checks. The strip of two equal halves is wrong itself: its animation loses its timing and its repetition, and with both set it passes too.",
+    "A4": "Forty-one wrong solutions are kept as fixtures, and each of them fails. The four that pass are rare: numbers that start again only when the reader comes back in the middle of the count, a card text with a fixed height or number of lines that is large enough to cut only a very long text, a dialog of the reader's own that lets the Tab key out, and always five copies of the names, which is too few for one or two partners. The page asks for three partners on a page 2000 px wide, and that case is checked. The Tab step of the runner does not know that a modal dialog blocks the page, so no check can ask for it.",
+    "B4": "What the checks leave out are the rare cases named under A4. A card with a long text has to be at least 1200 px high on a wide page and must not have a `max-height`, so only the larger cuts named under A4 slip through. Coming back to the numbers is checked after the count is over, and scrolling away in the middle of it.",
+    "C2": "The numbers are read before they are on the screen, twice while they count, after scrolling away, and after coming back when the count is over. Only coming back in the middle of the count is left out. A wrong solution passes there only when it starts again in that one case and not after the count is over."
+  }
+}
