@@ -1,0 +1,56 @@
+{
+  "id": "js-promisify",
+  "tech": "javascript",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "e0059f8a8df16c062d6325b94182cabfe4d838d205a53919bfcf7aabb7a5a60c",
+  "pageHash": "778290822eb33e1b4750b8ef1879d87e9001e5c7da1f3519570aeb4fe37a215e",
+  "checksHash": "d6960e326e232e342a38a113d9ade20b75ab755c516312117721c1552735c45b",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": false
+  },
+  "variants": {
+    "A3": {
+      "count": 3,
+      "passedAllChecks": 3
+    },
+    "A4": {
+      "count": 3,
+      "passedAllChecks": 3
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "The option is checked as true, as false and left out, and the page forbids guessing the kind. The wrong solutions that pass go against the page in rare cases only: a function without named parameters, an async callback-style function, or a returned promise that rejects.",
+    "B4": "What fn returns is checked with a number and with a promise that resolves, and overlapping calls are checked with callback-style functions. A returned promise that rejects, and overlapping calls of a plain function, are rare cases."
+  }
+}

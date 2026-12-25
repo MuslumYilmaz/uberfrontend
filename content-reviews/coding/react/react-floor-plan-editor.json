@@ -1,0 +1,56 @@
+{
+  "id": "react-floor-plan-editor",
+  "tech": "react",
+  "kind": "coding",
+  "hashVersion": 1,
+  "hash": "82e7eb70372a65dc0a9e803115cec4853f155ec217d31aeafd5a46d44d2a0f31",
+  "pageHash": "6bc7362db2ac71136daea0e8cd0138abd2786b2dec7cf8724d70c05364e476b0",
+  "checksHash": "98a15c025dbb1360a9ad0dc289a50693bbcdb931fdaf09c437054412975dedfb",
+  "reviewedAt": "2026-12-24",
+  "mode": "full",
+  "result": "pass",
+  "rules": {
+    "A1": "pass",
+    "A2": "pass",
+    "A3": "pass",
+    "A4": "review",
+    "A5": "pass",
+    "B1": "pass",
+    "B2": "pass",
+    "B3": "pass",
+    "B4": "review",
+    "B5": "pass",
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "not-run"
+  },
+  "solvers": {
+    "count": 3,
+    "passedAllChecks": 3,
+    "reused": true
+  },
+  "variants": {
+    "A3": {
+      "count": 6,
+      "passedAllChecks": 6
+    },
+    "A4": {
+      "count": 6,
+      "passedAllChecks": 4
+    }
+  },
+  "models": {
+    "solvers": [
+      "sonnet",
+      "sonnet",
+      "haiku"
+    ],
+    "reviewer": "sonnet"
+  },
+  "accepted": {
+    "A4": "Twenty-nine wrong solutions are kept as fixtures, and each of them fails. The four that pass are rare: the plan scrolls sideways inside a box of its own on a page 320 px wide, a second load of an unchanged save does nothing, the saved text is kept in a variable instead of being read again, and the walls stay as they were first drawn. The page does not say how a wall looks, so the checks cannot tell an old wall from a new one.",
+    "B4": "What the checks leave out are two of the rare cases named under A4: a plan that scrolls sideways inside a box of its own, and a second load of an unchanged save. The page and the plan are measured at 320 px, and loads are checked after three different saves and in a reopened editor."
+  }
+}
